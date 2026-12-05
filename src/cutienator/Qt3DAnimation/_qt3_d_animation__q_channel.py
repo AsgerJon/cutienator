@@ -4,7 +4,9 @@ Qt3DAnimation::QChannel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DAnimation/qchannel.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DAnimation/qchannel.h, Qt 6.12.0. Changes made here are lost,
+#  save 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
+#  2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,25 +51,25 @@ class QChannel(CuteMixin, metaclass=MetaCute):
     removes its C++ Qt3DAnimation::QChannel by it, and has no other use for
     it.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::rbegin() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::crbegin() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::rend() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::crend() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
 
   What to expect
   --------------
@@ -515,66 +517,70 @@ class QChannel(CuteMixin, metaclass=MetaCute):
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::crbegin() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QChannel.crbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator Qt3DAnimation::QChannel::crbegin() const': "
-        "gives an iterator of C++, "
-        "'Qt3DAnimation::QChannel::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "gives a C++ std::reverse_iterator over the channel components, "
+        "which has no class to make a cute one of. Python's way to go "
+        "through it backwards is reversed(x), but QChannel has no function "
+        "yet giving one channel component by its index, so it has no "
+        "'__reversed__'.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::crend() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QChannel.crend' has no cute function yet. Qt's "
         "'const_reverse_iterator Qt3DAnimation::QChannel::crend() const': "
-        "gives an iterator of C++, "
-        "'Qt3DAnimation::QChannel::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "gives a C++ std::reverse_iterator over the channel components, "
+        "which has no class to make a cute one of. Python's way to go "
+        "through it backwards is reversed(x), but QChannel has no function "
+        "yet giving one channel component by its index, so it has no "
+        "'__reversed__'.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::rbegin() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QChannel.rbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator Qt3DAnimation::QChannel::rbegin() const': "
-        "gives an iterator of C++, "
-        "'Qt3DAnimation::QChannel::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "gives a C++ std::reverse_iterator over the channel components, "
+        "which has no class to make a cute one of. Python's way to go "
+        "through it backwards is reversed(x), but QChannel has no function "
+        "yet giving one channel component by its index, so it has no "
+        "'__reversed__'.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannel::rend() const':
-    gives an iterator of C++,
-    'Qt3DAnimation::QChannel::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    gives a C++ std::reverse_iterator over the channel components, which has
+    no class to make a cute one of. Python's way to go through it backwards
+    is reversed(x), but QChannel has no function yet giving one channel
+    component by its index, so it has no '__reversed__'.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QChannel.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator Qt3DAnimation::QChannel::rend() const': "
-        "gives an iterator of C++, "
-        "'Qt3DAnimation::QChannel::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "gives a C++ std::reverse_iterator over the channel components, "
+        "which has no class to make a cute one of. Python's way to go "
+        "through it backwards is reversed(x), but QChannel has no function "
+        "yet giving one channel component by its index, so it has no "
+        "'__reversed__'.")

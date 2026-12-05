@@ -4,7 +4,9 @@ Qt3DAnimation::QAnimationClipData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DAnimation/qanimationclipdata.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DAnimation/qanimationclipdata.h, Qt 6.12.0. Changes made here are
+#  lost, save 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
+#  2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,25 +51,37 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ Qt3DAnimation::QAnimationClipData by
     it, and has no other use for it.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
 
   What to expect
   --------------
@@ -505,70 +519,98 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationClipData.crbegin' has no cute function "
         "yet. Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::crbegin() const': gives an "
-        "iterator of C++, "
-        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "Qt3DAnimation::QAnimationClipData::crbegin() const': gives a "
+        "'std::reverse_iterator' over "
+        "'Qt3DAnimation::QAnimationClipData::const_iterator', which is "
+        "'const QChannel *', a bare C++ address: no class to make. Python "
+        "goes through it backwards with reversed(x), but only where the "
+        "class gives one element by its index, and Qt's "
+        "Qt3DAnimation::QAnimationClipData gives none (it has "
+        "'channelCount' and no function for one channel), so the cute class"
+        " has no '__reversed__' yet.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::crend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
     """
     raise NotImplementedError(
-        "'Qt3DAnimation.QAnimationClipData.crend' has no cute function yet. "
-        "Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::crend() const': gives an "
-        "iterator of C++, "
-        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "'Qt3DAnimation.QAnimationClipData.crend' has no cute function yet."
+        " Qt's 'const_reverse_iterator "
+        "Qt3DAnimation::QAnimationClipData::crend() const': gives a "
+        "'std::reverse_iterator' over "
+        "'Qt3DAnimation::QAnimationClipData::const_iterator', which is "
+        "'const QChannel *', a bare C++ address: no class to make. Python "
+        "goes through it backwards with reversed(x), but only where the "
+        "class gives one element by its index, and Qt's "
+        "Qt3DAnimation::QAnimationClipData gives none (it has "
+        "'channelCount' and no function for one channel), so the cute class"
+        " has no '__reversed__' yet.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationClipData.rbegin' has no cute function "
         "yet. Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::rbegin() const': gives an "
-        "iterator of C++, "
-        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "Qt3DAnimation::QAnimationClipData::rbegin() const': gives a "
+        "'std::reverse_iterator' over "
+        "'Qt3DAnimation::QAnimationClipData::const_iterator', which is "
+        "'const QChannel *', a bare C++ address: no class to make. Python "
+        "goes through it backwards with reversed(x), but only where the "
+        "class gives one element by its index, and Qt's "
+        "Qt3DAnimation::QAnimationClipData gives none (it has "
+        "'channelCount' and no function for one channel), so the cute class"
+        " has no '__reversed__' yet.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QAnimationClipData::rend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a 'std::reverse_iterator' over
+    'Qt3DAnimation::QAnimationClipData::const_iterator', which is 'const
+    QChannel *', a bare C++ address: no class to make. Python goes through it
+    backwards with reversed(x), but only where the class gives one element by
+    its index, and Qt's Qt3DAnimation::QAnimationClipData gives none (it has
+    'channelCount' and no function for one channel), so the cute class has no
+    '__reversed__' yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationClipData.rend' has no cute function yet. "
         "Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QAnimationClipData::rend() const': gives an "
-        "iterator of C++, "
-        "'Qt3DAnimation::QAnimationClipData::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "Qt3DAnimation::QAnimationClipData::rend() const': gives a "
+        "'std::reverse_iterator' over "
+        "'Qt3DAnimation::QAnimationClipData::const_iterator', which is "
+        "'const QChannel *', a bare C++ address: no class to make. Python "
+        "goes through it backwards with reversed(x), but only where the "
+        "class gives one element by its index, and Qt's "
+        "Qt3DAnimation::QAnimationClipData gives none (it has "
+        "'channelCount' and no function for one channel), so the cute class"
+        " has no '__reversed__' yet.")

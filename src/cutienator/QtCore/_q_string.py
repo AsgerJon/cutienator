@@ -4,7 +4,10 @@ QString binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstring.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstring.h, Qt 6.12.0. Changes made here are lost,
+#  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written
+#  by hand on 2026-12-05 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -389,23 +392,23 @@ class QString(CuteMixin, metaclass=MetaCute):
   - Qt's 'const_iterator QString::end() const': takes in Python what
     'iterator QString::end()' takes.
   - Qt's 'reverse_iterator QString::rbegin()': gives an iterator of C++,
-    'QString::reverse_iterator', which has no cute class: '__iter__' goes
-    through the elements where the class has 'at' and 'size'.
+    'QString::reverse_iterator', which has no cute class: Python goes through
+    it backwards with reversed(x).
   - Qt's 'reverse_iterator QString::rend()': gives an iterator of C++,
-    'QString::reverse_iterator', which has no cute class: '__iter__' goes
-    through the elements where the class has 'at' and 'size'.
+    'QString::reverse_iterator', which has no cute class: Python goes through
+    it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QString::rbegin() const': gives an iterator
     of C++, 'QString::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QString::rend() const': gives an iterator of
-    C++, 'QString::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    C++, 'QString::const_reverse_iterator', which has no cute class: Python
+    goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QString::crbegin() const': gives an iterator
     of C++, 'QString::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QString::crend() const': gives an iterator
     of C++, 'QString::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    Python goes through it backwards with reversed(x).
   - Qt's 'QString QString::fromStdString(const std::string &s)': names
     'std::string', which has no cute class yet.
   - Qt's 'std::string QString::toStdString() const': gives a type Python has
@@ -4092,6 +4095,15 @@ class QString(CuteMixin, metaclass=MetaCute):
     for index in range(self.size()):
       yield self.at(index)
 
+  def __reversed__(self) -> Iterator[QChar]:
+    """
+    Gives each element in turn, as 'at' gives it, from the last down to the
+    first. Qt goes through them backwards by 'rbegin()' and 'rend()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size() - 1, -1, -1):
+      yield self.at(index)
+
   @overload(int)
   def __getitem__(self, i: int) -> QChar:
     """
@@ -6200,28 +6212,26 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'const_reverse_iterator QString::crbegin() const': gives an iterator
     of C++, 'QString::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QString.crbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QString::crbegin() const': gives an "
         "iterator of C++, 'QString::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QString::crend() const': gives an iterator
     of C++, 'QString::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QString.crend' has no cute function yet. Qt's "
         "'const_reverse_iterator QString::crend() const': gives an iterator "
         "of C++, 'QString::const_reverse_iterator', which has no cute "
-        "class: '__iter__' goes through the elements where the class has "
-        "'at' and 'size'.")
+        "class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
@@ -6286,22 +6296,20 @@ class QString(CuteMixin, metaclass=MetaCute):
   def rbegin(*__, **_) -> Never:
     """
     - Qt's 'reverse_iterator QString::rbegin()': gives an iterator of C++,
-      'QString::reverse_iterator', which has no cute class: '__iter__' goes
-      through the elements where the class has 'at' and 'size'.
+      'QString::reverse_iterator', which has no cute class: Python goes
+      through it backwards with reversed(x).
     - Qt's 'const_reverse_iterator QString::rbegin() const': gives an
       iterator of C++, 'QString::const_reverse_iterator', which has no cute
-      class: '__iter__' goes through the elements where the class has 'at'
-      and 'size'.
+      class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QString.rbegin' has no cute function yet. Qt's 'reverse_iterator "
         "QString::rbegin()': gives an iterator of C++, "
-        "'QString::reverse_iterator', which has no cute class: '__iter__' "
-        "goes through the elements where the class has 'at' and 'size'. "
-        "Qt's 'const_reverse_iterator QString::rbegin() const': gives an "
+        "'QString::reverse_iterator', which has no cute class: Python goes "
+        "through it backwards with reversed(x). Qt's "
+        "'const_reverse_iterator QString::rbegin() const': gives an "
         "iterator of C++, 'QString::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def removeIf(*__, **_) -> Never:
@@ -6327,22 +6335,20 @@ class QString(CuteMixin, metaclass=MetaCute):
   def rend(*__, **_) -> Never:
     """
     - Qt's 'reverse_iterator QString::rend()': gives an iterator of C++,
-      'QString::reverse_iterator', which has no cute class: '__iter__' goes
-      through the elements where the class has 'at' and 'size'.
+      'QString::reverse_iterator', which has no cute class: Python goes
+      through it backwards with reversed(x).
     - Qt's 'const_reverse_iterator QString::rend() const': gives an iterator
       of C++, 'QString::const_reverse_iterator', which has no cute class:
-      '__iter__' goes through the elements where the class has 'at' and
-      'size'.
+      Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QString.rend' has no cute function yet. Qt's 'reverse_iterator "
         "QString::rend()': gives an iterator of C++, "
-        "'QString::reverse_iterator', which has no cute class: '__iter__' "
-        "goes through the elements where the class has 'at' and 'size'. "
-        "Qt's 'const_reverse_iterator QString::rend() const': gives an "
-        "iterator of C++, 'QString::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "'QString::reverse_iterator', which has no cute class: Python goes "
+        "through it backwards with reversed(x). Qt's "
+        "'const_reverse_iterator QString::rend() const': gives an iterator "
+        "of C++, 'QString::const_reverse_iterator', which has no cute "
+        "class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def toStdString(*__, **_) -> Never:

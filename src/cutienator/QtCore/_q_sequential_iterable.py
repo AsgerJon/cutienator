@@ -4,7 +4,10 @@ QSequentialIterable binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qsequentialiterable.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qsequentialiterable.h, Qt 6.12.0. Changes made here are lost,
+#  save 'begin', 'constBegin', 'constEnd', 'end', 'mutableBegin',
+#  'mutableEnd', '_ownConstIterator', '_ownIterator', written by hand on
+#  2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,9 +19,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QMetaSequence, QMetaType, QVariant
+  from . import QSequentialConstIterator, QSequentialIterator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,7 +39,8 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSequentialIterable that has a ritual and that
-  Python can call so far, 6 names in all: 'at', 'set', 'addValue',
+  Python can call so far, 12 names in all: 'begin', 'end', 'constBegin',
+  'constEnd', 'mutableBegin', 'mutableEnd', 'at', 'set', 'addValue',
   'removeValue', 'valueMetaType', 'canRandomAccessIterate'. It can be made
   from Python, in 2 ways; see '__init__'.
 
@@ -54,27 +57,6 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSequentialIterable
     &QSequentialIterable::operator=(QIterable<QMetaSequence> &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const_iterator QSequentialIterable::begin() const': gives an
-    iterator of C++, 'QSequentialIterable::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-  - Qt's 'const_iterator QSequentialIterable::end() const': gives an iterator
-    of C++, 'QSequentialIterable::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QSequentialIterable::constBegin() const': gives an
-    iterator of C++, 'QSequentialIterable::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-  - Qt's 'const_iterator QSequentialIterable::constEnd() const': gives an
-    iterator of C++, 'QSequentialIterable::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-  - Qt's 'iterator QSequentialIterable::mutableBegin()': gives an iterator of
-    C++, 'QSequentialIterable::iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'iterator QSequentialIterable::mutableEnd()': gives an iterator of
-    C++, 'QSequentialIterable::iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
 
   What has no ritual
   ------------------
@@ -92,10 +74,6 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSequentialIterable.
-  - Each name of Qt's QSequentialIterable that has no cute function yet,
-    'begin', 'constBegin', 'constEnd', 'end', 'mutableBegin', 'mutableEnd',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QSequentialIterable, each a class in here as
@@ -134,6 +112,79 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def begin(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#begin
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::begin() const
+    address = self.uglySide.call('ritual_ZNK19QSequentialIterable5beginEv')
+    return self._ownConstIterator(address)
+
+  def end(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#end
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::end() const
+    address = self.uglySide.call('ritual_ZNK19QSequentialIterable3endEv')
+    return self._ownConstIterator(address)
+
+  def constBegin(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::constBegin() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialiterable.html#constBegin
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::constBegin() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSequentialIterable10constBeginEv',
+    )
+    return self._ownConstIterator(address)
+
+  def constEnd(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#constEnd
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::constEnd() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSequentialIterable8constEndEv',
+    )
+    return self._ownConstIterator(address)
 
   @overload(int)
   def at(self, idx: int) -> QVariant:
@@ -202,6 +253,37 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _ownConstIterator(address: int) -> QSequentialConstIterator:
+    """
+    Gives a new cute QSequentialConstIterator around the copy a ritual of
+    QSequentialIterable made with 'new', which Python owns and removes by
+    the ritual of QSequentialIterable for it. Written by hand:
+    QSequentialConstIterator names no '__delete_ritual__', so its
+    '_cuteOwning' refuses to own one.
+    """
+    from . import QSequentialConstIterator
+    iterator = QSequentialConstIterator._cuteAnew(address)
+    iterator.uglySide.setDeleteRitual(
+        'ritual_drop_QSequentialIterable__QSequentialIterable'
+        '_const_iterator')
+    return iterator
+
+  @staticmethod
+  def _ownIterator(address: int) -> QSequentialIterator:
+    """
+    Gives a new cute QSequentialIterator around the copy a ritual of
+    QSequentialIterable made with 'new', which Python owns and removes by
+    the ritual of QSequentialIterable for it. Written by hand:
+    QSequentialIterator names no '__delete_ritual__', so its '_cuteOwning'
+    refuses to own one.
+    """
+    from . import QSequentialIterator
+    iterator = QSequentialIterator._cuteAnew(address)
+    iterator.uglySide.setDeleteRitual(
+        'ritual_drop_QSequentialIterable__QSequentialIterable_iterator')
+    return iterator
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,6 +367,46 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def mutableBegin(self) -> QSequentialIterator:
+    """
+    Calls Qt's 'iterator QSequentialIterable::mutableBegin()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialiterable.html#mutableBegin
+
+    Returns
+    -------
+
+    QSequentialIterator
+      A new cute QSequentialIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QSequentialIterable::mutableBegin()
+    address = self.uglySide.call(
+        'ritual_ZN19QSequentialIterable12mutableBeginEv',
+    )
+    return self._ownIterator(address)
+
+  def mutableEnd(self) -> QSequentialIterator:
+    """
+    Calls Qt's 'iterator QSequentialIterable::mutableEnd()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialiterable.html#mutableEnd
+
+    Returns
+    -------
+
+    QSequentialIterator
+      A new cute QSequentialIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QSequentialIterable::mutableEnd()
+    address = self.uglySide.call(
+        'ritual_ZN19QSequentialIterable10mutableEndEv',
+    )
+    return self._ownIterator(address)
+
   @overload(int, QVariant)
   def set(self, idx: int, value: QVariant) -> None:
     """
@@ -361,90 +483,3 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QSequentialIterable11removeValueENS_8PositionE',
         position.value,
     )
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QSequentialIterable::begin() const': gives an
-    iterator of C++, 'QSequentialIterable::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-    """
-    raise NotImplementedError(
-        "'QSequentialIterable.begin' has no cute function yet. Qt's "
-        "'const_iterator QSequentialIterable::begin() const': gives an "
-        "iterator of C++, 'QSequentialIterable::const_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QSequentialIterable::constBegin() const': gives an
-    iterator of C++, 'QSequentialIterable::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-    """
-    raise NotImplementedError(
-        "'QSequentialIterable.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QSequentialIterable::constBegin() const': gives an "
-        "iterator of C++, 'QSequentialIterable::const_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QSequentialIterable::constEnd() const': gives an
-    iterator of C++, 'QSequentialIterable::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-    """
-    raise NotImplementedError(
-        "'QSequentialIterable.constEnd' has no cute function yet. Qt's "
-        "'const_iterator QSequentialIterable::constEnd() const': gives an "
-        "iterator of C++, 'QSequentialIterable::const_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QSequentialIterable::end() const': gives an iterator
-    of C++, 'QSequentialIterable::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QSequentialIterable.end' has no cute function yet. Qt's "
-        "'const_iterator QSequentialIterable::end() const': gives an "
-        "iterator of C++, 'QSequentialIterable::const_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def mutableBegin(*__, **_) -> Never:
-    """
-    Qt's 'iterator QSequentialIterable::mutableBegin()': gives an iterator of
-    C++, 'QSequentialIterable::iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QSequentialIterable.mutableBegin' has no cute function yet. Qt's "
-        "'iterator QSequentialIterable::mutableBegin()': gives an iterator "
-        "of C++, 'QSequentialIterable::iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def mutableEnd(*__, **_) -> Never:
-    """
-    Qt's 'iterator QSequentialIterable::mutableEnd()': gives an iterator of
-    C++, 'QSequentialIterable::iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QSequentialIterable.mutableEnd' has no cute function yet. Qt's "
-        "'iterator QSequentialIterable::mutableEnd()': gives an iterator of "
-        "C++, 'QSequentialIterable::iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")

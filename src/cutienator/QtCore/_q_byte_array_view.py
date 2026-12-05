@@ -4,7 +4,9 @@ QByteArrayView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost,
+#  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
+#  hand on 2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -63,20 +65,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     what 'QByteArrayView::QByteArrayView()' takes.
   - Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
   - Qt's 'std::string_view QByteArrayView::operator basic_string_view()
     const': an operator Python has no name for.
   - Qt's 'bool operator==(const char &lhs, const QByteArrayView &rhs)': takes
@@ -1377,6 +1375,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     for index in range(self.size()):
       yield self.at(index)
 
+  def __reversed__(self) -> Iterator[str]:
+    """
+    Gives each element in turn, as 'at' gives it, from the last down to the
+    first. Qt goes through them backwards by 'rbegin()' and 'rend()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size() - 1, -1, -1):
+      yield self.at(index)
+
   @overload(int)
   def __getitem__(self, n: int) -> str:
     """
@@ -2108,30 +2115,28 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QByteArrayView.crbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QByteArrayView::crbegin() const': gives an "
         "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "has no cute class: Python goes through it backwards with "
+        "reversed(x).")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QByteArrayView.crend' has no cute function yet. Qt's "
         "'const_reverse_iterator QByteArrayView::crend() const': gives an "
         "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "has no cute class: Python goes through it backwards with "
+        "reversed(x).")
 
   @staticmethod
   def fromArray(*__, **_) -> Never:
@@ -2160,30 +2165,28 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'const_reverse_iterator QByteArrayView::rbegin() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QByteArrayView.rbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QByteArrayView::rbegin() const': gives an "
         "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "has no cute class: Python goes through it backwards with "
+        "reversed(x).")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QByteArrayView::rend() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QByteArrayView.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QByteArrayView::rend() const': gives an "
         "iterator of C++, 'QByteArrayView::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "has no cute class: Python goes through it backwards with "
+        "reversed(x).")
 
 
 #  Qt's 'QList<QByteArrayView>': the list of QByteArrayView, which

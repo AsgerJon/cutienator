@@ -4,7 +4,10 @@ QtMetaContainerPrivate::Sequence binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetasequence.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetasequence.h, Qt 6.12.0. Changes made here are lost,
+#  save 'begin', 'constBegin', 'constEnd', 'end', 'mutableBegin',
+#  'mutableEnd', '_ownConstIterator', '_ownIterator', written by hand on
+#  2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,9 +20,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QMetaSequence, QMetaType, QVariant
+  from . import QtMetaContainerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,9 +45,11 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtMetaContainerPrivate::Sequence that has a ritual
-  and that Python can call so far, 9 names in all: 'at', 'setAt', 'append',
-  'prepend', 'removeLast', 'removeFirst', 'addValue', 'removeValue',
-  'valueMetaType'. It can be made from Python, in 3 ways; see '__init__'.
+  and that Python can call so far, 15 names in all: 'begin', 'end',
+  'constBegin', 'constEnd', 'mutableBegin', 'mutableEnd', 'at', 'setAt',
+  'append', 'prepend', 'removeLast', 'removeFirst', 'addValue',
+  'removeValue', 'valueMetaType'. It can be made from Python, in 3 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,33 +63,6 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   - Qt's 'Sequence
     &QtMetaContainerPrivate::Sequence::operator=(QIterable<QMetaSequence>
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin() const':
-    gives an iterator of C++,
-    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-  - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end() const': gives
-    an iterator of C++, 'QtMetaContainerPrivate::Sequence::ConstIterator',
-    which has no cute class: '__iter__' goes through the elements where the
-    class has 'at' and 'size'.
-  - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constBegin()
-    const': gives an iterator of C++,
-    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-  - Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constEnd() const':
-    gives an iterator of C++,
-    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-  - Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()': gives
-    an iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which
-    has no cute class: '__iter__' goes through the elements where the class
-    has 'at' and 'size'.
-  - Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()': gives an
-    iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which has
-    no cute class: '__iter__' goes through the elements where the class has
-    'at' and 'size'.
   - Qt's 'QtMetaContainerPrivate::Sequence::~Sequence()': the destructor:
     Python removes its C++ QtMetaContainerPrivate::Sequence by it, and has no
     other use for it.
@@ -108,10 +85,6 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   - A function giving a QtMetaContainerPrivate::Sequence back gives a copy
     the ritual made for Python, in a new cute
     QtMetaContainerPrivate::Sequence.
-  - Each name of Qt's QtMetaContainerPrivate::Sequence that has no cute
-    function yet, 'begin', 'constBegin', 'constEnd', 'end', 'mutableBegin',
-    'mutableEnd', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QtMetaContainerPrivate::Sequence, each a
@@ -156,6 +129,90 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def begin(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#begin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::begin() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence5beginEv',
+    )
+    return self._ownConstIterator(address)
+
+  def end(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#end
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::end() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence3endEv',
+    )
+    return self._ownConstIterator(address)
+
+  def constBegin(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constBegin()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#constBegin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::constBegin() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence10constBeginEv',
+    )
+    return self._ownConstIterator(address)
+
+  def constEnd(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constEnd()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#constEnd
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::constEnd() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence8constEndEv',
+    )
+    return self._ownConstIterator(address)
 
   @overload(int)
   def at(self, idx: int) -> QVariant:
@@ -243,6 +300,53 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _ownConstIterator(
+      address: int,
+  ) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Gives a new cute QtMetaContainerPrivate::SequentialConstIterator around
+    the copy a ritual of QtMetaContainerPrivate::Sequence made with 'new',
+    which Python owns and removes by the ritual of
+    QtMetaContainerPrivate::Sequence for it. Written by hand: what the
+    ritual made is Qt's 'QtMetaContainerPrivate::Sequence::ConstIterator',
+    a 'QTaggedIterator<SequentialConstIterator, void>' built on
+    QtMetaContainerPrivate::SequentialConstIterator and adding nothing to
+    it, so it is removed as what it is, not by the destructor ritual
+    QtMetaContainerPrivate::SequentialConstIterator names in
+    '__delete_ritual__'.
+    """
+    from . import QtMetaContainerPrivate
+    iterator = QtMetaContainerPrivate.SequentialConstIterator._cuteAnew(
+        address)
+    iterator.uglySide.setDeleteRitual(
+        'ritual_drop_QtMetaContainerPrivate_Sequence__QtMetaContainerPriv'
+        'ate_Sequence_ConstIterator')
+    return iterator
+
+  @staticmethod
+  def _ownIterator(
+      address: int,
+  ) -> QtMetaContainerPrivate.SequentialIterator:
+    """
+    Gives a new cute QtMetaContainerPrivate::SequentialIterator around the
+    copy a ritual of QtMetaContainerPrivate::Sequence made with 'new',
+    which Python owns and removes by the ritual of
+    QtMetaContainerPrivate::Sequence for it. Written by hand: what the
+    ritual made is Qt's 'QtMetaContainerPrivate::Sequence::Iterator', a
+    'QTaggedIterator<SequentialIterator, void>' built on
+    QtMetaContainerPrivate::SequentialIterator and adding nothing to it, so
+    it is removed as what it is, not by the destructor ritual
+    QtMetaContainerPrivate::SequentialIterator names in
+    '__delete_ritual__'.
+    """
+    from . import QtMetaContainerPrivate
+    iterator = QtMetaContainerPrivate.SequentialIterator._cuteAnew(address)
+    iterator.uglySide.setDeleteRitual(
+        'ritual_drop_QtMetaContainerPrivate_Sequence__QtMetaContainerPriv'
+        'ate_Sequence_Iterator')
+    return iterator
 
   def __copy__(self) -> Sequence:
     """
@@ -363,6 +467,46 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def mutableBegin(self) -> QtMetaContainerPrivate.SequentialIterator:
+    """
+    Calls Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#mutableBegin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialIterator
+      A new cute QtMetaContainerPrivate::SequentialIterator around the copy
+      Qt gave back. Python owns it.
+    """
+    #  Iterator QtMetaContainerPrivate::Sequence::mutableBegin()
+    address = self.uglySide.call(
+        'ritual_ZN22QtMetaContainerPrivate8Sequence12mutableBeginEv',
+    )
+    return self._ownIterator(address)
+
+  def mutableEnd(self) -> QtMetaContainerPrivate.SequentialIterator:
+    """
+    Calls Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#mutableEnd
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialIterator
+      A new cute QtMetaContainerPrivate::SequentialIterator around the copy
+      Qt gave back. Python owns it.
+    """
+    #  Iterator QtMetaContainerPrivate::Sequence::mutableEnd()
+    address = self.uglySide.call(
+        'ritual_ZN22QtMetaContainerPrivate8Sequence10mutableEndEv',
+    )
+    return self._ownIterator(address)
 
   @overload(QVariant)
   def append(self, value: QVariant) -> None:
@@ -488,104 +632,3 @@ class Sequence(CuteMixin, metaclass=MetaCute):
         'ionE',
         position.value,
     )
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin() const':
-    gives an iterator of C++,
-    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-    """
-    raise NotImplementedError(
-        "'QtMetaContainerPrivate.Sequence.begin' has no cute function yet. "
-        "Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin() "
-        "const': gives an iterator of C++, "
-        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constBegin()
-    const': gives an iterator of C++,
-    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-    """
-    raise NotImplementedError(
-        "'QtMetaContainerPrivate.Sequence.constBegin' has no cute function "
-        "yet. Qt's 'ConstIterator "
-        "QtMetaContainerPrivate::Sequence::constBegin() const': gives an "
-        "iterator of C++, "
-        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
-
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constEnd() const':
-    gives an iterator of C++,
-    'QtMetaContainerPrivate::Sequence::ConstIterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-    """
-    raise NotImplementedError(
-        "'QtMetaContainerPrivate.Sequence.constEnd' has no cute function "
-        "yet. Qt's 'ConstIterator "
-        "QtMetaContainerPrivate::Sequence::constEnd() const': gives an "
-        "iterator of C++, "
-        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end() const': gives
-    an iterator of C++, 'QtMetaContainerPrivate::Sequence::ConstIterator',
-    which has no cute class: '__iter__' goes through the elements where the
-    class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QtMetaContainerPrivate.Sequence.end' has no cute function yet. "
-        "Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end() "
-        "const': gives an iterator of C++, "
-        "'QtMetaContainerPrivate::Sequence::ConstIterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
-
-  @staticmethod
-  def mutableBegin(*__, **_) -> Never:
-    """
-    Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()': gives
-    an iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which
-    has no cute class: '__iter__' goes through the elements where the class
-    has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QtMetaContainerPrivate.Sequence.mutableBegin' has no cute "
-        "function yet. Qt's 'Iterator "
-        "QtMetaContainerPrivate::Sequence::mutableBegin()': gives an "
-        "iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', "
-        "which has no cute class: '__iter__' goes through the elements "
-        "where the class has 'at' and 'size'.")
-
-  @staticmethod
-  def mutableEnd(*__, **_) -> Never:
-    """
-    Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()': gives an
-    iterator of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which has
-    no cute class: '__iter__' goes through the elements where the class has
-    'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QtMetaContainerPrivate.Sequence.mutableEnd' has no cute function "
-        "yet. Qt's 'Iterator "
-        "QtMetaContainerPrivate::Sequence::mutableEnd()': gives an iterator "
-        "of C++, 'QtMetaContainerPrivate::Sequence::Iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")

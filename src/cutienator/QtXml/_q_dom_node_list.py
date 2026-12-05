@@ -4,7 +4,10 @@ QDomNodeList binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save '__iter__', '__reversed__',
+#  'begin', 'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin', 'crend',
+#  'end', 'rbegin', 'rend', written by hand on 2026-12-05 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -45,10 +48,11 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDomNodeList that has a ritual and that Python can
-  call so far, 9 names in all: 'item', 'at', 'length', 'count', 'size',
-  'isEmpty', '__eq__', '__ne__', 'noexceptLength'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QDomNodeList
-  that Python can read are attributes, 1 in all: 'impl'; see the section
+  call so far, 15 names in all: 'item', 'at', 'length', 'count', 'size',
+  'isEmpty', '__eq__', '__ne__', 'noexceptLength', 'begin', 'end',
+  'cbegin', 'cend', 'constBegin', 'constEnd'. It can be made from Python,
+  in 3 ways; see '__init__'. The data members of Qt's QDomNodeList that
+  Python can read are attributes, 1 in all: 'impl'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -58,40 +62,18 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDomNodeList::~QDomNodeList()': the destructor: Python removes its
     C++ QDomNodeList by it, and has no other use for it.
-  - Qt's 'const_iterator QDomNodeList::begin() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QDomNodeList::end() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QDomNodeList::cbegin() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QDomNodeList::cend() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
   - Qt's 'const_reverse_iterator QDomNodeList::rbegin() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QDomNodeList::rend() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QDomNodeList::crbegin() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QDomNodeList::crend() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_iterator QDomNodeList::constBegin() const': gives an iterator
-    of C++, 'QDomNodeList::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QDomNodeList::constEnd() const': gives an iterator
-    of C++, 'QDomNodeList::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
 
   What to expect
   --------------
@@ -105,10 +87,9 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDomNodeList back gives a copy the ritual made for
     Python, in a new cute QDomNodeList.
-  - Each name of Qt's QDomNodeList that has no cute function yet, 'begin',
-    'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin', 'crend', 'end',
-    'rbegin', 'rend', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Each name of Qt's QDomNodeList that has no cute function yet,
+    'crbegin', 'crend', 'rbegin', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QDomNodeList, each a class in here as in
@@ -662,6 +643,108 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
     #  int QDomNodeList::noexceptLength() const
     return self.uglySide.call('ritual_ZNK12QDomNodeList14noexceptLengthEv')
 
+  def begin(self) -> QDomNodeList.It:
+    """
+    Calls Qt's 'const_iterator QDomNodeList::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#begin
+
+    Returns
+    -------
+
+    QDomNodeList.It
+      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
+      it.
+    """
+    #  const_iterator QDomNodeList::begin() const
+    address = self.uglySide.call('ritual_ZNK12QDomNodeList5beginEv')
+    return QDomNodeList.It._cuteOwning(address)
+
+  def end(self) -> QDomNodeList.It:
+    """
+    Calls Qt's 'const_iterator QDomNodeList::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#end
+
+    Returns
+    -------
+
+    QDomNodeList.It
+      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
+      it.
+    """
+    #  const_iterator QDomNodeList::end() const
+    address = self.uglySide.call('ritual_ZNK12QDomNodeList3endEv')
+    return QDomNodeList.It._cuteOwning(address)
+
+  def cbegin(self) -> QDomNodeList.It:
+    """
+    Calls Qt's 'const_iterator QDomNodeList::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#cbegin
+
+    Returns
+    -------
+
+    QDomNodeList.It
+      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
+      it.
+    """
+    #  const_iterator QDomNodeList::cbegin() const
+    address = self.uglySide.call('ritual_ZNK12QDomNodeList6cbeginEv')
+    return QDomNodeList.It._cuteOwning(address)
+
+  def cend(self) -> QDomNodeList.It:
+    """
+    Calls Qt's 'const_iterator QDomNodeList::cend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#cend
+
+    Returns
+    -------
+
+    QDomNodeList.It
+      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
+      it.
+    """
+    #  const_iterator QDomNodeList::cend() const
+    address = self.uglySide.call('ritual_ZNK12QDomNodeList4cendEv')
+    return QDomNodeList.It._cuteOwning(address)
+
+  def constBegin(self) -> QDomNodeList.It:
+    """
+    Calls Qt's 'const_iterator QDomNodeList::constBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#constBegin
+
+    Returns
+    -------
+
+    QDomNodeList.It
+      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
+      it.
+    """
+    #  const_iterator QDomNodeList::constBegin() const
+    address = self.uglySide.call('ritual_ZNK12QDomNodeList10constBeginEv')
+    return QDomNodeList.It._cuteOwning(address)
+
+  def constEnd(self) -> QDomNodeList.It:
+    """
+    Calls Qt's 'const_iterator QDomNodeList::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodelist.html#constEnd
+
+    Returns
+    -------
+
+    QDomNodeList.It
+      A new cute QDomNodeList::It around the copy Qt gave back. Python owns
+      it.
+    """
+    #  const_iterator QDomNodeList::constEnd() const
+    address = self.uglySide.call('ritual_ZNK12QDomNodeList8constEndEv')
+    return QDomNodeList.It._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -702,10 +785,20 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   def __iter__(self) -> Iterator[QDomNode]:
     """
     Gives each element in turn, as 'at' gives it, from the first up to the
-    count 'size' gives. Qt goes through them by 'begin()' and 'end()', whose
-    iterators have no cute class: this stands in for them.
+    count 'size' gives. Qt goes through them by 'begin()' and 'end()'; their
+    cute 'QDomNodeList.It' has no Python name for Qt's '++' and '*', so this
+    stands in for them.
     """
     for index in range(self.size()):
+      yield self.at(index)
+
+  def __reversed__(self) -> Iterator[QDomNode]:
+    """
+    Gives each element in turn, as 'at' gives it, from the last down to the
+    first. Qt goes through them backwards by 'rbegin()' and 'rend()', whose
+    iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.size() - 1, -1, -1):
       yield self.at(index)
 
   @overload(THIS)
@@ -849,145 +942,53 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDomNodeList::begin() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDomNodeList.begin' has no cute function yet. Qt's "
-        "'const_iterator QDomNodeList::begin() const': gives an iterator of "
-        "C++, 'QDomNodeList::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDomNodeList::cbegin() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDomNodeList.cbegin' has no cute function yet. Qt's "
-        "'const_iterator QDomNodeList::cbegin() const': gives an iterator "
-        "of C++, 'QDomNodeList::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDomNodeList::cend() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDomNodeList.cend' has no cute function yet. Qt's 'const_iterator "
-        "QDomNodeList::cend() const': gives an iterator of C++, "
-        "'QDomNodeList::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDomNodeList::constBegin() const': gives an iterator
-    of C++, 'QDomNodeList::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDomNodeList.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QDomNodeList::constBegin() const': gives an "
-        "iterator of C++, 'QDomNodeList::const_iterator', which has no cute "
-        "class: '__iter__' goes through the elements where the class has "
-        "'at' and 'size'.")
-
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDomNodeList::constEnd() const': gives an iterator
-    of C++, 'QDomNodeList::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDomNodeList.constEnd' has no cute function yet. Qt's "
-        "'const_iterator QDomNodeList::constEnd() const': gives an iterator "
-        "of C++, 'QDomNodeList::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QDomNodeList::crbegin() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QDomNodeList.crbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QDomNodeList::crbegin() const': gives an "
         "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "no cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QDomNodeList::crend() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QDomNodeList.crend' has no cute function yet. Qt's "
         "'const_reverse_iterator QDomNodeList::crend() const': gives an "
         "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDomNodeList::end() const': gives an iterator of
-    C++, 'QDomNodeList::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDomNodeList.end' has no cute function yet. Qt's 'const_iterator "
-        "QDomNodeList::end() const': gives an iterator of C++, "
-        "'QDomNodeList::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
+        "no cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QDomNodeList::rbegin() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QDomNodeList.rbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QDomNodeList::rbegin() const': gives an "
         "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "no cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QDomNodeList::rend() const': gives an
     iterator of C++, 'QDomNodeList::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    cute class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QDomNodeList.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QDomNodeList::rend() const': gives an "
         "iterator of C++, 'QDomNodeList::const_reverse_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "no cute class: Python goes through it backwards with reversed(x).")

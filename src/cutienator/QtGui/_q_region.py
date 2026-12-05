@@ -4,7 +4,9 @@ QRegion binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qregion.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'crbegin', 'crend',
+#  'rbegin', 'rend', written by hand on 2026-12-05 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -73,17 +75,25 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   - Qt's 'QRegion &QRegion::operator=(QRegion &&other)': assignment: Python
     binds a name and has no operator for it.
   - Qt's 'const_reverse_iterator QRegion::rbegin() const': gives an iterator
-    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
   - Qt's 'const_reverse_iterator QRegion::crbegin() const': gives an iterator
-    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_reverse_iterator QRegion::rend() const': gives an iterator of
-    C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
+  - Qt's 'const_reverse_iterator QRegion::rend() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
   - Qt's 'const_reverse_iterator QRegion::crend() const': gives an iterator
-    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
   - Qt's 'void QRegion::setRects(QSpan<const QRect> r)': takes a type Python
     has no way to hand over yet.
   - Qt's 'QSpan<const QRect> QRegion::rects() const': gives a type Python has
@@ -1533,43 +1543,55 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QRegion::crbegin() const': gives an iterator
-    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
     """
     raise NotImplementedError(
         "'QRegion.crbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QRegion::crbegin() const': gives an "
-        "iterator of C++, 'QRegion::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "iterator of C++, 'QRegion::const_reverse_iterator', a "
+        "'std::reverse_iterator' over 'const QRect *', which has no cute "
+        "class. Python has no way yet to go through the rectangles "
+        "backwards: QRegion has no function giving one rectangle by its "
+        "place, and 'rects' has no cute function yet.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QRegion::crend() const': gives an iterator
-    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
     """
     raise NotImplementedError(
         "'QRegion.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QRegion::crend() const': gives an iterator "
-        "of C++, 'QRegion::const_reverse_iterator', which has no cute "
-        "class: '__iter__' goes through the elements where the class has "
-        "'at' and 'size'.")
+        "'const_reverse_iterator QRegion::crend() const': gives an "
+        "iterator of C++, 'QRegion::const_reverse_iterator', a "
+        "'std::reverse_iterator' over 'const QRect *', which has no cute "
+        "class. Python has no way yet to go through the rectangles "
+        "backwards: QRegion has no function giving one rectangle by its "
+        "place, and 'rects' has no cute function yet.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QRegion::rbegin() const': gives an iterator
-    of C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
     """
     raise NotImplementedError(
         "'QRegion.rbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QRegion::rbegin() const': gives an "
-        "iterator of C++, 'QRegion::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "iterator of C++, 'QRegion::const_reverse_iterator', a "
+        "'std::reverse_iterator' over 'const QRect *', which has no cute "
+        "class. Python has no way yet to go through the rectangles "
+        "backwards: QRegion has no function giving one rectangle by its "
+        "place, and 'rects' has no cute function yet.")
 
   @staticmethod
   def rects(*__, **_) -> Never:
@@ -1585,13 +1607,17 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QRegion::rend() const': gives an iterator of
-    C++, 'QRegion::const_reverse_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+    Qt's 'const_reverse_iterator QRegion::rend() const': gives an iterator
+    of C++, 'QRegion::const_reverse_iterator', a 'std::reverse_iterator'
+    over 'const QRect *', which has no cute class. Python has no way yet
+    to go through the rectangles backwards: QRegion has no function giving
+    one rectangle by its place, and 'rects' has no cute function yet.
     """
     raise NotImplementedError(
         "'QRegion.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QRegion::rend() const': gives an iterator "
-        "of C++, 'QRegion::const_reverse_iterator', which has no cute "
-        "class: '__iter__' goes through the elements where the class has "
-        "'at' and 'size'.")
+        "'const_reverse_iterator QRegion::rend() const': gives an "
+        "iterator of C++, 'QRegion::const_reverse_iterator', a "
+        "'std::reverse_iterator' over 'const QRect *', which has no cute "
+        "class. Python has no way yet to go through the rectangles "
+        "backwards: QRegion has no function giving one rectangle by its "
+        "place, and 'rects' has no cute function yet.")

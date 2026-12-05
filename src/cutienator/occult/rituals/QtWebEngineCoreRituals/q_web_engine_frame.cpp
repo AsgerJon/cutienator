@@ -322,15 +322,51 @@ void ritual_ZN15QWebEngineFrame10printToPdfEDn(QWebEngineFrame *self) {
 }
 #endif  // QT_DEPRECATED_SINCE(6, 12)
 
-//  Edited by hand on 2026-12-05: Qt WebEngine 6.12.0 has no
-//  printToPdfImpl; only a newer header declares it.
-#if QTWEBENGINECORE_VERSION > QT_VERSION_CHECK(6, 12, 0)
+//  Edited by hand on 2026-12-05, a second time: Qt WebEngine 6.12.0 has
+//  no printToPdfImpl. The first edit asked the version number of Qt
+//  WebEngine, which passed on the runners of the four horsemen while
+//  their header lacked the function. Now the compiler is asked whether
+//  the header has it.
+template <typename Frame, typename = void>
+struct CuteFrameHasSlotPrintToPdf : std::false_type {};
+
+template <typename Frame>
+struct CuteFrameHasSlotPrintToPdf<
+    Frame,
+    std::void_t<decltype(std::declval<Frame &>().printToPdfImpl(
+        std::declval<QtPrivate::QSlotObjectBase *>()))>>
+    : std::true_type {};
+
+//  Where the header has printToPdfImpl it is called. Where it has not,
+//  the frame takes ownership of the slot object and calls it once with
+//  the PDF as a QByteArray, as printToPdfImpl does; with no slot object
+//  an empty std::function asks for no result.
+template <typename Frame>
+void cuteFramePrintToPdfSlot(
+    Frame *self,
+    QtPrivate::QSlotObjectBase *callback) {
+  if constexpr (CuteFrameHasSlotPrintToPdf<Frame>::value) {
+    self->printToPdfImpl(callback);
+  } else {
+    if (!callback) {
+      self->printToPdf(std::function<void (const QByteArray &)>());
+      return;
+    }
+    QtPrivate::SlotObjSharedPtr shared(
+        QtPrivate::SlotObjUniquePtr{callback});
+    self->printToPdf(std::function<void (const QByteArray &)>(
+        [shared](const QByteArray &result) {
+          void *args[] = {nullptr, const_cast<QByteArray *>(&result)};
+          shared->call(nullptr, args);
+        }));
+  }
+}
+
 //  void QWebEngineFrame::printToPdfImpl(QtPrivate::QSlotObjectBase
 //      *callback)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN15QWebEngineFrame14printToPdfImplEPN9QtPrivate15QSlotObjectBaseE(
     QWebEngineFrame *self,
     QtPrivate::QSlotObjectBase *callback) {
-  self->printToPdfImpl(callback);
+  cuteFramePrintToPdfSlot(self, callback);
 }
-#endif  // QTWEBENGINECORE_VERSION > QT_VERSION_CHECK(6, 12, 0)

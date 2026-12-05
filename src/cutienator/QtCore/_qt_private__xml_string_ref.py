@@ -5,7 +5,9 @@ QtPrivate::XmlStringRef binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/6.12.0/QtCore/private/qxmlstream_p.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save '__iter__', '__reversed__', 'crbegin', 'crend', 'rbegin',
+#  'rend', written by hand on 2026-12-05 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QtPrivate::XmlStringRef to be private: it declares the class in a
 #  header it calls private. cutienator does not care. Qt hands objects of the
@@ -23,7 +25,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Iterator, Never, Optional
 
   from . import QString
 else:
@@ -66,23 +68,19 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rbegin() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rend() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crbegin() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
   - Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crend() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
   - Qt's 'bool operator==(QStringView lhs, const XmlStringRef &rhs)': takes
     in Python what 'bool operator==(const XmlStringRef &lhs, QStringView
     rhs)' takes.
@@ -465,6 +463,26 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> XmlStringRef:
     """As '__copy__': C++ copies a QtPrivate::XmlStringRef whole."""
     return XmlStringRef(self)
+
+  def __iter__(self) -> Iterator[str]:
+    """
+    Gives each character of the text in turn, as 'view' gives the text. The
+    class has no 'at', so the characters come from 'view', each as a str of
+    one character. Qt goes through them by 'begin()' and 'end()', which give
+    bare addresses: this stands in for them. A character Qt keeps as two
+    QChar (an emoji, say) comes as one str, so there can be fewer of them
+    than 'size' says.
+    """
+    yield from self.view()
+
+  def __reversed__(self) -> Iterator[str]:
+    """
+    Gives each character of the text in turn, as 'view' gives the text, from
+    the last down to the first. Qt goes through them backwards by 'rbegin()'
+    and 'rend()', whose iterators have no cute class: this stands in for
+    them.
+    """
+    yield from reversed(self.view())
 
   @overload(THIS)
   def __eq__(self, rhs: XmlStringRef) -> bool:
@@ -933,16 +951,14 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crbegin() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.crbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::crbegin() const': "
         "gives an iterator of C++, "
         "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def crend(*__, **_) -> Never:
@@ -950,16 +966,14 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::crend() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.crend' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::crend() const': "
         "gives an iterator of C++, "
         "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
@@ -967,16 +981,14 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rbegin() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.rbegin' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::rbegin() const': "
         "gives an iterator of C++, "
         "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "cute class: Python goes through it backwards with reversed(x).")
 
   @staticmethod
   def rend(*__, **_) -> Never:
@@ -984,13 +996,11 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     Qt's 'const_reverse_iterator QtPrivate::XmlStringRef::rend() const':
     gives an iterator of C++,
     'QtPrivate::XmlStringRef::const_reverse_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
+    class: Python goes through it backwards with reversed(x).
     """
     raise NotImplementedError(
         "'QtPrivate.XmlStringRef.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QtPrivate::XmlStringRef::rend() const': "
         "gives an iterator of C++, "
         "'QtPrivate::XmlStringRef::const_reverse_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
+        "cute class: Python goes through it backwards with reversed(x).")

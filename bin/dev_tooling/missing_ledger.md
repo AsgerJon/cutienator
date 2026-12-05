@@ -33,46 +33,58 @@ first, then, for a reason that only names a type, by the kind of that
 type. The detail of
 every stub (which class, which function, its reason) is in the `.tsv`.
 
-## The ledger (baseline 2026-12-02, after the class run of that day)
+## The ledger (2026-12-05, stubs_detail_20261205.tsv; baseline 2026-12-02)
 
-| #  | Missing                                                    | Public | Private | Total | State |
-|----|------------------------------------------------------------|-------:|--------:|------:|-------|
-| 1  | Leans on something Qt's library does not export and that  |     19 |   2,799 | 2,818 | open  |
-|    | has no code to copy                                        |        |         |       |       |
-| 2  | Qt's code does not compile copied out of its .cpp file     |     80 |   1,135 | 1,215 | open  |
-| 3  | Lists, maps, sets of kinds not made yet                    |    319 |     622 |   941 | open  |
-| 4  | Smart pointers (QSharedPointer, unique_ptr, ...Ptr)        |     84 |     531 |   615 | open  |
-| 5  | Not exported by Qt's library, and no code of it can be     |     66 |     527 |   593 | open  |
-|    | copied                                                     |        |         |       |       |
-| 6  | Template functions: a pattern, no single function          |    221 |     295 |   516 | open  |
-| 7  | Other classes with no cute class yet                       |     70 |     263 |   333 | open  |
-| 8  | Other templates with no cute class (QMatrix3x3, ...)       |     13 |     248 |   261 | open  |
-| 9  | Abstract classes whose abstract methods cannot all be      |    100 |     123 |   223 | open  |
-|    | handed over: no constructor                                |        |         |       |       |
-| 10 | The compiler refuses the ritual as written                 |     36 |     177 |   213 | open  |
-| 11 | Enums with no class to name them, or of a class the        |     61 |     145 |   206 | open  |
-|    | generator fails to name                                    |        |         |       |       |
-| 12 | C++ iterators                                              |    150 |      48 |   198 | open  |
-| 13 | QQmlListProperty                                           |     16 |     161 |   177 | open  |
-| 14 | QBindable (bindable properties)                            |     91 |      78 |   169 | done  |
-| 15 | Standard-library types (std::string, vector, optional)     |     38 |      93 |   131 | open  |
-| 16 | Methods Qt calls that Python cannot take over: cause not   |     27 |      54 |    81 | open  |
-|    | recorded                                                   |        |         |       |       |
-| 17 | Callbacks (std::function, function types)                  |     47 |      27 |    74 | open  |
-| 18 | Pairs and tuples                                           |     27 |      43 |    70 | open  |
-| 19 | Raw memory (void *, char *, uchar *)                       |     33 |      30 |    63 | open  |
-| 20 | A number by reference or pointer (int &, qreal *)          |     31 |      25 |    56 | open  |
-| 21 | QSpan (a view of memory)                                   |     19 |      36 |    55 | open  |
-| 22 | Vulkan handles and lists                                   |     45 |       8 |    53 | open  |
-| 23 | Pointers to pointers, references to pointers               |     15 |      29 |    44 | open  |
-| 24 | Values moved in (&&)                                       |      2 |      34 |    36 | open  |
-| 25 | Native handles of the system (EGL, GLX, Wayland, X11,      |     20 |      10 |    30 | open  |
-|    | Windows, macOS, Android)                                   |        |         |       |       |
-| 26 | Whole classes with no cute class (stand-ins, in classes)   |      6 |      19 |    25 | open  |
-| 27 | Single odd cases                                           |      8 |       9 |    17 | open  |
-| 28 | Futures (QFuture, QPromise)                                |      4 |      12 |    16 | open  |
-| 29 | QDBusReply<T>                                              |     10 |       2 |    12 | open  |
-|    | Total                                                      |  1,658 |   7,583 | 9,241 |       |
+| #  | Missing                                            | Public | Private | Total | Public 12-02 | Total 12-02 | State |
+|----|----------------------------------------------------|-------:|--------:|------:|-------------:|------------:|-------|
+| 1  | Leans on something Qt's library does not export    |     19 |   2,798 | 2,817 |           19 |       2,818 | open  |
+|    | and that has no code to copy                       |        |         |       |              |             |       |
+| 2  | Qt's code does not compile copied out of its .cpp  |     80 |   1,141 | 1,221 |           80 |       1,215 | open  |
+|    | file                                               |        |         |       |              |             |       |
+| 3  | Lists, maps, sets of types not made yet            |     92 |     284 |   376 |          319 |         941 | part  |
+| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     83 |     529 |   612 |           84 |         615 | open  |
+|    | ...Ptr)                                            |        |         |       |              |             |       |
+| 5  | Not exported by Qt's library, and no code of it    |     66 |     524 |   590 |           66 |         593 | open  |
+|    | can be copied                                      |        |         |       |              |             |       |
+| 6  | Template functions: a pattern, no single function  |    218 |     294 |   512 |          221 |         516 | open  |
+| 7  | Other classes with no cute class yet               |     72 |     243 |   315 |           70 |         333 | open  |
+| 8  | Other templates with no cute class (QMatrix3x3,    |     11 |     248 |   259 |           13 |         261 | open  |
+|    | ...)                                               |        |         |       |              |             |       |
+| 9  | Abstract classes whose abstract methods cannot all |     67 |      78 |   145 |          100 |         223 | open  |
+|    | be handed over: no constructor                     |        |         |       |              |             |       |
+| 10 | The compiler refuses the ritual as written         |     36 |     177 |   213 |           36 |         213 | open  |
+| 11 | Enums with no class to name them, or of a class    |     25 |      42 |    67 |           61 |         206 | part  |
+|    | the generator fails to name                        |        |         |       |              |             |       |
+| 12 | C++ iterators (stubs that stay say Python's way;   |     74 |      46 |   120 |          150 |         198 | part  |
+|    | 25 of them sort as unsorted)                       |        |         |       |              |             |       |
+| 13 | QQmlListProperty                                   |     16 |     161 |   177 |           16 |         177 | open  |
+| 14 | QBindable (bindable properties)                    |      0 |       0 |     0 |           91 |         169 | done  |
+| 15 | Standard-library types (std::string, vector,       |     35 |      89 |   124 |           38 |         131 | open  |
+|    | optional)                                          |        |         |       |              |             |       |
+| 16 | Methods Qt calls that Python cannot take over:     |     27 |      45 |    72 |           27 |          81 | open  |
+|    | cause not recorded                                 |        |         |       |              |             |       |
+| 17 | Callbacks (std::function, function types)          |     44 |      24 |    68 |           47 |          74 | open  |
+| 18 | Pairs and tuples                                   |     27 |      43 |    70 |           27 |          70 | open  |
+| 19 | Raw memory (void *, char *, uchar *)               |     33 |      30 |    63 |           33 |          63 | open  |
+| 20 | A number by reference or pointer (int &, qreal *)  |     31 |      25 |    56 |           31 |          56 | open  |
+| 21 | QSpan (a view of memory)                           |     19 |      36 |    55 |           19 |          55 | open  |
+| 22 | Vulkan handles and lists                           |     45 |       8 |    53 |           45 |          53 | open  |
+| 23 | Pointers to pointers, references to pointers       |     15 |      29 |    44 |           15 |          44 | open  |
+| 24 | Values moved in (&&)                               |     23 |      60 |    83 |            2 |          36 | open  |
+| 25 | Native handles of the system (EGL, GLX, Wayland,   |     21 |      10 |    31 |           20 |          30 | open  |
+|    | X11, Windows, macOS, Android)                      |        |         |       |              |             |       |
+| 26 | Whole classes with no cute class (stand-ins, in    |      6 |      19 |    25 |            6 |          25 | open  |
+|    | classes)                                           |        |         |       |              |             |       |
+| 27 | Single odd cases                                   |      7 |       8 |    15 |            8 |          17 | open  |
+| 28 | Futures (QFuture, QPromise)                        |      3 |      13 |    16 |            4 |          16 | open  |
+| 29 | QDBusReply<T>                                      |      0 |       2 |     2 |           10 |          12 | done  |
+|    | Total                                              |  1,191 |   7,007 | 8,198 |        1,658 |       9,241 |       |
+
+Row 14 (QBindable) is done by hand; its count above is what the
+sorter still finds by its words (none). Row 24 grew from 36 to 83
+since 2026-12-02; why is not looked at yet. Row 12: 49 public sort
+as iterators and 25 more (reverse iterators and key-value ranges
+whose stubs now give Python's way) sort as unsorted.
 
 ## Left out on the four systems (scrolls, 2026-12-03)
 
@@ -232,7 +244,36 @@ here and the gcloud step run again from where it failed.
 
 ## Triage
 
-(empty: step 1 starts here)
+- Gap category 12, C++ iterators (his pick 2026-12-05; 194 items in
+  stubs_detail_20261204c.tsv, 150 public, 21 public classes). Real
+  causes, in three groups:
+  (a) about 85: the iterator HAS a cute class already, with rituals
+      built on all four systems (QCborMap.Iterator and .ConstIterator,
+      QCborArray's, QAssociativeConstIterator, QSequentialIterator,
+      QtMetaContainerPrivate's, QDirListing.const_iterator,
+      QDomNodeList.It, ...), and the functions giving it have rituals
+      too (QCborMap begin/end/find/insert/erase). The stub comes from
+      FunctionPlan: it looks up the second name the class gives the
+      iterator ('QCborMap::iterator' is 'typedef Iterator iterator',
+      'QAssociativeIterable::const_iterator' a 'using') without
+      following it to the class, and then refuses everything named
+      '...iterator' (_findHeldReason). So QCborMap.insert(key, value)
+      is a stub only because it gives back an iterator. Fix: HAND (about
+      12 class files) or CLASSGENERATOR (FunctionPlan follows the name
+      through RitualGenerator._followAliases first); a sample run on
+      gcheap shows the exact count.
+  (b) about 60: rbegin/rend/crbegin/crend and the iterators of text
+      and bytes: 'std::reverse_iterator<...>' or a plain pointer
+      ('QString::iterator' is 'QChar *'). No C++ class to give a cute
+      class. DECISION: give each class '__reversed__' (and '__iter__'
+      where missing) and keep the functions as stubs saying so, or make
+      cute classes of std::reverse_iterator specializations.
+  (c) 16: key_value_iterator and asKeyValueRange (QKeyValueIterator<>,
+      QtPrivate::QKeyValueRange<>, class templates): same DECISION as
+      (b), the Python way being pairs of key and value.
+  (d) about 30, private (QV4, QmlIR::PoolList, std::vector and
+      QMultiHash iterators of private classes, sortedInsertionIterator):
+      NONE for now.
 
 ## Cycles
 
@@ -306,6 +347,32 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-05, gap category 12 (C++ iterators), by hand (his pick; his
+  decision: Python's way where C++ has no class). A workflow, one fixer
+  and one skeptical verifier per class file, none refuted; 21 class
+  files edited, each in by_hand.txt. Made real (group a of the
+  Triage): begin/end/find/insert/erase and their const forms of
+  QCborMap, QCborArray, QAssociativeIterable, QSequentialIterable,
+  QtMetaContainerPrivate::Association and ::Sequence, QDirListing,
+  QVersionNumber, QDomNodeList, each giving the cute iterator class
+  that was there already (QDirListing.const_iterator given its
+  destructor ritual as '__delete_ritual__'). Added '__reversed__' to
+  QByteArray, QByteArrayView, QString, QStringView, QLatin1String,
+  QStringRef, QVersionNumber, QDomNodeList, XmlStringRef; '__iter__'
+  to QVersionNumber, XmlStringRef, and (keys, as CuteMap) QCborMap and
+  QJsonObject. rbegin and the like stay stubs saying Python's way. No
+  dunder where the class has no function giving one element by its
+  place: QRegion, QAnimationClipData, QChannel, QChannelComponent (they
+  need a ritual for that; their stubs say so). QAssociativeIterator::
+  value gives QVariantRef<>, not an iterator: misfiled, left. Checked
+  here on one core: QCborMap insert, find, a walk from begin() to end()
+  with erase, QVersionNumber list and reversed. Count
+  (stubs_detail_20261205.tsv): 8,198 items, 1,191 public (was 8,280 /
+  1,273); the iterators 150 -> 74 public (49 sort as iterators, 25
+  stubs giving Python's way sort as unsorted). Seen on the way, not
+  fixed: QLatin1String('delta') made from Python text holds garbage
+  (toString() gives other bytes), a fault of the text handed over.
 
 - 2026-12-05, scrolls of the four horsemen of 9219a7960 (20261205-0741):
   all green, every target file built (Linux 147, macOS, Intel Mac and

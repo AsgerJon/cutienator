@@ -160,6 +160,35 @@ jobs:
         run: |
           qmake6 -query QT_VERSION | tr -d '\r' | grep -Fx '6.12.0'
           clang++ --version
+      # What Qt WebEngine here declares of the two functions newer
+      # headers have and 6.12.0 has not, which two ritual files ask the
+      # compiler about since 2026-12-05 (QWebEngineFrame::printToPdfImpl,
+      # QQuickWebEngineView::runJavaScript taking a slot object): the
+      # version numbers its headers give, and each line of the headers
+      # naming either function. It goes to 'horsemen/webengine.txt' in
+      # the scrolls and to the log, and never fails the run.
+      - name: Say what Qt WebEngine here declares
+        shell: bash
+        run: |
+          mkdir -p horsemen
+          prefix=$(qmake6 -query QT_INSTALL_PREFIX | tr -d '\r')
+          if command -v cygpath > /dev/null; then
+            prefix=$(cygpath -u "$prefix")
+          fi
+          {
+            echo "Qt here: $prefix"
+            for header in qtwebenginecoreversion.h qtwebenginequickversion.h \
+                qwebengineframe.h qquickwebengineview_p.h; do
+              found=$(find "$prefix" -name "$header" 2> /dev/null)
+              [ -n "$found" ] || echo "== $header: not in this Qt"
+              for path in $found; do
+                echo "== $path"
+                grep -nE 'define QTWEBENGINE[A-Z]*_VERSION(_STR)? |printToPdfImpl|runJavaScript' \
+                  "$path" || echo "   (names none of them)"
+              done
+            done
+          } > horsemen/webengine.txt 2>&1 || true
+          cat horsemen/webengine.txt
       # The target files of the parts that changed, and no other: those
       # whose ritual files were mended by hand on 2026-12-05 (Qt3D's
       # animation and render, ActiveQt's server on Windows, Bluetooth,

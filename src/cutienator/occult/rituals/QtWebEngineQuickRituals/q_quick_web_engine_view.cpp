@@ -38,6 +38,8 @@
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 #include <functional>
+#include <type_traits>
+#include <utility>
 
 //  Only a class built on QQuickWebEngineView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -2050,6 +2052,51 @@ void ritual_own_ZN19QQuickWebEngineView9dropEventEP10QDropEvent(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
+//  Edited by hand on 2026-12-05, a second time: Qt 6.12.0 has no
+//  runJavaScript taking a slot object. The first edit asked the version
+//  number of QtWebEngineQuick, which passed on the runners of the four
+//  horsemen while their header lacked the function. Now the compiler is
+//  asked whether the header has it (a deleted overload counts as none).
+template <typename View, typename = void>
+struct CuteViewHasSlotRunJavaScript : std::false_type {};
+
+template <typename View>
+struct CuteViewHasSlotRunJavaScript<
+    View,
+    std::void_t<decltype(std::declval<View &>().runJavaScript(
+        std::declval<const QString &>(),
+        std::declval<QtPrivate::QSlotObjectBase *>()))>>
+    : std::true_type {};
+
+//  Where the header has it, it is called. Where it has not, the view
+//  takes ownership of the slot object and calls it once with the result
+//  as a QVariant, as the newer function does; with no slot object no
+//  result is asked for.
+template <typename View>
+void cuteViewRunJavaScriptSlot(
+    View *self,
+    const QString &script,
+    QtPrivate::QSlotObjectBase *resultCallback) {
+  if constexpr (CuteViewHasSlotRunJavaScript<View>::value) {
+    self->runJavaScript(script, resultCallback);
+  } else {
+    if (!resultCallback) {
+      self->runJavaScript(
+          script, std::function<void(const QVariant &)>());
+      return;
+    }
+    QtPrivate::SlotObjSharedPtr callback(
+        QtPrivate::SlotObjUniquePtr{resultCallback});
+    self->runJavaScript(
+        script,
+        std::function<void(const QVariant &)>(
+            [callback](const QVariant &result) {
+              void *args[] = {nullptr, const_cast<QVariant *>(&result)};
+              callback->call(nullptr, args);
+            }));
+  }
+}
+
 //  void QQuickWebEngineView::runJavaScript(const QString &script,
 //      QtPrivate::QSlotObjectBase *resultCallback)
 extern "C" Q_DECL_EXPORT
@@ -2057,25 +2104,5 @@ void ritual_ZN19QQuickWebEngineView13runJavaScriptERK7QStringPN9QtPrivate15QSlot
     QQuickWebEngineView *self,
     const QString *script,
     QtPrivate::QSlotObjectBase *resultCallback) {
-#if QTWEBENGINEQUICK_VERSION >= QT_VERSION_CHECK(6, 140, 0)
-  self->runJavaScript(*script, resultCallback);
-#else
-  //  Qt 6.12.0 has no such function. As QtWebEngine 6.140 does, the
-  //  view takes ownership of the slot object and calls it once with the
-  //  result as a QVariant; with no slot object no result is asked for.
-  if (!resultCallback) {
-    self->runJavaScript(
-        *script, std::function<void(const QVariant &)>());
-    return;
-  }
-  QtPrivate::SlotObjSharedPtr callback(
-      QtPrivate::SlotObjUniquePtr{resultCallback});
-  self->runJavaScript(
-      *script,
-      std::function<void(const QVariant &)>(
-          [callback](const QVariant &result) {
-            void *args[] = {nullptr, const_cast<QVariant *>(&result)};
-            callback->call(nullptr, args);
-          }));
-#endif
+  cuteViewRunJavaScriptSlot(self, *script, resultCallback);
 }

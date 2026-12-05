@@ -4,7 +4,10 @@ QVersionNumber binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qversionnumber.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qversionnumber.h, Qt 6.12.0. Changes made here are lost, save
+#  'begin', 'end', 'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin',
+#  'crend', 'rbegin', 'rend', '__iter__', '__reversed__', written by hand
+#  on 2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -20,7 +23,7 @@ from ..occult import Rituals
 from . import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,9 +43,10 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVersionNumber that has a ritual and that Python can
-  call so far, 20 names in all: 'isNull', 'isNormalized', 'majorVersion',
+  call so far, 26 names in all: 'isNull', 'isNormalized', 'majorVersion',
   'minorVersion', 'microVersion', 'normalized', 'segments', 'segmentAt',
-  'segmentCount', 'isPrefixOf', 'compare', 'commonPrefix', 'toString',
+  'segmentCount', 'begin', 'end', 'cbegin', 'cend', 'constBegin',
+  'constEnd', 'isPrefixOf', 'compare', 'commonPrefix', 'toString',
   'fromString', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'.
   It can be made from Python, in 5 ways; see '__init__'.
 
@@ -53,41 +57,22 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QVersionNumber::QVersionNumber(QSpan<const int> args)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'const_iterator QVersionNumber::begin() const': gives an iterator of
-    C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QVersionNumber::end() const': gives an iterator of
-    C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QVersionNumber::cbegin() const': gives an iterator
-    of C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QVersionNumber::cend() const': gives an iterator of
-    C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_reverse_iterator QVersionNumber::rbegin() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_reverse_iterator QVersionNumber::rend() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_reverse_iterator QVersionNumber::crbegin() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_reverse_iterator QVersionNumber::crend() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_iterator QVersionNumber::constBegin() const': gives an
-    iterator of C++, 'QVersionNumber::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-  - Qt's 'const_iterator QVersionNumber::constEnd() const': gives an iterator
-    of C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_reverse_iterator QVersionNumber::rbegin() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
+  - Qt's 'const_reverse_iterator QVersionNumber::rend() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
+  - Qt's 'const_reverse_iterator QVersionNumber::crbegin() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
+  - Qt's 'const_reverse_iterator QVersionNumber::crend() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
   - Qt's 'QDataStream &operator>>(QDataStream &in, QVersionNumber &version)':
     an operator between other classes, written inside this one.
   - Qt's 'QVersionNumber::~QVersionNumber()': the destructor: Python removes
@@ -110,10 +95,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QVersionNumber back gives a copy the ritual made for
     Python, in a new cute QVersionNumber.
-  - Each name of Qt's QVersionNumber that has no cute function yet, 'begin',
-    'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin', 'crend', 'end',
-    'rbegin', 'rend', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Each name of Qt's QVersionNumber that has no cute function yet,
+    'crbegin', 'crend', 'rbegin', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QVersionNumber, each a class in here as in
@@ -1501,6 +1485,108 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  qsizetype QVersionNumber::segmentCount() const
     return self.uglySide.call('ritual_ZNK14QVersionNumber12segmentCountEv')
 
+  def begin(self) -> It:
+    """
+    Calls Qt's 'const_iterator QVersionNumber::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#begin
+
+    Returns
+    -------
+
+    It
+      A new cute QVersionNumber::It around the copy Qt gave back. Python
+      owns it.
+    """
+    #  const_iterator QVersionNumber::begin() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber5beginEv')
+    return QVersionNumber.It._cuteOwning(address)
+
+  def end(self) -> It:
+    """
+    Calls Qt's 'const_iterator QVersionNumber::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#end
+
+    Returns
+    -------
+
+    It
+      A new cute QVersionNumber::It around the copy Qt gave back. Python
+      owns it.
+    """
+    #  const_iterator QVersionNumber::end() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber3endEv')
+    return QVersionNumber.It._cuteOwning(address)
+
+  def cbegin(self) -> It:
+    """
+    Calls Qt's 'const_iterator QVersionNumber::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#cbegin
+
+    Returns
+    -------
+
+    It
+      A new cute QVersionNumber::It around the copy Qt gave back. Python
+      owns it.
+    """
+    #  const_iterator QVersionNumber::cbegin() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber6cbeginEv')
+    return QVersionNumber.It._cuteOwning(address)
+
+  def cend(self) -> It:
+    """
+    Calls Qt's 'const_iterator QVersionNumber::cend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#cend
+
+    Returns
+    -------
+
+    It
+      A new cute QVersionNumber::It around the copy Qt gave back. Python
+      owns it.
+    """
+    #  const_iterator QVersionNumber::cend() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber4cendEv')
+    return QVersionNumber.It._cuteOwning(address)
+
+  def constBegin(self) -> It:
+    """
+    Calls Qt's 'const_iterator QVersionNumber::constBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#constBegin
+
+    Returns
+    -------
+
+    It
+      A new cute QVersionNumber::It around the copy Qt gave back. Python
+      owns it.
+    """
+    #  const_iterator QVersionNumber::constBegin() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber10constBeginEv')
+    return QVersionNumber.It._cuteOwning(address)
+
+  def constEnd(self) -> It:
+    """
+    Calls Qt's 'const_iterator QVersionNumber::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#constEnd
+
+    Returns
+    -------
+
+    It
+      A new cute QVersionNumber::It around the copy Qt gave back. Python
+      owns it.
+    """
+    #  const_iterator QVersionNumber::constEnd() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber8constEndEv')
+    return QVersionNumber.It._cuteOwning(address)
+
   @overload(THIS)
   def isPrefixOf(self, other: QVersionNumber) -> bool:
     """
@@ -1559,6 +1645,24 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QVersionNumber:
     """As '__copy__': C++ copies a QVersionNumber whole."""
     return QVersionNumber(self)
+
+  def __iter__(self) -> Iterator[int]:
+    """
+    Gives each segment in turn, as 'segmentAt' gives it, from the first up
+    to the count 'segmentCount' gives. Qt goes through them by 'begin()' and
+    'end()': this does the same in Python.
+    """
+    for index in range(self.segmentCount()):
+      yield self.segmentAt(index)
+
+  def __reversed__(self) -> Iterator[int]:
+    """
+    Gives each segment in turn, as 'segmentAt' gives it, from the last down
+    to the first. Qt goes through them backwards by 'rbegin()' and 'rend()',
+    whose iterators have no cute class: this stands in for them.
+    """
+    for index in range(self.segmentCount() - 1, -1, -1):
+      yield self.segmentAt(index)
 
   @overload(THIS)
   def __eq__(self, rhs: QVersionNumber) -> bool:
@@ -1864,149 +1968,64 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QVersionNumber::begin() const': gives an iterator of
-    C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.begin' has no cute function yet. Qt's "
-        "'const_iterator QVersionNumber::begin() const': gives an iterator "
-        "of C++, 'QVersionNumber::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QVersionNumber::cbegin() const': gives an iterator
-    of C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.cbegin' has no cute function yet. Qt's "
-        "'const_iterator QVersionNumber::cbegin() const': gives an iterator "
-        "of C++, 'QVersionNumber::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QVersionNumber::cend() const': gives an iterator of
-    C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.cend' has no cute function yet. Qt's "
-        "'const_iterator QVersionNumber::cend() const': gives an iterator "
-        "of C++, 'QVersionNumber::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QVersionNumber::constBegin() const': gives an
-    iterator of C++, 'QVersionNumber::const_iterator', which has no cute
-    class: '__iter__' goes through the elements where the class has 'at' and
-    'size'.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QVersionNumber::constBegin() const': gives an "
-        "iterator of C++, 'QVersionNumber::const_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
-
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QVersionNumber::constEnd() const': gives an iterator
-    of C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.constEnd' has no cute function yet. Qt's "
-        "'const_iterator QVersionNumber::constEnd() const': gives an "
-        "iterator of C++, 'QVersionNumber::const_iterator', which has no "
-        "cute class: '__iter__' goes through the elements where the class "
-        "has 'at' and 'size'.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QVersionNumber::crbegin() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    Qt's 'const_reverse_iterator QVersionNumber::crbegin() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
     """
     raise NotImplementedError(
-        "'QVersionNumber.crbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QVersionNumber::crbegin() const': gives an "
-        "iterator of C++, 'QVersionNumber::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "'QVersionNumber.crbegin' has no cute function. Qt's "
+        "'const_reverse_iterator QVersionNumber::crbegin() const': "
+        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
+        "'std::reverse_iterator', which has no cute class: Python "
+        "goes through it backwards with reversed(x).")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QVersionNumber::crend() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    Qt's 'const_reverse_iterator QVersionNumber::crend() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
     """
     raise NotImplementedError(
-        "'QVersionNumber.crend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QVersionNumber::crend() const': gives an "
-        "iterator of C++, 'QVersionNumber::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QVersionNumber::end() const': gives an iterator of
-    C++, 'QVersionNumber::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.end' has no cute function yet. Qt's "
-        "'const_iterator QVersionNumber::end() const': gives an iterator of "
-        "C++, 'QVersionNumber::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
+        "'QVersionNumber.crend' has no cute function. Qt's "
+        "'const_reverse_iterator QVersionNumber::crend() const': "
+        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
+        "'std::reverse_iterator', which has no cute class: Python "
+        "goes through it backwards with reversed(x).")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QVersionNumber::rbegin() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    Qt's 'const_reverse_iterator QVersionNumber::rbegin() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
     """
     raise NotImplementedError(
-        "'QVersionNumber.rbegin' has no cute function yet. Qt's "
-        "'const_reverse_iterator QVersionNumber::rbegin() const': gives an "
-        "iterator of C++, 'QVersionNumber::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "'QVersionNumber.rbegin' has no cute function. Qt's "
+        "'const_reverse_iterator QVersionNumber::rbegin() const': "
+        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
+        "'std::reverse_iterator', which has no cute class: Python "
+        "goes through it backwards with reversed(x).")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
-    Qt's 'const_reverse_iterator QVersionNumber::rend() const': gives an
-    iterator of C++, 'QVersionNumber::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    Qt's 'const_reverse_iterator QVersionNumber::rend() const': gives
+    'QVersionNumber::const_reverse_iterator', a C++
+    'std::reverse_iterator', which has no cute class: Python goes
+    through it backwards with reversed(x).
     """
     raise NotImplementedError(
-        "'QVersionNumber.rend' has no cute function yet. Qt's "
-        "'const_reverse_iterator QVersionNumber::rend() const': gives an "
-        "iterator of C++, 'QVersionNumber::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "'QVersionNumber.rend' has no cute function. Qt's "
+        "'const_reverse_iterator QVersionNumber::rend() const': "
+        "gives 'QVersionNumber::const_reverse_iterator', a C++ "
+        "'std::reverse_iterator', which has no cute class: Python "
+        "goes through it backwards with reversed(x).")
 
 
 #  Qt's 'QList<QVersionNumber>': the list of QVersionNumber, which

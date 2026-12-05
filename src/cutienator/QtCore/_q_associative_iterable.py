@@ -4,7 +4,11 @@ QAssociativeIterable binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qassociativeiterable.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qassociativeiterable.h, Qt 6.12.0. Changes made here are lost,
+#  save 'begin', 'constBegin', 'constEnd', 'constFind', 'end', 'find',
+#  'mutableBegin', 'mutableEnd', 'mutableFind', '_ownConstIterator',
+#  '_ownIterator', written by hand on 2026-12-05 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,8 +19,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
+  from . import QAssociativeConstIterator, QAssociativeIterator
   from . import QMetaAssociation, QMetaType, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -36,9 +39,11 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAssociativeIterable that has a ritual and that
-  Python can call so far, 6 names in all: 'containsKey', 'insertKey',
-  'removeKey', 'value', 'setValue', 'canRandomAccessIterate'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 15 names in all: 'begin', 'end', 'constBegin',
+  'constEnd', 'mutableBegin', 'mutableEnd', 'find', 'constFind',
+  'mutableFind', 'containsKey', 'insertKey', 'removeKey', 'value',
+  'setValue', 'canRandomAccessIterate'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,40 +59,6 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   - Qt's 'QAssociativeIterable
     &QAssociativeIterable::operator=(QIterable<QMetaAssociation> &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'const_iterator QAssociativeIterable::begin() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_iterator QAssociativeIterable::end() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_iterator QAssociativeIterable::constBegin() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'const_iterator QAssociativeIterable::constEnd() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'iterator QAssociativeIterable::mutableBegin()': gives an iterator
-    of C++, 'QAssociativeIterable::iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'iterator QAssociativeIterable::mutableEnd()': gives an iterator of
-    C++, 'QAssociativeIterable::iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QAssociativeIterable::find(const QVariant &key)
-    const': gives an iterator of C++, 'QAssociativeIterable::const_iterator',
-    which has no cute class: '__iter__' goes through the elements where the
-    class has 'at' and 'size'.
-  - Qt's 'const_iterator QAssociativeIterable::constFind(const QVariant &key)
-    const': gives an iterator of C++, 'QAssociativeIterable::const_iterator',
-    which has no cute class: '__iter__' goes through the elements where the
-    class has 'at' and 'size'.
-  - Qt's 'iterator QAssociativeIterable::mutableFind(const QVariant &key)':
-    gives an iterator of C++, 'QAssociativeIterable::iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
 
   What has no ritual
   ------------------
@@ -105,10 +76,6 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAssociativeIterable.
-  - Each name of Qt's QAssociativeIterable that has no cute function yet,
-    'begin', 'constBegin', 'constEnd', 'constFind', 'end', 'find',
-    'mutableBegin', 'mutableEnd', 'mutableFind', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +101,139 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def begin(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#begin
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::begin() const
+    address = self.uglySide.call('ritual_ZNK20QAssociativeIterable5beginEv')
+    return self._ownConstIterator(address)
+
+  def end(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#end
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::end() const
+    address = self.uglySide.call('ritual_ZNK20QAssociativeIterable3endEv')
+    return self._ownConstIterator(address)
+
+  def constBegin(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::constBegin() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#constBegin
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::constBegin() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable10constBeginEv',
+    )
+    return self._ownConstIterator(address)
+
+  def constEnd(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#constEnd
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::constEnd() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable8constEndEv',
+    )
+    return self._ownConstIterator(address)
+
+  @overload(QVariant)
+  def find(self, key: QVariant) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::find(const QVariant
+    &key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#find
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::find(const QVariant &key) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable4findERK8QVariant',
+        self._valueOf(key),
+    )
+    return self._ownConstIterator(address)
+
+  @overload(QVariant)
+  def constFind(self, key: QVariant) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::constFind(const
+    QVariant &key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#constFind
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::constFind(const QVariant &key)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable9constFindERK8QVariant',
+        self._valueOf(key),
+    )
+    return self._ownConstIterator(address)
 
   @overload(QVariant)
   def value(self, key: QVariant) -> QVariant:
@@ -213,6 +313,37 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _ownConstIterator(address: int) -> QAssociativeConstIterator:
+    """
+    Gives a new cute QAssociativeConstIterator around the copy a ritual of
+    QAssociativeIterable made with 'new', which Python owns and removes by
+    the ritual of QAssociativeIterable for it. Written by hand:
+    QAssociativeConstIterator names no '__delete_ritual__', so its
+    '_cuteOwning' refuses to own one.
+    """
+    from . import QAssociativeConstIterator
+    iterator = QAssociativeConstIterator._cuteAnew(address)
+    iterator.uglySide.setDeleteRitual(
+        'ritual_drop_QAssociativeIterable__QAssociativeIterable'
+        '_const_iterator')
+    return iterator
+
+  @staticmethod
+  def _ownIterator(address: int) -> QAssociativeIterator:
+    """
+    Gives a new cute QAssociativeIterator around the copy a ritual of
+    QAssociativeIterable made with 'new', which Python owns and removes by
+    the ritual of QAssociativeIterable for it. Written by hand:
+    QAssociativeIterator names no '__delete_ritual__', so its '_cuteOwning'
+    refuses to own one.
+    """
+    from . import QAssociativeIterator
+    iterator = QAssociativeIterator._cuteAnew(address)
+    iterator.uglySide.setDeleteRitual(
+        'ritual_drop_QAssociativeIterable__QAssociativeIterable_iterator')
+    return iterator
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +428,76 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def mutableBegin(self) -> QAssociativeIterator:
+    """
+    Calls Qt's 'iterator QAssociativeIterable::mutableBegin()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableBegin
+
+    Returns
+    -------
+
+    QAssociativeIterator
+      A new cute QAssociativeIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QAssociativeIterable::mutableBegin()
+    address = self.uglySide.call(
+        'ritual_ZN20QAssociativeIterable12mutableBeginEv',
+    )
+    return self._ownIterator(address)
+
+  def mutableEnd(self) -> QAssociativeIterator:
+    """
+    Calls Qt's 'iterator QAssociativeIterable::mutableEnd()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableEnd
+
+    Returns
+    -------
+
+    QAssociativeIterator
+      A new cute QAssociativeIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QAssociativeIterable::mutableEnd()
+    address = self.uglySide.call(
+        'ritual_ZN20QAssociativeIterable10mutableEndEv',
+    )
+    return self._ownIterator(address)
+
+  @overload(QVariant)
+  def mutableFind(self, key: QVariant) -> QAssociativeIterator:
+    """
+    Calls Qt's 'iterator QAssociativeIterable::mutableFind(const QVariant
+    &key)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableFind
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QAssociativeIterator
+      A new cute QAssociativeIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QAssociativeIterable::mutableFind(const QVariant &key)
+    address = self.uglySide.call(
+        'ritual_ZN20QAssociativeIterable11mutableFindERK8QVariant',
+        self._valueOf(key),
+    )
+    return self._ownIterator(address)
+
   @overload(QVariant)
   def containsKey(self, key: QVariant) -> bool:
     """
@@ -359,138 +560,3 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QAssociativeIterable9removeKeyERK8QVariant',
         self._valueOf(key),
     )
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QAssociativeIterable::begin() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.begin' has no cute function yet. Qt's "
-        "'const_iterator QAssociativeIterable::begin() const': gives an "
-        "iterator of C++, 'QAssociativeIterable::const_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QAssociativeIterable::constBegin() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QAssociativeIterable::constBegin() const': gives "
-        "an iterator of C++, 'QAssociativeIterable::const_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QAssociativeIterable::constEnd() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.constEnd' has no cute function yet. Qt's "
-        "'const_iterator QAssociativeIterable::constEnd() const': gives an "
-        "iterator of C++, 'QAssociativeIterable::const_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def constFind(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QAssociativeIterable::constFind(const QVariant &key)
-    const': gives an iterator of C++, 'QAssociativeIterable::const_iterator',
-    which has no cute class: '__iter__' goes through the elements where the
-    class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.constFind' has no cute function yet. Qt's "
-        "'const_iterator QAssociativeIterable::constFind(const QVariant "
-        "&key) const': gives an iterator of C++, "
-        "'QAssociativeIterable::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QAssociativeIterable::end() const': gives an
-    iterator of C++, 'QAssociativeIterable::const_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.end' has no cute function yet. Qt's "
-        "'const_iterator QAssociativeIterable::end() const': gives an "
-        "iterator of C++, 'QAssociativeIterable::const_iterator', which has "
-        "no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
-
-  @staticmethod
-  def find(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QAssociativeIterable::find(const QVariant &key)
-    const': gives an iterator of C++, 'QAssociativeIterable::const_iterator',
-    which has no cute class: '__iter__' goes through the elements where the
-    class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.find' has no cute function yet. Qt's "
-        "'const_iterator QAssociativeIterable::find(const QVariant &key) "
-        "const': gives an iterator of C++, "
-        "'QAssociativeIterable::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def mutableBegin(*__, **_) -> Never:
-    """
-    Qt's 'iterator QAssociativeIterable::mutableBegin()': gives an iterator
-    of C++, 'QAssociativeIterable::iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.mutableBegin' has no cute function yet. Qt's "
-        "'iterator QAssociativeIterable::mutableBegin()': gives an iterator "
-        "of C++, 'QAssociativeIterable::iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def mutableEnd(*__, **_) -> Never:
-    """
-    Qt's 'iterator QAssociativeIterable::mutableEnd()': gives an iterator of
-    C++, 'QAssociativeIterable::iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.mutableEnd' has no cute function yet. Qt's "
-        "'iterator QAssociativeIterable::mutableEnd()': gives an iterator "
-        "of C++, 'QAssociativeIterable::iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def mutableFind(*__, **_) -> Never:
-    """
-    Qt's 'iterator QAssociativeIterable::mutableFind(const QVariant &key)':
-    gives an iterator of C++, 'QAssociativeIterable::iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-    """
-    raise NotImplementedError(
-        "'QAssociativeIterable.mutableFind' has no cute function yet. Qt's "
-        "'iterator QAssociativeIterable::mutableFind(const QVariant &key)': "
-        "gives an iterator of C++, 'QAssociativeIterable::iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")

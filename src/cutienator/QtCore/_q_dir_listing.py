@@ -4,7 +4,10 @@ QDirListing binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qdirlisting.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qdirlisting.h, Qt 6.12.0. Changes made here are lost, save
+#  'begin', 'cbegin', 'constBegin' and
+#  'const_iterator.__delete_ritual__', written by hand on 2026-12-05 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +21,7 @@ from ..occult import Rituals
 from . import QFileDevice, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QDateTime, QFileInfo, QTimeZone
 
@@ -36,11 +39,11 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDirListing that has a ritual and that Python can
-  call so far, 8 names in all: 'swap', 'iteratorPath', 'iteratorFlags',
-  'nameFilters', 'end', 'cend', 'constEnd', 'next'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QDirListing
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  call so far, 11 names in all: 'swap', 'iteratorPath', 'iteratorFlags',
+  'nameFilters', 'begin', 'cbegin', 'end', 'cend', 'constBegin',
+  'constEnd', 'next'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QDirListing that Python can read
+  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,15 +54,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDirListing::~QDirListing()': the destructor: Python never removes
     a C++ QDirListing.
-  - Qt's 'const_iterator QDirListing::begin() const': gives an iterator of
-    C++, 'QDirListing::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QDirListing::cbegin() const': gives an iterator of
-    C++, 'QDirListing::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QDirListing::constBegin() const': gives an iterator
-    of C++, 'QDirListing::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
   - Qt's 'writes the data member QDirListingPrivate * QDirListing::d': a data
     member of a type Python has no way to hand over yet.
 
@@ -79,9 +73,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDirListing.
-  - Each name of Qt's QDirListing that has no cute function yet, 'begin',
-    'cbegin', 'constBegin', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDirListing, each a class in here as in C++,
@@ -762,6 +753,10 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     The cute side of Qt's QDirListing::const_iterator: a plain Python object
     standing in front of one C++ QDirListing::const_iterator.
 
+    A C++ QDirListing::const_iterator behind a cute one is Python's own,
+    made for it by a ritual: it is removed, by the ritual named in
+    '__delete_ritual__', when the cute object goes.
+
     What exists
     -----------
 
@@ -795,6 +790,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       QDirListing::const_iterator::dirEntry': names 'QDirListing::DirEntry',
       which stands beside this class inside 'QDirListing' and cannot be named
       from here.
+    - Qt's 'QDirListing::const_iterator::~const_iterator()': the
+      destructor: Python removes its C++ QDirListing::const_iterator by it,
+      and has no other use for it.
 
     What has no ritual
     ------------------
@@ -812,7 +810,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     - None is taken wherever Qt takes an object by its address, or text as C
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
-    - Python never removes the C++ QDirListing::const_iterator.
+    - A function giving a QDirListing::const_iterator back gives one the
+      ritual made for Python, in a new cute QDirListing::const_iterator.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -826,6 +825,12 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QDirListing::const_iterator'
+
+    #  Qt's '~QDirListing::const_iterator()'. Naming it makes Python own
+    #  every C++ QDirListing::const_iterator behind a cute one, and remove
+    #  it by this ritual. Written by hand: C++ can only move one, never
+    #  copy it, so ClassGenerator took it for no value.
+    __delete_ritual__ = 'ritual_ZN11QDirListing14const_iteratorD1Ev'
 
     #  Fallback Variables
 
@@ -1256,6 +1261,40 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QDirListing11nameFiltersEv')
     return QStringList._cuteOwning(address)
 
+  def begin(self) -> const_iterator:
+    """
+    Calls Qt's 'const_iterator QDirListing::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#begin
+
+    Returns
+    -------
+
+    const_iterator
+      A new cute QDirListing::const_iterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QDirListing::begin() const
+    address = self.uglySide.call('ritual_ZNK11QDirListing5beginEv')
+    return QDirListing.const_iterator._cuteOwning(address)
+
+  def cbegin(self) -> const_iterator:
+    """
+    Calls Qt's 'const_iterator QDirListing::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#cbegin
+
+    Returns
+    -------
+
+    const_iterator
+      A new cute QDirListing::const_iterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QDirListing::cbegin() const
+    address = self.uglySide.call('ritual_ZNK11QDirListing6cbeginEv')
+    return QDirListing.const_iterator._cuteOwning(address)
+
   def end(self) -> sentinel:
     """
     Calls Qt's 'sentinel QDirListing::end() const'.
@@ -1289,6 +1328,23 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  sentinel QDirListing::cend() const
     address = self.uglySide.call('ritual_ZNK11QDirListing4cendEv')
     return QDirListing.sentinel._cuteOwning(address)
+
+  def constBegin(self) -> const_iterator:
+    """
+    Calls Qt's 'const_iterator QDirListing::constBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#constBegin
+
+    Returns
+    -------
+
+    const_iterator
+      A new cute QDirListing::const_iterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QDirListing::constBegin() const
+    address = self.uglySide.call('ritual_ZNK11QDirListing10constBeginEv')
+    return QDirListing.const_iterator._cuteOwning(address)
 
   def constEnd(self) -> sentinel:
     """
@@ -1430,44 +1486,3 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN11QDirListing4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDirListing::begin() const': gives an iterator of
-    C++, 'QDirListing::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDirListing.begin' has no cute function yet. Qt's 'const_iterator "
-        "QDirListing::begin() const': gives an iterator of C++, "
-        "'QDirListing::const_iterator', which has no cute class: '__iter__' "
-        "goes through the elements where the class has 'at' and 'size'.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDirListing::cbegin() const': gives an iterator of
-    C++, 'QDirListing::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDirListing.cbegin' has no cute function yet. Qt's "
-        "'const_iterator QDirListing::cbegin() const': gives an iterator of "
-        "C++, 'QDirListing::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QDirListing::constBegin() const': gives an iterator
-    of C++, 'QDirListing::const_iterator', which has no cute class:
-    '__iter__' goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QDirListing.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QDirListing::constBegin() const': gives an "
-        "iterator of C++, 'QDirListing::const_iterator', which has no cute "
-        "class: '__iter__' goes through the elements where the class has "
-        "'at' and 'size'.")

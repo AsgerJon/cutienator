@@ -4,7 +4,10 @@ QCborArray binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcborarray.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcborarray.h, Qt 6.12.0. Changes made here are lost, save
+#  'begin', 'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase',
+#  'insert', written by hand on 2026-12-05 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +22,7 @@ from ..occult import Rituals
 from . import QList, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Never, Optional
+  from typing import Iterator, Optional
 
   from . import QCborContainerPrivate, QCborValue, QCborValueConstRef
   from . import QCborValueRef, QJsonArray, QVariant
@@ -51,10 +54,11 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborArray that has a ritual and that Python can
-  call so far, 43 names in all: 'swap', 'toCborValue', 'size', 'isEmpty',
+  call so far, 50 names in all: 'swap', 'toCborValue', 'size', 'isEmpty',
   'clear', 'at', 'first', 'last', '__getitem__', 'insert', 'prepend',
   'append', 'extract', 'removeAt', 'takeAt', 'removeFirst', 'removeLast',
-  'takeFirst', 'takeLast', 'contains', 'compare', 'push_back', 'push_front',
+  'takeFirst', 'takeLast', 'contains', 'compare', 'begin', 'constBegin',
+  'cbegin', 'end', 'constEnd', 'cend', 'erase', 'push_back', 'push_front',
   'pop_front', 'pop_back', 'empty', '__add__', '__iadd__', '__lshift__',
   'fromStringList', 'fromVariantList', 'fromJsonArray', 'toVariantList',
   'toJsonArray', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
@@ -86,44 +90,10 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'void QCborArray::append(QCborValue &&value)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'iterator QCborArray::begin()': gives an iterator of C++,
-    'QCborArray::iterator', which has no cute class: '__iter__' goes through
-    the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QCborArray::constBegin() const': gives an iterator
-    of C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QCborArray::begin() const': gives an iterator of
-    C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QCborArray::cbegin() const': gives an iterator of
-    C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'iterator QCborArray::end()': gives an iterator of C++,
-    'QCborArray::iterator', which has no cute class: '__iter__' goes through
-    the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QCborArray::constEnd() const': gives an iterator of
-    C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QCborArray::end() const': gives an iterator of C++,
-    'QCborArray::const_iterator', which has no cute class: '__iter__' goes
-    through the elements where the class has 'at' and 'size'.
-  - Qt's 'const_iterator QCborArray::cend() const': gives an iterator of C++,
-    'QCborArray::const_iterator', which has no cute class: '__iter__' goes
-    through the elements where the class has 'at' and 'size'.
-  - Qt's 'iterator QCborArray::insert(iterator before, const QCborValue
-    &value)': gives an iterator of C++, 'QCborArray::iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'iterator QCborArray::insert(const_iterator before, const QCborValue
-    &value)': gives an iterator of C++, 'QCborArray::iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
-  - Qt's 'iterator QCborArray::erase(iterator it)': gives an iterator of C++,
-    'QCborArray::iterator', which has no cute class: '__iter__' goes through
-    the elements where the class has 'at' and 'size'.
-  - Qt's 'iterator QCborArray::erase(const_iterator it)': gives an iterator
-    of C++, 'QCborArray::iterator', which has no cute class: '__iter__' goes
-    through the elements where the class has 'at' and 'size'.
+  - Qt's 'const_iterator QCborArray::begin() const': takes in Python what
+    'iterator QCborArray::begin()' takes.
+  - Qt's 'const_iterator QCborArray::end() const': takes in Python what
+    'iterator QCborArray::end()' takes.
   - Qt's 'QCborArray QCborArray::fromJsonArray(QJsonArray &&array)': takes a
     type Python has no way to hand over yet.
   - Qt's 'bool operator==(const QCborValue &lhs, const QCborArray &rhs)':
@@ -174,9 +144,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCborArray back gives a copy the ritual made for
     Python, in a new cute QCborArray.
-  - Each name of Qt's QCborArray that has no cute function yet, 'begin',
-    'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCborArray, each a class in here as in C++.
@@ -1956,6 +1923,74 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK10QCborArray7compareERKS_', self._valueOf(other),
     )
 
+  def constBegin(self) -> ConstIterator:
+    """
+    Calls Qt's 'const_iterator QCborArray::constBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#constBegin
+
+    Returns
+    -------
+
+    ConstIterator
+      A new cute QCborArray::ConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QCborArray::constBegin() const
+    address = self.uglySide.call('ritual_ZNK10QCborArray10constBeginEv')
+    return QCborArray.ConstIterator._cuteOwning(address)
+
+  def cbegin(self) -> ConstIterator:
+    """
+    Calls Qt's 'const_iterator QCborArray::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#cbegin
+
+    Returns
+    -------
+
+    ConstIterator
+      A new cute QCborArray::ConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QCborArray::cbegin() const
+    address = self.uglySide.call('ritual_ZNK10QCborArray6cbeginEv')
+    return QCborArray.ConstIterator._cuteOwning(address)
+
+  def constEnd(self) -> ConstIterator:
+    """
+    Calls Qt's 'const_iterator QCborArray::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#constEnd
+
+    Returns
+    -------
+
+    ConstIterator
+      A new cute QCborArray::ConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QCborArray::constEnd() const
+    address = self.uglySide.call('ritual_ZNK10QCborArray8constEndEv')
+    return QCborArray.ConstIterator._cuteOwning(address)
+
+  def cend(self) -> ConstIterator:
+    """
+    Calls Qt's 'const_iterator QCborArray::cend() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#cend
+
+    Returns
+    -------
+
+    ConstIterator
+      A new cute QCborArray::ConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QCborArray::cend() const
+    address = self.uglySide.call('ritual_ZNK10QCborArray4cendEv')
+    return QCborArray.ConstIterator._cuteOwning(address)
+
   def empty(self) -> bool:
     """
     Calls Qt's 'bool QCborArray::empty() const'.
@@ -2718,6 +2753,73 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         i, self._valueOf(value),
     )
 
+  @overload(Iterator, QCborValue)
+  def insert(self, before: Iterator, value: QCborValue) -> Iterator:
+    """
+    Calls Qt's 'iterator QCborArray::insert(iterator before, const QCborValue
+    &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#insert
+
+    Parameters
+    ----------
+
+    before : Iterator
+      Passed on as a value: Qt reads the C++ QCborArray::Iterator, which
+      stays Python's own.
+
+    value : QCborValue
+      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Iterator
+      A new cute QCborArray::Iterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QCborArray::insert(iterator before, const QCborValue &value)
+    address = self.uglySide.call(
+        'ritual_ZN10QCborArray6insertENS_8IteratorERK10QCborValue',
+        self._valueOf(before), self._valueOf(value),
+    )
+    return QCborArray.Iterator._cuteOwning(address)
+
+  @overload(ConstIterator, QCborValue)
+  def insert(self, before: ConstIterator, value: QCborValue) -> Iterator:
+    """
+    Calls Qt's 'iterator QCborArray::insert(const_iterator before, const
+    QCborValue &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#insert
+
+    Parameters
+    ----------
+
+    before : ConstIterator
+      Passed on as a value: Qt reads the C++ QCborArray::ConstIterator, which
+      stays Python's own.
+
+    value : QCborValue
+      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Iterator
+      A new cute QCborArray::Iterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QCborArray::insert(const_iterator before, const QCborValue
+    #      &value)
+    address = self.uglySide.call(
+        'ritual_ZN10QCborArray6insertENS_13ConstIteratorERK10QCborValue',
+        self._valueOf(before), self._valueOf(value),
+    )
+    return QCborArray.Iterator._cuteOwning(address)
+
   @overload(QCborValue)
   def prepend(self, value: QCborValue) -> None:
     """
@@ -2903,6 +3005,94 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     from . import QCborValue
     return QCborValue._cuteOwning(address)
 
+  def begin(self) -> Iterator:
+    """
+    Calls Qt's 'iterator QCborArray::begin()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#begin
+
+    Returns
+    -------
+
+    Iterator
+      A new cute QCborArray::Iterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QCborArray::begin()
+    address = self.uglySide.call('ritual_ZN10QCborArray5beginEv')
+    return QCborArray.Iterator._cuteOwning(address)
+
+  def end(self) -> Iterator:
+    """
+    Calls Qt's 'iterator QCborArray::end()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#end
+
+    Returns
+    -------
+
+    Iterator
+      A new cute QCborArray::Iterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QCborArray::end()
+    address = self.uglySide.call('ritual_ZN10QCborArray3endEv')
+    return QCborArray.Iterator._cuteOwning(address)
+
+  @overload(Iterator)
+  def erase(self, it: Iterator) -> Iterator:
+    """
+    Calls Qt's 'iterator QCborArray::erase(iterator it)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#erase
+
+    Parameters
+    ----------
+
+    it : Iterator
+      Passed on as a value: Qt reads the C++ QCborArray::Iterator, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Iterator
+      A new cute QCborArray::Iterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QCborArray::erase(iterator it)
+    address = self.uglySide.call(
+        'ritual_ZN10QCborArray5eraseENS_8IteratorE', self._valueOf(it),
+    )
+    return QCborArray.Iterator._cuteOwning(address)
+
+  @overload(ConstIterator)
+  def erase(self, it: ConstIterator) -> Iterator:
+    """
+    Calls Qt's 'iterator QCborArray::erase(const_iterator it)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#erase
+
+    Parameters
+    ----------
+
+    it : ConstIterator
+      Passed on as a value: Qt reads the C++ QCborArray::ConstIterator, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Iterator
+      A new cute QCborArray::Iterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QCborArray::erase(const_iterator it)
+    address = self.uglySide.call(
+        'ritual_ZN10QCborArray5eraseENS_13ConstIteratorE', self._valueOf(it),
+    )
+    return QCborArray.Iterator._cuteOwning(address)
+
   @overload(QCborValue)
   def push_back(self, t: QCborValue) -> None:
     """
@@ -2975,120 +3165,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QCborArray::detach(qsizetype reserve)
     self.uglySide.call('ritual_ZN10QCborArray6detachEx', reserve)
-
-  @staticmethod
-  def begin(*__, **_) -> Never:
-    """
-    - Qt's 'iterator QCborArray::begin()': gives an iterator of C++,
-      'QCborArray::iterator', which has no cute class: '__iter__' goes
-      through the elements where the class has 'at' and 'size'.
-    - Qt's 'const_iterator QCborArray::begin() const': gives an iterator of
-      C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-      goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QCborArray.begin' has no cute function yet. Qt's 'iterator "
-        "QCborArray::begin()': gives an iterator of C++, "
-        "'QCborArray::iterator', which has no cute class: '__iter__' goes "
-        "through the elements where the class has 'at' and 'size'. Qt's "
-        "'const_iterator QCborArray::begin() const': gives an iterator of "
-        "C++, 'QCborArray::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def cbegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QCborArray::cbegin() const': gives an iterator of
-    C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QCborArray.cbegin' has no cute function yet. Qt's 'const_iterator "
-        "QCborArray::cbegin() const': gives an iterator of C++, "
-        "'QCborArray::const_iterator', which has no cute class: '__iter__' "
-        "goes through the elements where the class has 'at' and 'size'.")
-
-  @staticmethod
-  def cend(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QCborArray::cend() const': gives an iterator of C++,
-    'QCborArray::const_iterator', which has no cute class: '__iter__' goes
-    through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QCborArray.cend' has no cute function yet. Qt's 'const_iterator "
-        "QCborArray::cend() const': gives an iterator of C++, "
-        "'QCborArray::const_iterator', which has no cute class: '__iter__' "
-        "goes through the elements where the class has 'at' and 'size'.")
-
-  @staticmethod
-  def constBegin(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QCborArray::constBegin() const': gives an iterator
-    of C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QCborArray.constBegin' has no cute function yet. Qt's "
-        "'const_iterator QCborArray::constBegin() const': gives an iterator "
-        "of C++, 'QCborArray::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def constEnd(*__, **_) -> Never:
-    """
-    Qt's 'const_iterator QCborArray::constEnd() const': gives an iterator of
-    C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-    goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QCborArray.constEnd' has no cute function yet. Qt's "
-        "'const_iterator QCborArray::constEnd() const': gives an iterator "
-        "of C++, 'QCborArray::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def end(*__, **_) -> Never:
-    """
-    - Qt's 'iterator QCborArray::end()': gives an iterator of C++,
-      'QCborArray::iterator', which has no cute class: '__iter__' goes
-      through the elements where the class has 'at' and 'size'.
-    - Qt's 'const_iterator QCborArray::end() const': gives an iterator of
-      C++, 'QCborArray::const_iterator', which has no cute class: '__iter__'
-      goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QCborArray.end' has no cute function yet. Qt's 'iterator "
-        "QCborArray::end()': gives an iterator of C++, "
-        "'QCborArray::iterator', which has no cute class: '__iter__' goes "
-        "through the elements where the class has 'at' and 'size'. Qt's "
-        "'const_iterator QCborArray::end() const': gives an iterator of "
-        "C++, 'QCborArray::const_iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
-
-  @staticmethod
-  def erase(*__, **_) -> Never:
-    """
-    - Qt's 'iterator QCborArray::erase(iterator it)': gives an iterator of
-      C++, 'QCborArray::iterator', which has no cute class: '__iter__' goes
-      through the elements where the class has 'at' and 'size'.
-    - Qt's 'iterator QCborArray::erase(const_iterator it)': gives an iterator
-      of C++, 'QCborArray::iterator', which has no cute class: '__iter__'
-      goes through the elements where the class has 'at' and 'size'.
-    """
-    raise NotImplementedError(
-        "'QCborArray.erase' has no cute function yet. Qt's 'iterator "
-        "QCborArray::erase(iterator it)': gives an iterator of C++, "
-        "'QCborArray::iterator', which has no cute class: '__iter__' goes "
-        "through the elements where the class has 'at' and 'size'. Qt's "
-        "'iterator QCborArray::erase(const_iterator it)': gives an iterator "
-        "of C++, 'QCborArray::iterator', which has no cute class: "
-        "'__iter__' goes through the elements where the class has 'at' and "
-        "'size'.")
 
 
 #  Qt's 'QList<QCborArray>': the list of QCborArray, which

@@ -4,7 +4,9 @@ Qt3DAnimation::QChannelComponent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DAnimation/qchannelcomponent.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DAnimation/qchannelcomponent.h, Qt 6.12.0. Changes made here are
+#  lost, save 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
+#  2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,25 +51,29 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ Qt3DAnimation::QChannelComponent by
     it, and has no other use for it.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::rbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::crbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::rend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
   - Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::crend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
 
   What to expect
   --------------
@@ -517,70 +523,82 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::crbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QChannelComponent.crbegin' has no cute function "
         "yet. Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QChannelComponent::crbegin() const': gives an "
-        "iterator of C++, "
-        "'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "Qt3DAnimation::QChannelComponent::crbegin() const': gives a "
+        "std::reverse_iterator of C++ over the key frames, which has no "
+        "class to make a cute class of. Python goes through it backwards "
+        "with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has "
+        "no function giving one key frame by its place, only "
+        "'keyFrameCount', so the cute class has no '__reversed__' and no "
+        "'__iter__' yet.")
 
   @staticmethod
   def crend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::crend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
     """
     raise NotImplementedError(
-        "'Qt3DAnimation.QChannelComponent.crend' has no cute function yet. "
-        "Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QChannelComponent::crend() const': gives an "
-        "iterator of C++, "
-        "'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "'Qt3DAnimation.QChannelComponent.crend' has no cute function "
+        "yet. Qt's 'const_reverse_iterator "
+        "Qt3DAnimation::QChannelComponent::crend() const': gives a "
+        "std::reverse_iterator of C++ over the key frames, which has no "
+        "class to make a cute class of. Python goes through it backwards "
+        "with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has "
+        "no function giving one key frame by its place, only "
+        "'keyFrameCount', so the cute class has no '__reversed__' and no "
+        "'__iter__' yet.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::rbegin()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
     """
     raise NotImplementedError(
-        "'Qt3DAnimation.QChannelComponent.rbegin' has no cute function yet. "
-        "Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QChannelComponent::rbegin() const': gives an "
-        "iterator of C++, "
-        "'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "'Qt3DAnimation.QChannelComponent.rbegin' has no cute function "
+        "yet. Qt's 'const_reverse_iterator "
+        "Qt3DAnimation::QChannelComponent::rbegin() const': gives a "
+        "std::reverse_iterator of C++ over the key frames, which has no "
+        "class to make a cute class of. Python goes through it backwards "
+        "with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has "
+        "no function giving one key frame by its place, only "
+        "'keyFrameCount', so the cute class has no '__reversed__' and no "
+        "'__iter__' yet.")
 
   @staticmethod
   def rend(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator Qt3DAnimation::QChannelComponent::rend()
-    const': gives an iterator of C++,
-    'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which has no
-    cute class: '__iter__' goes through the elements where the class has 'at'
-    and 'size'.
+    const': gives a std::reverse_iterator of C++ over the key frames, which
+    has no class to make a cute class of. Python goes through it backwards
+    with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has no
+    function giving one key frame by its place, only 'keyFrameCount', so the
+    cute class has no '__reversed__' and no '__iter__' yet.
     """
     raise NotImplementedError(
-        "'Qt3DAnimation.QChannelComponent.rend' has no cute function yet. "
-        "Qt's 'const_reverse_iterator "
-        "Qt3DAnimation::QChannelComponent::rend() const': gives an iterator "
-        "of C++, "
-        "'Qt3DAnimation::QChannelComponent::const_reverse_iterator', which "
-        "has no cute class: '__iter__' goes through the elements where the "
-        "class has 'at' and 'size'.")
+        "'Qt3DAnimation.QChannelComponent.rend' has no cute function "
+        "yet. Qt's 'const_reverse_iterator "
+        "Qt3DAnimation::QChannelComponent::rend() const': gives a "
+        "std::reverse_iterator of C++ over the key frames, which has no "
+        "class to make a cute class of. Python goes through it backwards "
+        "with reversed(x), but Qt's Qt3DAnimation::QChannelComponent has "
+        "no function giving one key frame by its place, only "
+        "'keyFrameCount', so the cute class has no '__reversed__' and no "
+        "'__iter__' yet.")
