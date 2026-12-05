@@ -2,6 +2,10 @@
 //  Qt3DAnimation/6.12.0/Qt3DAnimation/private/fcurve_p.h, Qt 6.12.0. Edited
 //  by hand on 2026-11-25: added by hand, rituals for functions the generator
 //  leaves out: 1. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-05: the copied helper qCbrt lost the line
+//  '#if defined(Q_OS_LINUX)' Qt's source does not have, so macOS and
+//  Windows now have it too, and with it the copied findCubicRoots that
+//  every ritual of this file needs.
 #include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -314,7 +318,6 @@ inline void FCurve::setFromQChannelComponent(const QChannelComponent &qcc)
 }  // namespace Qt3DAnimation::Animation
 
 //  from ../qt3d/src/animation/backend/bezierevaluator.cpp, line 15, as local:bezierevaluator.cpp:qCbrt
-#if defined(Q_OS_LINUX)
 namespace {
 inline double qCbrt(double x)
 {
@@ -331,7 +334,6 @@ inline double qCbrt(double x)
 #endif
 }
 }  // namespace
-#endif  // defined(Q_OS_LINUX)
 
 //  from ../qt3d/src/animation/backend/bezierevaluator.cpp, line 145, as _ZN13Qt3DAnimation9Animation15BezierEvaluator14findCubicRootsEPKfPf
 namespace Qt3DAnimation::Animation {

@@ -1892,9 +1892,6 @@
     "ritual_ZN16QQuickGraphsItem13setAxisHelperEN15QAbstract3DAxis15AxisOrientationEPS0_PS2_": [
       "nothing", "address", "int", "address", "address"
     ],
-    "ritual_ZN16QQuickGraphsItem22calculateLabelRotationEf": [
-      "address", "address", "float"
-    ],
     "ritual_get_16QQuickGraphsItem12m_multiAxesX": ["address", "address"],
     "ritual_set_16QQuickGraphsItem12m_multiAxesX": [
       "nothing", "address", "address"

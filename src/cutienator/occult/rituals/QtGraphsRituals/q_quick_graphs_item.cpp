@@ -2,7 +2,11 @@
 //  QtGraphs/6.12.0/QtGraphs/private/qquickgraphsitem_p.h, Qt 6.12.0. Edited
 //  by hand on 2026-11-25: the ritual of calculateLabelRotation(float) is
 //  taken out, as Qt declares it but its library does not define it.
-//  Kept as it is when the generator runs again.
+//  Kept as it is when the generator runs again. Edited by hand again on
+//  2026-12-05: the finishing class run of 2026-12-04 wrote the ritual of
+//  calculateLabelRotation(float) back at the end of the file, and the
+//  linker refused it on all four systems; it is taken out once more, as
+//  Qt 6.12.0 declares it (qquickgraphsitem_p.h) and defines it nowhere.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
 #include <QtGraphs/qgraphsglobal.h>
@@ -8302,14 +8306,6 @@ void ritual_ZN16QQuickGraphsItem13setAxisHelperEN15QAbstract3DAxis15AxisOrientat
     QAbstract3DAxis *axis,
     QAbstract3DAxis **axisPtr) {
   self->setAxisHelper(orientation, axis, axisPtr);
-}
-
-//  QVector3D QQuickGraphsItem::calculateLabelRotation(float labelAutoAngle)
-extern "C" Q_DECL_EXPORT
-QVector3D *ritual_ZN16QQuickGraphsItem22calculateLabelRotationEf(
-    QQuickGraphsItem *self,
-    float labelAutoAngle) {
-  return new QVector3D(self->calculateLabelRotation(labelAutoAngle));
 }
 
 //  reads the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesX

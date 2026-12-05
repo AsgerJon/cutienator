@@ -1,7 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/6.12.0/QtCore/private/qcborvalue_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 2. Kept
-//  as it is when the generator runs again.
+//  as it is when the generator runs again. Edited by hand on 2026-12-05:
+//  the ritual of 'QCborContainerPrivate::compareUtf8(const
+//  QtCbor::ByteData *, QStringView)' was left out on every system, as
+//  that inline function calls 'QUtf8::compareUtf8(QByteArrayView,
+//  QStringView, Qt::CaseSensitivity)', which Qt's library does not
+//  export; its code (and the plain 'simdCompareAscii' it calls) is now
+//  copied from Qt's source below.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -49,6 +55,49 @@ inline void QCborContainerPrivate::appendNonAsciiString(QStringView s)
 {
     appendByteData(reinterpret_cast<const char *>(s.utf16()), s.size() * 2,
                    QCborValue::String, QtCbor::Element::StringIsUtf16);
+}
+
+//  from src/corelib/text/qstringconverter.cpp, line 675, as local:qstringconverter.cpp:simdCompareAscii
+//  Copied by hand on 2026-12-05. This is the version Qt uses where it has
+//  no SIMD code for it (Qt's ARM version is this same empty one); Qt's
+//  SSE2 version only compares faster and gives the same result.
+static void simdCompareAscii(const qchar8_t *&, const qchar8_t *, const char16_t *&, const char16_t *)
+{
+}
+
+//  from src/corelib/text/qstringconverter.cpp, line 1043, as _ZN5QUtf811compareUtf8E14QByteArrayView11QStringViewN2Qt15CaseSensitivityE
+//  Copied by hand on 2026-12-05.
+inline int QUtf8::compareUtf8(QByteArrayView utf8, QStringView utf16, Qt::CaseSensitivity cs) noexcept
+{
+    auto src1 = reinterpret_cast<const qchar8_t *>(utf8.data());
+    auto end1 = src1 + utf8.size();
+    auto src2 = reinterpret_cast<const char16_t *>(utf16.data());
+    auto end2 = src2 + utf16.size();
+
+    do {
+        simdCompareAscii(src1, end1, src2, end2);
+
+        if (src1 < end1 && src2 < end2) {
+            char32_t uc1 = QUtf8Functions::nextUcs4FromUtf8(src1, end1);
+            char32_t uc2 = *src2++;
+
+            if (uc1 >= 0x80) {
+                // Only decode the UTF-16 surrogate pair if the UTF-8 code point
+                // wasn't US-ASCII (a surrogate cannot match US-ASCII).
+                if (QChar::isHighSurrogate(uc2) && src2 < end2 && QChar::isLowSurrogate(*src2))
+                    uc2 = QChar::surrogateToUcs4(uc2, *src2++);
+            }
+            if (cs == Qt::CaseInsensitive) {
+                uc1 = QChar::toCaseFolded(uc1);
+                uc2 = QChar::toCaseFolded(uc2);
+            }
+            if (uc1 != uc2)
+                return int(uc1) - int(uc2);
+        }
+    } while (src1 < end1 && src2 < end2);
+
+    // the shorter string sorts first
+    return (end1 > src1) - int(end2 > src2);
 }
 //  -----------------------------------------------------------------------
 

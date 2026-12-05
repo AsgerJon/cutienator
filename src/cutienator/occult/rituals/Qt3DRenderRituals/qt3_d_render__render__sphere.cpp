@@ -4,7 +4,10 @@
 //  Matrix4x4 the same, so each value taken is made as Vector3D(*x) or
 //  Matrix4x4(*x), and each value given is built from its coordinates.
 //  Removed expandToContain, which takes a QList. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-05: initializeFromPoints,
+//  expandToContain and fromPoints, which take a QList<Vector3D>, copy the
+//  QList<QVector3D> they are given into a QList<Vector3D> first, through
+//  cutienatorSphereVector3DList below.
 #include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -220,13 +223,25 @@ Qt3DRender::RayCasting::QBoundingVolume::Type ritual_ZNK10Qt3DRender6Render6Sphe
 #include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
 #include <QtCore/qlist.h>
 
+//  Written by hand on 2026-12-05: Vector3D is an SSE class where the
+//  machine has SSE2 (Linux, Intel Mac, Windows) and QVector3D elsewhere,
+//  so a QList<QVector3D> from Python is copied into a QList<Vector3D>.
+static QList<Vector3D> cutienatorSphereVector3DList(
+    const QList<QVector3D> &points) {
+  QList<Vector3D> out;
+  out.reserve(points.size());
+  for (const QVector3D &p : points)
+    out.append(Vector3D(p));
+  return out;
+}
+
 //  void Qt3DRender::Render::Sphere::initializeFromPoints(const
 //      QList<Vector3D> &points)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10Qt3DRender6Render6Sphere20initializeFromPointsERK5QListI9QVector3DE(
     Qt3DRender::Render::Sphere *self,
     const QList<QVector3D> *points) {
-  self->initializeFromPoints(*points);
+  self->initializeFromPoints(cutienatorSphereVector3DList(*points));
 }
 
 //  void Qt3DRender::Render::Sphere::expandToContain(const QList<Vector3D>
@@ -235,7 +250,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERK5QListI9QVector3DE(
     Qt3DRender::Render::Sphere *self,
     const QList<QVector3D> *points) {
-  self->expandToContain(*points);
+  self->expandToContain(cutienatorSphereVector3DList(*points));
 }
 
 //  bool Qt3DRender::Render::Sphere::intersects(const RayCasting::QRay3D
@@ -256,5 +271,5 @@ Qt3DRender::Render::Sphere *ritual_ZN10Qt3DRender6Render6Sphere10fromPointsERK5Q
     const QList<QVector3D> *points) {
   return new Qt3DRender::Render::Sphere(
       Qt3DRender::Render::Sphere::fromPoints(
-          *points));
+          cutienatorSphereVector3DList(*points)));
 }

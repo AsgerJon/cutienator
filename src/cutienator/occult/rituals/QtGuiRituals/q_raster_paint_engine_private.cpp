@@ -1,6 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qpaintengine_raster_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+//  Edited by hand on 2026-12-05: the copied QRasterizer::~QRasterizer()
+//  moved below the copied class QRasterizerPrivate (deleting it while
+//  incomplete made every linker want QRasterizerPrivate's destructor);
+//  the copied QScFixed got Qt's 'typedef int' for 32-bit words; the
+//  copied qSafeFloatToQScFixed lost an x86-64 guard Qt's source does not
+//  have (macOS on Apple silicon refused rasterizeLine without it).
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -175,6 +181,8 @@ static void qt_span_fill_clipped(int spanCount, const QT_FT_Span *spans, void *u
 //  from src/gui/painting/qrasterizer.cpp, line 21, as local:qrasterizer.cpp:QScFixed
 #if Q_PROCESSOR_WORDSIZE == 8
 typedef qint64 QScFixed;
+#else
+typedef int QScFixed;
 #endif  // Q_PROCESSOR_WORDSIZE == 8
 
 //  from src/gui/painting/qrasterizer.cpp, line 28, as local:qrasterizer.cpp:QScFixedToInt
@@ -209,12 +217,6 @@ static void split(QT_FT_Vector *b)
         b[4].y = (b[5].y + temp)/2;
         b[3].y = (b[2].y + b[4].y)/2;
     }
-}
-
-//  from src/gui/painting/qrasterizer.cpp, line 598, as _ZN11QRasterizerD1Ev
-inline QRasterizer::~QRasterizer()
-{
-    delete d;
 }
 
 //  from src/gui/painting/qpaintengine_raster.cpp, line 3750, as _ZN13QRasterBufferD1Ev
@@ -863,6 +865,13 @@ public:
     QScanConverter scanConverter;
 };
 
+//  from src/gui/painting/qrasterizer.cpp, line 598, as _ZN11QRasterizerD1Ev
+//  (moved by hand below QRasterizerPrivate, 2026-12-05)
+inline QRasterizer::~QRasterizer()
+{
+    delete d;
+}
+
 //  from src/gui/painting/qrasterizer.cpp, line 188, as local:qrasterizer.cpp:QScanConverter::~QScanConverter
 inline QScanConverter::~QScanConverter()
 {
@@ -1255,7 +1264,6 @@ static inline qreal qSafeDivide(qreal x, qreal y)
 }
 
 //  from src/gui/painting/qrasterizer.cpp, line 695, as local:qrasterizer.cpp:qSafeFloatToQScFixed
-#if defined(Q_PROCESSOR_X86_64)
 static inline QScFixed qSafeFloatToQScFixed(qreal x)
 {
     qreal tmp = x * QScFixedFactor;
@@ -1272,7 +1280,6 @@ static inline QScFixed qSafeFloatToQScFixed(qreal x)
 #endif
     return QScFixed(tmp);
 }
-#endif  // defined(Q_PROCESSOR_X86_64)
 
 //  from src/gui/painting/qrasterizer.cpp, line 713, as local:qrasterizer.cpp:qClipLine
 static inline bool qClipLine(QPointF *pt1, QPointF *pt2, const QRectF &clip)

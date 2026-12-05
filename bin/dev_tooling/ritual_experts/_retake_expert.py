@@ -312,11 +312,20 @@ class RetakeExpert(RitualExpert):
     #  of a function that takes a list of lists, which no specialization
     #  stood for before: the class file calls it. Constructors are
     #  above, and the Cute++ class's own rituals ('take', 'own') come
-    #  with its block below.
-    newLists = [
-        plan for plan in generator.getWritten()
-        if plan['kind'] not in ('constructor', 'take', 'own')
-        and plan['ritualName'] not in shipped]
+    #  with its block below. A file edited by hand may lack a ritual on
+    #  purpose, as one of a function Qt declares and defines nowhere,
+    #  which the hand edit took out: it gets the rituals of lists, maps
+    #  and method lists alone, as before 2026-12-04.
+    if done.get('byHand'):
+      appended = ('list', 'map', 'method list')
+      newLists = [
+          plan for plan in generator.getWritten()
+          if plan['kind'] in appended and plan['ritualName'] not in shipped]
+    else:
+      newLists = [
+          plan for plan in generator.getWritten()
+          if plan['kind'] not in ('constructor', 'take', 'own')
+          and plan['ritualName'] not in shipped]
     if (set(newKeys) == set(oldKeys) and not changed and not newCtors
         and not newLists):
       if done.get('byHand') or not self._bringCopies(text, cppPath)[1]:

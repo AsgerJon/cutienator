@@ -6,6 +6,13 @@
 //  includes the header of PulseAudio, which a machine with Qt's kit but
 //  without the development headers of PulseAudio lacks. Kept as it is when
 //  the generator runs again.
+//  Edited by hand on 2026-12-05: the rituals
+//  ritual_own_ZNK18QPulseAudioDevices15findAudioInputsEv and
+//  ritual_own_ZNK18QPulseAudioDevices16findAudioOutputsEv, added by the
+//  generator on 2026-12-02 under 'QT_CONFIG(pulseaudio)' alone, now stand
+//  under the same '__has_include(<pulse/pulseaudio.h>)' as the rest of
+//  the file, since QPulseAudioDevices is declared only when PulseAudio's
+//  headers are there.
 #include <QtMultimedia/qtmultimediaglobal.h>
 #include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
 #if QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)
@@ -548,7 +555,7 @@ void ritual_set_18QPulseAudioDevices11pulseEngine(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#if QT_CONFIG(pulseaudio)
+#if QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)
 
 //  QList<QAudioDevice> QPulseAudioDevices::findAudioInputs() const
 extern "C" Q_DECL_EXPORT
@@ -566,4 +573,4 @@ QList<QAudioDevice> *ritual_own_ZNK18QPulseAudioDevices16findAudioOutputsEv(
       static_cast<const OwnQPulseAudioDevices *>(self)->OwnQPulseAudioDevices::findAudioOutputs());
 }
 
-#endif  // QT_CONFIG(pulseaudio)
+#endif  // QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)

@@ -1,6 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlsignalnames_p.h, Qt 6.12.0. Changes made
 //  here are lost.
+//  Edited by hand on 2026-12-05: the ritual of
+//  changedHandlerNameToPropertyName(QUtf8StringView) no longer calls
+//  Qt's function. Qt 6.12.0 declares that overload in
+//  qqmlsignalnames_p.h but qqmlsignalnames.cpp never defines it, so no
+//  library of Qt offers it (the linker refused it on every system).
+//  The ritual now decodes the UTF-8 text, calls the QStringView
+//  overload Qt does export, and gives its answer back as UTF-8.
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -150,14 +157,17 @@ std::optional<QString> *ritual_ZN15QQmlSignalNames32changedHandlerNameToProperty
 //  std::optional<QByteArray>
 //      QQmlSignalNames::changedHandlerNameToPropertyName(QUtf8StringView
 //      handler)
+//  Edited by hand on 2026-12-05: Qt declares this overload but defines
+//  it nowhere, so the QStringView overload answers on the decoded text.
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_ZN15QQmlSignalNames32changedHandlerNameToPropertyNameE20QBasicUtf8StringViewILb0EE(
     const QUtf8StringView *handler) {
-  return [](std::optional<QByteArray> given) -> QByteArray * {
-    return given ? new QByteArray(std::move(*given)) : nullptr;
+  return [](std::optional<QString> given) -> QByteArray * {
+    return given ? new QByteArray(given->toUtf8()) : nullptr;
   }(
       QQmlSignalNames::changedHandlerNameToPropertyName(
-          *handler));
+          QStringView(QString::fromUtf8(
+              handler->data(), handler->size()))));
 }
 
 //  std::optional<QString>

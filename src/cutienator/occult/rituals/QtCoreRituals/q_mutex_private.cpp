@@ -8,6 +8,11 @@
 //  on Linux, macOS, FreeBSD and Windows, where it builds no
 //  QMutexPrivate and no destructor of it, and Windows has neither
 //  header. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-05: the rituals of QMutexPrivate::wait and
+//  QMutexPrivate::wakeUp stand under '!defined(QT_ALWAYS_USE_FUTEX)'
+//  too: Qt builds them only in qmutex_unix.cpp, which it compiles only
+//  where it uses no futex, so no library of Qt on Linux, macOS or
+//  Windows offers them, and each such system compiles them out.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(thread)
@@ -149,8 +154,10 @@ void ritual_set_13QMutexPrivate16possiblyUnlocked(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtCore/qdeadlinetimer.h>
+#include <QtCore/private/qfutex_p.h>
 
 #if QT_CONFIG(thread)
+#if !defined(QT_ALWAYS_USE_FUTEX)
 
 //  bool QMutexPrivate::wait(QDeadlineTimer timeout)
 extern "C" Q_DECL_EXPORT
@@ -166,4 +173,5 @@ void ritual_ZN13QMutexPrivate6wakeUpEv(QMutexPrivate *self) {
   self->wakeUp();
 }
 
+#endif  // !defined(QT_ALWAYS_USE_FUTEX)
 #endif  // QT_CONFIG(thread)

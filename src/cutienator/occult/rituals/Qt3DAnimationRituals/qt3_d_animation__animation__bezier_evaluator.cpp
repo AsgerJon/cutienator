@@ -1,6 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/6.12.0/Qt3DAnimation/private/bezierevaluator_p.h, Qt
 //  6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-05: the copied qCbrt was wrapped in
+//  '#if defined(Q_OS_LINUX)', so macOS and Windows lacked it and
+//  refused the copied findCubicRoots (undeclared 'qCbrt'), which took
+//  the whole file down there. Qt's source has no such condition; the
+//  wrap is gone, Qt's own Q_OS_ANDROID branch inside stays.
 #include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -25,7 +30,6 @@
 //  'inline' put before it where Qt did not write it.
 
 //  from ../qt3d/src/animation/backend/bezierevaluator.cpp, line 15, as local:bezierevaluator.cpp:qCbrt
-#if defined(Q_OS_LINUX)
 namespace {
 inline double qCbrt(double x)
 {
@@ -42,7 +46,6 @@ inline double qCbrt(double x)
 #endif
 }
 }  // namespace
-#endif  // defined(Q_OS_LINUX)
 
 //  from ../qt3d/src/animation/backend/bezierevaluator.cpp, line 130, as local:bezierevaluator.cpp:almostZero
 namespace Qt3DAnimation::Animation {

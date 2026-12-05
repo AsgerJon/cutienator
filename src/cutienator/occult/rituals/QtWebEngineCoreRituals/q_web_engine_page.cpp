@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineCore/qwebenginepage.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-05: the two runJavaScript rituals taking
+//  std::nullptr_t and the rituals of printToPdf(std::nullptr_t, ...) and
+//  printToPdfImpl, at the end of the file. The release of Qt 6.12.0 the
+//  four horsemen install has no nullptr_t overloads and no printToPdfImpl
+//  (the source RitualGenerator read is newer); see the comment there.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineCore/qwebenginepage.h>
 #include <QtCore/qstring.h>
@@ -29,6 +34,10 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <optional>
+#include <functional>
+#include <memory>
+#include <type_traits>
+#include <utility>
 #include <QtWebEngineCore/QWebEngineFrame>
 #include <QtCore/QAnyStringView>
 
@@ -1536,6 +1545,57 @@ QList<QString> *ritual_own_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionMod
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
+//  Edited by hand on 2026-12-05. The release of Qt 6.12.0 the four
+//  horsemen install declares neither runJavaScript(..., std::nullptr_t)
+//  nor printToPdf(std::nullptr_t, ...) nor printToPdfImpl; newer Qt
+//  (the source RitualGenerator read) does. The rituals below therefore
+//  run what those functions run in Qt's own header, using only what both
+//  have: runJavaScript(script, worldId, nullptr) is, in Qt's header,
+//  runJavaScriptImpl(script, worldId, nullptr), which both have.
+//  printToPdfImpl is called where the class has it; where it has not, the
+//  slot object is run from the std::function overload of printToPdf
+//  that Qt 6.12.0 has, with the std::shared_ptr<QByteArray> argument
+//  Qt's own printToPdf template gives it, and is let go of once that
+//  std::function is gone. A null callback becomes an empty
+//  std::function, which Qt 6.12.0 takes as no callback.
+
+//  Calls printToPdfImpl where Page has it (the more specialized one).
+template <typename Page>
+auto cutePrintToPdfImpl(
+    Page *self,
+    QtPrivate::QSlotObjectBase *callback,
+    const QPageLayout &layout,
+    const QPageRanges &ranges,
+    int) -> decltype(self->printToPdfImpl(callback, layout, ranges)) {
+  return self->printToPdfImpl(callback, layout, ranges);
+}
+
+//  Runs the slot object from printToPdf(std::function) where Page has no
+//  printToPdfImpl (Qt 6.12.0 as released).
+template <typename Page>
+void cutePrintToPdfImpl(
+    Page *self,
+    QtPrivate::QSlotObjectBase *callback,
+    const QPageLayout &layout,
+    const QPageRanges &ranges,
+    long) {
+  if (callback == nullptr) {
+    self->printToPdf(
+        std::function<void (const QByteArray &)>(), layout, ranges);
+    return;
+  }
+  std::shared_ptr<QtPrivate::QSlotObjectBase> owner(
+      callback, QtPrivate::QSlotObjectBase::Deleter());
+  std::function<void (const QByteArray &)> wrapped(
+      [owner](const QByteArray &result) {
+        std::shared_ptr<QByteArray> shared =
+            std::make_shared<QByteArray>(result);
+        void *args[] = {nullptr, &shared};
+        owner->call(nullptr, args);
+      });
+  self->printToPdf(wrapped, layout, ranges);
+}
+
 #if QT_DEPRECATED_SINCE(6, 15)
 //  void QWebEnginePage::runJavaScript(const QString &script, std::nullptr_t
 //      a1)
@@ -1543,7 +1603,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QWebEnginePage13runJavaScriptERK7QStringDn(
     QWebEnginePage *self,
     const QString *script) {
-  self->runJavaScript(*script, nullptr);
+  self->runJavaScriptImpl(*script, 0, nullptr);
 }
 #endif  // QT_DEPRECATED_SINCE(6, 15)
 
@@ -1555,7 +1615,7 @@ void ritual_ZN14QWebEnginePage13runJavaScriptERK7QStringjDn(
     QWebEnginePage *self,
     const QString *script,
     quint32 worldId) {
-  self->runJavaScript(*script, worldId, nullptr);
+  self->runJavaScriptImpl(*script, worldId, nullptr);
 }
 #endif  // QT_DEPRECATED_SINCE(6, 15)
 
@@ -1567,7 +1627,7 @@ void ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRanges(
     QWebEnginePage *self,
     const QPageLayout *layout,
     const QPageRanges *ranges) {
-  self->printToPdf(nullptr, *layout, *ranges);
+  cutePrintToPdfImpl(self, nullptr, *layout, *ranges, 0);
 }
 #endif  // QT_DEPRECATED_SINCE(6, 12)
 
@@ -1579,5 +1639,5 @@ void ritual_ZN14QWebEnginePage14printToPdfImplEPN9QtPrivate15QSlotObjectBaseERK1
     QtPrivate::QSlotObjectBase *callback,
     const QPageLayout *layout,
     const QPageRanges *ranges) {
-  self->printToPdfImpl(callback, *layout, *ranges);
+  cutePrintToPdfImpl(self, callback, *layout, *ranges, 0);
 }

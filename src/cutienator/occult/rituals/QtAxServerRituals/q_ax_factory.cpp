@@ -16,6 +16,12 @@
 //  the library does not link. At the end of this file it is given,
 //  through those macros, as a factory of no class: a server serving
 //  nothing.
+//  Edited by hand on 2026-12-05: in the Cute++ class CuteQAxFactory,
+//  'metaObject()' without a key now falls back on
+//  'QObject::metaObject()'. QAxFactory declares only
+//  'metaObject(const QString &key)', which hides QObject's
+//  'metaObject()', so 'QAxFactory::metaObject()' found no function
+//  without arguments and clang-cl refused the class on Windows.
 #include <QtCore/qglobal.h>
 #if defined(Q_OS_WIN)
 #include <QtAxServer/qaxfactory.h>
@@ -450,7 +456,7 @@ public:
                         void **) = nullptr;
 
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QAxFactory::metaObject();
+    return cuteClassMeta ? cuteClassMeta : QObject::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'

@@ -17,8 +17,11 @@
 //  Edited by hand on 2026-11-30: for Windows, Qt's accessTime, birthTime,
 //  metadataChangeTime and modificationTime and their helper
 //  fileTimeToQDateTime are taken from qfilesystemengine_win.cpp, as Qt's
-//  library there exports none of them. Kept as it is when the generator
-//  runs again.
+//  library there exports none of them. Edited by hand on 2026-12-05: the
+//  ritual of 'fillFromDirEnt(const struct dirent &)' added on 2026-12-02
+//  takes a 'const QT_DIRENT *' under defined(Q_OS_UNIX), for on Linux Qt's
+//  function takes 'struct dirent64' and 'struct dirent' was refused there.
+//  Kept as it is when the generator runs again.
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -745,13 +748,14 @@ QDateTime *ritual_ZNK19QFileSystemMetaData8fileTimeEN11QFileDevice8FileTimeE(
 }
 
 #if defined(Q_OS_UNIX)
-#if defined(Q_OS_LINUX)
 //  void QFileSystemMetaData::fillFromDirEnt(const struct dirent &statBuffer)
+//  Edited by hand on 2026-12-05: takes Qt's 'QT_DIRENT', 'struct dirent'
+//  on macOS (the name this ritual has there) and 'struct dirent64' on
+//  Linux, and stands under defined(Q_OS_UNIX) as Qt's function does.
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19QFileSystemMetaData14fillFromDirEntERK6dirent(
     QFileSystemMetaData *self,
-    const struct dirent *statBuffer) {
+    const QT_DIRENT *statBuffer) {
   self->fillFromDirEnt(*statBuffer);
 }
-#endif  // defined(Q_OS_LINUX)
 #endif  // defined(Q_OS_UNIX)

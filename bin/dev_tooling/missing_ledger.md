@@ -307,6 +307,36 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-05, scrolls of the four horsemen of 9219a7960 (20261205-0741):
+  all green, every target file built (Linux 147, macOS, Intel Mac and
+  Windows 145), the bridges' tests 45 OK on each, Linux's real D-Bus
+  programs 27 of 27. Left out besides the method lists of private
+  classes (S1): rituals and copied code in 35 ritual files, 23 of them
+  new with the finishing class run. All 35 looked at by hand (a
+  workflow: one fixer and one skeptical verifier per file; none
+  refuted), 33 edited, each in by_hand.txt: copies RetakeExpert or an
+  earlier run put in twice (QQC2::QCommonStyle, QQuickStyleItem,
+  QQuickStyleItemScrollViewCorner, QWinOverlappedIoNotifier,
+  QJpUnicodeConv), copied code wrapped in a system condition Qt's source
+  has not (qCbrt of BezierEvaluator and FCurve, loadRulesFromFile,
+  FDot16FixedDiv, qSafeFloatToQScFixed), code of functions Qt does not
+  export copied (QDockAreaLayoutItem's copy constructor, which made the
+  whole of q_dock_area_layout fail to link; localPort/peerPort of
+  QBluetoothSocketPrivateBluezDBus; QUtf8::compareUtf8;
+  QQmlValueTypeProvider's populate/createValueType), types spelled for
+  every system (Sphere's Vector3D, QProcessEnvironmentPrivate::Map,
+  QT_DIRENT), and rituals of functions a system lacks put under Qt's own
+  condition (QMutexPrivate wait/wakeUp without futex, QUuid's quint128,
+  QBluetoothServiceInfoPrivate on macOS, QWebEngine 6.12's missing
+  printToPdfImpl). Known gaps kept, each a function Qt declares and
+  defines nowhere: QQmlJS::LoggerCategoryPrivate ==/!=, QQuickTimeLine::
+  sync, QWindowSystemInterface::handleExtendedKeyEvent(QInputDevice),
+  QDesignerWidgetItem::subjectToStretch, ToolBarEventFilter::
+  withinHandleArea; QQuickGraphsItem::calculateLabelRotation(float)
+  dropped again. RetakeExpert no longer appends plain rituals to a file
+  edited by hand (it had put that one back). Checked here: the 12 of
+  QtCore, QtGui and QtWidgets compile for Linux and for Windows.
+
 - 2026-12-04, gap category 3 (lists, maps, sets), the finishing class
   run on gcheap (96 min, 20 workers; tmp/keep/finish/gen/finish_run.py
   with RitualGenerator.retake). RitualGenerator: ListExpert takes

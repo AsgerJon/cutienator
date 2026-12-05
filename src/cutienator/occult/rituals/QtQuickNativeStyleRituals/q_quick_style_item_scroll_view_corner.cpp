@@ -20,7 +20,11 @@
 //  when the generator runs again. Edited again on 2026-11-29: the rituals
 //  added at the end (phase 2) stand under the same condition, with the code
 //  of Qt's they need, which Qt's library offers under no name, taken from
-//  Qt's source.
+//  Qt's source. Edited by hand on 2026-12-05: the inline copy of
+//  'initStyleOption' the generator added again before the line of dashes
+//  goes (macOS refused it: inline declaration follows the non-inline
+//  definition in the whole of Qt's source above); the ritual of
+//  'initStyleOption' calls that one definition.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
@@ -214,18 +218,6 @@ int QQuickStyleItemScrollViewCorner::qt_metacall(QMetaObject::Call _c, int _id, 
 }
 QT_WARNING_POP
 
-//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemscrollviewcorner.cpp, line 80, as _ZNK31QQuickStyleItemScrollViewCorner15initStyleOptionERN4QQC218QStyleOptionSliderE
-inline void QQuickStyleItemScrollViewCorner::initStyleOption(QStyleOptionSlider &styleOption) const
-{
-    initStyleOptionBase(styleOption);
-
-    styleOption.subControls = QStyle::SC_ScrollBarGroove;
-    styleOption.activeSubControls = QStyle::SC_None;
-    styleOption.pageStep = 1000;
-    styleOption.minimum = 0;
-    styleOption.maximum = 1;
-    styleOption.sliderValue = 0;
-}
 //  -----------------------------------------------------------------------
 #endif  // defined(Q_OS_MACOS)
 

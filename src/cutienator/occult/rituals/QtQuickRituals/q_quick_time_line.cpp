@@ -5,6 +5,11 @@
 //  Qt declares but its library does not offer (undefined
 //  reference when linking), and its row.
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-05: the ritual of QQuickTimeLine::sync()
+//  came back at the end of the file on 2026-12-02 and stays there as
+//  a known gap. Qt declares sync() and defines it nowhere (its body is
+//  commented out in qquicktimeline.cpp), so every system leaves this
+//  ritual out and the cute function raises NotImplementedError.
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
@@ -745,6 +750,9 @@ int ritual_ZN14QQuickTimeLine11qt_metacallEN11QMetaObject4CallEiPPv(
 }
 
 //  void QQuickTimeLine::sync()
+//  Qt declares it and defines it nowhere, so no library of Qt offers
+//  it and Summon leaves this ritual out on every system (by hand,
+//  2026-12-05).
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QQuickTimeLine4syncEv(QQuickTimeLine *self) {
   self->sync();

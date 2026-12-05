@@ -3,6 +3,11 @@
 //  6.12.0.
 //  Edited by hand on 2026-11-25: took out the two-argument distanceToPlane,
 //  which the header declares and Qt's source never defines, and its row.
+//  Edited by hand on 2026-12-05: the two-argument distanceToPlane is kept
+//  after all. The class run's block of 2026-12-02 brought it back, and
+//  Qt exports no code for it on any system (declared, never defined), so
+//  its ritual runs the code of Qt's QVector3D::distanceToPlane(plane,
+//  normal) from qvectornd.cpp, written for doubles, in place of a call.
 //  Kept as it is when the generator runs again.
 #include <QtPositioning/6.12.0/QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/QtPositioning>
@@ -408,5 +413,11 @@ double ritual_ZNK15QDoubleVector3D15distanceToPlaneERKS_S1_(
     const QDoubleVector3D *self,
     const QDoubleVector3D *plane,
     const QDoubleVector3D *normal) {
-  return self->distanceToPlane(*plane, *normal);
+  //  Qt declares this function and defines it nowhere, so no target
+  //  file could link a call to it. The body below is Qt's own code of
+  //  QVector3D::distanceToPlane(QVector3D plane, QVector3D normal) in
+  //  qtbase/src/gui/math3d/qvectornd.cpp, written for doubles; it is
+  //  the same as the three-argument QDoubleVector3D::distanceToPlane
+  //  once that has made its normal.
+  return QDoubleVector3D::dotProduct(*self - *plane, *normal);
 }

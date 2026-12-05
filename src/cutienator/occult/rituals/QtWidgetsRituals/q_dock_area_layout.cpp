@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/6.12.0/QtWidgets/private/qdockarealayout_p.h, Qt 6.12.0.
 //  Changes made here are lost.
+//  Edited by hand on 2026-12-05: the copy constructor of
+//  QDockAreaLayoutItem is copied from Qt's source, since Qt does not
+//  export it and every ritual of the file needed it to link.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(dockwidget)
@@ -556,6 +559,18 @@ inline QDockAreaLayoutItem::~QDockAreaLayoutItem()
 {
     delete subinfo;
     delete placeHolderItem;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 80, as _ZN19QDockAreaLayoutItemC1ERKS_
+//  (copied by hand on 2026-12-05: Qt does not export it)
+inline QDockAreaLayoutItem::QDockAreaLayoutItem(const QDockAreaLayoutItem &other)
+    : widgetItem(other.widgetItem), subinfo(nullptr), placeHolderItem(nullptr), pos(other.pos),
+        size(other.size), flags(other.flags)
+{
+    if (other.subinfo != nullptr)
+        subinfo = new QDockAreaLayoutInfo(*other.subinfo);
+    else if (other.placeHolderItem != nullptr)
+        placeHolderItem = new QPlaceHolderItem(*other.placeHolderItem);
 }
 
 //  from src/widgets/widgets/qdockarealayout.cpp, line 1483, as _ZNK19QDockAreaLayoutInfo18indexOfPlaceHolderERK7QString

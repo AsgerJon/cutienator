@@ -7,6 +7,11 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
+//  Edited by hand on 2026-12-05: the rituals localPort and peerPort
+//  (added 2026-12-02) needed Qt's own code of these two functions,
+//  which Qt's library does not export; it is copied below them from
+//  qbluetoothsocket_bluezdbus.cpp, with bluez_data_p.h included for
+//  sockaddr_rc and sockaddr_l2.
 #include <QtBluetooth/qtbluetoothglobal.h>
 #include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
 #if QT_CONFIG(bluez)
@@ -371,6 +376,71 @@ void ritual_set_32QBluetoothSocketPrivateBluezDBus11localSocket(
 //  constructors of a class whose abstract methods Python now writes.
 
 #if QT_CONFIG(bluez)
+#include <QtBluetooth/6.12.0/QtBluetooth/private/bluez_data_p.h>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtconnectivity/src/bluetooth/qbluetoothsocket_bluezdbus.cpp, line 373, as _ZNK32QBluetoothSocketPrivateBluezDBus9localPortEv
+inline quint16 QBluetoothSocketPrivateBluezDBus::localPort() const
+{
+    int descriptor = -1;
+
+    if (localSocket)
+        descriptor = int(localSocket->socketDescriptor());
+    if (descriptor == -1)
+        return 0;
+
+     if (socketType == QBluetoothServiceInfo::RfcommProtocol) {
+        sockaddr_rc addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getsockname(descriptor, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return (addr.rc_channel);
+    } else if (socketType == QBluetoothServiceInfo::L2capProtocol) {
+        sockaddr_l2 addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getsockname(descriptor, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return addr.l2_psm;
+    }
+
+    return 0;
+}
+
+//  from ../qtconnectivity/src/bluetooth/qbluetoothsocket_bluezdbus.cpp, line 419, as _ZNK32QBluetoothSocketPrivateBluezDBus8peerPortEv
+inline quint16 QBluetoothSocketPrivateBluezDBus::peerPort() const
+{
+    int descriptor = -1;
+
+    if (localSocket)
+        descriptor = int(localSocket->socketDescriptor());
+    if (descriptor == -1)
+        return 0;
+
+    if (socketType == QBluetoothServiceInfo::RfcommProtocol) {
+        sockaddr_rc addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getpeername(descriptor, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return addr.rc_channel;
+    } else if (socketType == QBluetoothServiceInfo::L2capProtocol) {
+        sockaddr_l2 addr;
+        socklen_t addrLength = sizeof(addr);
+
+        if (::getpeername(descriptor, reinterpret_cast<sockaddr *>(&addr), &addrLength) == 0)
+            return addr.l2_psm;
+    }
+
+    return 0;
+}
+//  -----------------------------------------------------------------------
 
 //  quint16 QBluetoothSocketPrivateBluezDBus::localPort() const
 extern "C" Q_DECL_EXPORT

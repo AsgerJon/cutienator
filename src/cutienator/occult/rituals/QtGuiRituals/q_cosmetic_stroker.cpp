@@ -1,6 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qcosmeticstroker_p.h, Qt 6.12.0. Changes made
 //  here are lost.
+//  Edited by hand on 2026-12-05: the copied FDot16FixedDiv was wrapped
+//  in Q_PROCESSOR_X86_64, which Qt's source does not do, so macOS on Apple
+//  silicon lacked it and refused the copied calculateLastPoint and drawPath
+//  (rituals ritual_ZN16QCosmeticStroker18calculateLastPointEdddd and
+//  ritual_ZN16QCosmeticStroker8drawPathERK11QVectorPath). The wrapper is
+//  gone, and FDot16 has Qt's own 32-bit branch again.
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -26,6 +32,8 @@
 //  from src/gui/painting/qcosmeticstroker.cpp, line 27, as local:qcosmeticstroker.cpp:FDot16
 #if Q_PROCESSOR_WORDSIZE == 8
 typedef qint64 FDot16;
+#else
+typedef int FDot16;
 #endif  // Q_PROCESSOR_WORDSIZE == 8
 
 //  from src/gui/painting/qcosmeticstroker.cpp, line 32, as local:qcosmeticstroker.cpp:toF26Dot6
@@ -228,7 +236,6 @@ inline bool QCosmeticStroker::clipLine(qreal &x1, qreal &y1, qreal &x2, qreal &y
 }
 
 //  from src/gui/painting/qcosmeticstroker.cpp, line 39, as local:qcosmeticstroker.cpp:FDot16FixedDiv
-#if defined(Q_PROCESSOR_X86_64)
 inline static FDot16 FDot16FixedDiv(int x, int y)
 {
 #if Q_PROCESSOR_WORDSIZE == 8
@@ -239,7 +246,6 @@ inline static FDot16 FDot16FixedDiv(int x, int y)
     return x * (1<<16) / y;
 #endif
 }
-#endif  // defined(Q_PROCESSOR_X86_64)
 
 //  from src/gui/painting/qcosmeticstroker.cpp, line 343, as _ZN16QCosmeticStroker8drawLineERK7QPointFS2_
 inline void QCosmeticStroker::drawLine(const QPointF &p1, const QPointF &p2)

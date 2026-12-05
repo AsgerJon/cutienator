@@ -6,6 +6,9 @@
 //  'darwin/btraii_p.h', a path of Qt's source tree that no installed Qt has,
 //  so the header is broken on Qt's side there. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-05: the rituals added on 2026-12-02
+//  (qt_metacast, qt_metacall, attributes get and set) put under the
+//  same '!defined(Q_OS_MACOS)' as the rest, for the same reason.
 #include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
 #if !defined(Q_OS_MACOS)
 #include <QtBluetooth/QtBluetooth>
@@ -459,6 +462,7 @@ void ritual_set_28QBluetoothServiceInfoPrivate10registered(
 #include <QtCore/qhash.h>
 #include <iterator>
 
+#if !defined(Q_OS_MACOS)
 //  void *QBluetoothServiceInfoPrivate::qt_metacast(const char *a0)
 extern "C" Q_DECL_EXPORT
 void *ritual_ZN28QBluetoothServiceInfoPrivate11qt_metacastEPKc(
@@ -494,3 +498,5 @@ void ritual_set_28QBluetoothServiceInfoPrivate10attributes(
     const QMap<unsigned short, QVariant> *value) {
   self->attributes = *value;
 }
+
+#endif  // !defined(Q_OS_MACOS)

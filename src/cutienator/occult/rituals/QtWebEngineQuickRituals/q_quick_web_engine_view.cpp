@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengineview_p.h,
 //  Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-05: the ritual of runJavaScript taking a
+//  QtPrivate::QSlotObjectBase. Qt 6.12.0's QtWebEngineQuick does not
+//  declare that function (it came with QtWebEngine 6.140), so there the
+//  ritual hands the slot object to the std::function overload instead.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
 #include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
@@ -33,6 +37,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <functional>
 
 //  Only a class built on QQuickWebEngineView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -2052,5 +2057,25 @@ void ritual_ZN19QQuickWebEngineView13runJavaScriptERK7QStringPN9QtPrivate15QSlot
     QQuickWebEngineView *self,
     const QString *script,
     QtPrivate::QSlotObjectBase *resultCallback) {
+#if QTWEBENGINEQUICK_VERSION >= QT_VERSION_CHECK(6, 140, 0)
   self->runJavaScript(*script, resultCallback);
+#else
+  //  Qt 6.12.0 has no such function. As QtWebEngine 6.140 does, the
+  //  view takes ownership of the slot object and calls it once with the
+  //  result as a QVariant; with no slot object no result is asked for.
+  if (!resultCallback) {
+    self->runJavaScript(
+        *script, std::function<void(const QVariant &)>());
+    return;
+  }
+  QtPrivate::SlotObjSharedPtr callback(
+      QtPrivate::SlotObjUniquePtr{resultCallback});
+  self->runJavaScript(
+      *script,
+      std::function<void(const QVariant &)>(
+          [callback](const QVariant &result) {
+            void *args[] = {nullptr, const_cast<QVariant *>(&result)};
+            callback->call(nullptr, args);
+          }));
+#endif
 }

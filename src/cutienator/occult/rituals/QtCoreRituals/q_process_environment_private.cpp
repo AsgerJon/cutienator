@@ -4,6 +4,10 @@
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
 //  longer does. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-05: ritual_get_ and ritual_set_ of
+//  QProcessEnvironmentPrivate::vars spell the map type as Qt's own
+//  QProcessEnvironmentPrivate::Map, so they compile on Windows, where
+//  the key is QProcEnvKey and the value QString.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(processenvironment)
@@ -243,8 +247,11 @@ void ritual_set_26QProcessEnvironmentPrivate7nameMap(
 #if QT_CONFIG(processenvironment)
 
 //  reads the data member Map QProcessEnvironmentPrivate::vars
+//  (edited by hand on 2026-12-05: the type is spelled as Qt's own
+//  QProcessEnvironmentPrivate::Map, which on Windows is
+//  QMap<QProcEnvKey, QString>, not QMap<QByteArray, QProcEnvValue>)
 extern "C" Q_DECL_EXPORT
-QMap<QByteArray, QProcEnvValue> *ritual_get_26QProcessEnvironmentPrivate4vars(
+QProcessEnvironmentPrivate::Map *ritual_get_26QProcessEnvironmentPrivate4vars(
     QProcessEnvironmentPrivate *self) {
   return &self->vars;
 }
@@ -253,7 +260,7 @@ QMap<QByteArray, QProcEnvValue> *ritual_get_26QProcessEnvironmentPrivate4vars(
 extern "C" Q_DECL_EXPORT
 void ritual_set_26QProcessEnvironmentPrivate4vars(
     QProcessEnvironmentPrivate *self,
-    const QMap<QByteArray, QProcEnvValue> *value) {
+    const QProcessEnvironmentPrivate::Map *value) {
   self->vars = *value;
 }
 

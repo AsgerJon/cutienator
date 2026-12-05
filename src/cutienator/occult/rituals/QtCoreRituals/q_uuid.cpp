@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/quuid.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  instances of templates of the class: 2. Kept as it is when the generator
-//  runs again.
+//  runs again. Edited by hand on 2026-12-05: ritual_drop_QUuid__quint128
+//  wrapped in QT_SUPPORTS_INT128 like the rituals giving a quint128, since
+//  quint128 does not exist where that is not defined (MSVC on Windows).
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtCore/quuid.h>
@@ -356,8 +358,10 @@ quint128 *ritual_ZNK5QUuid9toUInt128EN8QSysInfo6EndianE(
 }
 #endif  // defined(QT_SUPPORTS_INT128)
 
+#if defined(QT_SUPPORTS_INT128)
 //  a quint128 a ritual of QUuid gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QUuid__quint128(quint128 *self) {
   delete self;
 }
+#endif  // defined(QT_SUPPORTS_INT128)

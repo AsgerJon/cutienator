@@ -9,7 +9,13 @@
 //  Cute class. Edited by hand on 2026-11-30: the whole of
 //  qwinoverlappedionotifier.cpp is taken from Qt's source, with moc's code,
 //  so the constructor, tr, setEnabled and the Cute class are written after
-//  all. Kept as it is when the generator runs again.
+//  all. Kept as it is when the generator runs again. Edited by hand on
+//  2026-12-05: a second, 'inline' copy of the constructor, destructor,
+//  setHandle, handle, setEnabled, waitForAnyNotified and waitForNotified
+//  was added after moc's code; the whole of qwinoverlappedionotifier.cpp
+//  above already defines them, so Windows refused the second copy
+//  ("inline declaration follows non-inline definition"). It is removed;
+//  no ritual changes.
 #include <QtSerialPort/qserialportglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
@@ -624,85 +630,6 @@ void QWinOverlappedIoNotifier::_q_notify()
 }
 QT_WARNING_POP
 
-//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 224, as _ZN24QWinOverlappedIoNotifierC1EP7QObject
-inline QWinOverlappedIoNotifier::QWinOverlappedIoNotifier(QObject *parent)
-    : QObject(*new QWinOverlappedIoNotifierPrivate, parent)
-{
-    Q_D(QWinOverlappedIoNotifier);
-    WaitForSingleObject(d->iocpInstanceLock, INFINITE);
-    if (!d->iocp)
-        d->iocp = new QWinIoCompletionPort;
-    d->iocpInstanceRefCount++;
-    ReleaseMutex(d->iocpInstanceLock);
-
-    d->hSemaphore = CreateSemaphore(NULL, 0, 255, NULL);
-    d->hResultsMutex = CreateMutex(NULL, FALSE, NULL);
-    connect(this, SIGNAL(_q_notify()), this, SLOT(_q_notified()), Qt::QueuedConnection);
-}
-
-//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 239, as _ZN24QWinOverlappedIoNotifierD1Ev
-inline QWinOverlappedIoNotifier::~QWinOverlappedIoNotifier()
-{
-    Q_D(QWinOverlappedIoNotifier);
-    setEnabled(false);
-    CloseHandle(d->hResultsMutex);
-    CloseHandle(d->hSemaphore);
-
-    WaitForSingleObject(d->iocpInstanceLock, INFINITE);
-    if (!--d->iocpInstanceRefCount) {
-        delete d->iocp;
-        d->iocp = 0;
-    }
-    ReleaseMutex(d->iocpInstanceLock);
-}
-
-//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 254, as _ZN24QWinOverlappedIoNotifier9setHandleEPv
-inline void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)
-{
-    Q_D(QWinOverlappedIoNotifier);
-    d->hHandle = h;
-}
-
-//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 260, as _ZNK24QWinOverlappedIoNotifier6handleEv
-inline Qt::HANDLE QWinOverlappedIoNotifier::handle() const
-{
-    Q_D(const QWinOverlappedIoNotifier);
-    return d->hHandle;
-}
-
-//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 266, as _ZN24QWinOverlappedIoNotifier10setEnabledEb
-inline void QWinOverlappedIoNotifier::setEnabled(bool enabled)
-{
-    Q_D(QWinOverlappedIoNotifier);
-    if (enabled)
-        d->iocp->registerNotifier(d);
-    else
-        d->iocp->unregisterNotifier(d);
-}
-
-//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 326, as _ZN24QWinOverlappedIoNotifier18waitForAnyNotifiedE14QDeadlineTimer
-inline OVERLAPPED *QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer deadline)
-{
-    Q_D(QWinOverlappedIoNotifier);
-    QScopedAtomicIntIncrementor saii(d->waiting);
-    OVERLAPPED *result = d->waitForAnyNotified(deadline);
-    return result;
-}
-
-//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 341, as _ZN24QWinOverlappedIoNotifier15waitForNotifiedE14QDeadlineTimerP11_OVERLAPPED
-inline bool QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer deadline, OVERLAPPED *overlapped)
-{
-    Q_D(QWinOverlappedIoNotifier);
-    QScopedAtomicIntIncrementor saii(d->waiting);
-    while (!deadline.hasExpired()) {
-        OVERLAPPED *triggeredOverlapped = waitForAnyNotified(deadline);
-        if (!triggeredOverlapped)
-            return false;
-        if (triggeredOverlapped == overlapped)
-            return true;
-    }
-    return false;
-}
 //  -----------------------------------------------------------------------
 #endif  // defined(Q_OS_WIN)
 

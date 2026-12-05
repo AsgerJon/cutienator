@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/6.12.0/QtCore/private/qloggingregistry_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+//  Edited by hand 2026-12-05: the copied loadRulesFromFile is no
+//  longer kept to Linux, so the copied initializeRules and its ritual
+//  ritual_ZN16QLoggingRegistry15initializeRulesEv stand on macOS and
+//  Windows too (Qt exports initializeRules only in test builds).
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -239,7 +243,11 @@ inline void QLoggingRegistry::defaultCategoryFilter(QLoggingCategory *cat)
 #define warnMsg QMessageLogger(QT_MESSAGELOG_FILE, QT_MESSAGELOG_LINE, QT_MESSAGELOG_FUNC, "qt.core.logging").warning
 
 //  from src/corelib/io/qloggingregistry.cpp, line 293, as local:qloggingregistry.cpp:loadRulesFromFile
-#if defined(Q_OS_LINUX)
+//  Edited by hand 2026-12-05: Qt compiles this function on every
+//  system (its own '#ifdef Q_OS_WIN' inside picks the way to open the
+//  file), so the Linux-only wrap around it is taken away. It reads
+//  errno, so <cerrno> is pulled in for every system.
+#include <cerrno>
 static QList<QLoggingRule> loadRulesFromFile(const QString &filePath)
 {
     Q_ASSERT(!filePath.isEmpty());
@@ -277,7 +285,6 @@ static QList<QLoggingRule> loadRulesFromFile(const QString &filePath)
     }
     return QList<QLoggingRule>();
 }
-#endif  // defined(Q_OS_LINUX)
 
 //  from src/corelib/io/qloggingregistry.cpp, line 157, as _ZN22QLoggingSettingsParser10setContentE11QStringViewDs
 inline void QLoggingSettingsParser::setContent(QStringView content, char16_t separator)

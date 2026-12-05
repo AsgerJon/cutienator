@@ -3,7 +3,9 @@
 //  hand on 2026-11-25: the ritual of the handleExtendedKeyEvent taking a
 //  QInputDevice is taken out, as Qt's library does not offer it (undefined
 //  reference). Kept as it is when the generator runs again. Also added by
-//  hand on 2026-11-25, instances of templates of the class: 69.
+//  hand on 2026-11-25, instances of templates of the class: 69. Edited by
+//  hand on 2026-12-05: RitualGenerator put that ritual back on 2026-12-02;
+//  it stays, marked as a known gap (see the comment above it at the end).
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -1966,6 +1968,12 @@ QWindowSystemInterface *ritual_ZN22QWindowSystemInterfaceC1ERKS_(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
+//  Known gap, noted by hand on 2026-12-05: Qt 6.12 declares this
+//  overload in qwindowsysteminterface.h but defines it nowhere (Qt's
+//  qwindowsysteminterface.cpp has only the two overloads without the
+//  device). No library of Qt offers it: not libQt6Gui.so, Qt6Gui.lib or
+//  QtGui.framework. Summon leaves it out on every system and the cute
+//  function raises NotImplementedError when called.
 //  bool QWindowSystemInterface::handleExtendedKeyEvent(QWindow *window,
 //      ulong timestamp, const QInputDevice *device, QEvent::Type type, int
 //      key, Qt::KeyboardModifiers modifiers, quint32 nativeScanCode, quint32
