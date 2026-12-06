@@ -6,6 +6,8 @@
 //  hand on 2026-11-25, instances of templates of the class: 69. Edited by
 //  hand on 2026-12-05: RitualGenerator put that ritual back on 2026-12-02;
 //  it stays, marked as a known gap (see the comment above it at the end).
+//  Added by hand on 2026-12-06: the two handleTouchEvent of the template
+//  with DefaultDelivery, which the instances of 2026-11-25 lacked.
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -1765,6 +1767,47 @@ bool ritual_ZN22QWindowSystemInterface22handleTouchCancelEventINS_15DefaultDeliv
       QWindowSystemInterface::DefaultDelivery>(
       window,
       device,
+      QFlags<Qt::KeyboardModifier>::fromInt(mods));
+}
+
+//  static bool QWindowSystemInterface::handleTouchEvent<
+//      QWindowSystemInterface::DefaultDelivery>(QWindow *window, const
+//      QPointingDevice *device, const QList<struct TouchPoint> &points,
+//      Qt::KeyboardModifiers mods)
+//  Written by hand on 2026-12-06: the instances of the template written
+//  on 2026-11-25 lacked it.
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QWindowSystemInterface16handleTouchEventINS_15DefaultDeliveryEEEbP7QWindowPK15QPointingDeviceRK5QListINS_10TouchPointEE6QFlagsIN2Qt16KeyboardModifierEE(
+    QWindow *window,
+    const QPointingDevice *device,
+    const QList<QWindowSystemInterface::TouchPoint> *points,
+    int mods) {
+  return QWindowSystemInterface::handleTouchEvent<
+      QWindowSystemInterface::DefaultDelivery>(
+      window,
+      device,
+      *points,
+      QFlags<Qt::KeyboardModifier>::fromInt(mods));
+}
+
+//  static bool QWindowSystemInterface::handleTouchEvent<
+//      QWindowSystemInterface::DefaultDelivery>(QWindow *window, ulong
+//      timestamp, const QPointingDevice *device, const QList<struct
+//      TouchPoint> &points, Qt::KeyboardModifiers mods)
+//  Written by hand on 2026-12-06, as the one above.
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QWindowSystemInterface16handleTouchEventINS_15DefaultDeliveryEEEbP7QWindowmPK15QPointingDeviceRK5QListINS_10TouchPointEE6QFlagsIN2Qt16KeyboardModifierEE(
+    QWindow *window,
+    ulong timestamp,
+    const QPointingDevice *device,
+    const QList<QWindowSystemInterface::TouchPoint> *points,
+    int mods) {
+  return QWindowSystemInterface::handleTouchEvent<
+      QWindowSystemInterface::DefaultDelivery>(
+      window,
+      timestamp,
+      device,
+      *points,
       QFlags<Qt::KeyboardModifier>::fromInt(mods));
 }
 

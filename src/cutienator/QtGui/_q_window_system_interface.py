@@ -5,7 +5,10 @@ QWindowSystemInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/qpa/qwindowsysteminterface.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save the 25 functions of the 19 names
+#  'handleApplicationStateChanged' to 'handleWindowStateChanged' (the
+#  templates whose delivery has a default), written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -25,6 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMimeData, QPoint, QPointF, QRect, QUrl
+  from . import QRegion
   from . import QInputDevice, QPlatformDragQtResponse
   from . import QPlatformDropQtResponse, QPlatformScreen, QPointingDevice
   from . import QScreen, QWindow
@@ -40,6 +44,7 @@ else:
   QPointF = WAIT['QPointF']
   QPointingDevice = WAIT['QPointingDevice']
   QRect = WAIT['QRect']
+  QRegion = WAIT['QRegion']
   QScreen = WAIT['QScreen']
   QUrl = WAIT['QUrl']
   QWindow = WAIT['QWindow']
@@ -102,16 +107,10 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWindowSystemInterface back gives a copy the ritual
     made for Python, in a new cute QWindowSystemInterface.
-  - Each name of Qt's QWindowSystemInterface that has no cute function yet,
-    'handleApplicationStateChanged', 'handleApplicationTermination',
-    'handleCloseEvent', 'handleContextMenuEvent', 'handleEnterEvent',
-    'handleExposeEvent', 'handleFocusWindowChanged', 'handleGeometryChange',
-    'handleKeyEvent', 'handleLeaveEvent', 'handleMouseEvent',
-    'handlePaintEvent', 'handleSafeAreaMarginsChanged', 'handleThemeChange',
-    'handleTouchCancelEvent', 'handleTouchEvent',
-    'handleWindowDevicePixelRatioChanged', 'handleWindowScreenChanged',
-    'handleWindowStateChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - The functions of Qt's templates whose one parameter, the delivery, has
+    a default ('handleCloseEvent', 'handleMouseEvent', ... 19 names) are
+    written by hand, each calling the instance with
+    QWindowSystemInterface::DefaultDelivery, as C++ calls them.
   """
 
   #  The classes Qt writes inside QWindowSystemInterface, each a class in
@@ -4079,219 +4078,1362 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def handleApplicationStateChanged(*__, **_) -> Never:
+  @overload(Qt.ApplicationState)
+  @overload(Qt.ApplicationState, bool)
+  def handleApplicationStateChanged(
+      newState: Qt.ApplicationState,
+      forcePropagate: bool = False,
+  ) -> None:
     """
-    Qt's 'QWindowSystemInterface::handleApplicationStateChanged': a template:
-    a pattern and no single function.
+    Calls Qt's 'void QWindowSystemInterface::handleApplicationStateChanged(
+    Qt::ApplicationState newState, bool forcePropagate)', of the template
+    whose one parameter, the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleApplicationStateChanged
+
+    Parameters
+    ----------
+
+    newState : Qt.ApplicationState
+      Passed on as its number.
+
+    forcePropagate : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleApplicationStateChanged' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleApplicationStateChanged': a "
-        "template: a pattern and no single function.")
+    #  void QWindowSystemInterface::handleApplicationStateChanged(
+    #      Qt::ApplicationState newState, bool forcePropagate)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface29handleApplicationStateChangedINS'
+        '_15DefaultDeliveryEEEvN2Qt16ApplicationStateEb',
+        newState.value, forcePropagate,
+    )
 
   @staticmethod
-  def handleApplicationTermination(*__, **_) -> Never:
+  @overload()
+  def handleApplicationTermination() -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleApplicationTermination': a template:
-    a pattern and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleApplicationTermination()',
+    of the template whose one parameter, the delivery, has a default: as C++
+    calls it, with QWindowSystemInterface::DefaultDelivery. Written by hand:
+    a template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleApplicationTermination
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleApplicationTermination' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleApplicationTermination': a "
-        "template: a pattern and no single function.")
+    #  bool QWindowSystemInterface::handleApplicationTermination()
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface28handleApplicationTerminationINS_'
+        '15DefaultDeliveryEEEbv',
+    )
 
   @staticmethod
-  def handleCloseEvent(*__, **_) -> Never:
+  @overload(QWindow)
+  @overload(NoneType)
+  def handleCloseEvent(window: Optional[QWindow]) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleCloseEvent': a template: a pattern
-    and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleCloseEvent(QWindow
+    *window)', of the template whose one parameter, the delivery, has a
+    default: as C++ calls it, with QWindowSystemInterface::DefaultDelivery.
+    Written by hand: a template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleCloseEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleCloseEvent' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleCloseEvent': a template: "
-        "a pattern and no single function.")
+    #  bool QWindowSystemInterface::handleCloseEvent(QWindow *window)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleCloseEventINS_15DefaultDel'
+        'iveryEEEbP7QWindow',
+        CuteMixin._addressOf(window),
+    )
 
   @staticmethod
-  def handleContextMenuEvent(*__, **_) -> Never:
+  @overload(QWindow, bool, QPoint, QPoint, Qt.KeyboardModifiers)
+  @overload(NoneType, bool, QPoint, QPoint, Qt.KeyboardModifiers)
+  def handleContextMenuEvent(
+      window: Optional[QWindow],
+      mouseTriggered: bool,
+      pos: QPoint,
+      globalPos: QPoint,
+      modifiers: Qt.KeyboardModifiers,
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleContextMenuEvent': a template: a
-    pattern and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleContextMenuEvent(QWindow
+    *window, bool mouseTriggered, const QPoint &pos, const QPoint &globalPos,
+    Qt::KeyboardModifiers modifiers)', of the template whose one parameter,
+    the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleContextMenuEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mouseTriggered : bool
+      Passed on as it is.
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    globalPos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    modifiers : Qt.KeyboardModifiers
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleContextMenuEvent' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleContextMenuEvent': a template: a "
-        "pattern and no single function.")
+    #  bool QWindowSystemInterface::handleContextMenuEvent(QWindow *window,
+    #      bool mouseTriggered, const QPoint &pos, const QPoint &globalPos,
+    #      Qt::KeyboardModifiers modifiers)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface22handleContextMenuEventINS_15Defa'
+        'ultDeliveryEEEbP7QWindowbRK6QPointS6_6QFlagsIN2Qt16KeyboardModifier'
+        'EE',
+        CuteMixin._addressOf(window), mouseTriggered,
+        CuteMixin._valueOf(pos), CuteMixin._valueOf(globalPos),
+        modifiers.value,
+    )
 
   @staticmethod
-  def handleEnterEvent(*__, **_) -> Never:
+  @overload(QWindow)
+  @overload(NoneType)
+  @overload(QWindow, QPointF)
+  @overload(NoneType, QPointF)
+  @overload(QWindow, QPointF, QPointF)
+  @overload(NoneType, QPointF, QPointF)
+  def handleEnterEvent(
+      window: Optional[QWindow],
+      local: Optional[QPointF] = None,
+      global_: Optional[QPointF] = None,
+  ) -> None:
     """
-    Qt's 'QWindowSystemInterface::handleEnterEvent': a template: a pattern
-    and no single function.
+    Calls Qt's 'void QWindowSystemInterface::handleEnterEvent(QWindow
+    *window, const QPointF &local, const QPointF &global)', of the template
+    whose one parameter, the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleEnterEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    local : Optional[QPointF]
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own. May be left out, as in Qt: a new 'QPointF()' is then passed on.
+
+    global_ : Optional[QPointF]
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own. May be left out, as in Qt: a new 'QPointF()' is then passed on.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleEnterEvent' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleEnterEvent': a template: "
-        "a pattern and no single function.")
+    #  void QWindowSystemInterface::handleEnterEvent(QWindow *window, const
+    #      QPointF &local, const QPointF &global)
+    if local is None:
+      from ..QtCore import QPointF
+      local = QPointF()
+    if global_ is None:
+      from ..QtCore import QPointF
+      global_ = QPointF()
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleEnterEventINS_15DefaultDel'
+        'iveryEEEvP7QWindowRK7QPointFS6_',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(local, 'QPointF'),
+        CuteMixin._valueOf(global_, 'QPointF'),
+    )
 
   @staticmethod
-  def handleExposeEvent(*__, **_) -> Never:
+  @overload(QWindow, QRegion)
+  @overload(NoneType, QRegion)
+  def handleExposeEvent(
+      window: Optional[QWindow],
+      region: QRegion,
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleExposeEvent': a template: a pattern
-    and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleExposeEvent(QWindow
+    *window, const QRegion &region)', of the template whose one parameter,
+    the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleExposeEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    region : QRegion
+      Passed on as a value: Qt reads the C++ QRegion, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleExposeEvent' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleExposeEvent': a template: "
-        "a pattern and no single function.")
+    #  bool QWindowSystemInterface::handleExposeEvent(QWindow *window, const
+    #      QRegion &region)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface17handleExposeEventINS_15DefaultDe'
+        'liveryEEEbP7QWindowRK7QRegion',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(region),
+    )
 
   @staticmethod
-  def handleFocusWindowChanged(*__, **_) -> Never:
+  @overload(QWindow)
+  @overload(NoneType)
+  @overload(QWindow, Qt.FocusReason)
+  @overload(NoneType, Qt.FocusReason)
+  def handleFocusWindowChanged(
+      window: Optional[QWindow],
+      r: Qt.FocusReason = Qt.FocusReason.OtherFocusReason,
+  ) -> None:
     """
-    Qt's 'QWindowSystemInterface::handleFocusWindowChanged': a template: a
-    pattern and no single function.
+    Calls Qt's 'void QWindowSystemInterface::handleFocusWindowChanged(QWindow
+    *window, Qt::FocusReason r)', of the template whose one parameter, the
+    delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleFocusWindowChanged
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    r : Qt.FocusReason
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.FocusReason.OtherFocusReason.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleFocusWindowChanged' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleFocusWindowChanged': a template: a "
-        "pattern and no single function.")
+    #  void QWindowSystemInterface::handleFocusWindowChanged(QWindow *window,
+    #      Qt::FocusReason r)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface24handleFocusWindowChangedINS_15De'
+        'faultDeliveryEEEvP7QWindowN2Qt11FocusReasonE',
+        CuteMixin._addressOf(window), r.value,
+    )
 
   @staticmethod
-  def handleGeometryChange(*__, **_) -> Never:
+  @overload(QWindow, QRect)
+  @overload(NoneType, QRect)
+  def handleGeometryChange(
+      window: Optional[QWindow],
+      newRect: QRect,
+  ) -> None:
     """
-    Qt's 'QWindowSystemInterface::handleGeometryChange': a template: a
-    pattern and no single function.
+    Calls Qt's 'void QWindowSystemInterface::handleGeometryChange(QWindow
+    *window, const QRect &newRect)', of the template whose one parameter, the
+    delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleGeometryChange
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    newRect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleGeometryChange' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleGeometryChange': a "
-        "template: a pattern and no single function.")
+    #  void QWindowSystemInterface::handleGeometryChange(QWindow *window,
+    #      const QRect &newRect)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface20handleGeometryChangeINS_15Defaul'
+        'tDeliveryEEEvP7QWindowRK5QRect',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(newRect),
+    )
 
   @staticmethod
-  def handleKeyEvent(*__, **_) -> Never:
+  @overload(QWindow, QEvent.Type, int, Qt.KeyboardModifiers)
+  @overload(NoneType, QEvent.Type, int, Qt.KeyboardModifiers)
+  @overload(QWindow, QEvent.Type, int, Qt.KeyboardModifiers, str)
+  @overload(NoneType, QEvent.Type, int, Qt.KeyboardModifiers, str)
+  @overload(QWindow, QEvent.Type, int, Qt.KeyboardModifiers, str, bool)
+  @overload(NoneType, QEvent.Type, int, Qt.KeyboardModifiers, str, bool)
+  @overload(QWindow, QEvent.Type, int, Qt.KeyboardModifiers, str, bool, int)
+  @overload(NoneType, QEvent.Type, int, Qt.KeyboardModifiers, str, bool, int)
+  def handleKeyEvent(
+      window: Optional[QWindow],
+      t: QEvent.Type,
+      k: int,
+      mods: Qt.KeyboardModifiers,
+      text: str = '',
+      autorep: bool = False,
+      count: int = 1,
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleKeyEvent': a template: a pattern and
-    no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleKeyEvent(QWindow *window,
+    QEvent::Type t, int k, Qt::KeyboardModifiers mods, const QString &text,
+    bool autorep, ushort count)', of the template whose one parameter, the
+    delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleKeyEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    t : QEvent.Type
+      Passed on as its number.
+
+    k : int
+      Passed on as it is.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    text : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    autorep : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    count : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleKeyEvent' has no cute function yet. "
-        "Qt's 'QWindowSystemInterface::handleKeyEvent': a template: a "
-        "pattern and no single function.")
+    #  bool QWindowSystemInterface::handleKeyEvent(QWindow *window,
+    #      QEvent::Type t, int k, Qt::KeyboardModifiers mods, const QString
+    #      &text, bool autorep, ushort count)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface14handleKeyEventINS_15DefaultDeliv'
+        'eryEEEbP7QWindowN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEERK7Q'
+        'Stringbt',
+        CuteMixin._addressOf(window), t.value, k, mods.value, text, autorep,
+        count,
+    )
 
   @staticmethod
-  def handleLeaveEvent(*__, **_) -> Never:
+  @overload(QWindow, int, QEvent.Type, int, Qt.KeyboardModifiers)
+  @overload(NoneType, int, QEvent.Type, int, Qt.KeyboardModifiers)
+  @overload(QWindow, int, QEvent.Type, int, Qt.KeyboardModifiers, str)
+  @overload(NoneType, int, QEvent.Type, int, Qt.KeyboardModifiers, str)
+  @overload(QWindow, int, QEvent.Type, int, Qt.KeyboardModifiers, str, bool)
+  @overload(NoneType, int, QEvent.Type, int, Qt.KeyboardModifiers, str, bool)
+  @overload(
+      QWindow, int, QEvent.Type, int, Qt.KeyboardModifiers, str, bool, int,
+  )
+  @overload(
+      NoneType, int, QEvent.Type, int, Qt.KeyboardModifiers, str, bool, int,
+  )
+  def handleKeyEvent(
+      window: Optional[QWindow],
+      timestamp: int,
+      t: QEvent.Type,
+      k: int,
+      mods: Qt.KeyboardModifiers,
+      text: str = '',
+      autorep: bool = False,
+      count: int = 1,
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleLeaveEvent': a template: a pattern
-    and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleKeyEvent(QWindow *window,
+    ulong timestamp, QEvent::Type t, int k, Qt::KeyboardModifiers mods, const
+    QString &text, bool autorep, ushort count)', of the template whose one
+    parameter, the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleKeyEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    timestamp : int
+      Passed on as it is.
+
+    t : QEvent.Type
+      Passed on as its number.
+
+    k : int
+      Passed on as it is.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number.
+
+    text : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    autorep : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    count : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleLeaveEvent' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleLeaveEvent': a template: "
-        "a pattern and no single function.")
+    #  bool QWindowSystemInterface::handleKeyEvent(QWindow *window, ulong
+    #      timestamp, QEvent::Type t, int k, Qt::KeyboardModifiers mods,
+    #      const QString &text, bool autorep, ushort count)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface14handleKeyEventINS_15DefaultDeliv'
+        'eryEEEbP7QWindowmN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEERK7'
+        'QStringbt',
+        CuteMixin._addressOf(window), timestamp, t.value, k, mods.value,
+        text, autorep, count,
+    )
 
   @staticmethod
-  def handleMouseEvent(*__, **_) -> Never:
+  @overload(QWindow)
+  @overload(NoneType)
+  def handleLeaveEvent(window: Optional[QWindow]) -> None:
     """
-    Qt's 'QWindowSystemInterface::handleMouseEvent': a template: a pattern
-    and no single function.
+    Calls Qt's 'void QWindowSystemInterface::handleLeaveEvent(QWindow
+    *window)', of the template whose one parameter, the delivery, has a
+    default: as C++ calls it, with QWindowSystemInterface::DefaultDelivery.
+    Written by hand: a template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleLeaveEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleMouseEvent' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleMouseEvent': a template: "
-        "a pattern and no single function.")
+    #  void QWindowSystemInterface::handleLeaveEvent(QWindow *window)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleLeaveEventINS_15DefaultDel'
+        'iveryEEEvP7QWindow',
+        CuteMixin._addressOf(window),
+    )
 
   @staticmethod
-  def handlePaintEvent(*__, **_) -> Never:
+  @overload(
+      QWindow, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type,
+  )
+  @overload(
+      NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type,
+  )
+  @overload(
+      QWindow, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      QWindow, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers, Qt.MouseEventSource,
+  )
+  @overload(
+      NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers, Qt.MouseEventSource,
+  )
+  def handleMouseEvent(
+      window: Optional[QWindow],
+      local: QPointF,
+      global_: QPointF,
+      state: Qt.MouseButtons,
+      button: Qt.MouseButton,
+      type: QEvent.Type,
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+      source: Qt.MouseEventSource = (
+          Qt.MouseEventSource.MouseEventNotSynthesized),
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handlePaintEvent': a template: a pattern
-    and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleMouseEvent(QWindow
+    *window, const QPointF &local, const QPointF &global, Qt::MouseButtons
+    state, Qt::MouseButton button, QEvent::Type type, Qt::KeyboardModifiers
+    mods, Qt::MouseEventSource source)', of the template whose one parameter,
+    the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleMouseEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    local : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    global_ : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    state : Qt.MouseButtons
+      Passed on as its number.
+
+    button : Qt.MouseButton
+      Passed on as its number.
+
+    type : QEvent.Type
+      Passed on as its number.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+
+    source : Qt.MouseEventSource
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.MouseEventSource.MouseEventNotSynthesized.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handlePaintEvent' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handlePaintEvent': a template: "
-        "a pattern and no single function.")
+    #  bool QWindowSystemInterface::handleMouseEvent(QWindow *window, const
+    #      QPointF &local, const QPointF &global, Qt::MouseButtons state,
+    #      Qt::MouseButton button, QEvent::Type type, Qt::KeyboardModifiers
+    #      mods, Qt::MouseEventSource source)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleMouseEventINS_15DefaultDel'
+        'iveryEEEbP7QWindowRK7QPointFS6_6QFlagsIN2Qt11MouseButtonEES9_N6QEve'
+        'nt4TypeES7_INS8_16KeyboardModifierEENS8_16MouseEventSourceE',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(local, 'QPointF'),
+        CuteMixin._valueOf(global_, 'QPointF'), state.value, button.value,
+        type.value, mods.value, source.value,
+    )
 
   @staticmethod
-  def handleSafeAreaMarginsChanged(*__, **_) -> Never:
+  @overload(
+      QWindow, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type,
+  )
+  @overload(
+      QWindow, NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type,
+  )
+  @overload(
+      NoneType, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type,
+  )
+  @overload(
+      NoneType, NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type,
+  )
+  @overload(
+      QWindow, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      QWindow, NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      NoneType, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      NoneType, NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      QWindow, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+      Qt.MouseEventSource,
+  )
+  @overload(
+      QWindow, NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers, Qt.MouseEventSource,
+  )
+  @overload(
+      NoneType, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+      Qt.MouseEventSource,
+  )
+  @overload(
+      NoneType, NoneType, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers, Qt.MouseEventSource,
+  )
+  def handleMouseEvent(
+      window: Optional[QWindow],
+      device: Optional[QPointingDevice],
+      local: QPointF,
+      global_: QPointF,
+      state: Qt.MouseButtons,
+      button: Qt.MouseButton,
+      type: QEvent.Type,
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+      source: Qt.MouseEventSource = (
+          Qt.MouseEventSource.MouseEventNotSynthesized),
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleSafeAreaMarginsChanged': a template:
-    a pattern and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleMouseEvent(QWindow
+    *window, const QPointingDevice *device, const QPointF &local, const
+    QPointF &global, Qt::MouseButtons state, Qt::MouseButton button,
+    QEvent::Type type, Qt::KeyboardModifiers mods, Qt::MouseEventSource
+    source)', of the template whose one parameter, the delivery, has a
+    default: as C++ calls it, with QWindowSystemInterface::DefaultDelivery.
+    Written by hand: a template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleMouseEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    device : Optional[QPointingDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    local : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    global_ : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    state : Qt.MouseButtons
+      Passed on as its number.
+
+    button : Qt.MouseButton
+      Passed on as its number.
+
+    type : QEvent.Type
+      Passed on as its number.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+
+    source : Qt.MouseEventSource
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.MouseEventSource.MouseEventNotSynthesized.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleSafeAreaMarginsChanged' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleSafeAreaMarginsChanged': a "
-        "template: a pattern and no single function.")
+    #  bool QWindowSystemInterface::handleMouseEvent(QWindow *window, const
+    #      QPointingDevice *device, const QPointF &local, const QPointF
+    #      &global, Qt::MouseButtons state, Qt::MouseButton button,
+    #      QEvent::Type type, Qt::KeyboardModifiers mods,
+    #      Qt::MouseEventSource source)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleMouseEventINS_15DefaultDel'
+        'iveryEEEbP7QWindowPK15QPointingDeviceRK7QPointFS9_6QFlagsIN2Qt11Mou'
+        'seButtonEESC_N6QEvent4TypeESA_INSB_16KeyboardModifierEENSB_16MouseE'
+        'ventSourceE',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(device),
+        CuteMixin._valueOf(local, 'QPointF'),
+        CuteMixin._valueOf(global_, 'QPointF'), state.value, button.value,
+        type.value, mods.value, source.value,
+    )
 
   @staticmethod
-  def handleThemeChange(*__, **_) -> Never:
+  @overload(
+      QWindow, int, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type,
+  )
+  @overload(
+      NoneType, int, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type,
+  )
+  @overload(
+      QWindow, int, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      NoneType, int, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      QWindow, int, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers, Qt.MouseEventSource,
+  )
+  @overload(
+      NoneType, int, QPointF, QPointF, Qt.MouseButtons, Qt.MouseButton,
+      QEvent.Type, Qt.KeyboardModifiers, Qt.MouseEventSource,
+  )
+  def handleMouseEvent(
+      window: Optional[QWindow],
+      timestamp: int,
+      local: QPointF,
+      global_: QPointF,
+      state: Qt.MouseButtons,
+      button: Qt.MouseButton,
+      type: QEvent.Type,
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+      source: Qt.MouseEventSource = (
+          Qt.MouseEventSource.MouseEventNotSynthesized),
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleThemeChange': a template: a pattern
-    and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleMouseEvent(QWindow
+    *window, ulong timestamp, const QPointF &local, const QPointF &global,
+    Qt::MouseButtons state, Qt::MouseButton button, QEvent::Type type,
+    Qt::KeyboardModifiers mods, Qt::MouseEventSource source)', of the
+    template whose one parameter, the delivery, has a default: as C++ calls
+    it, with QWindowSystemInterface::DefaultDelivery. Written by hand: a
+    template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleMouseEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    timestamp : int
+      Passed on as it is.
+
+    local : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    global_ : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    state : Qt.MouseButtons
+      Passed on as its number.
+
+    button : Qt.MouseButton
+      Passed on as its number.
+
+    type : QEvent.Type
+      Passed on as its number.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+
+    source : Qt.MouseEventSource
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.MouseEventSource.MouseEventNotSynthesized.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleThemeChange' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleThemeChange': a template: "
-        "a pattern and no single function.")
+    #  bool QWindowSystemInterface::handleMouseEvent(QWindow *window, ulong
+    #      timestamp, const QPointF &local, const QPointF &global,
+    #      Qt::MouseButtons state, Qt::MouseButton button, QEvent::Type type,
+    #      Qt::KeyboardModifiers mods, Qt::MouseEventSource source)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleMouseEventINS_15DefaultDel'
+        'iveryEEEbP7QWindowmRK7QPointFS6_6QFlagsIN2Qt11MouseButtonEES9_N6QEv'
+        'ent4TypeES7_INS8_16KeyboardModifierEENS8_16MouseEventSourceE',
+        CuteMixin._addressOf(window), timestamp,
+        CuteMixin._valueOf(local, 'QPointF'),
+        CuteMixin._valueOf(global_, 'QPointF'), state.value, button.value,
+        type.value, mods.value, source.value,
+    )
 
   @staticmethod
-  def handleTouchCancelEvent(*__, **_) -> Never:
+  @overload(
+      QWindow, int, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type,
+  )
+  @overload(
+      QWindow, int, NoneType, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type,
+  )
+  @overload(
+      NoneType, int, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type,
+  )
+  @overload(
+      NoneType, int, NoneType, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type,
+  )
+  @overload(
+      QWindow, int, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      QWindow, int, NoneType, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      NoneType, int, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      NoneType, int, NoneType, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+  )
+  @overload(
+      QWindow, int, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+      Qt.MouseEventSource,
+  )
+  @overload(
+      QWindow, int, NoneType, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+      Qt.MouseEventSource,
+  )
+  @overload(
+      NoneType, int, QPointingDevice, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+      Qt.MouseEventSource,
+  )
+  @overload(
+      NoneType, int, NoneType, QPointF, QPointF, Qt.MouseButtons,
+      Qt.MouseButton, QEvent.Type, Qt.KeyboardModifiers,
+      Qt.MouseEventSource,
+  )
+  def handleMouseEvent(
+      window: Optional[QWindow],
+      timestamp: int,
+      device: Optional[QPointingDevice],
+      local: QPointF,
+      global_: QPointF,
+      state: Qt.MouseButtons,
+      button: Qt.MouseButton,
+      type: QEvent.Type,
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+      source: Qt.MouseEventSource = (
+          Qt.MouseEventSource.MouseEventNotSynthesized),
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleTouchCancelEvent': a template: a
-    pattern and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleMouseEvent(QWindow
+    *window, ulong timestamp, const QPointingDevice *device, const QPointF
+    &local, const QPointF &global, Qt::MouseButtons state, Qt::MouseButton
+    button, QEvent::Type type, Qt::KeyboardModifiers mods,
+    Qt::MouseEventSource source)', of the template whose one parameter, the
+    delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleMouseEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    timestamp : int
+      Passed on as it is.
+
+    device : Optional[QPointingDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    local : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    global_ : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    state : Qt.MouseButtons
+      Passed on as its number.
+
+    button : Qt.MouseButton
+      Passed on as its number.
+
+    type : QEvent.Type
+      Passed on as its number.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+
+    source : Qt.MouseEventSource
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.MouseEventSource.MouseEventNotSynthesized.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleTouchCancelEvent' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleTouchCancelEvent': a template: a "
-        "pattern and no single function.")
+    #  bool QWindowSystemInterface::handleMouseEvent(QWindow *window, ulong
+    #      timestamp, const QPointingDevice *device, const QPointF &local,
+    #      const QPointF &global, Qt::MouseButtons state, Qt::MouseButton
+    #      button, QEvent::Type type, Qt::KeyboardModifiers mods,
+    #      Qt::MouseEventSource source)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleMouseEventINS_15DefaultDel'
+        'iveryEEEbP7QWindowmPK15QPointingDeviceRK7QPointFS9_6QFlagsIN2Qt11Mo'
+        'useButtonEESC_N6QEvent4TypeESA_INSB_16KeyboardModifierEENSB_16Mouse'
+        'EventSourceE',
+        CuteMixin._addressOf(window), timestamp,
+        CuteMixin._addressOf(device), CuteMixin._valueOf(local, 'QPointF'),
+        CuteMixin._valueOf(global_, 'QPointF'), state.value, button.value,
+        type.value, mods.value, source.value,
+    )
 
   @staticmethod
-  def handleTouchEvent(*__, **_) -> Never:
+  @overload(QWindow, QRegion)
+  @overload(NoneType, QRegion)
+  def handlePaintEvent(
+      window: Optional[QWindow],
+      region: QRegion,
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleTouchEvent': a template: a pattern
-    and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handlePaintEvent(QWindow
+    *window, const QRegion &region)', of the template whose one parameter,
+    the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handlePaintEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    region : QRegion
+      Passed on as a value: Qt reads the C++ QRegion, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleTouchEvent' has no cute function "
-        "yet. Qt's 'QWindowSystemInterface::handleTouchEvent': a template: "
-        "a pattern and no single function.")
+    #  bool QWindowSystemInterface::handlePaintEvent(QWindow *window, const
+    #      QRegion &region)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handlePaintEventINS_15DefaultDel'
+        'iveryEEEbP7QWindowRK7QRegion',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(region),
+    )
 
   @staticmethod
-  def handleWindowDevicePixelRatioChanged(*__, **_) -> Never:
+  @overload(QWindow)
+  @overload(NoneType)
+  def handleSafeAreaMarginsChanged(window: Optional[QWindow]) -> None:
     """
-    Qt's 'QWindowSystemInterface::handleWindowDevicePixelRatioChanged': a
-    template: a pattern and no single function.
+    Calls Qt's 'void QWindowSystemInterface::handleSafeAreaMarginsChanged(
+    QWindow *window)', of the template whose one parameter, the delivery, has
+    a default: as C++ calls it, with QWindowSystemInterface::DefaultDelivery.
+    Written by hand: a template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleSafeAreaMarginsChanged
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleWindowDevicePixelRatioChanged' has "
-        "no cute function yet. Qt's "
-        "'QWindowSystemInterface::handleWindowDevicePixelRatioChanged': a "
-        "template: a pattern and no single function.")
+    #  void QWindowSystemInterface::handleSafeAreaMarginsChanged(QWindow
+    #      *window)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface28handleSafeAreaMarginsChangedINS_'
+        '15DefaultDeliveryEEEvP7QWindow',
+        CuteMixin._addressOf(window),
+    )
 
   @staticmethod
-  def handleWindowScreenChanged(*__, **_) -> Never:
+  @overload()
+  def handleThemeChange() -> None:
     """
-    Qt's 'QWindowSystemInterface::handleWindowScreenChanged': a template: a
-    pattern and no single function.
+    Calls Qt's 'void QWindowSystemInterface::handleThemeChange()', of the
+    template whose one parameter, the delivery, has a default: as C++ calls
+    it, with QWindowSystemInterface::DefaultDelivery. Written by hand: a
+    template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleThemeChange
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleWindowScreenChanged' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleWindowScreenChanged': a template: a "
-        "pattern and no single function.")
+    #  void QWindowSystemInterface::handleThemeChange()
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface17handleThemeChangeINS_15DefaultDe'
+        'liveryEEEvv',
+    )
 
   @staticmethod
-  def handleWindowStateChanged(*__, **_) -> Never:
+  @overload(QWindow, QPointingDevice)
+  @overload(QWindow, NoneType)
+  @overload(NoneType, QPointingDevice)
+  @overload(NoneType, NoneType)
+  @overload(QWindow, QPointingDevice, Qt.KeyboardModifiers)
+  @overload(QWindow, NoneType, Qt.KeyboardModifiers)
+  @overload(NoneType, QPointingDevice, Qt.KeyboardModifiers)
+  @overload(NoneType, NoneType, Qt.KeyboardModifiers)
+  def handleTouchCancelEvent(
+      window: Optional[QWindow],
+      device: Optional[QPointingDevice],
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+  ) -> bool:
     """
-    Qt's 'QWindowSystemInterface::handleWindowStateChanged': a template: a
-    pattern and no single function.
+    Calls Qt's 'bool QWindowSystemInterface::handleTouchCancelEvent(QWindow
+    *window, const QPointingDevice *device, Qt::KeyboardModifiers mods)', of
+    the template whose one parameter, the delivery, has a default: as C++
+    calls it, with QWindowSystemInterface::DefaultDelivery. Written by hand:
+    a template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleTouchCancelEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    device : Optional[QPointingDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterface.handleWindowStateChanged' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterface::handleWindowStateChanged': a template: a "
-        "pattern and no single function.")
+    #  bool QWindowSystemInterface::handleTouchCancelEvent(QWindow *window,
+    #      const QPointingDevice *device, Qt::KeyboardModifiers mods)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface22handleTouchCancelEventINS_15Defa'
+        'ultDeliveryEEEbP7QWindowPK15QPointingDevice6QFlagsIN2Qt16KeyboardMo'
+        'difierEE',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(device),
+        mods.value,
+    )
+
+  @staticmethod
+  @overload(QWindow, int, QPointingDevice)
+  @overload(QWindow, int, NoneType)
+  @overload(NoneType, int, QPointingDevice)
+  @overload(NoneType, int, NoneType)
+  @overload(QWindow, int, QPointingDevice, Qt.KeyboardModifiers)
+  @overload(QWindow, int, NoneType, Qt.KeyboardModifiers)
+  @overload(NoneType, int, QPointingDevice, Qt.KeyboardModifiers)
+  @overload(NoneType, int, NoneType, Qt.KeyboardModifiers)
+  def handleTouchCancelEvent(
+      window: Optional[QWindow],
+      timestamp: int,
+      device: Optional[QPointingDevice],
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QWindowSystemInterface::handleTouchCancelEvent(QWindow
+    *window, ulong timestamp, const QPointingDevice *device,
+    Qt::KeyboardModifiers mods)', of the template whose one parameter, the
+    delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleTouchCancelEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    timestamp : int
+      Passed on as it is.
+
+    device : Optional[QPointingDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+    """
+    #  bool QWindowSystemInterface::handleTouchCancelEvent(QWindow *window,
+    #      ulong timestamp, const QPointingDevice *device,
+    #      Qt::KeyboardModifiers mods)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface22handleTouchCancelEventINS_15Defa'
+        'ultDeliveryEEEbP7QWindowmPK15QPointingDevice6QFlagsIN2Qt16KeyboardM'
+        'odifierEE',
+        CuteMixin._addressOf(window), timestamp,
+        CuteMixin._addressOf(device), mods.value,
+    )
+
+  @staticmethod
+  @overload(QWindow, QPointingDevice, QList[TouchPoint])
+  @overload(QWindow, NoneType, QList[TouchPoint])
+  @overload(NoneType, QPointingDevice, QList[TouchPoint])
+  @overload(NoneType, NoneType, QList[TouchPoint])
+  @overload(
+      QWindow, QPointingDevice, QList[TouchPoint], Qt.KeyboardModifiers,
+  )
+  @overload(QWindow, NoneType, QList[TouchPoint], Qt.KeyboardModifiers)
+  @overload(
+      NoneType, QPointingDevice, QList[TouchPoint], Qt.KeyboardModifiers,
+  )
+  @overload(NoneType, NoneType, QList[TouchPoint], Qt.KeyboardModifiers)
+  def handleTouchEvent(
+      window: Optional[QWindow],
+      device: Optional[QPointingDevice],
+      points: QList[QWindowSystemInterface.TouchPoint],
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QWindowSystemInterface::handleTouchEvent(QWindow
+    *window, const QPointingDevice *device, const QList<struct TouchPoint>
+    &points, Qt::KeyboardModifiers mods)', of the template whose one
+    parameter, the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleTouchEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    device : Optional[QPointingDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    points : QList[QWindowSystemInterface.TouchPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+    """
+    #  bool QWindowSystemInterface::handleTouchEvent(QWindow *window, const
+    #      QPointingDevice *device, const QList<struct TouchPoint> &points,
+    #      Qt::KeyboardModifiers mods)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleTouchEventINS_15DefaultDel'
+        'iveryEEEbP7QWindowPK15QPointingDeviceRK5QListINS_10TouchPointEE6QFl'
+        'agsIN2Qt16KeyboardModifierEE',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(device),
+        CuteMixin._valueOf(points), mods.value,
+    )
+
+  @staticmethod
+  @overload(QWindow, int, QPointingDevice, QList[TouchPoint])
+  @overload(QWindow, int, NoneType, QList[TouchPoint])
+  @overload(NoneType, int, QPointingDevice, QList[TouchPoint])
+  @overload(NoneType, int, NoneType, QList[TouchPoint])
+  @overload(
+      QWindow, int, QPointingDevice, QList[TouchPoint],
+      Qt.KeyboardModifiers,
+  )
+  @overload(QWindow, int, NoneType, QList[TouchPoint], Qt.KeyboardModifiers)
+  @overload(
+      NoneType, int, QPointingDevice, QList[TouchPoint],
+      Qt.KeyboardModifiers,
+  )
+  @overload(NoneType, int, NoneType, QList[TouchPoint], Qt.KeyboardModifiers)
+  def handleTouchEvent(
+      window: Optional[QWindow],
+      timestamp: int,
+      device: Optional[QPointingDevice],
+      points: QList[QWindowSystemInterface.TouchPoint],
+      mods: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QWindowSystemInterface::handleTouchEvent(QWindow
+    *window, ulong timestamp, const QPointingDevice *device, const
+    QList<struct TouchPoint> &points, Qt::KeyboardModifiers mods)', of the
+    template whose one parameter, the delivery, has a default: as C++ calls
+    it, with QWindowSystemInterface::DefaultDelivery. Written by hand: a
+    template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleTouchEvent
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    timestamp : int
+      Passed on as it is.
+
+    device : Optional[QPointingDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    points : QList[QWindowSystemInterface.TouchPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mods : Qt.KeyboardModifiers
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.KeyboardModifiers.NoModifier.
+    """
+    #  bool QWindowSystemInterface::handleTouchEvent(QWindow *window, ulong
+    #      timestamp, const QPointingDevice *device, const QList<struct
+    #      TouchPoint> &points, Qt::KeyboardModifiers mods)
+    return Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface16handleTouchEventINS_15DefaultDel'
+        'iveryEEEbP7QWindowmPK15QPointingDeviceRK5QListINS_10TouchPointEE6QF'
+        'lagsIN2Qt16KeyboardModifierEE',
+        CuteMixin._addressOf(window), timestamp,
+        CuteMixin._addressOf(device), CuteMixin._valueOf(points),
+        mods.value,
+    )
+
+  @staticmethod
+  @overload(QWindow)
+  @overload(NoneType)
+  def handleWindowDevicePixelRatioChanged(window: Optional[QWindow]) -> None:
+    """
+    Calls Qt's 'void
+    QWindowSystemInterface::handleWindowDevicePixelRatioChanged(QWindow
+    *window)', of the template whose one parameter, the delivery, has a
+    default: as C++ calls it, with QWindowSystemInterface::DefaultDelivery.
+    Written by hand: a template is no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleWindowDevicePixelRatioChanged
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWindowSystemInterface::handleWindowDevicePixelRatioChanged(
+    #      QWindow *window)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface35handleWindowDevicePixelRatioChan'
+        'gedINS_15DefaultDeliveryEEEvP7QWindow',
+        CuteMixin._addressOf(window),
+    )
+
+  @staticmethod
+  @overload(QWindow, QScreen)
+  @overload(QWindow, NoneType)
+  @overload(NoneType, QScreen)
+  @overload(NoneType, NoneType)
+  def handleWindowScreenChanged(
+      window: Optional[QWindow],
+      newScreen: Optional[QScreen],
+  ) -> None:
+    """
+    Calls Qt's 'void QWindowSystemInterface::handleWindowScreenChanged(
+    QWindow *window, QScreen *newScreen)', of the template whose one
+    parameter, the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleWindowScreenChanged
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    newScreen : Optional[QScreen]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWindowSystemInterface::handleWindowScreenChanged(QWindow
+    #      *window, QScreen *newScreen)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface25handleWindowScreenChangedINS_15D'
+        'efaultDeliveryEEEvP7QWindowP7QScreen',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(newScreen),
+    )
+
+  @staticmethod
+  @overload(QWindow, Qt.WindowStates)
+  @overload(NoneType, Qt.WindowStates)
+  @overload(QWindow, Qt.WindowStates, int)
+  @overload(NoneType, Qt.WindowStates, int)
+  def handleWindowStateChanged(
+      window: Optional[QWindow],
+      newState: Qt.WindowStates,
+      oldState: int = -1,
+  ) -> None:
+    """
+    Calls Qt's 'void QWindowSystemInterface::handleWindowStateChanged(QWindow
+    *window, Qt::WindowStates newState, int oldState)', of the template whose
+    one parameter, the delivery, has a default: as C++ calls it, with
+    QWindowSystemInterface::DefaultDelivery. Written by hand: a template is
+    no single function the generator can call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#handleWindowStateChanged
+
+    Parameters
+    ----------
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    newState : Qt.WindowStates
+      Passed on as its number.
+
+    oldState : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+    """
+    #  void QWindowSystemInterface::handleWindowStateChanged(QWindow *window,
+    #      Qt::WindowStates newState, int oldState)
+    Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN22QWindowSystemInterface24handleWindowStateChangedINS_15De'
+        'faultDeliveryEEEvP7QWindow6QFlagsIN2Qt11WindowStateEEi',
+        CuteMixin._addressOf(window), newState.value, oldState,
+    )

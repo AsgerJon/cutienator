@@ -4,7 +4,9 @@ QShortcut binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qshortcut.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qshortcut.h, Qt 6.12.0. Changes made here are lost, save
+#  'parentWidget', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,9 +82,8 @@ class QShortcut(QObject):
   - Qt tells when it has removed the C++ QShortcut. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QShortcut that has no cute function yet,
-    'parentWidget', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's template 'parentWidget', whose one parameter has a default, is
+    written by hand, as C++ calls it; Qt deprecates it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -668,13 +669,25 @@ class QShortcut(QObject):
       ritual = 'ritual_own_ZN9QShortcut5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
-  @staticmethod
-  def parentWidget(*__, **_) -> Never:
+  def parentWidget(self) -> Optional[QObject]:
     """
-    Qt's 'QShortcut::parentWidget': a template: a pattern and no single
-    function.
+    Calls Qt's 'T QShortcut::parentWidget() const', of the template whose
+    one parameter has a default, 'T = QWidget *', as C++ calls it: the
+    parent, a widget, of the cute class it really is. Qt deprecates it
+    since 6.0, in favor of 'parent()', which gives the same. Written by
+    hand: a template is no single function the generator can call; the
+    ritual, written by hand on 2026-11-25, takes it as
+    'parentWidget<QObject *>()', so QtGui needs no QWidget.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshortcut-obsolete.html
+
+    Returns
+    -------
+
+    Optional[QObject]
+      The parent, or None for none.
     """
-    raise NotImplementedError(
-        "'QShortcut.parentWidget' has no cute function yet. Qt's "
-        "'QShortcut::parentWidget': a template: a pattern and no single "
-        "function.")
+    #  QObject *QShortcut::parentWidget<QObject *>() const
+    address = self.uglySide.call(
+        'ritual_ZNK9QShortcut12parentWidgetIP7QObjectEET_v')
+    return QObject._cuteAt(address)

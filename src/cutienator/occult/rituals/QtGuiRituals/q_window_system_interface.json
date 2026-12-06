@@ -294,6 +294,12 @@
     "ritual_ZN22QWindowSystemInterface22handleTouchCancelEventINS_15DefaultDeliveryEEEbP7QWindowPK15QPointingDevice6QFlagsIN2Qt16KeyboardModifierEE": [
       "bool", "address", "address", "int"
     ],
+    "ritual_ZN22QWindowSystemInterface16handleTouchEventINS_15DefaultDeliveryEEEbP7QWindowPK15QPointingDeviceRK5QListINS_10TouchPointEE6QFlagsIN2Qt16KeyboardModifierEE": [
+      "bool", "address", "address", "address", "int"
+    ],
+    "ritual_ZN22QWindowSystemInterface16handleTouchEventINS_15DefaultDeliveryEEEbP7QWindowmPK15QPointingDeviceRK5QListINS_10TouchPointEE6QFlagsIN2Qt16KeyboardModifierEE": [
+      "bool", "address", "unsigned long", "address", "address", "int"
+    ],
     "ritual_ZN22QWindowSystemInterface22handleTouchCancelEventINS_19SynchronousDeliveryEEEbP7QWindowmPK15QPointingDevice6QFlagsIN2Qt16KeyboardModifierEE": [
       "bool", "address", "unsigned long", "address", "int"
     ],

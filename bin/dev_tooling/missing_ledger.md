@@ -68,7 +68,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | ...Ptr)                                            |        |         |       |              |             |       |
 | 5  | Not exported by Qt's library, and no code of it    |     66 |     524 |   590 |           66 |         593 | open  |
 |    | can be copied                                      |        |         |       |              |             |       |
-| 6  | Function Templates: a pattern, no single function  |    216 |     294 |   510 |          221 |         516 | open  |
+| 6  | Function Templates: a pattern, no single function  |    196 |     294 |   490 |          221 |         516 | open  |
 | 7  | Other classes with no cute class yet               |     70 |     238 |   308 |           70 |         333 | open  |
 | 8  | Other templates with no cute class (QMatrix3x3,    |     11 |     248 |   259 |           13 |         261 | open  |
 |    | ...)                                               |        |         |       |              |             |       |
@@ -114,7 +114,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | (info.exists(path)): worktoy reaches static        |        |         |       |              |             |       |
 |    | overloads only through the class where bound ones  |        |         |       |              |             |       |
 |    | share the name; not counted before 2026-12-06      |        |         |       |              |             |       |
-|    | Total                                              |  1,351 |   6,958 | 8,309 |        1,658 |       9,241 |       |
+|    | Total                                              |  1,331 |   6,958 | 8,289 |        1,658 |       9,241 |       |
 
 Row 14 (QBindable) is done by hand; its count above is what the
 sorter still finds by its words (none). Row 24 did not grow: the
@@ -432,6 +432,23 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-06, row 6, the first kind of the Function Templates talk:
+  templates whose every parameter has a default are ordinary functions
+  in practice; C++ calls them without '<>', and Python now does (his
+  go, and "keep support for the deprecated function"). By hand:
+  QWindowSystemInterface's 19 names (25 functions, handleCloseEvent,
+  handleMouseEvent, ...), each calling the instance with DefaultDelivery
+  (23 rituals were written by hand on 2026-11-25 with the Synchronous
+  and Asynchronous ones, the 2 of handleTouchEvent added now, syntax
+  checked here against the Linux kit), and QShortcut.parentWidget
+  (deprecated by Qt, kept). Checked here offscreen against the target
+  files of 2026-12-04: 27 calls, Qt delivered the key and mouse events;
+  handleTouchEvent waits for the four horsemen. The other 19 such
+  templates are private (QV4, QQmlDataBlob, ...). Row 6: 216 -> 196
+  public. Tests: tests/test_qtgui_window_system_interface.py (4); suite
+  765, 1 failure (test_cute_d_bus_receiver, as before). Total 8,309 ->
+  8,289.
 
 - 2026-12-06, after the Function Templates talk, his go "Implement
   QVariant by hand exactly this way": QVariant's templates fromValue and
