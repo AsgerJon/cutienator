@@ -8,7 +8,7 @@ progress below.
 
 ## What is counted
 
-An item is one of three things, public or private (a class file whose
+An item is one of six things, public or private (a class file whose
 heading says "Qt means X to be private" is private):
 
 1. A stubbed function: a staticmethod of a class file that raises
@@ -17,6 +17,28 @@ heading says "Qt means X to be private" is private):
    entry of `__virtual_left_out__` in a class body. 645.
 3. A whole class with no cute class, a stand-in (`UnsupportedMeta`).
    25 (counted in classes, not functions).
+4. An operator the class heading leaves out with no stub, as "an
+   operator Python has no name for", where Python does need it
+   (`categoryOfOperator` in gap_categories.py): a conversion operator,
+   as `operator int()`, which C++ calls by itself wherever the type it
+   makes is taken (row 30; `operator QVariant()` is covered since
+   QVariant takes any value, by hand); `bool X::operator!() const` of a
+   class with no `__bool__` (row 30); the step or the read of a C++
+   iterator whose class file has no `__iter__` (row 12); and
+   QtTaskTree's `!`, `&&`, `||` and compound assignments Python has no
+   method for (row 27). Counted since 2026-12-06 (found by CutiePy):
+   198, none in the 2026-12-02 columns; 132 since the 66 `operator
+   QVariant()` are covered.
+5. A function whose Qt declaration takes an enum as `int role` or `int
+   alignment` (Qt::ItemDataRole, Qt::Alignment): the dispatcher refuses
+   `Qt.ItemDataRole.UserRole` there, where C++ turns an unscoped enum
+   into its number (row 31; found by CutiePy, which writes `.value`).
+   Counted since 2026-12-06: 52.
+6. A name with both static and bound overloads: worktoy's dispatcher
+   reaches the static ones only through the class, so
+   `QFileInfo('a').exists('/etc')`, which C++ takes, is refused;
+   `QFileInfo.exists('/etc')` works (row 32). Counted since 2026-12-06:
+   179.
 
 ## How it is measured (here, one core, about a minute)
 
@@ -46,7 +68,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | ...Ptr)                                            |        |         |       |              |             |       |
 | 5  | Not exported by Qt's library, and no code of it    |     66 |     524 |   590 |           66 |         593 | open  |
 |    | can be copied                                      |        |         |       |              |             |       |
-| 6  | Function Templates: a pattern, no single function  |    218 |     294 |   512 |          221 |         516 | open  |
+| 6  | Function Templates: a pattern, no single function  |    216 |     294 |   510 |          221 |         516 | open  |
 | 7  | Other classes with no cute class yet               |     70 |     238 |   308 |           70 |         333 | open  |
 | 8  | Other templates with no cute class (QMatrix3x3,    |     11 |     248 |   259 |           13 |         261 | open  |
 |    | ...)                                               |        |         |       |              |             |       |
@@ -55,8 +77,10 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 | 10 | The compiler refuses the ritual as written         |     34 |     162 |   196 |           36 |         213 | open  |
 | 11 | Enums with no class to name them, or of a class    |     24 |      44 |    68 |           61 |         206 | part  |
 |    | the generator fails to name                        |        |         |       |              |             |       |
-| 12 | C++ iterators (stubs that stay say Python's way;   |     74 |      45 |   119 |          150 |         198 | part  |
-|    | 25 of them sort as unsorted)                       |        |         |       |              |             |       |
+| 12 | C++ iterators (stubs that stay say Python's way;   |    106 |      56 |   162 |          150 |         198 | part  |
+|    | 25 of them sort as unsorted; 43 steps and reads    |        |         |       |              |             |       |
+|    | of iterators Python cannot walk, no stub, counted  |        |         |       |              |             |       |
+|    | since 2026-12-06)                                  |        |         |       |              |             |       |
 | 13 | QQmlListProperty                                   |     16 |     161 |   177 |           16 |         177 | open  |
 | 14 | QBindable (bindable properties)                    |      0 |       0 |     0 |           91 |         169 | done  |
 | 15 | Standard-library types (std::string, vector,       |     35 |      86 |   121 |           38 |         131 | open  |
@@ -75,10 +99,22 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | X11, Windows, macOS, Android)                      |        |         |       |              |             |       |
 | 26 | Whole classes with no cute class (stand-ins, in    |      6 |      19 |    25 |            6 |          25 | open  |
 |    | classes)                                           |        |         |       |              |             |       |
-| 27 | Single odd cases                                   |      7 |       8 |    15 |            8 |          17 | open  |
+| 27 | Single odd cases (8 operators counted since        |     12 |      11 |    23 |            8 |          17 | open  |
+|    | 2026-12-06)                                        |        |         |       |              |             |       |
 | 28 | Futures (QFuture, QPromise)                        |      3 |      13 |    16 |            4 |          16 | open  |
 | 29 | QDBusReply<T>                                      |      0 |       2 |     2 |           10 |          12 | done  |
-|    | Total                                              |  1,139 |   6,812 | 7,951 |        1,658 |       9,241 |       |
+| 30 | Conversion operators and '!' (operator int(),      |     43 |      35 |    78 |            - |           - | open  |
+|    | operator QPointF(), operator!()): no stub, so not  |        |         |       |              |             |       |
+|    | counted before 2026-12-06; operator QVariant()     |        |         |       |              |             |       |
+|    | covered by QVariant by hand since 2026-12-06       |        |         |       |              |             |       |
+| 31 | A Qt enum where Qt takes 'int' (int role, int      |     38 |      14 |    52 |            - |           - | open  |
+|    | alignment): refused by the dispatcher, though C++  |        |         |       |              |             |       |
+|    | takes it; not counted before 2026-12-06            |        |         |       |              |             |       |
+| 32 | A static overload called through an object         |     96 |      83 |   179 |            - |           - | open  |
+|    | (info.exists(path)): worktoy reaches static        |        |         |       |              |             |       |
+|    | overloads only through the class where bound ones  |        |         |       |              |             |       |
+|    | share the name; not counted before 2026-12-06      |        |         |       |              |             |       |
+|    | Total                                              |  1,351 |   6,958 | 8,309 |        1,658 |       9,241 |       |
 
 Row 14 (QBindable) is done by hand; its count above is what the
 sorter still finds by its words (none). Row 24 did not grow: the
@@ -86,7 +122,13 @@ sorter was given a wider rule on 2026-12-03 (a '&&' anywhere in the
 type, as inside a list); the count of 2026-12-02 sorted by today's
 sorter gives 90 (28 public), so the row went 90 -> 83. Row 12: 49 public sort
 as iterators and 25 more (reverse iterators and key-value ranges
-whose stubs now give Python's way) sort as unsorted.
+whose stubs now give Python's way) sort as unsorted; since
+2026-12-06 the 43 iterator operators with no stub (see the Log) are
+in it too, so the sorter prints 81 public, the row 106. Rows 12, 27
+and 30 hold 198 items the 2026-12-02 columns never counted, rows 31
+and 32 another 231. Not measured, so in no row: two class files of
+QtDataVisualization (BarRenderItem, BarRenderSliceItem, private) raise
+TypeError at import (see the Log).
 
 ## Left out on the four systems (scrolls, 2026-12-03)
 
@@ -121,6 +163,14 @@ Counted apart from the table above, which counts stubs.
 | S6 | The tooling: a regeneration does not keep code   |     - |     - |     - |       - | open  |
 |    | taken out of a ritual file by hand (cause of S4  |       |       |       |         |       |
 |    | and of the broken Windows link of 2026-12-03)    |       |       |       |         |       |
+| S7 | Functions Qt declares and defines nowhere (short |     6 |     6 |     6 |       6 | open  |
+|    | scrolls of 521fee706, 2026-12-05, 21 parts):     |       |       |       |         |       |
+|    | QQuickTimeLine::sync, QQmlJS::                   |       |       |       |         |       |
+|    | LoggerCategoryPrivate == and !=,                 |       |       |       |         |       |
+|    | QWindowSystemInterface::handleExtendedKeyEvent   |       |       |       |         |       |
+|    | (QInputDevice), QDesignerWidgetItem::            |       |       |       |         |       |
+|    | subjectToStretch, ToolBarEventFilter::           |       |       |       |         |       |
+|    | withinHandleArea                                 |       |       |       |         |       |
 
 ## One example of each (public)
 
@@ -382,6 +432,79 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-06, after the Function Templates talk, his go "Implement
+  QVariant by hand exactly this way": QVariant's templates fromValue and
+  value written by hand on Qt's own run-time core, no new ritual (in by
+  the QMetaType of the value's class, out as it is or converted by
+  Qt's QVariant::convert, raising where Qt cannot), and
+  QVariant.__cast_as__, so a value is taken wherever Qt takes a
+  QVariant, as C++ takes it by 'operator QVariant()' of its class; a
+  Python override may give the value itself (CuteMixin._handBack).
+  Fixed on the way: CuteValue.toVariant asked Qt for the type by name
+  before the value's part was open (Qt knows 'QColor' only once QtGui
+  is). Row 6: 218 -> 216 public; row 30: 144 -> 78 (the 66 'operator
+  QVariant()' covered; categoryOfOperator no longer counts them).
+  Tests: tests/test_qtcore_q_variant_value.py (7), test_cute_cute_mixin
+  test_values_handed_back_by_their_cast; suite 761, 1 failure
+  (test_cute_d_bus_receiver, as before). Total 8,377 -> 8,309.
+
+- 2026-12-06, the rest of what this session found, put in the table:
+  row 31 (an enum where Qt takes 'int', 52: 'int role' of data/setData/
+  setSortRole/setFilterRole of the models and items, 'int alignment' of
+  setTextAlignment, QGroupBox, QSplashScreen; counting bytes, as
+  QOpenGLPixelTransferOptions::setAlignment, left out). Comparing works
+  ('role == Qt.ItemDataRole.DisplayRole'); only passing is refused.
+  Row 32 (179 names with static and bound overloads, as QObject.connect,
+  QString.compare, QFileInfo.exists, QDate.isValid): worktoy builds the
+  static overloads into the dispatcher of the class only, where a bound
+  overload shares the name; a worktoy rule, so the road goes through
+  WorkToy. S7: the 6 rituals of functions Qt declares and defines
+  nowhere, left out on all four systems by the short scrolls of
+  2026-12-05 (known since 2026-12-05, in the Log then, not in that
+  table). Not measured: 'BarRenderItemArray' (Qt's QList<QList<
+  BarRenderItem>>) is made in _bar_render_item.py, but no file makes
+  QList<BarRenderItem> (Qt's BarRenderItemRow), so that file and
+  _bar_render_slice_item.py raise 'Qt has no list of BarRenderItem'
+  at import (private, QtDataVisualization; as before the finishing
+  class run). Total 8,146 -> 8,377 (public 1,285 -> 1,419).
+
+- 2026-12-06, operators the class headings leave out with no stub
+  ("an operator Python has no name for", 379 items) are counted now,
+  found by CutiePy (ProjectFilesModel.data builds 'QVariant(QMetaType(
+  QColor), address)' because 'QVariant(color)' is refused). They were
+  never counted: count_stubs.py counts stubs, and these have none.
+  gap_categories.py reads them (a fourth kind of item,
+  categoryOfOperator); 198 are gaps:
+  - row 30 (new), 144: 141 conversion operators (66 'operator
+    QVariant()' of QColor, QFont, QBrush, QPen, QIcon, ...; 'operator
+    int()' 6; 'operator QPointF()' 5) and 3 'operator!()' of a class
+    with no '__bool__' (QPixmap: 'not pixmap' is always False in Python,
+    where C++ asks isNull).
+  - row 12, +43: steps and reads (++, --, *, ->) of iterators Python
+    cannot walk otherwise: QTreeWidgetItemIterator, QTextBlock.iterator,
+    QTextFrame.iterator, QDirListing.const_iterator, QSequential/
+    QAssociative(Const)Iterator and the QtMetaContainerPrivate ones. The
+    begin() and end() made real by hand on 2026-12-05 (QDirListing,
+    QSequentialIterable, QAssociativeIterable, QtMetaContainerPrivate
+    Sequence and Association) give an iterator Python can neither step
+    nor read.
+  - row 27, +8: QtTaskTree's '!', '&&', '||' (they make a Group; Python
+    lets no class take 'not', 'and', 'or'), and compound assignments of
+    a class with no Python method for them.
+  - 181 not gaps: comparisons with nullptr, '==' written as
+    operatorEqualsImpl where '__eq__' exists, '+=' and '++' where '__add__'
+    exists, iterator steps of containers with '__iter__' (QJsonArray,
+    QCborMap, ...), '->' of classes holding data, 'new', 'delete',
+    '<<' of nullptr.
+  Total 7,951 -> 8,146 (public 1,139 -> 1,285). 'operator bool()' is
+  bound already ('__bool__').
+- 2026-12-06, also found by CutiePy, not an item and so not in the
+  table: an enum is refused where Qt takes 'int' (QTreeWidgetItem.setData
+  with Qt.ItemDataRole.UserRole as the role), though C++ converts an
+  unscoped enum to int by itself; CutiePy writes '.value'. The cute enums
+  do not record whether Qt's enum is scoped (C++ converts only an
+  unscoped one).
 
 - 2026-12-06, gap category 4 (smart pointers) and the tooling fix
   RitualGenerator._findInScope, by the finishing class run on gcheap

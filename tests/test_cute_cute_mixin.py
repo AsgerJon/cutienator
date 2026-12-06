@@ -800,6 +800,26 @@ class TestCuteCuteMixin(BaseTest):
     with self.assertRaises(TypeError):
       back('f', ('x', 'address', 'QtFake:Device'), base)
 
+  def test_values_handed_back_by_their_cast(self) -> None:
+    """A value of another class where Qt's function gives a value is
+    made one by the class's '__cast_as__', as a QColor where a QVariant
+    is given; refused where the cast gives NotImplemented."""
+    back = CuteMixin._handBack
+    made = self._made(_Value)
+
+    def castAs(cls: type, given: object) -> object:
+      return made if given == 'fits' else NotImplemented
+
+    kept = []
+    with mock.patch.object(
+        _Value, '__cast_as__', classmethod(castAs), create=True):
+      with mock.patch.object(Rituals, 'keepGiven', kept.append):
+        self.assertEqual(back('f', ('x', 'value', 'QtFake:Value'), 'fits'),
+                         made.uglySide.getAddress())
+        with self.assertRaises(TypeError):
+          back('f', ('x', 'value', 'QtFake:Value'), 'refused')
+    self.assertEqual(kept, [made])
+
   def test_lists_handed_over_and_back(self) -> None:
     """The kind of a list or set found by its container and what it
     holds; a list handed over as the cute list at the address; a cute

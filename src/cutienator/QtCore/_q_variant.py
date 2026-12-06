@@ -4,7 +4,10 @@ QVariant binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qvariant.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qvariant.h, Qt 6.12.0. Changes made here are lost,
+#  save 'fromValue', 'value', '_findConverted', '_findObject',
+#  '__cast_as__', '__python_types__' and '__qobject_star__', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +24,7 @@ from ..occult import Rituals
 from . import QHash, QList, QMap, QMultiMap, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from . import QBitArray, QByteArray, QChar, QDataStream, QDate, QDateTime
   from . import QDebug, QEasingCurve, QJsonArray, QJsonDocument, QJsonObject
@@ -178,9 +181,14 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QVariant.
   - Each name of Qt's QVariant that has no cute function yet,
     'canGetTypeFromVariant', 'emplace', 'emplaceImpl', 'fromStdVariant',
-    'fromStdVariantImpl', 'fromValue', 'typedData', 'value',
-    'verifySuitableForEmplace', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromStdVariantImpl', 'typedData', 'verifySuitableForEmplace', holds
+    a function that raises 'NotImplementedError', and its docstring says
+    why.
+  - Qt's templates 'fromValue' and 'value' are written by hand:
+    'QVariant.fromValue(color)', 'box.value()' for what the box holds as
+    it is, 'box.value(QColor)' for it converted by Qt. A value is taken
+    wherever Qt takes a QVariant, as C++ takes it by the class's
+    'operator QVariant()'.
   """
 
   #  The enums Qt writes inside QVariant, each a class in here as in C++, and
@@ -1377,6 +1385,15 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVariant'
+
+  #  Written by hand, for 'value' and 'fromValue': the names QMetaType
+  #  gives the types of Qt a QVariant holds what Python asks for as its
+  #  own types, and QMetaType's number of 'QObject *'.
+  __python_types__ = {
+      bool: 'bool', int: 'qlonglong', float: 'double', str: 'QString',
+      bytes: 'QByteArray', list: 'QVariantList', dict: 'QVariantMap',
+  }
+  __qobject_star__ = 39
 
   #  What C++ makes a QVariant of, unasked, where a QVariant is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call
@@ -3537,14 +3554,61 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "single function.")
 
   @staticmethod
-  def fromValue(*__, **_) -> Never:
+  def fromValue(value: Any) -> QVariant:
     """
-    Qt's 'QVariant::fromValue': a template: a pattern and no single function.
+    Gives a new QVariant holding a copy of a value, as Qt's template
+    'QVariant QVariant::fromValue(const T &value)' does for the type of
+    the value: Qt copies it in by the QMetaType of its type, so the box
+    holds what C++ would put in it. Written by hand: a template is no
+    single function the generator can call.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#fromValue
+
+    What it holds
+    -------------
+
+    - A value of a class of Qt, as a QColor or a QUrl: a copy, of its
+      type.
+    - A QObject: the address of it, as 'QObject *'; the object itself is
+      not copied, and the box does not keep it alive.
+    - bool, int, float, str: by QVariant's own constructors, as C++
+      does for a literal: an int as 'int', or as 'qlonglong' where it
+      does not fit in one; a float as 'double'.
+    - bytes, a list (of text alone as a 'QStringList'), a dict with text
+      keys: as Qt has them.
+    - A QVariant: itself.
+
+    Parameters
+    ----------
+
+    value : Any
+      What the new QVariant holds.
+
+    Returns
+    -------
+
+    QVariant
+      A new QVariant, which Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QVariant of such a value: its type has no QMetaType.
     """
-    raise NotImplementedError(
-        "'QVariant.fromValue' has no cute function yet. Qt's "
-        "'QVariant::fromValue': a template: a pattern and no single "
-        "function.")
+    from ..cute import CuteValue
+    from . import QObject
+    if isinstance(value, QObject):
+      address = ctypes.c_void_p(value._addressAs('QObject'))
+      made = Rituals.callFrom(
+          'QtCore', 'ritual_cute_variant_of', QVariant.__qobject_star__,
+          ctypes.addressof(address))
+      return QVariant._cuteOwning(made)
+    if type(value) in (bool, float, str):
+      return QVariant(value)
+    if type(value) is int and -2 ** 31 <= value < 2 ** 31:
+      return QVariant(value)
+    return CuteValue.toVariant(value)
 
   @staticmethod
   def typedData(*__, **_) -> Never:
@@ -3556,14 +3620,170 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "'QVariant::typedData': a template: a pattern and no single "
         "function.")
 
-  @staticmethod
-  def value(*__, **_) -> Never:
+  def value(self, cls: Optional[type] = None) -> Any:
     """
-    Qt's 'QVariant::value': a template: a pattern and no single function.
+    Gives what the QVariant holds, as Qt's template 'T QVariant::value()
+    const': with no class, as it is, of the type the box says it holds;
+    with a class, converted to it by Qt, by whatever the class or anyone
+    taught Qt for that pair of types, as C++ does. Written by hand: a
+    template is no single function the generator can call; 'value<QColor>'
+    is 'value(QColor)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#value
+
+    What comes back
+    ---------------
+
+    - bool, int, float, str, bytes, list, dict for what Python has as its
+      own (a number, text, a QByteArray, a QStringList, lists and maps of
+      QVariant), as asked for with one of these types.
+    - A copy, of its cute class, of a value of a class of Qt, as a QColor;
+      Python owns the copy.
+    - The cute object of a QObject the box holds the address of, or None
+      for no object.
+    - None, with no class, for a box that holds nothing.
+
+    Parameters
+    ----------
+
+    cls : Optional[type]
+      The class wanted; None, as left out, for what the box holds as it
+      is.
+
+    Returns
+    -------
+
+    Any
+      What the box holds, as said above.
+
+    Raises
+    ------
+
+    TypeError
+      Qt cannot convert what the box holds to the class (where C++ would
+      give an empty one), the box holds nothing and a class is asked for,
+      or Python cannot take a value of that type yet.
     """
-    raise NotImplementedError(
-        "'QVariant.value' has no cute function yet. Qt's 'QVariant::value': "
-        "a template: a pattern and no single function.")
+    from ..cute import CuteFlags, CuteNum, CuteValue, Signal
+    from . import QObject
+    typeId = self.typeId()
+    if cls is None:
+      if not typeId:
+        return None
+      found = CuteValue.fromVariant(self)
+      if found is not self:
+        return found
+      cls = Signal._findPythonType(typeId)
+    if not typeId:
+      infoSpec = """The QVariant holds nothing, so there is no '%s' to
+      give."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    if cls in self.__python_types__:
+      box = self._findConverted(self.__python_types__[cls])
+      return CuteValue.fromVariant(box)
+    if isinstance(cls, type) and issubclass(cls, (CuteNum, CuteFlags)):
+      number = self.value(int)
+      cast = cls.__cast_as__(number)
+      if cast is NotImplemented:
+        infoSpec = """The QVariant holds %d, which no '%s' is."""
+        info = infoSpec % (number, cls.__name__)
+        raise TypeError(' '.join(info.split()))
+      return cast
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      return self._findObject(cls)
+    qtClass = getattr(cls, '__qt_class__', None)
+    if not isinstance(qtClass, str):
+      infoSpec = """A QVariant cannot give a '%s': it is no class of Qt
+      and none of bool, int, float, str, bytes, list or dict."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    box = self._findConverted(qtClass, cls)
+    holder = (ctypes.c_void_p * 1)(box.constData())
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_slot_copy', ctypes.addressof(holder), 0,
+        box.typeId())
+    return cls._cuteOwning(address)
+
+  def _findConverted(self, qtType: str, cls: Any = None) -> QVariant:
+    """
+    Gives a QVariant holding what this one holds as a type of Qt, named
+    as QMetaType names it ('qlonglong', 'QColor'): this one, where it
+    holds that type already, else a copy Qt converted. The part of Qt of
+    a cute class 'cls' is opened first, as Qt knows the names of a
+    part's types only once its library is open. Written by hand, for
+    'value'.
+
+    Raises
+    ------
+
+    TypeError
+      Qt knows no type of the name, or cannot convert to it.
+    """
+    from . import QMetaType
+    partName = None if cls is None else cls._getPartName()
+    if partName is not None:
+      Rituals.getOpened(partName)
+    target = Rituals.callFrom(
+        'QtCore', 'ritual_cute_type_id', qtType.encode())
+    if not target:
+      infoSpec = """Qt knows no type '%s' a QVariant could hold."""
+      raise TypeError(' '.join((infoSpec % qtType).split()))
+    if self.typeId() == target:
+      return self
+    box = QVariant(self)
+    if not box.convert(QMetaType(target)):
+      infoSpec = """Qt cannot convert the '%s' this QVariant holds to
+      '%s'."""
+      info = infoSpec % (self.typeName(), qtType)
+      raise TypeError(' '.join(info.split()))
+    return box
+
+  def _findObject(self, cls: type) -> Any:
+    """
+    Gives the cute object of the QObject the QVariant holds the address
+    of, or None for no object, when it is a 'cls'. Written by hand, for
+    'value'.
+
+    Raises
+    ------
+
+    TypeError
+      The box holds no QObject, or one that is no 'cls'.
+    """
+    from ..cute._signal import POINTER_TO_QOBJECT
+    from . import QMetaType, QObject
+    typeId = self.typeId()
+    flags = QMetaType(typeId).flags().value
+    if not flags & POINTER_TO_QOBJECT and (
+        typeId != QVariant.__qobject_star__):
+      infoSpec = """The QVariant holds a '%s', not a QObject, so it has
+      no '%s' to give."""
+      info = infoSpec % (self.typeName(), cls.__name__)
+      raise TypeError(' '.join(info.split()))
+    address = ctypes.c_void_p.from_address(self.constData()).value
+    found = QObject._cuteAt(address)
+    if found is not None and not isinstance(found, cls):
+      infoSpec = """The QVariant holds a '%s', which is no '%s'."""
+      info = infoSpec % (type(found).__name__, cls.__name__)
+      raise TypeError(' '.join(info.split()))
+    return found
+
+  @classmethod
+  def __cast_as__(cls, value: Any) -> Any:
+    """
+    Gives a new QVariant of a value given where Qt takes a QVariant, as
+    C++ makes one by the constructors of QVariant or by the conversion
+    operator of the class of the value ('QColor::operator QVariant()'):
+    'fromValue' of it; NotImplemented where Qt has no QVariant of it.
+    Written by hand: so a QColor, a str or a number is taken wherever a
+    QVariant is, and a Python function standing in for one of Qt giving a
+    QVariant may give the value itself.
+    """
+    if isinstance(value, (CuteNum, type(None))):
+      return NotImplemented
+    try:
+      return cls.fromValue(value)
+    except TypeError:
+      return NotImplemented
 
   @staticmethod
   def verifySuitableForEmplace(*__, **_) -> Never:

@@ -7,14 +7,14 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING
 
-from cutienator.QtCore import QMetaType, QModelIndex, Qt, QVariant
+from cutienator.QtCore import QModelIndex, Qt
 from cutienator.QtGui import QFileSystemModel, QFont
 
 from ..cute_kit import Theme
 from ._git_panel import GitPanel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Dict, Optional
+  from typing import Any, Dict, Optional
 
   from cutienator.QtCore import QObject
 
@@ -103,10 +103,10 @@ class ProjectFilesModel(QFileSystemModel):
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def data(self, index: QModelIndex, role: int = 0) -> QVariant:
+  def data(self, index: QModelIndex, role: int = 0) -> Any:
     """Gives what Qt gives, but for the name of a file or a folder of a
     role of the project: bold, in the color of the role, its role in its
-    tip."""
+    tip; the QColor, QFont or text itself, which Qt takes as a QVariant."""
     project = self.__model_project__
     if index.column() != 0 or role not in self.ROLES:
       return super().data(index, role)
@@ -116,22 +116,17 @@ class ProjectFilesModel(QFileSystemModel):
       told = self._findGitData(path, role)
       return super().data(index, role) if told is None else told
     if role == self.ROLES[0]:
-      color = Theme.getColor(self.COLORS.get(found.getKey(), 'blue'))
-      return QVariant(QMetaType(QMetaType.Type.QColor.value),
-                      color._addressAs('QColor'))
+      return Theme.getColor(self.COLORS.get(found.getKey(), 'blue'))
     if role == self.ROLES[1]:
-      return QVariant(QMetaType(QMetaType.Type.QFont.value),
-                      self.__model_font__._addressAs('QFont'))
-    return QVariant('%s: %s' % (found.getLabel(), found.getWords()))
+      return self.__model_font__
+    return '%s: %s' % (found.getLabel(), found.getWords())
 
-  def _findGitData(self, path: str, role: int) -> Optional[QVariant]:
+  def _findGitData(self, path: str, role: int) -> Any:
     """Gives the color and the tip of a file git says changed, or None
     where it did not, or for the font."""
     kind = (self.__model_git__ or {}).get(os.path.normpath(path))
     if kind is None or role == self.ROLES[1]:
       return None
     if role == self.ROLES[0]:
-      color = Theme.getColor(GitPanel.COLORS[kind])
-      return QVariant(QMetaType(QMetaType.Type.QColor.value),
-                      color._addressAs('QColor'))
-    return QVariant('%s since the last commit' % kind.capitalize())
+      return Theme.getColor(GitPanel.COLORS[kind])
+    return '%s since the last commit' % kind.capitalize()

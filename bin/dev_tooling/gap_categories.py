@@ -14,7 +14,18 @@ private' is private):
 - a function Qt calls itself that Python cannot take over yet, from the
   '__virtual_left_out__' of each class body, by the kinds of the types
   it takes and gives;
-- a whole class with no cute class, a stand-in ('UnsupportedMeta').
+- a whole class with no cute class, a stand-in ('UnsupportedMeta');
+- an operator the class heading leaves out with no stub, as 'an
+  operator Python has no name for', where Python does need it (see
+  categoryOfOperator): a conversion operator, as 'QColor::operator
+  QVariant() const', which C++ calls by itself; the step and the read of
+  an iterator Python has no other way to walk; and a few odd ones;
+- a function Python calls whose Qt declaration takes an enum as 'int
+  role' or 'int alignment' (Qt::ItemDataRole, Qt::Alignment): the
+  dispatcher refuses the enum, where C++ turns it into its number;
+- a name with both static and bound overloads: worktoy's dispatcher
+  reaches the static ones only through the class, so a call C++ takes
+  through an object ('info.exists(path)') is refused.
 
 Prints one table; UNSORTED_OUT, when given, gets every item that fell
 into no gap category but 'other', to sort further.
@@ -115,6 +126,55 @@ NAMED = (
 )
 MOVED_CATEGORY = 'Values moved in (&&)'
 ITERATOR_CATEGORY = 'C++ iterators'
+CONVERSION_CATEGORY = ("Conversion operators and '!' (operator "
+                       'int(), operator QPointF(), operator!())')
+ODD_CATEGORY = 'Single odd cases'
+#  A heading item of an operator the class heading leaves out with no
+#  stub, as 'an operator Python has no name for'.
+NO_NAME = re.compile(r"Qt's '([^']*)': an operator Python has no name for")
+#  A conversion operator: 'X::operator T()', T a type (a word, not a
+#  sign), and neither 'new' nor 'delete'.
+CONVERSION = re.compile(r'::operator (?!(?:new|delete)\b)[A-Za-z_]')
+#  The step and the read of a C++ iterator.
+ITERATOR_STEP = re.compile(
+    r'([\w:]*(?:iterator|Iterator|It))::operator(?:\+\+|--|->|\*)\(')
+#  Compound assignments, by the Python names that take them.
+COMPOUND = {'+=': 'add', '-=': 'sub', '*=': 'mul', '/=': 'truediv',
+            '|=': 'or'}
+ENUM_INT_CATEGORY = ("A Qt enum where Qt takes 'int' (int role, int "
+                     'alignment): refused')
+#  The declaration a cute function names above its ritual call, taking
+#  an enum as a number: '#  QVariant QModelIndex::data(int role) const'.
+ENUM_INT = re.compile(r'^ *#  ([^#\n]*\(.*\bint (?:role|alignment)\b.*)$',
+                      re.M)
+STATIC_CATEGORY = ('A static overload called through an object '
+                   "(info.exists(path)): refused")
+
+
+def countStaticAndBound(text: str) -> int:
+  """The names of a class file that have both static and bound
+  overloads (stubs left out)."""
+  kinds, decorators = {}, []
+  for line in text.splitlines():
+    if line.startswith('  @'):
+      decorators.append(line.strip())
+      continue
+    found = re.match(r'  def (\w+)\(', line)
+    if found and any(one.startswith('@overload') for one in decorators):
+      if '@staticmethod' in decorators:
+        kind = 'static'
+      elif '@classmethod' in decorators:
+        kind = 'class'
+      else:
+        kind = 'bound'
+      kinds.setdefault(found.group(1), set()).add(kind)
+    decorators = []
+  return sum(1 for held in kinds.values() if {'static', 'bound'} <= held)
+
+
+#  Where 'int alignment' is a count of bytes, no enum.
+BYTES = (r'QOpenGLPixelTransferOptions::|QTextureImageData::|'
+         r'SparseArray::')
 TAKES = r'^takes a type Python has no way to hand over yet'
 GIVES = r'^gives a type Python has no way to take yet'
 
@@ -191,6 +251,42 @@ def categoryOfVirtual(written: str) -> str:
   return VIRTUAL_UNSORTED
 
 
+def categoryOfOperator(func: str, text: str) -> str:
+  """
+  The gap category of an operator a class heading leaves out as 'an
+  operator Python has no name for', or '' where Python does without it:
+  - a conversion operator, which C++ calls by itself wherever the type
+    it makes is taken, and 'bool X::operator!() const' of a class with no
+    '__bool__' (Python's 'not' would never ask Qt);
+  - the step or the read of a C++ iterator, where the class file defines
+    no '__iter__' (Python then has no way to walk what it walks);
+  - '!', '&&' and '||' that make an object (QtTaskTree's Group): Python
+    lets no class take 'not', 'and' and 'or'; and a compound assignment
+    of a class with neither its in-place nor its plain Python name.
+  Comparisons with nullptr, 'new' and 'delete', '->' of a class that
+  holds data, '++' of a number and the like Python does without.
+  """
+  if '::operator QVariant()' in func:
+    #  Covered since 2026-12-06: QVariant takes any value of a class of
+    #  Qt by its QMetaType (QVariant.__cast_as__, by hand).
+    return ''
+  if CONVERSION.search(func):
+    return CONVERSION_CATEGORY
+  if re.match(r'bool \S+::operator!\(\) const', func):
+    return '' if 'def __bool__(' in text else CONVERSION_CATEGORY
+  if ITERATOR_STEP.search(func):
+    return '' if 'def __iter__(' in text else ITERATOR_CATEGORY
+  if re.search(r'operator(?:!|&&|\|\|)\(', func):
+    return ODD_CATEGORY
+  for sign, name in COMPOUND.items():
+    if 'operator%s(' % sign in func:
+      for pythonName in ('__i%s__' % name, '__%s__' % name):
+        if 'def %s(' % pythonName in text:
+          return ''
+      return ODD_CATEGORY
+  return ''
+
+
 def isPrivate(text: str) -> bool:
   """Whether a class file is of a class Qt means to be private."""
   return re.search(r'^#  Qt means .* to be private', text, re.M) is not None
@@ -221,6 +317,15 @@ def main() -> None:
       if 'metaclass=UnsupportedMeta' in text:
         counts['Whole classes with no cute class (stand-ins)'][side] += 1
         continue
+      flat = ' '.join(text.split())
+      for func in NO_NAME.findall(flat):
+        category = categoryOfOperator(func, text)
+        if category:
+          counts[category][side] += 1
+      enumInts = set(ENUM_INT.findall(text))
+      enumInts = [one for one in enumInts if not re.search(BYTES, one)]
+      counts[ENUM_INT_CATEGORY][side] += len(enumInts)
+      counts[STATIC_CATEGORY][side] += countStaticAndBound(text)
       for block in re.finditer(
           r'^( *)__virtual_left_out__ = (\{.*?\n\1\})', text, re.M | re.S):
         for written in ast.literal_eval(block.group(2)).values():

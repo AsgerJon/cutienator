@@ -482,6 +482,13 @@ class CuteMixin(BaseObject):
       fits = isinstance(given, wanted)
       if how == 'address' and given is None:
         fits = True
+      cast = getattr(wanted, '__cast_as__', None)
+      if not fits and how == 'value' and cast is not None:
+        #  A value the class takes as one of its own, as a QColor where
+        #  Qt's function gives a QVariant.
+        made = cast(given)
+        if made is not NotImplemented:
+          given, fits = made, isinstance(made, wanted)
     if not fits:
       infoSpec = """'%s' has to give '%s', as Qt's own does, but gave
       '%s'."""

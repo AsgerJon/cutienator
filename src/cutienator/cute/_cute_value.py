@@ -235,12 +235,15 @@ class CuteValue:
       return CuteValue._variantOfKind(dict, value)
     qtClass = getattr(type(value), '__qt_class__', None)
     if isinstance(qtClass, str):
+      #  The address first: making the C++ object opens the target file
+      #  of its part, and so Qt's library of it, which tells Qt the
+      #  names of its types ('QColor' is unknown until QtGui is open).
+      held = value._addressAs(qtClass)
       typeId = Rituals.callFrom(
           'QtCore', 'ritual_cute_type_id', qtClass.encode())
       if typeId:
         address = Rituals.callFrom(
-            'QtCore', 'ritual_cute_variant_of', typeId,
-            value._addressAs(qtClass))
+            'QtCore', 'ritual_cute_variant_of', typeId, held)
         return QVariant._cuteOwning(address)
     infoSpec = """Qt has no QVariant of %r, a '%s'."""
     info = infoSpec % (value, type(value).__name__)
