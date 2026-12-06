@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquickpixmapcache_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickpixmapcache_p.h>
+#include <QtQuick/private/qquickpixmapcache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQuickPixmapKey::~QQuickPixmapKey()
@@ -17,7 +17,7 @@ void ritual_ZN15QQuickPixmapKeyD1Ev(QQuickPixmapKey *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtQuick/private/qquickpixmap_p.h>
 
 //  QQuickPixmapKey::QQuickPixmapKey()
 extern "C" Q_DECL_EXPORT

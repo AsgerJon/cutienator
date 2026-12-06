@@ -1,12 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquickattachedpropertypropagator_p_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuickControls2/QtQuickControls2>
 #include <QtQuickControls2/qquickattachedpropertypropagator.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickattachedpropertypropagator_p_p.h>
+#include <QtQuick/private/qquickattachedpropertypropagator_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #include <QtCore/QList>
@@ -230,7 +230,7 @@ void ritual_drop_QtPrivate_QQuickAttachedPropertyPropagatorPrivate__QList_QtPriv
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick/6.12.0/QtQuick/private/qquickattachedpropertypropagator_p.h>
+#include <QtQuick/private/qquickattachedpropertypropagator_p.h>
 
 //  QtPrivate::QQuickAttachedPropertyPropagatorPrivate::QQuickAttachedPropert
 //      yPropagatorPrivate()

@@ -4,12 +4,12 @@
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
 #include <QtQuickLayouts/qtquicklayoutsexports.h>
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklayoutglobal_p.h>
+#include <QtQuickLayouts/private/qquicklayoutglobal_p.h>
 #if !defined(Q_OS_INTEGRITY)
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklayoutglobal_p.h>
+#include <QtQuickLayouts/private/qquicklayoutglobal_p.h>
 #include <QtQuickLayouts/QtQuickLayouts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquickflexboxlayout_p.h>
+#include <QtQuickLayouts/private/qquickflexboxlayout_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
@@ -19,7 +19,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qvariant.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>

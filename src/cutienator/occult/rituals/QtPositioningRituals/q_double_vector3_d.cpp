@@ -9,11 +9,11 @@
 //  its ritual runs the code of Qt's QVector3D::distanceToPlane(plane,
 //  normal) from qvectornd.cpp, written for doubles, in place of a call.
 //  Kept as it is when the generator runs again.
-#include <QtPositioning/6.12.0/QtPositioning/private/qpositioningglobal_p.h>
+#include <QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/QtPositioning>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector3d_p.h>
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector2d_p.h>
+#include <QtPositioning/private/qdoublevector3d_p.h>
+#include <QtPositioning/private/qdoublevector2d_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 

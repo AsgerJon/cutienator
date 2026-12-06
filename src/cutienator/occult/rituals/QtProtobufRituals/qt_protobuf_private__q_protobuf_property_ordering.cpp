@@ -2,7 +2,7 @@
 //  QtProtobuf/qprotobufpropertyordering.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, rituals for functions the generator leaves
 //  out: 1. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtProtobuf/qprotobufpropertyordering.h>
 #include <QtCore/QUtf8StringView>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectnode_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtRemoteObjects/qremoteobjectnode.h>
 #include <QtRemoteObjects/QtRemoteObjects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectnode_p.h>
+#include <QtRemoteObjects/private/qremoteobjectnode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtRemoteObjects/qtremoteobjectglobal.h>
 #include <QtCore/qstring.h>
@@ -493,7 +493,7 @@ bool ritual_take_QRemoteObjectNodePrivate(
 //  in the place of an address and a count.
 
 #include <QtCore/qurl.h>
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectpacket_p.h>
+#include <QtRemoteObjects/private/qremoteobjectpacket_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QUrl QRemoteObjectNodePrivate::registryAddress

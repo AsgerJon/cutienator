@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DParti
 //  cles/6.12.0/QtQuick3DParticles/private/qquick3dparticlemodelparticle_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
+#include <QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
 #include <QtQuick3DParticles/QtQuick3DParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticlemodelparticle_p.h>
+#include <QtQuick3DParticles/private/qquick3dparticlemodelparticle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick3D/qquick3dobject.h>
@@ -257,7 +257,7 @@ void ritual_set_29QQuick3DParticleModelParticle14m_initialScale(
 #include <QtQml/QtQml>
 #include <QtQml/qqmlcomponent.h>
 #include <QtQuick3D/QtQuick3D>
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dnode_p.h>
+#include <QtQuick3D/private/qquick3dnode_p.h>
 
 //  reads the data member QPointer<QQmlComponent>
 //      QQuick3DParticleModelParticle::m_delegate

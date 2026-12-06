@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMqtt/qmqttmessage.h, Qt 6.12.0. Changes made here are lost.
-#include <QtMqtt/6.12.0/QtMqtt/private/qmqttglobal_p.h>
+#include <QtMqtt/private/qmqttglobal_p.h>
 #include <QtMqtt/qmqttmessage.h>
 #include <QtCore/qbytearray.h>
 #include <QtMqtt/qmqtttopicname.h>

@@ -2,11 +2,11 @@
 //  QtQuick/6.12.0/QtQuick/private/qquickimagebase_p_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickimagebase_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickimagebase_p_p.h>
+#include <QtQuick/private/qquickimagebase_p.h>
+#include <QtQuick/private/qquickimagebase_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -449,7 +449,7 @@ bool ritual_own_ZN22QQuickImageBasePrivate22updateDevicePixelRatioEd(
 #include <QtCore/qurl.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtQuick/private/qquickpixmap_p.h>
 #include <QtGui/qcolorspace.h>
 
 //  reads the data member QUrl QQuickImageBasePrivate::url

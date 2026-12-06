@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvasimage.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/qcanvasimage.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qsize.h>

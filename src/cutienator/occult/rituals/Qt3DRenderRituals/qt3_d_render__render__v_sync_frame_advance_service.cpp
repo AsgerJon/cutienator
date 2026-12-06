@@ -7,10 +7,10 @@
 //  Not written: 'metaObject' and 'tr' (the class has no Q_OBJECT of its
 //  own), 'd_func' (its private class is not complete in any header Qt
 //  installs).
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/vsyncframeadvanceservice_p.h>
+#include <Qt3DRender/private/vsyncframeadvanceservice_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt3DRender::Render::VSyncFrameAdvanceService::VSyncFrameAdvanceService(bool

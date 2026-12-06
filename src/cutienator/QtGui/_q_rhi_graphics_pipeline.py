@@ -4,9 +4,13 @@ QRhiGraphicsPipeline binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setShaderStages', 'setTargetBlends', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -20,7 +24,7 @@ from ..occult import Rituals
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QRhiImplementation, QRhiRenderPassDescriptor
   from . import QRhiShaderResourceBindings, QRhiShaderStage
@@ -51,24 +55,24 @@ class QRhiGraphicsPipeline(QRhiResource):
   -----------
 
   Every function of Qt's QRhiGraphicsPipeline that has a ritual and that
-  Python can call so far, 56 names in all: 'resourceType', 'flags',
+  Python can call so far, 58 names in all: 'resourceType', 'flags',
   'setFlags', 'topology', 'setTopology', 'cullMode', 'setCullMode',
-  'frontFace', 'setFrontFace', 'cbeginTargetBlends', 'cendTargetBlends',
-  'targetBlendAt', 'targetBlendCount', 'hasDepthTest', 'setDepthTest',
-  'hasDepthWrite', 'setDepthWrite', 'hasDepthClamp', 'setDepthClamp',
-  'depthOp', 'setDepthOp', 'hasStencilTest', 'setStencilTest',
-  'stencilFront', 'setStencilFront', 'stencilBack', 'setStencilBack',
-  'stencilReadMask', 'setStencilReadMask', 'stencilWriteMask',
-  'setStencilWriteMask', 'sampleCount', 'setSampleCount', 'lineWidth',
-  'setLineWidth', 'depthBias', 'setDepthBias', 'slopeScaledDepthBias',
-  'setSlopeScaledDepthBias', 'cbeginShaderStages', 'cendShaderStages',
-  'shaderStageAt', 'shaderStageCount', 'vertexInputLayout',
-  'setVertexInputLayout', 'shaderResourceBindings',
-  'setShaderResourceBindings', 'renderPassDescriptor',
-  'setRenderPassDescriptor', 'patchControlPointCount',
-  'setPatchControlPointCount', 'polygonMode', 'setPolygonMode',
-  'multiViewCount', 'setMultiViewCount', 'create'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  'frontFace', 'setFrontFace', 'setTargetBlends', 'cbeginTargetBlends',
+  'cendTargetBlends', 'targetBlendAt', 'targetBlendCount', 'hasDepthTest',
+  'setDepthTest', 'hasDepthWrite', 'setDepthWrite', 'hasDepthClamp',
+  'setDepthClamp', 'depthOp', 'setDepthOp', 'hasStencilTest',
+  'setStencilTest', 'stencilFront', 'setStencilFront', 'stencilBack',
+  'setStencilBack', 'stencilReadMask', 'setStencilReadMask',
+  'stencilWriteMask', 'setStencilWriteMask', 'sampleCount', 'setSampleCount',
+  'lineWidth', 'setLineWidth', 'depthBias', 'setDepthBias',
+  'slopeScaledDepthBias', 'setSlopeScaledDepthBias', 'setShaderStages',
+  'cbeginShaderStages', 'cendShaderStages', 'shaderStageAt',
+  'shaderStageCount', 'vertexInputLayout', 'setVertexInputLayout',
+  'shaderResourceBindings', 'setShaderResourceBindings',
+  'renderPassDescriptor', 'setRenderPassDescriptor',
+  'patchControlPointCount', 'setPatchControlPointCount', 'polygonMode',
+  'setPolygonMode', 'multiViewCount', 'setMultiViewCount', 'create'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QRhiGraphicsPipeline that Python can read are attributes, 23 in all:
   'm_flags', 'm_topology', 'm_cullMode', 'm_frontFace', 'm_depthTest',
   'm_depthWrite', 'm_depthClamp', 'm_depthOp', 'm_stencilTest',
@@ -83,15 +87,18 @@ class QRhiGraphicsPipeline(QRhiResource):
 
   - Qt's 'void
     QRhiGraphicsPipeline::setTargetBlends(std::initializer_list<TargetBlend>
-    list)': takes a type Python has no way to hand over yet.
+    list)': its ritual is not called: 'setTargetBlends' takes one iterable
+    of Python for this form too, by the ritual written by hand.
   - Qt's 'void QRhiGraphicsPipeline::setShaderStages(std::
-    initializer_list<QRhiShaderStage> list)': takes a type Python has no way
-    to hand over yet.
+    initializer_list<QRhiShaderStage> list)': its ritual is not called:
+    'setShaderStages' takes one iterable of Python for this form too, by
+    the ritual written by hand.
 
   What has no ritual
   ------------------
 
-  2 of the 61 functions Qt declares: 2 a template.
+  None of the 61 functions Qt declares: its 2 templates, 'setTargetBlends'
+  and 'setShaderStages', have a ritual written by hand each.
 
   What to expect
   --------------
@@ -104,9 +111,12 @@ class QRhiGraphicsPipeline(QRhiResource):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRhiGraphicsPipeline.
-  - Each name of Qt's QRhiGraphicsPipeline that has no cute function yet,
-    'setShaderStages', 'setTargetBlends', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's templates taking a pair of iterators, 'setTargetBlends' and
+    'setShaderStages', are written by hand: the pair is one iterable of
+    Python, as 'setShaderStages(first, last)' is 'setShaderStages([a, b])',
+    and the list in braces of C++ is called the same way. What is no
+    iterable, or holds anything but objects of the class Qt takes, is
+    refused with 'TypeException' and never reaches C++.
   """
 
   #  The enums Qt writes inside QRhiGraphicsPipeline, each a class in here as
@@ -2424,36 +2434,106 @@ class QRhiGraphicsPipeline(QRhiResource):
     Qt's own words: https://doc.qt.io/qt-6/qrhigraphicspipeline.html#create
     """
 
-  @staticmethod
-  def setShaderStages(*__, **_) -> Never:
+  def setShaderStages(self, list: Iterable[QRhiShaderStage]) -> None:
     """
-    - Qt's 'void QRhiGraphicsPipeline::setShaderStages(std::
-      initializer_list<QRhiShaderStage> list)': takes a type Python has no
-      way to hand over yet.
-    - Qt's 'QRhiGraphicsPipeline::setShaderStages': a template: a pattern and
-      no single function.
-    """
-    raise NotImplementedError(
-        "'QRhiGraphicsPipeline.setShaderStages' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiGraphicsPipeline::setShaderStages(std::initializer_list<QRhiSha"
-        "derStage> list)': takes a type Python has no way to hand over yet. "
-        "Qt's 'QRhiGraphicsPipeline::setShaderStages': a template: a "
-        "pattern and no single function.")
+    Sets the shader stages of the pipeline, as Qt's template 'void
+    QRhiGraphicsPipeline::setShaderStages<InputIterator>(InputIterator
+    first, InputIterator last)' and Qt's 'void
+    QRhiGraphicsPipeline::setShaderStages(std::
+    initializer_list<QRhiShaderStage> list)': the pair of iterators and the
+    list in braces of C++ are one iterable of Python, as
+    'setShaderStages([vertexStage, fragmentStage])'. Written by hand: a
+    ritual written by hand runs Qt's template over the objects, and Qt
+    keeps a copy of each.
 
-  @staticmethod
-  def setTargetBlends(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigraphicspipeline.html#setShaderStages
+
+    Parameters
+    ----------
+
+    list : Iterable[QRhiShaderStage]
+      A list, a tuple, a generator, a cute 'QList[QRhiShaderStage]' or any
+      other iterable of Python, holding QRhiShaderStage objects and nothing
+      else. An empty one leaves the pipeline without shader stages.
+
+    Raises
+    ------
+
+    TypeException
+      'list' is no iterable, or holds something that is no
+      QRhiShaderStage. Nothing reaches C++ then, and the pipeline keeps
+      what it had.
     """
-    - Qt's 'void QRhiGraphicsPipeline::setTargetBlends(std::
-      initializer_list<TargetBlend> list)': takes a type Python has no way to
-      hand over yet.
-    - Qt's 'QRhiGraphicsPipeline::setTargetBlends': a template: a pattern and
-      no single function.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.waitaminute import TypeException
+    from . import QRhiShaderStage
+    try:
+      iterator = iter(list)
+    except TypeError as typeError:
+      raise TypeException('list', list, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiShaderStage):
+        raise TypeException('list[%d]' % index, item, QRhiShaderStage)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_shader_stages',
+        ctypes.addressof(array), len(items),
+    )
+
+  def setTargetBlends(self, list: Iterable[TargetBlend]) -> None:
     """
-    raise NotImplementedError(
-        "'QRhiGraphicsPipeline.setTargetBlends' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiGraphicsPipeline::setTargetBlends(std::initializer_list<TargetB"
-        "lend> list)': takes a type Python has no way to hand over yet. "
-        "Qt's 'QRhiGraphicsPipeline::setTargetBlends': a template: a "
-        "pattern and no single function.")
+    Sets the blend settings of the color targets of the pipeline, as Qt's
+    template 'void
+    QRhiGraphicsPipeline::setTargetBlends<InputIterator>(InputIterator
+    first, InputIterator last)' and Qt's 'void
+    QRhiGraphicsPipeline::setTargetBlends(std::initializer_list<TargetBlend>
+    list)': the pair of iterators and the list in braces of C++ are one
+    iterable of Python, as 'setTargetBlends([first, second])'. Written by
+    hand: a ritual written by hand runs Qt's template over the objects,
+    and Qt keeps a copy of each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigraphicspipeline.html#setTargetBlends
+
+    Parameters
+    ----------
+
+    list : Iterable[TargetBlend]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QRhiGraphicsPipeline.TargetBlend objects and nothing else. An empty
+      one leaves the pipeline without target blends.
+
+    Raises
+    ------
+
+    TypeException
+      'list' is no iterable, or holds something that is no
+      QRhiGraphicsPipeline.TargetBlend. Nothing reaches C++ then, and the
+      pipeline keeps what it had.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.waitaminute import TypeException
+    try:
+      iterator = iter(list)
+    except TypeError as typeError:
+      raise TypeException('list', list, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiGraphicsPipeline.TargetBlend):
+        raise TypeException(
+            'list[%d]' % index, item, QRhiGraphicsPipeline.TargetBlend)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_target_blends',
+        ctypes.addressof(array), len(items),
+    )

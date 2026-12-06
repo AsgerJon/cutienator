@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of Qt3DQuickInput
 //  /6.12.0/Qt3DQuickInput/private/qt3dquickinputnodefactory_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DQuickInput/6.12.0/Qt3DQuickInput/private/qt3dquickinput_global_p.h>
+#include <Qt3DQuickInput/private/qt3dquickinput_global_p.h>
 #include <Qt3DQuickInput/Qt3DQuickInput>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuickInput/6.12.0/Qt3DQuickInput/private/qt3dquickinputnodefactory_p.h>
+#include <Qt3DQuickInput/private/qt3dquickinputnodefactory_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DQuickInput/private/qt3dquickinputnodefactory_p.h>

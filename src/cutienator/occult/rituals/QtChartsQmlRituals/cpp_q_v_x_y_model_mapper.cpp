@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtChartsQml/6.12.0/QtChartsQml/private/declarativeforeigntypes_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechartglobal_p.h>
+#include <QtChartsQml/private/declarativechartglobal_p.h>
 #include <QtChartsQml/QtChartsQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativeforeigntypes_p.h>
+#include <QtChartsQml/private/declarativeforeigntypes_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void CppQVXYModelMapper::qt_qmlMarker_foreign()

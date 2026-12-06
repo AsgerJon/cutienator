@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTextToSpeech/qtexttospeech.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_text_to_speech_synthesize, for
+//  QTextToSpeech.synthesize, with the four lines bringing in QByteArray,
+//  QAudioBuffer, QAudioFormat and std::shared_ptr for it.
 #include <QtTextToSpeech/qtexttospeech.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -9,8 +12,12 @@
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
+#include <QtCore/qbytearray.h>
+#include <QtMultimedia/qaudiobuffer.h>
+#include <QtMultimedia/qaudioformat.h>
 #include <iterator>
 #include <cstring>
+#include <memory>
 
 //  A QTextToSpeech that Python can take functions over in. Every QTextToSpeech
 //  Python makes is one. Each function below asks the Python
@@ -595,4 +602,50 @@ bool ritual_take_QTextToSpeech(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QTextToSpeech() {
   return &QTextToSpeech::staticMetaObject;
+}
+
+//  QTextToSpeech::synthesize<Functor>(text, receiver, func), written by
+//  hand on 2026-12-06, for QTextToSpeech.synthesize: Qt's template with a
+//  functor of C++ around two functions of C that Python hands over.
+//
+//  Qt calls the functor with each piece of sound, in the thread of the
+//  receiver or of the object: 'call' gets 'key' and the addresses of
+//  copies made here with 'new', which are Python's own from there; what Qt
+//  hands over is good for the call alone. For 'form' 1 the copy is one
+//  QAudioBuffer and the second address is none; for any other it is the
+//  QAudioFormat and the QByteArray.
+//
+//  Qt's template has two forms, by what the functor takes: the format and
+//  the bytes, or a QAudioBuffer, which Qt then makes of the two before it
+//  calls ('QAudioBuffer(bytes, format)'). The functor here is always of
+//  the first form and makes that QAudioBuffer itself, by the same line.
+//  So every functor of Python has one form, and the reason is Qt's own
+//  code: Qt 6.12.0 leaves the connection of a 'synthesize' still under way
+//  in place when the next one comes, and that connection goes on calling
+//  the newest functor with the arguments of its own form. A functor of the
+//  other form would read a QAudioBuffer where a QAudioFormat lies.
+//
+//  Qt keeps the functor in a slot object until the engine is done, and
+//  Python its function as long: 'drop' is called with 'key' when the last
+//  copy of the functor goes, called or not. The shared pointer counts the
+//  copies, as C++ copies and moves a functor on its way in.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_text_to_speech_synthesize(
+    QTextToSpeech *self,
+    const QString *text,
+    const QObject *receiver,
+    void (*call)(void *, void *, void *),
+    void (*drop)(void *),
+    void *key,
+    int form) {
+  std::shared_ptr<void> held(key, drop);
+  self->synthesize(
+      *text, receiver,
+      [call, held, form](const QAudioFormat &format,
+                         const QByteArray &bytes) {
+        if (form == 1)
+          call(held.get(), new QAudioBuffer(bytes, format), nullptr);
+        else
+          call(held.get(), new QAudioFormat(format), new QByteArray(bytes));
+      });
 }

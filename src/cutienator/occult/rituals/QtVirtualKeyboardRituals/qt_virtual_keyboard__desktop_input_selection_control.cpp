@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtVirtualKeybo
 //  ard/6.12.0/QtVirtualKeyboard/private/desktopinputselectioncontrol_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
 #include <QtVirtualKeyboard/QtVirtualKeyboard>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/desktopinputselectioncontrol_p.h>
+#include <QtVirtualKeyboard/private/desktopinputselectioncontrol_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
@@ -662,7 +662,7 @@ void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl18m_handleWindo
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/inputselectionhandle_p.h>
+#include <QtVirtualKeyboard/private/inputselectionhandle_p.h>
 
 //  reads the data member QSharedPointer<InputSelectionHandle>
 //      QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorSelectionHan

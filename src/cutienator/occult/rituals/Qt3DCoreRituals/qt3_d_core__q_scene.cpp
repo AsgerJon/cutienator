@@ -2,8 +2,8 @@
 //  Qt3DCore/6.12.0/Qt3DCore/private/qscene_p.h, Qt 6.12.0, from Qt's source.
 //  Kept as it is when the generator runs again. Not written: 'lookupNodes'
 //  and 'entitiesForComponent' (they take or give a QList).
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qscene_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qscene_p.h>
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
 

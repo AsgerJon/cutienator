@@ -146,7 +146,6 @@ class ConditionExpert(RitualExpert):
     public list of the part of the class comes with the class.
     """
     folder = HeaderReader.getHeaderFolder()
-    version = HeaderReader.getQtVersion()
     partName = self.getGenerator().getPartName()
     lines = []  # type: List[str]
     for name in re.findall(r'QT_CONFIG\((\w+)\)', ' '.join(conditions)):
@@ -163,8 +162,7 @@ class ConditionExpert(RitualExpert):
         header = HeaderFolder.getPrivateGlobalHeader(ownerName)
         if not header:
           header = '%s-config_p.h' % ownerName.lower()
-        line = '#include <%s/%s/%s/private/%s>' % (
-            ownerName, version, ownerName, header)
+        line = '#include <%s/private/%s>' % (ownerName, header)
         if line == privateLine:
           continue
       if line not in lines:

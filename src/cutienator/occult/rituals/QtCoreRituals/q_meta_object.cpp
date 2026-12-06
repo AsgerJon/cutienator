@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_invoke_callable, for
+//  QMetaObject.invokeMethodCallableHelper.
 #include <QtCore/qobjectdefs.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetatype.h>
@@ -765,4 +767,112 @@ QMetaObject::Connection *ritual_map_get_QHash_QString_QMetaObject_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QString_QMetaObject_ptr(QHash<QString, QMetaObject::Connection *> *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-06, for
+//  QMetaObject.invokeMethodCallableHelper: Qt's template
+//  'QMetaObject::invokeMethodCallableHelper<Func, Args...>(object,
+//  function, type, ret, args...)' with a function of Python as 'Func'.
+//
+//  'CuteCallableObject' is the slot object the template makes of the
+//  function, as Qt's 'QCallableObject' is of a functor of C++: Qt holds
+//  it until the call is made, or never will be, and then destroys it.
+//  Calling it calls 'cuteCall', a function of C that Python made, with the
+//  key telling Python which function it is and the arguments as Qt hands
+//  them: 'args[0]' the place of a return value, 'args[i]' the address of
+//  argument i. Destroying it calls 'cuteDrop' with the key, so Python lets
+//  go of the function exactly when Qt does. It is the 'CuteSlotObject' of
+//  cute_slot_object.cpp over again, which that file keeps to itself; the
+//  nameless namespace keeps this one to this file.
+#include <QtCore/qobject.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qvarlengtharray.h>
+
+namespace {
+
+typedef void (*CuteCallableCall)(void *key, void **args);
+typedef void (*CuteCallableDrop)(void *key);
+
+class CuteCallableObject : public QtPrivate::QSlotObjectBase {
+public:
+  CuteCallableObject(CuteCallableCall call, CuteCallableDrop drop, void *key)
+      : QtPrivate::QSlotObjectBase(&CuteCallableObject::impl),
+        cuteCall(call), cuteDrop(drop), cuteKey(key) {}
+
+  CuteCallableCall cuteCall;
+  CuteCallableDrop cuteDrop;
+  void *cuteKey;
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+  static void impl(int which, QtPrivate::QSlotObjectBase *base,
+                   QObject *receiver, void **args, bool *ret) {
+#else
+  static void impl(QtPrivate::QSlotObjectBase *base, QObject *receiver,
+                   void **args, int which, bool *ret) {
+#endif
+    Q_UNUSED(receiver);
+    CuteCallableObject *self = static_cast<CuteCallableObject *>(base);
+    switch (which) {
+    case Destroy:
+      self->cuteDrop(self->cuteKey);
+      delete self;
+      break;
+    case Call:
+      self->cuteCall(self->cuteKey, args);
+      break;
+    case Compare:
+      //  Qt compares slot objects only to end a connection, and this one
+      //  is in none.
+      if (ret)
+        *ret = false;
+      break;
+    default:
+      break;
+    }
+  }
+};
+
+}  // namespace
+
+//  Python hands the arguments over as the values QVariants hold,
+//  'values[i]' the address of one: of each, its type, the name of its
+//  type and the address of its value are what Qt's
+//  'QtPrivate::invokeMethodHelper' takes of an argument of C++, and 'ret'
+//  gives the same three of the return value. Then, as the template does,
+//  the slot object is made and handed to Qt's 'invokeMethodImpl', which
+//  owns it from there: it calls it now, or copies the arguments by their
+//  types and has it called later in the thread of 'object', and gives
+//  false where it will not be called.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_invoke_callable(
+    QObject *object,
+    void *call,
+    void *drop,
+    void *key,
+    int type,
+    const QMetaMethodReturnArgument *ret,
+    const QVariant *const *values,
+    qsizetype count) {
+  typedef const QtPrivate::QMetaTypeInterface *Interface;
+  QVarLengthArray<const void *, 11> parameters(count + 1);
+  QVarLengthArray<const char *, 11> typeNames(count + 1);
+  QVarLengthArray<Interface, 11> metaTypes(count + 1);
+  parameters[0] = ret->data;
+  typeNames[0] = ret->name;
+  metaTypes[0] = ret->metaType;
+  for (qsizetype i = 0; i < count; ++i) {
+    parameters[i + 1] = values[i]->constData();
+    typeNames[i + 1] = values[i]->typeName();
+    metaTypes[i + 1] = values[i]->metaType().iface();
+  }
+  return QMetaObject::invokeMethodImpl(
+      object,
+      new CuteCallableObject(
+          reinterpret_cast<CuteCallableCall>(call),
+          reinterpret_cast<CuteCallableDrop>(drop), key),
+      static_cast<Qt::ConnectionType>(type),
+      count + 1,
+      parameters.constData(),
+      typeNames.constData(),
+      metaTypes.constData());
 }

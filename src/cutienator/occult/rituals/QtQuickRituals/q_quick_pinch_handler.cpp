@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquickpinchhandler_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickpinchhandler_p.h>
+#include <QtQuick/private/qquickpinchhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -434,7 +434,7 @@ void ritual_set_18QQuickPinchHandler16m_startTargetPos(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick/6.12.0/QtQuick/private/qquickmultipointhandler_p.h>
+#include <QtQuick/private/qquickmultipointhandler_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<PointData> QQuickPinchHandler::m_startAngles

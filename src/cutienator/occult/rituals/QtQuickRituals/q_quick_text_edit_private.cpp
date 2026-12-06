@@ -2,11 +2,11 @@
 //  QtQuick/6.12.0/QtQuick/private/qquicktextedit_p_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquicktextedit_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquicktextedit_p_p.h>
+#include <QtQuick/private/qquicktextedit_p.h>
+#include <QtQuick/private/qquicktextedit_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <cstring>
@@ -713,7 +713,7 @@ QAccessible::Role ritual_own_ZNK21QQuickTextEditPrivate14accessibleRoleEv(
 #include <QtCore/qsize.h>
 #include <QtCore/qurl.h>
 #include <QtGui/qfont.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtQuick/private/qquickpixmap_p.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qlist.h>
 

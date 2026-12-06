@@ -7,10 +7,10 @@
 //  ritual hands the slot object to the std::function overload instead.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
+#include <QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
 #include <QtWebEngineQuick/QtWebEngineQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengineview_p.h>
+#include <QtWebEngineQuick/private/qquickwebengineview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -18,7 +18,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengineframe_p.h>
+#include <QtWebEngineQuick/private/qquickwebengineframe_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/QtQml>
 #include <QtQml/qjsvalue.h>

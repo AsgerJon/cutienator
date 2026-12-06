@@ -2,11 +2,11 @@
 //  QtQml/6.12.0/QtQml/private/qv4context_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 2. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4context_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4context_p.h>
+#include <QtQml/private/qv4value_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QString>
@@ -82,7 +82,7 @@ QV4::Heap::CallContextData *ritual_cast_QV4_Heap_CallContext_QV4_Heap_CallContex
   return static_cast<QV4::Heap::CallContextData *>(self);
 }
 
-#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtQml/private/qv4compileddata_p.h>
 
 //  void QV4::Heap::CallContext::setupLocalTemporalDeadZone<
 //      QV4::CompiledData::Function>(QV4::CompiledData::Function *bof)

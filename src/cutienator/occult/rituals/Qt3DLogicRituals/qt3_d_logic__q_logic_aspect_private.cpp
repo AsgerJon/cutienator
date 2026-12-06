@@ -6,10 +6,10 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <Qt3DLogic/Qt3DLogic>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DLogic/6.12.0/Qt3DLogic/private/qlogicaspect_p.h>
+#include <Qt3DLogic/private/qlogicaspect_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DLogic/private/callbackjob_p.h>

@@ -2,12 +2,12 @@
 //  /6.12.0/QtLabsPlatform/private/qquicklabsplatformfolderdialog_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtLabsPlatform/qtlabsplatformexports.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_DEPRECATED_SINCE(6, 9)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLabsPlatform/QtLabsPlatform>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformfolderdialog_p.h>
+#include <QtLabsPlatform/private/qquicklabsplatformfolderdialog_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
@@ -492,7 +492,7 @@ void ritual_set_30QQuickLabsPlatformFolderDialog8m_folder(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtGui/qpa/qplatformdialoghelper.h>
 
 #if QT_DEPRECATED_SINCE(6, 9)
 

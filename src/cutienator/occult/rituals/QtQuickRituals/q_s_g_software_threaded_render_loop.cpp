@@ -3,12 +3,12 @@
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(thread)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgsoftwarethreadedrenderloop_p.h>
+#include <QtQuick/private/qsgsoftwarethreadedrenderloop_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtCore/qmetaobject.h>

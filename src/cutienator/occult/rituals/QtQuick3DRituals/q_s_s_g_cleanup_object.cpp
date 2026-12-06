@@ -8,15 +8,15 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenemanager_p.h>
+#include <QtQuick3D/private/qquick3dscenemanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>

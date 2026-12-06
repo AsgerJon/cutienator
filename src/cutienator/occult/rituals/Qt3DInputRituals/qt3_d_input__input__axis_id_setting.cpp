@@ -12,10 +12,10 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
+#include <Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qabstractphysicaldevicebackendnode_p.h>
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qabstractphysicaldevicebackendnode_p_p.h>
+#include <Qt3DInput/private/qabstractphysicaldevicebackendnode_p.h>
+#include <Qt3DInput/private/qabstractphysicaldevicebackendnode_p_p.h>
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
 //  of the classes its probe refused): the rituals the cute class

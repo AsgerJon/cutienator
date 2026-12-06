@@ -2,17 +2,17 @@
 //  QtGrpcQuick/6.12.0/QtGrpcQuick/private/qqmlgrpcchanneloptions_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtGrpcQuick/QtGrpcQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGrpcQuick/6.12.0/QtGrpcQuick/private/qqmlgrpcchanneloptions_p.h>
+#include <QtGrpcQuick/private/qqmlgrpcchanneloptions_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGrpc/qgrpcchanneloptions.h>
 #if QT_CONFIG(qml_ssl)
 #include <QtQmlNetwork/QtQmlNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlNetwork/6.12.0/QtQmlNetwork/private/qqmlsslconfiguration_p.h>
+#include <QtQmlNetwork/private/qqmlsslconfiguration_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #include <QtCore/qmetaobject.h>

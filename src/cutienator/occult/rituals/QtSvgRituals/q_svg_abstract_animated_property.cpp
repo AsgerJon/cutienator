@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSvg/6.12.0/QtSvg/private/qsvganimatedproperty_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtSvg/6.12.0/QtSvg/private/qtsvgglobal_p.h>
+#include <QtSvg/private/qtsvgglobal_p.h>
 #include <QtSvg/QtSvg>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvganimatedproperty_p.h>
+#include <QtSvg/private/qsvganimatedproperty_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
@@ -267,7 +267,7 @@ void ritual_set_28QSvgAbstractAnimatedProperty6m_type(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtSvg/6.12.0/QtSvg/private/qsvgeasinginterface_p.h>
+#include <QtSvg/private/qsvgeasinginterface_p.h>
 
 //  void QSvgAbstractAnimatedProperty::appendEasing(QSvgEasingInterfacePtr
 //      easing)

@@ -1,17 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDesigner/6.12.0/QtDesigner/private/qdesigner_formbuilder_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtDesigner/QtDesigner>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/qdesigner_formbuilder_p.h>
-#include <QtDesigner/6.12.0/QtDesigner/private/deviceprofile_p.h>
+#include <QtDesigner/private/qdesigner_formbuilder_p.h>
+#include <QtDesigner/private/deviceprofile_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qpixmap.h>
 #include <QtGui/qicon.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/ui4_p.h>
+#include <QtDesigner/private/ui4_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 

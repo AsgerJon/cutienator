@@ -2,15 +2,15 @@
 //  QtGraphs/6.12.0/QtGraphs/private/q3dscene_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtGraphs/qgraphsglobal.h>
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphsglobal_p.h>
+#include <QtGraphs/private/qgraphsglobal_p.h>
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphsglobal_p.h>
+#include <QtGraphs/private/qgraphsglobal_p.h>
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
 #include <QtGraphs/QtGraphs>
 #include <QtGraphs/q3dscene.h>
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphs/6.12.0/QtGraphs/private/q3dscene_p.h>
+#include <QtGraphs/private/q3dscene_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>

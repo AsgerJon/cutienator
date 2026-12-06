@@ -2,26 +2,26 @@
 //  QtQml/6.12.0/QtQml/private/qqmlmetatype_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 5. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlmetatype_p.h>
+#include <QtQml/private/qqmlmetatype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
+#include <QtQml/private/qqmltype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/qqmlprivate.h>
 #include <QtCore/qtyperevision.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qhashedstring_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmldirparser_p.h>
+#include <QtQml/private/qhashedstring_p.h>
+#include <QtQml/private/qqmldirparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetatype.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlmetaobject_p.h>
+#include <QtQml/private/qqmlpropertycache_p.h>
+#include <QtQml/private/qqmlmetaobject_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qvariant.h>

@@ -3,10 +3,10 @@
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklayoutglobal_p.h>
+#include <QtQuickLayouts/private/qquicklayoutglobal_p.h>
 #include <QtQuickLayouts/QtQuickLayouts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklayoutitemproxy_p.h>
+#include <QtQuickLayouts/private/qquicklayoutitemproxy_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtQuick/QtQuick>

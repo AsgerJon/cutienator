@@ -10,12 +10,12 @@
 //  ritual no longer leans on the copy in q_qml_property_validator.cpp.
 //  The copied coerceToJSValue lost a stray 'inline' before 'template'
 //  and gained Qt's nullValue above it, which it calls.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlglobal_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmltype_p.h>
+#include <QtQml/private/qv4value_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetatype.h>
 #include <QtCore/qvariant.h>

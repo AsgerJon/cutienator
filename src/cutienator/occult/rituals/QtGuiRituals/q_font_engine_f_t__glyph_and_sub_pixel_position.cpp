@@ -8,9 +8,9 @@
 //  writes out is called.
 //  Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if (defined(Q_OS_WIN) || defined(Q_OS_DARWIN)) && QT_CONFIG(freetype)
-#include <QtGui/6.12.0/QtGui/private/qfontengine_ft_p.h>
+#include <QtGui/private/qfontengine_ft_p.h>
 
 //  QFontEngineFT::GlyphAndSubPixelPosition::GlyphAndSubPixelPosition(glyph_t
 //      g, const QFixedPoint spp)

@@ -2,7 +2,13 @@
 //  QtCore/qstring.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand:
 //  'ritual_ZN7QString8asprintfEPKcz'. Kept as it is when the generator runs
 //  again. Also added by hand on 2026-11-25, instances of templates of the
-//  class: 5.
+//  class: 5. Edited by hand on 2026-12-06, at the end of the file:
+//  ritual_cute_string_remove_if, for QString.removeIf_helper;
+//  ritual_cute_string_assign_helper_char8, for
+//  QString.assign_helper_char8; ritual_cute_string_tokenize,
+//  ritual_cute_string_tokenize_char, ritual_cute_string_tokenize_latin1,
+//  ritual_cute_string_token_next and ritual_cute_string_token_drop, for
+//  QString.tokenize.
 #include <QtCore/qstring.h>
 #include <QtCore/qchar.h>
 #include <QtCore/qlatin1stringview.h>
@@ -17,6 +23,11 @@
 #include <QtCore/QString>
 #include <string>
 #include <string_view>
+#include <QtCore/qstringconverter.h>
+#include <QtCore/qstringtokenizer.h>
+#include <cstddef>
+#include <iterator>
+#include <utility>
 
 //  QString::QString()
 extern "C" Q_DECL_EXPORT
@@ -3333,3 +3344,186 @@ qsizetype ritual_ZNK7QString11lastIndexOfI23QRegularExpressionMatchLb0EEExRK18QR
   return self->lastIndexOf<QRegularExpressionMatch>(*re, rmatch);
 }
 #endif  // QT_CONFIG(regularexpression)
+
+//  Added by hand on 2026-12-06, for QString.removeIf_helper: runs Qt's
+//  template 'qsizetype QString::removeIf_helper<Predicate>(Predicate
+//  pred)' with a predicate that asks 'call' about each element, a
+//  function of C that Python made of a function of Python. 'call' answers
+//  1 to have the element removed, 0 to have it kept, and anything else
+//  when the function of Python raised: it is then asked no more. Qt's
+//  template runs on a copy of the text, which shares its letters with the
+//  text until the first of them goes, and the text takes the copy only
+//  when all went well. So a function of Python that raises, or that
+//  changes the very text it is asked about, leaves no text half done and
+//  no memory read that is gone. Gives how many elements were removed.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_remove_if(
+    QString *self,
+    int (*call)(char16_t)) {
+  QString work(*self);
+  bool failed = false;
+  const qsizetype removed = work.removeIf_helper(
+      [call, &failed](QChar element) {
+        if (failed)
+          return false;
+        const int answer = call(element.unicode());
+        failed = answer != 0 && answer != 1;
+        return answer == 1;
+      });
+  if (failed || removed == 0)
+    return 0;
+  self->swap(work);
+  return removed;
+}
+
+namespace {
+
+//  Added by hand on 2026-12-06, for ritual_cute_string_assign_helper_char8:
+//  goes through bytes one by one and is no address, as the iterators
+//  Qt's template 'QString::assign_helper_char8' takes; an address it
+//  refuses as it is compiled.
+struct CuteChar8Walk {
+  using iterator_category = std::forward_iterator_tag;
+  using value_type = char;
+  using difference_type = std::ptrdiff_t;
+  using pointer = const char *;
+  using reference = const char &;
+  const char *place = nullptr;
+  reference operator*() const { return *place; }
+  CuteChar8Walk &operator++() {
+    ++place;
+    return *this;
+  }
+  CuteChar8Walk operator++(int) {
+    CuteChar8Walk before = *this;
+    ++place;
+    return before;
+  }
+  friend bool operator==(CuteChar8Walk left, CuteChar8Walk right) {
+    return left.place == right.place;
+  }
+  friend bool operator!=(CuteChar8Walk left, CuteChar8Walk right) {
+    return left.place != right.place;
+  }
+};
+
+//  Added by hand on 2026-12-06, for QString.tokenize: one walk through
+//  the tokens of a text, whatever the type of the needle.
+struct CuteTokenWalk {
+  virtual ~CuteTokenWalk() = default;
+  //  Gives the next token, or nothing after the last.
+  virtual const QString *next() = 0;
+};
+
+//  The walk through the tokens of one QStringTokenizer of Qt: the
+//  tokenizer, which holds the text, where the walk stands in it, and the
+//  token given last, which Python reads before it asks for the next.
+template <typename Tokenizer>
+struct CuteTokenWalkOf final : CuteTokenWalk {
+  Tokenizer tokenizer;
+  typename Tokenizer::iterator place;
+  QString token;
+  explicit CuteTokenWalkOf(Tokenizer &&made)
+      : tokenizer(std::move(made)), place(tokenizer.begin()) {}
+  const QString *next() override {
+    if (place == typename Tokenizer::sentinel{})
+      return nullptr;
+    token = (*place).toString();
+    ++place;
+    return &token;
+  }
+};
+
+template <typename Tokenizer>
+CuteTokenWalk *cuteTokenWalk(Tokenizer &&made) {
+  return new CuteTokenWalkOf<Tokenizer>(std::move(made));
+}
+
+}  // namespace
+
+//  Added by hand on 2026-12-06, for QString.assign_helper_char8: runs
+//  Qt's template 'void QString::assign_helper_char8<InputIterator>(
+//  InputIterator first, InputIterator last)' over the bytes Python
+//  gathered from one iterable, which Qt reads as UTF-8, one byte at a
+//  time. Then the text is ended in a zero, by the two lines of Qt's
+//  'QString::assign' that follow its call of the helper: the helper
+//  leaves that to whoever calls it.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_string_assign_helper_char8(
+    QString *self,
+    const char *data,
+    qsizetype size) {
+  self->assign_helper_char8(
+      CuteChar8Walk{data}, CuteChar8Walk{data + size});
+  if (self->d.constAllocatedCapacity())
+    self->d.data()[self->d.size] = u'\0';
+}
+
+//  Added by hand on 2026-12-06, for QString.tokenize with text for a
+//  needle: starts a walk through the tokens Qt's template 'auto
+//  QString::tokenize<Needle, Flags...>(Needle &&needle, Flags...flags)
+//  &&' gives. It is called on a copy of the text and with a copy of the
+//  needle, both of which Qt's tokenizer then holds itself: Python may
+//  change or drop the text between two tokens, and the walk still reads
+//  the letters it began with. ritual_cute_string_token_next gives the
+//  tokens, ritual_cute_string_token_drop removes the walk.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_string_tokenize(
+    const QString *self,
+    const QString *needle,
+    int behavior,
+    Qt::CaseSensitivity cs) {
+  return cuteTokenWalk(
+      QString(*self).tokenize(
+          QString(*needle),
+          QFlags<Qt::SplitBehaviorFlags>::fromInt(behavior),
+          cs));
+}
+
+//  Added by hand on 2026-12-06, for QString.tokenize with a QChar for a
+//  needle: as ritual_cute_string_tokenize; Qt's tokenizer holds the QChar.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_string_tokenize_char(
+    const QString *self,
+    const QChar *needle,
+    int behavior,
+    Qt::CaseSensitivity cs) {
+  return cuteTokenWalk(
+      QString(*self).tokenize(
+          QChar(*needle),
+          QFlags<Qt::SplitBehaviorFlags>::fromInt(behavior),
+          cs));
+}
+
+//  Added by hand on 2026-12-06, for QString.tokenize with a
+//  QLatin1StringView for a needle: as ritual_cute_string_tokenize. Qt's
+//  tokenizer holds the view, not the letters it shows: Python holds the
+//  cute QLatin1String for as long as the walk lives.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_string_tokenize_latin1(
+    const QString *self,
+    const QLatin1String *needle,
+    int behavior,
+    Qt::CaseSensitivity cs) {
+  return cuteTokenWalk(
+      QString(*self).tokenize(
+          QLatin1StringView(*needle),
+          QFlags<Qt::SplitBehaviorFlags>::fromInt(behavior),
+          cs));
+}
+
+//  Added by hand on 2026-12-06, for QString.tokenize: has Qt's tokenizer
+//  find the next token of a walk, and gives where a copy of it is, or
+//  nothing after the last token. The copy is the walk's own and stays
+//  until the next token is asked for.
+extern "C" Q_DECL_EXPORT
+const QString *ritual_cute_string_token_next(void *walk) {
+  return static_cast<CuteTokenWalk *>(walk)->next();
+}
+
+//  Added by hand on 2026-12-06, for QString.tokenize: removes a walk, the
+//  tokenizer and the text it holds.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_string_token_drop(void *walk) {
+  delete static_cast<CuteTokenWalk *>(walk);
+}

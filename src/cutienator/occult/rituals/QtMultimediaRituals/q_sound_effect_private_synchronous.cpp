@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/6.12.0/QtMultimedia/private/qsoundeffectsynchronous_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qsoundeffectsynchronous_p.h>
+#include <QtMultimedia/private/qsoundeffectsynchronous_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qaudiodevice.h>
 #include <QtCore/qurl.h>
@@ -1267,7 +1267,7 @@ void ritual_own_ZN30QSoundEffectPrivateSynchronous9setSourceE4QUrlR12QSampleCach
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qsamplecache_p.h>
+#include <QtMultimedia/private/qsamplecache_p.h>
 
 //  reads the data member SharedSamplePtr
 //      QSoundEffectPrivateSynchronous::m_sample

@@ -9,11 +9,11 @@
 //  stand under the same condition, with the code of Qt's they need,
 //  which Qt's library offers under no name, taken from Qt's source.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 #include <QtQuickNativeStyle/QtQuickNativeStyle>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)

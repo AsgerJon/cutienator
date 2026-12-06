@@ -6,11 +6,11 @@
 //  the header of OpenXR, which a machine with Qt's kit but without the
 //  development headers of OpenXR lacks. Kept as it is when the generator
 //  runs again.
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #if __has_include(<openxr/openxr.h>)
 #include <QtQuick3DXr/QtQuick3DXr>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qabstractopenxrgraphics_p.h>
+#include <QtQuick3DXr/private/qabstractopenxrgraphics_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

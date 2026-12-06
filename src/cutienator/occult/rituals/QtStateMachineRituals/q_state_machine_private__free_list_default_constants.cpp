@@ -6,10 +6,10 @@
 //  header writes out is called.
 //  It holds an enum and a table of numbers, and nothing to call.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qstatemachine.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachine_p.h>
+#include <QtStateMachine/private/qstatemachine_p.h>
 
 //  QStateMachinePrivate::FreeListDefaultConstants::~FreeListDefaultConstants
 //      ()

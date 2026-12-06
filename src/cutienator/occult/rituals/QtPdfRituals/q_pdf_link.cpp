@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPdf/qpdflink.h, Qt 6.12.0. Changes made here are lost.
-#include <QtPdf/6.12.0/QtPdf/private/qtpdfglobal_p.h>
+#include <QtPdf/private/qtpdfglobal_p.h>
 #include <QtPdf/qpdflink.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qurl.h>

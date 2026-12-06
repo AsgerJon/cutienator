@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumeutils_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumeutils_p.h>
+#include <Qt3DRender/private/pickboundingvolumeutils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DRender/private/pickboundingvolumeutils_p.h>
@@ -153,7 +153,7 @@ void ritual_drop_Qt3DRender_Render_PickingUtils_AbstractCollisionGathererFunctor
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+#include <Qt3DRender/private/qray3d_p.h>
 
 //  reads the data member bool Qt3DRender::Render::PickingUtils::AbstractColl
 //      isionGathererFunctor::m_objectPickersRequired

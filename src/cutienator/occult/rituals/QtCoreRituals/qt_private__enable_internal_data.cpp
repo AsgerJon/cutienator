@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qsharedpointer_impl.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  added by hand, instances of templates of the class: 1. Kept as it is when
-//  the generator runs again.
+//  the generator runs again. Edited by hand on 2026-12-06:
+//  ritual_cute_weak_pointer_of and ritual_cute_weak_pointer_drop, for
+//  QtPrivate.EnableInternalData.internalData.
 #include <QtCore/qglobal.h>
 #if !defined(Q_QDOC)
 #include <QtCore/qsharedpointer.h>
@@ -21,6 +23,24 @@ extern "C" Q_DECL_EXPORT
 QObject * ritual_ZN9QtPrivate18EnableInternalData12internalDataI7QObjectEEPT_RK12QWeakPointerIS3_E(
     const QWeakPointer<QObject> *p) {
   return QtPrivate::EnableInternalData::internalData<QObject>(*p);
+}
+
+//  Added by hand on 2026-12-06, for
+//  QtPrivate.EnableInternalData.internalData: makes the
+//  QWeakPointer<QObject> to a QObject, as Qt's QPointer makes its own
+//  ('QPointer(T *p) : wp(p, true)'), for the ritual above to read. No
+//  object gives a pointer to nothing. Python removes it after the call, by
+//  the ritual below.
+extern "C" Q_DECL_EXPORT
+QWeakPointer<QObject> *ritual_cute_weak_pointer_of(QObject *object) {
+  return new QWeakPointer<QObject>(object, true);
+}
+
+//  Added by hand on 2026-12-06: removes a QWeakPointer<QObject> that
+//  'ritual_cute_weak_pointer_of' made. The QObject stays.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_weak_pointer_drop(QWeakPointer<QObject> *weak) {
+  delete weak;
 }
 
 #endif  // !defined(Q_QDOC)

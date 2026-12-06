@@ -7,9 +7,9 @@
 //  its header writes out.
 //  Not written: 'serialize', taking a 'QDataStream &'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(timezone)
-#include <QtCore/6.12.0/QtCore/private/qtimezoneprivate_p.h>
+#include <QtCore/private/qtimezoneprivate_p.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qlist.h>

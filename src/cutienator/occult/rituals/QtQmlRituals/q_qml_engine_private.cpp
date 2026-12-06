@@ -2,11 +2,11 @@
 //  QtQml/6.12.0/QtQml/private/qqmlengine_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 2. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #include <QtQml/qqmlengine.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmlengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQml/qqmlerror.h>
@@ -397,7 +397,7 @@ QObject * ritual_ZN17QQmlEnginePrivate17singletonInstanceIP7QObjectEET_RK8QQmlTy
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmlvaluetype_p.h>
+#include <QtQml/private/qqmlvaluetype_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLabsSettings/6.12.0/QtLabsSettings/private/qqmlsettings_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLabsSettings/6.12.0/QtLabsSettings/private/qqmlsettingsglobal_p.h>
+#include <QtLabsSettings/private/qqmlsettingsglobal_p.h>
 #include <QtLabsSettings/QtLabsSettings>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsSettings/6.12.0/QtLabsSettings/private/qqmlsettings_p.h>
+#include <QtLabsSettings/private/qqmlsettings_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

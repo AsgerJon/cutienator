@@ -6,9 +6,9 @@
 //  exported one being no exported class itself: only what its header
 //  writes out is called.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qdxgivsyncservice_p.h>
+#include <QtGui/private/qdxgivsyncservice_p.h>
 
 //  QDxgiVSyncService::WindowData::~WindowData()
 extern "C" Q_DECL_EXPORT

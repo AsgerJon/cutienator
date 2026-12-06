@@ -8,15 +8,15 @@
 //  headers of CUPS refused the file; elsewhere, as on Windows, they
 //  stay as they were. Kept as it is when the generator runs again.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #include <QtPrintSupport/QtPrintSupport>
 #include <cstring>
 #if __has_include(<cups/ppd.h>) \
     || !(defined(Q_OS_MACOS) || (defined(Q_OS_UNIX) && QT_CONFIG(cups)))
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprintengine_pdf_p.h>
+#include <QtPrintSupport/private/qprintengine_pdf_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  A QPdfPrintEnginePrivate that Python can take functions over in. Every QPdfPrintEnginePrivate

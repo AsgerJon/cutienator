@@ -6,7 +6,8 @@ QByteArrayView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-05, and 'fromArray', 'lengthHelperContainer', written
+#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -155,9 +156,18 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   - A function giving a QByteArrayView back gives a copy the ritual made for
     Python, in a new cute QByteArrayView.
   - Each name of Qt's QByteArrayView that has no cute function yet,
-    'crbegin', 'crend', 'fromArray', 'lengthHelperContainer', 'rbegin',
-    'rend', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'crbegin', 'crend', 'rbegin', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
+  - Qt's template taking an array of a size C++ knows as it compiles,
+    'fromArray', is written by hand: the array is memory of Python holding
+    single bytes, and the size its length, as 'fromArray(b"abc")'. It is
+    Qt's own line in Python, on the ritual of Qt's template constructor
+    taking an address and a length, and has no ritual of its own. The view
+    holds the memory for as long as it lives.
+  - Qt's template taking its type from an argument,
+    'lengthHelperContainer', the inner step of making a view of a
+    container, is written by hand, in Python on no ritual: it gives the
+    size of what is given, as 'lengthHelperContainer(b"abc")' gives 3.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2139,26 +2149,125 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         "reversed(x).")
 
   @staticmethod
-  def fromArray(*__, **_) -> Never:
+  def fromArray(data: object) -> QByteArrayView:
     """
-    Qt's 'QByteArrayView::fromArray': a template: a pattern and no single
-    function.
+    Gives a view of every byte of an array, as Qt's template
+    'QByteArrayView QByteArrayView::fromArray<Byte, Size>(const Byte
+    (&data)[Size])': 'QByteArrayView.fromArray(b"abc")'. The array of C++
+    is memory of Python holding single bytes, and its size, which C++
+    knows as it compiles, is the length of what is given: every byte,
+    zero bytes too. Written by hand, as Qt's own line: on the ritual of
+    Qt's template 'QByteArrayView::QByteArrayView<Byte>(const Byte *data,
+    qsizetype len)' for 'char', written by hand on 2026-11-25.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#fromArray
+
+    Parameters
+    ----------
+
+    data : object
+      The array: bytes, a bytearray, or any other object with the buffer
+      protocol holding one row of single bytes in one piece, as an
+      array.array of 'b' or 'B', a memoryview of one, or an array of
+      'ctypes.c_char'. Bytes are read where Python keeps them. Memory that
+      can be written is not copied either: a change of a bytearray shows
+      in the view, and the bytearray cannot change its length while the
+      view lives. Other memory that cannot be written, as a read-only
+      memoryview, is copied for the view. An empty one gives an empty
+      view that is not null.
+
+    Returns
+    -------
+
+    QByteArrayView
+      A new cute QByteArrayView. Python owns it, and it holds the memory
+      it shows for as long as it lives. A view made of it, as 'sliced'
+      gives, does not: keep this one, as C++ keeps the array.
+
+    Raises
+    ------
+
+    TypeError
+      'data' is no such memory: a str, which is text and no array of
+      bytes, a list, a number, None, or memory whose elements are no
+      single bytes, as an array.array of 'i' or a row of rows. Qt's
+      template refuses these as it is compiled.
+
+    ValueError
+      The memory is not one piece, as a memoryview of every other byte.
     """
-    raise NotImplementedError(
-        "'QByteArrayView.fromArray' has no cute function yet. Qt's "
-        "'QByteArrayView::fromArray': a template: a pattern and no single "
-        "function.")
+    try:
+      shape = memoryview(data)
+    except TypeError:
+      shape = None
+    if shape is not None:
+      sort = shape.format.lstrip('@=<>!')
+      if sort not in ('c', 'b', 'B') or shape.ndim != 1:
+        shape = None
+    if shape is None:
+      infoSpec = """Qt's 'QByteArrayView::fromArray' takes an array of
+      single bytes: bytes, a bytearray or other memory holding one row of
+      single bytes, not a '%s'."""
+      raise TypeError(' '.join((infoSpec % type(data).__name__).split()))
+    size = shape.nbytes
+    #  Where the bytes begin, and what holds them: the bytes themselves,
+    #  the memory of a writable object, or a copy of memory that cannot be
+    #  written and is no bytes.
+    held = CuteMixin._memoryOf(data, None, False)[1]
+    #  QByteArrayView::QByteArrayView<char, true>(const char *data,
+    #      qsizetype len)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QByteArrayViewC1IcLb1EEEPKT_x', held, size,
+    )
+    view = QByteArrayView._cuteOwning(address)
+    #  The view has the address of the bytes alone, as a QLatin1String has
+    #  that of its text: what holds them lives as long as the cute object.
+    view.__kept_bytes__ = (held,)
+    return view
 
   @staticmethod
-  def lengthHelperContainer(*__, **_) -> Never:
+  def lengthHelperContainer(c: object) -> int:
     """
-    Qt's 'QByteArrayView::lengthHelperContainer': a template: a pattern and
-    no single function.
+    Gives how many elements a container holds, as Qt's template 'qsizetype
+    QByteArrayView::lengthHelperContainer<Container>(const Container &c)',
+    the inner step by which Qt measures a container it makes a
+    QByteArrayView of. Written by hand, in Python as Qt's own line,
+    'qsizetype(std::size(c))', on no ritual: the type of the container is
+    that of what is given.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbytearrayview.html#lengthHelperContainer
+
+    Parameters
+    ----------
+
+    c : object
+      The container. A cute object says its size by its own 'size', as
+      C++'s 'std::size' asks the container. A str is Qt's QString, whose
+      size is that of its text in UTF-16, so a letter beyond U+FFFF counts
+      for two. Anything else of Python that has a length, as bytes, a
+      bytearray, a list or a tuple, says it by 'len'.
+
+    Raises
+    ------
+
+    TypeError
+      'c' has no size that is a whole number: a number, None, a cute
+      object without a 'size', or one whose 'size' gives something else,
+      as a QSize. C++ refuses these as it is compiled.
     """
-    raise NotImplementedError(
-        "'QByteArrayView.lengthHelperContainer' has no cute function yet. "
-        "Qt's 'QByteArrayView::lengthHelperContainer': a template: a "
-        "pattern and no single function.")
+    if isinstance(c, str):
+      return len(c.encode('utf-16-le', 'surrogatepass')) // 2
+    if isinstance(c, CuteMixin):
+      size = getattr(c, 'size', None)
+      found = size() if callable(size) else None
+      if type(found) is int:
+        return found
+    elif hasattr(type(c), '__len__'):
+      return len(c)
+    infoSpec = """Qt's 'QByteArrayView::lengthHelperContainer' takes a
+    container, which says its size as a whole number, not a '%s'."""
+    raise TypeError(' '.join((infoSpec % type(c).__name__).split()))
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

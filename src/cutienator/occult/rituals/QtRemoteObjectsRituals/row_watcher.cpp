@@ -8,10 +8,10 @@
 //  output, drafted by a copy of the generator that lets those names through.
 //  A copy of a meta-object is a second one: 'qobject_cast' between it and
 //  Qt's own does not match. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtRemoteObjects/QtRemoteObjects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectabstractitemmodelreplica_p.h>
+#include <QtRemoteObjects/private/qremoteobjectabstractitemmodelreplica_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -378,7 +378,7 @@ const QMetaObject *ritual_method_list_RowWatcher() {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectabstractitemmodeltypes_p.h>
+#include <QtRemoteObjects/private/qremoteobjectabstractitemmodeltypes_p.h>
 
 //  reads the data member QtPrivate::IndexList RowWatcher::start
 extern "C" Q_DECL_EXPORT

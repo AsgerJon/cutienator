@@ -4,7 +4,9 @@ QStringDecoder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost, save
+#  'decode', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -77,9 +79,15 @@ class QStringDecoder(QStringConverter):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QStringDecoder.
-  - Each name of Qt's QStringDecoder that has no cute function yet, 'decode',
+  - Each name of Qt's QStringDecoder that has no cute function yet,
     'decoderForHtml', 'finalize', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's 'decode', which gives a struct template, 'EncodedData', that has
+    no cute class, is written by hand: 'decoder.decode(ba)' takes bytes, a
+    QByteArray or a QByteArrayView and gives the text, a str, as C++ gets
+    it by taking Qt's result as a QString. It is Qt's own line in Python,
+    on 'decodeAsString', and has no ritual of its own. A str is refused
+    with 'TypeError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,23 +379,97 @@ class QStringDecoder(QStringConverter):
         self._valueOf(in_),
     )
 
-  @staticmethod
-  def decode(*__, **_) -> Never:
+  @overload(QByteArrayView)
+  def decode(self, ba: QByteArrayView) -> str:
     """
-    - Qt's 'QStringDecoder::decode': a template: a pattern and no single
-      function.
-    - Qt's 'EncodedData<QByteArrayView> QStringDecoder::decode(QByteArrayView
-      ba)': the compiler refuses its ritual as it would be written here: no
-      template named 'EncodedData'; did you mean
-      'QStringDecoder::EncodedData'?.
+    Decodes bytes into text, as Qt's 'EncodedData<QByteArrayView>
+    QStringDecoder::decode(QByteArrayView ba)' taken as a QString: 'text =
+    decoder.decode(view)'. Written by hand, in Python as Qt's own line, on
+    'decodeAsString'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringdecoder.html#decode
+
+    What comes back
+    ---------------
+
+    Qt gives an 'EncodedData', a struct template that has no cute class:
+    it holds the decoder and the bytes, and decodes them only when C++
+    takes it as a QString, by 'decodeAsString'. Python has nothing that
+    waits, so the bytes are decoded at the call, by 'decodeAsString' as
+    well, and the text comes back as a str. As in C++, the decoder keeps
+    what a letter cut short at the end needs, for the next call.
+
+    Parameters
+    ----------
+
+    ba : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
     """
-    raise NotImplementedError(
-        "'QStringDecoder.decode' has no cute function yet. Qt's "
-        "'QStringDecoder::decode': a template: a pattern and no single "
-        "function. Qt's 'EncodedData<QByteArrayView> "
-        "QStringDecoder::decode(QByteArrayView ba)': the compiler refuses "
-        "its ritual as it would be written here: no template named "
-        "'EncodedData'; did you mean 'QStringDecoder::EncodedData'?.")
+    #  QStringDecoder::EncodedData<QByteArrayView>::operator QString() const
+    return self.decodeAsString(ba)
+
+  @overload(bytes)
+  @overload(WAIT['QByteArray'])
+  def decode(self, ba: object) -> str:
+    """
+    Decodes bytes into text, as Qt's 'EncodedData<const QByteArray &>
+    QStringDecoder::decode(const QByteArray &ba)' taken as a QString: 'text
+    = decoder.decode(b"abc")'. Written by hand, in Python as Qt's own
+    line, on 'decodeAsString'; see 'decode' with a QByteArrayView for what
+    comes back.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringdecoder.html#decode
+
+    Parameters
+    ----------
+
+    ba : object
+      The bytes: Python's bytes or a cute QByteArray. Qt reads them where
+      they are, through a QByteArrayView made for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    from . import QByteArrayView
+    if isinstance(ba, bytes):
+      view = QByteArrayView.fromArray(ba)
+    else:
+      #  QByteArrayView::QByteArrayView<QByteArray, true>(const QByteArray
+      #      &ba)
+      view = QByteArrayView._cuteOwning(Rituals.callFrom(
+          'QtCore', 'ritual_ZN14QByteArrayViewC1I10QByteArrayLb1EEERKT_',
+          self._valueOf(ba),
+      ))
+    #  QStringDecoder::EncodedData<const QByteArray &>::operator QString()
+    #      const
+    return self.decodeAsString(view)
+
+  @overload(str)
+  def decode(self, ba: str) -> Never:
+    """
+    Refuses a str: Qt's 'QStringDecoder::decode' takes bytes, and a str is
+    text already. Written by hand, as a signature of its own: left to
+    itself, worktoy hands a str on as its bytes in UTF-8.
+
+    Raises
+    ------
+
+    TypeError
+      Always.
+    """
+    infoSpec = """Qt's 'QStringDecoder::decode' takes bytes, a QByteArray
+    or a QByteArrayView, not a str, which is text already."""
+    raise TypeError(' '.join(infoSpec.split()))
 
   @staticmethod
   def decoderForHtml(*__, **_) -> Never:

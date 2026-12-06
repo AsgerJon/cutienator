@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickShapes/
 //  6.12.0/QtQuickShapes/private/qquickshapegenericrenderer_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapesglobal_p.h>
+#include <QtQuickShapes/private/qquickshapesglobal_p.h>
 #include <QtQuickShapes/QtQuickShapes>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapegenericrenderer_p.h>
+#include <QtQuickShapes/private/qquickshapegenericrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuickShapes/private/qquickshapegenericrenderer_p.h>
@@ -145,7 +145,7 @@ void ritual_ZN34QQuickShapeLinearGradientRhiShader18updateSampledImageERN17QSGMa
 //  in the place of an address and a count.
 
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtQuick/private/qsgtransform_p.h>
 #include <QtGui/qvectornd.h>
 
 //  reads the data member QSGTransform

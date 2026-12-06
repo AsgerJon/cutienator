@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK16QCoreApplication10metaObjectEv": ["address", "address"],
@@ -162,6 +163,10 @@
     ],
     "ritual_own_ZN16QCoreApplication13compressEventEP6QEventP7QObjectP14QPostEventList": [
       "bool", "address", "address", "address", "address"
+    ],
+    "ritual_cute_request_permission": [
+      "nothing", "address", "address", "address", "address", "address",
+      "address"
     ]
   }
 }

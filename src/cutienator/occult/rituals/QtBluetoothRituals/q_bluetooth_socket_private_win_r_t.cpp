@@ -11,12 +11,12 @@
 //  the slots, and the 'setSocketDescriptor' that takes a
 //  'Microsoft::WRL::ComPtr'.
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if defined(Q_OS_WIN) && QT_CONFIG(cpp_winrt)
 #ifndef QT_WINRT_BLUETOOTH
 #define QT_WINRT_BLUETOOTH
 #endif  // QT_WINRT_BLUETOOTH
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothsocket_winrt_p.h>
+#include <QtBluetooth/private/qbluetoothsocket_winrt_p.h>
 #include <QtBluetooth/qbluetoothaddress.h>
 #include <QtBluetooth/qbluetoothserviceinfo.h>
 #include <QtBluetooth/qbluetoothuuid.h>

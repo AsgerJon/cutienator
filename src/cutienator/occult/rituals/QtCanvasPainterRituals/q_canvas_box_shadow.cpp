@@ -1,7 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvasboxshadow.h, Qt 6.12.0. Changes made here are
 //  lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/qcanvasboxshadow.h>
 #include <QtCore/qrect.h>
 #include <QtCanvasPainter/qcanvasbrush.h>

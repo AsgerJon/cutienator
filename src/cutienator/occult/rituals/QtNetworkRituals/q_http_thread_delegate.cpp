@@ -2,14 +2,14 @@
 //  QtNetwork/6.12.0/QtNetwork/private/qhttpthreaddelegate_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpthreaddelegate_p.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkrequest_p.h>
+#include <QtNetwork/private/qhttpthreaddelegate_p.h>
+#include <QtNetwork/private/qhttpnetworkrequest_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qnetworkproxy.h>
 #include <QtNetwork/qsslerror.h>
@@ -1303,7 +1303,7 @@ const QMetaObject *ritual_method_list_QHttpThreadDelegate() {
 #if QT_CONFIG(http)
 #include <QtNetwork/qhttp1configuration.h>
 #include <QtNetwork/qhttp2configuration.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtcpkeepaliveconfiguration_p.h>
+#include <QtNetwork/private/qtcpkeepaliveconfiguration_p.h>
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.
@@ -1800,7 +1800,7 @@ void ritual_set_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeconds(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtCore/qatomic.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qnetworkaccessauthenticationmanager_p.h>
+#include <QtNetwork/private/qnetworkaccessauthenticationmanager_p.h>
 
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)

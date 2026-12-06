@@ -1,5 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qjsonobject.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qjsonobject.h, Qt 6.12.0. Changes made here are lost. Edited by
+//  hand on 2026-12-06: ritual_cute_json_object_insert_at and
+//  ritual_cute_json_object_insert_at_latin1, for QJsonObject.insertAt.
+//  Qt's library offers its template 'QJsonObject::insertAt<T>' on Linux
+//  alone, and the functions of 'QCborContainerPrivate' it runs on no
+//  system, so their code is copied from Qt's source at the end of this
+//  file.
 #include <QtCore/qjsonobject.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qstring.h>
@@ -15,6 +21,9 @@
 #include <QtCore/QString>
 #include <QtCore/QJsonValue>
 #include <QtCore/QJsonObject>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/private/qcborvalue_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QJsonObject::QJsonObject()
 extern "C" Q_DECL_EXPORT
@@ -792,4 +801,234 @@ QJsonObject::const_iterator *ritual_map_get_QHash_int_QJsonObject(
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_int_QJsonObject(QHash<int, QJsonObject::const_iterator> *self) {
   delete self;
+}
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it, and with
+//  'QtCbor::' before the names 'Element' and 'ByteData', which
+//  Qt's file reaches by its line 'using namespace QtCbor;'.
+
+//  from src/corelib/serialization/qcborvalue.cpp, line 31, as _ZN28QExplicitlySharedDataPointerI21QCborContainerPrivateED1Ev
+//  Copied by hand on 2026-12-06. Qt writes
+//  'QT_DEFINE_QESDP_SPECIALIZATION_DTOR(QCborContainerPrivate)'; this is
+//  the macro of Qt behind that one, with 'inline' in the place it has
+//  for the word.
+QT_DEFINE_QSDP_SPECIALIZATION_DTOR_COMMON(
+    QExplicitlySharedDataPointer, QCborContainerPrivate, inline)
+
+//  from src/corelib/serialization/qcborvalue.cpp, line 905, as _ZN21QCborContainerPrivateD1Ev
+//  Copied by hand on 2026-12-06.
+inline QCborContainerPrivate::~QCborContainerPrivate()
+{
+    // Do the depth-first search of all containers, and delete them
+    // bottom-to-top, so that the d-tor never recurses.
+    // We cannot use an approach with storing the elements to be removed in
+    // a container, because the container itself may throw on reallocation, and
+    // we do not want it in the d-tor.
+    // So, use the nextToDelete member of QCborContainerPrivate to first create
+    // a linked list of containers to be checked, and then build another linked
+    // list of the elements to be removed.
+    QCborContainerPrivate *pendingContainers = nullptr;
+    QCborContainerPrivate *toBeDeleted = nullptr;
+
+    auto appendNestedContainers = [&pendingContainers](QCborContainerPrivate *priv) {
+        for (const QtCbor::Element &e : std::as_const(priv->elements)) {
+            // only append if it actually has to be deleted
+            if ((e.flags & QtCbor::Element::IsContainer) == 0)
+                continue; // not a container
+            if (e.container->ref.deref())
+                continue; // still referenced
+            if (e.container->elements.isEmpty()) {
+                // empty container - delete immediately
+                delete e.container;
+            } else {
+                e.container->nextToDelete = pendingContainers;
+                pendingContainers = e.container;
+            }
+        }
+    };
+
+    // first, add our nested containers
+    appendNestedContainers(this);
+
+    // then try do descend deeper into the tree
+    while (pendingContainers) {
+        QCborContainerPrivate *priv = pendingContainers;
+        pendingContainers = priv->nextToDelete;
+
+        // Move priv into the list of containers that can now be deleted.
+        priv->nextToDelete = toBeDeleted;
+        toBeDeleted = priv;
+
+        // collect priv's children
+        appendNestedContainers(priv);
+    }
+
+    // Now actually delete everything
+    while (toBeDeleted) {
+        QCborContainerPrivate *priv = toBeDeleted;
+        toBeDeleted = priv->nextToDelete;
+
+        // Clear the elements, so that we do not recurse again.
+        // We cannot use QList::clear(), because it might allocate.
+        // Use move-assignment instead.
+        priv->elements = QList<QtCbor::Element>();
+
+        delete priv;
+    }
+}
+
+//  from src/corelib/serialization/qcborvalue.cpp, line 965, as _ZN21QCborContainerPrivate7compactEv
+//  Copied by hand on 2026-12-06.
+inline void QCborContainerPrivate::compact()
+{
+    if (usedData > data.size() / 2)
+        return;
+
+    // 50% savings if we recreate the byte data
+    QByteArray newData;
+    QByteArray::size_type newUsedData = 0;
+    // Compact only elements that have byte data.
+    // Nested containers will be compacted when their data changes.
+    for (auto &e : elements) {
+        if (e.flags & QtCbor::Element::HasByteData) {
+            if (const QtCbor::ByteData *b = byteData(e))
+                e.value = addByteDataImpl(newData, newUsedData, b->byte(), b->len);
+        }
+    }
+    data = newData;
+    usedData = newUsedData;
+}
+
+//  from src/corelib/serialization/qcborvalue.cpp, line 985, as _ZN21QCborContainerPrivate5cloneEPS_x
+//  Copied by hand on 2026-12-06.
+inline QCborContainerPrivate *QCborContainerPrivate::clone(QCborContainerPrivate *d, qsizetype reserved)
+{
+    if (!d) {
+        d = new QCborContainerPrivate;
+    } else {
+        // in case QList::reserve throws
+        QExplicitlySharedDataPointer u(new QCborContainerPrivate(*d));
+        if (reserved >= 0) {
+            u->elements.reserve(reserved);
+            u->compact();
+        }
+
+        d = u.take();
+        d->ref.storeRelaxed(0);
+
+        for (auto &e : std::as_const(d->elements)) {
+            if (e.flags & QtCbor::Element::IsContainer)
+                e.container->ref.ref();
+        }
+    }
+    return d;
+}
+
+//  from src/corelib/serialization/qcborvalue.cpp, line 1038, as _ZN21QCborContainerPrivate17replaceAt_complexERN6QtCbor7ElementERK10QCborValueNS_20ContainerDispositionE
+//  Copied by hand on 2026-12-06.
+inline void QCborContainerPrivate::replaceAt_complex(QtCbor::Element &e, const QCborValue &value, ContainerDisposition disp)
+{
+    if (value.n < 0) {
+        // This QCborValue is an array, map, or tagged value (container points
+        // to itself).
+
+        // detect self-assignment
+        if (Q_UNLIKELY(this == value.container)) {
+            Q_ASSERT(ref.loadRelaxed() >= 2);
+            if (disp == MoveContainer)
+                ref.deref();    // not deref() because it can't drop to 0
+            QCborContainerPrivate *d = QCborContainerPrivate::clone(this);
+            d->elements.detach();
+            d->ref.storeRelaxed(1);
+            e.container = d;
+        } else {
+            e.container = value.container;
+            if (disp == CopyContainer)
+                e.container->ref.ref();
+        }
+
+        e.type = value.type();
+        e.flags = QtCbor::Element::IsContainer;
+    } else {
+        // String data, copy contents
+        e = value.container->elements.at(value.n);
+
+        // Copy string data, if any
+        if (const QtCbor::ByteData *b = value.container->byteData(value.n)) {
+            const auto flags = e.flags;
+            // The element e has an invalid e.value, because it is copied from
+            // value. It means that calling compact() will trigger an assertion
+            // or just silently corrupt the data.
+            // Temporarily unset the Element::HasByteData flag in order to skip
+            // the element e in the call to compact().
+            e.flags = e.flags & ~QtCbor::Element::HasByteData;
+            if (this == value.container) {
+                const QByteArray valueData = b->toByteArray();
+                compact();
+                e.value = addByteData(valueData, valueData.size());
+            } else {
+                compact();
+                e.value = addByteData(b->byte(), b->len);
+            }
+            // restore the flags
+            e.flags = flags;
+        }
+
+        if (disp == MoveContainer)
+            value.container->deref();
+    }
+}
+
+//  from src/corelib/serialization/qjsonobject.cpp, line 463, as _ZN11QJsonObject8insertAtI11QStringViewEENS_8iteratorExT_RK10QJsonValueb
+//  Copied by hand on 2026-12-06.
+template <typename T>
+QJsonObject::iterator QJsonObject::insertAt(qsizetype pos, T key, const QJsonValue &value, bool keyExists)
+{
+    if (o)
+        detach(o->elements.size() / 2 + (keyExists ? 0 : 1));
+    else
+        o = new QCborContainerPrivate;
+
+    if (keyExists) {
+        o->replaceAt(pos + 1, QCborValue::fromJsonValue(value));
+    } else {
+        o->insertAt(pos, key);
+        o->insertAt(pos + 1, QCborValue::fromJsonValue(value));
+    }
+    return {this, pos / 2};
+}
+//  -----------------------------------------------------------------------
+
+//  Added by hand on 2026-12-06, for QJsonObject.insertAt: Qt's template
+//  'iterator QJsonObject::insertAt<T>(qsizetype i, T key, const QJsonValue
+//  &val, bool exists)' with T = QStringView, as Qt's own 'insert(const
+//  QString &key, const QJsonValue &value)' reaches it.
+extern "C" Q_DECL_EXPORT
+QJsonObject::iterator *ritual_cute_json_object_insert_at(
+    QJsonObject *self,
+    qsizetype i,
+    const QString *key,
+    const QJsonValue *val,
+    bool exists) {
+  return new QJsonObject::iterator(
+      self->insertAt(i, QStringView(*key), *val, exists));
+}
+
+//  Added by hand on 2026-12-06, for QJsonObject.insertAt: the same
+//  template with T = QLatin1StringView.
+extern "C" Q_DECL_EXPORT
+QJsonObject::iterator *ritual_cute_json_object_insert_at_latin1(
+    QJsonObject *self,
+    qsizetype i,
+    const QLatin1String *key,
+    const QJsonValue *val,
+    bool exists) {
+  return new QJsonObject::iterator(self->insertAt(i, *key, *val, exists));
 }

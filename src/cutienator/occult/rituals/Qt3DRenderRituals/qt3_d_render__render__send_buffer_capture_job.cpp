@@ -4,10 +4,10 @@
 //  again. Left out: d_func() (the private class is only declared where
 //  the header is read, so it cannot be named). Left out: addRequest
 //  takes a QPair (std::pair), so it is not written.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/sendbuffercapturejob_p.h>
+#include <Qt3DRender/private/sendbuffercapturejob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

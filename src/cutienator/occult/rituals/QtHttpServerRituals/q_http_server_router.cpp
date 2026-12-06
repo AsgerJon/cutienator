@@ -1,10 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtHttpServer/qhttpserverrouter.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_http_router_add_rule, for
+//  QHttpServerRouter.addRuleHelper.
 #include <QtHttpServer/qhttpserverrouter.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
 #include <QtHttpServer/qhttpserverrequest.h>
+#include <array>
+#include <cstddef>
+#include <memory>
+#include <utility>
 
 //  QHttpServerRouterPrivate *QHttpServerRouter::d_func()
 extern "C" Q_DECL_EXPORT
@@ -92,4 +98,71 @@ QHttpServerRouterRule *ritual_ZN17QHttpServerRouter11addRuleImplESt10unique_ptrI
   return self->addRuleImpl(
       std::unique_ptr<QHttpServerRouterRule>(rule),
       *metaTypes);
+}
+
+//  QHttpServerRouter::addRuleHelper<ViewTraits, Idx...>(rule,
+//  std::index_sequence<Idx...>), written by hand on 2026-12-06, for
+//  QHttpServerRouter.addRuleHelper. Qt's template is one line: Qt's own
+//  'addRuleImpl' with the list of the QMetaType of each parameter of a
+//  handler. This runs that line with the types Python hands over: 'types'
+//  the addresses of 'count' QMetaType objects, each of which Qt copies. Qt
+//  owns the rule from here on, as the std::unique_ptr it takes, and removes
+//  one it refuses, giving no rule back.
+//
+//  Qt takes the types as a std::initializer_list, which C++ makes only of a
+//  list written out in the code, of a length the compiler knows. So the
+//  compiler writes the call out once for each length from 0 to
+//  cuteMostTypes, and the ritual picks the one of 'count'. Python refuses a
+//  longer list before the call (QHttpServerRouter.addRuleHelper says the
+//  same number); called with one all the same, nothing is done: the rule
+//  stays the caller's, and no rule is given back.
+namespace {
+
+constexpr std::size_t cuteMostTypes = 64;
+
+typedef QHttpServerRouterRule *(*CuteAddRule)(
+    QHttpServerRouter *, QHttpServerRouterRule *, const QMetaType *const *);
+
+//  Qt's 'addRuleImpl' with the list of the types at the places I, written
+//  out.
+template <std::size_t... I>
+QHttpServerRouterRule *cuteAddRuleOf(
+    QHttpServerRouter *self,
+    QHttpServerRouterRule *rule,
+    const QMetaType *const *types,
+    std::index_sequence<I...>) {
+  Q_UNUSED(types);
+  return self->addRuleImpl(
+      std::unique_ptr<QHttpServerRouterRule>(rule), {*types[I]...});
+}
+
+//  The same for the first N types.
+template <std::size_t N>
+QHttpServerRouterRule *cuteAddRule(
+    QHttpServerRouter *self,
+    QHttpServerRouterRule *rule,
+    const QMetaType *const *types) {
+  return cuteAddRuleOf(self, rule, types, std::make_index_sequence<N>{});
+}
+
+//  One such function for each length, at the place of its length.
+template <std::size_t... N>
+constexpr std::array<CuteAddRule, sizeof...(N)> cuteAddRules(
+    std::index_sequence<N...>) {
+  return {{&cuteAddRule<N>...}};
+}
+
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+QHttpServerRouterRule *ritual_cute_http_router_add_rule(
+    QHttpServerRouter *self,
+    QHttpServerRouterRule *rule,
+    const QMetaType *const *types,
+    qsizetype count) {
+  static constexpr auto rules =
+      cuteAddRules(std::make_index_sequence<cuteMostTypes + 1>{});
+  if (count < 0 || static_cast<std::size_t>(count) > cuteMostTypes)
+    return nullptr;
+  return rules[static_cast<std::size_t>(count)](self, rule, types);
 }

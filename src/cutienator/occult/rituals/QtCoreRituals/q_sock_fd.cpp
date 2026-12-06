@@ -3,9 +3,9 @@
 //  the Qt of Windows installs it. Kept as it is when the generator runs
 //  again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtCore/6.12.0/QtCore/private/qeventdispatcher_win_p.h>
+#include <QtCore/private/qeventdispatcher_win_p.h>
 
 //  QSockFd::QSockFd(long ev, long ma)
 extern "C" Q_DECL_EXPORT

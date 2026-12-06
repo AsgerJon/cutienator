@@ -2,10 +2,10 @@
 //  QtDesigner/6.12.0/QtDesigner/private/qdesigner_widget_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtDesigner/QtDesigner>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/qdesigner_widget_p.h>
+#include <QtDesigner/private/qdesigner_widget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>

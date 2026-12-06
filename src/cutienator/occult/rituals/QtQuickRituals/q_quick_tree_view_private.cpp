@@ -3,17 +3,17 @@
 //  made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_treeview)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_treeview)
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquicktreeview_p.h>
+#include <QtQuick/private/qquicktreeview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquicktreeview_p_p.h>
+#include <QtQuick/private/qquicktreeview_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #if QT_CONFIG(itemmodel)
@@ -22,12 +22,12 @@
 #include <QtCore/qrect.h>
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlchangeset_p.h>
+#include <QtQmlModels/private/qqmlchangeset_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

@@ -3,14 +3,14 @@
 //  made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(filedialog)
 #if QT_CONFIG(filedialog)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/qfiledialog.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qfiledialog_p.h>
+#include <QtWidgets/private/qfiledialog_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -18,8 +18,8 @@
 #include <QtCore/qpoint.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformbackingstore.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidget_p.h>
+#include <QtGui/qpa/qplatformbackingstore.h>
+#include <QtWidgets/private/qwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtCore/qlist.h>
@@ -1598,7 +1598,7 @@ void ritual_set_18QFileDialogPrivate11sidebarUrls(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtCore/qobject.h>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtGui/qpa/qplatformdialoghelper.h>
 
 #if QT_CONFIG(filedialog)
 #if QT_CONFIG(filedialog)

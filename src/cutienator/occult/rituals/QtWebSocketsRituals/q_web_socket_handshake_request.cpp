@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebSockets/6.12.0/QtWebSockets/private/qwebsockethandshakerequest_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtWebSockets/QtWebSockets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebSockets/6.12.0/QtWebSockets/private/qwebsockethandshakerequest_p.h>
+#include <QtWebSockets/private/qwebsockethandshakerequest_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qhttpheaders.h>
 #include <QtCore/qbytearray.h>
@@ -409,7 +409,7 @@ void ritual_drop_QWebSocketHandshakeRequest__QList_QWebSocketProtocol_Version(
 //  in the place of an address and a count.
 
 #include <QtNetwork/QtNetwork>
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpheaderparser_p.h>
+#include <QtNetwork/private/qhttpheaderparser_p.h>
 
 //  reads the data member int QWebSocketHandshakeRequest::m_port
 extern "C" Q_DECL_EXPORT

@@ -3,17 +3,17 @@
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(wheelevent)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(wheelevent)
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickwheelhandler_p.h>
+#include <QtQuick/private/qquickwheelhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickwheelhandler_p_p.h>
+#include <QtQuick/private/qquickwheelhandler_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

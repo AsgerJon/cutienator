@@ -7,9 +7,9 @@
 //  construction'). The union has the name of the member that holds it,
 //  'extraData', so the compiler refused the generated file for the
 //  name: it is written in full, as 'union QQmlTypePrivate::extraData'.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p_p.h>
+#include <QtQml/private/qqmltype_p_p.h>
 
 //  QQmlTypePrivate::extraData::~extraData()
 extern "C" Q_DECL_EXPORT

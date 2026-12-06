@@ -2,10 +2,10 @@
 //  Qt3DRender/6.12.0/Qt3DRender/private/statevariant_p.h, Qt 6.12.0. Edited
 //  by hand on 2026-11-25: added by hand, instances of templates of the
 //  class: 5. Kept as it is when the generator runs again.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/statevariant_p.h>
+#include <Qt3DRender/private/statevariant_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  RenderStateImpl *Qt3DRender::Render::StateVariant::state()

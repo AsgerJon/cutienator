@@ -7,13 +7,13 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttp2protocolhandler_p.h>
+#include <QtNetwork/private/qhttp2protocolhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/private/qhttpnetworkrequest_p.h>

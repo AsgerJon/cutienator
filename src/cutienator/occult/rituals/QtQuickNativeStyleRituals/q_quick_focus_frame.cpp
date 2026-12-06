@@ -13,10 +13,10 @@
 //  included, as 'QStyle' would then be ambiguous in the headers of
 //  this part.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 #include <QtQuickNativeStyle/qtquicknativestyleexports.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickfocusframe_p.h>
+#include <QtQuickNativeStyle/private/qquickfocusframe_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>

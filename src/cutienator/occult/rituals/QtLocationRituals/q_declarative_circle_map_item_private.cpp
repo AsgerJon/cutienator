@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativecirclemapitem_p_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativecirclemapitem_p_p.h>
+#include <QtLocation/private/qdeclarativecirclemapitem_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtPositioning/qgeocoordinate.h>
@@ -331,7 +331,7 @@ bool ritual_take_QDeclarativeCircleMapItemPrivate(
 //  in the place of an address and a count.
 
 #include <QtPositioning/QtPositioning>
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector2d_p.h>
+#include <QtPositioning/private/qdoublevector2d_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QDeclarativeCircleMapItem &

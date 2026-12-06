@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtMultimedia/6
 //  .12.0/QtMultimedia/private/qvideoframetexturefromsource_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qvideoframetexturefromsource_p.h>
+#include <QtMultimedia/private/qvideoframetexturefromsource_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -142,7 +142,7 @@ void ritual_drop_QVideoTextureHelper_QVideoFrameTexturesFromHandlesSet__QVideoFr
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qhwvideobuffer_p.h>
+#include <QtMultimedia/private/qhwvideobuffer_p.h>
 
 //  QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::QVideoFrameTextur
 //      esFromHandlesSet(RhiTextureArray &&rhiTextures,

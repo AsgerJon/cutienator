@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlLocalStorage/6.12.0/QtQmlLocalStorage/private/qqmllocalstorage_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQmlLocalStorage/6.12.0/QtQmlLocalStorage/private/qqmllocalstorageglobal_p.h>
+#include <QtQmlLocalStorage/private/qqmllocalstorageglobal_p.h>
 #include <QtQmlLocalStorage/QtQmlLocalStorage>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlLocalStorage/6.12.0/QtQmlLocalStorage/private/qqmllocalstorage_p.h>
+#include <QtQmlLocalStorage/private/qqmllocalstorage_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

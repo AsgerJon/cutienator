@@ -16,8 +16,8 @@
 //  which Q_GADGET declares and nothing defines; qt_static_metacall,
 //  moc's.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/foreigntypes_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/foreigntypes_p.h>
 
 //  QCustom3DItemDataVisForeign::~QCustom3DItemDataVisForeign()
 extern "C" Q_DECL_EXPORT

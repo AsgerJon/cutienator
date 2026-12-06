@@ -13,8 +13,8 @@
 //  'setColor' and 'color', which are not virtual and which Qt's
 //  library offers not.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/declarativecolor_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/declarativecolor_p.h>
 
 //  const QMetaObject *DeclarativeColor::metaObject() const
 extern "C" Q_DECL_EXPORT

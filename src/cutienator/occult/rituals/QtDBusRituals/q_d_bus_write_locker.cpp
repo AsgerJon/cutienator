@@ -6,13 +6,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDBus/6.12.0/QtDBus/private/qdbusthreaddebug_p.h, Qt 6.12.0.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/QtDBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/6.12.0/QtDBus/private/qdbusconnection_p.h>
-#include <QtDBus/6.12.0/QtDBus/private/qdbusthreaddebug_p.h>
+#include <QtDBus/private/qdbusconnection_p.h>
+#include <QtDBus/private/qdbusthreaddebug_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QDBusWriteLocker::QDBusWriteLocker(ThreadAction a, QDBusConnectionPrivate

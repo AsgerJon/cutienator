@@ -6,10 +6,10 @@
 //  class); the ritual hands the alias 'Matrix4x4', as Qt writes it, so
 //  that it is right for both. Kept as it is when the generator runs
 //  again.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/cameralens_p.h>
+#include <Qt3DRender/private/cameralens_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qmatrix4x4.h>
 #include <cstring>
@@ -86,7 +86,7 @@ void ritual_own_ZN10Qt3DRender6Render10CameraLens16syncFromFrontEndEPKN8Qt3DCore
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qcameralens_p.h>
+#include <Qt3DRender/private/qcameralens_p.h>
 
 //  reads the data member QRenderAspect *
 //      Qt3DRender::Render::CameraLens::m_renderAspect
@@ -165,7 +165,7 @@ void ritual_set_10Qt3DRender6Render10CameraLens10m_exposure(
 //  the cute class calls that this file, edited by hand before the
 //  generator of 2026-11-26, did not have yet.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/sphere_p.h>
+#include <Qt3DRender/private/sphere_p.h>
 #include <Qt3DCore/qnodeid.h>
 
 //  Qt3DRender::Render::CameraLens::CameraLens()

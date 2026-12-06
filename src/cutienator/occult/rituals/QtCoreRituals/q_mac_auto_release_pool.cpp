@@ -2,9 +2,9 @@
 //  QtCore/6.12.0/QtCore/private/qcore_mac_p.h, Qt 6.12.0, as the Qt of
 //  macOS installs it. Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
+#include <QtCore/private/qcore_mac_p.h>
 #include <QtCore/qdebug.h>
 
 //  QMacAutoReleasePool::QMacAutoReleasePool()

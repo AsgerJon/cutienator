@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCanvasPainter/qcanvaspainterwidget.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK20QCanvasPainterWidget10metaObjectEv": ["address", "address"],
@@ -89,6 +89,10 @@
     ],
     "ritual_own_ZN20QCanvasPainterWidget5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_cute_canvas_painter_widget_grab_canvas": [
+      "bool", "address", "address", "address", "address", "address",
+      "address"
     ]
   }
 }

@@ -18,7 +18,7 @@
 //  moc's.
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #if QT_CONFIG(wayland_compositor_quick)
-#include <QtWaylandCompositorIviapplication/6.12.0/QtWaylandCompositorIviapplication/private/qwaylandcompositoriviapplicationforeign_p.h>
+#include <QtWaylandCompositorIviapplication/private/qwaylandcompositoriviapplicationforeign_p.h>
 
 //  QWaylandIviSurfaceForeign::~QWaylandIviSurfaceForeign()
 extern "C" Q_DECL_EXPORT

@@ -2,11 +2,11 @@
 //  s2Impl/6.12.0/QtQuickControls2Impl/private/qquickiconlabel_p_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
+#include <QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
 #include <QtQuickControls2Impl/QtQuickControls2Impl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qquickiconlabel_p.h>
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qquickiconlabel_p_p.h>
+#include <QtQuickControls2Impl/private/qquickiconlabel_p.h>
+#include <QtQuickControls2Impl/private/qquickiconlabel_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
@@ -1114,7 +1114,7 @@ void ritual_own_ZN22QQuickIconLabelPrivate13displayChangeEv(
 #include <QtGui/qcolor.h>
 #include <QtCore/qstring.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickicon_p.h>
+#include <QtQuickTemplates2/private/qquickicon_p.h>
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.

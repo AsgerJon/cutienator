@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4include_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4include_p.h>
+#include <QtQml/private/qv4include_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtQml/qjsvalue.h>
@@ -271,7 +271,7 @@ void ritual_ZN10QV4IncludeD1Ev(QV4Include *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtQml/private/qv4persistent_p.h>
 
 //  QV4Include::QV4Include(const QV4Include &other)
 extern "C" Q_DECL_EXPORT

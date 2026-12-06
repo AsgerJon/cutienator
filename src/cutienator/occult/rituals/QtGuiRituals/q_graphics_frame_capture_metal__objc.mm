@@ -13,9 +13,9 @@
 //  which an object made here counts with; called on an object Qt made,
 //  'updateCaptureFileName' reads this count, not Qt's.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if (QT_CONFIG(graphicsframecapture)) && (defined(Q_OS_IOS) || defined(Q_OS_MACOS))
-#include <QtGui/6.12.0/QtGui/private/qgraphicsframecapturemetal_p_p.h>
+#include <QtGui/private/qgraphicsframecapturemetal_p_p.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qloggingcategory.h>
 #include <Metal/Metal.h>

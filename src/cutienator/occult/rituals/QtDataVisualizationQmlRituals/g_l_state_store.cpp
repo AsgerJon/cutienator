@@ -14,8 +14,8 @@
 //  virtual and which Qt's library offers not; and the variables
 //  holding the state of OpenGL, which are no functions.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/glstatestore_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/glstatestore_p.h>
 
 //  const QMetaObject *GLStateStore::metaObject() const
 extern "C" Q_DECL_EXPORT

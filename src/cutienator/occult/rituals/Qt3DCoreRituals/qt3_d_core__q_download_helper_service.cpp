@@ -3,8 +3,8 @@
 //  from Qt's source. Kept as it is when the generator runs again. Not
 //  written: 'submitRequest' and 'cancelRequest' (they take a QSharedPointer,
 //  a template).
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qdownloadhelperservice_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qdownloadhelperservice_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qurl.h>

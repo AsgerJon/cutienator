@@ -1,12 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtPositioningQ
 //  uick/6.12.0/QtPositioningQuick/private/qquickgeocoordinateanimation_p_p.h
 //  , Qt 6.12.0. Changes made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qpositioningquickglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtPositioningQuick/private/qpositioningquickglobal_p.h>
 #include <QtPositioningQuick/QtPositioningQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qquickgeocoordinateanimation_p.h>
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qquickgeocoordinateanimation_p_p.h>
+#include <QtPositioningQuick/private/qquickgeocoordinateanimation_p.h>
+#include <QtPositioningQuick/private/qquickgeocoordinateanimation_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

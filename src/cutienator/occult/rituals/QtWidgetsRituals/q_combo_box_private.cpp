@@ -19,14 +19,14 @@
 //  exports nothing of the class. Kept as it is when the generator runs
 //  again.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(combobox)
 #if QT_CONFIG(combobox)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/qcombobox.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qcombobox_p.h>
+#include <QtWidgets/private/qcombobox_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qpoint.h>
@@ -36,8 +36,8 @@
 #include <QtGui/qicon.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformbackingstore.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidget_p.h>
+#include <QtGui/qpa/qplatformbackingstore.h>
+#include <QtWidgets/private/qwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <cstring>

@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3drenderstats_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3drenderstats_p.h>
+#include <QtQuick3D/private/qquick3drenderstats_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQuick3DRenderStats::Results::Results()
@@ -294,7 +294,7 @@ void ritual_set_19QQuick3DRenderStats7Results8rhiStats(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermesh_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendermesh_p.h>
 #include <QtCore/qlist.h>
 
 //  QQuick3DRenderStats::Results::~Results()

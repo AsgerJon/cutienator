@@ -6,11 +6,11 @@
 //  refused the copied findCubicRoots (undeclared 'qCbrt'), which took
 //  the whole file down there. Qt's source has no such condition; the
 //  wrap is gone, Qt's own Q_OS_ANDROID branch inside stays.
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
+#include <Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/bezierevaluator_p.h>
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/keyframe_p.h>
+#include <Qt3DAnimation/private/bezierevaluator_p.h>
+#include <Qt3DAnimation/private/keyframe_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DAnimation/private/bezierevaluator_p.h>

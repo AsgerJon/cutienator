@@ -3,13 +3,13 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineQuick/qtwebenginequickglobal.h>
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
+#include <QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
 #if QT_CONFIG(accessibility)
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
+#include <QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
 #include <QtWebEngineQuick/QtWebEngineQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengineview_p.h>
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengine_accessible_p.h>
+#include <QtWebEngineQuick/private/qquickwebengineview_p.h>
+#include <QtWebEngineQuick/private/qquickwebengine_accessible_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qaccessible.h>

@@ -2,14 +2,14 @@
 //  QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickaction_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickaction_p.h>
+#include <QtQuickTemplates2/private/qquickaction_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickicon_p.h>
+#include <QtQuickTemplates2/private/qquickicon_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #if QT_CONFIG(shortcut)
 #include <QtGui/qkeysequence.h>

@@ -5,7 +5,7 @@
 #include <QtCore/qstring.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtGui/rhi/qshader.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSGMaterialShader::QSGMaterialShader()

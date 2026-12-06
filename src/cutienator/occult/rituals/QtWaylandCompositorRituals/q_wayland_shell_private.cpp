@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qwaylandshell_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
+#include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #include <QtWaylandCompositor/qwaylandshell.h>
 #include <QtWaylandCompositor/QtWaylandCompositor>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qwaylandshell_p.h>
+#include <QtWaylandCompositor/private/qwaylandshell_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QWaylandShell *QWaylandShellPrivate::q_func()

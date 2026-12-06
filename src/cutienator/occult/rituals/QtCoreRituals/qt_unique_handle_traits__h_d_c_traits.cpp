@@ -4,9 +4,9 @@
 //  generator runs again. A handle of Windows, as 'HDC' or 'HWND', is
 //  passed as an address.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtCore/6.12.0/QtCore/private/quniquehandle_types_windows_p.h>
+#include <QtCore/private/quniquehandle_types_windows_p.h>
 
 //  Type QtUniqueHandleTraits::HDCTraits::invalidValue()
 extern "C" Q_DECL_EXPORT

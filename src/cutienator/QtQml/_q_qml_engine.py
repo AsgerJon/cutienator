@@ -4,7 +4,9 @@ QQmlEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlengine.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlengine.h, Qt 6.12.0. Changes made here are lost, save
+#  'singletonInstance', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QJSEngine, QQmlAbstractUrlInterceptor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QMetaProperty, QUrl
   from . import QQmlContext, QQmlEnginePrivate, QQmlError
@@ -103,9 +105,9 @@ class QQmlEngine(QJSEngine):
   - Qt tells when it has removed the C++ QQmlEngine. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QQmlEngine that has no cute function yet,
-    'singletonInstance', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's templates choosing a type at the call, 'singletonInstance', are
+    written by hand: the type is an argument, as 'singletonInstance<QObject
+    *>(id)' is 'singletonInstance(id, QObject)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1237,13 +1239,65 @@ class QQmlEngine(QJSEngine):
     from . import QQmlEnginePrivate
     return QQmlEnginePrivate._cuteAt(address)
 
-  @staticmethod
-  def singletonInstance(*__, **_) -> Never:
+  @overload(int, type)
+  def singletonInstance(self, qmlTypeId: int, cls: type) -> Any:
     """
-    Qt's 'QQmlEngine::singletonInstance': a template: a pattern and no single
-    function.
+    Gives the instance of a QML singleton, by the number its registration
+    gave, as Qt's template 'T QQmlEngine::singletonInstance<T>(int)':
+    'singletonInstance<QJSValue>(id)' is 'singletonInstance(id,
+    QJSValue)'. Written by hand: Qt's library offers it for 'QJSValue'
+    and 'QObject *', rituals written by hand on 2026-11-25; for a QObject
+    class it is the object where it is one of that class, else None, as
+    C++ 'qobject_cast' gives.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlengine.html#singletonInstance
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is neither QJSValue nor a QObject class, as C++ refuses.
     """
-    raise NotImplementedError(
-        "'QQmlEngine.singletonInstance' has no cute function yet. Qt's "
-        "'QQmlEngine::singletonInstance': a template: a pattern and no "
-        "single function.")
+    return self._findSingleton(cls, (
+        'ritual_ZN10QQmlEngine17singletonInstanceI8QJSValueEET_i',
+        'ritual_ZN10QQmlEngine17singletonInstanceIP7QObjectEET_i'),
+        qmlTypeId)
+
+  @overload(str, str, type)
+  def singletonInstance(
+      self,
+      moduleName: str,
+      typeName: str,
+      cls: type,
+  ) -> Any:
+    """
+    Gives the instance of a QML singleton by the names of its module and
+    type, as Qt's template 'T QQmlEngine::singletonInstance<T>(
+    QAnyStringView moduleName, QAnyStringView typeName)':
+    'singletonInstance(\'Mod\', \'Single\', QObject)'. Written by hand,
+    as the one taking the number.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlengine.html#singletonInstance-1
+    """
+    return self._findSingleton(cls, (
+        'ritual_ZN10QQmlEngine17singletonInstanceI8QJSValueEET_14QAnyStr'
+        'ingViewS3_',
+        'ritual_ZN10QQmlEngine17singletonInstanceIP7QObjectEET_14QAnyStr'
+        'ingViewS4_'), moduleName, typeName)
+
+  def _findSingleton(self, cls: type, rituals: Tuple[str, str],
+                     *args: Any) -> Any:
+    """Gives the singleton as 'singletonInstance' says, by the ritual of
+    Qt's specialization for 'QJSValue' or for 'QObject *'. Written by
+    hand."""
+    from . import QJSValue
+    if cls is QJSValue:
+      return QJSValue._cuteOwning(self.uglySide.call(rituals[0], *args))
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      found = QObject._cuteAt(self.uglySide.call(rituals[1], *args))
+      return found if isinstance(found, cls) else None
+    infoSpec = """A singleton is given as QJSValue or as a QObject class,
+    not as '%s'."""
+    raise TypeError(' '.join((infoSpec % cls.__name__).split()))

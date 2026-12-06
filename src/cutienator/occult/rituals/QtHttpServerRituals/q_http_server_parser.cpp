@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverparser_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtHttpServer/QtHttpServer>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverparser_p.h>
+#include <QtHttpServer/private/qhttpserverparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qhostaddress.h>
 #include <QtCore/qbytearrayview.h>
@@ -485,9 +485,9 @@ void ritual_ZN17QHttpServerParserD1Ev(QHttpServerParser *self) {
 //  in the place of an address and a count.
 
 #include <QtNetwork/QtNetwork>
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpheaderparser_p.h>
+#include <QtNetwork/private/qhttpheaderparser_p.h>
 #include <QtCore/qurl.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qbytedatabuffer_p.h>
+#include <QtNetwork/private/qbytedatabuffer_p.h>
 
 //  QHttpServerParser::QHttpServerParser(const QHttpServerParser &other)
 extern "C" Q_DECL_EXPORT

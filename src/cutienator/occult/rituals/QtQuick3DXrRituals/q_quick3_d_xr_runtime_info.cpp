@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrruntimeinfo_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #include <QtQuick3DXr/QtQuick3DXr>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrruntimeinfo_p.h>
+#include <QtQuick3DXr/private/qquick3dxrruntimeinfo_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -92,7 +92,7 @@ QString *ritual_ZNK21QQuick3DXrRuntimeInfo15graphicsApiNameEv(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrmanager_p.h>
+#include <QtQuick3DXr/private/qquick3dxrmanager_p.h>
 
 //  reads the data member QPointer<QQuick3DXrManager>
 //      QQuick3DXrRuntimeInfo::m_xrmanager

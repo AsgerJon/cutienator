@@ -15,11 +15,11 @@
 //  file of QWebSocketDataProcessor now carries the one definition of the
 //  constructor and the destructor. Kept as it is when the generator runs
 //  again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtWebSockets/qwebsocket.h>
 #include <QtWebSockets/QtWebSockets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebSockets/6.12.0/QtWebSockets/private/qwebsocket_p.h>
+#include <QtWebSockets/private/qwebsocket_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtNetwork/qnetworkrequest.h>

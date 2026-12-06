@@ -7,7 +7,7 @@
 //  On Windows this file therefore declares the class as Qt's header does,
 //  without that line, and the rituals reach Qt's own exported members.
 //  Kept as it is when the generator runs again.
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/QtCharts>
 #if defined(Q_OS_WIN)
 //  Qt's own declaration of the class, from
@@ -41,7 +41,7 @@ private:
 QT_END_NAMESPACE
 #else
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/chartconfig_p.h>
+#include <QtCharts/private/chartconfig_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif  // defined(Q_OS_WIN)
 

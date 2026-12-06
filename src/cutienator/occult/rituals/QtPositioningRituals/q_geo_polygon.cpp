@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPositioning/qgeopolygon.h, Qt 6.12.0. Changes made here are lost.
-#include <QtPositioning/6.12.0/QtPositioning/private/qpositioningglobal_p.h>
+#include <QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/qgeopolygon.h>
 #include <QtPositioning/qgeocoordinate.h>
 #include <QtPositioning/qgeoshape.h>

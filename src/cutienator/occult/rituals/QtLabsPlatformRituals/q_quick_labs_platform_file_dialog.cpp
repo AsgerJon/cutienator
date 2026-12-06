@@ -8,12 +8,12 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtLabsPlatform/qtlabsplatformexports.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_DEPRECATED_SINCE(6, 9)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLabsPlatform/QtLabsPlatform>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformfiledialog_p.h>
+#include <QtLabsPlatform/private/qquicklabsplatformfiledialog_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>

@@ -2,13 +2,13 @@
 //  QtDBus/6.12.0/QtDBus/private/qdbusinterface_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/qdbusinterface.h>
 #include <QtDBus/QtDBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/6.12.0/QtDBus/private/qdbusinterface_p.h>
+#include <QtDBus/private/qdbusinterface_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtDBus/private/qdbusintegrator_p.h>

@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickDialogs
 //  2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickmessagedialogimp
 //  l_p_p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
 #include <QtQuickDialogs2QuickImpl/QtQuickDialogs2QuickImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQuickMessageDialogImplAttached
@@ -40,7 +40,7 @@ QQuickMessageDialogImplAttachedPrivate *ritual_ZN38QQuickMessageDialogImplAttach
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtQuickTemplates2/QtQuickTemplates2>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickbutton_p.h>
+#include <QtQuickTemplates2/private/qquickbutton_p.h>
 
 //  reads the data member QPointer<QQuickDialogButtonBox>
 //      QQuickMessageDialogImplAttachedPrivate::buttonBox

@@ -1,18 +1,18 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/6.12.0/QtMultimedia/private/qplatformmediaintegration_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qplatformaudioresampler_p.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qplatformmediaintegration_p.h>
+#include <QtMultimedia/private/qplatformaudioresampler_p.h>
+#include <QtMultimedia/private/qplatformmediaintegration_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qlatin1stringview.h>
 #include <QtMultimedia/qaudioformat.h>
 #include <QtMultimedia/qcapturablewindow.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qcapturablewindow_p.h>
+#include <QtMultimedia/private/qcapturablewindow_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qvideoframeformat.h>
 #include <QtMultimedia/qvideoframe.h>
@@ -923,7 +923,7 @@ QVideoFrame *ritual_own_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVid
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qplatformaudiodevices_p.h>
+#include <QtMultimedia/private/qplatformaudiodevices_p.h>
 
 //  std::unique_ptr<QPlatformAudioDevices>
 //      QPlatformMediaIntegration::createAudioDevices()

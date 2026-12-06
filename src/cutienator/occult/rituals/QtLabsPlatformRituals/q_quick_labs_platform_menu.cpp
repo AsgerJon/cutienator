@@ -2,10 +2,10 @@
 //  QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenu_p.h,
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLabsPlatform/QtLabsPlatform>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenu_p.h>
+#include <QtLabsPlatform/private/qquicklabsplatformmenu_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qfont.h>
@@ -1358,7 +1358,7 @@ void ritual_drop_QQuickLabsPlatformMenu__QQmlListProperty_QQuickLabsPlatformMenu
 //  in the place of an address and a count.
 
 #include <QtCore/qobject.h>
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenuitem_p.h>
+#include <QtLabsPlatform/private/qquicklabsplatformmenuitem_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member bool QQuickLabsPlatformMenu::m_complete

@@ -3,12 +3,12 @@
 //  made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtCharts/qchartglobal.h>
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #if QT_CONFIG(charts_area_chart)
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/areachartitem_p.h>
+#include <QtCharts/private/areachartitem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtGui/qpainterpath.h>

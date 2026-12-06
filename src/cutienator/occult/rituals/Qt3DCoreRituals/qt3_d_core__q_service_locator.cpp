@@ -4,10 +4,10 @@
 //  without a virtual function: no Cute class and no 'take'. Not written:
 //  'service' (a template). Also added by hand on 2026-11-25, instances of
 //  templates of the class: 3.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qservicelocator_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qsysteminformationservice_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qabstractframeadvanceservice_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qservicelocator_p.h>
+#include <Qt3DCore/private/qsysteminformationservice_p.h>
+#include <Qt3DCore/private/qabstractframeadvanceservice_p.h>
 
 //  QServiceLocator::QServiceLocator(QAspectEngine *aspectEngine)
 extern "C" Q_DECL_EXPORT

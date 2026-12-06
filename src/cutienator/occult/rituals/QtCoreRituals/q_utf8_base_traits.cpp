@@ -2,10 +2,10 @@
 //  QtCore/6.12.0/QtCore/private/qstringconverter_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: added by hand, rituals for functions the generator
 //  leaves out: 10. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qstringconverter_p.h>
+#include <QtCore/private/qstringconverter_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  uchar QUtf8BaseTraits::peekByte(const char *ptr, qsizetype n)

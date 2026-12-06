@@ -5,7 +5,7 @@
 //  The private pointer of the class, 'QProtobufPropertyOrderingBuilder
 //  Private', is named by no function and no ritual.
 #include <QtProtobuf/qtprotobufglobal.h>
-#include <QtProtobuf/6.12.0/QtProtobuf/private/qprotobufpropertyorderingbuilder_p.h>
+#include <QtProtobuf/private/qprotobufpropertyorderingbuilder_p.h>
 #include <QtCore/qbytearray.h>
 
 //  QtProtobufPrivate::QProtobufPropertyOrderingBuilder::QProtobufPropertyOrde

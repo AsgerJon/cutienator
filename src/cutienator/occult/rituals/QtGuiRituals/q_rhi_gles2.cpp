@@ -20,23 +20,23 @@
 //  barriersForTexture, toGlShaderType and the 8 functions that call them.
 //  Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(opengl)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhigles2_p.h>
+#include <QtGui/private/qrhigles2_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <QtCore/qbytearray.h>
 #include <QtGui/qmatrix4x4.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
-#include <QtGui/6.12.0/QtGui/rhi/qshaderdescription.h>
+#include <QtGui/rhi/qshader.h>
+#include <QtGui/rhi/qshaderdescription.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -4243,7 +4243,7 @@ bool ritual_own_ZNK9QRhiGles212isDeviceLostEv(const QRhiGles2 *self) {
 
 #if QT_CONFIG(opengl)
 #include <QtGui/qsurfaceformat.h>
-#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <QtGui/rhi/qrhi_platform.h>
 
 //  reads the data member QRhi::Flags QRhiGles2::rhiFlags
 extern "C" Q_DECL_EXPORT

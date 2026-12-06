@@ -3,15 +3,15 @@
 //  Qt 6.12.0. Edited by hand on 2026-11-25: added by hand, rituals for
 //  functions the generator leaves out: 1. Kept as it is when the generator
 //  runs again.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtQuick3DUtils/QtQuick3DUtils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qqsbcollection_p.h>
+#include <QtQuick3DUtils/private/qqsbcollection_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QByteArray>
 #include <QtCore/QFlags>

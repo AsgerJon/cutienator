@@ -3,16 +3,16 @@
 //  here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtSvg/qtsvgglobal.h>
-#include <QtSvg/6.12.0/QtSvg/private/qtsvgglobal_p.h>
+#include <QtSvg/private/qtsvgglobal_p.h>
 #if QT_CONFIG(cssparser)
-#include <QtSvg/6.12.0/QtSvg/private/qtsvgglobal_p.h>
+#include <QtSvg/private/qtsvgglobal_p.h>
 #include <QtSvg/QtSvg>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvgstyleselector_p.h>
+#include <QtSvg/private/qsvgstyleselector_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+#include <QtGui/private/qcssparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>

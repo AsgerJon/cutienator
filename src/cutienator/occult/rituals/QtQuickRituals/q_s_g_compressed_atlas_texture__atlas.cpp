@@ -10,10 +10,10 @@
 //  functions, whose destructor the Windows linker found in no library; the
 //  ritual file of Texture carries the one definition. Kept as it is when the
 //  generator runs again.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgcompressedatlastexture_p.h>
+#include <QtQuick/private/qsgcompressedatlastexture_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qsize.h>

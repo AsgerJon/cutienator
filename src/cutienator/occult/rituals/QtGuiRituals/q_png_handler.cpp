@@ -7,13 +7,13 @@
 //  Apple-silicon Mac had none), and no code here uses libpng. Kept as
 //  it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(png)
 #if !defined(QT_NO_IMAGEFORMAT_PNG)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qpnghandler_p.h>
+#include <QtGui/private/qpnghandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtCore/qvariant.h>

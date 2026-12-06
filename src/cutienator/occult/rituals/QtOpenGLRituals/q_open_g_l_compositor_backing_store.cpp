@@ -3,12 +3,12 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtOpenGL/qtopenglglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(egl)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpenGL/QtOpenGL>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtOpenGL/6.12.0/QtOpenGL/private/qopenglcompositorbackingstore_p.h>
+#include <QtOpenGL/private/qopenglcompositorbackingstore_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qregion.h>
 #include <QtCore/qpoint.h>

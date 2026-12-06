@@ -2,12 +2,12 @@
 //  QtDBus/6.12.0/QtDBus/private/qdbusintegrator_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/QtDBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/6.12.0/QtDBus/private/qdbusintegrator_p.h>
+#include <QtDBus/private/qdbusintegrator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -341,7 +341,7 @@ bool ritual_take_QDBusActivateObjectEvent(
 
 #if !defined(QT_NO_DBUS)
 #include <QtDBus/qdbusconnection.h>
-#include <QtDBus/6.12.0/QtDBus/private/qdbusconnection_p.h>
+#include <QtDBus/private/qdbusconnection_p.h>
 
 //  reads the data member QDBusConnection
 //      QDBusActivateObjectEvent::connection

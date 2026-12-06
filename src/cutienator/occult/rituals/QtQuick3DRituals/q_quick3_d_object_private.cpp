@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dobject_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/qquick3dobject.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dobject_p.h>
+#include <QtQuick3D/private/qquick3dobject_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <cstring>
@@ -855,7 +855,7 @@ void ritual_set_21QQuick3DObjectPrivate11profilingId(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenemanager_p.h>
+#include <QtQuick3D/private/qquick3dscenemanager_p.h>
 
 //  reads the data member QPointer<QQuick3DSceneManager>
 //      QQuick3DObjectPrivate::sceneManager

@@ -8,10 +8,10 @@
 //  library of Qt offers it (the linker refused it on every system).
 //  The ritual now decodes the UTF-8 text, calls the QStringView
 //  overload Qt does export, and gives its answer back as UTF-8.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlsignalnames_p.h>
+#include <QtQml/private/qqmlsignalnames_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstringview.h>
 #include <QtCore/qstring.h>

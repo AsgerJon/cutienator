@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickParticl
 //  es/6.12.0/QtQuickParticles/private/qquickcumulativedirection_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qtquickparticlesglobal_p.h>
+#include <QtQuickParticles/private/qtquickparticlesglobal_p.h>
 #include <QtQuickParticles/QtQuickParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickcumulativedirection_p.h>
+#include <QtQuickParticles/private/qquickcumulativedirection_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
@@ -88,7 +88,7 @@ void ritual_drop_QQuickCumulativeDirection__QQmlListProperty_QQuickDirection(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickdirection_p.h>
+#include <QtQuickParticles/private/qquickdirection_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QQuickDirection *>

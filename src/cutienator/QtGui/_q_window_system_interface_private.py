@@ -5,7 +5,8 @@ QWindowSystemInterfacePrivate binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/qpa/qwindowsysteminterface_p.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'toNativeTouchPoints', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -85,9 +86,11 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWindowSystemInterfacePrivate back gives a copy the
     ritual made for Python, in a new cute QWindowSystemInterfacePrivate.
-  - Each name of Qt's QWindowSystemInterfacePrivate that has no cute function
-    yet, 'toNativeTouchPoints', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's template taking the type from the argument, 'toNativeTouchPoints',
+    is written by hand: the type is that of the list given, a
+    'QList[QEventPoint]', as C++ takes it, so 'toNativeTouchPoints(points,
+    window)'. Each point goes through 'toNativeTouchPoint', as in Qt's
+    template, and no ritual of its own is needed.
   """
 
   #  The enums Qt writes inside QWindowSystemInterfacePrivate, each a class
@@ -11098,13 +11101,46 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def toNativeTouchPoints(*__, **_) -> Never:
+  @overload(QList[QEventPoint], QWindow)
+  @overload(QList[QEventPoint], NoneType)
+  def toNativeTouchPoints(
+      pointList: QList[QEventPoint],
+      window: Optional[QWindow],
+  ) -> QList[QWindowSystemInterface.TouchPoint]:
     """
-    Qt's 'QWindowSystemInterfacePrivate::toNativeTouchPoints': a template: a
-    pattern and no single function.
+    Gives the touch points of the window system for a list of points of
+    events, as Qt's template 'QList<QWindowSystemInterface::TouchPoint>
+    QWindowSystemInterfacePrivate::toNativeTouchPoints<EventPointList>(const
+    EventPointList &pointList, const QWindow *window)' does. The type is
+    that of the list given, as C++ takes it: a 'QList[QEventPoint]', which
+    is what Qt itself hands it. Written by hand, as Qt's: each point goes
+    through Qt's 'toNativeTouchPoint', in the order of the list.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterfaceprivate.html
+
+    Parameters
+    ----------
+
+    pointList : QList[QEventPoint]
+      The points. A list or tuple of Python is made into a list of Qt
+      first, and refused when an element does not fit.
+
+    window : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QWindowSystemInterface.TouchPoint]
+      A new cute list, one touch point for each point. Python owns it.
     """
-    raise NotImplementedError(
-        "'QWindowSystemInterfacePrivate.toNativeTouchPoints' has no cute "
-        "function yet. Qt's "
-        "'QWindowSystemInterfacePrivate::toNativeTouchPoints': a template: "
-        "a pattern and no single function.")
+    #  QList<QWindowSystemInterface::TouchPoint>
+    #      QWindowSystemInterfacePrivate::toNativeTouchPoints(const
+    #      EventPointList &pointList, const QWindow *window)
+    newList = QList[QWindowSystemInterface.TouchPoint]()
+    for point in pointList:
+      newList.append(
+          QWindowSystemInterfacePrivate.toNativeTouchPoint(point, window))
+    return newList

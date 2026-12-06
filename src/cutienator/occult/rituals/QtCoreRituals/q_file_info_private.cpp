@@ -3,10 +3,10 @@
 //  2026-11-27: code taken from Qt's source no longer stands under
 //  defined(Q_OS_LINUX), which Qt does not write there. Kept as it is when
 //  the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qfileinfo_p.h>
+#include <QtCore/private/qfileinfo_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QFile>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -264,8 +264,8 @@ void ritual_ZN16QFileInfoPrivateD1Ev(QFileInfoPrivate *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtCore/6.12.0/QtCore/private/qfilesystementry_p.h>
-#include <QtCore/6.12.0/QtCore/private/qfilesystemmetadata_p.h>
+#include <QtCore/private/qfilesystementry_p.h>
+#include <QtCore/private/qfilesystemmetadata_p.h>
 
 //  reads the data member QFileSystemEntry QFileInfoPrivate::fileEntry
 extern "C" Q_DECL_EXPORT

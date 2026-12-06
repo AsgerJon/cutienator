@@ -6,9 +6,9 @@
 //  taking a 'QWinRegistryKey &&' and 'swap', which take the object
 //  itself; and the templates of 'value'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtCore/6.12.0/QtCore/private/qwinregistry_p.h>
+#include <QtCore/private/qwinregistry_p.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

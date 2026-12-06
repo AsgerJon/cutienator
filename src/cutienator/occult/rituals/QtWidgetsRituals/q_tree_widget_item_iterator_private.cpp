@@ -2,16 +2,16 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qtreewidgetitemiterator_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(treewidget)
 #if QT_CONFIG(treewidget)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(treewidget)
 #include <QtWidgets/qtreewidgetitemiterator.h>
 #endif
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qtreewidgetitemiterator_p.h>
+#include <QtWidgets/private/qtreewidgetitemiterator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtWidgets/private/qtreewidgetitemiterator_p.h>

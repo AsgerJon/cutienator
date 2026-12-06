@@ -2,15 +2,15 @@
 //  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtLabsStyleKit/qtlabsstylekitexports.h>
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #if 1
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #if 1
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #include <QtLabsStyleKit/qstylekitstyle.h>
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h>
+#include <QtLabsStyleKit/private/qstylekitstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qfont.h>
 #include <QtGui/qpalette.h>
@@ -1259,7 +1259,7 @@ void ritual_set_21QStyleKitStylePrivate9stylePath(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitreader_p.h>
+#include <QtLabsStyleKit/private/qqstylekitreader_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

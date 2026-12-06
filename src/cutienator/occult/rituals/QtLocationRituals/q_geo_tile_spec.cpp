@@ -3,10 +3,10 @@
 //  made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtLocation/private/qgeotilespec_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 

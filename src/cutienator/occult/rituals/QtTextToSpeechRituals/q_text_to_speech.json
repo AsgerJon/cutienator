@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtTextToSpeech/qtexttospeech.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK13QTextToSpeech10metaObjectEv": ["address", "address"],
@@ -98,6 +98,10 @@
       "nothing", "address", "text", "address", "address", "int"
     ],
     "ritual_take_QTextToSpeech": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QTextToSpeech": ["address"]
+    "ritual_method_list_QTextToSpeech": ["address"],
+    "ritual_cute_text_to_speech_synthesize": [
+      "nothing", "address", "text", "address", "address", "address",
+      "address", "int"
+    ]
   }
 }

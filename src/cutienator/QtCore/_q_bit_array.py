@@ -4,7 +4,9 @@ QBitArray binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost, save
+#  'bitLocation', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -115,9 +117,15 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBitArray back gives a copy the ritual made for
     Python, in a new cute QBitArray.
-  - Each name of Qt's QBitArray that has no cute function yet, 'bitLocation',
-    'data_ptr', 'inverted_inplace', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QBitArray that has no cute function yet, 'data_ptr',
+    'inverted_inplace', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
+  - Qt's template taking its type from an argument, 'bitLocation', the
+    inner step of 'testBit' and 'setBit', is written by hand, in Python on
+    the rituals of the data member 'd' and of Qt's QByteArray:
+    'QBitArray.bitLocation(ba, i)' gives a tuple of the two members of the
+    struct Qt gives, the byte in place, as a 'ctypes.c_ubyte', and the mask
+    of the bit, an int. It has no ritual of its own.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -959,15 +967,72 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN9QBitArray8truncateEx', pos)
 
   @staticmethod
-  def bitLocation(*__, **_) -> Never:
+  @overload(THIS, int)
+  def bitLocation(ba: QBitArray, i: int) -> Tuple[ctypes.c_ubyte, int]:
     """
-    Qt's 'QBitArray::bitLocation': a template: a pattern and no single
-    function.
+    Gives where one bit of a QBitArray lies: the byte holding it and the
+    mask of the bit in that byte, as Qt's template 'auto
+    QBitArray::bitLocation<BitArray>(BitArray &ba, qsizetype i)', the
+    inner step of 'testBit', 'setBit', 'clearBit' and 'toggleBit'. Written
+    by hand, in Python as Qt's own lines, on the rituals of the data
+    member 'd' and of Qt's 'char *QByteArray::data()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#bitLocation
+
+    What comes back
+    ---------------
+
+    Qt gives a struct that has a name inside its function alone, with the
+    members 'byte' and 'bitMask'. Python gives the two as a tuple, in that
+    order:
+
+    - 'byte': the byte in place, a 'ctypes.c_ubyte' whose 'value' reads
+      and writes it as a number from 0 to 255, so that 'byte.value |=
+      bitMask' sets the bit as Qt's 'setBit' does. As in C++ for a
+      QBitArray that is not const, the bytes are made the array's own
+      first (it detaches). It holds the QBitArray, which lives as long as
+      it is held, and stands for the byte only until the QBitArray
+      changes its size, as in C++. Where the QBitArray is const, C++
+      gives the byte itself and not its place; Python has no const.
+    - 'bitMask': an int with the one bit set, 1 for bit 0 of the byte up
+      to 128 for bit 7.
+
+    Parameters
+    ----------
+
+    ba : QBitArray
+      The array.
+
+    i : int
+      The number of the bit, from 0.
+
+    Returns
+    -------
+
+    Tuple[ctypes.c_ubyte, int]
+      The byte in place and the mask.
+
+    Raises
+    ------
+
+    IndexError
+      The array has no bit of that number. Qt asks for one it has and
+      checks it only where it is built for debugging, so Python checks it
+      at every call.
     """
-    raise NotImplementedError(
-        "'QBitArray.bitLocation' has no cute function yet. Qt's "
-        "'QBitArray::bitLocation': a template: a pattern and no single "
-        "function.")
+    if not 0 <= i < ba.size():
+      infoSpec = """Qt's 'QBitArray::bitLocation' takes the number of a
+      bit the array has: it has %d bits, numbered from 0, and was given
+      %d."""
+      info = infoSpec % (ba.size(), i)
+      raise IndexError(' '.join(info.split()))
+    #  'ba.d[1 + byteIdx]' of C++: the first byte of 'd' says how many
+    #  bits of the last byte are unused, and the bits follow it.
+    #  char *QByteArray::data()
+    start = ba.d.uglySide.call('ritual_ZN10QByteArray4dataEv')
+    byte = ctypes.c_ubyte.from_address(start + 1 + (i >> 3))
+    byte.__held_inside__ = ba
+    return byte, 1 << (i & 7)
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:

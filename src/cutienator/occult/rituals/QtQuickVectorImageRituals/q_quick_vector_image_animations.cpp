@@ -6,10 +6,10 @@
 //  kit; the test build's message was cut off inside 'qquickanimation_p.h'
 //  (line 28), which this file cannot change. Kept as it is when the
 //  generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickVectorImage/QtQuickVectorImage>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickVectorImage/6.12.0/QtQuickVectorImage/private/qquickvectorimage_p.h>
+#include <QtQuickVectorImage/private/qquickvectorimage_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 

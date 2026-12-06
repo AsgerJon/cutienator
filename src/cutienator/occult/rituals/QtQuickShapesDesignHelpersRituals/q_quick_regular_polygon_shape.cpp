@@ -3,10 +3,10 @@
 //  onshape_p.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuickShapesDesignHelpers/6.12.0/QtQuickShapesDesignHelpers/private/qquickshapesdesignhelpersglobal_p.h>
+#include <QtQuickShapesDesignHelpers/private/qquickshapesdesignhelpersglobal_p.h>
 #include <QtQuickShapesDesignHelpers/QtQuickShapesDesignHelpers>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickShapesDesignHelpers/6.12.0/QtQuickShapesDesignHelpers/private/qquickregularpolygonshape_p.h>
+#include <QtQuickShapesDesignHelpers/private/qquickregularpolygonshape_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qcolor.h>

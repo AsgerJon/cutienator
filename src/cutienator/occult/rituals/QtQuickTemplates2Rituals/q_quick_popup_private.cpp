@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickpopup_p_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickpopup_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickpopup_p_p.h>
+#include <QtQuickTemplates2/private/qquickpopup_p.h>
+#include <QtQuickTemplates2/private/qquickpopup_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtGui/qeventpoint.h>
@@ -1007,7 +1007,7 @@ void ritual_drop_QQuickPopupPrivate__QQmlListProperty_QQuickItem(
 //  in the place of an address and a count.
 
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qquickstate_p.h>
+#include <QtQuick/private/qquickstate_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 

@@ -7,14 +7,14 @@
 //  Not written: the two 'appendTriangle', 'defaultExtrusions' and
 //  'curveABC', which take or give a 'std::array', and
 //  'uncookedIndexes', which gives a list of numbers.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgcurvestrokenode_p.h>
+#include <QtQuick/private/qsgcurvestrokenode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsggradientcache_p.h>
+#include <QtQuick/private/qsggradientcache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick/qsggeometry.h>
 

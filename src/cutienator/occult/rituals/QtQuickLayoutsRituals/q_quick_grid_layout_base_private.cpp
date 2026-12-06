@@ -2,10 +2,10 @@
 //  QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklinearlayout_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklayoutglobal_p.h>
+#include <QtQuickLayouts/private/qquicklayoutglobal_p.h>
 #include <QtQuickLayouts/QtQuickLayouts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklinearlayout_p.h>
+#include <QtQuickLayouts/private/qquicklinearlayout_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -399,7 +399,7 @@ void ritual_own_ZN27QQuickGridLayoutBasePrivate12mirrorChangeEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquickgridlayoutengine_p.h>
+#include <QtQuickLayouts/private/qquickgridlayoutengine_p.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickitem.h>
 #include <QtCore/qlist.h>

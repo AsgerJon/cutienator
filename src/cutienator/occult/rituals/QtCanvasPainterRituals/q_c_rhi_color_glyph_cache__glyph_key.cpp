@@ -3,14 +3,14 @@
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcrhicolorglyphcache_p.h>
+#include <QtCanvasPainter/private/qcrhicolorglyphcache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  bool QCRhiColorGlyphCache::GlyphKey::operator==(const GlyphKey &o) const

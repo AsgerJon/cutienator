@@ -6,8 +6,8 @@
 //  QList), 'd_func' (Quick3DShaderDataArrayPrivate is only declared in
 //  the header, so Qt's inline function cannot be compiled), and
 //  'qt_metacast'.
-#include <Qt3DQuickRender/6.12.0/Qt3DQuickRender/private/qt3dquickrender_global_p.h>
-#include <Qt3DQuickRender/6.12.0/Qt3DQuickRender/private/quick3dshaderdataarray_p.h>
+#include <Qt3DQuickRender/private/qt3dquickrender_global_p.h>
+#include <Qt3DQuickRender/private/quick3dshaderdataarray_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>

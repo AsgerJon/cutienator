@@ -2,13 +2,13 @@
 //  QtGraphs/6.12.0/QtGraphs/private/qabstract3daxis_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtGraphs/qgraphsglobal.h>
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphsglobal_p.h>
+#include <QtGraphs/private/qgraphsglobal_p.h>
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphsglobal_p.h>
+#include <QtGraphs/private/qgraphsglobal_p.h>
 #include <QtGraphs/QtGraphs>
 #include <QtGraphs/qabstract3daxis.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphs/6.12.0/QtGraphs/private/qabstract3daxis_p.h>
+#include <QtGraphs/private/qabstract3daxis_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

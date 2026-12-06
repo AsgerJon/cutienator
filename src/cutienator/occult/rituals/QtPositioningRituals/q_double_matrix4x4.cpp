@@ -3,11 +3,11 @@
 //  6.12.0. Edited by hand on 2026-11-25: added by hand, rituals for
 //  functions the generator leaves out: 2. Kept as it is when the generator
 //  runs again.
-#include <QtPositioning/6.12.0/QtPositioning/private/qpositioningglobal_p.h>
+#include <QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/QtPositioning>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublematrix4x4_p.h>
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector3d_p.h>
+#include <QtPositioning/private/qdoublematrix4x4_p.h>
+#include <QtPositioning/private/qdoublevector3d_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>

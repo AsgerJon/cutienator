@@ -2,7 +2,7 @@
 //  QtCore/qrandom.h, Qt 6.12.0. Edited by hand on 2026-11-25, mended on
 //  2026-11-26: added by hand, instances of templates of the class: 2. Kept
 //  as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/qrandom.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrandom.h>

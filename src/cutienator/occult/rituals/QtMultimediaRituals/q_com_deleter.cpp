@@ -5,9 +5,9 @@
 //  Not written: the template 'operator()', and the templates
 //  'QComTaskResourceBase' and 'QComTaskResource' of the same header.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qcomtaskresource_p.h>
+#include <QtMultimedia/private/qcomtaskresource_p.h>
 
 //  QComDeleter::~QComDeleter()
 extern "C" Q_DECL_EXPORT

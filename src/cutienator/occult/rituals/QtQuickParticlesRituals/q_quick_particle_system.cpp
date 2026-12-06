@@ -3,10 +3,10 @@
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qtquickparticlesglobal_p.h>
+#include <QtQuickParticles/private/qtquickparticlesglobal_p.h>
 #include <QtQuickParticles/QtQuickParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickparticlesystem_p.h>
+#include <QtQuickParticles/private/qquickparticlesystem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
@@ -1283,7 +1283,7 @@ void ritual_own_ZN20QQuickParticleSystem17componentCompleteEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickparticlegroup_p.h>
+#include <QtQuickParticles/private/qquickparticlegroup_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QQuickParticleData *>

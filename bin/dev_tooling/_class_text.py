@@ -411,7 +411,7 @@ class ClassText:
       #  and one that runs just the class's own function for one that
       #  has a ritual already.
       ours = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field',
-              'method list', 'smart helper')
+              'method list', 'smart helper', 'meta type')
       declared = [
           plan for plan in written
           if plan['kind'] not in ours and not plan.get('listedFrom')]

@@ -2,11 +2,11 @@
 //  QtQml/6.12.0/QtQml/private/qqmlpropertybinding_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: added by hand, instances of templates of the class:
 //  10. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertybinding_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertyindex_p.h>
+#include <QtQml/private/qqmlpropertybinding_p.h>
+#include <QtQml/private/qqmlpropertyindex_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qproperty.h>
 #include <QtCore/qmetatype.h>

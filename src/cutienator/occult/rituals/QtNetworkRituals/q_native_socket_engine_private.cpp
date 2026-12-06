@@ -6,11 +6,11 @@
 //  (htons, htonl, getnameinfo), which lies in 'ws2_32.lib'; QtNetwork joins
 //  that library for itself, and this file asks the linker for it too, under
 //  Q_OS_WIN. Kept as it is when the generator runs again.
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qnativesocketengine_p.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qnativesocketengine_p_p.h>
+#include <QtNetwork/private/qnativesocketengine_p.h>
+#include <QtNetwork/private/qnativesocketengine_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qhostaddress.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

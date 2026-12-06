@@ -2,10 +2,10 @@
 //  QtScxml/6.12.0/QtScxml/private/qscxmltabledata_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: added by hand, rituals for functions the generator
 //  leaves out: 4. Kept as it is when the generator runs again.
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlglobals_p.h>
+#include <QtScxml/private/qscxmlglobals_p.h>
 #include <QtScxml/QtScxml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtScxml/6.12.0/QtScxml/private/qscxmltabledata_p.h>
+#include <QtScxml/private/qscxmltabledata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtScxml/qscxmlexecutablecontent.h>

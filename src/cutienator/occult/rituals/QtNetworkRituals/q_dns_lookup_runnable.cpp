@@ -6,13 +6,13 @@
 //  Windows the QString in UTF-8. Kept as it is when the generator runs
 //  again.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(dnslookup)
 #if QT_CONFIG(dnslookup)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qdnslookup_p.h>
+#include <QtNetwork/private/qdnslookup_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
 #include <QtCore/qlatin1stringview.h>

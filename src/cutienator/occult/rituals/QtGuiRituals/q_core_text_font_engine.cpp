@@ -6,10 +6,10 @@
 //  a 'QMap', and 'loadAdvancesForGlyphs', which takes a
 //  'QVarLengthArray &'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtGui/6.12.0/QtGui/private/qfontengine_coretext_p.h>
-#include <QtGui/6.12.0/QtGui/private/qtextengine_p.h>
+#include <QtGui/private/qfontengine_coretext_p.h>
+#include <QtGui/private/qtextengine_p.h>
 #include <QtGui/qcolor.h>
 #include <QtGui/qimage.h>
 #include <QtGui/qpainterpath.h>

@@ -3,12 +3,12 @@
 //  on 2026-11-25: added by hand, instances of templates of the class: 3.
 //  Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if !defined(QT_NO_HIGHDPISCALING)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qhighdpiscaling_p.h>
+#include <QtGui/private/qhighdpiscaling_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qstringview.h>
@@ -16,7 +16,7 @@
 #include <QtCore/qdebug.h>
 #include <QtCore/QList>
 #include <QtCore/QStringView>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformscreen.h>
+#include <QtGui/qpa/qplatformscreen.h>
 
 //  void QHighDpiScaling::initHighDpiScaling()
 extern "C" Q_DECL_EXPORT

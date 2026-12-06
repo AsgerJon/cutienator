@@ -18,6 +18,7 @@ from .ritual_experts import (AddressExpert, CallExpert, CharsExpert,
                              FunctionAddressExpert,
                              HeldValueExpert,
                              ListExpert, MapExpert, MetaExpert,
+                             MetaTypeExpert,
                              MovedExpert, NothingExpert, NullExpert,
                              NumberAddressExpert, NumberExpert,
                              OptionalExpert, PathExpert,
@@ -1247,6 +1248,10 @@ class RitualGenerator:
       #  Python; not one built on two QObjects, for which C++ has two.
       if cuteExpert.isQObject() and not cuteExpert.isMetaObjectAmbiguous():
         written.append(cuteExpert.planMethodList())
+    #  Every class gets the rituals telling Python what Qt's meta-type
+    #  system knows of it: its QMetaType, and the meta-object of one Qt
+    #  marks 'Q_GADGET'; see 'MetaTypeExpert'.
+    written.extend(self.getExpert(MetaTypeExpert).planMetaTypes())
     if cuteExpert.isWithinLimit(className):
       written.extend(cuteExpert.planOwn())
     #  A class some list of Qt holds gets the rituals of that list, and

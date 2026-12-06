@@ -11,9 +11,9 @@
 //  'emitDirectNotifies' (defined in Qt's library under no export);
 //  'updateValues(QList)' (a QList).
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_list_model)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmllistmodel_p_p.h>
+#include <QtQmlModels/private/qqmllistmodel_p_p.h>
 
 //  ModelNodeMetaObject::~ModelNodeMetaObject()
 extern "C" Q_DECL_EXPORT

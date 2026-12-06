@@ -11,7 +11,7 @@
 //  'IID_IAxServerBase', which is no function.
 #include <QtCore/qglobal.h>
 #if defined(Q_OS_WIN)
-#include <QtAxServer/6.12.0/QtAxServer/private/iaxserverbase_p.h>
+#include <QtAxServer/private/iaxserverbase_p.h>
 #include <QtCore/qstring.h>
 #include <cstring>
 

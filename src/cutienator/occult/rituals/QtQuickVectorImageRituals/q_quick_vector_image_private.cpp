@@ -8,14 +8,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickVectorI
 //  mage/6.12.0/QtQuickVectorImage/private/qquickvectorimage_p_p.h, Qt
 //  6.12.0.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickVectorImage/QtQuickVectorImage>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickVectorImage/6.12.0/QtQuickVectorImage/private/qquickvectorimage_p.h>
-#include <QtQuickVectorImage/6.12.0/QtQuickVectorImage/private/qquickvectorimage_p_p.h>
+#include <QtQuickVectorImage/private/qquickvectorimage_p.h>
+#include <QtQuickVectorImage/private/qquickvectorimage_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

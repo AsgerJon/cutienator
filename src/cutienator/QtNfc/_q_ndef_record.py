@@ -4,14 +4,18 @@ QNdefRecord binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNfc/qndefrecord.h, Qt 6.12.0. Changes made here are lost.
+#  QtNfc/qndefrecord.h, Qt 6.12.0. Changes made here are lost, save
+#  'isRecordType', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -71,9 +75,9 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNdefRecord back gives a copy the ritual made for
     Python, in a new cute QNdefRecord.
-  - Each name of Qt's QNdefRecord that has no cute function yet,
-    'isRecordType', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's templates choosing a type at the call, 'isRecordType', are written
+    by hand: the type is an argument, as 'isRecordType<QNdefNfcTextRecord>()'
+    is 'isRecordType(QNdefNfcTextRecord)'.
   """
 
   #  The enums Qt writes inside QNdefRecord, each a class in here as in C++,
@@ -521,16 +525,22 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     #  void QNdefRecord::clear()
     self.uglySide.call('ritual_ZN11QNdefRecord5clearEv')
 
-  @staticmethod
-  def isRecordType(*__, **_) -> Never:
+  @overload(builtins.type)
+  def isRecordType(self, cls: type) -> bool:
     """
-    Qt's 'QNdefRecord::isRecordType': a template: a pattern and no single
-    function.
+    Says whether the record is of the kind a class of records stands
+    for, as Qt's template 'bool QNdefRecord::isRecordType<T>() const':
+    'isRecordType<QNdefNfcTextRecord>()' is
+    'isRecordType(QNdefNfcTextRecord)'. Written by hand, as Qt's: a new
+    record of the class, and the same type name format and type.
+
+    Qt's own words: https://doc.qt.io/qt-6/qndefrecord.html#isRecordType
     """
-    raise NotImplementedError(
-        "'QNdefRecord.isRecordType' has no cute function yet. Qt's "
-        "'QNdefRecord::isRecordType': a template: a pattern and no single "
-        "function.")
+    if not (isinstance(cls, type) and issubclass(cls, QNdefRecord)):
+      raise TypeException('cls', cls, QNdefRecord)
+    dummy = cls()
+    return (self.typeNameFormat() == dummy.typeNameFormat()
+            and self.type() == dummy.type())
 
 
 #  Qt's 'QList<QNdefRecord>': the list of QNdefRecord, which

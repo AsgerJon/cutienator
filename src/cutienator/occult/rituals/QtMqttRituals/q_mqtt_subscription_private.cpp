@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMqtt/6.12.0/QtMqtt/private/qmqttsubscription_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtMqtt/6.12.0/QtMqtt/private/qmqttglobal_p.h>
+#include <QtMqtt/private/qmqttglobal_p.h>
 #include <QtMqtt/qmqttsubscription.h>
 #include <QtMqtt/QtMqtt>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMqtt/6.12.0/QtMqtt/private/qmqttsubscription_p.h>
+#include <QtMqtt/private/qmqttsubscription_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMqtt/qmqttsubscription.h>

@@ -4,9 +4,13 @@ QRhiTextureRenderTargetDescription binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setColorAttachments', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QRhiColorAttachment, QRhiRenderBuffer, QRhiShadingRateMap
   from . import QRhiTexture
@@ -50,22 +54,24 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiTextureRenderTargetDescription that has a ritual
-  and that Python can call so far, 14 names in all: 'cbeginColorAttachments',
-  'cendColorAttachments', 'colorAttachmentAt', 'colorAttachmentCount',
-  'depthStencilBuffer', 'setDepthStencilBuffer', 'depthTexture',
-  'setDepthTexture', 'depthLayer', 'setDepthLayer', 'depthResolveTexture',
-  'setDepthResolveTexture', 'shadingRateMap', 'setShadingRateMap'. It can be
-  made from Python, in 5 ways; see '__init__'. The data members of Qt's
-  QRhiTextureRenderTargetDescription that Python can read are attributes, 5
-  in all: 'm_depthStencilBuffer', 'm_depthTexture', 'm_depthResolveTexture',
-  'm_shadingRateMap', 'm_depthLayer'; see the section 'NAMESPACE'.
+  and that Python can call so far, 15 names in all: 'setColorAttachments',
+  'cbeginColorAttachments', 'cendColorAttachments', 'colorAttachmentAt',
+  'colorAttachmentCount', 'depthStencilBuffer', 'setDepthStencilBuffer',
+  'depthTexture', 'setDepthTexture', 'depthLayer', 'setDepthLayer',
+  'depthResolveTexture', 'setDepthResolveTexture', 'shadingRateMap',
+  'setShadingRateMap'. It can be made from Python, in 5 ways; see '__init__'.
+  The data members of Qt's QRhiTextureRenderTargetDescription that Python can
+  read are attributes, 5 in all: 'm_depthStencilBuffer', 'm_depthTexture',
+  'm_depthResolveTexture', 'm_shadingRateMap', 'm_depthLayer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QRhiTextureRenderTargetDescription::setColorAttachments(std::
-    initializer_list<QRhiColorAttachment> list)': takes a type Python has no
-    way to hand over yet.
+    initializer_list<QRhiColorAttachment> list)': its ritual is not called:
+    'setColorAttachments' takes one iterable of Python for this form too, by
+    the ritual written by hand.
   - Qt's
     'QRhiTextureRenderTargetDescription::~QRhiTextureRenderTargetDescription(
     )': the destructor: Python removes its C++
@@ -74,7 +80,8 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 22 functions Qt declares: 1 a template.
+  None of the 22 functions Qt declares: its 1 template,
+  'setColorAttachments', has a ritual written by hand.
 
   What to expect
   --------------
@@ -89,9 +96,12 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   - A function giving a QRhiTextureRenderTargetDescription back gives a copy
     the ritual made for Python, in a new cute
     QRhiTextureRenderTargetDescription.
-  - Each name of Qt's QRhiTextureRenderTargetDescription that has no cute
-    function yet, 'setColorAttachments', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's template taking a pair of iterators, 'setColorAttachments', is
+    written by hand: the pair is one iterable of Python, as
+    'setColorAttachments(first, last)' is 'setColorAttachments([a, b])', and
+    the list in braces of C++ is called the same way. What is no iterable,
+    or holds anything but objects of the class Qt takes, is refused with
+    'TypeException' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -827,21 +837,55 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def setColorAttachments(*__, **_) -> Never:
+  def setColorAttachments(self, list: Iterable[QRhiColorAttachment]) -> None:
     """
-    - Qt's 'void
-      QRhiTextureRenderTargetDescription::setColorAttachments(std::
-      initializer_list<QRhiColorAttachment> list)': takes a type Python has
-      no way to hand over yet.
-    - Qt's 'QRhiTextureRenderTargetDescription::setColorAttachments': a
-      template: a pattern and no single function.
+    Sets the color attachments of the description, as Qt's template 'void
+    QRhiTextureRenderTargetDescription::setColorAttachments<InputIterator>(
+    InputIterator first, InputIterator last)' and Qt's 'void
+    QRhiTextureRenderTargetDescription::setColorAttachments(std::
+    initializer_list<QRhiColorAttachment> list)': the pair of iterators and
+    the list in braces of C++ are one iterable of Python, as
+    'setColorAttachments([first, second])'. Written by hand: a ritual
+    written by hand runs Qt's template over the objects, and Qt keeps a
+    copy of each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitexturerendertargetdescription.html
+
+    Parameters
+    ----------
+
+    list : Iterable[QRhiColorAttachment]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QRhiColorAttachment objects and nothing else. An empty one leaves
+      the description without color attachments.
+
+    Raises
+    ------
+
+    TypeException
+      'list' is no iterable, or holds something that is no
+      QRhiColorAttachment. Nothing reaches C++ then, and the description
+      keeps what it had.
     """
-    raise NotImplementedError(
-        "'QRhiTextureRenderTargetDescription.setColorAttachments' has no "
-        "cute function yet. Qt's 'void "
-        "QRhiTextureRenderTargetDescription::setColorAttachments(std::initia"
-        "lizer_list<QRhiColorAttachment> list)': takes a type Python has no "
-        "way to hand over yet. Qt's "
-        "'QRhiTextureRenderTargetDescription::setColorAttachments': a "
-        "template: a pattern and no single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.waitaminute import TypeException
+    from . import QRhiColorAttachment
+    try:
+      iterator = iter(list)
+    except TypeError as typeError:
+      raise TypeException('list', list, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiColorAttachment):
+        raise TypeException(
+            'list[%d]' % index, item, QRhiColorAttachment)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_color_attachments',
+        ctypes.addressof(array), len(items),
+    )

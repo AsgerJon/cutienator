@@ -2,12 +2,12 @@
 //  QtPrintSupport/6.12.0/QtPrintSupport/private/qpaintengine_alpha_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #include <QtPrintSupport/QtPrintSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qpaintengine_alpha_p.h>
+#include <QtPrintSupport/private/qpaintengine_alpha_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpaintengine.h>
 #include <QtGui/qpainterpath.h>

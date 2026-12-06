@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickShapes/
 //  6.12.0/QtQuickShapes/private/qquickshapegenericrenderer_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapesglobal_p.h>
+#include <QtQuickShapes/private/qquickshapesglobal_p.h>
 #include <QtQuickShapes/QtQuickShapes>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapegenericrenderer_p.h>
+#include <QtQuickShapes/private/qquickshapegenericrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuickShapes/private/qquickshapegenericrenderer_p.h>
@@ -795,8 +795,8 @@ void ritual_own_ZN32QQuickShapeGenericStrokeFillNode10preprocessEv(
 //  in the place of an address and a count.
 
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qsggradientcache_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtQuick/private/qsggradientcache_p.h>
+#include <QtQuick/private/qsgtransform_p.h>
 
 //  reads the data member QSGGradientCache::GradientDesc
 //      QQuickShapeGenericStrokeFillNode::m_gradient

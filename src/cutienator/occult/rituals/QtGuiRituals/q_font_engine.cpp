@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qfontengine_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
-#include <QtGui/6.12.0/QtGui/private/qtextengine_p.h>
+#include <QtGui/private/qfixed_p.h>
+#include <QtGui/private/qtextengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qtransform.h>
 #include <QtGui/qimage.h>
@@ -2068,7 +2068,7 @@ void ritual_own_ZNK11QFontEngine23initializeHeightMetricsEv(
 //  in the place of an address and a count.
 
 #include <QtCore/qatomic.h>
-#include <QtGui/6.12.0/QtGui/private/qfont_p.h>
+#include <QtGui/private/qfont_p.h>
 
 //  reads the data member const Type QFontEngine::m_type
 extern "C" Q_DECL_EXPORT

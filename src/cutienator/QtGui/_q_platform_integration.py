@@ -5,7 +5,8 @@ QPlatformIntegration binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/qpa/qplatformintegration.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'call', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..QtCore import Qt, QList, QStringList
 from . import QOpenGLContext, QPlatformPixmap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QAbstractEventDispatcher, QVariant
   from . import QIcon, QKeyEvent, QOffscreenSurface, QPaintDevice
@@ -56,7 +57,7 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformIntegration that has a ritual and that
-  Python can call so far, 34 names in all: 'hasCapability',
+  Python can call so far, 35 names in all: 'hasCapability',
   'createPlatformPixmap', 'createPlatformWindow', 'createForeignWindow',
   'createPlatformBackingStore', 'createPlatformOpenGLContext',
   'createPlatformSharedGraphicsCache', 'createImagePaintEngine',
@@ -66,8 +67,8 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
   'possibleKeys', 'keyMapper', 'themeNames', 'createPlatformTheme',
   'createPlatformOffscreenSurface', 'createPlatformSessionManager', 'sync',
   'openGLModuleType', 'setApplicationIcon', 'setApplicationBadge', 'beep',
-  'quit', 'createPlatformVulkanInstance'. It can be made from Python, in 1
-  way; see '__init__'.
+  'quit', 'createPlatformVulkanInstance', 'call'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,7 +79,7 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 41 functions Qt declares: 4 forbidden; 1 a template.
+  4 of the 41 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -91,9 +92,18 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformIntegration.
-  - Each name of Qt's QPlatformIntegration that has no cute function yet,
-    'call', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template 'call', which C++ writes with a function in angle
+    brackets, is written by hand: the function is an argument, after the
+    arguments for it, as 'call<&QEGLIntegration::createOpenGLContext>(
+    context, display, shareContext)' is 'call(context, display,
+    shareContext, QEGLIntegration.createOpenGLContext)'. It takes the
+    functions of the native interfaces Qt declares for a platform
+    integration, 'createOpenGLContext' of 'QEGLIntegration',
+    'QGLXIntegration', 'QCocoaGLIntegration' and 'QWindowsGLIntegration' and
+    'openGLModuleHandle' of the last, and gives None where the integration
+    is not of the interface. What is no function of a cute class is refused
+    with 'TypeError', and a function of another class with
+    'NotImplementedError'. Neither reaches C++.
   """
 
   #  The enums Qt writes inside QPlatformIntegration, each a class in here as
@@ -1393,13 +1403,176 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK20QPlatformIntegration4quitEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def call(*__, **_) -> Never:
+  def call(self, *args: Any) -> Any:
     """
-    Qt's 'QPlatformIntegration::call': a template: a pattern and no single
-    function.
+    Calls a function of a native interface on the platform integration,
+    where the integration is of that interface as well, as Qt's template
+    'auto QPlatformIntegration::call<func>(Args... args)'. The function
+    C++ writes in angle brackets comes after the arguments for it:
+    'call<&QEGLIntegration::createOpenGLContext>(context, display,
+    shareContext)' is 'call(context, display, shareContext,
+    QEGLIntegration.createOpenGLContext)'. Written by hand, on rituals
+    written by hand on 2026-12-06, one for each function of the native
+    interfaces Qt declares for a platform integration on Linux, macOS and
+    Windows.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformintegration.html#call
+
+    What it takes
+    -------------
+
+    A function of one of these classes of Qt's 'QNativeInterface::Private',
+    read off its cute class, after the arguments of that function:
+
+    - 'QEGLIntegration.createOpenGLContext', after 'context', 'display'
+      and 'shareContext';
+    - 'QGLXIntegration.createOpenGLContext', after 'context', 'visualInfo'
+      and 'shareContext';
+    - 'QCocoaGLIntegration.createOpenGLContext', after 'context' and
+      'shareContext';
+    - 'QWindowsGLIntegration.createOpenGLContext', after 'context',
+      'window' and 'shareContext';
+    - 'QWindowsGLIntegration.openGLModuleHandle', after nothing.
+
+    Parameters
+    ----------
+
+    *args : Any
+      The arguments of the function, then the function. Each argument is
+      taken as the cute function itself takes it. A context, a display, a
+      window and 'visualInfo' are things of the system that Qt is handed
+      by their address: an int is passed on as the address, and None as no
+      address. Where C++ writes 'void *', as for the context and the
+      display of EGL and for 'visualInfo', a writable object with the
+      buffer protocol is taken as well, and Qt is handed where it begins.
+      'shareContext' is a QOpenGLContext, passed on as the address of its
+      C++ object, or None, passed on as no object.
+
+    Returns
+    -------
+
+    Any
+      What the function gave back: for 'createOpenGLContext' the cute
+      QOpenGLContext standing for the context Qt made, or None when Qt
+      made none; for 'openGLModuleHandle' the address Qt gave back, as a
+      number, or None when Qt gave back no address. None as well where the
+      integration is not of the interface, as the one of the platform
+      'offscreen' is of none of them: Qt's template then calls nothing
+      and gives back an empty answer.
+
+    Raises
+    ------
+
+    TypeError
+      Nothing is given; or what comes last is no function of a cute
+      class; or the arguments before it are not those the function takes.
+      The C++ compiler refuses each of them as well.
+
+    OverflowError
+      An int given as an address is below 0, or larger than an address of
+      the machine can be.
+
+    NotImplementedError
+      The function is one cutienator has no ritual of 'call' for; or Qt
+      declares its interface on another system only, so the target file
+      of this machine has no ritual for it.
     """
-    raise NotImplementedError(
-        "'QPlatformIntegration.call' has no cute function yet. Qt's "
-        "'QPlatformIntegration::call': a template: a pattern and no single "
-        "function.")
+    import ctypes
+    import sys
+    #  The functions of the native interfaces Qt declares for a platform
+    #  integration, each by the name C++ has for it: the ritual of Qt's
+    #  template for it, what the function takes, in order, and what it
+    #  gives. 'memory' is a 'void *', 'address' the address of a thing of
+    #  the system, 'context' a 'QOpenGLContext *'.
+    space = 'QNativeInterface::Private'
+    known = {
+        '%s::QEGLIntegration::createOpenGLContext' % space: (
+            'ritual_cute_integration_call_egl_create_context',
+            ('memory', 'memory', 'context'), 'context'),
+        '%s::QGLXIntegration::createOpenGLContext' % space: (
+            'ritual_cute_integration_call_glx_create_context',
+            ('address', 'memory', 'context'), 'context'),
+        '%s::QCocoaGLIntegration::createOpenGLContext' % space: (
+            'ritual_cute_integration_call_cocoa_create_context',
+            ('address', 'context'), 'context'),
+        '%s::QWindowsGLIntegration::createOpenGLContext' % space: (
+            'ritual_cute_integration_call_wgl_create_context',
+            ('address', 'address', 'context'), 'context'),
+        '%s::QWindowsGLIntegration::openGLModuleHandle' % space: (
+            'ritual_cute_integration_call_wgl_module_handle',
+            (), 'address'),
+    }
+    if not args:
+      infoSpec = """Qt's 'QPlatformIntegration::call' takes a function of
+      a native interface, after the arguments for it, as
+      'call(context, display, shareContext,
+      QNativeInterface.Private.QEGLIntegration.createOpenGLContext)'.
+      Nothing was given."""
+      raise TypeError(' '.join(infoSpec.split()))
+    function, values = args[-1], args[:-1]
+    #  The cute class the function is written in, found as Python finds
+    #  a function again: by its module and the names that lead to it.
+    owner = None
+    name = getattr(function, '__name__', None)
+    module = getattr(function, '__module__', None)
+    path = getattr(function, '__qualname__', None)
+    if all(isinstance(text, str) for text in (name, module, path)):
+      owner = sys.modules.get(module, None)
+      for step in path.split('.')[:-1]:
+        owner = getattr(owner, step, None)
+    if (not isinstance(owner, type) or '__qt_class__' not in vars(owner)
+        or getattr(owner, name, None) is not function):
+      infoSpec = """Qt's 'QPlatformIntegration::call' takes a function of
+      a native interface last, read off its cute class, as
+      'QNativeInterface.Private.QEGLIntegration.createOpenGLContext', not
+      %r."""
+      raise TypeError(' '.join((infoSpec % (function,)).split()))
+    key = '%s::%s' % (owner.__qt_class__, name)
+    if key not in known:
+      infoSpec = """'QPlatformIntegration.call' cannot call '%s': it has
+      a ritual of Qt's template for each of %s, and for no other function
+      yet."""
+      names = ', '.join("'%s'" % one for one in known)
+      raise NotImplementedError(' '.join((infoSpec % (key, names)).split()))
+    ritual, kinds, gives = known[key]
+    if len(values) != len(kinds):
+      infoSpec = """Qt's '%s' takes %d arguments, and %d came before it in
+      'QPlatformIntegration.call'."""
+      info = infoSpec % (key, len(kinds), len(values))
+      raise TypeError(' '.join(info.split()))
+    #  What is handed to the ritual, and what was made for the call, which
+    #  is kept until the call is done. An address is a whole number the
+    #  machine has room for in a 'void *'.
+    most = 2 ** (8 * ctypes.sizeof(ctypes.c_void_p))
+    handed, kept = [], []
+    for place, (kind, value) in enumerate(zip(kinds, values), 1):
+      if kind == 'context':
+        if value is not None and not isinstance(value, QOpenGLContext):
+          infoSpec = """Qt's '%s' takes a QOpenGLContext or None as
+          argument %d, not a '%s'."""
+          info = infoSpec % (key, place, type(value).__name__)
+          raise TypeError(' '.join(info.split()))
+        handed.append(self._addressOf(value))
+        continue
+      if kind == 'memory':
+        where, keeper = self._memoryOf(value, None, True)
+        kept.append(keeper)
+      elif value is None or (
+          isinstance(value, int) and not isinstance(value, bool)):
+        where = value
+      else:
+        infoSpec = """Qt's '%s' takes an address, as an int, or None as
+        argument %d, not a '%s'."""
+        info = infoSpec % (key, place, type(value).__name__)
+        raise TypeError(' '.join(info.split()))
+      if where is not None and not 0 <= where < most:
+        infoSpec = """Qt's '%s' takes an address as argument %d, and %d is
+        none: an address is a whole number from 0 to %d."""
+        info = infoSpec % (key, place, where, most - 1)
+        raise OverflowError(' '.join(info.split()))
+      handed.append(where)
+    given = self.uglySide.call(ritual, *handed)
+    kept.clear()
+    if gives == 'context':
+      return QOpenGLContext._cuteAt(given)
+    return given

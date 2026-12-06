@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qshader_p.h, Qt 6.12.0. Changes made here are
 //  lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qshader_p.h>
+#include <QtGui/private/qshader_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QShaderPrivate::QShaderPrivate()
@@ -60,7 +60,7 @@ void ritual_ZN14QShaderPrivateD1Ev(QShaderPrivate *self) {
 //  in the place of an address and a count.
 
 #include <QtCore/qatomic.h>
-#include <QtGui/6.12.0/QtGui/rhi/qshaderdescription.h>
+#include <QtGui/rhi/qshaderdescription.h>
 
 //  reads the data member QAtomicInt QShaderPrivate::ref
 extern "C" Q_DECL_EXPORT
@@ -122,7 +122,7 @@ void ritual_set_14QShaderPrivate4desc(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtGui/rhi/qshader.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

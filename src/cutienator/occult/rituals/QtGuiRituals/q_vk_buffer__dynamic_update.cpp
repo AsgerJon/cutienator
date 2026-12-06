@@ -5,12 +5,12 @@
 //  not compile on a machine without the headers of Vulkan.
 //  Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhivulkan_p.h>
+#include <QtGui/private/qrhivulkan_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QVkBuffer::DynamicUpdate::~DynamicUpdate()
@@ -26,7 +26,7 @@ void ritual_ZN9QVkBuffer13DynamicUpdateD1Ev(QVkBuffer::DynamicUpdate *self) {
 //  in the place of an address and a count.
 
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
-#include <QtGui/6.12.0/QtGui/private/qrhi_p.h>
+#include <QtGui/private/qrhi_p.h>
 
 //  QVkBuffer::DynamicUpdate::DynamicUpdate()
 extern "C" Q_DECL_EXPORT

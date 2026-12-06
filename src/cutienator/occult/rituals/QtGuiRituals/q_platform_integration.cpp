@@ -1,10 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/qpa/qplatformintegration.h, Qt 6.12.0. Changes made
-//  here are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+//  here are lost. Edited by hand on 2026-12-06:
+//  ritual_cute_integration_call_egl_create_context,
+//  ritual_cute_integration_call_glx_create_context,
+//  ritual_cute_integration_call_cocoa_create_context,
+//  ritual_cute_integration_call_wgl_module_handle and
+//  ritual_cute_integration_call_wgl_create_context, for
+//  QPlatformIntegration.call.
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformintegration.h>
+#include <QtGui/qpa/qplatformintegration.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #include <QtCore/qstring.h>
@@ -1213,3 +1219,95 @@ QList<QString> *ritual_own_ZNK20QPlatformIntegration10themeNamesEv(
     const QPlatformIntegration *self) {
   return new QList<QString>(self->QPlatformIntegration::themeNames());
 }
+
+//  Added by hand on 2026-12-06, for QPlatformIntegration.call: Qt's
+//  template 'QPlatformIntegration::call<func>(args...)', one ritual for
+//  each function of the native interfaces Qt declares for a platform
+//  integration on Linux, macOS and Windows (qpa/qplatformopenglcontext.h).
+//  The template asks whether the integration is of the interface as well,
+//  by 'dynamic_cast', calls the function on it where it is, and gives back
+//  an empty answer where it is not. Each ritual calls the template itself,
+//  so a function Qt does not declare is refused by the compiler here. The
+//  headers stay with this ritual file.
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtGui/qopenglcontext_platform.h>
+#include <QtGui/qpa/qplatformopenglcontext.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+#if !defined(QT_NO_OPENGL)
+
+#if QT_CONFIG(egl)
+//  QOpenGLContext *QPlatformIntegration::call<
+//      &QNativeInterface::Private::QEGLIntegration::createOpenGLContext>(
+//      EGLContext context, EGLDisplay display, QOpenGLContext *shareContext)
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_cute_integration_call_egl_create_context(
+    QPlatformIntegration *self,
+    EGLContext context,
+    EGLDisplay display,
+    QOpenGLContext *shareContext) {
+  using Interface = QNativeInterface::Private::QEGLIntegration;
+  return self->call<&Interface::createOpenGLContext>(
+      context, display, shareContext);
+}
+#endif  // QT_CONFIG(egl)
+
+#if QT_CONFIG(xcb_glx_plugin)
+//  QOpenGLContext *QPlatformIntegration::call<
+//      &QNativeInterface::Private::QGLXIntegration::createOpenGLContext>(
+//      GLXContext context, void *visualInfo, QOpenGLContext *shareContext)
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_cute_integration_call_glx_create_context(
+    QPlatformIntegration *self,
+    GLXContext context,
+    void *visualInfo,
+    QOpenGLContext *shareContext) {
+  using Interface = QNativeInterface::Private::QGLXIntegration;
+  return self->call<&Interface::createOpenGLContext>(
+      context, visualInfo, shareContext);
+}
+#endif  // QT_CONFIG(xcb_glx_plugin)
+
+#if defined(Q_OS_MACOS)
+//  QOpenGLContext *QPlatformIntegration::call<
+//      &QNativeInterface::Private::QCocoaGLIntegration::
+//      createOpenGLContext>(NSOpenGLContext *context, QOpenGLContext
+//      *shareContext)
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_cute_integration_call_cocoa_create_context(
+    QPlatformIntegration *self,
+    NSOpenGLContext *context,
+    QOpenGLContext *shareContext) {
+  using Interface = QNativeInterface::Private::QCocoaGLIntegration;
+  return self->call<&Interface::createOpenGLContext>(context, shareContext);
+}
+#endif  // defined(Q_OS_MACOS)
+
+#if defined(Q_OS_WIN)
+//  HMODULE QPlatformIntegration::call<
+//      &QNativeInterface::Private::QWindowsGLIntegration::
+//      openGLModuleHandle>()
+extern "C" Q_DECL_EXPORT
+HMODULE ritual_cute_integration_call_wgl_module_handle(
+    QPlatformIntegration *self) {
+  using Interface = QNativeInterface::Private::QWindowsGLIntegration;
+  return self->call<&Interface::openGLModuleHandle>();
+}
+
+//  QOpenGLContext *QPlatformIntegration::call<
+//      &QNativeInterface::Private::QWindowsGLIntegration::
+//      createOpenGLContext>(HGLRC context, HWND window, QOpenGLContext
+//      *shareContext)
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_cute_integration_call_wgl_create_context(
+    QPlatformIntegration *self,
+    HGLRC context,
+    HWND window,
+    QOpenGLContext *shareContext) {
+  using Interface = QNativeInterface::Private::QWindowsGLIntegration;
+  return self->call<&Interface::createOpenGLContext>(
+      context, window, shareContext);
+}
+#endif  // defined(Q_OS_WIN)
+
+#endif  // !defined(QT_NO_OPENGL)

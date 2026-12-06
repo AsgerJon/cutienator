@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/6.12.0/QtMultimedia/private/qsoundeffectwithplayer_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qsoundeffectwithplayer_p.h>
+#include <QtMultimedia/private/qsoundeffectwithplayer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qaudiodevice.h>
 #include <QtMultimedia/qaudioformat.h>
@@ -476,8 +476,8 @@ void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m_defaultA
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qrtaudioengine_p.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qsamplecache_p.h>
+#include <QtMultimedia/private/qrtaudioengine_p.h>
+#include <QtMultimedia/private/qsamplecache_p.h>
 
 //  reads the data member std::shared_ptr<QRtAudioEngine>
 //      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_player

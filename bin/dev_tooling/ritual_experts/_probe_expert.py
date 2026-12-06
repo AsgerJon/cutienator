@@ -440,15 +440,20 @@ class ProbeExpert(RitualExpert):
     """Gives the rituals to take out when the compiler refuses code it
     writes itself and blames no ritual: the copying constructors the
     compiler writes, or else whatever else it writes, or else the
-    rituals of the lists of the class, or else the rituals writing a
-    data member that is a value of a class, which copy one in; see
-    'settle'."""
+    rituals giving a QMetaType, whose 'QMetaType::fromType' has Qt's
+    templates ask the class for '==', '<' and the like deep inside, or
+    else the rituals of the lists of the class, or else the rituals
+    writing a data member that is a value of a class, which copy one in;
+    see 'settle'."""
     made = [plan for plan in written if plan.get('madeByCompiler')]
     copying = [plan for plan in made if plan.get('arguments')]
     if copying:
       return copying
     if made:
       return made
+    typed = [plan for plan in written if plan['kind'] == 'meta type']
+    if typed:
+      return typed
     listed = [plan for plan in written if plan['kind'] == 'list']
     if listed:
       return listed

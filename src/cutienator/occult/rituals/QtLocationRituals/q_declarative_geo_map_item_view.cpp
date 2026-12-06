@@ -3,10 +3,10 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitemview_p.h>
+#include <QtLocation/private/qdeclarativegeomapitemview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -14,7 +14,7 @@
 #include <QtQuick/qquickitem.h>
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlchangeset_p.h>
+#include <QtQmlModels/private/qqmlchangeset_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>

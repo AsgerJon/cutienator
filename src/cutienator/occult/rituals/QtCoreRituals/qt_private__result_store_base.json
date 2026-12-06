@@ -132,6 +132,12 @@
     ],
     "ritual_set_9QtPrivate15ResultStoreBase15filteredResults": [
       "nothing", "address", "int"
+    ],
+    "ritual_cute_result_store_clear": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_cute_result_store_clear_all": [
+      "bool", "address", "address", "address"
     ]
   }
 }

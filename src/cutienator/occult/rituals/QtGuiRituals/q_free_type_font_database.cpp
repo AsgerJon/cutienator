@@ -2,18 +2,18 @@
 //  QtGui/6.12.0/QtGui/private/qfreetypefontdatabase_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(freetype)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfreetypefontdatabase_p.h>
-#include <QtGui/6.12.0/QtGui/private/qfont_p.h>
+#include <QtGui/private/qfreetypefontdatabase_p.h>
+#include <QtGui/private/qfont_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformfontdatabase.h>
+#include <QtGui/qpa/qplatformfontdatabase.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qfont.h>
 #include <QtCore/qlist.h>

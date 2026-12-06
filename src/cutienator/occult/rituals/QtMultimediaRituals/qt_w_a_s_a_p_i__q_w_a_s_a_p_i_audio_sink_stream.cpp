@@ -10,9 +10,9 @@
 //  QPlatformAudioSinkStream), 'open', 'start', 'stop', 'suspend', 'resume'
 //  and the others its header declares, which Qt's library offers not.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qwindowsaudiosink_p.h>
+#include <QtMultimedia/private/qwindowsaudiosink_p.h>
 
 //  void QtWASAPI::QWASAPIAudioSinkStream::updateStreamIdle(bool a0)
 extern "C" Q_DECL_EXPORT

@@ -55,7 +55,7 @@ first, then, for a reason that only names a type, by the kind of that
 type. The detail of
 every stub (which class, which function, its reason) is in the `.tsv`.
 
-## The ledger (2026-12-06, stubs_detail_20261206.tsv; baseline 2026-12-02)
+## The ledger (2026-12-06, stubs_detail_20261206d.tsv; baseline 2026-12-02)
 
 | #  | Missing                                            | Public | Private | Total | Public 12-02 | Total 12-02 | State |
 |----|----------------------------------------------------|-------:|--------:|------:|-------------:|------------:|-------|
@@ -64,17 +64,17 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 | 2  | Qt's code does not compile copied out of its .cpp  |     80 |   1,134 | 1,214 |           80 |       1,215 | open  |
 |    | file                                               |        |         |       |              |             |       |
 | 3  | Lists, maps, sets of types not made yet            |     92 |     284 |   376 |          319 |         941 | part  |
-| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     36 |     359 |   395 |           84 |         615 | part  |
+| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     35 |     359 |   394 |           84 |         615 | part  |
 |    | ...Ptr)                                            |        |         |       |              |             |       |
 | 5  | Not exported by Qt's library, and no code of it    |     66 |     524 |   590 |           66 |         593 | open  |
 |    | can be copied                                      |        |         |       |              |             |       |
-| 6  | Function Templates: a pattern, no single function  |    196 |     294 |   490 |          221 |         516 | open  |
-| 7  | Other classes with no cute class yet               |     70 |     238 |   308 |           70 |         333 | open  |
+| 6  | Function Templates: a pattern, no single function  |     13 |     294 |   307 |          221 |         516 | open  |
+| 7  | Other classes with no cute class yet               |     68 |     238 |   306 |           70 |         333 | open  |
 | 8  | Other templates with no cute class (QMatrix3x3,    |     11 |     248 |   259 |           13 |         261 | open  |
 |    | ...)                                               |        |         |       |              |             |       |
 | 9  | Abstract classes whose abstract methods cannot all |     67 |      78 |   145 |          100 |         223 | open  |
 |    | be handed over: no constructor                     |        |         |       |              |             |       |
-| 10 | The compiler refuses the ritual as written         |     34 |     162 |   196 |           36 |         213 | open  |
+| 10 | The compiler refuses the ritual as written         |     32 |     162 |   194 |           36 |         213 | open  |
 | 11 | Enums with no class to name them, or of a class    |     24 |      44 |    68 |           61 |         206 | part  |
 |    | the generator fails to name                        |        |         |       |              |             |       |
 | 12 | C++ iterators (stubs that stay say Python's way;   |    106 |      56 |   162 |          150 |         198 | part  |
@@ -83,7 +83,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | since 2026-12-06)                                  |        |         |       |              |             |       |
 | 13 | QQmlListProperty                                   |     16 |     161 |   177 |           16 |         177 | open  |
 | 14 | QBindable (bindable properties)                    |      0 |       0 |     0 |           91 |         169 | done  |
-| 15 | Standard-library types (std::string, vector,       |     35 |      86 |   121 |           38 |         131 | open  |
+| 15 | Standard-library types (std::string, vector,       |     28 |      86 |   114 |           38 |         131 | open  |
 |    | optional)                                          |        |         |       |              |             |       |
 | 16 | Methods Qt calls that Python cannot take over:     |     27 |      45 |    72 |           27 |          81 | open  |
 |    | cause not recorded                                 |        |         |       |              |             |       |
@@ -114,7 +114,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | (info.exists(path)): worktoy reaches static        |        |         |       |              |             |       |
 |    | overloads only through the class where bound ones  |        |         |       |              |             |       |
 |    | share the name; not counted before 2026-12-06      |        |         |       |              |             |       |
-|    | Total                                              |  1,331 |   6,958 | 8,289 |        1,658 |       9,241 |       |
+|    | Total                                              |  1,136 |   6,958 | 8,094 |        1,658 |       9,241 |       |
 
 Row 14 (QBindable) is done by hand; its count above is what the
 sorter still finds by its words (none). Row 24 did not grow: the
@@ -130,47 +130,52 @@ and 32 another 231. Not measured, so in no row: two class files of
 QtDataVisualization (BarRenderItem, BarRenderSliceItem, private) raise
 TypeError at import (see the Log).
 
-## Left out on the four systems (scrolls, 2026-12-03)
+## Left out on the four systems (scrolls, 2026-12-06)
 
 What Summon left out of the target files, read from the scrolls of the
-full four-horsemen run 47139951222 (4118ef883): every target file built
-(Linux 147, macOS 145, Intel Mac 145, Windows 145), all tests green.
-Counted apart from the table above, which counts stubs.
+full four horsemen run 47644432407 (d69e48741, the finishing class run
+with smart pointers): every target file built (Linux 147, macOS 145,
+Intel Mac 145, Windows 145), all green (the bridges' 45 tests on each,
+Linux's 60 checks with real programs). Rituals left out: Linux 130,
+macOS 113, Intel Mac 113, Windows 113 (the full run of 2026-12-05:
+233, 252, 252, 252). Counted apart from the table above, which counts
+stubs.
 
 | #  | Left out                                         | Linux | macOS | Intel | Windows | State |
 |----|--------------------------------------------------|------:|------:|------:|--------:|-------|
 | S1 | Method lists of private classes: Qt's library    |   120 |   103 |   103 |     103 | accepted |
 |    | exports no 'staticMetaObject'; the first object  |       |       |       |         |       |
 |    | gives the list instead (cycle 0)                 |       |       |       |         |       |
-| S2 | QPulseAudioDevices.findAudioInputs and           |     2 |     - |     - |       - | open  |
-|    | findAudioOutputs (QtMultimedia): the class is    |       |       |       |         |       |
-|    | unknown where the ritual names it                |       |       |       |         |       |
-| S3 | ritual_take_QAxFactory (QtAxServer): names the   |     - |     - |     - |       1 | open  |
-|    | Cute++ class CuteQAxFactory, which is not there  |       |       |       |         |       |
-| S4 | Copied code, inline copies after the whole .cpp  |     - |    54 |    54 |      60 | open  |
-|    | copied by hand (QtQuickNativeStyle 53-54,        |       |       |       |         |       |
-|    | QtSerialPort 7 on Windows): the regeneration     |       |       |       |         |       |
-|    | put them back, the compiler drops them, the one  |       |       |       |         |       |
-|    | definition stays; same cause as the Windows      |       |       |       |         |       |
-|    | file watcher (by_hand.txt 1110-1112)             |       |       |       |         |       |
-| S5 | Copied code the compiler refuses: qCbrt          |     - |     6 |     5 |       5 | open  |
-|    | (Qt3DAnimation, 2), loadRulesFromFile (QtCore    |       |       |       |         |       |
-|    | logging registry), q_jp_unicode_conv             |       |       |       |         |       |
-|    | (QtCore5Compat, redefinition), GL_COMPUTE_SHADER |       |       |       |         |       |
-|    | (QtGui gles2, Macs), FDot16FixedDiv (QtGui       |       |       |       |         |       |
-|    | cosmetic stroker, macOS), QAxFactory (too few    |       |       |       |         |       |
-|    | arguments, Windows)                              |       |       |       |         |       |
-| S6 | The tooling: a regeneration does not keep code   |     - |     - |     - |       - | open  |
-|    | taken out of a ritual file by hand (cause of S4  |       |       |       |         |       |
-|    | and of the broken Windows link of 2026-12-03)    |       |       |       |         |       |
-| S7 | Functions Qt declares and defines nowhere (short |     6 |     6 |     6 |       6 | open  |
-|    | scrolls of 521fee706, 2026-12-05, 21 parts):     |       |       |       |         |       |
+| S2 | QPulseAudioDevices.findAudioInputs and           |     - |     - |     - |       - | gone  |
+|    | findAudioOutputs (QtMultimedia)                  |       |       |       |         |       |
+| S3 | ritual_take_QAxFactory (QtAxServer)              |     - |     - |     - |       - | gone  |
+| S4 | Copied code, inline copies after the whole .cpp  |     - |     - |     - |       - | gone  |
+|    | copied by hand                                   |       |       |       |         |       |
+| S5 | Copied code the compiler refuses (qCbrt,         |     - |     - |     - |       - | gone  |
+|    | loadRulesFromFile, q_jp_unicode_conv, ...)       |       |       |       |         |       |
+| S6 | The tooling did not keep code taken out of a     |     - |     - |     - |       - | gone  |
+|    | ritual file by hand                              |       |       |       |         |       |
+| S7 | Functions Qt declares and defines nowhere:       |     7 |     7 |     7 |       7 | accepted |
 |    | QQuickTimeLine::sync, QQmlJS::                   |       |       |       |         |       |
 |    | LoggerCategoryPrivate == and !=,                 |       |       |       |         |       |
 |    | QWindowSystemInterface::handleExtendedKeyEvent   |       |       |       |         |       |
 |    | (QInputDevice), QDesignerWidgetItem::            |       |       |       |         |       |
 |    | subjectToStretch, ToolBarEventFilter::           |       |       |       |         |       |
-|    | withinHandleArea                                 |       |       |       |         |       |
+|    | withinHandleArea, QQmlSignalNames::              |       |       |       |         |       |
+|    | changedHandlerNameToPropertyName(QUtf8StringView)|       |       |       |         |       |
+|    | (the seventh, left out since 2026-12-05 and      |       |       |       |         |       |
+|    | missed then)                                     |       |       |       |         |       |
+| S8 | Rituals RetakeExpert added on 2026-12-06 without |     3 |     3 |     3 |       3 | fixed by hand, |
+|    | the copy of Qt's code they need (Qt's library    |       |       |       |         | waits for the |
+|    | does not offer it): QQStyleKitDelegateContainer  |       |       |       |         | four horsemen |
+|    | delegateStyle and updateImplicitSize,            |       |       |       |         |       |
+|    | RenderWidgetHostViewQtDelegateQuickAccessible::  |       |       |       |         |       |
+|    | viewAccessible                                   |       |       |       |         |       |
+
+Also on macOS and Intel Mac, nothing left out by it: QtBluetooth's
+common header and one include of q_bluetooth_service_info.cpp
+(qbluetoothserviceinfo_p.h, which includes 'darwin/btraii_p.h', a header
+Qt does not install) are dropped; the file compiles without it.
 
 ## One example of each (public)
 
@@ -432,6 +437,169 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-06 night, row 6, the rest of the public Function Templates:
+  123 of the 136 by hand, in 72 class files (his wish the same evening:
+  "I just kind of want to reach complete coverage from the rituals, so
+  we can move on to the next phase", so no longer one kind to a
+  message). Twelve groups sharing no file, a writer and then a reviewer
+  each. The first run was on Fable and was stopped at his word (90% of
+  his Fable limit) when 7 writers had finished; the 5 others and all 12
+  reviewers ran on Opus. The rules, one for each kind met: a type in
+  angle brackets is an argument after the values
+  ('app.nativeInterface(QNativeInterface.QX11Application)'); a type
+  taken from an argument is that of the value; a callable is any Python
+  callable, kept alive as long as Qt may call it, its exception never
+  lost; 'Args...' is '*args'; an array size is the length of the Python
+  value; a helper ('...Impl', '..._helper') is written on the road of
+  its public function; a template over a type with no cute form stays
+  a stub. Left, 13: over QFuture (QFutureInterfaceBase.get,
+  UnwrapHandler.unwrapImpl, one form of QHttpServer.responseImpl),
+  QJSList (3), QGenericMatrix (QMatrix4x4.toGenericMatrix), QtTaskTree's
+  Storage and QCustomTask (4), protobuf message classes (3).
+  About 57 rituals by hand in 30 ritual files, 12 test files
+  (tests/test_function_templates_rest_*.py). The reviewers repaired 62
+  findings and named 62 more outside their files: kept in
+  tmp/keep/gaps/outside_findings_20261206.json, NOT fixed, not counted.
+  Checked on gcheap: Summon of every part, 147 of 147, none of the new
+  rituals left out (132 left out in all: 121 method lists, 11 the
+  linker refused); suite 1,038 tests, all pass, 62 skipped. Here, on
+  the target files brought home from gcheap: 1,038, the one known D-Bus
+  failure, 110 skipped.
+  Row 6: 136 -> 13 public; rows 4, 7 and 10 lost 1, 2 and 2 on the way.
+  Total 8,222 -> 8,094 (1,136 public).
+
+- 2026-12-06 evening, row 6, the third kind of Function Templates: a
+  type taken from the arguments, 37 of the 41 public by hand (his word
+  for agents: one workflow, five writers each followed by a fresh
+  reviewer that repairs; 4.1 million tokens, 71 minutes). The rule: the
+  type is that of the value passed ('toScriptValue(5)' is
+  'toScriptValue<int>(5)'); cutienator's sized numbers say width and
+  sign; a type C++ writes in angle brackets is an argument after the
+  values ('coerceValue(date, str)'); what Qt's enable_if refuses,
+  Python refuses before C++. By group:
+  - values of any type, 9: QJSEngine toScriptValue, toManagedValue,
+    toPrimitiveValue, coerceValue; QDebug toString, toBytes;
+    QModelRoleData setData; ResultStoreBase moveResult;
+    QMediaCaptureSession setObject (by Qt's own setter of the class).
+  - whole numbers, 9: QTypeRevision fromVersion, fromMajorVersion,
+    fromMinorVersion, fromEncodedVersion, isValidSegment; QString arg
+    for whole numbers; QRandomGenerator fillRange (both forms);
+    QAnyStringView encodeType; QQuick3DExtensionHelpers isNull.
+  - durations, 6: QMutex and QRecursiveMutex try_lock_for and
+    try_lock_until, QSemaphore try_acquire_for and try_acquire_until:
+    datetime.timedelta and datetime.datetime, through QDeadlineTimer.
+  - QRhi ranges, 7: a pair of iterators is one iterable; the forms
+    taking a list in braces came with them (row 15: 35 -> 28 public).
+  - Qt's inner ones, 6 of 10: QJsonObject insertAt, QMetaType
+    registerMutableView, QVariant canGetTypeFromVariant,
+    EnableInternalData internalData, QRhiShaderResourceBinding
+    serializeLayoutDescription, QWindowSystemInterfacePrivate
+    toNativeTouchPoints.
+  Left as stubs, 4: QFutureInterfaceBase::get (no cute QFuture, row
+  28); QJSListForInIterator::init, QJSListForOfIterator::hasNext and
+  next (no cute QJSList, which stands on QQmlListProperty, row 13).
+  16 rituals by hand in 10 ritual files, 24 class files, 5 test files
+  (tests/test_function_templates_{any_value, whole_numbers, durations,
+  rhi_ranges, internals}.py, 40 tests). The reviewers repaired 49
+  findings, among them a crash in ResultStoreBase.clear of QObject
+  results and one in QString.arg with a base of 0 or 1.
+  Checked on gcheap, which he made 32 cores this day ("You can use
+  gcheap"): Summon of every part from the ritual files of the day, 147
+  of 147 target files in 6 minutes, then of the five parts touched;
+  every new ritual compiled and linked; suite 829 tests, all pass, 48
+  skipped. Left out there: 121 method lists (S1) and 13 the linker
+  refused (S7's 7, and 6 not seen on GitHub's Linux: QDecompressHelper
+  4, QQmlJS::LoggerCategoryPrivate 2; cause not looked at yet).
+  Row 6: 173 -> 136 public. Total 8,266 -> 8,222.
+  Found by the reviewers, outside their files, NOT fixed, not counted
+  in any row:
+  - A cute object makes its C++ object at its first use, and nothing
+    guards two threads doing that first use together: two C++ QMutex
+    behind one cute QMutex (probe: 174 of 3000 with the switch interval
+    at a microsecond). In cute/, one place.
+  - A whole number too large for the C++ type is cut without a word:
+    'QTimer.setInterval(2 ** 40)' sets 0, 'QPoint(2 ** 31, 0).x()' is
+    -2147483648. Every cute function taking an int.
+  - QMetaType.fromType and registerConverter (kind 2) refuse the sized
+    numbers ("'quint32' has no QMetaType"); QVariant.fromValue refuses
+    None and a member of an enum, which C++ takes.
+  - QSemaphore.tryAcquire(n, timedelta), Qt's third template of that
+    class, has no stub and no form; QString.arg's templates for a
+    float and for text stay stubs inside the overloaded name.
+  - ClassGenerator._keepByHand finds the place for a helper kept by
+    hand by the first '  #  Python API' banner, which may be that of a
+    class written inside the class (QRandomGenerator's '_findUIntRow');
+    it carries few import lines; and a class run writes the class
+    docstring anew, so the hand edits of "What exists" and "What to
+    expect" of the hand batches go unless the files are put back whole
+    after the run, as after the earlier finishing class runs.
+
+- 2026-12-06, row 6, the second kind of the Function Templates talk: a
+  type chosen at the call, all 23 public (his go, "yes go ahead", and
+  for the expert "You pick a name for the expert and send it!"). In
+  Python the type is an argument ('fromType<QColor>()' is
+  'fromType(QColor)'). Nearly all stood on the QMetaType of a class,
+  which Qt finds by name only once something registered it (QFileInfo,
+  QList<int>, Qt::AlignmentFlag were unknown here; QVariant of a
+  QFileInfo raised, a gap of the QVariant work of the morning).
+  RitualGenerator: MetaTypeExpert (new) writes 'ritual_meta_type_<Class>'
+  (QMetaType::fromType<T>()) for every class that is no QObject, and the
+  meta-object ritual 'ritual_method_list_<Class>' for a class Qt marks
+  Q_GADGET; ListExpert and MapExpert write 'meta_type' and
+  'meta_sequence'/'meta_association' rituals for each specialization;
+  ProbeExpert takes meta type rituals out first where the compiler
+  blames no ritual; qmetatype.h is included where they stand. Sample
+  runs on gcheap (QFileInfo, QLocale, QTimer, QColor, QUrl,
+  QCameraPermission, QPaintDevice, QVariant, QEasingCurve; QObjectPrivate,
+  QPlatformWindow, QPlatformTheme, QAbstractItemModelPrivate,
+  QRhiBuffer): written as planned, the include lines without the
+  version. By hand: the 23 cute functions (15 class files), the rituals
+  of the hand list files, the namespaces' meta-objects
+  (cute_namespace_meta_objects, 7 parts), registerConverter's converter,
+  the result store's, QWaylandWindow's surface roles, QJSPrimitiveValue's
+  20 operator rituals. Checked here against the Qt of this machine with
+  the new rituals compiled into a side library: 54 of 54 calls.
+  Tests: tests/test_function_templates_type_at_call.py (12, 7 skipped
+  until the target files have the new rituals); suite 777, 1 failure
+  (test_cute_d_bus_receiver, as before). Row 6: 196 -> 173 public.
+  Total 8,289 -> 8,266.
+
+- 2026-12-06, his go "Fix the RitualGenerator" (for Qt 6.12.1 and
+  later patch releases): ritual files name the header files Qt keeps
+  apart without the version, as Qt's own files do
+  ('<QtCore/private/qobject_p.h>', not
+  '<QtCore/6.12.0/QtCore/private/qobject_p.h>'); Summon already looks
+  in the folder of the version it builds against. RitualGenerator:
+  HeaderReader.dropVersion and isApartName (new); RitualFileExpert (the
+  private list of the part, every include line, the lines kept out of
+  the common header), ConditionExpert, RetakeExpert, RitualTester. The
+  shipped ritual files, by hand ones and the 20 .mm included, rewritten
+  by HeaderReader.dropVersion: 8,300 files, 20,753 lines, comments
+  untouched. Checked here against the Linux kit: 19 files open the very
+  same header files before and after (private, qpa, rhi, ssg,
+  __has_include); the new test of lines kept apart agrees with the old
+  on all 8,180 distinct include lines of the parts the kit has. Not run
+  yet: a sample run (gcheap) and the four horsemen.
+
+- 2026-12-06, the scrolls of the full four horsemen run 47644432407
+  (d69e48741) read: every target file built on the four systems, all
+  green. Rituals left out: Linux 233 -> 130, the other three 252 -> 113;
+  S2 to S6 gone (no copied code dropped any more). Left: S1 (accepted),
+  S7 now 7 (QQmlSignalNames::changedHandlerNameToPropertyName(
+  QUtf8StringView), left out since 2026-12-05, was missed), and S8 (new,
+  3 on each system): rituals RetakeExpert added in d69e48741 without the
+  copy of Qt's code (QQStyleKitDelegateContainer delegateStyle and
+  updateImplicitSize; RenderWidgetHostViewQtDelegateQuickAccessible::
+  viewAccessible). Fixed by hand (by_hand.txt): the code copied from
+  Qt's source (StyleKit compiled here against the Linux kit; WebEngine
+  from qtwebengine-everywhere-src-6.12.0-beta2, checked by the four
+  horsemen only). The smart-pointer helper rituals and the 1,017 ritual
+  files RetakeExpert changed: nothing else left out. The 147 Linux
+  target files brought home (the old ones in
+  tmp/scratch/targets_before_20261206); suite 765, 1 failure
+  (test_cute_d_bus_receiver, as before). The 2 handleTouchEvent rituals
+  of dc7aa3d6f are not in them (after d69e48741).
 
 - 2026-12-06, row 6, the first kind of the Function Templates talk:
   templates whose every parameter has a default are ordinary functions

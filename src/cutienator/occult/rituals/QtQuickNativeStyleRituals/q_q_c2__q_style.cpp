@@ -15,9 +15,9 @@
 //  definition of each of its functions in the target file. Kept as it is
 //  when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p.h>
 #include <QtGui/qfontmetrics.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qstring.h>
@@ -43,13 +43,13 @@
 //  private ones and moc's code (Qt 6.12.0) put where it includes it.
 //  Nothing is made inline: this is the one definition of each function
 //  in the target file, which the other ritual files of the part call.
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyle_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
 
 #include <QtGui/qpa/qplatformtheme.h>
 
-#include <QtGui/6.12.0/QtGui/private/qguiapplication_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
 
 #include <QtGui/qpainter.h>
 #include <QtGui/qbitmap.h>
@@ -436,7 +436,7 @@ QT_END_NAMESPACE
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>

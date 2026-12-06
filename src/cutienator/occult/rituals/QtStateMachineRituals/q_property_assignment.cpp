@@ -5,10 +5,10 @@
 //  Qt's library offers nothing of this class by name: only what its
 //  header writes out is called.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine) && !defined(QT_NO_PROPERTIES)
 #include <QtStateMachine/qstate.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstate_p.h>
+#include <QtStateMachine/private/qstate_p.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qvariant.h>
 

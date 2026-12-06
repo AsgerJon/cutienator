@@ -4,10 +4,10 @@
 //  out: d_func() (the private class is only declared where the header is
 //  read, so it cannot be named). Left out: setNodeManagers is inline and
 //  written; run() is protected, so only its own ritual is written.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/loadgeometryjob_p.h>
+#include <Qt3DRender/private/loadgeometryjob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

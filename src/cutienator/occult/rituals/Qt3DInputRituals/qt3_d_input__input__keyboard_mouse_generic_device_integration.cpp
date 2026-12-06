@@ -9,10 +9,10 @@
 //  output, drafted by a copy of the generator that lets those names through.
 //  A copy of a meta-object is a second one: 'qobject_cast' between it and
 //  Qt's own does not match. Kept as it is when the generator runs again.
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
+#include <Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DInput/6.12.0/Qt3DInput/private/keyboardmousegenericdeviceintegration_p.h>
+#include <Qt3DInput/private/keyboardmousegenericdeviceintegration_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <Qt3DCore/qnodeid.h>

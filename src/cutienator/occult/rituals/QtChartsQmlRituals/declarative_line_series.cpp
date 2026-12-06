@@ -3,12 +3,12 @@
 //  6.12.0. Changes made here are lost.
 #include <QtCharts/qchartglobal.h>
 #include <QtChartsQml/qtchartsqmlexports.h>
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechartglobal_p.h>
+#include <QtChartsQml/private/declarativechartglobal_p.h>
 #if QT_CONFIG(charts_line_chart)
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechartglobal_p.h>
+#include <QtChartsQml/private/declarativechartglobal_p.h>
 #include <QtChartsQml/QtChartsQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativelineseries_p.h>
+#include <QtChartsQml/private/declarativelineseries_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>

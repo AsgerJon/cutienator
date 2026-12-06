@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlengine_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlengine_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmltype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/private/qqmlimport_p.h>
@@ -358,7 +358,7 @@ void ritual_set_10LoadHelper19m_resolveTypeResult(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQml/6.12.0/QtQml/private/qqmldatablob_p.h>
+#include <QtQml/private/qqmldatablob_p.h>
 
 //  void LoadHelper::dataReceived(const SourceCodeData &a0)
 extern "C" Q_DECL_EXPORT

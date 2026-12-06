@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSpatialAudio/6.12.0/QtSpatialAudio/private/qaudioengine_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qtspatialaudioglobal_p.h>
+#include <QtSpatialAudio/private/qtspatialaudioglobal_p.h>
 #include <QtSpatialAudio/qaudioengine.h>
 #include <QtSpatialAudio/QtSpatialAudio>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qaudioengine_p.h>
+#include <QtSpatialAudio/private/qaudioengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qaudiodevice.h>
 #include <cstring>
@@ -627,7 +627,7 @@ void ritual_set_19QAudioEnginePrivate10m_position(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qspatialaudiosound_p.h>
+#include <QtSpatialAudio/private/qspatialaudiosound_p.h>
 
 //  a std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>
 //      Python holds (get)

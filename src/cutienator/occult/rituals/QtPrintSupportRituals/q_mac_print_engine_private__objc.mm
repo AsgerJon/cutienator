@@ -14,7 +14,7 @@
 #ifndef QT_NO_PRINTER
 #include <AppKit/AppKit.h>
 #include <ApplicationServices/ApplicationServices.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprintengine_mac_p.h>
+#include <QtPrintSupport/private/qprintengine_mac_p.h>
 
 //  QMacPrintEnginePrivate::QMacPrintEnginePrivate()
 extern "C" Q_DECL_EXPORT

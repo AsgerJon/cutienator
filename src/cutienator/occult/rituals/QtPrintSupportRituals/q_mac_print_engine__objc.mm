@@ -15,9 +15,9 @@
 #if defined(Q_OS_MACOS)
 #include <AppKit/AppKit.h>
 #include <ApplicationServices/ApplicationServices.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprintengine_mac_p.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qcocoaprintersupport_p.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qcocoaprintdevice_p.h>
+#include <QtPrintSupport/private/qprintengine_mac_p.h>
+#include <QtPrintSupport/private/qcocoaprintersupport_p.h>
+#include <QtPrintSupport/private/qcocoaprintdevice_p.h>
 #if QT_CONFIG(mimetype)
 #include <QtCore/qmimedatabase.h>
 #endif
@@ -25,28 +25,28 @@
 #include <QtGui/qpagelayout.h>
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qdebug.h>
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
+#include <QtCore/private/qcore_mac_p.h>
 #include <CoreGraphics/CoreGraphics.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qpaintengine_mac_p.h>
+#include <QtPrintSupport/private/qpaintengine_mac_p.h>
 #include <QtGui/qbitmap.h>
 #include <QtGui/qpaintdevice.h>
 #include <QtGui/qpainterpath.h>
 #include <QtGui/qpixmapcache.h>
-#include <QtGui/6.12.0/QtGui/private/qpaintengine_raster_p.h>
+#include <QtGui/private/qpaintengine_raster_p.h>
 #include <QtPrintSupport/qprinter.h>
 #include <QtCore/qstack.h>
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qvarlengtharray.h>
 #include <QtCore/qmath.h>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformpixmap.h>
-#include <QtGui/6.12.0/QtGui/private/qfont_p.h>
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
-#include <QtGui/6.12.0/QtGui/private/qfontengine_coretext_p.h>
-#include <QtCore/6.12.0/QtCore/private/qnumeric_p.h>
-#include <QtGui/6.12.0/QtGui/private/qpainter_p.h>
-#include <QtGui/6.12.0/QtGui/private/qpainterpath_p.h>
-#include <QtGui/6.12.0/QtGui/private/qtextengine_p.h>
-#include <QtGui/6.12.0/QtGui/private/qcoregraphics_p.h>
+#include <QtGui/qpa/qplatformpixmap.h>
+#include <QtGui/private/qfont_p.h>
+#include <QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontengine_coretext_p.h>
+#include <QtCore/private/qnumeric_p.h>
+#include <QtGui/private/qpainter_p.h>
+#include <QtGui/private/qpainterpath_p.h>
+#include <QtGui/private/qtextengine_p.h>
+#include <QtGui/private/qcoregraphics_p.h>
 #include <string.h>
 
 //  Qt's own code, from here to the line of dashes: taken from

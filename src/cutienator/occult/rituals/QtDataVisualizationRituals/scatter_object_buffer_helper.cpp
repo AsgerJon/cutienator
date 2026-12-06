@@ -6,10 +6,10 @@
 //  ('ScatterObjectBufferHelper::itemScaler'), copied with it 'inline' from
 //  Qt's source, drafted by a copy of the generator that takes it along. Kept
 //  as it is when the generator runs again.
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
 #include <QtDataVisualization/QtDataVisualization>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatterobjectbufferhelper_p.h>
+#include <QtDataVisualization/private/scatterobjectbufferhelper_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 #include <QtCore/qlist.h>

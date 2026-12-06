@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtCanvasPainte
 //  r/6.12.0/QtCanvasPainter/private/qcrhidistancefieldglyphcache_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcrhidistancefieldglyphcache_p.h>
+#include <QtCanvasPainter/private/qcrhidistancefieldglyphcache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 
@@ -38,7 +38,7 @@ void ritual_ZN28QCRhiDistanceFieldGlyphCache11TextureInfoD1Ev(
 
 #include <QtCore/qsize.h>
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qdistancefield_p.h>
+#include <QtGui/private/qdistancefield_p.h>
 #include <QtCore/qlist.h>
 
 //  QCRhiDistanceFieldGlyphCache::TextureInfo::TextureInfo(const

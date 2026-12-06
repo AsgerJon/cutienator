@@ -9,10 +9,10 @@
 //  the generator that lets those names through. A copy of a meta-object is a
 //  second one: 'qobject_cast' between it and Qt's own does not match. Kept
 //  as it is when the generator runs again.
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
+#include <QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
 #include <QtQuick3DParticles/QtQuick3DParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticlesystem_p.h>
+#include <QtQuick3DParticles/private/qquick3dparticlesystem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

@@ -7,9 +7,9 @@
 //  library offers nothing of it by name, and its header writes out nothing
 //  of it.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qwindowsmediafoundation_p.h>
+#include <QtMultimedia/private/qwindowsmediafoundation_p.h>
 
 //  QMFRuntimeInit::QMFRuntimeInit()
 extern "C" Q_DECL_EXPORT

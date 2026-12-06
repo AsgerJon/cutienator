@@ -9,10 +9,10 @@
 //  the end on 2026-12-02 and stay as a known gap, since no library of
 //  Qt on any system defines 'operatorEqualsImpl' and no Qt source has
 //  a body to copy; Summon drops them and Python raises when called.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlCompiler/QtQmlCompiler>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsloggingutils_p.h>
+#include <QtQmlCompiler/private/qqmljsloggingutils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQmlCompiler/qqmljsloggingutils.h>
 #include <QtCore/qstring.h>

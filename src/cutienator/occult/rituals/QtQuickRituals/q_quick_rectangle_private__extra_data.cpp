@@ -5,11 +5,11 @@
 //  that of QQuickRectanglePrivate, which uses QQuickPen without
 //  declaring it; QQuickPen is defined in the former.
 //  Kept as it is when the generator runs again.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickrectangle_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickrectangle_p_p.h>
+#include <QtQuick/private/qquickrectangle_p.h>
+#include <QtQuick/private/qquickrectangle_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQuickRectanglePrivate::ExtraData::ExtraData()

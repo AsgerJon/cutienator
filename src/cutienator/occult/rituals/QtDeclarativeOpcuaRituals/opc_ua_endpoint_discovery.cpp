@@ -10,9 +10,9 @@
 //  the class, slots included, as none is virtual or defined in the
 //  header; the signals.
 #include <QtOpcUa/qopcuaglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(Q_OS_QNX) && !defined(Q_OS_WASM)
-#include <QtDeclarativeOpcua/6.12.0/QtDeclarativeOpcua/private/opcuaendpointdiscovery_p.h>
+#include <QtDeclarativeOpcua/private/opcuaendpointdiscovery_p.h>
 
 //  const QMetaObject *OpcUaEndpointDiscovery::metaObject() const
 extern "C" Q_DECL_EXPORT

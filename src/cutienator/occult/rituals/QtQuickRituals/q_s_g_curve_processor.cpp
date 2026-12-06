@@ -6,9 +6,9 @@
 //  hands Python 'std::array's and, for 'processFill', a 'std::function'
 //  of its own to call back, which no ritual of ours runs yet.
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
-#if __has_include(<QtQuick/6.12.0/QtQuick/private/qsgcurveprocessor_p.h>)
-#include <QtQuick/6.12.0/QtQuick/private/qsgcurveprocessor_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
+#if __has_include(<QtQuick/private/qsgcurveprocessor_p.h>)
+#include <QtQuick/private/qsgcurveprocessor_p.h>
 
 //  static bool QSGCurveProcessor::solveOverlaps(QQuadPath &path)
 extern "C" Q_DECL_EXPORT
@@ -49,4 +49,4 @@ void ritual_drop_QSGCurveProcessor__QList_std_pair_int_int(
   delete self;
 }
 
-#endif  // __has_include(<QtQuick/6.12.0/QtQuick/private/qsgcurveprocessor_p.h>)
+#endif  // __has_include(<QtQuick/private/qsgcurveprocessor_p.h>)

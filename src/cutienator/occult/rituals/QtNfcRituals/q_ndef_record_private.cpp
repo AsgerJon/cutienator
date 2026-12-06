@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNfc/6.12.0/QtNfc/private/qndefrecord_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/QtNfc>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNfc/6.12.0/QtNfc/private/qndefrecord_p.h>
+#include <QtNfc/private/qndefrecord_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QNdefRecordPrivate::QNdefRecordPrivate()

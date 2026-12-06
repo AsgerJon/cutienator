@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/6.12.0/QtCore/private/qnoncontiguousbytedevice_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qnoncontiguousbytedevice_p.h>
+#include <QtCore/private/qnoncontiguousbytedevice_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <memory>
@@ -111,7 +111,7 @@ QNonContiguousByteDeviceFactory *ritual_ZN31QNonContiguousByteDeviceFactoryC1ERK
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtCore/6.12.0/QtCore/private/qringbuffer_p.h>
+#include <QtCore/private/qringbuffer_p.h>
 
 //  a std::shared_ptr<QNonContiguousByteDevice> Python holds (get)
 extern "C" Q_DECL_EXPORT

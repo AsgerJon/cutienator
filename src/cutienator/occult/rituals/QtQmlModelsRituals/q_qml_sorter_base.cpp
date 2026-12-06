@@ -13,9 +13,9 @@
 //  refused.
 #include <QtCore/qglobal.h>
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlsorterbase_p.h>
+#include <QtQmlModels/private/qqmlsorterbase_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qcompare.h>

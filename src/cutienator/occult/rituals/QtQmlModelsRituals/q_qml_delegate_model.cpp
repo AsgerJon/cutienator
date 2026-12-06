@@ -4,13 +4,13 @@
 //  instances of templates of the class: 7. Kept as it is when the generator
 //  runs again.
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_delegate_model)
 #if QT_CONFIG(qml_delegate_model)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmldelegatemodel_p.h>
+#include <QtQmlModels/private/qqmldelegatemodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -20,12 +20,12 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <QtQml/QQmlListProperty>
-#include <QtQuick/6.12.0/QtQuick/private/qquickrepeater_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickrepeater_p_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemview_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemview_p_p.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlinstantiator_p.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlinstantiator_p_p.h>
+#include <QtQuick/private/qquickrepeater_p.h>
+#include <QtQuick/private/qquickrepeater_p_p.h>
+#include <QtQuick/private/qquickitemview_p.h>
+#include <QtQuick/private/qquickitemview_p_p.h>
+#include <QtQmlModels/private/qqmlinstantiator_p.h>
+#include <QtQmlModels/private/qqmlinstantiator_p_p.h>
 
 //  A QQmlDelegateModel that Python can take functions over in. Every QQmlDelegateModel
 //  Python makes is one. Each function below asks the Python

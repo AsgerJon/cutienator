@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermotionvectormap_
 //  p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermotionvectormap_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendermotionvectormap_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qmatrix4x4.h>
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderimagetexture_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderimagetexture_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSSGRenderMotionVectorMap::QSSGRenderMotionVectorMap(const
@@ -114,7 +114,7 @@ const QSSGRenderContextInterface *ritual_get_25QSSGRenderMotionVectorMap9m_conte
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendertexturedata_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendertexturedata_p.h>
 
 //  a std::shared_ptr<QSSGRenderTextureData> Python holds (get)
 extern "C" Q_DECL_EXPORT

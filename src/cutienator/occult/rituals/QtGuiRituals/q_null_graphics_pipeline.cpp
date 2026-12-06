@@ -8,10 +8,10 @@
 //  header includes 'D3D12MemAlloc.h', a library Qt keeps in its source and
 //  never installs, and no ritual here needs it. Kept as it is when the
 //  generator runs again.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhinull_p.h>
+#include <QtGui/private/qrhinull_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

@@ -4,10 +4,10 @@
 //  out, with its row. Qt declares it, private, and defines it nowhere,
 //  so the library offers no such function and linking refused it.
 //  Kept as it is when the generator runs again.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qsamplecache_p.h>
+#include <QtMultimedia/private/qsamplecache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtMultimedia/qaudioformat.h>

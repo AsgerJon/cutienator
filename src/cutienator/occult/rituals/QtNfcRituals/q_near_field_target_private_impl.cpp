@@ -13,9 +13,9 @@
 //  refused.
 #include <QtNfc/qtnfcglobal.h>
 #include <QtNfc/qtnfc-config.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(pcsclite)
-#include <QtNfc/6.12.0/QtNfc/private/qnearfieldtarget_pcsc_p.h>
+#include <QtNfc/private/qnearfieldtarget_pcsc_p.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 

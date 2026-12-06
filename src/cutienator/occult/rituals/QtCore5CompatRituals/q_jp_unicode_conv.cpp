@@ -20,13 +20,13 @@
 //  the two together were a redefinition that macOS, Intel Mac and
 //  Windows refused. The ritual of 'newConverter' stays.
 #include <QtCore5Compat/qcore5global.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
 #if QT_CONFIG(big_codecs)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore5Compat/QtCore5Compat>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore5Compat/6.12.0/QtCore5Compat/private/qjpunicode_p.h>
+#include <QtCore5Compat/private/qjpunicode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

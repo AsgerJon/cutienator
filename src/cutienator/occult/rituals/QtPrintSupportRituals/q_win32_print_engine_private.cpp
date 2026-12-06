@@ -9,9 +9,9 @@
 //  library offers not, and the functions the header does not write
 //  out, which it offers not either.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if defined(Q_OS_WIN) && !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprintengine_win_p.h>
+#include <QtPrintSupport/private/qprintengine_win_p.h>
 
 //  QWin32PrintEnginePrivate::~QWin32PrintEnginePrivate()
 extern "C" Q_DECL_EXPORT

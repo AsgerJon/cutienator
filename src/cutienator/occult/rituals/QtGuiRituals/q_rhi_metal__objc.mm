@@ -43,11 +43,11 @@
 //  line 2134, before the code that calls it. Kept as it is when the
 //  generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(metal)
-#include <QtGui/6.12.0/QtGui/private/qrhimetal_p.h>
-#include <QtGui/6.12.0/QtGui/private/qrhimetal_icb_p.h>
-#include <QtGui/6.12.0/QtGui/private/qshader_p.h>
+#include <QtGui/private/qrhimetal_p.h>
+#include <QtGui/private/qrhimetal_icb_p.h>
+#include <QtGui/private/qshader_p.h>
 #include <QGuiApplication>
 #include <QWindow>
 #include <QUrl>

@@ -314,10 +314,10 @@ class RetakeExpert(RitualExpert):
     #  above, and the Cute++ class's own rituals ('take', 'own') come
     #  with its block below. A file edited by hand may lack a ritual on
     #  purpose, as one of a function Qt declares and defines nowhere,
-    #  which the hand edit took out: it gets the rituals of lists, maps
-    #  and method lists alone, as before 2026-12-04.
+    #  which the hand edit took out: it gets the rituals of lists, maps,
+    #  method lists and meta types alone, as before 2026-12-04.
     if done.get('byHand'):
-      appended = ('list', 'map', 'method list')
+      appended = ('list', 'map', 'method list', 'meta type')
       newLists = [
           plan for plan in generator.getWritten()
           if plan['kind'] in appended and plan['ritualName'] not in shipped]
@@ -468,12 +468,18 @@ class RetakeExpert(RitualExpert):
           continue
         lines = tree.getHeaderReader(name, partName).getIncludeLines(
             headerPath)
+        #  Named without the version of Qt, as the file names them.
+        lines = HeaderReader.dropVersion(lines)
         wanted.extend(one for one in lines.split('\n') if one.strip())
     if any(ListExpert.isUsedBy(plan) for plan in added):
       wanted.append('#include <QtCore/qlist.h>')
     if any(MapExpert.isUsedBy(plan) for plan in added):
       wanted.extend(('#include <QtCore/qmap.h>',
                      '#include <QtCore/qhash.h>', '#include <iterator>'))
+    if any(plan['kind'] == 'meta type' for plan in added):
+      #  A ritual giving a QMetaType, a QMetaSequence or a
+      #  QMetaAssociation; see MetaTypeExpert.
+      wanted.append('#include <QtCore/qmetatype.h>')
     missing = []  # type: List[str]
     for line in wanted:
       if line not in text and line not in missing:

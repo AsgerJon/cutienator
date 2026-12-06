@@ -687,6 +687,21 @@
     ],
     "ritual_ZNK7QString11lastIndexOfI23QRegularExpressionMatchLb0EEExRK18QRegularExpressionPT_": [
       "long long", "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_string_remove_if": ["long long", "address", "address"],
+    "ritual_cute_string_assign_helper_char8": [
+      "nothing", "address", "chars", "long long"
+    ],
+    "ritual_cute_string_tokenize": [
+      "address", "address", "text", "int", "int"
+    ],
+    "ritual_cute_string_tokenize_char": [
+      "address", "address", "address", "int", "int"
+    ],
+    "ritual_cute_string_tokenize_latin1": [
+      "address", "address", "address", "int", "int"
+    ],
+    "ritual_cute_string_token_next": ["address", "address"],
+    "ritual_cute_string_token_drop": ["nothing", "address"]
   }
 }

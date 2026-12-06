@@ -122,6 +122,10 @@
     ],
     "ritual_own_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStringE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_share_backend_node_mapper": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_drop_backend_node_mapper": ["nothing", "address"]
   }
 }

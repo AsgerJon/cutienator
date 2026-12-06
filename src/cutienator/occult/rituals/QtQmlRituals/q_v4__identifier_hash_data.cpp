@@ -3,10 +3,10 @@
 //  made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4identifierhashdata_p.h>
+#include <QtQml/private/qv4identifierhashdata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QV4::IdentifierHashData::IdentifierHashData(IdentifierTable *table, int

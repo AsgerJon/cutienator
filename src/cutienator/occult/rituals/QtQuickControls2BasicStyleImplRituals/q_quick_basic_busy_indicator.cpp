@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickControl
 //  s2BasicStyleImpl/6.12.0/QtQuickControls2BasicStyleImpl/private/qquickbasi
 //  cbusyindicator_p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickControls2BasicStyleImpl/QtQuickControls2BasicStyleImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2BasicStyleImpl/6.12.0/QtQuickControls2BasicStyleImpl/private/qquickbasicbusyindicator_p.h>
+#include <QtQuickControls2BasicStyleImpl/private/qquickbasicbusyindicator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <QtQuick/QtQuick>

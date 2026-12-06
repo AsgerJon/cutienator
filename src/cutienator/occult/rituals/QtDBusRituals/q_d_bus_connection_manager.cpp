@@ -2,12 +2,12 @@
 //  QtDBus/6.12.0/QtDBus/private/qdbusconnectionmanager_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/QtDBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/6.12.0/QtDBus/private/qdbusconnectionmanager_p.h>
+#include <QtDBus/private/qdbusconnectionmanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -533,7 +533,7 @@ const QMetaObject *ritual_method_list_QDBusConnectionManager() {
 //  in the place of an address and a count.
 
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qdbusconnection_p.h>
+#include <QtDBus/private/qdbusconnection_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

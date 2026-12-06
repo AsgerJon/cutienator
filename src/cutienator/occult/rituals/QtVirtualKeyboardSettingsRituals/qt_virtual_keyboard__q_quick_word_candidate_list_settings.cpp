@@ -9,7 +9,7 @@
 //  Not written: the constructor, 'tr' and the other functions, which
 //  are defined outside the header; the signals.
 #include <QtCore/qglobal.h>
-#include <QtVirtualKeyboardSettings/6.12.0/QtVirtualKeyboardSettings/private/qquickvirtualkeyboardsettings_p.h>
+#include <QtVirtualKeyboardSettings/private/qquickvirtualkeyboardsettings_p.h>
 
 //  const QMetaObject *QtVirtualKeyboard::QQuickWordCandidateListSettings::
 //      metaObject() const

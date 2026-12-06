@@ -3,14 +3,14 @@
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qtquickparticlesglobal_p.h>
+#include <QtQuickParticles/private/qtquickparticlesglobal_p.h>
 #include <QtQuickParticles/QtQuickParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickparticleemitter_p.h>
+#include <QtQuickParticles/private/qquickparticleemitter_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickv4particledata_p.h>
+#include <QtQuickParticles/private/qquickv4particledata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>

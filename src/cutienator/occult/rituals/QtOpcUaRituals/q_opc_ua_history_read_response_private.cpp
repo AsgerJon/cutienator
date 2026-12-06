@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpcUa/6.12.0/QtOpcUa/private/qopcuahistoryreadresponse_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpcUa/qopcuahistoryreadresponse.h>
 #include <QtOpcUa/QtOpcUa>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtOpcUa/6.12.0/QtOpcUa/private/qopcuahistoryreadresponse_p.h>
+#include <QtOpcUa/private/qopcuahistoryreadresponse_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QOpcUaHistoryReadResponse *QOpcUaHistoryReadResponsePrivate::q_func()

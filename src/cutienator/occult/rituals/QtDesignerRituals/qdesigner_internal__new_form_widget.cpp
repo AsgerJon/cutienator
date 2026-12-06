@@ -3,14 +3,14 @@
 //  by hand on 2026-11-25: added by hand, rituals for functions the generator
 //  leaves out: 2. Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtDesigner/QtDesigner>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/newformwidget_p.h>
+#include <QtDesigner/private/newformwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/deviceprofile_p.h>
+#include <QtDesigner/private/deviceprofile_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtGui/qpixmap.h>

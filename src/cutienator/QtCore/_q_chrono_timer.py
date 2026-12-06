@@ -6,10 +6,12 @@ QChronoTimer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qchronotimer.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableActive', 'bindableInterval', 'bindableSingleShot',
-#  'bindableTimerType', written by hand on 2026-12-04 and kept by hand; see
+#  'bindableTimerType', written by hand on 2026-12-04, and 'callOnTimeout',
+#  written by hand on 2026-12-06 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +21,7 @@ from ..occult import Rituals
 from . import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QMetaObject, QTimerEvent, QTimerPrivate
   from . import QBindable
@@ -83,10 +85,11 @@ class QChronoTimer(QObject):
   - Qt tells when it has removed the C++ QChronoTimer. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QChronoTimer that has no cute function yet,
-    'bindableActive', 'bindableInterval', 'bindableSingleShot',
-    'bindableTimerType', 'callOnTimeout', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's template taking a functor, 'callOnTimeout', is written by hand: any
+    callable of Python is taken, as 'callOnTimeout(slot)', and with the
+    object the connection goes with first, as 'callOnTimeout(context,
+    slot)' or 'callOnTimeout(context, slot, connectionType)'. It connects
+    as 'timeout.connect' does, on no ritual of its own.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,13 +518,98 @@ class QChronoTimer(QObject):
     from . import QBindable
     return QBindable(self, 'timerType')
 
-  @staticmethod
-  def callOnTimeout(*__, **_) -> Never:
+  @overload(Callable)
+  def callOnTimeout(self, slot: Callable) -> QMetaObject.Connection:
     """
-    Qt's 'QChronoTimer::callOnTimeout': a template: a pattern and no single
-    function.
+    Connects a function to 'timeout', as Qt's template
+    'QMetaObject::Connection QChronoTimer::callOnTimeout(Args &&...args)'
+    does with a functor alone: 'callOnTimeout(slot)'. Written by hand: Qt's
+    body is 'QObject::connect(this, &QChronoTimer::timeout, args...)', and
+    this is 'self.timeout.connect(slot)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchronotimer.html#callOnTimeout
+
+    Parameters
+    ----------
+
+    slot : Callable
+      The function, called with nothing at each timeout. Python holds it
+      as 'timeout.connect' holds a function: until 'timeout.disconnect'
+      ends the connection or the cute timer goes, a method of an object by
+      a weak reference. What it raises is raised where Python was, by
+      'Rituals.keepException'.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      The connection Qt made.
     """
-    raise NotImplementedError(
-        "'QChronoTimer.callOnTimeout' has no cute function yet. Qt's "
-        "'QChronoTimer::callOnTimeout': a template: a pattern and no single "
-        "function.")
+    return self.timeout.connect(slot)
+
+  @overload(QObject, Callable)
+  @overload(QObject, Callable, Qt.ConnectionType)
+  def callOnTimeout(
+      self,
+      context: QObject,
+      slot: Callable,
+      connectionType: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
+  ) -> QMetaObject.Connection:
+    """
+    Connects a function to 'timeout' in the context of an object, as Qt's
+    template 'QMetaObject::Connection QChronoTimer::callOnTimeout(Args
+    &&...args)' does with a context first: 'callOnTimeout(context, slot)'
+    and 'callOnTimeout(context, slot, connectionType)'. Written by hand:
+    Qt's body is 'QObject::connect(this, &QChronoTimer::timeout, args...)',
+    and this connects as 'self.timeout.connect' does, with the context
+    given: Qt calls the function in the thread of the context, and ends
+    the connection when it removes the context or the timer.
+
+    A function of the class of the context, read through the class as C++
+    writes '&Receiver::slot', is called on the context:
+    'callOnTimeout(receiver, Receiver.slot)' is
+    'callOnTimeout(receiver, receiver.slot)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchronotimer.html#callOnTimeout
+
+    Parameters
+    ----------
+
+    context : QObject
+      The object the connection goes with. None is refused, as Qt makes no
+      connection without one.
+
+    slot : Callable
+      The function, called with nothing at each timeout. Python holds it
+      as 'timeout.connect' holds a function: until 'timeout.disconnect'
+      ends the connection or the cute timer goes, a method of an object by
+      a weak reference. What it raises is raised where Python was, by
+      'Rituals.keepException'.
+
+    connectionType : Qt.ConnectionType
+      How Qt calls the function. May be left out, as in Qt: it is then
+      Qt.ConnectionType.AutoConnection.
+
+    Returns
+    -------
+
+    QMetaObject.Connection
+      The connection Qt made.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt refused the connection.
+    """
+    name = getattr(slot, '__name__', None)
+    if isinstance(name, str) and getattr(type(context), name, None) is slot:
+      #  The function the class of the context holds under that name:
+      #  read through the context, a method of it.
+      slot = getattr(context, name)
+    signal = self.timeout
+    methods = signal._chooseMethods(signal._findMethods(self), slot, self)
+    made = [
+        signal._connectMethod(self, method, slot, context, connectionType)
+        for method in methods]
+    return made[0]

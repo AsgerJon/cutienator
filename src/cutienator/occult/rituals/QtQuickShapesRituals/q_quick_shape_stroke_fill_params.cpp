@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshape_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapesglobal_p.h>
+#include <QtQuickShapes/private/qquickshapesglobal_p.h>
 #include <QtQuickShapes/QtQuickShapes>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshape_p_p.h>
+#include <QtQuickShapes/private/qquickshape_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuickShapes/private/qquickshape_p.h>
@@ -68,7 +68,7 @@ void ritual_ZN27QQuickShapeStrokeFillParamsD1Ev(
 
 #include <QtGui/qcolor.h>
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtQuick/private/qsgtransform_p.h>
 #include <QtCore/qlist.h>
 
 //  QQuickShapeStrokeFillParams::QQuickShapeStrokeFillParams(const

@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderpass_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderpass_p.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderpass_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick3DRuntimeRender/private/qssgdebugdrawsystem_p.h>
@@ -182,8 +182,8 @@ void ritual_ZN11SSAOMapPassD1Ev(SSAOMapPass *self) {
 //  in the place of an address and a count.
 
 #include <QtQuick3DUtils/QtQuick3DUtils>
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgaosettings_p.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtQuick3DUtils/private/qssgaosettings_p.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
 
 //  reads the data member const QSSGRhiRenderableTexture *
 //      SSAOMapPass::rhiDepthTexture
@@ -283,7 +283,7 @@ void ritual_ZN11SSAOMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
 
 //  reads the data member QSSGRhiShaderPipelinePtr
 //      SSAOMapPass::ssaoShaderPipeline

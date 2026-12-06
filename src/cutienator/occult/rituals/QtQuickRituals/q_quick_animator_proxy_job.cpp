@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquickanimatorjob_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickanimatorjob_p.h>
+#include <QtQuick/private/qquickanimatorjob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qdebug.h>
@@ -649,7 +649,7 @@ void ritual_set_22QQuickAnimatorProxyJob15m_internalState(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick/6.12.0/QtQuick/private/qquickanimatorcontroller_p.h>
+#include <QtQuick/private/qquickanimatorcontroller_p.h>
 
 //  reads the data member QPointer<QQuickAnimatorController>
 //      QQuickAnimatorProxyJob::m_controller

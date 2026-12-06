@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSvg/6.12.0/QtSvg/private/qsvgdocument_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtSvg/6.12.0/QtSvg/private/qtsvgglobal_p.h>
+#include <QtSvg/private/qtsvgglobal_p.h>
 #include <QtSvg/QtSvg>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvgdocument_p.h>
+#include <QtSvg/private/qsvgdocument_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -13,7 +13,7 @@
 #include <QtGui/qtransform.h>
 #include <QtCore/qstringview.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvgstyle_p.h>
+#include <QtSvg/private/qsvgstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #include <memory>
@@ -571,7 +571,7 @@ void ritual_drop_QSvgDocument__QSharedPointer_QSvgAbstractAnimator(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtSvg/6.12.0/QtSvg/private/qsvgnode_p.h>
+#include <QtSvg/private/qsvgnode_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
@@ -753,9 +753,9 @@ void ritual_own_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraStates(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtSvg/6.12.0/QtSvg/private/qsvgfont_p.h>
-#include <QtSvg/6.12.0/QtSvg/private/qsvganimator_p.h>
-#include <QtSvg/6.12.0/QtSvg/private/qsvgpaintserver_p.h>
+#include <QtSvg/private/qsvgfont_p.h>
+#include <QtSvg/private/qsvganimator_p.h>
+#include <QtSvg/private/qsvgpaintserver_p.h>
 
 //  void QSvgDocument::addSvgFont(const QString &name, QSvgFontPtr font)
 extern "C" Q_DECL_EXPORT

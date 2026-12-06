@@ -3,12 +3,12 @@
 //  Changes made here are lost.
 #include <QtQuick/qtquickglobal.h>
 #include <QtQuickEffects/qtquickeffectsexports.h>
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qtquickeffectsglobal_p.h>
+#include <QtQuickEffects/private/qtquickeffectsglobal_p.h>
 #if QT_CONFIG(quick_shadereffect)
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qtquickeffectsglobal_p.h>
+#include <QtQuickEffects/private/qtquickeffectsglobal_p.h>
 #include <QtQuickEffects/QtQuickEffects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qquickrectangularshadow_p_p.h>
+#include <QtQuickEffects/private/qquickrectangularshadow_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQuickRectangularShadowPrivate::ExtraData::ExtraData()

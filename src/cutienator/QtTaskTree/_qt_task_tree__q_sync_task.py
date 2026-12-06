@@ -4,9 +4,12 @@ QtTaskTree::QSyncTask binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'wrapHandler', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -35,8 +38,8 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::QSyncTask yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  No function of Qt's QtTaskTree::QSyncTask that has a ritual yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +50,9 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 a template.
+  1 of the 4 functions Qt declares: 1 a template, 'wrapHandler', which is
+  written by hand in Python and needs none. One more template, the
+  constructor taking a handler, has a ritual written by hand.
 
   What to expect
   --------------
@@ -61,9 +66,19 @@ class QSyncTask(QtTaskTree.ExecutableItem):
     is as in C++.
   - A function giving a QtTaskTree::QSyncTask back gives a copy the ritual
     made for Python, in a new cute QtTaskTree::QSyncTask.
-  - Each name of Qt's QtTaskTree::QSyncTask that has no cute function yet,
-    'wrapHandler', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's template constructor taking a handler is written by hand: any
+    callable of Python that can be called with nothing is taken, as
+    'QtTaskTree.QSyncTask(function)'. The task is done with the
+    'QtTaskTree.DoneResult' the handler gives, with success for True and
+    for nothing, and with an error for False. A function that cannot be
+    called with nothing is refused with 'TypeError' and never reaches C++;
+    one giving anything else raises 'TypeError' when Qt calls it.
+  - Python holds the handler as long as a copy of the task may call it, a
+    recipe and a running task tree among them, and lets go of it with the
+    last one. What the handler raises is raised where Python next comes
+    back from Qt, and Qt is told the task failed.
+  - 'wrapHandler', the inner step of that constructor, gives the handler
+    back once it is seen to be one Qt takes.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +160,70 @@ class QSyncTask(QtTaskTree.ExecutableItem):
         self._valueOf(other),
     ))
 
+  @overload(Callable)
+  def __init__(self, handler: Callable) -> None:
+    """
+    Notes what was given, for Qt's template
+    'QtTaskTree::QSyncTask::QSyncTask(Handler &&handler)', which is called
+    at the first use: 'QtTaskTree.QSyncTask(function)'. Written by hand: a
+    ritual written by hand runs Qt's template with a functor of C++ that
+    calls the handler.
+
+    Qt calls the handler as the task runs, with nothing, and the task is
+    done with what it gives: a 'QtTaskTree.DoneResult'; success for True
+    and an error for False; and success for nothing, as Qt's own wrapping
+    of a handler giving 'void' makes it for a group that holds nothing but
+    its handler.
+
+    Qt keeps the functor in the task and in every copy of it, a recipe and
+    a running task tree among them, and Python holds the handler exactly as
+    long: it is let go when the last copy goes. What the handler raises,
+    and 'TypeError' where it gives anything but a DoneResult, a bool or
+    nothing, is raised where Python was, by 'Rituals.keepException', and
+    Qt is told 'DoneResult.Error'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qsynctask.html#QSyncTask
+
+    Parameters
+    ----------
+
+    handler : Callable
+      A function taking nothing and giving a 'QtTaskTree.DoneResult', a
+      bool or nothing.
+
+    Raises
+    ------
+
+    TypeError
+      The handler cannot be called with nothing, which the C++ compiler
+      refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    handler = QSyncTask.wrapHandler(handler)
+    success = QtTaskTree.DoneResult.Success.value
+    failure = QtTaskTree.DoneResult.Error.value
+
+    def taskHandler() -> int:
+      """Calls the handler and gives the number of the DoneResult for
+      Qt."""
+      given = handler()
+      if isinstance(given, QtTaskTree.DoneResult):
+        return given.value
+      if given is True or given is None:
+        return success
+      if given is False:
+        return failure
+      infoSpec = """A QSyncTask handler gives a DoneResult, a bool or
+      nothing, and %r gave %r."""
+      raise TypeError(' '.join((infoSpec % (handler, given)).split()))
+
+    #  The handler is kept for Qt at the first use, when Qt takes it.
+    self._noteCreation(QSyncTask, lambda: QSyncTask._keepForQt(
+        'ritual_cute_sync_task', taskHandler, failure, (ctypes.c_int,)))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,12 +245,28 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def wrapHandler(*__, **_) -> Never:
+  @overload(Callable)
+  def wrapHandler(handler: Callable) -> Callable:
     """
-    Qt's 'QtTaskTree::QSyncTask::wrapHandler': a template: a pattern and no
-    single function.
+    Gives the handler a QSyncTask keeps, as Qt's template 'auto
+    QtTaskTree::QSyncTask::wrapHandler(Handler &&handler)' does, the inner
+    step of 'QSyncTask(handler)': the handler itself, once it is seen to be
+    one Qt takes. Written by hand, in Python.
+
+    C++ refuses, as it compiles, a handler that does not take nothing and
+    give a DoneResult, a bool or 'void'. Python refuses one it cannot call
+    with nothing here, with 'TypeError'; what the handler gives is seen
+    when Qt calls it, see '__init__'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qsynctask.html#wrapHandler
+
+    Raises
+    ------
+
+    TypeError
+      The handler cannot be called with nothing.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.QSyncTask.wrapHandler' has no cute function yet. Qt's "
-        "'QtTaskTree::QSyncTask::wrapHandler': a template: a pattern and no "
-        "single function.")
+    QSyncTask._countTaken(
+        handler, 0, 'a QSyncTask handler it can call with nothing')
+    return handler

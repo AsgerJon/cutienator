@@ -17,7 +17,7 @@
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
-#include <QtHelp/6.12.0/QtHelp/private/qoptionswidget_p.h>
+#include <QtHelp/private/qoptionswidget_p.h>
 
 //  const QMetaObject *QOptionsWidget::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -39,7 +39,7 @@ void ritual_ZN14QOptionsWidgetD1Ev(
 //  of the classes its probe refused): the rituals the cute class
 //  calls that this file did not have yet.
 
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(fullqthelp)
 #include <QtCore/qstring.h>
 #include <QtWidgets/qlistwidget.h>

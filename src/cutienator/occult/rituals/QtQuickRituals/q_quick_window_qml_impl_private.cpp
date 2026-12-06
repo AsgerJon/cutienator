@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquickwindowmodule_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickwindowmodule_p_p.h>
+#include <QtQuick/private/qquickwindowmodule_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpalette.h>
 #include <QtCore/qrect.h>
@@ -248,7 +248,7 @@ bool ritual_take_QQuickWindowQmlImplPrivate(
 //  in the place of an address and a count.
 
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtQml/private/qv4persistent_p.h>
 #include <QtCore/qobjectdefs.h>
 
 //  reads the data member bool QQuickWindowQmlImplPrivate::componentComplete
@@ -421,7 +421,7 @@ void ritual_set_26QQuickWindowQmlImplPrivate10visibility(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick/6.12.0/QtQuick/private/qquickwindowcontainer_p.h>
+#include <QtQuick/private/qquickwindowcontainer_p.h>
 
 //  reads the data member QPointer<QQuickWindowContainer>
 //      QQuickWindowQmlImplPrivate::windowContainer

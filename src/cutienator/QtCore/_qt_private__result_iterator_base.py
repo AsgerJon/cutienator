@@ -4,9 +4,12 @@ QtPrivate::ResultIteratorBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qresultstore.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qresultstore.h, Qt 6.12.0. Changes made here are lost, save
+#  'pointer', 'value', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +21,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any, Never
 
 
 class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
@@ -73,9 +76,9 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::ResultIteratorBase back gives a copy the
     ritual made for Python, in a new cute QtPrivate::ResultIteratorBase.
-  - Each name of Qt's QtPrivate::ResultIteratorBase that has no cute function
-    yet, 'pointer', 'value', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'pointer', 'value', are
+    written by hand: the type is an argument, as 'value<QUrl>()' is
+    'value(QUrl)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,24 +379,73 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate18ResultIteratorBase14batchedAdvanceEv',
     )
 
-  @staticmethod
-  def pointer(*__, **_) -> Never:
-    """
-    Qt's 'QtPrivate::ResultIteratorBase::pointer': a template: a pattern and
-    no single function.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultIteratorBase.pointer' has no cute function yet. "
-        "Qt's 'QtPrivate::ResultIteratorBase::pointer': a template: a "
-        "pattern and no single function.")
+  #  The numbers of C 'pointer' gives a place of, by their class of
+  #  Python (by hand, 2026-12-06).
+  __number_places__ = {
+      bool: ctypes.c_bool, int: ctypes.c_int, float: ctypes.c_double}
 
-  @staticmethod
-  def value(*__, **_) -> Never:
+  def _findPlace(self, cls: type) -> int:
+    """Gives where the result the iterator is at lies, as Qt's template
+    'pointer<T>' finds it: the result item's own, or the element at
+    'vectorIndex' of the 'QList<T>' it holds. A QList of Qt 6 is three
+    words, the data, where its elements begin, and its size; elements of
+    the size of T's QMetaType follow one another. Written by hand."""
+    from . import QMetaType, QObject, QtPrivate
+    item = QtPrivate.ResultItem._cuteInside(
+        self.uglySide.call('ritual_cute_result_item_at'), self)
+    place = item.result
+    if not item.isVector():
+      return place
+    word = ctypes.sizeof(ctypes.c_void_p)
+    begins = ctypes.c_void_p.from_address(place + word).value
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      size = word
+    else:
+      size = QMetaType.fromType(cls).sizeOf()
+    return begins + self.vectorIndex() * size
+
+  def pointer(self, cls: type) -> Any:
     """
-    Qt's 'QtPrivate::ResultIteratorBase::value': a template: a pattern and no
-    single function.
+    Gives the result the iterator is at in place, as Qt's template 'T
+    *QtPrivate::ResultIteratorBase::pointer<T>()': 'pointer<QUrl>()' is
+    'pointer(QUrl)'. Written by hand: what comes back is a cute object of
+    'cls' standing for the result itself, holding the iterator; for bool,
+    int and float the 'ctypes' number there; for a QObject class the
+    'ctypes.c_void_p' holding its address, as 'T *' is 'QObject **'.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is text, bytes, a list or a dict, which Python has no object
+      in place for: 'value' gives a copy.
     """
-    raise NotImplementedError(
-        "'QtPrivate.ResultIteratorBase.value' has no cute function yet. "
-        "Qt's 'QtPrivate::ResultIteratorBase::value': a template: a pattern "
-        "and no single function.")
+    from . import QObject
+    place = self._findPlace(cls)
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      return ctypes.c_void_p.from_address(place)
+    if cls in self.__number_places__:
+      return self.__number_places__[cls].from_address(place)
+    if cls in (str, bytes, list, dict):
+      infoSpec = """Python has no '%s' in place: 'value(%s)' gives a
+      copy."""
+      info = infoSpec % (cls.__name__, cls.__name__)
+      raise TypeError(' '.join(info.split()))
+    return cls._cuteInside(place, self)
+
+  def value(self, cls: type) -> Any:
+    """
+    Gives a copy of the result the iterator is at, as Qt's template
+    'const T &QtPrivate::ResultIteratorBase::value<T>() const':
+    'value<QUrl>()' is 'value(QUrl)'. Written by hand: a copy by way of a
+    QVariant of T's QMetaType ('QMetaType.fromType'), as 'QVariant.value'
+    gives it; for a QObject class the object.
+    """
+    from . import QMetaType, QObject, QVariant
+    place = self._findPlace(cls)
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      return QObject._cuteAt(ctypes.c_void_p.from_address(place).value)
+    metaType = QMetaType.fromType(cls)
+    box = QVariant._cuteOwning(Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', metaType.id(), place))
+    return box.value(cls)

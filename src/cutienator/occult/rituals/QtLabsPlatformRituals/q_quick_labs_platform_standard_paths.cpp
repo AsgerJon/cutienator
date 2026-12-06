@@ -10,12 +10,12 @@
 //  object is a second one: 'qobject_cast' between it and Qt's own does not
 //  match. Kept as it is when the generator runs again.
 #include <QtLabsPlatform/qtlabsplatformexports.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_DEPRECATED_SINCE(6, 4)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLabsPlatform/QtLabsPlatform>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformstandardpaths_p.h>
+#include <QtLabsPlatform/private/qquicklabsplatformstandardpaths_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>

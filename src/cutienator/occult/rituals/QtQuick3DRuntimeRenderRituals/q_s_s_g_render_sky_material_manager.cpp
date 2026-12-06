@@ -8,8 +8,8 @@
 //  The class is exported, has no virtual function and no Q_OBJECT, so it
 //  has no Cute class.
 //  Not written: renderEnvironmentCube (takes a std::shared_ptr).
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderskymaterialmanager_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderskymaterialmanager_p.h>
 
 //  QSSGRenderSkyMaterialManager::QSSGRenderSkyMaterialManager(const QSSGRenderContextInterface &inContext)
 extern "C" Q_DECL_EXPORT
@@ -138,10 +138,10 @@ void ritual_ZN28QSSGRenderSkyMaterialManager19clearPrefilterCacheEv(
 //  in the place of an address and a count.
 
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderimagetexture_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderimagetexture_p.h>
 #include <QtCore/qsize.h>
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member const QSSGRenderContextInterface &

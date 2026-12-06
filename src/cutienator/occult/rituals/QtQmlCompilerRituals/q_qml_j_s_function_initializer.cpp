@@ -1,19 +1,19 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsfunctioninitializer_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlCompiler/QtQmlCompiler>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsfunctioninitializer_p.h>
+#include <QtQmlCompiler/private/qqmljsfunctioninitializer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtQml/private/qv4compileddata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscompilepass_p.h>
+#include <QtQml/private/qqmlirbuilder_p.h>
+#include <QtQmlCompiler/private/qqmljscompilepass_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlJSFunctionInitializer::QQmlJSFunctionInitializer(const

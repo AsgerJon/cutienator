@@ -9,10 +9,10 @@
 //  heading of that day: written by dev_tooling.RitualGenerator, with its
 //  probe compiled as the summon compiles the file, which its probe of every
 //  part at once refused. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpenGL/QtOpenGL>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtOpenGL/6.12.0/QtOpenGL/private/qopenglpaintengine_p.h>
+#include <QtOpenGL/private/qopenglpaintengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qbrush.h>
 #include <QtCore/qrect.h>
@@ -1022,7 +1022,7 @@ bool ritual_take_QOpenGL2PaintEngineExPrivate(
 //  in the place of an address and a count.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qopenglextensions_p.h>
+#include <QtGui/private/qopenglextensions_p.h>
 #include <QtGui/qregion.h>
 #include <QtGui/qimage.h>
 #include <QtOpenGL/qopenglbuffer.h>
@@ -1595,7 +1595,7 @@ void ritual_set_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled(
 //  of the classes its probe refused): the rituals the cute class
 //  calls that this file did not have yet.
 
-#include <QtOpenGL/6.12.0/QtOpenGL/private/qopengl2pexvertexarray_p.h>
+#include <QtOpenGL/private/qopengl2pexvertexarray_p.h>
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.

@@ -3,24 +3,24 @@
 //  6.12.0. Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if QT_CONFIG(printdialog)
 #if QT_CONFIG(printdialog)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if QT_CONFIG(printdialog)
 #include <QtPrintSupport/qpagesetupdialog.h>
 #endif
 #include <QtPrintSupport/QtPrintSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qpagesetupdialog_p.h>
+#include <QtPrintSupport/private/qpagesetupdialog_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformbackingstore.h>
+#include <QtGui/qpa/qplatformbackingstore.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidget_p.h>
+#include <QtWidgets/private/qwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <cstring>

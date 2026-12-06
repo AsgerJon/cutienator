@@ -4,27 +4,27 @@
 //  stands under defined(Q_OS_LINUX), which Qt does not write there; its
 //  rituals no longer stand under defined(Q_OS_LINUX), as the code taken from
 //  Qt they call no longer does. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickWidgets/qquickwidget.h>
 #include <QtQuickWidgets/QtQuickWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickWidgets/6.12.0/QtQuickWidgets/private/qquickwidget_p.h>
+#include <QtQuickWidgets/private/qquickwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtGui/qsurfaceformat.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformbackingstore.h>
+#include <QtGui/qpa/qplatformbackingstore.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidget_p.h>
+#include <QtWidgets/private/qwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtCore/qsize.h>
@@ -1063,7 +1063,7 @@ int ritual_own_ZN19QQuickWidgetPrivate16textureListFlagsEv(
 #include <QtCore/qurl.h>
 #include <QtCore/qelapsedtimer.h>
 #include <QtGui/qregion.h>
-#include <QtGui/6.12.0/QtGui/private/qbackingstorerhisupport_p.h>
+#include <QtGui/private/qbackingstorerhisupport_p.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>

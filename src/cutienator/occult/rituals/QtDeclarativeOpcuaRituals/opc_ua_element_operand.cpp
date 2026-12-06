@@ -8,9 +8,9 @@
 //  which are not virtual and are defined outside the header; the
 //  signal 'dataChanged'.
 #include <QtOpcUa/qopcuaglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(Q_OS_QNX) && !defined(Q_OS_WASM)
-#include <QtDeclarativeOpcua/6.12.0/QtDeclarativeOpcua/private/opcuaelementoperand_p.h>
+#include <QtDeclarativeOpcua/private/opcuaelementoperand_p.h>
 #include <QtCore/qvariant.h>
 
 //  const QMetaObject *OpcUaElementOperand::metaObject() const

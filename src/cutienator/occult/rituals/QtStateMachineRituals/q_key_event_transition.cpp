@@ -3,7 +3,7 @@
 //  generator runs again. Not written: the 'bindable...' functions,
 //  which give a template, a 'QBindable'.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(qeventtransition)
 #include <QtStateMachine/qkeyeventtransition.h>
 #include <QtCore/qstring.h>

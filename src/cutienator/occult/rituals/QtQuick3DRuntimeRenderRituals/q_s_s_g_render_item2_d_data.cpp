@@ -1,12 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderdata_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderitem2d_p.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderdata_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderitem2d_p.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderdata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick3DRuntimeRender/private/qssgrenderdata_p.h>
@@ -294,7 +294,7 @@ void ritual_ZN20QSSGRenderItem2DData16updateItem2DDataER12QSSGDataViewIP16QSSGRe
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h>
+#include <QtQuick/private/qsgcontext_p.h>
 
 //  reads the data member QSSGGlobalRenderNodeDataPtr
 //      QSSGRenderItem2DData::m_gnd

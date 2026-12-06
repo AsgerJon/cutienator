@@ -4,7 +4,10 @@ Qt3DCore::QAbstractAspect binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qabstractaspect.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qabstractaspect.h, Qt 6.12.0. Changes made here are lost, save
+#  '_letGoOfBackendNodeMapper', '_shareBackendNodeMapper',
+#  'registerBackendType', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +20,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
 else:
@@ -43,11 +46,12 @@ class QAbstractAspect(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractAspect that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr',
-  'dependencies', 'rootEntityId', 'unregisterBackendType', 'executeCommand',
-  'onRegistered', 'onUnregistered', 'onEngineStartup', 'onEngineShutdown',
-  'jobsDone', 'frameDone', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Python can call so far, 14 names in all: 'metaObject', 'tr',
+  'dependencies', 'rootEntityId', 'registerBackendType',
+  'unregisterBackendType', 'executeCommand', 'onRegistered',
+  'onUnregistered', 'onEngineStartup', 'onEngineShutdown', 'jobsDone',
+  'frameDone', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +65,6 @@ class QAbstractAspect(QObject):
   - Qt's 'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
     Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', which
     has no cute class yet.
-  - Qt's 'void Qt3DCore::QAbstractAspect::registerBackendType(const
-    QMetaObject &obj, const QBackendNodeMapperPtr &functor)': names
-    'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.
   - Qt's 'std::vector<QAspectJobPtr>
     Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)': gives a type
     Python has no way to take yet.
@@ -91,9 +92,16 @@ class QAbstractAspect(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DCore::QAbstractAspect that has no cute function
-    yet, 'jobsToExecute', 'registerBackendType', 'scheduleSingleShotJob',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    yet, 'jobsToExecute', 'scheduleSingleShotJob', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
+  - 'registerBackendType' is written by hand, Qt's function and its
+    template choosing a type at the call: the type is an argument after
+    the mapper, as 'registerBackendType<Qt3DCore::QTransform>(functor)' is
+    'registerBackendType(functor, Qt3DCore.QTransform)', and the template
+    calls the function with 'QMetaObject.staticMetaObject(cls)', as Qt's.
+    The mapper, Qt's 'QBackendNodeMapperPtr', is one Python made, of a
+    class of the program: a hand ritual makes the QSharedPointer of it,
+    and Python holds the mapper for as long as Qt holds that pointer.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -561,23 +569,186 @@ class QAbstractAspect(QObject):
         "Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)': gives a "
         "type Python has no way to take yet.")
 
+  @overload(WAIT['Qt3DCore.QBackendNodeMapper'], type)
+  @overload(NoneType, type)
+  def registerBackendType(
+      self,
+      functor: Optional[Qt3DCore.QBackendNodeMapper],
+      cls: type,
+  ) -> None:
+    """
+    Has the aspect make its backend nodes for the nodes of a class by a
+    mapper, as Qt's template 'void
+    Qt3DCore::QAbstractAspect::registerBackendType<Frontend>(const
+    QBackendNodeMapperPtr &functor)': 'registerBackendType<
+    Qt3DCore::QTransform>(functor)' is 'registerBackendType(functor,
+    Qt3DCore.QTransform)'. Written by hand, in Python, as Qt's:
+    'registerBackendType(Frontend::staticMetaObject, functor)' is
+    'registerBackendType(QMetaObject.staticMetaObject(cls), functor)';
+    see the one taking the meta-object.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#registerBackendType
+
+    Parameters
+    ----------
+
+    functor : Optional[Qt3DCore.QBackendNodeMapper]
+      The mapper, as for the one taking the meta-object.
+
+    cls : type
+      The class of the nodes, the 'Frontend' of Qt: a class Qt has a
+      meta-object of, as Qt3DCore.QTransform, or a class of a program
+      built on one.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no meta-object of 'cls', which the C++ compiler refuses
+      ('QMetaObject.staticMetaObject' says why), or as the one taking the
+      meta-object raises.
+    """
+    from ..QtCore import QMetaObject
+    #  registerBackendType(Frontend::staticMetaObject, functor);
+    self.registerBackendType(QMetaObject.staticMetaObject(cls), functor)
+
+  @overload(QMetaObject, WAIT['Qt3DCore.QBackendNodeMapper'])
+  @overload(QMetaObject, NoneType)
+  def registerBackendType(
+      self,
+      obj: QMetaObject,
+      functor: Optional[Qt3DCore.QBackendNodeMapper],
+  ) -> None:
+    """
+    Has the aspect make its backend nodes for the nodes of a meta-object
+    by a mapper, Qt's 'void
+    Qt3DCore::QAbstractAspect::registerBackendType(const QMetaObject &obj,
+    const QBackendNodeMapperPtr &functor)'. Written by hand: Qt takes the
+    mapper as a QSharedPointer, which a hand ritual makes of it.
+
+    Qt keeps the mapper under the address of the meta-object, so 'obj' is
+    one Qt has, as 'QMetaObject.staticMetaObject' gives, and calls the
+    'create', 'get' and 'destroy' the mapper's class writes for each node
+    whose meta-object is 'obj' or built on it. Python holds the mapper for
+    as long as Qt holds it: until the class is registered anew or
+    unregistered, or the aspect is removed. Then Python lets go of it.
+    Python never removes the C++ mapper, as with any QBackendNodeMapper,
+    so one mapper may serve several aspects.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#registerBackendType
+
+    Parameters
+    ----------
+
+    obj : QMetaObject
+      The meta-object of the class of the nodes.
+
+    functor : Optional[Qt3DCore.QBackendNodeMapper]
+      The mapper: an object Python made of a class of the program built on
+      Qt3DCore.QBackendNodeMapper. None is a pointer to no mapper, which
+      Qt passes over as if the class had none.
+
+    Raises
+    ------
+
+    TypeError
+      The mapper is not one Python made: it is Qt's, and Qt removes it
+      itself. Or its class leaves 'create', 'get' or 'destroy' unwritten
+      ('MissingImplementation'), which the C++ compiler refuses.
+    """
+    held = QAbstractAspect._shareBackendNodeMapper(functor)
+    try:
+      #  void Qt3DCore::QAbstractAspect::registerBackendType(const
+      #      QMetaObject &obj, const QBackendNodeMapperPtr &functor)
+      self.uglySide.call(
+          'ritual_ZN8Qt3DCore15QAbstractAspect19registerBackendTypeERK11QMe'
+          'taObjectRK14QSharedPointerINS_18QBackendNodeMapperEE',
+          self._valueOf(obj, 'QMetaObject'), held)
+    finally:
+      #  Qt holds its own copy now, or none where the call raised.
+      Rituals.callFrom(
+          'Qt3DCore', 'ritual_cute_drop_backend_node_mapper', held)
+
   @staticmethod
-  def registerBackendType(*__, **_) -> Never:
+  def _shareBackendNodeMapper(functor: Optional[Any]) -> int:
     """
-    - Qt's 'void Qt3DCore::QAbstractAspect::registerBackendType(const
-      QMetaObject &obj, const QBackendNodeMapperPtr &functor)': names
-      'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.
-    - Qt's 'Qt3DCore::QAbstractAspect::registerBackendType': a template: a
-      pattern and no single function.
+    Gives the address of a new QBackendNodeMapperPtr made of a mapper, for
+    'registerBackendType', which removes it once Qt has its own copy.
+    Written by hand, on the hand ritual
+    'ritual_cute_share_backend_node_mapper'.
+
+    Python holds the cute mapper, on QAbstractAspect, for as long as one
+    copy of such a pointer lives: Qt calls the functions its class writes
+    until then. When the last copy goes, the pointer's deleter calls
+    '_letGoOfBackendNodeMapper', which lets go of it. Each pointer made of
+    one mapper is counted.
+
+    Raises
+    ------
+
+    TypeError
+      The mapper is not one Python made, of a class of the program: a
+      second pointer to one Qt holds by its own would remove it twice.
+      Or its class leaves an abstract method unwritten
+      ('MissingImplementation').
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspect.registerBackendType' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DCore::QAbstractAspect::registerBackendType(const QMetaObject "
-        "&obj, const QBackendNodeMapperPtr &functor)': names "
-        "'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet. "
-        "Qt's 'Qt3DCore::QAbstractAspect::registerBackendType': a template: "
-        "a pattern and no single function.")
+    import ctypes
+    if functor is None:
+      return Rituals.callFrom(
+          'Qt3DCore', 'ritual_cute_share_backend_node_mapper', None, None)
+    if not functor.uglySide.isOurs():
+      infoSpec = """Qt's 'Qt3DCore::QAbstractAspect::registerBackendType'
+      is given here only a mapper Python made, of a class of the program
+      built on Qt3DCore.QBackendNodeMapper: '%s' was made by Qt, which
+      removes it itself."""
+      info = infoSpec % type(functor).__name__
+      raise TypeError(' '.join(info.split()))
+    #  Qt's three abstract methods of QBackendNodeMapper: the C++ compiler
+    #  makes no mapper of a class that leaves one unwritten.
+    from worktoy.waitaminute.meta import MissingImplementation
+    written = functor._findWritten()[0]
+    unwritten = [name for name in ('create', 'get', 'destroy') if not any(
+        CuteMixin._wroteItself(one, name) for one in written)]
+    if unwritten:
+      raise MissingImplementation(type(functor), *unwritten)
+    held = vars(QAbstractAspect).get('__backend_node_mappers__', None)
+    if held is None:
+      held = dict()
+      shape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      letGo = shape(QAbstractAspect._letGoOfBackendNodeMapper)
+      #  C++ keeps the address of the function alone, so it is held here
+      #  as long as the program runs.
+      type.__setattr__(
+          QAbstractAspect, '__backend_node_mapper_let_go__', letGo)
+      type.__setattr__(QAbstractAspect, '__backend_node_mappers__', held)
+    letGo = vars(QAbstractAspect)['__backend_node_mapper_let_go__']
+    address = CuteMixin._addressOf(functor)
+    shared = Rituals.callFrom(
+        'Qt3DCore', 'ritual_cute_share_backend_node_mapper', address,
+        ctypes.cast(letGo, ctypes.c_void_p).value)
+    entry = held.setdefault(address, [functor, 0])
+    entry[1] += 1
+    return shared
+
+  @staticmethod
+  def _letGoOfBackendNodeMapper(address: Optional[int]) -> None:
+    """Called by the deleter of a QBackendNodeMapperPtr that
+    '_shareBackendNodeMapper' made, when its last copy goes: counts the
+    pointer off, and lets go of the cute mapper when it was the last made
+    of it. What is raised here is raised where Python was, by
+    'Rituals.keepException'. Written by hand."""
+    try:
+      held = vars(QAbstractAspect).get('__backend_node_mappers__', None)
+      entry = None if held is None else held.get(address, None)
+      if entry is None:
+        return
+      entry[1] -= 1
+      if entry[1] < 1:
+        del held[address]
+    except BaseException as exception:
+      Rituals.keepException(exception)
 
   @staticmethod
   def scheduleSingleShotJob(*__, **_) -> Never:

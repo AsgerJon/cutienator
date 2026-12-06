@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost. Edited by
+//  hand on 2026-12-06, at the end of the file:
+//  ritual_cute_byte_array_remove_if, for QByteArray.removeIf_helper.
 #include <QtCore/qset.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qbytearrayview.h>
@@ -2812,4 +2814,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMultiMap_QString_QByteArray(
     QMultiMap<QString, QByteArray> *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-06, for QByteArray.removeIf_helper: runs Qt's
+//  template 'qsizetype QByteArray::removeIf_helper<Predicate>(Predicate
+//  pred)' with a predicate that asks 'call' about each byte, a function
+//  of C that Python made of a function of Python. 'call' answers 1 to
+//  have the byte removed, 0 to have it kept, and anything else when the
+//  function of Python raised: it is then asked no more. Qt's template
+//  runs on a copy of the array, which shares its bytes with the array
+//  until the first of them goes, and the array takes the copy only when
+//  all went well. So a function of Python that raises, or that changes
+//  the very array it is asked about, leaves no array half done and no
+//  memory read that is gone. Gives how many bytes were removed.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_byte_array_remove_if(
+    QByteArray *self,
+    int (*call)(char)) {
+  QByteArray work(*self);
+  bool failed = false;
+  const qsizetype removed = work.removeIf_helper(
+      [call, &failed](char element) {
+        if (failed)
+          return false;
+        const int answer = call(element);
+        failed = answer != 0 && answer != 1;
+        return answer == 1;
+      });
+  if (failed || removed == 0)
+    return 0;
+  self->swap(work);
+  return removed;
 }

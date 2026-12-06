@@ -9,12 +9,12 @@
 //  second one: 'qobject_cast' between it and Qt's own does not match. Kept
 //  as it is when the generator runs again.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/QtDBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/6.12.0/QtDBus/private/qdbuspendingcall_p.h>
+#include <QtDBus/private/qdbuspendingcall_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtDBus/qdbusmessage.h>

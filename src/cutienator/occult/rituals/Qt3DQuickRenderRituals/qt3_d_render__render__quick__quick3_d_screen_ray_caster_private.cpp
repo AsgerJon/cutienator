@@ -4,9 +4,9 @@
 //  again.
 //  The header of Quick3DScreenRayCaster is included as well: 'q_func'
 //  casts to it, and the private header only declares it.
-#include <Qt3DQuickRender/6.12.0/Qt3DQuickRender/private/qt3dquickrender_global_p.h>
-#include <Qt3DQuickRender/6.12.0/Qt3DQuickRender/private/quick3dscreenraycaster_p.h>
-#include <Qt3DQuickRender/6.12.0/Qt3DQuickRender/private/quick3dscreenraycaster_p_p.h>
+#include <Qt3DQuickRender/private/qt3dquickrender_global_p.h>
+#include <Qt3DQuickRender/private/quick3dscreenraycaster_p.h>
+#include <Qt3DQuickRender/private/quick3dscreenraycaster_p_p.h>
 #include <cstring>
 
 //  A Qt3DRender::Render::Quick::Quick3DScreenRayCasterPrivate that Python can take functions over in. Every Qt3DRender::Render::Quick::Quick3DScreenRayCasterPrivate

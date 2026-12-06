@@ -2,13 +2,13 @@
 //  QtGui/6.12.0/QtGui/qpa/qplatformdrag.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdrag.h>
+#include <QtGui/qpa/qplatformdrag.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QPlatformDropQtResponse::QPlatformDropQtResponse(bool accepted,

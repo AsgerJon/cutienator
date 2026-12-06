@@ -2,22 +2,22 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qtabbar_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(tabbar)
 #if QT_CONFIG(tabbar)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/qtabbar.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qtabbar_p.h>
+#include <QtWidgets/private/qtabbar_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformbackingstore.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidget_p.h>
+#include <QtGui/qpa/qplatformbackingstore.h>
+#include <QtWidgets/private/qwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <cstring>

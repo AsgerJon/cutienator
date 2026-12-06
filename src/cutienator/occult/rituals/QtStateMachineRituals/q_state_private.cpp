@@ -5,10 +5,10 @@
 //  Not written: 'historyStates', which gives a
 //  'QList<QHistoryState *>', a list QtStateMachine has no rituals for.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qstate.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstate_p.h>
+#include <QtStateMachine/private/qstate_p.h>
 #include <QtCore/qlist.h>
 
 //  QStatePrivate::QStatePrivate()

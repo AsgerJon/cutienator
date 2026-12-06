@@ -2,10 +2,10 @@
 //  QtNfc/6.12.0/QtNfc/private/qndefaccessfsm_p.h, Qt 6.12.0. Edited by hand
 //  on 2026-11-25: completed by hand: getCommand and getMessage (virtual,
 //  called through the object). Kept as it is when the generator runs again.
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/QtNfc>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNfc/6.12.0/QtNfc/private/qndefaccessfsm_p.h>
+#include <QtNfc/private/qndefaccessfsm_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtNfc/qndefmessage.h>

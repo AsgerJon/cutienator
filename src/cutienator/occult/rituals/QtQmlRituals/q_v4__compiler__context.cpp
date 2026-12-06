@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4compilercontext_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4compilercontext_p.h>
+#include <QtQml/private/qv4compilercontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/private/qqmljssourcelocation_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/private/qv4codegen_p.h>
@@ -292,9 +292,9 @@ bool ritual_ZNK3QV48Compiler7Context11isCaseBlockEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmljsast_p.h>
+#include <QtQml/private/qqmljsast_p.h>
 #include <QtCore/qbytearray.h>
-#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtQml/private/qv4compileddata_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member Context * QV4::Compiler::Context::parent

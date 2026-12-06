@@ -11,7 +11,7 @@
 //  destructor, which the class declares not: 'Release' deletes it.
 #include <QtCore/qglobal.h>
 #if defined(Q_OS_WIN)
-#include <QtAxServer/6.12.0/QtAxServer/private/qaxsignalvec_p.h>
+#include <QtAxServer/private/qaxsignalvec_p.h>
 #include <cstring>
 
 //  A QAxSignalVec that Python can take functions over in. Every

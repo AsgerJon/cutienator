@@ -5,7 +5,8 @@ QRemoteObjectNode binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectnode.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'acquire', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QtRemoteObjects
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject, QTimerEvent, QUrl
   from ..QtCore import QVariant
@@ -108,9 +109,14 @@ class QRemoteObjectNode(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QRemoteObjectNode that has no cute function yet,
-    'acquire', 'registerExternalSchema', 'remoteObjectAdded',
-    'remoteObjectRemoved', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'registerExternalSchema', 'remoteObjectAdded', 'remoteObjectRemoved',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
+  - Qt's template choosing a type at the call, 'acquire', is written by
+    hand, in Python: the type is an argument, after the name, as
+    'acquire<QRemoteObjectRegistry>()' is 'acquire(QRemoteObjectRegistry)'
+    and 'acquire<MyReplica>(name)' is 'acquire(name, MyReplica)'. As Qt's,
+    it makes an object of the class from the node and the name.
   """
 
   #  The enums Qt writes inside QRemoteObjectNode, each a class in here as in
@@ -986,16 +992,72 @@ class QRemoteObjectNode(QObject):
     from . import QRemoteObjectNodePrivate
     return QRemoteObjectNodePrivate._cuteAt(address)
 
-  @staticmethod
-  def acquire(*__, **_) -> Never:
+  @overload(type)
+  def acquire(self, cls: type) -> Any:
     """
-    Qt's 'QRemoteObjectNode::acquire': a template: a pattern and no single
-    function.
+    Gives a new replica of a class, with the name left out, as Qt's
+    template 'ObjectType *QRemoteObjectNode::acquire<ObjectType>(const
+    QString &name)' fills it in: 'acquire<QRemoteObjectRegistry>()' is
+    'acquire(QRemoteObjectRegistry)'. Written by hand; see the one taking
+    the name.
+
+    Qt's own words: https://doc.qt.io/qt-6/qremoteobjectnode.html#acquire
     """
-    raise NotImplementedError(
-        "'QRemoteObjectNode.acquire' has no cute function yet. Qt's "
-        "'QRemoteObjectNode::acquire': a template: a pattern and no single "
-        "function.")
+    return self.acquire('', cls)
+
+  @overload(str, type)
+  def acquire(self, name: str, cls: type) -> Any:
+    """
+    Gives a new replica of a class for the source of a name, as Qt's
+    template 'ObjectType *QRemoteObjectNode::acquire<ObjectType>(const
+    QString &name)': 'acquire<MyReplica>(name)' is 'acquire(name,
+    MyReplica)'. Written by hand, in Python, as Qt's: 'new
+    ObjectType(this, name)' is 'cls(self, name)', so the class makes the
+    replica from the node and the name, as QRemoteObjectRegistry and
+    QRemoteObjectDynamicReplica do, and as a class of a program does that
+    writes such an '__init__'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qremoteobjectnode.html#acquire
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the source. '' is the name the class has for itself, as
+      in Qt.
+
+    cls : type
+      The class of the replica: one built on QRemoteObjectReplica.
+
+    Returns
+    -------
+
+    Any
+      The new replica, an object of 'cls', its C++ object made already:
+      the node knows of it as this returns, as in C++. The program holds
+      it, as C++ does: Qt removes it when the program lets go of it.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no class built on QRemoteObjectReplica, which Qt asks for.
+
+    DispatchException
+      'cls' cannot be made from a node and a name, which the C++ compiler
+      refuses.
+    """
+    from . import QRemoteObjectReplica
+    if not issubclass(cls, QRemoteObjectReplica):
+      infoSpec = """Qt's 'QRemoteObjectNode::acquire' takes a class built
+      on QRemoteObjectReplica, as QRemoteObjectRegistry, not '%s'."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    #  'return new ObjectType(this, name);'
+    made = cls(self, name)
+    #  Python makes a C++ object at its first use: here, so that the node
+    #  knows of the replica as this returns, as in C++.
+    made.uglySide.getAddress()
+    return made
 
   @staticmethod
   def registerExternalSchema(*__, **_) -> Never:

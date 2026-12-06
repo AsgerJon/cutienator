@@ -6,9 +6,9 @@
 //  'operator*' gives. Not written: the destructor, which calls
 //  'PropVariantClear' of Windows, a library outside Qt.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qwindows_scopedpropvariant_p.h>
+#include <QtMultimedia/private/qwindows_scopedpropvariant_p.h>
 
 //  QtMultimediaPrivate::ScopedPropVariant::ScopedPropVariant()
 extern "C" Q_DECL_EXPORT

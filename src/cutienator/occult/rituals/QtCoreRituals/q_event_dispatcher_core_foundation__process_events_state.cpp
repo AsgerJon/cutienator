@@ -4,9 +4,9 @@
 //  again.
 //  Not written: 'operator='.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtCore/6.12.0/QtCore/private/qeventdispatcher_cf_p.h>
+#include <QtCore/private/qeventdispatcher_cf_p.h>
 
 //  QEventDispatcherCoreFoundation::ProcessEventsState::ProcessEventsState(QE
 //      ventLoop::ProcessEventsFlags f)

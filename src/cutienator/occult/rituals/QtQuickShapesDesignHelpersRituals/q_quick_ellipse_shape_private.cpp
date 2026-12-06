@@ -2,11 +2,11 @@
 //  esignHelpers/6.12.0/QtQuickShapesDesignHelpers/private/qquickellipseshape
 //  _p_p.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuickShapesDesignHelpers/6.12.0/QtQuickShapesDesignHelpers/private/qquickshapesdesignhelpersglobal_p.h>
+#include <QtQuickShapesDesignHelpers/private/qquickshapesdesignhelpersglobal_p.h>
 #include <QtQuickShapesDesignHelpers/QtQuickShapesDesignHelpers>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickShapesDesignHelpers/6.12.0/QtQuickShapesDesignHelpers/private/qquickellipseshape_p.h>
-#include <QtQuickShapesDesignHelpers/6.12.0/QtQuickShapesDesignHelpers/private/qquickellipseshape_p_p.h>
+#include <QtQuickShapesDesignHelpers/private/qquickellipseshape_p.h>
+#include <QtQuickShapesDesignHelpers/private/qquickellipseshape_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 #include <cstring>

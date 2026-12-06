@@ -9,11 +9,11 @@
 //  Qt's kit but without the development headers of the Wayland server
 //  library lacks.
 #include <QtGui/qtguiglobal.h>
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
+#include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #if __has_include(<wayland-server-core.h>)
 #include <QtWaylandCompositor/QtWaylandCompositor>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qwlclientbuffer_p.h>
+#include <QtWaylandCompositor/private/qwlclientbuffer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #include <QtGui/qimage.h>

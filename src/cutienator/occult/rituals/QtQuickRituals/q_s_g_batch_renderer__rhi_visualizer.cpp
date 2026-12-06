@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsgrhivisualizer_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgrhivisualizer_p.h>
+#include <QtQuick/private/qsgrhivisualizer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -581,7 +581,7 @@ void ritual_own_ZN16QSGBatchRenderer13RhiVisualizer16releaseResourcesEv(
 //  in the place of an address and a count.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtGui/rhi/qshader.h>
 #include <QtCore/qrandom.h>
 
 //  reads the data member QShader QSGBatchRenderer::RhiVisualizer::m_vs

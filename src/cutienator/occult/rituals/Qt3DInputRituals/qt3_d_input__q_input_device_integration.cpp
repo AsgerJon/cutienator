@@ -2,10 +2,10 @@
 //  Qt3DInput/6.12.0/Qt3DInput/private/qinputdeviceintegration_p.h, Qt
 //  6.12.0. Edited by hand on 2026-11-25: added by hand, instances of
 //  templates of the class: 3. Kept as it is when the generator runs again.
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
+#include <Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qinputdeviceintegration_p.h>
+#include <Qt3DInput/private/qinputdeviceintegration_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qobjectdefs.h>

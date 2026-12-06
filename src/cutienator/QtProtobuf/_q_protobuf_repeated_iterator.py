@@ -5,7 +5,8 @@ QProtobufRepeatedIterator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtProtobuf/qprotobufrepeatediterator.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'fromHash', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -33,10 +34,11 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufRepeatedIterator that has a ritual and that
-  Python can call so far, 6 names in all: 'swap', 'isValid', 'hasNext',
-  'next', 'addNext', 'push'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QProtobufRepeatedIterator that Python
-  can read are attributes, 1 in all: 'm_impl'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'swap', 'isValid', 'hasNext',
+  'next', 'addNext', 'push', 'fromHash'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QProtobufRepeatedIterator
+  that Python can read are attributes, 1 in all: 'm_impl'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +57,8 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 17 functions Qt declares: 5 a template; 2 forbidden.
+  6 of the 17 functions Qt declares: 4 a template; 2 forbidden. 1 more
+  template, 'fromHash', has a ritual written by hand.
 
   What to expect
   --------------
@@ -67,10 +70,16 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QProtobufRepeatedIterator.
+  - Python never removes the C++ QProtobufRepeatedIterator, save the one
+    'fromHash' gave, which Python owns.
   - Each name of Qt's QProtobufRepeatedIterator that has no cute function
-    yet, 'MakeImpl', 'fromHash', 'fromList', holds a function that raises
+    yet, 'MakeImpl', 'fromList', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's template taking its types from an argument, 'fromHash', is written
+    by hand: the types are those of the cute QHash given, as
+    'fromHash(QHash[int, str]({1: "one"}))'. A QHash of types Qt's template
+    refuses, and anything that is no QHash, is refused with 'TypeError' and
+    never reaches C++.
   """
 
   #  The enums Qt writes inside QProtobufRepeatedIterator, each a class in
@@ -292,15 +301,96 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
         "and no single function.")
 
   @staticmethod
-  def fromHash(*__, **_) -> Never:
+  def fromHash(hash: object) -> QProtobufRepeatedIterator:
     """
-    Qt's 'QProtobufRepeatedIterator::fromHash': a template: a pattern and no
-    single function.
+    Gives an iterator over a QHash, by which Qt's serializers read and fill
+    a map of protobuf, as Qt's template 'QProtobufRepeatedIterator
+    QProtobufRepeatedIterator::fromHash<K, V>(QHash<K, V> &hash)'. Written
+    by hand, on a ritual written by hand: the types of the keys and of the
+    values are those of the specialization given, as C++ takes them from
+    the argument, 'QHash[int, str]' being 'QHash<int, QString>'.
+
+    'next' gives each pair in turn, as a QProtobufMessage with the
+    properties 'key' and 'value'; 'addNext' gives an empty one to fill, and
+    'push' puts it into the QHash. It is one message for all of them, which
+    Qt keeps inside the iterator: the cute one holds the iterator, so the
+    iterator lives for as long as the message is held.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufrepeatediterator.html#fromHash
+
+    Parameters
+    ----------
+
+    hash : QHash
+      A cute QHash of a specialization Qt's template takes: its keys of a
+      type protobuf has keys of maps of, its values of a type of protobuf.
+      Of these cutienator has 'QHash[int, int]', 'QHash[int, str]' and
+      'QHash[int, QByteArray]', the int being protobuf's 'sint32'. Qt reads
+      and changes the QHash itself, which stays Python's own, and the
+      iterator holds it for as long as it lives.
+
+    Returns
+    -------
+
+    QProtobufRepeatedIterator
+      A new iterator, which Python owns: other than one made by
+      'QProtobufRepeatedIterator()', its C++ object is removed, with its
+      message, once the program holds neither of the two any more.
+
+    Raises
+    ------
+
+    TypeError
+      'hash' is no QHash, as a dict or a QMap, or it is one of another
+      specialization: Qt's template refuses its types while C++ compiles,
+      or the ritual has no instance of the template for them.
     """
-    raise NotImplementedError(
-        "'QProtobufRepeatedIterator.fromHash' has no cute function yet. "
-        "Qt's 'QProtobufRepeatedIterator::fromHash': a template: a pattern "
-        "and no single function.")
+    from ..cute import CuteMap
+    from ..QtCore import QHash
+    spelled = "'%s'" % type(hash).__name__
+    if isinstance(hash, QHash):
+      specialization = type(hash)._getSpecialization()
+      names = (CuteMap._cppOf(specialization.__key_name__),
+               CuteMap._cppOf(specialization.__value_name__))
+      spelled = "'QHash<%s, %s>'" % names
+      #  The number of the QMetaType of each side, by the name C++ has
+      #  for it; 0 for a name Qt's meta-types do not know.
+      keyType, valueType = (Rituals.callFrom(
+          'QtCore', 'ritual_cute_type_id', name.encode()) for name in names)
+      #  QProtobufRepeatedIterator QProtobufRepeatedIterator::fromHash<K,
+      #      V>(QHash<K, V> &hash)
+      address = Rituals.callFrom(
+          'QtProtobuf', 'ritual_cute_repeated_iterator_from_hash',
+          CuteMixin._valueOf(hash), keyType, valueType)
+      if address is not None:
+        #  A new cute object in any case: the C++ object is new, so a
+        #  cute object found at its address stood for one gone before.
+        found = QProtobufRepeatedIterator._cuteAnew(address)
+        #  The ritual made it for Python alone, so Python removes it, and
+        #  with it the message it keeps; and Qt walks the QHash itself,
+        #  which therefore lives as long as the iterator.
+        found.uglySide.setDeleteRitual(
+            'ritual_ZN25QProtobufRepeatedIteratorD1Ev')
+        found.__walked_hash__ = hash
+        #  The one message of the iterator, which 'next' and 'addNext'
+        #  both give, and which goes when the iterator is removed. Asked
+        #  for by 'addNext', which on a new iterator changes nothing; the
+        #  cute message and the cute iterator hold each other, so neither
+        #  is left standing in front of nothing: 'fromHash(hash).next()'
+        #  keeps the iterator. Made anew, as the iterator is.
+        from . import QProtobufMessage
+        #  QProtobufMessage *QProtobufRepeatedIterator::addNext()
+        message = QProtobufMessage._cuteAnew(found.uglySide.call(
+            'ritual_ZN25QProtobufRepeatedIterator7addNextEv'))
+        message.__held_inside__ = found
+        found.__kept_message__ = message
+        return found
+    infoSpec = """Qt's 'QProtobufRepeatedIterator::fromHash' takes a
+    QHash whose keys and values are of types of protobuf, of which
+    cutienator has 'QHash[int, int]', 'QHash[int, str]' and 'QHash[int,
+    QByteArray]'; not %s."""
+    raise TypeError(' '.join((infoSpec % spelled).split()))
 
   @staticmethod
   def fromList(*__, **_) -> Never:

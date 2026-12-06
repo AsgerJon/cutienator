@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSSGRhiTexture::~QSSGRhiTexture()
@@ -18,7 +18,7 @@ void ritual_ZN14QSSGRhiTextureD1Ev(QSSGRhiTexture *self) {
 //  in the place of an address and a count.
 
 #include <QtCore/qbytearray.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
 
 //  QSSGRhiTexture::QSSGRhiTexture()
 extern "C" Q_DECL_EXPORT

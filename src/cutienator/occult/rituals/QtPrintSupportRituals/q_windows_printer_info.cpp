@@ -3,9 +3,9 @@
 //  6.12.0, as the Qt of Windows installs it. Kept as it is when the
 //  generator runs again.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if defined(Q_OS_WIN) && !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qwindowsprintdevice_p.h>
+#include <QtPrintSupport/private/qwindowsprintdevice_p.h>
 
 //  bool QWindowsPrinterInfo::operator==(const QWindowsPrinterInfo &other)
 //      const

@@ -2,12 +2,12 @@
 //  sitor/6.12.0/QtWaylandCompositor/private/qwaylandquickshellsurfaceitem_p.
 //  h, Qt 6.12.0. Changes made here are lost.
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
+#include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #if QT_CONFIG(wayland_compositor_quick)
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
+#include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #include <QtWaylandCompositor/QtWaylandCompositor>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qwaylandquickshellsurfaceitem_p.h>
+#include <QtWaylandCompositor/private/qwaylandquickshellsurfaceitem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 

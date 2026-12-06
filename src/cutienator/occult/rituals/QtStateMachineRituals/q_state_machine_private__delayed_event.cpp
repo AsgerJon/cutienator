@@ -5,10 +5,10 @@
 //  Qt's library offers nothing of this class by name: only what its
 //  header writes out is called.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qstatemachine.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachine_p.h>
+#include <QtStateMachine/private/qstatemachine_p.h>
 
 //  QStateMachinePrivate::DelayedEvent::DelayedEvent(QEvent *e, int tid)
 extern "C" Q_DECL_EXPORT

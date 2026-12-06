@@ -4,7 +4,7 @@
 //  <QtOpcUa/qtopcua-config.h> before the #if, as it defines
 //  QT_CONFIG(gds); the long #if line split in two.
 //  Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpcUa/qopcuaglobal.h>
 #include <QtOpcUa/qtopcua-config.h>
 #if QT_CONFIG(gds) && QT_CONFIG(openssl) \

@@ -13,12 +13,12 @@
 //  qbluetoothsocket_bluezdbus.cpp, with bluez_data_p.h included for
 //  sockaddr_rc and sockaddr_l2.
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if QT_CONFIG(bluez)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothsocket_bluezdbus_p.h>
+#include <QtBluetooth/private/qbluetoothsocket_bluezdbus_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/qbluetoothaddress.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -376,7 +376,7 @@ void ritual_set_32QBluetoothSocketPrivateBluezDBus11localSocket(
 //  constructors of a class whose abstract methods Python now writes.
 
 #if QT_CONFIG(bluez)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/bluez_data_p.h>
+#include <QtBluetooth/private/bluez_data_p.h>
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.

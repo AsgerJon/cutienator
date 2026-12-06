@@ -4,11 +4,11 @@
 //  'QQmlScriptBlob', so its header is included. The compiler refused the
 //  file for the incomplete type. Kept as it is when the generator runs
 //  again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qqmlscriptblob_p.h>
+#include <QtQml/private/qqmlscriptblob_p.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltypedata_p.h>
+#include <QtQml/private/qqmltypedata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlTypeData::ScriptReference::~ScriptReference()
@@ -23,7 +23,7 @@ void ritual_ZN12QQmlTypeData15ScriptReferenceD1Ev(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
-#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtQml/private/qv4compileddata_p.h>
 #include <QtCore/qlist.h>
 
 //  QQmlTypeData::ScriptReference::ScriptReference()

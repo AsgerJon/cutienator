@@ -3,18 +3,18 @@
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickabstractbutton_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickabstractbutton_p_p.h>
+#include <QtQuickTemplates2/private/qquickabstractbutton_p.h>
+#include <QtQuickTemplates2/private/qquickabstractbutton_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qeventpoint.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtGui/qpalette.h>
@@ -1169,7 +1169,7 @@ void ritual_own_ZN27QQuickAbstractButtonPrivate13itemDestroyedEP10QQuickItem(
 //  in the place of an address and a count.
 
 #include <QtGui/qkeysequence.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickicon_p.h>
+#include <QtQuickTemplates2/private/qquickicon_p.h>
 
 //  QQuickAbstractButtonPrivate::QQuickAbstractButtonPrivate()
 extern "C" Q_DECL_EXPORT
@@ -1636,7 +1636,7 @@ void ritual_set_27QQuickAbstractButtonPrivate5group(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickaction_p.h>
+#include <QtQuickTemplates2/private/qquickaction_p.h>
 
 //  reads the data member QPointer<QQuickAction>
 //      QQuickAbstractButtonPrivate::action

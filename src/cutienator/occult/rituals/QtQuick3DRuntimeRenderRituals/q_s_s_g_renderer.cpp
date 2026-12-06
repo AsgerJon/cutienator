@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderer_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderer_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 
@@ -371,7 +371,7 @@ void ritual_set_12QSSGRenderer13m_scissorRect(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QSet<QSSGRenderGraphObject *>
@@ -396,7 +396,7 @@ void ritual_set_12QSSGRenderer20m_materialClearDirty(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h>
+#include <QtQuick/private/qsgcontext_p.h>
 
 //  reads the data member QPointer<QSGRenderContext>
 //      QSSGRenderer::m_qsgRenderContext

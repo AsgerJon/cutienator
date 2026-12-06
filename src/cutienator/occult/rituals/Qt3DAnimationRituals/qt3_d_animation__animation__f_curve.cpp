@@ -6,11 +6,11 @@
 //  '#if defined(Q_OS_LINUX)' Qt's source does not have, so macOS and
 //  Windows now have it too, and with it the copied findCubicRoots that
 //  every ritual of this file needs.
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
+#include <Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/fcurve_p.h>
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/keyframe_p.h>
+#include <Qt3DAnimation/private/fcurve_p.h>
+#include <Qt3DAnimation/private/keyframe_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qjsonobject.h>
 #include <Qt3DAnimation/qchannelcomponent.h>
@@ -642,7 +642,7 @@ float *ritual_ZN13Qt3DAnimation9Animation6FCurve9localTimeEi(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/functionrangefinder_p.h>
+#include <Qt3DAnimation/private/functionrangefinder_p.h>
 #include <QtCore/qlist.h>
 
 //  Qt3DAnimation::Animation::FCurve::FCurve(const

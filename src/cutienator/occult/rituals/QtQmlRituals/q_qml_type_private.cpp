@@ -2,15 +2,15 @@
 //  QtQml/6.12.0/QtQml/private/qqmltype_p_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 9. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p_p.h>
+#include <QtQml/private/qqmltype_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
+#include <QtQml/private/qqmltype_p.h>
+#include <QtQml/private/qqmlpropertycache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -39,7 +39,7 @@
 #include <QtQml/private/qqmlmetatypedata_p.h>
 #include <QtQml/private/qqmlpropertycache_p.h>
 #include <QtQml/private/qqmltypedata_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qqmltypeloader_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -777,7 +777,7 @@ QString *ritual_ZN15QQmlTypePrivate7enumKeyILNS_5Enums7ScopingE1EEE7QStringRK14Q
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qhashedstring_p.h>
+#include <QtQml/private/qhashedstring_p.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qtyperevision.h>
 

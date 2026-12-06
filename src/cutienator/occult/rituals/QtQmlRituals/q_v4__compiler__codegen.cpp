@@ -1,17 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4codegen_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4codegen_p.h>
+#include <QtQml/private/qv4codegen_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/private/qqmljsdiagnosticmessage_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qdatetime.h>
@@ -2805,7 +2805,7 @@ void ritual_set_3QV48Compiler7Codegen10_interface(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQml/6.12.0/QtQml/private/qqmljsast_p.h>
+#include <QtQml/private/qqmljsast_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QSet<QQmlJS::AST::Node *>

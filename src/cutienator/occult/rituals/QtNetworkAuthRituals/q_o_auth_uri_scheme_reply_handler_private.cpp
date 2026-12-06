@@ -7,13 +7,13 @@
 //  stands under it. The feature is private to the part, its line is in
 //  the private config header, which comes first.
 #include <QtNetworkAuth/qoauthglobal.h>
-#include <QtNetworkAuth/6.12.0/QtNetworkAuth/private/qtnetworkauth-config_p.h>
+#include <QtNetworkAuth/private/qtnetworkauth-config_p.h>
 #if QT_CONFIG(urischeme_replyhandler)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtNetworkAuth/qoauthurischemereplyhandler.h>
 #include <QtNetworkAuth/QtNetworkAuth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetworkAuth/6.12.0/QtNetworkAuth/private/qoauthurischemereplyhandler_p.h>
+#include <QtNetworkAuth/private/qoauthurischemereplyhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include "qabstractoauthreplyhandler_p.h" // for lcReplyHandler()

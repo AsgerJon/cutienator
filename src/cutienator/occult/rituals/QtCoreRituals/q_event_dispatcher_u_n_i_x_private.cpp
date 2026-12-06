@@ -2,13 +2,13 @@
 //  QtCore/6.12.0/QtCore/private/qeventdispatcher_unix_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qeventdispatcher_unix_p.h>
+#include <QtCore/private/qeventdispatcher_unix_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 
@@ -78,7 +78,7 @@ void ritual_ZN27QEventDispatcherUNIXPrivate24setSocketNotifierPendingEP15QSocket
 
 #if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
 #include <QtCore/qsocketnotifier.h>
-#include <QtCore/6.12.0/QtCore/private/qtimerinfo_unix_p.h>
+#include <QtCore/private/qtimerinfo_unix_p.h>
 #include <QtCore/qatomic.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>

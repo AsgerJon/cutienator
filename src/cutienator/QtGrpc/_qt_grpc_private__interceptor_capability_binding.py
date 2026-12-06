@@ -4,7 +4,10 @@ QtGrpcPrivate::InterceptorCapabilityBinding binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpcinterceptor.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qgrpcinterceptor.h, Qt 6.12.0. Changes made here are lost, save
+#  'extractFrom', '_getInterceptorClasses', '_getInterceptorCall',
+#  '_findCppInterceptor', '_callInterceptor', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -36,9 +39,10 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtGrpcPrivate::InterceptorCapabilityBinding yet. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QtGrpcPrivate::InterceptorCapabilityBinding that Python can read are
+  Every function of Qt's QtGrpcPrivate::InterceptorCapabilityBinding that has
+  a ritual and that Python can call so far, 1 name in all: 'extractFrom'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QtGrpcPrivate::InterceptorCapabilityBinding that Python can read are
   attributes, 2 in all: 'capability', 'interface'; see the section
   'NAMESPACE'.
 
@@ -56,7 +60,8 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 a template.
+  None of the 4 functions Qt declares: its 1 template, 'extractFrom', has
+  rituals written by hand.
 
   What to expect
   --------------
@@ -71,9 +76,12 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   - A function giving a QtGrpcPrivate::InterceptorCapabilityBinding back
     gives a copy the ritual made for Python, in a new cute
     QtGrpcPrivate::InterceptorCapabilityBinding.
-  - Each name of Qt's QtGrpcPrivate::InterceptorCapabilityBinding that has no
-    cute function yet, 'extractFrom', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's template taking its type from an argument, 'extractFrom', is
+    written by hand: the type is that of the interceptor given, an object of
+    a class of the program built on one or several of Qt's eight interceptor
+    classes, as 'extractFrom(interceptor)', and what comes back is a tuple
+    of bindings, one for each of those classes. Anything else is refused
+    with 'TypeError' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,13 +261,229 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def extractFrom(*__, **_) -> Never:
+  def extractFrom(interceptor: object) -> tuple:
     """
-    Qt's 'QtGrpcPrivate::InterceptorCapabilityBinding::extractFrom': a
-    template: a pattern and no single function.
+    Gives the interfaces found in an interceptor, each bound to its
+    capability, as Qt's template 'auto
+    QtGrpcPrivate::InterceptorCapabilityBinding::extractFrom<T>(T
+    *interceptor)': one binding for each of Qt's eight interceptor classes
+    that the class of the interceptor is built on, in the order Qt has
+    them. Written by hand: the type is that of the object given, as C++
+    takes it from the argument, and the 'std::array' Qt gives, whose
+    length C++ fixes while it compiles, is a tuple of that length.
+
+    The 'interface' of each binding is the address Qt calls the function
+    of that class through: that part of a C++ object standing for the
+    interceptor, made at the first asking; see '_findCppInterceptor'. It
+    is good for as long as the interceptor lives.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtgrpcprivate-interceptorcapabilitybinding.html
+
+    Parameters
+    ----------
+
+    interceptor : object
+      An object of a class of the program built on one or several of
+      QGrpcStartInterceptor, QGrpcInitialMetadataInterceptor,
+      QGrpcMessageReceivedInterceptor, QGrpcWriteMessageInterceptor,
+      QGrpcWritesDoneInterceptor, QGrpcTrailingMetadataInterceptor,
+      QGrpcFinishedInterceptor and QGrpcCancelInterceptor.
+
+    Returns
+    -------
+
+    tuple
+      The bindings, each a new cute InterceptorCapabilityBinding that
+      Python owns.
+
+    Raises
+    ------
+
+    TypeError
+      'interceptor' is of a class built on none of the eight, as None is,
+      or of one of the eight themselves.
+
+    NotImplementedError
+      Its class is built on an interceptor class whose function cannot be
+      handed to Python yet; see '_findCppInterceptor'.
     """
-    raise NotImplementedError(
-        "'QtGrpcPrivate.InterceptorCapabilityBinding.extractFrom' has no "
-        "cute function yet. Qt's "
-        "'QtGrpcPrivate::InterceptorCapabilityBinding::extractFrom': a "
-        "template: a pattern and no single function.")
+    address = InterceptorCapabilityBinding._findCppInterceptor(interceptor)
+    classes = InterceptorCapabilityBinding._getInterceptorClasses()
+    found = []
+    for place, cuteClass in enumerate(classes):
+      if isinstance(interceptor, cuteClass):
+        found.append(InterceptorCapabilityBinding._cuteOwning(
+            Rituals.callFrom(
+                'QtGrpc', 'ritual_cute_interceptor_binding', address,
+                place)))
+    return (*found,)
+
+  @staticmethod
+  def _getInterceptorClasses() -> tuple:
+    """Gives the cute classes of Qt's eight interceptor classes, in the
+    order Qt has them in 'QtGrpcPrivate::InterceptorTypes', which is the
+    order of the bits of 'QtGrpc.InterceptorCapability' too. Written by
+    hand, for 'extractFrom'."""
+    from . import QGrpcCancelInterceptor, QGrpcFinishedInterceptor
+    from . import QGrpcInitialMetadataInterceptor
+    from . import QGrpcMessageReceivedInterceptor, QGrpcStartInterceptor
+    from . import QGrpcTrailingMetadataInterceptor
+    from . import QGrpcWriteMessageInterceptor, QGrpcWritesDoneInterceptor
+    return (
+        QGrpcStartInterceptor, QGrpcInitialMetadataInterceptor,
+        QGrpcMessageReceivedInterceptor, QGrpcWriteMessageInterceptor,
+        QGrpcWritesDoneInterceptor, QGrpcTrailingMetadataInterceptor,
+        QGrpcFinishedInterceptor, QGrpcCancelInterceptor,
+    )
+
+  @staticmethod
+  def _getInterceptorCall() -> object:
+    """Gives the function of C that every C++ object standing for an
+    interceptor of Python calls; see '_callInterceptor'. Made once and
+    held on the class, with the table of those objects, as C++ keeps only
+    its address. Written by hand, for '_findCppInterceptor'."""
+    import ctypes
+    import weakref
+    cls = InterceptorCapabilityBinding
+    held = vars(cls).get('__interceptor_call__', None)
+    if held is None:
+      shape = ctypes.CFUNCTYPE(
+          ctypes.c_int, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p,
+          ctypes.c_void_p, ctypes.c_void_p)
+      held = shape(cls._callInterceptor)
+      type.__setattr__(cls, '__interceptor_call__', held)
+      #  Each interceptor of Python by the address of its C++ object,
+      #  held weakly: the interceptor is the program's own.
+      type.__setattr__(
+          cls, '__cpp_interceptors__', weakref.WeakValueDictionary())
+    return held
+
+  @staticmethod
+  def _findCppInterceptor(interceptor: object) -> int:
+    """Gives the address of the C++ object standing for an interceptor of
+    Python, making it at the first asking. Written by hand, for
+    'extractFrom' and for 'QGrpcInterceptorChain.addHelper'.
+
+    Why there is such an object
+    ---------------------------
+
+    Qt calls an interceptor through the address of each interceptor class
+    its C++ object is built on. A class of Python built on several cute
+    interceptor classes has no C++ object with such parts, a cute object
+    standing in front of one C++ object of one class of Qt. So the ritual
+    'ritual_cute_interceptor_make' makes one of a Cute++ class built on
+    all eight, 'CuteQGrpcInterceptor', whose functions call
+    '_callInterceptor'. It is made once for an interceptor, kept beside it
+    ('__cpp_interceptor__'), and removed when the interceptor goes. The
+    'uglySide' of the interceptor is not asked for: it would be of one of
+    the eight classes alone, and the rituals the eight class files name
+    for it, a constructor and a take ritual each, are in no ritual file
+    yet.
+
+    Raises
+    ------
+
+    TypeError
+      'interceptor' is of a class built on none of Qt's eight interceptor
+      classes, which Qt's templates refuse while C++ compiles.
+
+    NotImplementedError
+      Its class is built on an interceptor class whose function cannot be
+      handed to Python yet, as its '__virtual_left_out__' says: Qt would
+      call a function Python cannot be given the arguments of.
+    """
+    import ctypes
+    import weakref
+    classes = InterceptorCapabilityBinding._getInterceptorClasses()
+    built = [one for one in classes if isinstance(interceptor, one)]
+    if not built or type(interceptor) in classes:
+      infoSpec = """Qt takes as an interceptor an object of a class built
+      on at least one of %s; not a '%s'."""
+      names = ', '.join(one.__name__ for one in classes)
+      info = infoSpec % (names, type(interceptor).__name__)
+      raise TypeError(' '.join(info.split()))
+    for cuteClass in built:
+      if vars(cuteClass).get('__virtual_functions__', None):
+        continue
+      leftOut = vars(cuteClass).get('__virtual_left_out__', None) or {}
+      declared = '; '.join(
+          one for several in leftOut.values() for one in several)
+      infoSpec = """'%s' is built on %s, whose function Qt calls itself:
+      %s. cutienator cannot hand that one to Python yet, so Qt could not
+      call what '%s' wrote."""
+      info = infoSpec % (
+          type(interceptor).__name__, cuteClass.__name__, declared,
+          type(interceptor).__name__)
+      raise NotImplementedError(' '.join(info.split()))
+    call = InterceptorCapabilityBinding._getInterceptorCall()
+    table = vars(InterceptorCapabilityBinding)['__cpp_interceptors__']
+    address = vars(interceptor).get('__cpp_interceptor__', None)
+    #  The address a copy of an interceptor brought along is that of the
+    #  C++ object of the one it was copied from, and not its own.
+    if address is not None and table.get(address, None) is interceptor:
+      return address
+    address = Rituals.callFrom(
+        'QtGrpc', 'ritual_cute_interceptor_make',
+        ctypes.cast(call, ctypes.c_void_p).value)
+    table[address] = interceptor
+    interceptor.__cpp_interceptor__ = address
+    #  Removed when the interceptor goes, and not as the program ends, as
+    #  a C++ object Python owns is; see 'Ugly.setDeleteRitual'. A chain
+    #  holding the interceptor keeps it from going; see
+    #  'QGrpcInterceptorChain.addHelper'.
+    dropping = weakref.finalize(
+        interceptor, Rituals.callFrom, 'QtGrpc',
+        'ritual_cute_interceptor_drop', address)
+    dropping.atexit = False
+    return address
+
+  @staticmethod
+  def _callInterceptor(
+      address: int,
+      place: int,
+      first: int,
+      second: int,
+      third: int,
+  ) -> int:
+    """Called by Qt, through the C++ object standing for an interceptor of
+    Python, for the one function of the interceptor class at 'place'
+    among Qt's eight: finds the interceptor by the address of that object,
+    turns the addresses Qt handed over into what the cute function of that
+    name takes, by the '__virtual_functions__' of the cute class, calls
+    the function the program wrote, and gives back the number of the
+    Continuation for 'onStart', which alone gives one. Written by hand.
+
+    What it raises never vanishes: it is kept by 'Rituals.keepException'
+    and raised where Python was. 'onStart' then tells Qt to drop the
+    call, and it does so too while an exception is kept, when no function
+    of Python is run: a call does not go on past an interceptor that
+    failed. An interceptor Python has let go of gives 'RuntimeError' that
+    way."""
+    #  The number of 'QGrpcStartInterceptor.Continuation.Drop'.
+    drop = 1
+    if Rituals.hasKeptException():
+      return drop
+    try:
+      classes = InterceptorCapabilityBinding._getInterceptorClasses()
+      table = vars(classes[place])['__virtual_functions__']
+      (name, variants), = table.items()
+      (_, gives, takes), = variants
+      held = vars(InterceptorCapabilityBinding)['__cpp_interceptors__']
+      interceptor = held.get(address, None)
+      if interceptor is None:
+        infoSpec = """Qt called '%s' of an interceptor that Python has
+        let go of."""
+        raise RuntimeError(' '.join((infoSpec % name).split()))
+      handed = (first, second, third)[:len(takes)]
+      turned = [
+          CuteMixin._cuteOfHanded(how, where, one)
+          for (_, how, where), one in zip(takes, handed)
+      ]
+      given = getattr(interceptor, name)(*turned)
+      given = CuteMixin._writeReferences(name, gives, takes, handed, given)
+      back = CuteMixin._handBack(name, gives, given)
+    except BaseException as exception:
+      Rituals.keepException(exception)
+      return drop
+    return 0 if back is None else back

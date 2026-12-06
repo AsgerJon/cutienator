@@ -2,10 +2,10 @@
 //  QtQuickWidgets/6.12.0/QtQuickWidgets/private/qquickwidget_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickWidgets/QtQuickWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickWidgets/6.12.0/QtQuickWidgets/private/qquickwidget_p.h>
+#include <QtQuickWidgets/private/qquickwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  const QMetaObject *QQuickWidgetOffscreenWindow::metaObject() const

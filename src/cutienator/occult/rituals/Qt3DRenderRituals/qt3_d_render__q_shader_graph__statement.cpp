@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/qshadergraph_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qshadergraph_p.h>
+#include <Qt3DRender/private/qshadergraph_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/quuid.h>
 #include <QtCore/qstring.h>
@@ -38,7 +38,7 @@ void ritual_ZN10Qt3DRender12QShaderGraph9StatementD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qshadernode_p.h>
+#include <Qt3DRender/private/qshadernode_p.h>
 #include <QtCore/qlist.h>
 
 //  Qt3DRender::QShaderGraph::Statement::Statement()

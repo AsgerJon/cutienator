@@ -4,7 +4,12 @@ QJSEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qjsengine.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qjsengine.h, Qt 6.12.0. Changes made here are lost, save
+#  '_castFrom', '_findSource', '_findTargetType', '_refuseWide',
+#  '_takeFrom', 'coerceValue', 'fromManagedValue', 'fromPrimitiveValue',
+#  'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
+#  'toScriptValue', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +25,7 @@ from ..QtCore import QObject
 from . import QJSValue, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional, Tuple
 
   from ..QtCore import QDate, QDateTime, QMetaObject, QMetaType, QVariant
   from . import QJSEnginePrivate, QJSManagedValue, QJSPrimitiveValue
@@ -99,11 +104,19 @@ class QJSEngine(QObject):
   - Qt tells when it has removed the C++ QJSEngine. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QJSEngine that has no cute function yet, 'coerceValue',
-    'createManaged', 'fromManagedValue', 'fromPrimitiveValue',
-    'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
-    'toScriptValue', holds a function that raises 'NotImplementedError', and
+  - Each name of Qt's QJSEngine that has no cute function yet,
+    'createManaged', holds a function that raises 'NotImplementedError', and
     its docstring says why.
+  - Qt's templates choosing a type at the call, 'fromManagedValue',
+    'fromPrimitiveValue', 'fromScriptValue', 'fromVariant', are written by
+    hand: the type is an argument, as 'fromScriptValue<QColor>(v)' is
+    'fromScriptValue(v, QColor)'.
+  - Qt's templates taking the type from the argument, 'toManagedValue',
+    'toPrimitiveValue', 'toScriptValue', are written by hand: the type is
+    that of the value given, as C++ takes it, so 'toScriptValue(5)' is
+    'toScriptValue<int>(5)'. 'coerceValue' takes the type it gives as an
+    argument besides: 'coerceValue<QDate, QString>(d)' is
+    'coerceValue(d, str)'.
   """
 
   #  The enums Qt writes inside QJSEngine, each a class in here as in C++,
@@ -462,6 +475,10 @@ class QJSEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSEngine'
+
+  #  The number of Qt's meta-type 'QObject *', in which the readers have
+  #  Qt write a QObject (by hand, 2026-12-06).
+  __qobject_star__ = 39
   #  The signals Qt declares in QJSEngine, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = ('uiLanguageChanged',)
@@ -1384,16 +1401,146 @@ class QJSEngine(QObject):
     from . import QJSEnginePrivate
     return QJSEnginePrivate._cuteAt(address)
 
-  @staticmethod
-  def coerceValue(*__, **_) -> Never:
+  @overload(object, type)
+  def coerceValue(self, from_: Any, cls: type) -> Any:
     """
-    Qt's 'QJSEngine::coerceValue': a template: a pattern and no single
-    function.
+    Gives a value as a value of another class, the way QML coerces it, as
+    Qt's template 'To QJSEngine::coerceValue<From, To>(const From &from)':
+    'From' is the type of the value given, as C++ takes it from the
+    argument, and 'To' is an argument, so 'coerceValue<QDate,
+    QString>(d)' is 'coerceValue(d, str)'. Written by hand, in Qt's
+    order: a value of a class of C++ that is of 'cls' already, as a copy
+    (a tuple is a list here, and a bytearray is bytes); to and from a
+    QJSValue, a QJSManagedValue and a QJSPrimitiveValue by
+    'toScriptValue', 'fromScriptValue' and their like; from a QVariant by
+    'fromVariant' and to one by 'QVariant.fromValue'; the text of a
+    QObject for str; a QDateTime, QDate or QTime to one another, to str
+    and to float, as JavaScript has dates; an int to float, and a float
+    to int as JavaScript makes one ('toInteger'); then 'convertString'
+    for text, else 'convertMetaType', then Qt's 'QMetaType.convert'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#coerceValue
+
+    Parameters
+    ----------
+
+    from_ : Any
+      The value. See 'toScriptValue' for the type it is taken as.
+
+    cls : type
+      The class of the value wanted: a class of Qt, or bool, int, float,
+      str, bytes, list or dict.
+
+    Returns
+    -------
+
+    Any
+      The value of 'cls'; see 'fromScriptValue' for what comes back.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QMetaType of the type of the value or of 'cls', or no way
+      gives a value of the class (C++ gives an empty one). So for a
+      QVariant of a value Qt cannot copy, which C++ does not compile.
+
+    OverflowError
+      As 'toScriptValue'.
     """
-    raise NotImplementedError(
-        "'QJSEngine.coerceValue' has no cute function yet. Qt's "
-        "'QJSEngine::coerceValue': a template: a pattern and no single "
-        "function.")
+    from ..QtCore import QDate, QDateTime, QMetaType, QTime, QTimeZone
+    from ..QtCore import QVariant
+    from . import QJSManagedValue, QJSPrimitiveValue
+    #  'std::is_base_of_v<To, From>': classes of C++ alone, so no number
+    #  and no QObject, which C++ holds by its address. A tuple is taken
+    #  as a list is, and a bytearray as bytes are. A specialization, as
+    #  QStringList, has no constructor taking one of itself: Qt copies it
+    #  by its QMetaType.
+    own = {str: str, bytes: (bytes, bytearray), list: (list, tuple),
+           dict: dict}
+    if cls in (str, bytes, list, dict):
+      if isinstance(from_, own[cls]):
+        return cls(from_)
+    elif isinstance(getattr(cls, '__qt_class__', None), str) and (
+        isinstance(from_, cls) and not isinstance(from_, QObject)):
+      rituals = ('__list_rituals__', '__map_rituals__', '__set_rituals__')
+      if any(getattr(cls, name, None) for name in rituals):
+        return QVariant.fromValue(from_).value(cls)
+      return cls(from_)
+    if cls is QJSValue:
+      return self.toScriptValue(from_)
+    if isinstance(from_, QJSValue):
+      return self.fromScriptValue(from_, cls)
+    if cls is QJSManagedValue:
+      return self.toManagedValue(from_)
+    if isinstance(from_, QJSManagedValue):
+      return self.fromManagedValue(from_, cls)
+    if cls is QJSPrimitiveValue:
+      return self.toPrimitiveValue(from_)
+    if isinstance(from_, QJSPrimitiveValue):
+      return self.fromPrimitiveValue(from_, cls)
+    if isinstance(from_, QVariant):
+      return self.fromVariant(from_, cls)
+    if cls is QVariant:
+      QJSEngine._refuseWide(from_)
+      box = QVariant.fromValue(from_)
+      if not box.isValid():
+        infoSpec = """Qt cannot copy a '%s', so no QVariant holds one; C++
+        does not compile it either."""
+        info = infoSpec % type(from_).__name__
+        raise TypeError(' '.join(info.split()))
+      return box
+    if cls is str and isinstance(from_, QObject):
+      return self.convertQObjectToString(from_)
+    #  A date or a time, as the QDateTime Qt makes its text and its
+    #  number of.
+    stamp = None
+    if isinstance(from_, QDateTime):
+      stamp = from_.toLocalTime()
+      if cls is QDate:
+        return QJSEngine.convertDateTimeToDate(stamp)
+      if cls is QTime:
+        return stamp.time()
+    elif isinstance(from_, QDate):
+      stamp = from_.startOfDay(QTimeZone(QTimeZone.Initialization.UTC))
+      if cls is QDateTime:
+        return stamp
+      if cls is QTime:
+        return stamp.toLocalTime().time()
+    elif isinstance(from_, QTime):
+      day = QDate(1971, 4, 1) if from_.isValid() else QDate()
+      if cls is QDate:
+        return day
+      stamp = QDateTime(
+          day, from_, QTimeZone(QTimeZone.Initialization.LocalTime))
+      if cls is QDateTime:
+        return stamp
+    if stamp is not None and cls is str:
+      return self.convertDateTimeToString(stamp)
+    if stamp is not None and cls is float:
+      return self.convertDateTimeToNumber(stamp)
+    source, place, held = QJSEngine._findSource(from_)
+    if cls is float and source.name() == 'int':
+      return float(from_)
+    if cls is int and source.name() == 'double':
+      return QJSPrimitiveValue(from_).toInteger()
+    target = QJSEngine._findTargetType(cls)
+    made = target.create()
+    try:
+      if source.name() == 'QString':
+        text = QVariant.fromValue(from_).toString()
+        done = QJSEngine.convertString(text, target, made)
+      else:
+        done = self.convertMetaType(source, place, target, made)
+      if not done:
+        done = QMetaType.convert(source, place, target, made)
+      if not done:
+        infoSpec = """QML cannot make a '%s' of the '%s' given."""
+        info = infoSpec % (cls.__name__, source.name())
+        raise TypeError(' '.join(info.split()))
+      return QJSEngine._takeFrom(target, made, cls)
+    finally:
+      target.destroy(made)
 
   @staticmethod
   def createManaged(*__, **_) -> Never:
@@ -1406,79 +1553,360 @@ class QJSEngine(QObject):
         "'QJSManagedValue QJSEngine::createManaged(QMetaType type, const "
         "void *ptr)': gives a type Python has no way to take yet.")
 
-  @staticmethod
-  def fromManagedValue(*__, **_) -> Never:
+  def fromManagedValue(self, value: QJSManagedValue, cls: type) -> Any:
     """
-    Qt's 'QJSEngine::fromManagedValue': a template: a pattern and no single
-    function.
+    Gives a JavaScript value as a value of a class, as Qt's template 'T
+    QJSEngine::fromManagedValue<T>(const QJSManagedValue &)':
+    'fromManagedValue<QColor>(v)' is 'fromManagedValue(v, QColor)'.
+    Written by hand: as Qt's 'qjsvalue_cast', by 'convertManaged' into a
+    new value of the class, else by QVariant. See 'fromScriptValue' for
+    what comes back.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#fromManagedValue
     """
-    raise NotImplementedError(
-        "'QJSEngine.fromManagedValue' has no cute function yet. Qt's "
-        "'QJSEngine::fromManagedValue': a template: a pattern and no single "
-        "function.")
+    return self._castFrom(QJSEngine.convertManaged, value, cls)
+
+  def fromPrimitiveValue(self, value: QJSPrimitiveValue, cls: type) -> Any:
+    """
+    Gives a primitive JavaScript value as a value of a class, as Qt's
+    template 'T QJSEngine::fromPrimitiveValue<T>(const QJSPrimitiveValue
+    &)': 'fromPrimitiveValue<int>(v)' is 'fromPrimitiveValue(v, int)'.
+    Written by hand, as Qt's: int, bool, float, str and QVariant by
+    'toInteger', 'toBoolean', 'toDouble', 'toString' and 'toVariant'; a
+    QObject class gives None (a primitive value is no object); anything
+    else as 'qjsvalue_cast', by 'convertPrimitive'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsengine.html#fromPrimitiveValue
+    """
+    from ..QtCore import QVariant
+    plain = {int: 'toInteger', bool: 'toBoolean', float: 'toDouble',
+             str: 'toString', QVariant: 'toVariant'}
+    if cls in plain:
+      return getattr(value, plain[cls])()
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      return None
+    return self._castFrom(QJSEngine.convertPrimitive, value, cls)
+
+  def fromScriptValue(self, value: QJSValue, cls: type) -> Any:
+    """
+    Gives a JavaScript value as a value of a class, as Qt's template 'T
+    QJSEngine::fromScriptValue<T>(const QJSValue &)':
+    'fromScriptValue<QColor>(v)' is 'fromScriptValue(v, QColor)'. Written
+    by hand: a template is no single function the generator can call.
+
+    As Qt's 'qjsvalue_cast': Qt's 'convertV2' writes a new value of the
+    class, made by its QMetaType ('QMetaType.fromType'); where it cannot,
+    the QVariant of the value is converted ('QVariant.value(cls)').
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#fromScriptValue
+
+    What comes back
+    ---------------
+
+    - bool, int, float, str, bytes, list, dict for what Python has as
+      its own, as 'QVariant.value' gives them.
+    - A copy, of its cute class, of a value of a class of Qt. Python owns
+      it.
+    - The cute object of a QObject, for a QObject class.
+    - The QVariant of the value, for QVariant.
+
+    Raises
+    ------
+
+    TypeError
+      Neither way gives a value of the class (C++ gives an empty one).
+    """
+    return self._castFrom(QJSEngine.convertV2, value, cls)
+
+  def fromVariant(self, value: QVariant, cls: type) -> Any:
+    """
+    Gives what a QVariant holds as a value of a class, the way QML
+    converts it, as Qt's template 'T QJSEngine::fromVariant<T>(const
+    QVariant &)': 'fromVariant<QColor>(v)' is 'fromVariant(v, QColor)'.
+    Written by hand, in Qt's order: QVariant as it is; what the box holds,
+    where it is of the class; a QJSValue, QJSManagedValue or
+    QJSPrimitiveValue made of it; the text of a QObject for str; a whole
+    number of a double as JavaScript makes one ('toInteger'); a box
+    holding a QJSValue, QJSManagedValue or QJSPrimitiveValue through its
+    reader; then 'convertString' or 'convertVariant', then Qt's
+    'QMetaType.convert'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#fromVariant
+
+    Raises
+    ------
+
+    TypeError
+      No way gives a value of the class (C++ gives an empty one).
+    """
+    from ..cute._signal import POINTER_TO_QOBJECT
+    from ..QtCore import QMetaType, QVariant
+    from . import QJSManagedValue, QJSPrimitiveValue
+    if cls is QVariant:
+      return QVariant(value)
+    source = QMetaType(value.typeId())
+    target = QJSEngine._findTargetType(cls)
+    if source.id() == target.id():
+      return value.value(cls)
+    if cls is QJSValue:
+      return self.create(
+          QMetaType.fromType(QVariant), CuteMixin._valueOf(value))
+    if cls is QJSManagedValue:
+      return QJSManagedValue(value, self)
+    if cls is QJSPrimitiveValue:
+      return self.createPrimitive(
+          QMetaType.fromType(QVariant), CuteMixin._valueOf(value))
+    pointsAtObject = source.flags().value & POINTER_TO_QOBJECT
+    if cls is str and pointsAtObject:
+      return self.convertQObjectToString(value.value(QObject))
+    if cls is float and source.id() == QMetaType.fromType(int).id():
+      return float(value.value(int))
+    if cls is int and source.id() == QMetaType.fromType(float).id():
+      return QJSPrimitiveValue(value.value(float)).toInteger()
+    if isinstance(cls, type) and issubclass(cls, QObject) and (
+        pointsAtObject):
+      return value.value(cls)
+    for reader, held in ((self.fromScriptValue, QJSValue),
+                         (self.fromManagedValue, QJSManagedValue),
+                         (self.fromPrimitiveValue, QJSPrimitiveValue)):
+      if source.id() == QMetaType.fromType(held).id():
+        return reader(value.value(held), cls)
+    place = target.create()
+    try:
+      if source.id() == QMetaType.fromType(str).id():
+        done = QJSEngine.convertString(value.value(str), target, place)
+      else:
+        done = self.convertVariant(value, target, place)
+      if not done:
+        done = QMetaType.convert(
+            source, value.constData(), target, place)
+      if not done:
+        infoSpec = """QML cannot make a '%s' of the '%s' the QVariant
+        holds."""
+        info = infoSpec % (cls.__name__, value.typeName())
+        raise TypeError(' '.join(info.split()))
+      return QJSEngine._takeFrom(target, place, cls)
+    finally:
+      target.destroy(place)
 
   @staticmethod
-  def fromPrimitiveValue(*__, **_) -> Never:
-    """
-    Qt's 'QJSEngine::fromPrimitiveValue': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.fromPrimitiveValue' has no cute function yet. Qt's "
-        "'QJSEngine::fromPrimitiveValue': a template: a pattern and no "
-        "single function.")
+  def _findTargetType(cls: type) -> QMetaType:
+    """Gives the QMetaType Qt writes a value of 'cls' as: that of
+    'QObject *' for a QObject class, as C++ asks for 'T *' there, else
+    'QMetaType.fromType'. Written by hand."""
+    from ..QtCore import QMetaType
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      return QMetaType(QJSEngine.__qobject_star__)
+    return QMetaType.fromType(cls)
 
   @staticmethod
-  def fromScriptValue(*__, **_) -> Never:
-    """
-    Qt's 'QJSEngine::fromScriptValue': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.fromScriptValue' has no cute function yet. Qt's "
-        "'QJSEngine::fromScriptValue': a template: a pattern and no single "
-        "function.")
+  def _takeFrom(target: QMetaType, place: int, cls: type) -> Any:
+    """Gives the value of 'cls' Qt wrote at 'place', a copy by way of a
+    QVariant. Written by hand."""
+    from ..QtCore import QVariant
+    box = QVariant._cuteOwning(Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', target.id(), place))
+    return box.value(cls)
 
   @staticmethod
-  def fromVariant(*__, **_) -> Never:
-    """
-    Qt's 'QJSEngine::fromVariant': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.fromVariant' has no cute function yet. Qt's "
-        "'QJSEngine::fromVariant': a template: a pattern and no single "
-        "function.")
+  def _castFrom(convert: Any, value: Any, cls: type) -> Any:
+    """Gives a JavaScript value as a value of 'cls', as Qt's
+    'qjsvalue_cast': 'convert' writes a new value of the class made by
+    its QMetaType, else the QVariant of the value is converted. Written
+    by hand, for the readers of QJSEngine."""
+    from ..QtCore import QVariant
+    if cls is QVariant:
+      return value.toVariant()
+    target = QJSEngine._findTargetType(cls)
+    place = target.create()
+    try:
+      if convert(value, target, place):
+        return QJSEngine._takeFrom(target, place, cls)
+    finally:
+      target.destroy(place)
+    return value.toVariant().value(cls)
 
   @staticmethod
-  def toManagedValue(*__, **_) -> Never:
-    """
-    Qt's 'QJSEngine::toManagedValue': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.toManagedValue' has no cute function yet. Qt's "
-        "'QJSEngine::toManagedValue': a template: a pattern and no single "
-        "function.")
+  def _refuseWide(value: Any) -> None:
+    """Refuses an int that no 'qlonglong' holds, the value itself or one
+    in a list, a tuple or a dict in it: 'QVariant.fromValue' takes such
+    an int as another number. Written by hand, for 'toScriptValue' and
+    its like.
+
+    Raises
+    ------
+
+    OverflowError
+      There is such an int."""
+    from ..cute import CuteNumber, qint64
+    if isinstance(value, dict):
+      value = [*value.values()]
+    if isinstance(value, (list, tuple)):
+      for each in value:
+        QJSEngine._refuseWide(each)
+    elif isinstance(value, int) and not isinstance(
+        value, (bool, CuteNumber)):
+      qint64(value)
 
   @staticmethod
-  def toPrimitiveValue(*__, **_) -> Never:
-    """
-    Qt's 'QJSEngine::toPrimitiveValue': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJSEngine.toPrimitiveValue' has no cute function yet. Qt's "
-        "'QJSEngine::toPrimitiveValue': a template: a pattern and no single "
-        "function.")
+  def _findSource(value: Any) -> Tuple[QMetaType, int, Any]:
+    """Gives what Qt reads a value by, as C++ takes 'T' from the
+    argument: the QMetaType of its type, the address of the value, and
+    what holds the value until Qt has read it. A value of a class of Qt,
+    a QVariant too, is read where it is, as C++ reads 'const T &': no
+    copy is made, so one Qt cannot copy goes as well. A QObject, and a
+    value Python has as its own, is read in the QVariant
+    'QVariant.fromValue' makes of it. Written by hand, for
+    'toScriptValue' and its like.
 
-  @staticmethod
-  def toScriptValue(*__, **_) -> Never:
+    Raises
+    ------
+
+    TypeError
+      Qt has no QVariant of such a value: its type has no QMetaType.
+
+    OverflowError
+      An int in the value is one that no 'qlonglong' holds."""
+    from ..QtCore import QMetaType, QVariant
+    QJSEngine._refuseWide(value)
+    qtClass = getattr(type(value), '__qt_class__', None)
+    if isinstance(qtClass, str) and not isinstance(value, QObject):
+      target = QMetaType.fromType(type(value))
+      return target, value._addressAs(qtClass), value
+    held = QVariant.fromValue(value)
+    return held.metaType(), held.constData(), held
+
+  def toManagedValue(self, value: Any) -> QJSManagedValue:
     """
-    Qt's 'QJSEngine::toScriptValue': a template: a pattern and no single
-    function.
+    Gives a value as a JavaScript value the engine manages, as Qt's
+    template 'QJSManagedValue QJSEngine::toManagedValue<T>(const T
+    &value)'. Written by hand, as Qt's: 'createManaged' with the QMetaType
+    and the address of the value. See 'toScriptValue' for the type the
+    value is taken as.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#toManagedValue
+
+    Parameters
+    ----------
+
+    value : Any
+      The value.
+
+    Returns
+    -------
+
+    QJSManagedValue
+      A new cute QJSManagedValue around the one Qt gave back. Python never
+      removes it, as it removes no C++ QJSManagedValue.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QMetaType of the type of the value, as of None.
+
+    OverflowError
+      As 'toScriptValue'.
     """
-    raise NotImplementedError(
-        "'QJSEngine.toScriptValue' has no cute function yet. Qt's "
-        "'QJSEngine::toScriptValue': a template: a pattern and no single "
-        "function.")
+    from . import QJSManagedValue
+    target, place, held = QJSEngine._findSource(value)
+    #  QJSManagedValue QJSEngine::createManaged(QMetaType type, const void
+    #      *ptr)
+    address = self.uglySide.call(
+        'ritual_ZN9QJSEngine13createManagedE9QMetaTypePKv',
+        self._valueOf(target), place,
+    )
+    return QJSManagedValue._cuteTaken(address)
+
+  def toPrimitiveValue(self, value: Any) -> QJSPrimitiveValue:
+    """
+    Gives a value as a primitive JavaScript value, as Qt's template
+    'QJSPrimitiveValue QJSEngine::toPrimitiveValue<T>(const T &value)'.
+    Written by hand, as Qt's: a QJSPrimitiveValue made of the value
+    itself where it is taken as 'int', 'bool', 'double' or 'QString';
+    else 'createPrimitive' with the QMetaType and the address of the
+    value. See 'toScriptValue' for the type the value is taken as.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#toPrimitiveValue
+
+    Parameters
+    ----------
+
+    value : Any
+      The value.
+
+    Returns
+    -------
+
+    QJSPrimitiveValue
+      A new cute QJSPrimitiveValue. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QMetaType of the type of the value, as of None.
+
+    OverflowError
+      As 'toScriptValue'.
+    """
+    from . import QJSPrimitiveValue
+    target, place, held = QJSEngine._findSource(value)
+    fitting = ('int', 'bool', 'double', 'QString')
+    #  'held' is the value itself for a value of a class of Qt, as a
+    #  QVariant: only what Python has as its own is one of the four.
+    if held is not value and target.name() in fitting:
+      return QJSPrimitiveValue(held.value())
+    return self.createPrimitive(target, place)
+
+  def toScriptValue(self, value: Any) -> QJSValue:
+    """
+    Gives a value as a JavaScript value, as Qt's template 'QJSValue
+    QJSEngine::toScriptValue<T>(const T &value)'. Written by hand, as
+    Qt's: 'create' with the QMetaType and the address of the value. C++
+    takes 'T' from the argument, and so does Python: it is the type of the
+    value given, so 'toScriptValue(5)' is 'toScriptValue<int>(5)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#toScriptValue
+
+    What the value is taken as
+    --------------------------
+
+    - bool, float, str, bytes: 'bool', 'double', 'QString', 'QByteArray'.
+    - int: 'int', or 'qlonglong' where it does not fit in one, as C++
+      types a literal. One of cutienator's sized numbers, as 'quint8' or
+      'qint64': the type of C++ it stands for.
+    - A value of a class of Qt, as a QColor or a 'QList[int]': its class.
+      Qt reads it where it is, as C++ reads 'const T &'.
+    - A QObject: 'QObject *', the object by its address.
+    - A list or a tuple (of text alone as a 'QStringList') and a dict
+      with text keys: 'QVariantList' and 'QVariantMap'.
+    - A QVariant: 'QVariant', which the engine opens: the JavaScript
+      value is that of what it holds.
+
+    Parameters
+    ----------
+
+    value : Any
+      The value.
+
+    Returns
+    -------
+
+    QJSValue
+      A new cute QJSValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QMetaType of the type of the value, as of None or of a
+      member of an enum.
+
+    OverflowError
+      The value is an int that no 'qlonglong' holds, or holds one in a
+      list or a dict; a 'quint64' is taken as 'qulonglong'.
+    """
+    target, place, held = QJSEngine._findSource(value)
+    return self.create(target, place)

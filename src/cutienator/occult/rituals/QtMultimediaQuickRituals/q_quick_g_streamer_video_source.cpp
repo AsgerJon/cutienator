@@ -3,12 +3,12 @@
 //  6.12.0. Changes made here are lost.
 #include <QtMultimedia/qtmultimediaglobal.h>
 #include <QtMultimediaQuick/qtmultimediaquickglobal.h>
-#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
+#include <QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
 #if QT_CONFIG(gstreamer_qt_api)
-#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
+#include <QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
 #include <QtMultimediaQuick/QtMultimediaQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qquickgstreamervideosource_p.h>
+#include <QtMultimediaQuick/private/qquickgstreamervideosource_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 

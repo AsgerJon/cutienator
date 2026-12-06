@@ -2,13 +2,13 @@
 //  QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkheader_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkheader_p.h>
+#include <QtNetwork/private/qhttpnetworkheader_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qbytearrayview.h>
@@ -209,7 +209,7 @@ void ritual_ZN25QHttpNetworkHeaderPrivateD1Ev(
 
 #if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpheaderparser_p.h>
+#include <QtNetwork/private/qhttpheaderparser_p.h>
 
 //  reads the data member QUrl QHttpNetworkHeaderPrivate::url
 extern "C" Q_DECL_EXPORT

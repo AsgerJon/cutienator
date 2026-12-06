@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrols_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrols_p.h>
+#include <QtLabsStyleKit/private/qqstylekitcontrols_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qobject.h>
 #include <QtCore/qlist.h>
@@ -1905,7 +1905,7 @@ void ritual_set_18QQStyleKitControls6m_data(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrol_p.h>
+#include <QtLabsStyleKit/private/qqstylekitcontrol_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

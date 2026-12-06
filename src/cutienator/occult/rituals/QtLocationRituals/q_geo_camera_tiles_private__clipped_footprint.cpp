@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeocameratiles_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameratiles_p_p.h>
+#include <QtLocation/private/qgeocameratiles_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtPositioning/QtPositioning>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector3d_p.h>
+#include <QtPositioning/private/qdoublevector3d_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 

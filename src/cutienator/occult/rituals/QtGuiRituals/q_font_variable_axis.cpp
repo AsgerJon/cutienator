@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qfontvariableaxis.h, Qt 6.12.0. Changes made here are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/qfontvariableaxis.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qstring.h>

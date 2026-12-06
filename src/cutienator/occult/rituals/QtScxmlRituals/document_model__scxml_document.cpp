@@ -6,10 +6,10 @@
 //  newHistoryState, newTransition build these nodes) left them undefined
 //  when linking. Kept as it is when the generator runs again. Also added by
 //  hand on 2026-11-25, instances of templates of the class: 3.
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlglobals_p.h>
+#include <QtScxml/private/qscxmlglobals_p.h>
 #include <QtScxml/QtScxml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlcompiler_p.h>
+#include <QtScxml/private/qscxmlcompiler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

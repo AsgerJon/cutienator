@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtWebViewQuick
 //  /6.12.0/QtWebViewQuick/private/qquickwebviewloadrequest_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtWebViewQuick/6.12.0/QtWebViewQuick/private/qtwebviewquickglobal_p.h>
+#include <QtWebViewQuick/private/qtwebviewquickglobal_p.h>
 #include <QtWebViewQuick/QtWebViewQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebViewQuick/6.12.0/QtWebViewQuick/private/qquickwebviewloadrequest_p.h>
+#include <QtWebViewQuick/private/qquickwebviewloadrequest_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>

@@ -2,16 +2,16 @@
 //  QtQml/6.12.0/QtQml/private/qqmltypemoduleversion_p.h, Qt 6.12.0. Edited
 //  by hand on 2026-11-25: added by hand, instances of templates of the
 //  class: 2. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltypemoduleversion_p.h>
+#include <QtQml/private/qqmltypemoduleversion_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qtyperevision.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/private/qqmltypemoduleversion_p.h>
-#include <QtQml/6.12.0/QtQml/private/qhashedstring_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4string_p.h>
+#include <QtQml/private/qhashedstring_p.h>
+#include <QtQml/private/qv4string_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from

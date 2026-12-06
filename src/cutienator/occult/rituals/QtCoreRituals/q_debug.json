@@ -133,6 +133,14 @@
       "address", "address", "address"
     ],
     "ritual_get_6QDebug6stream": ["address", "address"],
-    "ritual_set_6QDebug6stream": ["nothing", "address", "address"]
+    "ritual_set_6QDebug6stream": ["nothing", "address", "address"],
+    "ritual_cute_debug_to_string": ["text", "address", "address"],
+    "ritual_cute_debug_to_bytes": ["address", "address", "address"],
+    "ritual_cute_debug_stream_erased": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_debug_put_tuple_like": [
+      "nothing", "address", "chars", "chars", "size_t", "address", "address"
+    ]
   }
 }

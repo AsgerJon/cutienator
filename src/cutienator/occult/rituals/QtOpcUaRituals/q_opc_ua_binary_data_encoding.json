@@ -93,6 +93,70 @@
     "ritual_get_24QOpcUaBinaryDataEncoding8m_offset": ["int", "address"],
     "ritual_set_24QOpcUaBinaryDataEncoding8m_offset": [
       "nothing", "address", "int"
+    ],
+    "ritual_cute_opc_ua_decode_qint8": ["signed char", "address", "address"],
+    "ritual_cute_opc_ua_decode_quint8": [
+      "unsigned char", "address", "address"
+    ],
+    "ritual_cute_opc_ua_decode_qint16": ["short", "address", "address"],
+    "ritual_cute_opc_ua_decode_quint16": [
+      "unsigned short", "address", "address"
+    ],
+    "ritual_cute_opc_ua_decode_quint32": [
+      "unsigned int", "address", "address"
+    ],
+    "ritual_cute_opc_ua_decode_qint64": ["long long", "address", "address"],
+    "ritual_cute_opc_ua_decode_quint64": [
+      "unsigned long long", "address", "address"
+    ],
+    "ritual_cute_opc_ua_decode_float": ["float", "address", "address"],
+    "ritual_cute_opc_ua_decode_status_code": [
+      "unsigned int", "address", "address"
+    ],
+    "ritual_cute_opc_ua_decode_node_id": ["text", "address", "address"],
+    "ritual_cute_opc_ua_encode_qint8": ["bool", "address", "signed char"],
+    "ritual_cute_opc_ua_encode_quint8": ["bool", "address", "unsigned char"],
+    "ritual_cute_opc_ua_encode_qint16": ["bool", "address", "short"],
+    "ritual_cute_opc_ua_encode_quint16": [
+      "bool", "address", "unsigned short"
+    ],
+    "ritual_cute_opc_ua_encode_quint32": ["bool", "address", "unsigned int"],
+    "ritual_cute_opc_ua_encode_qint64": ["bool", "address", "long long"],
+    "ritual_cute_opc_ua_encode_quint64": [
+      "bool", "address", "unsigned long long"
+    ],
+    "ritual_cute_opc_ua_encode_float": ["bool", "address", "float"],
+    "ritual_cute_opc_ua_encode_status_code": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_cute_opc_ua_encode_node_id": ["bool", "address", "text"],
+    "ritual_cute_opc_ua_upper_bound_bool": ["bool", "address"],
+    "ritual_cute_opc_ua_upper_bound_qint8": ["signed char", "address"],
+    "ritual_cute_opc_ua_upper_bound_quint8": ["unsigned char", "address"],
+    "ritual_cute_opc_ua_upper_bound_qint16": ["short", "address"],
+    "ritual_cute_opc_ua_upper_bound_quint16": ["unsigned short", "address"],
+    "ritual_cute_opc_ua_upper_bound_quint64": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_opc_ua_upper_bound_float": ["float", "address"],
+    "ritual_cute_opc_ua_upper_bound_double": ["double", "address"],
+    "ritual_cute_opc_ua_decode_object": [
+      "address", "address", "chars", "address"
+    ],
+    "ritual_cute_opc_ua_encode_object": [
+      "int", "address", "chars", "address"
+    ],
+    "ritual_cute_opc_ua_decode_array": [
+      "address", "address", "chars", "address"
+    ],
+    "ritual_cute_opc_ua_encode_array": [
+      "int", "address", "chars", "address"
+    ],
+    "ritual_cute_opc_ua_decode_value_array_or_scalar": [
+      "address", "address", "chars", "bool", "address"
+    ],
+    "ritual_cute_opc_ua_encode_value_array_or_scalar": [
+      "int", "address", "chars", "address"
     ]
   }
 }

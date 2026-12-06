@@ -9,6 +9,8 @@
     "ritual_ZN9QtPrivate18EnableInternalData12internalDataI7QObjectEEPT_RK12QWeakPointerIS3_E": [
       "address", "address"
     ],
+    "ritual_cute_weak_pointer_of": ["address", "address"],
+    "ritual_cute_weak_pointer_drop": ["nothing", "address"],
     "ritual_ZN9QtPrivate18EnableInternalDataC1Ev": ["address"],
     "ritual_ZN9QtPrivate18EnableInternalDataC1ERKS0_": ["address", "address"]
   }

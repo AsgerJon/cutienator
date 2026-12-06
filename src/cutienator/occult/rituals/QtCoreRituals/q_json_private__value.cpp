@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/6.12.0/QtCore/private/qjson_p.h, Qt 6.12.0. Changes made here are
 //  lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qjson_p.h>
+#include <QtCore/private/qjson_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qcborvalue.h>
 #include <QtCore/qjsonvalue.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qcborvalue_p.h>
+#include <QtCore/private/qcborvalue_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  qint64 QJsonPrivate::Value::valueHelper(const QCborValue &v)

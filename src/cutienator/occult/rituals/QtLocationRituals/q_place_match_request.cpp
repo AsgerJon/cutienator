@@ -7,7 +7,7 @@
 //  declares that destructor exported from QtLocation, and Qt's library
 //  offers it, so a ritual file may not define it (Windows refused it as a
 //  dllimport). Kept as it is when the generator runs again.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/qplacematchrequest.h>
 #include <QtLocation/qplace.h>
 #include <QtLocation/qplacesearchresult.h>

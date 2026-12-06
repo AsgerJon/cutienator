@@ -1,7 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtProtobuf/qprotobufrepeatediterator.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost. Edited by hand on 2026-12-06:
+//  ritual_cute_repeated_iterator_from_hash, for
+//  QProtobufRepeatedIterator.fromHash.
 #include <QtProtobuf/qprotobufrepeatediterator.h>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qhash.h>
+#include <QtCore/qmetatype.h>
+#include <QtCore/qstring.h>
 
 //  QProtobufRepeatedIterator::QProtobufRepeatedIterator()
 extern "C" Q_DECL_EXPORT
@@ -75,6 +81,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN25QProtobufRepeatedIterator4pushEv(
     QProtobufRepeatedIterator *self) {
   self->push();
+}
+
+//  Added by hand on 2026-12-06, for QProtobufRepeatedIterator.fromHash:
+//  Qt's template 'QProtobufRepeatedIterator
+//  QProtobufRepeatedIterator::fromHash<K, V>(QHash<K, V> &hash)', which is
+//  a function of its own for each pair of types, since the iterator it
+//  makes walks a QHash of that very pair and keeps a QProtobufMapEntry<K,
+//  V> of its own. Python hands the address of the QHash and the numbers of
+//  the QMetaTypes of its keys and its values; the iterator is made on the
+//  heap, for Python to own. There is an instance for each QHash of
+//  protobuf's key and value types that cutienator has a cute class of:
+//  QHash<int, int>, QHash<int, QString> and QHash<int, QByteArray>, 'int'
+//  being protobuf's 'sint32'. Nothing is made, and no address given, for
+//  another pair: Python refuses it. A further pair is one more line here.
+extern "C" Q_DECL_EXPORT
+QProtobufRepeatedIterator *ritual_cute_repeated_iterator_from_hash(
+    void *hash,
+    int keyType,
+    int valueType) {
+  if (keyType != QMetaType::Int)
+    return nullptr;
+  if (valueType == QMetaType::Int)
+    return new QProtobufRepeatedIterator(
+        QProtobufRepeatedIterator::fromHash(
+            *static_cast<QHash<int, int> *>(hash)));
+  if (valueType == QMetaType::QString)
+    return new QProtobufRepeatedIterator(
+        QProtobufRepeatedIterator::fromHash(
+            *static_cast<QHash<int, QString> *>(hash)));
+  if (valueType == QMetaType::QByteArray)
+    return new QProtobufRepeatedIterator(
+        QProtobufRepeatedIterator::fromHash(
+            *static_cast<QHash<int, QByteArray> *>(hash)));
+  return nullptr;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

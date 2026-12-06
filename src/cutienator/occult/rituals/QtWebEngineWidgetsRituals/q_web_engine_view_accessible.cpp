@@ -10,12 +10,12 @@
 //  when the generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineWidgets/qtwebenginewidgetsglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(accessibility)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtWebEngineWidgets/QtWebEngineWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineWidgets/6.12.0/QtWebEngineWidgets/private/qwebengine_accessible_p.h>
+#include <QtWebEngineWidgets/private/qwebengine_accessible_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtWebEngineWidgets/private/qwebengine_accessible_p.h>

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlpropertyvalueinterceptor_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertyvalueinterceptor_p.h>
+#include <QtQml/private/qqmlpropertyvalueinterceptor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/qqmlproperty.h>
 #include <QtCore/qvariant.h>
@@ -138,7 +138,7 @@ bool ritual_own_ZN28QQmlPropertyValueInterceptor8bindableEP16QUntypedBindableS0_
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertyindex_p.h>
+#include <QtQml/private/qqmlpropertyindex_p.h>
 
 //  reads the data member QQmlPropertyIndex
 //      QQmlPropertyValueInterceptor::m_propertyIndex

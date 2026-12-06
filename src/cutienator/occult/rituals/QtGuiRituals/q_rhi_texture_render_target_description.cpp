@@ -1,9 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+//  Edited by hand on 2026-12-06: ritual_cute_rhi_set_color_attachments.
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QRhiTextureRenderTargetDescription::QRhiTextureRenderTargetDescription()
@@ -272,4 +273,22 @@ void ritual_set_34QRhiTextureRenderTargetDescription12m_depthLayer(
     QRhiTextureRenderTargetDescription *self,
     int value) {
   self->m_depthLayer = value;
+}
+
+//  QRhiTextureRenderTargetDescription::setColorAttachments<InputIterator>(
+//  first, last), written by hand on 2026-12-06. Python hands the addresses
+//  of the objects of one iterable and their count; Qt's template runs over
+//  copies made here and copies each into Qt's own container, so Python
+//  keeps its own. The copies are made first: Qt's template empties its
+//  container before it reads, and an object handed over may live in that
+//  very container, as one that 'colorAttachmentAt' gave.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_set_color_attachments(
+    QRhiTextureRenderTargetDescription *self,
+    const QRhiColorAttachment *const *items,
+    qsizetype count) {
+  QVarLengthArray<QRhiColorAttachment, 8> copies;
+  for (qsizetype i = 0; i < count; ++i)
+    copies.append(*items[i]);
+  self->setColorAttachments(copies.cbegin(), copies.cend());
 }

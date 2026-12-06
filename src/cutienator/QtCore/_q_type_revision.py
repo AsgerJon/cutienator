@@ -4,7 +4,11 @@ QTypeRevision binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtyperevision.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtyperevision.h, Qt 6.12.0. Changes made here are lost, save
+#  '_findSegment', '_refuseFraction', '_refuseMember', 'fromEncodedVersion',
+#  'fromMajorVersion', 'fromMinorVersion', 'fromVersion', 'isValidSegment',
+#  'toEncodedVersion', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any, Never
 
 
 class QTypeRevision(CuteMixin, metaclass=MetaCute):
@@ -34,12 +38,13 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTypeRevision that has a ritual and that Python can
-  call so far, 12 names in all: 'zero', 'hasMajorVersion', 'majorVersion',
+  call so far, 17 names in all: 'zero', 'hasMajorVersion', 'majorVersion',
   'hasMinorVersion', 'minorVersion', 'isValid', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QTypeRevision that Python can read are
-  attributes, 2 in all: 'm_minorVersion', 'm_majorVersion'; see the section
-  'NAMESPACE'.
+  '__gt__', '__le__', '__ge__', 'fromEncodedVersion', 'fromMajorVersion',
+  'fromMinorVersion', 'fromVersion', 'isValidSegment'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's QTypeRevision
+  that Python can read are attributes, 2 in all: 'm_minorVersion',
+  'm_majorVersion'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +55,7 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 22 functions Qt declares: 6 a template.
+  1 of the 22 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -64,10 +69,17 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTypeRevision back gives a copy the ritual made for
     Python, in a new cute QTypeRevision.
-  - Each name of Qt's QTypeRevision that has no cute function yet,
-    'fromEncodedVersion', 'fromMajorVersion', 'fromMinorVersion',
-    'fromVersion', 'isValidSegment', 'toEncodedVersion', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'toEncodedVersion', are
+    written by hand: the type is an argument, as
+    'toEncodedVersion<quint16>()' is 'toEncodedVersion(quint16)'.
+  - Qt's templates taking their type from an argument, 'fromEncodedVersion',
+    'fromMajorVersion', 'fromMinorVersion', 'fromVersion', 'isValidSegment',
+    are written by hand, on the rituals of the templates for C++'s 'int':
+    the type is that of the number given, a bool, an int for C++'s 'int',
+    or one of cutienator's sized numbers, as 'fromMajorVersion(quint8(6))'.
+    A type Qt's template refuses is refused with 'TypeError', a float among
+    them, also a whole one as 6.0, which is C++'s 'double'; and a number Qt
+    asks not to be given with 'ValueError'. Neither reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,67 +501,415 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def fromEncodedVersion(*__, **_) -> Never:
+  @overload(int)
+  def fromEncodedVersion(value: int) -> QTypeRevision:
     """
-    Qt's 'QTypeRevision::fromEncodedVersion': a template: a pattern and no
-    single function.
+    Gives the revision of one whole number, the major version times 256
+    and the minor version, as Qt's template 'QTypeRevision
+    QTypeRevision::fromEncodedVersion<Integer>(Integer value)'. Written by
+    hand, on the ritual of the template for C++'s 'int': the type is that
+    of the number given, as C++ takes it from the argument.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtyperevision.html#fromEncodedVersion
+
+    Parameters
+    ----------
+
+    value : int
+      The number: an int, for C++'s 'int', or one of cutienator's sized
+      numbers, as 'quint16(258)'. As in C++, an unsigned one of 16 bits or
+      one wider.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The number is of a type Qt refuses: a bool, a sized number narrower
+      than 16 bits or of 16 bits with a sign, or a member of an enum.
+
+    ValueError
+      The number is not from 0 to 65535, which Qt asks for.
     """
-    raise NotImplementedError(
-        "'QTypeRevision.fromEncodedVersion' has no cute function yet. Qt's "
-        "'QTypeRevision::fromEncodedVersion': a template: a pattern and no "
-        "single function.")
+    from ..cute import CuteNumber
+    QTypeRevision._refuseMember('fromEncodedVersion', value)
+    cls = type(value)
+    if cls is bool:
+      most = 1
+    elif issubclass(cls, CuteNumber):
+      most = cls.__most__
+    else:
+      most = 2 ** 31 - 1
+    if most < 2 ** 16 - 1:
+      infoSpec = """Qt reads an encoded revision from an unsigned number
+      of 16 bits or a wider one, not from a '%s'."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    if not 0 <= value <= 0xffff:
+      infoSpec = """Qt's 'QTypeRevision::fromEncodedVersion' takes an
+      encoded revision from 0 to 65535, not %d."""
+      raise ValueError(' '.join((infoSpec % value).split()))
+    #  QTypeRevision QTypeRevision::fromEncodedVersion<int>(int value)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QTypeRevision18fromEncodedVersionIiLb1EEES_T_',
+        int(value))
+    return QTypeRevision._cuteOwning(address)
 
   @staticmethod
-  def fromMajorVersion(*__, **_) -> Never:
+  @overload(float)
+  @overload(complex)
+  def fromEncodedVersion(value: object) -> Never:
     """
-    Qt's 'QTypeRevision::fromMajorVersion': a template: a pattern and no
-    single function.
+    Refuses a number that is no whole number of C++, a whole one as 258.0
+    too: Qt's template 'QTypeRevision::fromEncodedVersion' takes whole
+    numbers only, and a float is C++'s 'double'. Written by hand; see
+    '_refuseFraction'.
     """
-    raise NotImplementedError(
-        "'QTypeRevision.fromMajorVersion' has no cute function yet. Qt's "
-        "'QTypeRevision::fromMajorVersion': a template: a pattern and no "
-        "single function.")
+    QTypeRevision._refuseFraction('fromEncodedVersion', value)
 
   @staticmethod
-  def fromMinorVersion(*__, **_) -> Never:
+  @overload(int)
+  def fromMajorVersion(majorVersion: int) -> QTypeRevision:
     """
-    Qt's 'QTypeRevision::fromMinorVersion': a template: a pattern and no
-    single function.
+    Gives the revision of a major version alone, with no minor version, as
+    Qt's template 'QTypeRevision QTypeRevision::fromMajorVersion<Major>(
+    Major majorVersion)'. Written by hand, on the ritual of the template
+    for C++'s 'int': the type is that of the number given, as C++ takes it
+    from the argument.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtyperevision.html#fromMajorVersion
+
+    Parameters
+    ----------
+
+    majorVersion : int
+      The major version: a bool, an int, for C++'s 'int', or one of
+      cutienator's sized numbers, as 'quint8(6)'. A valid segment; see
+      'isValidSegment'.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The number is a member of an enum, which Qt's template refuses.
+
+    ValueError
+      The number is no valid segment.
     """
-    raise NotImplementedError(
-        "'QTypeRevision.fromMinorVersion' has no cute function yet. Qt's "
-        "'QTypeRevision::fromMinorVersion': a template: a pattern and no "
-        "single function.")
+    major = QTypeRevision._findSegment('fromMajorVersion', majorVersion)
+    #  QTypeRevision QTypeRevision::fromMajorVersion<int>(int majorVersion)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QTypeRevision16fromMajorVersionIiLb1EEES_T_',
+        major)
+    return QTypeRevision._cuteOwning(address)
 
   @staticmethod
-  def fromVersion(*__, **_) -> Never:
+  @overload(float)
+  @overload(complex)
+  def fromMajorVersion(majorVersion: object) -> Never:
     """
-    Qt's 'QTypeRevision::fromVersion': a template: a pattern and no single
-    function.
+    Refuses a number that is no whole number of C++, a whole one as 6.0
+    too: Qt's template 'QTypeRevision::fromMajorVersion' takes whole
+    numbers only, and a float is C++'s 'double'. Written by hand; see
+    '_refuseFraction'.
     """
-    raise NotImplementedError(
-        "'QTypeRevision.fromVersion' has no cute function yet. Qt's "
-        "'QTypeRevision::fromVersion': a template: a pattern and no single "
-        "function.")
+    QTypeRevision._refuseFraction('fromMajorVersion', majorVersion)
 
   @staticmethod
-  def isValidSegment(*__, **_) -> Never:
+  @overload(int)
+  def fromMinorVersion(minorVersion: int) -> QTypeRevision:
     """
-    Qt's 'QTypeRevision::isValidSegment': a template: a pattern and no single
-    function.
+    Gives the revision of a minor version alone, with no major version, as
+    Qt's template 'QTypeRevision QTypeRevision::fromMinorVersion<Minor>(
+    Minor minorVersion)'. Written by hand, on the ritual of the template
+    for C++'s 'int': the type is that of the number given, as C++ takes it
+    from the argument.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtyperevision.html#fromMinorVersion
+
+    Parameters
+    ----------
+
+    minorVersion : int
+      The minor version: a bool, an int, for C++'s 'int', or one of
+      cutienator's sized numbers, as 'quint8(6)'. A valid segment; see
+      'isValidSegment'.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The number is a member of an enum, which Qt's template refuses.
+
+    ValueError
+      The number is no valid segment.
     """
-    raise NotImplementedError(
-        "'QTypeRevision.isValidSegment' has no cute function yet. Qt's "
-        "'QTypeRevision::isValidSegment': a template: a pattern and no "
-        "single function.")
+    minor = QTypeRevision._findSegment('fromMinorVersion', minorVersion)
+    #  QTypeRevision QTypeRevision::fromMinorVersion<int>(int minorVersion)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QTypeRevision16fromMinorVersionIiLb1EEES_T_',
+        minor)
+    return QTypeRevision._cuteOwning(address)
 
   @staticmethod
-  def toEncodedVersion(*__, **_) -> Never:
+  @overload(float)
+  @overload(complex)
+  def fromMinorVersion(minorVersion: object) -> Never:
     """
-    Qt's 'QTypeRevision::toEncodedVersion': a template: a pattern and no
-    single function.
+    Refuses a number that is no whole number of C++, a whole one as 6.0
+    too: Qt's template 'QTypeRevision::fromMinorVersion' takes whole
+    numbers only, and a float is C++'s 'double'. Written by hand; see
+    '_refuseFraction'.
     """
-    raise NotImplementedError(
-        "'QTypeRevision.toEncodedVersion' has no cute function yet. Qt's "
-        "'QTypeRevision::toEncodedVersion': a template: a pattern and no "
-        "single function.")
+    QTypeRevision._refuseFraction('fromMinorVersion', minorVersion)
+
+  @staticmethod
+  @overload(int, int)
+  def fromVersion(majorVersion: int, minorVersion: int) -> QTypeRevision:
+    """
+    Gives the revision of a major and a minor version, as Qt's template
+    'QTypeRevision QTypeRevision::fromVersion<Major, Minor>(Major
+    majorVersion, Minor minorVersion)'. Written by hand, on the ritual of
+    the template for C++'s 'int': the types are those of the numbers
+    given, as C++ takes them from the arguments.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtyperevision.html#fromVersion
+
+    Parameters
+    ----------
+
+    majorVersion : int
+      The major version: a bool, an int, for C++'s 'int', or one of
+      cutienator's sized numbers, as 'quint8(6)'. A valid segment; see
+      'isValidSegment'.
+
+    minorVersion : int
+      The minor version, as the major one.
+
+    Returns
+    -------
+
+    QTypeRevision
+      A new cute QTypeRevision around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      A number is a member of an enum, which Qt's template refuses.
+
+    ValueError
+      A number is no valid segment.
+    """
+    major = QTypeRevision._findSegment('fromVersion', majorVersion)
+    minor = QTypeRevision._findSegment('fromVersion', minorVersion)
+    #  QTypeRevision QTypeRevision::fromVersion<int, int>(int majorVersion,
+    #      int minorVersion)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN13QTypeRevision11fromVersionIiiLb1ELb1EEES_T_T0_',
+        major, minor)
+    return QTypeRevision._cuteOwning(address)
+
+  @staticmethod
+  @overload(float, float)
+  @overload(float, int)
+  @overload(int, float)
+  @overload(complex, complex)
+  @overload(complex, int)
+  @overload(int, complex)
+  @overload(float, complex)
+  @overload(complex, float)
+  def fromVersion(majorVersion: object, minorVersion: object) -> Never:
+    """
+    Refuses a number that is no whole number of C++, a whole one as 6.0
+    too, for either version: Qt's template 'QTypeRevision::fromVersion'
+    takes whole numbers only, and a float is C++'s 'double'. Written by
+    hand; see '_refuseFraction'.
+    """
+    given = majorVersion
+    if isinstance(majorVersion, int):
+      given = minorVersion
+    QTypeRevision._refuseFraction('fromVersion', given)
+
+  @staticmethod
+  @overload(int)
+  def isValidSegment(segment: int) -> bool:
+    """
+    Says whether a whole number is a segment of a version, a major or a
+    minor one, that Qt takes: from 0 to 254, as Qt's template 'bool
+    QTypeRevision::isValidSegment<Integer>(Integer segment)'. Written by
+    hand, on the ritual of the template for C++'s 'int': the type is that
+    of the number given, as C++ takes it from the argument, and Qt's test
+    of each type gives what its test of 'int' gives for every number an
+    'int' holds.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtyperevision.html#isValidSegment
+
+    Parameters
+    ----------
+
+    segment : int
+      The number: a bool, an int, for C++'s 'int', or one of cutienator's
+      sized numbers, as 'quint8(255)'.
+
+    Returns
+    -------
+
+    bool
+      False as well for a number C++'s 'int' cannot hold: it is of a wider
+      type of C++, where Qt's test is the same.
+
+    Raises
+    ------
+
+    TypeError
+      The number is a member of an enum, which Qt's template refuses.
+    """
+    QTypeRevision._refuseMember('isValidSegment', segment)
+    number = int(segment)
+    #  What C++'s 'int' cannot hold is of a wider type of C++, as 'qint64',
+    #  where Qt's test is the same, 0 to 254: it is no valid segment.
+    if not -2 ** 31 <= number <= 2 ** 31 - 1:
+      return False
+    #  bool QTypeRevision::isValidSegment<int>(int segment)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_ZN13QTypeRevision14isValidSegmentIiLb1EEEbT_',
+        number)
+
+  @staticmethod
+  @overload(float)
+  @overload(complex)
+  def isValidSegment(segment: object) -> Never:
+    """
+    Refuses a number that is no whole number of C++, a whole one as 6.0
+    too: Qt's template 'QTypeRevision::isValidSegment' takes whole numbers
+    only, and a float is C++'s 'double'. Written by hand; see
+    '_refuseFraction'.
+    """
+    QTypeRevision._refuseFraction('isValidSegment', segment)
+
+  @staticmethod
+  def _refuseFraction(taker: str, value: object) -> Never:
+    """Refuses, for the function named 'taker', a number of Python that is
+    no whole number of C++: a float, C++'s 'double', or a complex. Qt's
+    templates of whole numbers take neither, as C++ says with
+    'std::is_integral', also where the number has no fraction, as 6.0:
+    left to itself, worktoy hands such a float on as the int 6. Written by
+    hand.
+
+    Raises
+    ------
+
+    TypeError
+      Always.
+    """
+    infoSpec = """Qt's 'QTypeRevision::%s' takes a whole number, an int
+    or one of cutienator's sized numbers, not a '%s', also where it has
+    no fraction, as 6.0."""
+    info = infoSpec % (taker, type(value).__name__)
+    raise TypeError(' '.join(info.split()))
+
+  @staticmethod
+  def _refuseMember(taker: str, value: int) -> None:
+    """Refuses, for the function named 'taker', the number a member of an
+    enum was swapped for on its way in: Qt's templates of whole numbers
+    take no enum, as C++ says with 'std::is_integral'. A join of members,
+    as 'Qt.AlignLeft | Qt.TextWordWrap', comes in the same way and is
+    refused with them, though C++ makes a plain 'int' of it: the number
+    no longer says which of the two it was. Written by hand."""
+    from ..cute import DoorNumber
+    if isinstance(value, DoorNumber):
+      infoSpec = """Qt's 'QTypeRevision::%s' takes a whole number, not a
+      member of an enum or a join of members: give its number, as
+      'member.value'."""
+      raise TypeError(' '.join((infoSpec % taker).split()))
+
+  @staticmethod
+  def _findSegment(taker: str, segment: int) -> int:
+    """Gives a segment of a version as the plain number the rituals of
+    Qt's templates for C++'s 'int' take, for the function named 'taker'.
+    Written by hand: Qt asks for a valid segment and checks it only where
+    it is built for debugging, so Python checks it at every call.
+
+    Raises
+    ------
+
+    TypeError
+      'segment' is a member of an enum.
+
+    ValueError
+      'segment' is no valid segment; see 'isValidSegment'.
+    """
+    QTypeRevision._refuseMember(taker, segment)
+    if not QTypeRevision.isValidSegment(segment):
+      infoSpec = """Qt's 'QTypeRevision::%s' takes a segment of a version
+      from 0 to 254, not %d."""
+      raise ValueError(' '.join((infoSpec % (taker, segment)).split()))
+    return int(segment)
+
+  @overload(type)
+  def toEncodedVersion(self, cls: type) -> Any:
+    """
+    Gives the revision as one whole number, the major version times 256
+    and the minor version, as Qt's template 'Integer
+    QTypeRevision::toEncodedVersion<Integer>() const':
+    'toEncodedVersion<quint16>()' is 'toEncodedVersion(quint16)'.
+    Written by hand, as Qt's.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtyperevision.html#toEncodedVersion
+
+    Parameters
+    ----------
+
+    cls : type
+      The type of the number: one of cutienator's sized numbers, as
+      'quint16' or 'qint32', or int for C++'s 'int'. As in C++, an
+      unsigned one of 16 bits or one wider.
+
+    Returns
+    -------
+
+    Any
+      The number, of 'cls'.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is a number Qt refuses: narrower than 16 bits, or of 16 bits
+      with a sign.
+    """
+    from ..cute import CuteNumber
+    if cls is int:
+      most = 2 ** 31 - 1
+    elif isinstance(cls, type) and issubclass(cls, CuteNumber):
+      most = cls.__most__
+    else:
+      raise TypeException('cls', cls, CuteNumber, int)
+    if most < 2 ** 16 - 1:
+      infoSpec = """Qt encodes a revision in an unsigned number of 16
+      bits or a wider one, not in a '%s'."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    return cls((self.majorVersion() << 8) | self.minorVersion())

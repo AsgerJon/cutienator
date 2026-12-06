@@ -4,10 +4,10 @@
 //  instances of templates of the class: 4. Kept as it is when the generator
 //  runs again. Also added by hand on 2026-11-25, rituals for functions the
 //  generator leaves out: 1.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qrtaudioengine_p.h>
+#include <QtMultimedia/private/qrtaudioengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  uint64_t QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const

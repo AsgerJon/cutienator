@@ -2,13 +2,13 @@
 //  QtQuick/6.12.0/QtQuick/private/qquickpath_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_path)
 #if QT_CONFIG(quick_path)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickpath_p.h>
+#include <QtQuick/private/qquickpath_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQuickCachedBezier::QQuickCachedBezier()
@@ -33,7 +33,7 @@ void ritual_ZN18QQuickCachedBezierD1Ev(QQuickCachedBezier *self) {
 #if QT_CONFIG(quick_path)
 #if QT_CONFIG(quick_path)
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qbezier_p.h>
+#include <QtGui/private/qbezier_p.h>
 
 //  QQuickCachedBezier::QQuickCachedBezier(const QQuickCachedBezier &other)
 extern "C" Q_DECL_EXPORT

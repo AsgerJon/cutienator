@@ -2,18 +2,18 @@
 //  es2/6.12.0/QtQuickTemplates2/private/qquickitemdelegate_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickitemdelegate_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickitemdelegate_p_p.h>
+#include <QtQuickTemplates2/private/qquickitemdelegate_p.h>
+#include <QtQuickTemplates2/private/qquickitemdelegate_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpalette.h>
 #include <QtCore/qpoint.h>
 #include <QtGui/qeventpoint.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <cstring>

@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/6.12.0/QtGraphs/private/qgraphstheme_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphsglobal_p.h>
+#include <QtGraphs/private/qgraphsglobal_p.h>
 #include <QtGraphs/QtGraphs>
 #include <QtGraphs/qgraphstheme.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphstheme_p.h>
+#include <QtGraphs/private/qgraphstheme_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGraphs/qgraphstheme.h>
@@ -70,9 +70,9 @@ const QGraphsTheme *ritual_ZNK19QGraphsThemePrivate6q_funcEv(
 #include <QtGui/qcolor.h>
 #include <QtGui/qbrush.h>
 #include <QtGui/qfont.h>
-#include <QtGraphs/6.12.0/QtGraphs/private/qquickgraphscolor_p.h>
+#include <QtGraphs/private/qquickgraphscolor_p.h>
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qquickrectangle_p.h>
+#include <QtQuick/private/qquickrectangle_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QGraphsThemeDirtyBitField

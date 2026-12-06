@@ -5,7 +5,8 @@ QtROClientFactory binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'registerType', '_findClientCreator', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +18,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QObject, QUrl
   from . import QtROClientIoDevice
@@ -46,8 +47,8 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtROClientFactory that has a ritual and that Python
-  can call so far, 3 names in all: 'instance', 'create', 'isValid'. It can be
-  made from Python, in 1 way; see '__init__'.
+  can call so far, 4 names in all: 'instance', 'create', 'isValid',
+  'registerType'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +59,10 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 1 a template; 1 leans on 'vtable for
-  TcpClientIo', which Qt's source does not mark for use from outside Qt and
-  has no code for that could be taken.
+  1 of the 7 functions Qt declares: 1 leans on 'vtable for TcpClientIo',
+  which Qt's source does not mark for use from outside Qt and has no code for
+  that could be taken. Its template, 'registerType', has a ritual written by
+  hand.
 
   What to expect
   --------------
@@ -74,9 +76,13 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtROClientFactory back gives a copy the ritual made
     for Python, in a new cute QtROClientFactory.
-  - Each name of Qt's QtROClientFactory that has no cute function yet,
-    'registerType', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's template choosing a type at the call, 'registerType', is written by
+    hand: the type is an argument, after the id, as
+    'registerType<MyClientIo>(id)' is 'registerType(id, MyClientIo)'. Qt
+    then makes a device for an address of that scheme by calling the class
+    with the parent, as C++'s 'new MyClientIo(parent)'. The class is held as
+    long as the program runs: Qt never says that it lets go of it. What
+    making the device raises is raised where Python was.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,13 +263,101 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QtROClientFactory7isValidERK4QUrl', self._valueOf(url),
     )
 
+  @overload(str, type)
+  def registerType(self, id: str, cls: type) -> None:
+    """
+    Has the factory make devices of a class for the addresses of a scheme,
+    as Qt's template 'void QtROClientFactory::registerType<T>(const QString
+    &id)': 'registerType<MyClientIo>(id)' is 'registerType(id,
+    MyClientIo)'. Written by hand, on a ritual written by hand.
+
+    Qt keeps, under the id, a function making a 'T' with the parent it is
+    handed, 'new T(parent)'. Here that function calls the class,
+    'cls(parent)', when Qt asks for a device, as 'create' and
+    'QRemoteObjectNode.connectToNode' do for an address whose scheme is
+    the id. Qt takes the device made over. What making it raises is raised
+    where Python was, by 'Rituals.keepException', and Qt is given no
+    device.
+
+    Qt never says that it lets go of the function: the factory, and every
+    copy of it, holds it under the id until another class is registered
+    there. So the class is held as long as the program runs.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtroclientfactory.html#registerType
+
+    Parameters
+    ----------
+
+    id : str
+      The scheme of the addresses, as 'tcp' is that of 'tcp://host:1'.
+
+    cls : type
+      The class of the devices: one built on QtROClientIoDevice that
+      writes every abstract method of it and is made from a parent, a
+      QObject or None.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no class built on QtROClientIoDevice, or leaves an abstract
+      method unwritten ('MissingImplementation'): the C++ compiler refuses
+      both.
+    """
+    import ctypes
+    from worktoy.waitaminute.meta import MissingImplementation
+    from . import QtROClientIoDevice
+    if not issubclass(cls, QtROClientIoDevice):
+      infoSpec = """Qt's 'QtROClientFactory::registerType' takes a class
+      built on QtROClientIoDevice, not '%s'."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    #  Qt's abstract methods of QtROClientIoDevice and of the class it is
+    #  built on: the C++ compiler makes no 'new T(parent)' of a class
+    #  leaving one unwritten. worktoy's '__missing_implementations__'
+    #  misses one written under '@overload', so each is asked by its name.
+    order = cls.__mro__[:cls.__mro__.index(QtROClientIoDevice)]
+    unwritten = [name for name in (
+        'connectToServer', 'doDisconnectFromServer', 'connection',
+        'deviceType', 'doClose') if not any(
+        CuteMixin._wroteItself(one, name) for one in order)]
+    if unwritten:
+      raise MissingImplementation(cls, *unwritten)
+    call = QtROClientFactory._findClientCreator(cls)
+    #  m_creatorFuncs[id] = [](QObject *parent) { return new T(parent); };
+    self.uglySide.call(
+        'ritual_cute_register_client_type', id,
+        ctypes.cast(call, ctypes.c_void_p).value)
+
   @staticmethod
-  def registerType(*__, **_) -> Never:
-    """
-    Qt's 'QtROClientFactory::registerType': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QtROClientFactory.registerType' has no cute function yet. Qt's "
-        "'QtROClientFactory::registerType': a template: a pattern and no "
-        "single function.")
+  def _findClientCreator(cls: type) -> Any:
+    """Gives the function of C that makes a device of the class for Qt,
+    as 'registerType' hands it over: called with the address of the
+    parent, it gives that of a new 'cls(parent)', which Qt takes over, or
+    none where making it raised, the exception kept by
+    'Rituals.keepException'. One for each class, made at the first asking
+    and held on QtROClientFactory as long as the program runs, as Qt
+    holds its address. Written by hand."""
+    import ctypes
+    held = vars(QtROClientFactory).get('__client_creators__', None)
+    if held is None:
+      held = dict()
+      type.__setattr__(QtROClientFactory, '__client_creators__', held)
+    if cls in held:
+      return held[cls]
+
+    def create(parent: Optional[int]) -> Optional[int]:
+      """Called by Qt, as the function 'registerType<T>' keeps."""
+      if Rituals.hasKeptException():
+        return None
+      try:
+        from ..QtCore import QObject
+        made = cls(QObject._cuteAt(parent))
+        return CuteMixin._addressOf(made, 'QtROClientIoDevice')
+      except BaseException as exception:
+        Rituals.keepException(exception)
+        return None
+
+    shape = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p)
+    held[cls] = shape(create)
+    return held[cls]

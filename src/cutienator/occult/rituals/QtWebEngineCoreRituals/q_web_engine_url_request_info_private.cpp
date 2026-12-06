@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtWebEngineCor
 //  e/6.12.0/QtWebEngineCore/private/qwebengineurlrequestinfo_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtWebEngineCore/6.12.0/QtWebEngineCore/private/qtwebenginecoreglobal_p.h>
+#include <QtWebEngineCore/private/qtwebenginecoreglobal_p.h>
 #include <QtWebEngineCore/qwebengineurlrequestinfo.h>
 #include <QtWebEngineCore/QtWebEngineCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineCore/6.12.0/QtWebEngineCore/private/qwebengineurlrequestinfo_p.h>
+#include <QtWebEngineCore/private/qwebengineurlrequestinfo_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qbytearray.h>

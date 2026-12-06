@@ -14,9 +14,9 @@
 //  Windows linker refused this file, and with it the files that lean on
 //  it (QQC2::style, QQuickStyleItem, QWindowsStyle).
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickwindowsxpstyle_p.h>
+#include <QtQuickNativeStyle/private/qquickwindowsxpstyle_p.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>

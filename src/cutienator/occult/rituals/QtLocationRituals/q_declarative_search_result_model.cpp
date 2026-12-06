@@ -2,10 +2,10 @@
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativesearchresultmodel_p.h,
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativesearchresultmodel_p.h>
+#include <QtLocation/private/qdeclarativesearchresultmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -1749,8 +1749,8 @@ void ritual_drop_QDeclarativeSearchResultModel__QQmlListProperty_QDeclarativeCat
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativecategory_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativeplace_p.h>
+#include <QtLocation/private/qdeclarativecategory_p.h>
+#include <QtLocation/private/qdeclarativeplace_p.h>
 #include <QtLocation/qplaceicon.h>
 
 //  reads the data member QList<QDeclarativeCategory *>

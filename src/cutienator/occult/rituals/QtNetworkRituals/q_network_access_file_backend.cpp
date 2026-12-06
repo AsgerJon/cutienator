@@ -11,10 +11,10 @@
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
 //  longer does. Kept as it is when the generator runs again.
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qnetworkaccessfilebackend_p.h>
+#include <QtNetwork/private/qnetworkaccessfilebackend_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtNetwork/qsslconfiguration.h>

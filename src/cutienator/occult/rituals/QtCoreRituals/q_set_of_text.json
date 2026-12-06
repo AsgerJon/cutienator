@@ -8,6 +8,8 @@
     "ritual_qset_add_QString": ["nothing", "address", "text"],
     "ritual_qset_size_QString": ["long long", "address"],
     "ritual_qset_at_QString": ["text", "address", "long long"],
-    "ritual_qset_drop_QString": ["nothing", "address"]
+    "ritual_qset_drop_QString": ["nothing", "address"],
+    "ritual_qset_meta_type_QString": ["address"],
+    "ritual_qset_meta_sequence_QString": ["address"]
   }
 }

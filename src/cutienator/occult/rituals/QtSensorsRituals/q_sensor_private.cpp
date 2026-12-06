@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSensors/6.12.0/QtSensors/private/qsensor_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtSensors/qsensor.h>
 #include <QtSensors/QtSensors>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSensors/6.12.0/QtSensors/private/qsensor_p.h>
+#include <QtSensors/private/qsensor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

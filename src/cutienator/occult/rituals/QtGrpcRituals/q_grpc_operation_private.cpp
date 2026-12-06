@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGrpc/6.12.0/QtGrpc/private/qgrpcoperation_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtGrpc/qgrpcoperation.h>
 #include <QtGrpc/QtGrpc>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGrpc/6.12.0/QtGrpc/private/qgrpcoperation_p.h>
+#include <QtGrpc/private/qgrpcoperation_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <optional>
 #include <QtCore/QByteArray>

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSvg/6.12.0/QtSvg/private/qsvgstyle_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtSvg/6.12.0/QtSvg/private/qtsvgglobal_p.h>
+#include <QtSvg/private/qtsvgglobal_p.h>
 #include <QtSvg/QtSvg>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvgstyle_p.h>
+#include <QtSvg/private/qsvgstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qbrush.h>
 #include <QtCore/qstring.h>
@@ -571,7 +571,7 @@ void ritual_own_ZN15QSvgStrokeStyle6revertEP8QPainterR15QSvgExtraStates(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtSvg/6.12.0/QtSvg/private/qsvgpaintserver_p.h>
+#include <QtSvg/private/qsvgpaintserver_p.h>
 
 //  reads the data member QSvgPaintServerSharedPtr
 //      QSvgStrokeStyle::m_paintServer

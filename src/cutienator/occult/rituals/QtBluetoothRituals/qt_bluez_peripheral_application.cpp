@@ -2,12 +2,12 @@
 //  QtBluetooth/6.12.0/QtBluetooth/private/bluezperipheralapplication_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if QT_CONFIG(bluez)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/bluezperipheralapplication_p.h>
+#include <QtBluetooth/private/bluezperipheralapplication_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -743,7 +743,7 @@ void ritual_set_28QtBluezPeripheralApplication13m_descriptors(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergyserviceprivate_p.h>
+#include <QtBluetooth/private/qlowenergyserviceprivate_p.h>
 
 #if QT_CONFIG(bluez)
 

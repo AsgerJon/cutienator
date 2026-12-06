@@ -7,8 +7,8 @@
 //  which gives a 'std::optional', and 'scanChar' and 'peekChar', which
 //  the header declares inline and never writes out.
 #include <QtQml/qtqmlglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljslexer_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qqmljslexer_p.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qstring.h>
 

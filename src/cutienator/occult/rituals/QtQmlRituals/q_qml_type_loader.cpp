@@ -2,27 +2,27 @@
 //  QtQml/6.12.0/QtQml/private/qqmltypeloader_p.h, Qt 6.12.0. Edited by hand
 //  on 2026-11-25: added by hand, instances of templates of the class: 4.
 //  Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qqmltypeloader_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltypeloaderqmldircontent_p.h>
+#include <QtQml/private/qqmltypeloaderqmldircontent_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtQml/qqmlabstracturlinterceptor.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmldatablob_p.h>
+#include <QtQml/private/qqmldatablob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <QtCore/QUrl>
-#include <QtQml/6.12.0/QtQml/private/qqmltypedata_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlscriptblob_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmldirdata_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmltypedata_p.h>
+#include <QtQml/private/qqmlscriptblob_p.h>
+#include <QtQml/private/qqmldirdata_p.h>
+#include <QtQml/private/qqmlengine_p.h>
 
 //  QString QQmlTypeLoader::tr(const char *sourceText, const char
 //      *disambiguation, int n)

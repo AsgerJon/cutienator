@@ -1,10 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_thread_create, for
+//  QThread.create.
 #include <QtCore/qthread.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qdeadlinetimer.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <memory>
 
 //  Only a class built on QThread may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -564,4 +567,24 @@ bool ritual_own_ZN7QThread5eventEP6QEvent(QThread *self, QEvent *event) {
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN7QThread3runEv(QThread *self) {
   static_cast<OwnQThread *>(self)->OwnQThread::run();
+}
+
+//  QThread::create<Function, Args...>(Function &&f, Args &&...args),
+//  written by hand on 2026-12-06, for QThread.create: Qt's template with a
+//  functor of C++ around two functions of C that Python hands over, and no
+//  further arguments, as Python holds those with its function. 'run' of the
+//  thread Qt makes calls 'call' with 'key', in that thread. Qt keeps the
+//  functor with the thread, in a std::future, and Python its function as
+//  long: 'drop' is called with 'key' when the last copy of the functor
+//  goes, which is when the function has returned in the thread, as the
+//  future lets go of it then, and for a thread never started when the
+//  thread is removed. The shared pointer counts the copies, as C++ copies
+//  and moves a functor on its way in.
+extern "C" Q_DECL_EXPORT
+QThread *ritual_cute_thread_create(
+    void (*call)(void *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return QThread::create([call, held]() { call(held.get()); });
 }

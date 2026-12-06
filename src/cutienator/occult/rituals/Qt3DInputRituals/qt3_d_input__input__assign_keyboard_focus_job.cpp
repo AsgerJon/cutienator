@@ -6,9 +6,9 @@
 //  own tests): only its inline and virtual functions are called, through the
 //  object. Not written: the constructor and 'setInputHandler' (declared, not
 //  inline).
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
+#include <Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
-#include <Qt3DInput/6.12.0/Qt3DInput/private/assignkeyboardfocusjob_p.h>
+#include <Qt3DInput/private/assignkeyboardfocusjob_p.h>
 
 //  void Qt3DInput::Input::AssignKeyboardFocusJob::run()
 extern "C" Q_DECL_EXPORT

@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGrpc/qgrpcinterceptor.h, Qt 6.12.0. Changes made here are lost."
+    "QtGrpc/qgrpcinterceptor.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN13QtGrpcPrivate28InterceptorCapabilityBindingD1Ev": [
@@ -22,6 +23,9 @@
     ],
     "ritual_set_13QtGrpcPrivate28InterceptorCapabilityBinding9interface": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_cute_interceptor_make": ["address", "address"],
+    "ritual_cute_interceptor_drop": ["nothing", "address"],
+    "ritual_cute_interceptor_binding": ["address", "address", "int"]
   }
 }

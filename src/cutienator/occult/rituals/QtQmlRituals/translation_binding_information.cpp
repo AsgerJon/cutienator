@@ -3,13 +3,13 @@
 //  Changes made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtQml/qtqmlglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #if !(!QT_CONFIG(qml_debug))
 #if QT_CONFIG(translation)
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmldebugserviceinterfaces_p.h>
+#include <QtQml/private/qqmldebugserviceinterfaces_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/private/qqmldebugserviceinterfaces_p.h>
@@ -110,7 +110,7 @@ void ritual_ZN29TranslationBindingInformationD1Ev(
 #if !(!QT_CONFIG(qml_debug))
 #if QT_CONFIG(translation)
 #include <QtCore/qstring.h>
-#include <QtQml/6.12.0/QtQml/private/qqmltranslation_p.h>
+#include <QtQml/private/qqmltranslation_p.h>
 
 //  TranslationBindingInformation::TranslationBindingInformation()
 extern "C" Q_DECL_EXPORT

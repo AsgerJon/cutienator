@@ -9,14 +9,14 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformwindow.h>
-#include <QtGui/6.12.0/QtGui/private/qshapedpixmapdndwindow_p.h>
+#include <QtGui/qpa/qplatformwindow.h>
+#include <QtGui/private/qshapedpixmapdndwindow_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qpixmap.h>

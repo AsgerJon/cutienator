@@ -6,8 +6,8 @@
 //  gives a QList) and 'dispatchPickEvents' (it takes a std::vector).
 //  'PickBoundingVolumeJobPrivate' is named in full, as Qt declares it
 //  in Qt3DRender::Render.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumejob_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/pickboundingvolumejob_p.h>
 #include <cstring>
 
 //  A Qt3DRender::Render::PickBoundingVolumeJob that Python can take

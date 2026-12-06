@@ -3,7 +3,10 @@
 //  Not written: 'operator=', the templates ('setValue', 'value', 'message',
 //  'isEqual'), and the private pointer of the class,
 //  'QProtobufOneofPrivate', which no function names. Also added by hand on
-//  2026-11-25, instances of templates of the class: 15.
+//  2026-11-25, instances of templates of the class: 15. Edited by hand on
+//  2026-12-06: the ritual of 'rawValue() const' gives a copy, as the class
+//  file takes it, and ritual_cute_oneof_number_type, for
+//  QProtobufOneof.value and QProtobufOneof.isEqual.
 #include <QtProtobuf/qtprotobufglobal.h>
 #include <QtProtobuf/qprotobufoneof.h>
 #include <QtCore/qmetatype.h>
@@ -91,10 +94,15 @@ void ritual_ZN17QtProtobufPrivate14QProtobufOneof8setValueERK8QVarianti(
 }
 
 //  const QVariant &QtProtobufPrivate::QProtobufOneof::rawValue() const
+//  Changed by hand on 2026-12-06: it gives a copy, which Python owns, as
+//  RitualGenerator writes the ritual of a function giving a 'const
+//  QVariant &'. It gave the address of the QVariant inside the oneof, and
+//  the cute 'rawValue' removed what it was given when it let go of it: the
+//  oneof then removed its QVariant a second time, and the process ended.
 extern "C" Q_DECL_EXPORT
-const QVariant *ritual_ZNK17QtProtobufPrivate14QProtobufOneof8rawValueEv(
+QVariant *ritual_ZNK17QtProtobufPrivate14QProtobufOneof8rawValueEv(
     const QtProtobufPrivate::QProtobufOneof *self) {
-  return &(self->rawValue());
+  return new QVariant(self->rawValue());
 }
 
 //  QVariant &QtProtobufPrivate::QProtobufOneof::rawValue()
@@ -262,6 +270,27 @@ bool ritual_ZNK17QtProtobufPrivate14QProtobufOneof7isEqualI10QByteArrayLb1EEEbRK
     const QByteArray *otherValue,
     int fieldNumber) {
   return self->isEqual<QByteArray>(*otherValue, fieldNumber);
+}
+
+//  Added by hand on 2026-12-06, for QProtobufOneof.value and
+//  QProtobufOneof.isEqual: the number of the QMetaType of protobuf's whole
+//  number of a width and with or without a sign, 'QtProtobuf::sint32',
+//  'uint32', 'sint64' and 'uint64', which Qt declares as 'int32_t' to
+//  'uint64_t'. The compiler is asked, since the type of C++ behind the two
+//  of 64 bits differs by system ('long' on Linux, 'long long' on macOS and
+//  Windows), and Qt's templates take that one type alone. 0 for a width
+//  protobuf has no such number of.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_oneof_number_type(int bits, bool hasSign) {
+  if (bits == 32 && hasSign)
+    return QMetaType::fromType<QtProtobuf::sint32>().id();
+  if (bits == 32)
+    return QMetaType::fromType<QtProtobuf::uint32>().id();
+  if (bits == 64 && hasSign)
+    return QMetaType::fromType<QtProtobuf::sint64>().id();
+  if (bits == 64)
+    return QMetaType::fromType<QtProtobuf::uint64>().id();
+  return 0;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

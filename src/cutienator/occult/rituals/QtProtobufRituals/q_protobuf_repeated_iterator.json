@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtProtobuf/qprotobufrepeatediterator.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN25QProtobufRepeatedIteratorC1Ev": ["address"],
@@ -19,6 +19,9 @@
     "ritual_ZN25QProtobufRepeatedIterator4nextEv": ["address", "address"],
     "ritual_ZN25QProtobufRepeatedIterator7addNextEv": ["address", "address"],
     "ritual_ZN25QProtobufRepeatedIterator4pushEv": ["nothing", "address"],
+    "ritual_cute_repeated_iterator_from_hash": [
+      "address", "address", "int", "int"
+    ],
     "ritual_get_25QProtobufRepeatedIterator6m_impl": ["address", "address"],
     "ritual_set_25QProtobufRepeatedIterator6m_impl": [
       "nothing", "address", "address"

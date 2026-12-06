@@ -10,9 +10,9 @@
 //  'clear' and 'setGlyph', which Qt's library offers not.
 //  Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if (defined(Q_OS_WIN) || defined(Q_OS_DARWIN)) && QT_CONFIG(freetype)
-#include <QtGui/6.12.0/QtGui/private/qfontengine_ft_p.h>
+#include <QtGui/private/qfontengine_ft_p.h>
 
 //  bool QFontEngineFT::QGlyphSet::useFastGlyphData(glyph_t index, const
 //      QFixedPoint &subPixelPosition) const

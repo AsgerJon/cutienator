@@ -2,10 +2,10 @@
 //  QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverrequest_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtHttpServer/QtHttpServer>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverrequest_p.h>
+#include <QtHttpServer/private/qhttpserverrequest_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qhostaddress.h>
 #include <QtNetwork/qsslconfiguration.h>

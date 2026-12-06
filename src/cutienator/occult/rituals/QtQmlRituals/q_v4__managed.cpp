@@ -2,10 +2,10 @@
 //  QtQml/6.12.0/QtQml/private/qv4managed_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 8. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4managed_p.h>
+#include <QtQml/private/qv4managed_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 
@@ -160,11 +160,11 @@ QV4::VTableBase *ritual_cast_QV4_Managed_QV4_VTableBase(QV4::Managed *self) {
   return static_cast<QV4::VTableBase *>(self);
 }
 
-#include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4string_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4functionobject_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4arrayobject_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4errorobject_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4string_p.h>
+#include <QtQml/private/qv4functionobject_p.h>
+#include <QtQml/private/qv4arrayobject_p.h>
+#include <QtQml/private/qv4errorobject_p.h>
 
 //  QV4::Object *QV4::Managed::cast<QV4::Object>()
 extern "C" Q_DECL_EXPORT

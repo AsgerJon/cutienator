@@ -7,10 +7,10 @@
 //  the copied QScFixed got Qt's 'typedef int' for 32-bit words; the
 //  copied qSafeFloatToQScFixed lost an x86-64 guard Qt's source does not
 //  have (macOS on Apple silicon refused rasterizeLine without it).
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qpaintengine_raster_p.h>
+#include <QtGui/private/qpaintengine_raster_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtGui/qimage.h>
@@ -2101,7 +2101,7 @@ void ritual_own_ZN25QRasterPaintEnginePrivate18systemStateChangedEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtGui/6.12.0/QtGui/private/qdrawhelper_p.h>
+#include <QtGui/private/qdrawhelper_p.h>
 
 //  reads the data member QPaintDevice * QRasterPaintEnginePrivate::device
 extern "C" Q_DECL_EXPORT

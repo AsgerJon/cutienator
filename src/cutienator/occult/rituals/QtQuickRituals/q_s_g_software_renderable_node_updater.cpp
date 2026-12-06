@@ -2,10 +2,10 @@
 //  QtQuick/6.12.0/QtQuick/private/qsgsoftwarerenderablenodeupdater_p.h, Qt
 //  6.12.0. Edited by hand on 2026-11-25: added by hand, instances of
 //  templates of the class: 5. Kept as it is when the generator runs again.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgsoftwarerenderablenodeupdater_p.h>
+#include <QtQuick/private/qsgsoftwarerenderablenodeupdater_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

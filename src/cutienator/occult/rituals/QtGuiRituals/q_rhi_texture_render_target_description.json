@@ -95,6 +95,9 @@
     ],
     "ritual_set_34QRhiTextureRenderTargetDescription12m_depthLayer": [
       "nothing", "address", "int"
+    ],
+    "ritual_cute_rhi_set_color_attachments": [
+      "nothing", "address", "address", "long long"
     ]
   }
 }

@@ -5,9 +5,9 @@
 //  What DirectX has, as 'IDXGIAdapter1 *' and a 'LUID', is passed as an
 //  address.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qdxgihdrinfo_p.h>
+#include <QtGui/private/qdxgihdrinfo_p.h>
 #include <rhi/qrhi.h>
 
 //  QDxgiHdrInfo::QDxgiHdrInfo(IDXGIAdapter1 *adapter)

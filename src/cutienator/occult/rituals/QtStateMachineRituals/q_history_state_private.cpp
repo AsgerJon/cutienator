@@ -6,10 +6,10 @@
 //  header writes out is called.
 //  Not written: the constructor, which Qt's library offers not.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qhistorystate.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qhistorystate_p.h>
+#include <QtStateMachine/private/qhistorystate_p.h>
 
 //  QHistoryStatePrivate *QHistoryStatePrivate::get(QHistoryState *q)
 extern "C" Q_DECL_EXPORT

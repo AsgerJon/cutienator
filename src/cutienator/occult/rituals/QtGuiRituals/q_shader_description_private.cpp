@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qshaderdescription_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qshaderdescription_p.h>
+#include <QtGui/private/qshaderdescription_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qjsondocument.h>
 
@@ -77,7 +77,7 @@ void ritual_ZN25QShaderDescriptionPrivateD1Ev(
 //  in the place of an address and a count.
 
 #include <QtCore/qatomic.h>
-#include <QtGui/6.12.0/QtGui/rhi/qshaderdescription.h>
+#include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QAtomicInt QShaderDescriptionPrivate::ref

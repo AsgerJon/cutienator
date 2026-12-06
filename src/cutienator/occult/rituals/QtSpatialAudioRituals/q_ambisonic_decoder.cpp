@@ -7,10 +7,10 @@
 //  it for every processor, only one line of it for x86, and the destructor
 //  taken, which stands everywhere here, needs it whole (Apple silicon
 //  refused it). Kept as it is when the generator runs again.
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qtspatialaudioglobal_p.h>
+#include <QtSpatialAudio/private/qtspatialaudioglobal_p.h>
 #include <QtSpatialAudio/QtSpatialAudio>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qambisonicdecoder_p.h>
+#include <QtSpatialAudio/private/qambisonicdecoder_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtSpatialAudio/private/qambisonicdecoder_p.h>

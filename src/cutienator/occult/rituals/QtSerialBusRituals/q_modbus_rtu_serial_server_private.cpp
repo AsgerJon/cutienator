@@ -2,13 +2,13 @@
 //  QtSerialBus/6.12.0/QtSerialBus/private/qmodbusrtuserialserver_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtSerialBus/qtserialbusglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(modbus_serialport)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtSerialBus/qmodbusrtuserialserver.h>
 #include <QtSerialBus/QtSerialBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSerialBus/6.12.0/QtSerialBus/private/qmodbusrtuserialserver_p.h>
+#include <QtSerialBus/private/qmodbusrtuserialserver_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

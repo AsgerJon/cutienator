@@ -9,9 +9,9 @@
 //  it out of QPlatformFontDatabase; and the template
 //  'QCoreTextFontDatabaseEngineFactory'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtGui/6.12.0/QtGui/private/qcoretextfontdatabase_p.h>
+#include <QtGui/private/qcoretextfontdatabase_p.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstringlist.h>

@@ -4,7 +4,9 @@ Qt3DCore::QEntity binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qentity.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qentity.h, Qt 6.12.0. Changes made here are lost, save
+#  'componentsOfType', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, List, Optional
 
   from ..QtCore import QMetaObject
 
@@ -73,9 +75,12 @@ class QEntity(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DCore::QEntity. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QEntity that has no cute function yet,
-    'componentsOfType', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's template choosing a type at the call, 'componentsOfType', is written
+    by hand, in Python: the type is an argument, as
+    'componentsOfType<Qt3DCore::QTransform>()' is
+    'componentsOfType(Qt3DCore.QTransform)'. It gives a list of Python, as
+    'QObject.findChildren' does: Qt has a 'QList<T *>' only of the classes
+    its own functions hand around.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,16 +381,82 @@ class QEntity(Qt3DCore.QNode):
     address = self.uglySide.call('ritual_ZN8Qt3DCore7QEntity6d_funcEv')
     return Qt3DCore.QEntityPrivate._cuteAt(address)
 
-  @staticmethod
-  def componentsOfType(*__, **_) -> Never:
+  @overload(type)
+  def componentsOfType(self, cls: type) -> List[Any]:
     """
-    Qt's 'Qt3DCore::QEntity::componentsOfType': a template: a pattern and no
-    single function.
+    Gives the components of the entity that are of a class, or of a class
+    built on it, as Qt's template 'QList<T *>
+    Qt3DCore::QEntity::componentsOfType<T>() const':
+    'componentsOfType<Qt3DCore::QTransform>()' is
+    'componentsOfType(Qt3DCore.QTransform)'. Written by hand, in Python,
+    as Qt's: each of 'components()' that Qt's 'qobject_cast' gives as the
+    class.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qentity.html#componentsOfType
+
+    How a component is asked
+    ------------------------
+
+    - For a cute class: by the meta-object of the class, as 'qobject_cast'
+      asks, 'component.metaObject().inherits(...)'. A component C++ made
+      and Python has only as a QComponent so far is given as an object of
+      the class asked for.
+    - For a class of a program: by 'isinstance'. Only an object the
+      program made is of such a class, and Python has it as that.
+
+    Parameters
+    ----------
+
+    cls : type
+      The class: a cute class of a QObject, as Qt3DCore.QTransform, or a
+      class of a program built on one.
+
+    Returns
+    -------
+
+    List[Any]
+      The components, in the order 'components()' has them: a list of
+      Python, as 'QObject.findChildren' gives, since Qt has a 'QList<T *>'
+      only of the classes its own functions hand around.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no class of a QObject, or a class of Qt that Qt does not
+      mark Q_OBJECT: 'qobject_cast' refuses both when C++ is compiled.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QEntity.componentsOfType' has no cute function yet. Qt's "
-        "'Qt3DCore::QEntity::componentsOfType': a template: a pattern and "
-        "no single function.")
+    if not issubclass(cls, QObject):
+      infoSpec = """Qt's 'Qt3DCore::QEntity::componentsOfType' takes a
+      class of a QObject, as Qt3DCore.QTransform, not '%s'."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    meta = None
+    qtName = vars(cls).get('__qt_class__', None)
+    if isinstance(qtName, str):
+      from ..QtCore import QMetaObject
+      meta = QMetaObject.staticMetaObject(cls)
+      if meta.className() != qtName:
+        infoSpec = """Qt's 'qobject_cast' takes a class Qt marks Q_OBJECT,
+        which '%s' is not: its meta-object is that of '%s'."""
+        info = infoSpec % (qtName, meta.className())
+        raise TypeError(' '.join(info.split()))
+    found = []
+    for component in self.components():
+      if meta is None:
+        #  A class of a program: Python has each object of it as that.
+        if isinstance(component, cls):
+          found.append(component)
+        continue
+      #  'qobject_cast<T *>(component)', as Qt's 'QMetaObject::cast' asks.
+      if not component.metaObject().inherits(meta):
+        continue
+      if not isinstance(component, cls):
+        #  C++ made it, and Python did not find its class by the name
+        #  Qt has for it: a new cute object of the class asked for.
+        component = cls._cuteAnew(component.uglySide.getAddress())
+      found.append(component)
+    return found
 
 
 #  Qt's 'QList<Qt3DCore::QEntity *>': the list of Qt3DCore::QEntity, which

@@ -4,17 +4,17 @@
 //  the class: 2. Kept as it is when the generator runs again. Also added by
 //  hand on 2026-11-25, rituals for functions the generator leaves out: 1.
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_delegate_model)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmllistcompositor_p.h>
+#include <QtQmlModels/private/qqmllistcompositor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQmlModels/private/qqmllistcompositor_p.h>
 #include <QtCore/qvarlengtharray.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmladaptormodel_p.h>
+#include <QtQmlModels/private/qqmladaptormodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from

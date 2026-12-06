@@ -7,9 +7,9 @@
 //  which its header writes out, is called. Not written: the other
 //  constructor and the destructor.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qwindowsfontdatabase_p.h>
+#include <QtGui/private/qwindowsfontdatabase_p.h>
 #include <QtCore/qstring.h>
 
 //  QWindowsFontDatabase::FontHandle::FontHandle(const QString &name)

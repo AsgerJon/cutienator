@@ -1,16 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrview_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #include <QtQuick3DXr/QtQuick3DXr>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrview_p.h>
+#include <QtQuick3DXr/private/qquick3dxrview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dpickresult_p.h>
+#include <QtQuick3D/private/qquick3dpickresult_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qvariant.h>
@@ -776,7 +776,7 @@ const QMetaObject *ritual_method_list_QQuick3DXrView() {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxritem_p.h>
+#include <QtQuick3DXr/private/qquick3dxritem_p.h>
 
 //  reads the data member bool QQuick3DXrView::m_quitOnSessionEnd
 extern "C" Q_DECL_EXPORT
@@ -854,7 +854,7 @@ void ritual_set_14QQuick3DXrView10m_xrOrigin(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dsceneenvironment_p.h>
+#include <QtQuick3D/private/qquick3dsceneenvironment_p.h>
 
 //  reads the data member QPointer<QQuick3DSceneEnvironment>
 //      QQuick3DXrView::m_pendingSceneEnvironment

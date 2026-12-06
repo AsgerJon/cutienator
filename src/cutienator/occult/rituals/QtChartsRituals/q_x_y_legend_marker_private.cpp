@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCharts/6.12.0/QtCharts/private/qxylegendmarker_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/qxylegendmarker.h>
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/qxylegendmarker_p.h>
+#include <QtCharts/private/qxylegendmarker_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

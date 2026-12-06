@@ -11,7 +11,7 @@
 //  defined outside the header; the signals; the private updateData,
 //  neither inline nor virtual.
 #include <QtQuick3D/qtquick3dglobal.h>
-#include <QtQuick3DPhysicsHelpers/6.12.0/QtQuick3DPhysicsHelpers/private/qcapsulegeometry_p.h>
+#include <QtQuick3DPhysicsHelpers/private/qcapsulegeometry_p.h>
 
 //  const QMetaObject *CapsuleGeometryPhysics::metaObject() const
 extern "C" Q_DECL_EXPORT

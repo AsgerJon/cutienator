@@ -2,15 +2,15 @@
 //  QtCore/6.12.0/QtCore/private/qanimationgroup_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(animation)
 #if QT_CONFIG(animation)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/qanimationgroup.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qabstractanimation_p.h>
-#include <QtCore/6.12.0/QtCore/private/qanimationgroup_p.h>
+#include <QtCore/private/qabstractanimation_p.h>
+#include <QtCore/private/qanimationgroup_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

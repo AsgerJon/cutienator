@@ -4,11 +4,11 @@
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
 //  longer does. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/qtextstream.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qtextstream_p.h>
+#include <QtCore/private/qtextstream_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qchar.h>

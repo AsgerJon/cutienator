@@ -6,7 +6,8 @@ QLatin1String binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qlatin1stringview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-05, and '_findTokenNeedle', 'arg', 'tokenize', written
+#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Never, Optional, Tuple
+  from typing import Any, Iterator, List, Never, Optional, Tuple
 
   from . import QByteArray, QByteArrayView, QChar, QLatin1Char
 else:
@@ -198,9 +199,19 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLatin1String back gives a copy the ritual made for
     Python, in a new cute QLatin1String.
-  - Each name of Qt's QLatin1String that has no cute function yet, 'arg',
-    'crbegin', 'crend', 'rbegin', 'rend', 'tokenize', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QLatin1String that has no cute function yet,
+    'crbegin', 'crend', 'rbegin', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
+  - Qt's template taking any number of arguments, 'arg', is written by
+    hand, on the ritual written by hand for the 'arg' of QAnyStringView:
+    each argument is what C++ makes a QAnyStringView of unasked, a str,
+    bytes, a text or a letter of Qt, as "view.arg('a', b'b')". A number is
+    refused with 'TypeError', as C++ refuses it, and never reaches C++.
+  - Qt's template taking a separator of any type, 'tokenize', is written by
+    hand, in Python as Qt's own lines, on 'indexOf' and 'sliced': the
+    separator is a str, a text or a letter of Qt, the flags come in either
+    order, and the range Qt gives is a list of the parts, as
+    "view.tokenize(',', Qt.SplitBehavior.SkipEmptyParts)".
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3073,15 +3084,60 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     #  void QLatin1String::verify(qsizetype pos, qsizetype n) const
     self.uglySide.call('ritual_ZNK13QLatin1String6verifyExx', pos, n)
 
-  @staticmethod
-  def arg(*__, **_) -> Never:
+  def arg(self, *args: object) -> str:
     """
-    Qt's 'QLatin1String::arg': a template: a pattern and no single function.
+    Gives the text of this view with its place markers, as '%1' and '%2',
+    replaced by the texts given, as Qt's template 'QString
+    QLatin1String::arg<Args...>(Args &&...args) const'. Written by hand:
+    any number of arguments is taken, and a QAnyStringView is made of this
+    view and of each of them, as Qt's template makes them unasked. The
+    ritual written by hand for the 'arg' of QAnyStringView hands them to
+    the function Qt's templates of 'arg' all hand them to,
+    'QtPrivate::argToQString'.
+
+    The arguments do not go by their place in the call: the first one
+    replaces every marker of the lowest number in the text, the second
+    one every marker of the next lowest, and so on. A marker no argument
+    is left for stays as it is. Where more arguments are given than the
+    text has numbers, Qt says so in a warning and uses the first ones.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#arg
+
+    Parameters
+    ----------
+
+    *args : object
+      The texts, each one of these:
+
+      - a str, which is Qt's QString, or a QString, a QStringView or a
+        QAnyStringView;
+      - bytes or a bytearray, which are Qt's QByteArray, or a QByteArray
+        or a QByteArrayView: read as UTF-8;
+      - a QLatin1String, read as Latin-1;
+      - one letter: a QChar, a QLatin1Char, a member of
+        'QChar.SpecialCharacter', or one of cutienator's sized numbers
+        'quint16', 'qint16' and 'quint8', which are C++'s 'ushort',
+        'short' and 'uchar';
+      - None, which is C++'s 'nullptr': the view of nothing, which puts
+        nothing in the place of its markers.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+
+    Raises
+    ------
+
+    TypeError
+      An argument is none of those, as an int or a float: C++ makes no
+      QAnyStringView of a number, so give its text, as 'str(5)'. Nothing
+      reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QLatin1String.arg' has no cute function yet. Qt's "
-        "'QLatin1String::arg': a template: a pattern and no single function."
-    )
+    from . import QAnyStringView
+    return QAnyStringView._argToQStringDispatch(
+        'QLatin1String::arg', self, args)
 
   @staticmethod
   def crbegin(*__, **_) -> Never:
@@ -3139,16 +3195,165 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         "has no cute class: Python goes through it backwards with "
         "reversed(x).")
 
+  @overload(object)
+  @overload(object, Qt.SplitBehavior)
+  @overload(object, Qt.SplitBehavior, Qt.CaseSensitivity)
+  def tokenize(
+      self,
+      needle: object,
+      sb: Qt.SplitBehavior = Qt.SplitBehavior.KeepEmptyParts,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> List[QLatin1String]:
+    """
+    Splits this text at every place a separator stands, and gives the
+    parts, as Qt's template 'auto QLatin1String::tokenize<Needle,
+    Flags...>(Needle &&needle, Flags...flags) const'. Written by hand, in
+    Python as Qt's own lines, on the cute functions 'indexOf' and 'sliced'
+    of this class: the type of the separator is that of the value given,
+    as C++ takes it from the argument, and the flags are those Qt's
+    template takes, in either order.
+
+    Qt's template gives a QStringTokenizer, a range of C++ that finds the
+    next part when it is asked for it. That is a class template, which has
+    no cute class, and what Python has for a range is a list: every part
+    is found at this call, by the lines Qt's QStringTokenizer finds them
+    one at a time by, and the list of them is given.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#tokenize
+
+    Parameters
+    ----------
+
+    needle : object
+      The separator: a str, which is Qt's QString, a QString, a QStringView
+      or a QLatin1String, or one letter, a QChar or a QLatin1Char. An
+      empty one splits the text into its letters, with an empty part
+      before and after them.
+
+    sb : Qt.SplitBehavior
+      Whether empty parts are given as well. May be left out, as in Qt: it
+      is then Qt.SplitBehavior.KeepEmptyParts.
+
+    cs : Qt.CaseSensitivity
+      Whether the separator is found only in the case it is written in.
+      May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    List[QLatin1String]
+      The parts in their order, each a new cute QLatin1String around the
+      copy Qt gave back, which Python owns. Each reads the letters of this
+      one, and keeps it while it is held.
+
+    Raises
+    ------
+
+    TypeError
+      'needle' is none of those, as bytes or a number: Qt's template has
+      no view for it, and C++ refuses it.
+    """
+    #  The signature takes any object for the separator, and its type is
+    #  read in '_findTokenNeedle': with one signature for a str, worktoy
+    #  makes a str of bytes to fit the call, and Qt's template refuses
+    #  bytes.
+    needle, needleSize = QLatin1String._findTokenNeedle(needle)
+    skips = bool(sb.value & Qt.SplitBehavior.SkipEmptyParts.value)
+    tokens = []
+    #  From here on as Qt's 'QStringTokenizerBase::next', with the names
+    #  of its 'tokenizer_state'.
+    start, extra = 0, 0
+    while True:
+      end = self.indexOf(needle, start + extra, cs)
+      if end >= 0:
+        #  A separator is found: the part before it.
+        token = self.sliced(start, end - start)
+        start = end + needleSize
+        extra = 0 if needleSize else 1
+      else:
+        #  No separator is left: the last part.
+        token = self.sliced(start)
+      if not (skips and token.isEmpty()):
+        token.__kept_bytes__ = (self,)
+        tokens.append(token)
+      if end < 0:
+        return tokens
+
+  @overload(object, Qt.CaseSensitivity)
+  @overload(object, Qt.CaseSensitivity, Qt.SplitBehavior)
+  def tokenize(
+      self,
+      needle: object,
+      cs: Qt.CaseSensitivity,
+      sb: Qt.SplitBehavior = Qt.SplitBehavior.KeepEmptyParts,
+  ) -> List[QLatin1String]:
+    """
+    Splits this text at every place a separator stands, with the two flags
+    in the other order, which Qt's template 'auto
+    QLatin1String::tokenize<Needle, Flags...>(Needle &&needle,
+    Flags...flags) const' takes as well. Written by hand, on the form with
+    'sb' first; see there.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#tokenize
+
+    Parameters
+    ----------
+
+    needle : object
+      The separator, as the form with 'sb' first takes it.
+
+    cs : Qt.CaseSensitivity
+      Whether the separator is found only in the case it is written in.
+
+    sb : Qt.SplitBehavior
+      Whether empty parts are given as well. May be left out, as in Qt: it
+      is then Qt.SplitBehavior.KeepEmptyParts.
+
+    Returns
+    -------
+
+    List[QLatin1String]
+      The parts in their order, as the form with 'sb' first gives them.
+    """
+    return self.tokenize(needle, sb, cs)
+
   @staticmethod
-  def tokenize(*__, **_) -> Never:
+  def _findTokenNeedle(needle: object) -> Tuple[Any, int]:
+    """Gives the separator 'tokenize' was handed as the view Qt's
+    QStringTokenizer makes of it ('QtPrivate::Tok::ViewFor'), in the form
+    the cute 'indexOf' of this class takes that view in, and its size in
+    letters, as Qt's 'QtPrivate::Tok::tokenSize' gives it: a str for a
+    QStringView, which Qt makes of a QString too; a QLatin1String; or a
+    QChar, of the size 1, which Qt makes of a QLatin1Char too. Written by
+    hand.
+
+    Raises
+    ------
+
+    TypeError
+      Qt's template has no view for the type of 'needle'.
     """
-    Qt's 'QLatin1String::tokenize': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.tokenize' has no cute function yet. Qt's "
-        "'QLatin1String::tokenize': a template: a pattern and no single "
-        "function.")
+    from . import QChar, QLatin1Char, QString, QStringView
+    if isinstance(needle, QStringView):
+      needle = needle.toString()
+    elif isinstance(needle, QString):
+      needle = needle.sliced(0)
+    if isinstance(needle, str):
+      #  The size is in letters of two bytes, as a QString counts them.
+      letters = needle.encode(Rituals.__text_encoding__, 'surrogatepass')
+      return needle, len(letters) // 2
+    if isinstance(needle, QLatin1String):
+      return needle, needle.size()
+    if isinstance(needle, QChar):
+      return needle, 1
+    if isinstance(needle, QLatin1Char):
+      return QChar(needle.unicode(), 0), 1
+    infoSpec = """Qt's 'QLatin1String::tokenize' takes a separator that is
+    a text of two bytes a letter or of Latin-1, or one letter: a str, a
+    QString, a QStringView, a QLatin1String, a QChar or a QLatin1Char;
+    not a '%s'."""
+    raise TypeError(' '.join((infoSpec % type(needle).__name__).split()))
 
 
 #  Qt's 'QList<QLatin1String>': the list of QLatin1String, which

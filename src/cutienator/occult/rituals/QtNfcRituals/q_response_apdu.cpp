@@ -6,10 +6,10 @@
 //  dev_tooling.RitualGenerator, with its probe compiled as the summon
 //  compiles the file, which its probe of every part at once refused. Kept as
 //  it is when the generator runs again.
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/QtNfc>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNfc/6.12.0/QtNfc/private/qapduutils_p.h>
+#include <QtNfc/private/qapduutils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmodel_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmodel_p.h>
+#include <QtQuick3D/private/qquick3dmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 
@@ -33,7 +33,7 @@ void ritual_ZN15QQuick3DBounds3D1Ev(QQuick3DBounds3 *self) {
 //  in the place of an address and a count.
 
 #include <QtQuick3DUtils/QtQuick3DUtils>
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgbounds3_p.h>
+#include <QtQuick3DUtils/private/qssgbounds3_p.h>
 
 //  QQuick3DBounds3::QQuick3DBounds3()
 extern "C" Q_DECL_EXPORT

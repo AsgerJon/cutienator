@@ -16,7 +16,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h>
+#include <QtGui/qpa/qplatformwindow_p.h>
 
 //  Only a class built on QWindow may call these functions of it.
 //  This one is, and makes them free for the rituals to call.

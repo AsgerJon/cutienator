@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickTimeline/6.12.0/QtQuickTimeline/private/qquickkeyframe_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuickTimeline/6.12.0/QtQuickTimeline/private/qtquicktimelineglobal_p.h>
+#include <QtQuickTimeline/private/qtquicktimelineglobal_p.h>
 #include <QtQuickTimeline/QtQuickTimeline>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTimeline/6.12.0/QtQuickTimeline/private/qquickkeyframe_p.h>
+#include <QtQuickTimeline/private/qquickkeyframe_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #if QT_CONFIG(easingcurve)

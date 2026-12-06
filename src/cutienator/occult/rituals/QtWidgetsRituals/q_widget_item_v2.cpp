@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost.
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/qlayoutitem.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>

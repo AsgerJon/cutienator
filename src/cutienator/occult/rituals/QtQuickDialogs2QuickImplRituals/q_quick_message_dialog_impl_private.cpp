@@ -1,12 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickDialogs
 //  2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickmessagedialogimp
 //  l_p_p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
 #include <QtQuickDialogs2QuickImpl/QtQuickDialogs2QuickImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickmessagedialogimpl_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qeventpoint.h>
 #include <QtCore/qpoint.h>
@@ -573,7 +573,7 @@ void ritual_set_30QQuickMessageDialogImplPrivate18m_showDetailedText(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtGui/qpa/qplatformdialoghelper.h>
 
 //  reads the data member QSharedPointer<QMessageDialogOptions>
 //      QQuickMessageDialogImplPrivate::options

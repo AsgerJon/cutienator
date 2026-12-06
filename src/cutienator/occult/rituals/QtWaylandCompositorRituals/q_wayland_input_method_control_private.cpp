@@ -3,16 +3,16 @@
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
+#include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #if QT_CONFIG(im)
 #if QT_CONFIG(im)
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
+#include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #if QT_CONFIG(im)
 #include <QtWaylandCompositor/qwaylandinputmethodcontrol.h>
 #endif
 #include <QtWaylandCompositor/QtWaylandCompositor>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qwaylandinputmethodcontrol_p.h>
+#include <QtWaylandCompositor/private/qwaylandinputmethodcontrol_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QWaylandInputMethodControl *QWaylandInputMethodControlPrivate::q_func()

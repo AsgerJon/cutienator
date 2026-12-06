@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSql/6.12.0/QtSql/private/qsqldriver_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtSql/6.12.0/QtSql/private/qtsqlglobal_p.h>
+#include <QtSql/private/qtsqlglobal_p.h>
 #include <QtSql/qsqldriver.h>
 #include <QtSql/QtSql>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSql/6.12.0/QtSql/private/qsqldriver_p.h>
+#include <QtSql/private/qsqldriver_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSqlDriver *QSqlDriverPrivate::q_func()

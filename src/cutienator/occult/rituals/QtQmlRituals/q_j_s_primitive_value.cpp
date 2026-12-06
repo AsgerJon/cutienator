@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/qjsprimitivevalue.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 5. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-06: operate and
+//  operateOnIntegers for each struct of operators (20 rituals, at the end).
 #include <QtQml/QtQml>
 #include <QtQml/qjsprimitivevalue.h>
 #include <QtCore/qstring.h>
@@ -442,4 +443,205 @@ void ritual_set_17QJSPrimitiveValue1d(
     QJSPrimitiveValue *self,
     const QJSPrimitiveValue::QJSPrimitiveValuePrivate *value) {
   self->d = *value;
+}
+
+//  Added by hand on 2026-12-06, for QJSPrimitiveValue.operate and
+//  operateOnIntegers: Qt's templates for each of the four structs of
+//  operators, and for the whole numbers each takes ('int' or 'bool'),
+//  as Qt's 'operate' calls them.
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operate<AddOperators>(
+//      const QJSPrimitiveValue &lhs, const QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_AddOperators(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(
+      QJSPrimitiveValue::operate<QJSPrimitiveValue::AddOperators>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<AddOperators,
+//      int, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_AddOperators_int_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::AddOperators, int, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<AddOperators,
+//      int, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_AddOperators_int_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::AddOperators, int, bool>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<AddOperators,
+//      bool, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_AddOperators_bool_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::AddOperators, bool, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<AddOperators,
+//      bool, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_AddOperators_bool_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::AddOperators, bool, bool>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operate<SubOperators>(
+//      const QJSPrimitiveValue &lhs, const QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_SubOperators(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(
+      QJSPrimitiveValue::operate<QJSPrimitiveValue::SubOperators>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<SubOperators,
+//      int, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_SubOperators_int_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::SubOperators, int, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<SubOperators,
+//      int, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_SubOperators_int_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::SubOperators, int, bool>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<SubOperators,
+//      bool, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_SubOperators_bool_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::SubOperators, bool, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<SubOperators,
+//      bool, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_SubOperators_bool_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::SubOperators, bool, bool>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operate<MulOperators>(
+//      const QJSPrimitiveValue &lhs, const QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_MulOperators(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(
+      QJSPrimitiveValue::operate<QJSPrimitiveValue::MulOperators>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<MulOperators,
+//      int, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_MulOperators_int_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::MulOperators, int, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<MulOperators,
+//      int, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_MulOperators_int_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::MulOperators, int, bool>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<MulOperators,
+//      bool, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_MulOperators_bool_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::MulOperators, bool, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<MulOperators,
+//      bool, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_MulOperators_bool_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::MulOperators, bool, bool>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operate<DivOperators>(
+//      const QJSPrimitiveValue &lhs, const QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_DivOperators(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(
+      QJSPrimitiveValue::operate<QJSPrimitiveValue::DivOperators>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<DivOperators,
+//      int, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_DivOperators_int_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::DivOperators, int, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<DivOperators,
+//      int, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_DivOperators_int_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::DivOperators, int, bool>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<DivOperators,
+//      bool, int>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_DivOperators_bool_int(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::DivOperators, bool, int>(*lhs, *rhs));
+}
+
+//  QJSPrimitiveValue QJSPrimitiveValue::operateOnIntegers<DivOperators,
+//      bool, bool>(const QJSPrimitiveValue &lhs, const
+//      QJSPrimitiveValue &rhs)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_cute_operate_on_integers_DivOperators_bool_bool(
+    const QJSPrimitiveValue *lhs, const QJSPrimitiveValue *rhs) {
+  return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
+      QJSPrimitiveValue::DivOperators, bool, bool>(*lhs, *rhs));
 }

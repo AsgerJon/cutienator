@@ -2,10 +2,10 @@
 //  Qt3DCore/6.12.0/Qt3DCore/private/qabstractnodefactory_p.h, Qt 6.12.0.
 //  Edited by hand on 2026-11-25: added by hand, instances of templates of
 //  the class: 2. Kept as it is when the generator runs again.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
 #include <Qt3DCore/Qt3DCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qabstractnodefactory_p.h>
+#include <Qt3DCore/private/qabstractnodefactory_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QList>
 #include <Qt3DCore/qnode.h>

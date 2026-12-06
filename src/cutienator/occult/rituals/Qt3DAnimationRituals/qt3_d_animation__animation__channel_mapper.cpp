@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/6.12.0/Qt3DAnimation/private/channelmapper_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
+#include <Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/channelmapper_p.h>
+#include <Qt3DAnimation/private/channelmapper_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/Qt3DCore>
 #include <QtCore/QVector>
@@ -260,7 +260,7 @@ void ritual_drop_Qt3DAnimation_Animation_ChannelMapper__QVector_Qt3DAnimation_An
 //  in the place of an address and a count.
 
 #include <Qt3DCore/qnodeid.h>
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/channelmapping_p.h>
+#include <Qt3DAnimation/private/channelmapping_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member Qt3DCore::QNodeIdVector

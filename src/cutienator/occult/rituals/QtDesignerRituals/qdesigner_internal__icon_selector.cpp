@@ -5,16 +5,16 @@
 //  Not written: 'qt_metacast'. The class declares no virtual function
 //  but its destructor, so it has no 'own_' rituals.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtDesigner/QtDesigner>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/iconselector_p.h>
+#include <QtDesigner/private/iconselector_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
-#include <QtDesigner/6.12.0/QtDesigner/private/qdesigner_utils_p.h>
+#include <QtDesigner/private/qdesigner_utils_p.h>
 #include <cstring>
 
 //  A qdesigner_internal::IconSelector that Python can take functions over

@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DParti
 //  cles/6.12.0/QtQuick3DParticles/private/qquick3dparticleaffector_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
+#include <QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
 #include <QtQuick3DParticles/QtQuick3DParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleaffector_p.h>
+#include <QtQuick3DParticles/private/qquick3dparticleaffector_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticledata_p.h>
+#include <QtQuick3DParticles/private/qquick3dparticledata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtQuick3D/qquick3dobject.h>
@@ -649,7 +649,7 @@ void ritual_drop_QQuick3DParticleAffector__QQmlListProperty_QQuick3DParticle(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticle_p.h>
+#include <QtQuick3DParticles/private/qquick3dparticle_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QQuick3DParticle *>

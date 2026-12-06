@@ -5,7 +5,7 @@
 //  '__has_include(<xkbcommon/xkbcommon.h>)', as that header includes
 //  xkbcommon's, which a machine with Qt's kit but without the development
 //  headers of xkbcommon lacks. Kept as it is when the generator runs again.
-#include <QtWaylandCompositor/6.12.0/QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
+#include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #include <QtWaylandCompositor/qwaylandtextinputv3.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtWaylandCompositor/qwaylandtextinputv3.h>

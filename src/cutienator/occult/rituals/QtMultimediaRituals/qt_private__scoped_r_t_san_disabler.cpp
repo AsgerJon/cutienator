@@ -2,12 +2,12 @@
 //  QtMultimedia/6.12.0/QtMultimedia/private/qtmm_rtsan_support_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if !(defined(__has_feature) && __has_feature(realtime_sanitizer))
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmm_rtsan_support_p.h>
+#include <QtMultimedia/private/qtmm_rtsan_support_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QtPrivate::ScopedRTSanDisabler::ScopedRTSanDisabler()

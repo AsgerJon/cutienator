@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativeplace_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativeplace_p.h>
+#include <QtLocation/private/qdeclarativeplace_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtLocation/qplace.h>
@@ -947,7 +947,7 @@ void ritual_drop_QDeclarativePlace__QQmlListProperty_QDeclarativeCategory(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativecategory_p.h>
+#include <QtLocation/private/qdeclarativecategory_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QDeclarativeCategory *>

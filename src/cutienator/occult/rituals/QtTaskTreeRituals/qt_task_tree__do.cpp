@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qtasktree.h>
 #include <QtTaskTree/QtTaskTree>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

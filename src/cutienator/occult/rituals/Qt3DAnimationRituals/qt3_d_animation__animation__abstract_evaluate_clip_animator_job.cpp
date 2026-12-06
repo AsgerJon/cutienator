@@ -7,10 +7,10 @@
 //  written.
 //  Not written: the protected constructor and setPostFrameData (takes a
 //  QList).
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
+#include <Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/abstractevaluateclipanimatorjob_p.h>
+#include <Qt3DAnimation/private/abstractevaluateclipanimatorjob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -110,7 +110,7 @@ inline void AbstractEvaluateClipAnimatorJob::setPostFrameData(const AnimationRec
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/animationutils_p.h>
+#include <Qt3DAnimation/private/animationutils_p.h>
 #include <QtCore/qlist.h>
 
 //  void Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::setPostFr

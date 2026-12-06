@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPdf/6.12.0/QtPdf/private/qpdffile_p.h, Qt 6.12.0. Changes made here are
 //  lost.
-#include <QtPdf/6.12.0/QtPdf/private/qtpdfglobal_p.h>
+#include <QtPdf/private/qtpdfglobal_p.h>
 #include <QtPdf/QtPdf>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPdf/6.12.0/QtPdf/private/qpdffile_p.h>
+#include <QtPdf/private/qpdffile_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 

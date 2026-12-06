@@ -10,11 +10,11 @@
 //  as on macOS, Qt's writePerChar, evenParity, getTermios, setTermios and
 //  getSystemError are taken from qserialport_unix.cpp, as writeToPort calls
 //  the first there. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtSerialPort/qserialport.h>
 #include <QtSerialPort/QtSerialPort>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSerialPort/6.12.0/QtSerialPort/private/qserialport_p.h>
+#include <QtSerialPort/private/qserialport_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <cstring>

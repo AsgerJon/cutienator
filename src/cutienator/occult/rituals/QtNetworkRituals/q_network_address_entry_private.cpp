@@ -2,12 +2,12 @@
 //  QtNetwork/6.12.0/QtNetwork/private/qnetworkinterface_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if !defined(QT_NO_NETWORKINTERFACE)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qnetworkinterface_p.h>
+#include <QtNetwork/private/qnetworkinterface_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QNetworkAddressEntryPrivate::~QNetworkAddressEntryPrivate()
@@ -26,7 +26,7 @@ void ritual_ZN27QNetworkAddressEntryPrivateD1Ev(
 #if !defined(QT_NO_NETWORKINTERFACE)
 #include <QtNetwork/qhostaddress.h>
 #include <QtCore/qdeadlinetimer.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qhostaddress_p.h>
+#include <QtNetwork/private/qhostaddress_p.h>
 
 //  QNetworkAddressEntryPrivate::QNetworkAddressEntryPrivate()
 extern "C" Q_DECL_EXPORT

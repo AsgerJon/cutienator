@@ -3,10 +3,10 @@
 //  Edited by hand on 2026-11-30: the constructor, with the code its
 //  table of virtual functions needs, is added at the end. Kept as it
 //  is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtProtobuf/QtProtobuf>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtProtobuf/6.12.0/QtProtobuf/private/qprotobufserializer_p.h>
+#include <QtProtobuf/private/qprotobufserializer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

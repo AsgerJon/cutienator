@@ -6,10 +6,10 @@
 //  for both, as Python's own 'os' and 'msvcrt' hand both out as whole
 //  numbers: the address through 'qintptr' on Windows. Kept as it is when
 //  the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qlockfile_p.h>
+#include <QtCore/private/qlockfile_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

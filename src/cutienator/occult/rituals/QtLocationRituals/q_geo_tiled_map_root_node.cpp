@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeotiledmapscene_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeotiledmapscene_p_p.h>
+#include <QtLocation/private/qgeotiledmapscene_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <cstring>
@@ -201,7 +201,7 @@ void ritual_set_20QGeoTiledMapRootNode9wrapRight(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtLocation/private/qgeotilespec_p.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgtexture.h>
 #include <QtCore/qmap.h>

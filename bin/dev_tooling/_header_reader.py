@@ -275,6 +275,12 @@ class HeaderReader:
   #  folder, as the own list of a part has them.
   __include_line__ = re.compile(r'^#include <(\S+\.h)>$')
 
+  #  A header file Qt keeps apart named by its place in the header
+  #  folder, the version of Qt in it, as
+  #  '<QtCore/6.12.0/QtCore/private/qobject_p.h>'.
+  __versioned_name__ = re.compile(
+      r'<([^<>/\s]+)/(\d+\.\d+\.\d+)/\1/([^<>\s]+)>')
+
   #  Fallback Variables
 
   #  Private Variables
@@ -1451,6 +1457,72 @@ class HeaderReader:
     partName = self.getPartName()
     ownLine = '#include <%s/%s>\n' % (partName, partName)
     return '%s%s' % (ownLine, self._getIncludeLine(reached))
+
+  @classmethod
+  def dropVersion(cls, text: str) -> str:
+    """
+    Gives the text with every header file Qt keeps apart named without
+    the version of Qt, as Qt's own files name it:
+    '<QtCore/6.12.0/QtCore/private/qobject_p.h>' becomes
+    '<QtCore/private/qobject_p.h>'. A ritual file names them so and
+    compiles against any version of Qt: 'Summon' looks in the folder of
+    the version it builds against, as 'include/QtCore/6.12.1'.
+
+    Parameters
+    ----------
+
+    text : str
+      Lines of C++, as
+      '#include <QtGui/6.12.0/QtGui/qpa/qplatformwindow.h>'.
+
+    Returns
+    -------
+
+    str
+      The text, each such name without the version.
+
+    Raises
+    ------
+
+    ValueError
+      A header file lies in the folder of the version itself, not in a
+      folder in it: without the version, its name would be that of a
+      public header file of the part.
+    """
+    if not isinstance(text, str):
+      raise TypeException('text', text, str)
+
+    def drop(match: Any) -> str:
+      """Gives one name without the version."""
+      partName, version, inner = match.groups()
+      if '/' not in inner:
+        infoSpec = """The header file '%s' lies in the folder of the
+        version '%s' of %s itself; named without the version, it would
+        be a public header file of the part."""
+        info = infoSpec % (inner, version, partName)
+        raise ValueError(' '.join(info.split()))
+      return '<%s/%s>' % (partName, inner)
+
+    return cls.__versioned_name__.sub(drop, text)
+
+  @classmethod
+  def isApartName(cls, name: str) -> bool:
+    """
+    Says whether a header file named as a ritual file names it, as
+    'QtGui/qpa/qplatformwindow.h', is one Qt keeps apart: its second
+    part is a folder in the folder of the version of the part, as
+    'QtGui/6.12.0/QtGui/qpa' ('private', 'qpa', 'rhi', 'ssg').
+    """
+    if not isinstance(name, str):
+      raise TypeException('name', name, str)
+    pieces = name.split('/')
+    if len(pieces) < 3:
+      return False
+    partName, inner = pieces[0], pieces[1]
+    folder = os.path.join(
+        cls.getQtHeaderFolder(), partName, cls.getQtVersion(), partName,
+        inner)
+    return os.path.isdir(folder)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

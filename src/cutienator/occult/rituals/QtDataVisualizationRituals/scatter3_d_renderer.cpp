@@ -3,10 +3,10 @@
 //  6.12.0. Edited by hand on 2026-11-25: added by hand, rituals for
 //  functions the generator leaves out: 1. Kept as it is when the generator
 //  runs again.
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
 #include <QtDataVisualization/QtDataVisualization>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatter3drenderer_p.h>
+#include <QtDataVisualization/private/scatter3drenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtDataVisualization/qabstract3dseries.h>
@@ -2761,7 +2761,7 @@ void ritual_ZN17Scatter3DRenderer30selectionColorToSeriesAndIndexERK9QVector4DRi
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatterrenderitem_p.h>
+#include <QtDataVisualization/private/scatterrenderitem_p.h>
 
 //  reads the data member ScatterRenderItem *
 //      Scatter3DRenderer::m_selectedItem

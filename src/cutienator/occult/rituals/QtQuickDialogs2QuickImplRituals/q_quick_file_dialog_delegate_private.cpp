@@ -7,25 +7,25 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtQuickDialogs2QuickImpl/qtquickdialogs2quickimplexports.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
 #if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
 #include <QtQuickDialogs2QuickImpl/QtQuickDialogs2QuickImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickfiledialogdelegate_p.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickfiledialogdelegate_p_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickfiledialogdelegate_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickfiledialogdelegate_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpalette.h>
 #include <QtCore/qpoint.h>
 #include <QtGui/qeventpoint.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <cstring>

@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qobjectdefs.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_map_make_QHash_QString_QMetaObject_ptr": ["address"],
@@ -124,6 +125,10 @@
     "ritual_ZN11QMetaObject16invokeMethodImplEP7QObjectPN9QtPrivate15QSlotObjectBaseEN2Qt14ConnectionTypeExPKPKvPKPKcPKPKNS2_18QMetaTypeInterfaceE": [
       "bool", "address", "address", "int", "long long", "address", "address",
       "address"
+    ],
+    "ritual_cute_invoke_callable": [
+      "bool", "address", "address", "address", "address", "int", "address",
+      "address", "long long"
     ],
     "ritual_ZN11QMetaObject15newInstanceImplEPKS_xPPKvPPKcPPKN9QtPrivate18QMetaTypeInterfaceE": [
       "address", "address", "long long", "address", "address", "address"

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlorientationsensor_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtSensorsQuick/6.12.0/QtSensorsQuick/private/qsensorsquickglobal_p.h>
+#include <QtSensorsQuick/private/qsensorsquickglobal_p.h>
 #include <QtSensorsQuick/QtSensorsQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSensorsQuick/6.12.0/QtSensorsQuick/private/qmlorientationsensor_p.h>
+#include <QtSensorsQuick/private/qmlorientationsensor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qdynamicrigidbody_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
+#include <QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
 #include <QtQuick3DPhysics/QtQuick3DPhysics>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qdynamicrigidbody_p.h>
+#include <QtQuick3DPhysics/private/qdynamicrigidbody_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -875,7 +875,7 @@ const QMetaObject *ritual_method_list_QDynamicRigidBody() {
 //  in the place of an address and a count.
 
 #include <QtQuick3DUtils/QtQuick3DUtils>
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgutils_p.h>
+#include <QtQuick3DUtils/private/qssgutils_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member float QDynamicRigidBody::m_mass

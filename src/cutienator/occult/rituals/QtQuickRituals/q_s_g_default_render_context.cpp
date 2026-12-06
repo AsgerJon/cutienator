@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsgdefaultrendercontext_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgdefaultrendercontext_p.h>
+#include <QtQuick/private/qsgdefaultrendercontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick/qquickgraphicsconfiguration.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgrenderer_p.h>
+#include <QtQuick/private/qsgrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qrawfont.h>
 #include <QtGui/qimage.h>
@@ -1199,9 +1199,9 @@ void ritual_set_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
-#include <QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qsgcurveglyphatlas_p.h>
+#include <QtGui/rhi/qrhi.h>
+#include <QtQuick/private/qsgcontext_p.h>
+#include <QtQuick/private/qsgcurveglyphatlas_p.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>

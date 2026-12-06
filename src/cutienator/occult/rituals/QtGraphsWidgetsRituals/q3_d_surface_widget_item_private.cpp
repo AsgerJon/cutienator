@@ -3,17 +3,17 @@
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtGraphs/qgraphsglobal.h>
 #include <QtGraphsWidgets/qgraphswidgetsglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(graphs_3d_surface3d)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtGraphsWidgets/q3dsurfacewidgetitem.h>
 #include <QtGraphs/QtGraphs>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphs/6.12.0/QtGraphs/private/qquickgraphsitem_p.h>
+#include <QtGraphs/private/qquickgraphsitem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGraphsWidgets/QtGraphsWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphsWidgets/6.12.0/QtGraphsWidgets/private/q3dsurfacewidgetitem_p.h>
+#include <QtGraphsWidgets/private/q3dsurfacewidgetitem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Q3DSurfaceWidgetItem *Q3DSurfaceWidgetItemPrivate::q_func()

@@ -14,8 +14,8 @@
 //  'handleControllerDestroyed' and the other functions that are
 //  neither virtual nor inline, which Qt's library offers not.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/declarativerendernode_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/declarativerendernode_p.h>
 #include <QtCore/qsize.h>
 
 //  const QMetaObject *DeclarativeRenderNode::metaObject() const

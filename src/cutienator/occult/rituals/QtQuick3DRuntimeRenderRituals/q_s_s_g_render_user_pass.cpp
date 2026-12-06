@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderuserpass_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderuserpass_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderuserpass_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSSGRenderUserPass::QSSGRenderUserPass()
@@ -78,12 +78,12 @@ void ritual_ZN18QSSGRenderUserPass13resetCommandsEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qcolor.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QVector<QSSGCommand *> QSSGRenderUserPass::commands

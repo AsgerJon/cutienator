@@ -3,9 +3,9 @@
 //  Qt of Windows installs it. Kept as it is when the generator runs
 //  again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qwindowsguieventdispatcher_p.h>
+#include <QtGui/private/qwindowsguieventdispatcher_p.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qstring.h>
 #include <cstring>

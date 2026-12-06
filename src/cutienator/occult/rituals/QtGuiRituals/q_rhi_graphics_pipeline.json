@@ -267,6 +267,12 @@
     ],
     "ritual_set_20QRhiGraphicsPipeline16m_renderPassDesc": [
       "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_set_target_blends": [
+      "nothing", "address", "address", "long long"
+    ],
+    "ritual_cute_rhi_set_shader_stages": [
+      "nothing", "address", "address", "long long"
     ]
   }
 }

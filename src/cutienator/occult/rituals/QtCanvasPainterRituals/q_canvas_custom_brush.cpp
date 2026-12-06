@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here are
 //  lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/qcanvascustombrush.h>
 #include <QtCanvasPainter/qcanvasbrush.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qstring.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtGui/rhi/qshader.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 #include <QtCore/qdebug.h>

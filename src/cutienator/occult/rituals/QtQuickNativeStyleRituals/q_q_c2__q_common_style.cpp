@@ -25,9 +25,9 @@
 //  and macOS and Windows refused the second copy as redefinitions.
 //  No ritual changed.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qcommonstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qcommonstyle_p.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
@@ -47,19 +47,19 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qcommonstyle_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qcommonstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qqc2qcommonstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qcommonstyle_p_p.h>
 
 #include <QtGui/qpa/qplatformtheme.h>
 
-#include <QtGui/6.12.0/QtGui/private/qguiapplication_p.h>
-#include <QtGui/6.12.0/QtGui/private/qhexstring_p.h>
-#include <QtGui/6.12.0/QtGui/private/qmath_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qcommonstylepixmaps_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qdrawutil_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
-#include <QtGui/6.12.0/QtGui/private/qtextengine_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtGui/private/qhexstring_p.h>
+#include <QtGui/private/qmath_p.h>
+#include <QtQuickNativeStyle/private/qqc2qcommonstylepixmaps_p.h>
+#include <QtQuickNativeStyle/private/qqc2qdrawutil_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtGui/private/qtextengine_p.h>
 
 #include <QtGui/qbitmap.h>
 #include <QtGui/qmatrix4x4.h>
@@ -6188,7 +6188,7 @@ QT_END_NAMESPACE
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qcommonstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qcommonstyle_p.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -6482,7 +6482,7 @@ QIcon *ritual_ZNK4QQC212QCommonStyle12standardIconENS_6QStyle14StandardPixmapEPK
 //  of the classes its probe refused): the rituals the cute class
 //  calls that this file did not have yet.
 
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 #include <QtGui/qfontmetrics.h>
 #include <QtCore/qstring.h>

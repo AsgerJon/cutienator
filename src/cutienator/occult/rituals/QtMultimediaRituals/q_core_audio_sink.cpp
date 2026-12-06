@@ -8,9 +8,9 @@
 //  the calls stay virtual. Not written: the constructor and
 //  'resumeStreamIfNecessary', which Qt's library offers not.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qcoreaaudiosink_p.h>
+#include <QtMultimedia/private/qcoreaaudiosink_p.h>
 
 //  QCoreAudioSink::~QCoreAudioSink()
 extern "C" Q_DECL_EXPORT

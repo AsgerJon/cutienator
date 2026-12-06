@@ -12,10 +12,10 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4vtable_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4vtable_p.h>
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-30 (the hand fix
 //  of the classes its probe refused): the rituals the cute class

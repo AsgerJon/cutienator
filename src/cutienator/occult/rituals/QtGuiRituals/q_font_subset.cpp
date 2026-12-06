@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qfontsubset_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfontsubset_p.h>
+#include <QtGui/private/qfontsubset_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QList>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -267,7 +267,7 @@ void ritual_drop_QFontSubset__QList_int(QList<int> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+#include <QtGui/private/qfixed_p.h>
 
 //  QFontSubset::QFontSubset(const QFontSubset &other)
 extern "C" Q_DECL_EXPORT

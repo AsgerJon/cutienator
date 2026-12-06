@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/6.12.0/Qt3DCore/private/qaspectmanager_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
 #include <Qt3DCore/Qt3DCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qaspectmanager_p.h>
+#include <Qt3DCore/private/qaspectmanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <Qt3DCore/qnodeid.h>
@@ -564,7 +564,7 @@ void ritual_drop_Qt3DCore_QAspectManager__QList_Qt3DCore_QNode(
 
 #include <Qt3DCore/qabstractaspect.h>
 #include <QtCore/qvariant.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qabstractaspect_p.h>
+#include <Qt3DCore/private/qabstractaspect_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

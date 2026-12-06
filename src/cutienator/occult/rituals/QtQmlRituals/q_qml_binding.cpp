@@ -1,24 +1,24 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlbinding_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlbinding_p.h>
+#include <QtQml/private/qqmlbinding_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/qqmlscriptstring.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetatype.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltranslation_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmltranslation_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/qqmlproperty.h>
 #include <QtCore/qvariant.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmljavascriptexpression_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertydata_p.h>
+#include <QtQml/private/qqmljavascriptexpression_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qqmlpropertydata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -635,7 +635,7 @@ bool ritual_own_ZNK11QQmlBinding15hasDependenciesEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtQml/private/qv4persistent_p.h>
 
 //  QQmlBinding::QQmlBinding()
 extern "C" Q_DECL_EXPORT

@@ -8,9 +8,9 @@
 //  Not written: the constructors, 'tr' and the functions that are
 //  not virtual, which Qt's library offers not.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(qeventtransition)
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qbasicmouseeventtransition_p.h>
+#include <QtStateMachine/private/qbasicmouseeventtransition_p.h>
 
 //  const QMetaObject *QBasicMouseEventTransition::metaObject() const
 extern "C" Q_DECL_EXPORT

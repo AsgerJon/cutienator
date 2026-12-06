@@ -12,9 +12,9 @@
 //  QtQuickVectorImageGenerator, a library the library of this
 //  part is not joined to.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickVectorImage/6.12.0/QtQuickVectorImage/private/qquickvectorimageincubator_p.h>
+#include <QtQuickVectorImage/private/qquickvectorimageincubator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  const QMetaObject *QQuickVectorImageWorker::metaObject() const

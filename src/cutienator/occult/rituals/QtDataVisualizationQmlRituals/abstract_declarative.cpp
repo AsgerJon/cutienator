@@ -17,8 +17,8 @@
 //  them; nor the operators Q_DECLARE_OPERATORS_FOR_FLAGS declares,
 //  which are not the class's.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/abstractdeclarative_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/abstractdeclarative_p.h>
 #include <QtCore/qmutex.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qevent.h>

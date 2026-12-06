@@ -8,9 +8,9 @@
 //  'themeMargins', which call them and the uxtheme library of
 //  Windows.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickwindowsxpstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qquickwindowsxpstyle_p_p.h>
 #include <QtCore/qrect.h>
 
 //  QQC2::XPThemeData::XPThemeData(const QWindow *w, QPainter *p, int

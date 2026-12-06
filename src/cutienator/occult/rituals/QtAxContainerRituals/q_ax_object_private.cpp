@@ -7,9 +7,9 @@
 //  class: its functions are called through objects Qt made. Nothing it
 //  declares is left out.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtAxContainer/6.12.0/QtAxContainer/private/qaxobject_p.h>
+#include <QtAxContainer/private/qaxobject_p.h>
 #include <QtCore/qstring.h>
 
 //  QAxObject *QAxObjectPrivate::q_func()

@@ -1,9 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGrpc/qgrpcinterceptorchain.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  added by hand, rituals for functions the generator leaves out: 2. Kept as
-//  it is when the generator runs again.
+//  it is when the generator runs again. Edited by hand on 2026-12-06:
+//  ritual_cute_chain_add, for QGrpcInterceptorChain.addHelper.
 #include <QtGrpc/qgrpcinterceptorchain.h>
 #include <QtCore/QSpan>
+#include <QtCore/qvarlengtharray.h>
 
 //  QGrpcInterceptorChain::QGrpcInterceptorChain()
 extern "C" Q_DECL_EXPORT
@@ -132,6 +134,34 @@ unsigned long long ritual_ZNK21QGrpcInterceptorChain14capabilitiesAtEx(
     qsizetype index) {
   return static_cast<unsigned long long>(
       self->capabilitiesAt(index).toInt());
+}
+
+//  Added by hand on 2026-12-06, for QGrpcInterceptorChain.addHelper, the
+//  inner step of 'add' and 'set': Qt's 'bool
+//  QGrpcInterceptorChain::addImpl(void *interceptor, DeleterFn deleter,
+//  QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding> bindings)', as
+//  Qt's template 'addHelper<T>' calls it. Python hands the address of the
+//  C++ object standing for its interceptor, a function of C as the
+//  deleter, and the addresses of the bindings 'extractFrom' gave with their
+//  count; Qt copies the bindings, which are laid in a row for it here. Qt
+//  calls the deleter with the address of the object when the chain, or the
+//  channel that took it, lets go of the interceptor: Python's function
+//  removes nothing, it lets go of the interceptor Python kept for Qt.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_chain_add(
+    QGrpcInterceptorChain *self,
+    void *interceptor,
+    void *deleter,
+    const QtGrpcPrivate::InterceptorCapabilityBinding *const *bindings,
+    qsizetype count) {
+  QVarLengthArray<QtGrpcPrivate::InterceptorCapabilityBinding, 8> row;
+  for (qsizetype i = 0; i < count; ++i)
+    row.append(*bindings[i]);
+  return self->addImpl(
+      interceptor,
+      reinterpret_cast<QGrpcInterceptorChain::DeleterFn>(deleter),
+      QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding>(
+          row.constData(), row.size()));
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

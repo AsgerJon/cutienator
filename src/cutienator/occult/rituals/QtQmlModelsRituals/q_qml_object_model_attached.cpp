@@ -9,13 +9,13 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlobjectmodel_p.h>
+#include <QtQmlModels/private/qqmlobjectmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

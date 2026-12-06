@@ -17,15 +17,15 @@
 //  QQuick3DXrHandInput, setInputValue calls QQuick3DXrActionMapper,
 //  setupHandModel calls a private function), and what takes or gives a
 //  QList, a QMap or std::function.
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #if defined(Q_OS_VISIONOS) || __has_include(<openxr/openxr.h>)
 #include <QtQuick3DXr/QtQuick3DXr>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrinputmanager_p.h>
+#include <QtQuick3DXr/private/qquick3dxrinputmanager_p.h>
 #if defined(Q_OS_VISIONOS)
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrinputmanager_visionos_p.h>
+#include <QtQuick3DXr/private/qquick3dxrinputmanager_visionos_p.h>
 #else
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qopenxrinputmanager_p.h>
+#include <QtQuick3DXr/private/qopenxrinputmanager_p.h>
 #endif  // defined(Q_OS_VISIONOS), else OpenXR
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>

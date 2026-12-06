@@ -7,9 +7,9 @@
 //  what its header writes out. Not written: the constructor,
 //  which only a QQuickVectorImageIncubator has a use for.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickVectorImage/6.12.0/QtQuickVectorImage/private/qquickvectorimageincubator_p_p.h>
+#include <QtQuickVectorImage/private/qquickvectorimageincubator_p_p.h>
 #include <QtQml/qqmlcomponent.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 

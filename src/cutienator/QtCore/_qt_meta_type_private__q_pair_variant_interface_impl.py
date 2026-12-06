@@ -4,7 +4,10 @@ QtMetaTypePrivate::QPairVariantInterfaceImpl binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost, save
+#  'getFirstImpl', 'getSecondImpl', '_findPairTypes', '_copyPairMember',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +21,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional, Tuple
 
 
 class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
@@ -77,9 +80,14 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   - A function giving a QtMetaTypePrivate::QPairVariantInterfaceImpl back
     gives a copy the ritual made for Python, in a new cute
     QtMetaTypePrivate::QPairVariantInterfaceImpl.
-  - Each name of Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl that has
-    no cute function yet, 'getFirstImpl', 'getSecondImpl', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'getFirstImpl',
+    'getSecondImpl', are written by hand, in Python and on no ritual: the
+    type, a pair of C++, is an argument after the others, the tuple of
+    its two classes, as 'getFirstImpl<std::pair<int, QString>>(pair,
+    dataPtr)' is 'getFirstImpl(pair, dataPtr, (int, str))'. The member is
+    copied by its QMetaType. What is no tuple of two classes is refused
+    with 'TypeError', and no address with 'ValueError'; neither reaches
+    C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,25 +392,166 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def getFirstImpl(*__, **_) -> Never:
+  @overload(object, object, tuple)
+  def getFirstImpl(pair: object, dataPtr: object, types: tuple) -> None:
     """
-    Qt's 'QtMetaTypePrivate::QPairVariantInterfaceImpl::getFirstImpl': a
-    template: a pattern and no single function.
+    Copies the first member of a pair of C++ into a value of its type, as
+    Qt's template 'void
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::getFirstImpl<T>(const
+    void *const *pair, void *dataPtr)' does: the function '_getFirst'
+    holds the address of, which 'first' calls. 'T' is the type of the
+    pair, a 'std::pair' of two types. Python has a tuple for a pair, so
+    'T' is the tuple of the two classes, after the two addresses:
+    'getFirstImpl<std::pair<int, QString>>(pair, dataPtr)' is
+    'getFirstImpl(pair, dataPtr, (int, str))'.
+
+    Written by hand, in Python, on the QMetaType of the member. C++
+    assigns the member to the value at 'dataPtr', by what the compiler
+    knows of 'T'; here Qt removes the value at 'dataPtr' and puts a copy
+    of the member in its place ('QMetaType.destruct' and 'construct'),
+    which leaves the same value there.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetatypeprivate-qpairvariantinterfaceimpl.html
+
+    Parameters
+    ----------
+
+    pair : object
+      Memory Qt reads: where the address of the pair stands, as C++'s
+      'const void *const *'. An object with the buffer protocol holding
+      that address, as a 'ctypes.c_void_p', a list of the one address, or
+      an int, taken as the address the address stands at.
+
+    dataPtr : object
+      Memory Qt writes: a value of the type of the first member, as a
+      'ctypes.c_int' for an 'int', which is replaced. A writable object
+      with the buffer protocol, or an int, taken as its address.
+
+    types : tuple
+      The two classes of the pair, first and second: each bool, int (C++'s
+      'int'), float, str, bytes, list, dict, a cute class of a value, an
+      enum or flags of Qt, one of cutienator's sized numbers, or a QObject
+      class, for the address of an object ('QObject *').
+
+    Raises
+    ------
+
+    TypeError
+      'types' is no tuple of two classes, Qt has no QMetaType of one of
+      them (see 'QMetaType.fromType'), or a value of the member cannot be
+      copied, which the C++ compiler refuses too.
+
+    ValueError
+      An address is None or 0: C++ would read or write at no address.
     """
-    raise NotImplementedError(
-        "'QtMetaTypePrivate.QPairVariantInterfaceImpl.getFirstImpl' has no "
-        "cute function yet. Qt's "
-        "'QtMetaTypePrivate::QPairVariantInterfaceImpl::getFirstImpl': a "
-        "template: a pattern and no single function.")
+    found = QPairVariantInterfaceImpl._findPairTypes(types)
+    QPairVariantInterfaceImpl._copyPairMember(
+        'getFirstImpl', pair, dataPtr, found[0], 0)
 
   @staticmethod
-  def getSecondImpl(*__, **_) -> Never:
+  @overload(object, object, tuple)
+  def getSecondImpl(pair: object, dataPtr: object, types: tuple) -> None:
     """
-    Qt's 'QtMetaTypePrivate::QPairVariantInterfaceImpl::getSecondImpl': a
-    template: a pattern and no single function.
+    Copies the second member of a pair of C++ into a value of its type,
+    as Qt's template 'void
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::getSecondImpl<T>(const
+    void *const *pair, void *dataPtr)' does: the function '_getSecond'
+    holds the address of, which 'second' calls. As 'getFirstImpl', with
+    'T' as the tuple of the two classes of the pair:
+    'getSecondImpl<std::pair<int, QString>>(pair, dataPtr)' is
+    'getSecondImpl(pair, dataPtr, (int, str))'. Written by hand, in
+    Python, on the QMetaTypes of the two members: the first says where in
+    the pair the second lies; see '_findPairTypes'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetatypeprivate-qpairvariantinterfaceimpl.html
+
+    See 'getFirstImpl' for what is taken and raised; 'dataPtr' holds a
+    value of the type of the second member.
     """
-    raise NotImplementedError(
-        "'QtMetaTypePrivate.QPairVariantInterfaceImpl.getSecondImpl' has no "
-        "cute function yet. Qt's "
-        "'QtMetaTypePrivate::QPairVariantInterfaceImpl::getSecondImpl': a "
-        "template: a pattern and no single function.")
+    found = QPairVariantInterfaceImpl._findPairTypes(types)
+    QPairVariantInterfaceImpl._copyPairMember(
+        'getSecondImpl', pair, dataPtr, found[1], found[2])
+
+  @staticmethod
+  def _findPairTypes(types: tuple) -> Tuple[Any, Any, int]:
+    """Gives what Qt's templates 'getFirstImpl' and 'getSecondImpl' ask
+    the compiler of their type 'T', a 'std::pair' of C++, from the two
+    classes of Python standing for it: the QMetaType of the first member,
+    that of the second, and how many bytes into the pair the second
+    lies. A pair is its two members one after the other, so the second
+    lies after the first, at the next place its type may stand at
+    ('alignOf'); the compilers of Linux, macOS and Windows all lay a
+    pair out so. One of cutienator's sized numbers is the number of C++
+    of that width and sign, and a QObject class the address of an
+    object, 'QObject *'. Written by hand.
+
+    Raises
+    ------
+
+    TypeError
+      'types' is no tuple of two classes, or Qt has no QMetaType of one
+      of them, or cannot copy a value of it."""
+    from ..cute import CuteNumber
+    from ..cute._signal import QOBJECT_STAR
+    from . import QMetaType, QObject
+    if len(types) != 2 or not all(isinstance(each, type) for each in types):
+      infoSpec = """A pair of C++ is named by its two classes, as
+      '(int, str)' for 'std::pair<int, QString>', not by %r."""
+      raise TypeError(' '.join((infoSpec % (types,)).split()))
+    found = []
+    for cls in types:
+      if issubclass(cls, CuteNumber) and cls.__qt_type__ is not None:
+        metaType = QMetaType(Rituals.callFrom(
+            'QtCore', 'ritual_cute_type_id', cls.__qt_type__.encode()))
+      elif issubclass(cls, QObject):
+        metaType = QMetaType(QOBJECT_STAR)
+      else:
+        metaType = QMetaType.fromType(cls)
+      if not metaType.isCopyConstructible() or not metaType.sizeOf():
+        infoSpec = """Qt cannot copy a '%s', so no pair of C++ hands one
+        over."""
+        raise TypeError(' '.join((infoSpec % metaType.name()).split()))
+      found.append(metaType)
+    step = found[1].alignOf()
+    offset = -(-found[0].sizeOf() // step) * step
+    return found[0], found[1], offset
+
+  @staticmethod
+  def _copyPairMember(
+      taker: str,
+      pair: object,
+      dataPtr: object,
+      metaType: Any,
+      offset: int,
+  ) -> None:
+    """Copies the member of a pair of C++ that lies 'offset' bytes into
+    it, of the type 'metaType' names, into the value of that type at
+    'dataPtr', for the function named 'taker'; 'pair' is where the
+    address of the pair stands. Qt removes the value at 'dataPtr' and
+    makes a copy of the member in its place; where the member is that
+    very value, nothing is done, as C++ assigns a value to itself.
+    Written by hand, for 'getFirstImpl' and 'getSecondImpl'.
+
+    Raises
+    ------
+
+    ValueError
+      An address is None or 0."""
+    import ctypes
+    pair = CuteMixin._memoryOf(pair, ctypes.c_void_p, False)
+    dataPtr = CuteMixin._memoryOf(dataPtr, None, True)
+    source = None
+    if pair[0]:
+      source = ctypes.c_void_p.from_address(pair[0]).value
+    if not source or not dataPtr[0]:
+      infoSpec = """Qt's 'QPairVariantInterfaceImpl::%s' reads a pair at
+      the address 'pair' holds and writes at 'dataPtr', and was given no
+      address for one of them."""
+      raise ValueError(' '.join((infoSpec % taker).split()))
+    source += offset
+    if source == dataPtr[0]:
+      return
+    metaType.destruct(dataPtr[0])
+    metaType.construct(dataPtr[0], source)

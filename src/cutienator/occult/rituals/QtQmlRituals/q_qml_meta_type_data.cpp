@@ -1,16 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlmetatypedata_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlmetatypedata_p.h>
+#include <QtQml/private/qqmlmetatypedata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qtyperevision.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
+#include <QtQml/private/qqmlpropertycache_p.h>
+#include <QtQml/private/qqmltype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetatype.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -510,8 +510,8 @@ void ritual_ZN16QQmlMetaTypeData23clearCompositeMetaTypesEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlvaluetype_p.h>
+#include <QtQml/private/qqmltype_p_p.h>
+#include <QtQml/private/qqmlvaluetype_p.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
@@ -623,7 +623,7 @@ void ritual_set_16QQmlMetaTypeData31speculativeInlineComponentTypes(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQml/6.12.0/QtQml/private/qqmltypemodule_p.h>
+#include <QtQml/private/qqmltypemodule_p.h>
 
 //  QQmlTypeModule
 //      *QQmlMetaTypeData::addTypeModule(std::unique_ptr<QQmlTypeModule>

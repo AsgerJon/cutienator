@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickControl
 //  s2UniversalStyleImpl/6.12.0/QtQuickControls2UniversalStyleImpl/private/qq
 //  uickuniversalprogressbar_p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickControls2UniversalStyleImpl/QtQuickControls2UniversalStyleImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2UniversalStyleImpl/6.12.0/QtQuickControls2UniversalStyleImpl/private/qquickuniversalprogressbar_p.h>
+#include <QtQuickControls2UniversalStyleImpl/private/qquickuniversalprogressbar_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <QtQuick/QtQuick>

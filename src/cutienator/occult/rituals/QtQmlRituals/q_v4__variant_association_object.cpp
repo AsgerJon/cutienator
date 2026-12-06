@@ -5,13 +5,13 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4variantassociationobject_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4global_p.h>
+#include <QtQml/private/qv4variantassociationobject_p.h>
+#include <QtQml/private/qv4propertykey_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4global_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  const QV4::VTable *QV4::VariantAssociationObject::staticVTable()

@@ -10,11 +10,11 @@
 //  which Qt's library keeps to itself: an object made here has the
 //  meta-object of this file, a copy of Qt's.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleconstants_p.h>
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
-#include <QtGui/6.12.0/QtGui/private/qcoregraphics_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleconstants_p.h>
+#include <QtCore/private/qcore_mac_p.h>
+#include <QtGui/private/qcoregraphics_p.h>
 #include <QtGui/qguiapplication.h>
 #include <QtGui/qstylehints.h>
 #include <AppKit/AppKit.h>

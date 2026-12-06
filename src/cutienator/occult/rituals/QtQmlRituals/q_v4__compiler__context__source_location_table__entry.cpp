@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4compilercontext_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4compilercontext_p.h>
+#include <QtQml/private/qv4compilercontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QV4::Compiler::Context::SourceLocationTable::Entry::~Entry()
@@ -18,7 +18,7 @@ void ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/private/qqmljssourcelocation_p.h>
 #include <QtCore/qlist.h>
 
 //  QV4::Compiler::Context::SourceLocationTable::Entry::Entry()

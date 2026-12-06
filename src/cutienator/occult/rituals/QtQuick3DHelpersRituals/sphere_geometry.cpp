@@ -2,10 +2,10 @@
 //  QtQuick3DHelpers/6.12.0/QtQuick3DHelpers/private/spheregeometry_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtQuick3DHelpers/6.12.0/QtQuick3DHelpers/private/qtquick3dhelpersglobal_p.h>
+#include <QtQuick3DHelpers/private/qtquick3dhelpersglobal_p.h>
 #include <QtQuick3DHelpers/QtQuick3DHelpers>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DHelpers/6.12.0/QtQuick3DHelpers/private/spheregeometry_p.h>
+#include <QtQuick3DHelpers/private/spheregeometry_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick3D/qquick3dobject.h>

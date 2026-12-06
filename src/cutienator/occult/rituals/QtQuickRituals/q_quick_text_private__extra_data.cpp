@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquicktext_p_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquicktext_p_p.h>
+#include <QtQuick/private/qquicktext_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick/private/qquicktext_p.h>
@@ -86,8 +86,8 @@ void ritual_ZN17QQuickTextPrivate9ExtraDataD1Ev(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickstyledtext_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtQuick/private/qquickstyledtext_p.h>
+#include <QtQuick/private/qquickpixmap_p.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qlist.h>
 

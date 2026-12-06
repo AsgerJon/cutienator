@@ -2,13 +2,13 @@
 //  QtCore/6.12.0/QtCore/private/qfilesystemwatcher_kqueue_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(filesystemwatcher) && defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !QT_CONFIG(inotify) && (defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD) || defined(Q_OS_OPENBSD))
 #if QT_CONFIG(filesystemwatcher)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qfilesystemwatcher_kqueue_p.h>
+#include <QtCore/private/qfilesystemwatcher_kqueue_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

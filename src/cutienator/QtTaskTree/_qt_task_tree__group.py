@@ -4,9 +4,13 @@ QtTaskTree::Group binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+#  '_ownGroupItem', 'onGroupDone', 'onGroupSetup', 'wrapGroupDone',
+#  'wrapGroupSetup', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -16,7 +20,7 @@ from ..occult import Rituals
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Union
 
 
 class Group(QtTaskTree.ExecutableItem):
@@ -35,8 +39,9 @@ class Group(QtTaskTree.ExecutableItem):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::Group yet. It can be made from Python, in 1
-  way; see '__init__'.
+  Every function of Qt's QtTaskTree::Group that has a ritual and that Python
+  can call so far, 2 names in all: 'onGroupSetup', 'onGroupDone'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +57,10 @@ class Group(QtTaskTree.ExecutableItem):
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 4 a template.
+  2 of the 8 functions Qt declares: 2 a template, 'wrapGroupSetup' and
+  'wrapGroupDone', which are written by hand in Python and need none. Two
+  more templates, 'onGroupSetup' and 'onGroupDone', have a ritual written by
+  hand each.
 
   What to expect
   --------------
@@ -66,9 +74,23 @@ class Group(QtTaskTree.ExecutableItem):
     is as in C++.
   - A function giving a QtTaskTree::Group back gives a copy the ritual made
     for Python, in a new cute QtTaskTree::Group.
-  - Each name of Qt's QtTaskTree::Group that has no cute function yet,
-    'onGroupDone', 'onGroupSetup', 'wrapGroupDone', 'wrapGroupSetup', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's templates taking a handler, 'onGroupSetup' and 'onGroupDone', are
+    written by hand: any callable of Python is taken, as
+    'Group.onGroupSetup(function)' and 'Group.onGroupDone(function,
+    callDone)'. A setup handler takes nothing and gives a
+    'QtTaskTree.SetupResult' or nothing. A done handler takes the
+    'QtTaskTree.DoneWith' or nothing and gives a 'QtTaskTree.DoneResult', a
+    bool or nothing, or is a 'DoneResult' itself. A function that can be
+    called in no such way is refused with 'TypeError' and never reaches
+    C++; one giving anything else raises 'TypeError' when Qt calls it.
+  - Python holds a handler as long as a copy of the item Qt gives may call
+    it, a recipe and a running task tree among them, and lets go of it
+    with the last one. What a handler raises is raised where Python next
+    comes back from Qt, and Qt is told the group failed.
+  - The QtTaskTree::GroupItem the two give is a copy made for Python, which
+    Python owns: it is removed when its cute object goes.
+  - 'wrapGroupSetup' and 'wrapGroupDone', their inner steps, give the
+    function of Python that calls the handler as Qt's own wrapping does.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +133,19 @@ class Group(QtTaskTree.ExecutableItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _ownGroupItem(address: int) -> QtTaskTree.GroupItem:
+    """
+    Gives a new cute QtTaskTree::GroupItem around the copy a ritual of
+    'onGroupSetup' or 'onGroupDone' made with 'new', which Python owns and
+    removes by the ritual of QtTaskTree::Group for it. Written by hand:
+    QtTaskTree::GroupItem names no '__delete_ritual__', so its '_cuteOwning'
+    refuses to own one.
+    """
+    item = QtTaskTree.GroupItem._cuteAnew(address)
+    item.uglySide.setDeleteRitual('ritual_cute_group_item_drop')
+    return item
 
   def __copy__(self) -> Group:
     """
@@ -170,45 +205,235 @@ class Group(QtTaskTree.ExecutableItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def onGroupDone(*__, **_) -> Never:
+  @overload(QtTaskTree.DoneResult)
+  @overload(Callable)
+  @overload(QtTaskTree.DoneResult, QtTaskTree.CallDone)
+  @overload(Callable, QtTaskTree.CallDone)
+  def onGroupDone(
+      handler: Union[Callable, QtTaskTree.DoneResult],
+      callDone: QtTaskTree.CallDone = QtTaskTree.CallDoneFlag.Always,
+  ) -> QtTaskTree.GroupItem:
     """
-    Qt's 'QtTaskTree::Group::onGroupDone': a template: a pattern and no
-    single function.
+    Gives the item that has a function called as its group is done, as
+    Qt's template 'GroupItem QtTaskTree::Group::onGroupDone(Handler
+    &&handler, CallDone callDone)' does: 'Group.onGroupDone(function)', or
+    with the results it is called at, 'Group.onGroupDone(function,
+    QtTaskTree.CallDoneFlag.OnError)'. Written by hand: a ritual written by
+    hand runs Qt's template with a functor of C++ that calls what
+    'wrapGroupDone' gives for the handler.
+
+    Qt keeps the functor in the item and in every copy of it, a recipe and
+    a running task tree among them, and Python holds the handler exactly as
+    long: it is let go when the last copy goes. What the handler raises,
+    and 'TypeError' where it gives anything but a DoneResult, a bool or
+    nothing, is raised where Python was, by 'Rituals.keepException', and
+    Qt is told 'DoneResult.Error'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-group.html#onGroupDone
+
+    Parameters
+    ----------
+
+    handler : Union[Callable, QtTaskTree.DoneResult]
+      A function taking the 'QtTaskTree.DoneWith' the group is done with,
+      or nothing, and giving a 'QtTaskTree.DoneResult', a bool or nothing;
+      or a 'DoneResult', which the group is then done with. See
+      'wrapGroupDone'.
+
+    callDone : QtTaskTree.CallDone
+      Passed on as its number. May be left out, as in Qt: it is then
+      'CallDoneFlag.Always'.
+
+    Returns
+    -------
+
+    QtTaskTree.GroupItem
+      A new cute QtTaskTree::GroupItem around the copy Qt gave back. Python
+      owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The handler can be called neither with the DoneWith nor with
+      nothing, which the C++ compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.Group.onGroupDone' has no cute function yet. Qt's "
-        "'QtTaskTree::Group::onGroupDone': a template: a pattern and no "
-        "single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    wrapped = Group.wrapGroupDone(handler)
+    address = Group._keepForQt(
+        'ritual_cute_on_group_done',
+        lambda number: wrapped(QtTaskTree.DoneWith(number)).value,
+        QtTaskTree.DoneResult.Error.value, (ctypes.c_int, ctypes.c_int),
+        callDone.value)
+    return Group._ownGroupItem(address)
 
   @staticmethod
-  def onGroupSetup(*__, **_) -> Never:
+  @overload(Callable)
+  def onGroupSetup(handler: Callable) -> QtTaskTree.GroupItem:
     """
-    Qt's 'QtTaskTree::Group::onGroupSetup': a template: a pattern and no
-    single function.
+    Gives the item that has a function called as its group starts, as Qt's
+    template 'GroupItem QtTaskTree::Group::onGroupSetup(Handler &&handler)'
+    does: 'Group.onGroupSetup(function)'. Written by hand: a ritual written
+    by hand runs Qt's template with a functor of C++ that calls what
+    'wrapGroupSetup' gives for the handler.
+
+    Qt keeps the functor in the item and in every copy of it, a recipe and
+    a running task tree among them, and Python holds the handler exactly as
+    long: it is let go when the last copy goes. What the handler raises,
+    and 'TypeError' where it gives anything but a SetupResult or nothing,
+    is raised where Python was, by 'Rituals.keepException', and Qt is told
+    'SetupResult.StopWithError'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-group.html#onGroupSetup
+
+    Parameters
+    ----------
+
+    handler : Callable
+      A function taking nothing and giving a 'QtTaskTree.SetupResult' or
+      nothing. See 'wrapGroupSetup'.
+
+    Returns
+    -------
+
+    QtTaskTree.GroupItem
+      A new cute QtTaskTree::GroupItem around the copy Qt gave back. Python
+      owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The handler cannot be called with nothing, which the C++ compiler
+      refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.Group.onGroupSetup' has no cute function yet. Qt's "
-        "'QtTaskTree::Group::onGroupSetup': a template: a pattern and no "
-        "single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    wrapped = Group.wrapGroupSetup(handler)
+    address = Group._keepForQt(
+        'ritual_cute_on_group_setup', lambda: wrapped().value,
+        QtTaskTree.SetupResult.StopWithError.value, (ctypes.c_int,))
+    return Group._ownGroupItem(address)
 
   @staticmethod
-  def wrapGroupDone(*__, **_) -> Never:
+  @overload(QtTaskTree.DoneResult)
+  def wrapGroupDone(handler: QtTaskTree.DoneResult) -> Callable:
     """
-    Qt's 'QtTaskTree::Group::wrapGroupDone': a template: a pattern and no
-    single function.
+    Gives the group done handler Qt keeps for a 'QtTaskTree.DoneResult',
+    as Qt's template 'GroupDoneHandler
+    QtTaskTree::Group::wrapGroupDone(Handler &&handler)' does for a handler
+    that is one, the inner step of 'onGroupDone': a function taking the
+    'QtTaskTree.DoneWith' and giving that DoneResult, whatever the group is
+    done with. Written by hand, in Python.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-group.html#wrapGroupDone
     """
-    raise NotImplementedError(
-        "'QtTaskTree.Group.wrapGroupDone' has no cute function yet. Qt's "
-        "'QtTaskTree::Group::wrapGroupDone': a template: a pattern and no "
-        "single function.")
+
+    def groupDoneHandler(
+        result: QtTaskTree.DoneWith,
+    ) -> QtTaskTree.DoneResult:
+      """Gives the DoneResult for Qt."""
+      return handler
+
+    return groupDoneHandler
 
   @staticmethod
-  def wrapGroupSetup(*__, **_) -> Never:
+  @overload(Callable)
+  def wrapGroupDone(handler: Callable) -> Callable:
     """
-    Qt's 'QtTaskTree::Group::wrapGroupSetup': a template: a pattern and no
-    single function.
+    Gives the group done handler Qt keeps for a function, as Qt's template
+    'GroupDoneHandler QtTaskTree::Group::wrapGroupDone(Handler &&handler)'
+    does, the inner step of 'onGroupDone': a function taking the
+    'QtTaskTree.DoneWith' the group is done with and giving a
+    'QtTaskTree.DoneResult'. Written by hand, in Python.
+
+    It calls the handler with the DoneWith, or with nothing where the
+    handler takes nothing, and gives, as Qt's does for a handler of C++
+    giving each: the DoneResult the handler gave; 'DoneResult.Success' for
+    True and 'DoneResult.Error' for False; and where it gave nothing,
+    'DoneResult.Success' where the group is done with 'DoneWith.Success'
+    and 'DoneResult.Error' else. C++ refuses any other handler as it
+    compiles. Python refuses one it can call neither way here, and one
+    giving anything else when it is called, with 'TypeError' each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-group.html#wrapGroupDone
+
+    Raises
+    ------
+
+    TypeError
+      The handler can be called neither with the DoneWith nor with
+      nothing.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.Group.wrapGroupSetup' has no cute function yet. Qt's "
-        "'QtTaskTree::Group::wrapGroupSetup': a template: a pattern and no "
-        "single function.")
+    count = Group._countTaken(
+        handler, 1, 'a group done handler it can call with the DoneWith '
+        'or with nothing')
+
+    def groupDoneHandler(
+        result: QtTaskTree.DoneWith,
+    ) -> QtTaskTree.DoneResult:
+      """Calls the handler and gives the DoneResult for Qt."""
+      given = handler(result) if count else handler()
+      if isinstance(given, QtTaskTree.DoneResult):
+        return given
+      if given is None:
+        #  As Qt's 'toDoneResult(result == DoneWith::Success)' for a
+        #  handler giving nothing.
+        given = result is QtTaskTree.DoneWith.Success
+      if given is True:
+        return QtTaskTree.DoneResult.Success
+      if given is False:
+        return QtTaskTree.DoneResult.Error
+      infoSpec = """A group done handler gives a DoneResult, a bool or
+      nothing, and %r gave %r."""
+      raise TypeError(' '.join((infoSpec % (handler, given)).split()))
+
+    return groupDoneHandler
+
+  @staticmethod
+  @overload(Callable)
+  def wrapGroupSetup(handler: Callable) -> Callable:
+    """
+    Gives the group setup handler Qt keeps for a function, as Qt's template
+    'GroupSetupHandler QtTaskTree::Group::wrapGroupSetup(Handler
+    &&handler)' does, the inner step of 'onGroupSetup': a function taking
+    nothing and giving a 'QtTaskTree.SetupResult'. Written by hand, in
+    Python.
+
+    It calls the handler and gives the SetupResult the handler gave, or
+    'SetupResult.Continue' where it gave nothing, as Qt's does for a
+    handler of C++ giving 'void'. C++ refuses any other handler as it
+    compiles. Python refuses one it cannot call with nothing here, and one
+    giving anything else when it is called, with 'TypeError' each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-group.html#wrapGroupSetup
+
+    Raises
+    ------
+
+    TypeError
+      The handler cannot be called with nothing.
+    """
+    Group._countTaken(
+        handler, 0, 'a group setup handler it can call with nothing')
+
+    def groupSetupHandler() -> QtTaskTree.SetupResult:
+      """Calls the handler and gives the SetupResult for Qt."""
+      given = handler()
+      if given is None:
+        return QtTaskTree.SetupResult.Continue
+      if isinstance(given, QtTaskTree.SetupResult):
+        return given
+      infoSpec = """A group setup handler gives a SetupResult or nothing,
+      and %r gave %r."""
+      raise TypeError(' '.join((infoSpec % (handler, given)).split()))
+
+    return groupSetupHandler

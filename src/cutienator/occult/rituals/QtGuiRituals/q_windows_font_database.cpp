@@ -9,9 +9,9 @@
 //  which takes a 'QSharedPointer', and 'debugFormat', taking a
 //  'QDebug &' and a 'LOGFONT'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qwindowsfontdatabase_p.h>
+#include <QtGui/private/qwindowsfontdatabase_p.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qstringlist.h>
 #include <cstring>

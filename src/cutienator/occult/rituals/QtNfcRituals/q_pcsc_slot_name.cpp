@@ -9,10 +9,10 @@
 //  library offers not by name, the 'ptr' that gives the text to be
 //  written into, and the 'qHash' friend.
 #include <QtNfc/qtnfcglobal.h>
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/qtnfc-config.h>
 #if (defined(Q_OS_WIN) || defined(Q_OS_MACOS)) && QT_CONFIG(pcsclite)
-#include <QtNfc/6.12.0/QtNfc/private/qpcsc_p.h>
+#include <QtNfc/private/qpcsc_p.h>
 
 #if defined(Q_OS_MACOS)
 //  QPcscSlotName::QPcscSlotName(CPtr p)

@@ -4,7 +4,9 @@ QRecursiveMutex binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qmutex.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '_createDeadline',
+#  'try_lock_for', 'try_lock_until', written by hand on 2026-12-06 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,8 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from datetime import datetime, timedelta
+  from typing import Optional
 
   from . import QDeadlineTimer
 else:
@@ -63,14 +66,41 @@ class QRecursiveMutex(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRecursiveMutex.
-  - Each name of Qt's QRecursiveMutex that has no cute function yet,
-    'try_lock_for', 'try_lock_until', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's templates taking their type from the argument, 'try_lock_for',
+    'try_lock_until', are written by hand: Python's duration is
+    'datetime.timedelta' and its point in time is 'datetime.datetime', as
+    'try_lock_for(timedelta(seconds=2))'. Anything else is refused in
+    Python, with 'TypeException'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _createDeadline(remaining: timedelta) -> QDeadlineTimer:
+    """Gives the QDeadlineTimer that runs out when 'remaining' has passed
+    from now, as Qt's 'QDeadlineTimer(std::chrono::duration<Rep, Period>
+    remaining)' makes it: one that never runs out for 'timedelta.max',
+    which is C++'s 'duration::max()', else one set by
+    'setPreciseRemainingTime' to the duration in whole nanoseconds, so
+    nothing of a timedelta is lost. A duration whose nanoseconds do not
+    fit in the 64 bits Qt counts them in, about 292 years, is refused
+    with 'OverflowError'. Written by hand, for 'try_lock_for' and
+    'try_lock_until'."""
+    from datetime import timedelta
+    from . import QDeadlineTimer
+    if remaining == timedelta.max:
+      return QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever)
+    nsecs = (remaining // timedelta(microseconds=1)) * 1000
+    if not -2 ** 63 <= nsecs < 2 ** 63:
+      infoSpec = """Qt counts the time to wait in nanoseconds of 64 bits,
+      about 292 years at most, and %r is beyond that. A wait without end
+      is 'timedelta.max'."""
+      raise OverflowError(' '.join((infoSpec % (remaining,)).split()))
+    deadline = QDeadlineTimer()
+    deadline.setPreciseRemainingTime(0, nsecs)
+    return deadline
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,24 +267,102 @@ class QRecursiveMutex(CuteMixin, metaclass=MetaCute):
     #  bool QRecursiveMutex::try_lock()
     return self.uglySide.call('ritual_ZN15QRecursiveMutex8try_lockEv')
 
-  @staticmethod
-  def try_lock_for(*__, **_) -> Never:
+  def try_lock_for(self, duration: timedelta) -> bool:
     """
-    Qt's 'QRecursiveMutex::try_lock_for': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QRecursiveMutex.try_lock_for' has no cute function yet. Qt's "
-        "'QRecursiveMutex::try_lock_for': a template: a pattern and no "
-        "single function.")
+    Tries to lock the mutex, waiting no longer than 'duration', as Qt's
+    template 'bool QRecursiveMutex::try_lock_for<Rep, Period>(
+    std::chrono::duration<Rep, Period> duration)': C++ takes the type of
+    the duration from the argument, and Python's duration is
+    'datetime.timedelta'. Written by hand, as Qt's: 'tryLock' with the
+    QDeadlineTimer of the duration.
 
-  @staticmethod
-  def try_lock_until(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrecursivemutex.html#try_lock_for
+
+    Parameters
+    ----------
+
+    duration : timedelta
+      The longest time to wait, counted in whole nanoseconds, so nothing
+      of a timedelta is lost. Zero or a negative duration is one try
+      without waiting. 'timedelta.max' is a wait without end, as C++'s
+      'duration::max()'.
+
+    Returns
+    -------
+
+    bool
+      True if the mutex was locked, False if the time ran out first.
+
+    Raises
+    ------
+
+    TypeException
+      'duration' is no timedelta. A whole number of milliseconds is taken
+      by 'tryLock'.
+
+    OverflowError
+      The duration is beyond what Qt counts: its nanoseconds do not fit
+      in 64 bits, about 292 years.
     """
-    Qt's 'QRecursiveMutex::try_lock_until': a template: a pattern and no
-    single function.
+    #  template <class Rep, class Period> bool
+    #      QRecursiveMutex::try_lock_for(std::chrono::duration<Rep, Period>
+    #      duration)
+    from datetime import timedelta
+    if not isinstance(duration, timedelta):
+      raise TypeException('duration', duration, timedelta)
+    return self.tryLock(QRecursiveMutex._createDeadline(duration))
+
+  def try_lock_until(self, timePoint: datetime) -> bool:
     """
-    raise NotImplementedError(
-        "'QRecursiveMutex.try_lock_until' has no cute function yet. Qt's "
-        "'QRecursiveMutex::try_lock_until': a template: a pattern and no "
-        "single function.")
+    Tries to lock the mutex, waiting no longer than until 'timePoint', as
+    Qt's template 'bool QRecursiveMutex::try_lock_until<Clock, Duration>(
+    std::chrono::time_point<Clock, Duration> timePoint)': C++ takes the
+    type of the point in time from the argument, and Python's point in
+    time is 'datetime.datetime'. Written by hand, as Qt's: 'tryLock' with
+    the QDeadlineTimer of the time left from now to the point.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrecursivemutex.html#try_lock_until
+
+    Parameters
+    ----------
+
+    timePoint : datetime
+      When to give up. One with a time zone is counted against the time
+      now in UTC. A naive one, with no time zone, is counted against
+      'datetime.now()', the local time of this machine, as Python counts
+      with naive datetimes: a change of the clocks in between is not
+      seen. A point in the past is one try without waiting.
+      'datetime.max', with or without a time zone, is a wait without end,
+      as C++'s 'time_point::max()'.
+
+    Returns
+    -------
+
+    bool
+      True if the mutex was locked, False if the time ran out first.
+
+    Raises
+    ------
+
+    TypeException
+      'timePoint' is no datetime.
+
+    OverflowError
+      The point is further from now than Qt counts: the nanoseconds in
+      between do not fit in 64 bits, about 292 years.
+    """
+    #  template <class Clock, class Duration> bool
+    #      QRecursiveMutex::try_lock_until(std::chrono::time_point<Clock,
+    #      Duration> timePoint)
+    from datetime import datetime, timedelta, timezone
+    if not isinstance(timePoint, datetime):
+      raise TypeException('timePoint', timePoint, datetime)
+    if timePoint.replace(tzinfo=None) == datetime.max:
+      remaining = timedelta.max
+    elif timePoint.utcoffset() is None:
+      remaining = timePoint - datetime.now()
+    else:
+      remaining = timePoint - datetime.now(timezone.utc)
+    return self.tryLock(QRecursiveMutex._createDeadline(remaining))

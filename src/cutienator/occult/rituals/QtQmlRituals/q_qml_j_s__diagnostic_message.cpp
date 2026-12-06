@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h>
+#include <QtQml/private/qqmljsdiagnosticmessage_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  bool QQmlJS::DiagnosticMessage::isError() const
@@ -33,7 +33,7 @@ void ritual_ZN6QQmlJS17DiagnosticMessageD1Ev(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/private/qqmljssourcelocation_p.h>
 #include <QtCore/qlist.h>
 
 //  QQmlJS::DiagnosticMessage::DiagnosticMessage()

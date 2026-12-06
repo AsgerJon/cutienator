@@ -7,9 +7,9 @@
 //  addresses.
 //  Not written: its constructor, which Qt's library offers not.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qrhid3d11_p.h>
+#include <QtGui/private/qrhid3d11_p.h>
 
 //  QD3D11SwapChainRenderTarget::~QD3D11SwapChainRenderTarget()
 extern "C" Q_DECL_EXPORT

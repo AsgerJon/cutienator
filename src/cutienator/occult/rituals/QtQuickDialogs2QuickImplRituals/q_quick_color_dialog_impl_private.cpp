@@ -1,12 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickDialogs
 //  2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickcolordialogimpl_
 //  p_p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
 #include <QtQuickDialogs2QuickImpl/QtQuickDialogs2QuickImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickcolordialogimpl_p.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickcolordialogimpl_p_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickcolordialogimpl_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickcolordialogimpl_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtGui/qeventpoint.h>
@@ -730,7 +730,7 @@ void ritual_own_ZN28QQuickColorDialogImplPrivate11handleClickEP20QQuickAbstractB
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickcolordialogutils_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquickcolordialogutils_p.h>
 #include <QtGui/qcolor.h>
 
 //  reads the data member HSVA QQuickColorDialogImplPrivate::m_hsva
@@ -829,7 +829,7 @@ void ritual_ZN28QQuickColorDialogImplPrivate22eyeDropperPointerMovedERK6QPoint(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtGui/qpa/qplatformdialoghelper.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickwindow.h>
 

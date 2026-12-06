@@ -3,10 +3,10 @@
 //  by hand on 2026-11-30: the constructor, with the code its table of
 //  virtual functions needs, is added at the end. Kept as it is when the
 //  generator runs again.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgbatchrenderer_p.h>
+#include <QtQuick/private/qsgbatchrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qmatrix4x4.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

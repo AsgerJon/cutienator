@@ -8,9 +8,9 @@
 //  the class, as none is virtual or defined in the header; the
 //  signal 'dataChanged'.
 #include <QtOpcUa/qopcuaglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(Q_OS_QNX) && !defined(Q_OS_WASM)
-#include <QtDeclarativeOpcua/6.12.0/QtDeclarativeOpcua/private/opcuafilterelement_p.h>
+#include <QtDeclarativeOpcua/private/opcuafilterelement_p.h>
 
 //  const QMetaObject *OpcUaFilterElement::metaObject() const
 extern "C" Q_DECL_EXPORT

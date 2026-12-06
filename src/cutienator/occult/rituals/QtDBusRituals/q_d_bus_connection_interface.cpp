@@ -1,9 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDBus/qdbusconnectioninterface.h, Qt 6.12.0. Changes made here are lost.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/qdbusconnectioninterface.h>
 #include <QtCore/qstring.h>
 #include <QtDBus/qdbusconnection.h>

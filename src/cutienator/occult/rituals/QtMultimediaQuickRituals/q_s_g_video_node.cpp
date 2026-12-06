@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qsgvideonode_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
+#include <QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
 #include <QtMultimediaQuick/QtMultimediaQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qsgvideonode_p.h>
+#include <QtMultimediaQuick/private/qsgvideonode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -82,7 +82,7 @@ bool ritual_take_QSGVideoNode(
 
 #include <QtCore/qrect.h>
 #include <QtMultimedia/QtMultimedia>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qvideotransformation_p.h>
+#include <QtMultimedia/private/qvideotransformation_p.h>
 #include <QtMultimedia/qvideoframeformat.h>
 
 //  reads the data member QQuickVideoOutput * QSGVideoNode::m_parent

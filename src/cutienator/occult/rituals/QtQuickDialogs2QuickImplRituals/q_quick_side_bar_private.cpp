@@ -1,20 +1,20 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickDialogs
 //  2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquicksidebar_p_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/qtquickglobal.h>
 #include <QtQuickDialogs2QuickImpl/qtquickdialogs2quickimplexports.h>
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
 #if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qtquickdialogs2quickimplglobal_p.h>
 #if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
 #include <QtQuickDialogs2QuickImpl/QtQuickDialogs2QuickImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquicksidebar_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquicksidebar_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquicksidebar_p_p.h>
+#include <QtQuickDialogs2QuickImpl/private/qquicksidebar_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #include <QtCore/qurl.h>
@@ -23,7 +23,7 @@
 #include <QtCore/qpoint.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qmap.h>

@@ -3,17 +3,17 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitembase_p.h>
+#include <QtLocation/private/qdeclarativegeomapitembase_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtPositioning/qgeocoordinate.h>
 #include <QtCore/qpoint.h>
 #include <QtPositioning/qgeoshape.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
+#include <QtLocation/private/qgeocameradata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qvariant.h>
@@ -1504,7 +1504,7 @@ void ritual_list_drop_QDeclarativeGeoMapItemBase_ptr(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeomap_p.h>
+#include <QtLocation/private/qgeomap_p.h>
 
 //  reads the data member QPointer<QGeoMap> QDeclarativeGeoMapItemBase::map_
 extern "C" Q_DECL_EXPORT

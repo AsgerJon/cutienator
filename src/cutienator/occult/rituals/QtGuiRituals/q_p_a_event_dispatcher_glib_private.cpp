@@ -3,12 +3,12 @@
 //  made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(glib) && defined(Q_OS_UNIX)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qeventdispatcher_glib_p.h>
+#include <QtGui/private/qeventdispatcher_glib_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QPAEventDispatcherGlib *QPAEventDispatcherGlibPrivate::q_func()

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qcolorspace_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qcolorspace_p.h>
+#include <QtGui/private/qcolorspace_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QColorSpacePrivate::LUT::LUT()
@@ -68,7 +68,7 @@ void ritual_set_18QColorSpacePrivate3LUT9generated(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtGui/6.12.0/QtGui/private/qcolortrclut_p.h>
+#include <QtGui/private/qcolortrclut_p.h>
 
 //  a std::shared_ptr<QColorTrcLut> Python holds (get)
 extern "C" Q_DECL_EXPORT

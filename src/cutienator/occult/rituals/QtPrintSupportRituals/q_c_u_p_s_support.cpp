@@ -6,14 +6,14 @@
 //  headers of CUPS refused the file. Kept as it is when the generator
 //  runs again.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if QT_CONFIG(cups) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN) \
     && __has_include(<cups/ppd.h>)
 #if QT_CONFIG(cups)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #include <QtPrintSupport/QtPrintSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qcups_p.h>
+#include <QtPrintSupport/private/qcups_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 

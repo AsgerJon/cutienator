@@ -2,11 +2,11 @@
 //  QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshape_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapesglobal_p.h>
+#include <QtQuickShapes/private/qquickshapesglobal_p.h>
 #include <QtQuickShapes/QtQuickShapes>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshape_p.h>
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshape_p_p.h>
+#include <QtQuickShapes/private/qquickshape_p.h>
+#include <QtQuickShapes/private/qquickshape_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

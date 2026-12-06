@@ -104,6 +104,7 @@
     ],
     "ritual_set_9QtPrivate18ResultIteratorBase13m_vectorIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_cute_result_item_at": ["address", "address"]
   }
 }

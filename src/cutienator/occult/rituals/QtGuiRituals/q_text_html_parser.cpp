@@ -8,12 +8,12 @@
 //  and the rituals of both, which the cute class calls, are written
 //  with their rows. Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if !defined(QT_NO_TEXTHTMLPARSER)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qtexthtmlparser_p.h>
+#include <QtGui/private/qtexthtmlparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qbrush.h>
 #include <QtCore/qanystringview.h>
@@ -451,7 +451,7 @@ bool ritual_ZNK15QTextHtmlParser13nodeIsChildOfEi17QTextHTMLElements(
 //  in the place of an address and a count.
 
 #if !defined(QT_NO_TEXTHTMLPARSER)
-#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+#include <QtGui/private/qcssparser_p.h>
 #include <QtCore/qlist.h>
 
 //  QTextHtmlParser::QTextHtmlParser()

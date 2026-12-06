@@ -4,12 +4,12 @@
 //  class holds a std::unique_ptr<QV4::ExecutionEngine>, whose
 //  deleter needs the complete type. Kept as it is when the generator
 //  runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #include <QtQml/qjsengine.h>
-#include <QtQml/6.12.0/QtQml/private/qv4engine_p.h>
+#include <QtQml/private/qv4engine_p.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qjsengine_p.h>
+#include <QtQml/private/qjsengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QJSEngine *QJSEnginePrivate::q_func()

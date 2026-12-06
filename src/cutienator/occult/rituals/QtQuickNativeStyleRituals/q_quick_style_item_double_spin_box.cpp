@@ -19,9 +19,9 @@
 //  own: that file holds the one definition there (Windows' linker
 //  refused the two).
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitemdoublespinbox_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitemdoublespinbox_p.h>
 #include <QtGui/qfont.h>
 
 //  const QMetaObject *QQuickStyleItemDoubleSpinBox::metaObject() const

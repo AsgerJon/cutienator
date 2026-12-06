@@ -3,10 +3,10 @@
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderlayer_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderlayer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 
@@ -143,7 +143,7 @@ float ritual_ZN15QSSGRenderLayer24ssaaMultiplierForQualityENS_9AAQualityE(
 //  in the place of an address and a count.
 
 #include <QtCore/qrect.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 

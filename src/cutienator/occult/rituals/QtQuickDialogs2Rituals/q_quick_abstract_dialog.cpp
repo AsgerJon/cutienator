@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickDialogs2/6.12.0/QtQuickDialogs2/private/qquickabstractdialog_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuickDialogs2/6.12.0/QtQuickDialogs2/private/qtquickdialogs2global_p.h>
+#include <QtQuickDialogs2/private/qtquickdialogs2global_p.h>
 #include <QtQuickDialogs2/QtQuickDialogs2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2/6.12.0/QtQuickDialogs2/private/qquickabstractdialog_p.h>
+#include <QtQuickDialogs2/private/qquickabstractdialog_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

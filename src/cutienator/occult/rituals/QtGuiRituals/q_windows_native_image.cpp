@@ -4,9 +4,9 @@
 //  again.
 //  A handle of Windows, as 'HDC', is passed as an address.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qwindowsnativeimage_p.h>
+#include <QtGui/private/qwindowsnativeimage_p.h>
 #include <QtGui/qimage.h>
 
 //  QWindowsNativeImage::QWindowsNativeImage(int width, int height,

@@ -3,10 +3,10 @@
 //  hand on 2026-11-25: added by hand, instances of templates of the class:
 //  3. Kept as it is when the generator runs again. Also added by hand on
 //  2026-11-25, rituals for functions the generator leaves out: 2.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qpaintengine_raster_p.h>
+#include <QtGui/private/qpaintengine_raster_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtGui/qcolor.h>

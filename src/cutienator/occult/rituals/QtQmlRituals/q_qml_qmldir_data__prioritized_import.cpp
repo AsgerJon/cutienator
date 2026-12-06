@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmldirdata_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmldirdata_p.h>
+#include <QtQml/private/qqmldirdata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlQmldirData::PrioritizedImport::PrioritizedImport()
@@ -43,7 +43,7 @@ void ritual_ZN14QQmlQmldirData17PrioritizedImportD1Ev(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQml/6.12.0/QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qqmltypeloader_p.h>
 
 //  reads the data member PendingImportPtr
 //      QQmlQmldirData::PrioritizedImport::import

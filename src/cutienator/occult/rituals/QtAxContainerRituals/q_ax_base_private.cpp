@@ -8,9 +8,9 @@
 //  its functions are called through objects Qt made. Not written: the
 //  constructor, since it is abstract.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtAxContainer/6.12.0/QtAxContainer/private/qaxbase_p.h>
+#include <QtAxContainer/private/qaxbase_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qbytearray.h>

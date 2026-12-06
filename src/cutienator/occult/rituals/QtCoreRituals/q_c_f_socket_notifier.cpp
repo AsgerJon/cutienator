@@ -5,9 +5,9 @@
 //  'enableSocketNotifiers', whose 'CFRunLoopActivity' the SDKs of
 //  Apple spell in more than one way.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtCore/6.12.0/QtCore/private/qcfsocketnotifier_p.h>
+#include <QtCore/private/qcfsocketnotifier_p.h>
 #include <QtCore/qsocketnotifier.h>
 
 //  QCFSocketNotifier::QCFSocketNotifier()

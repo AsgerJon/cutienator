@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtHttpServer/qhttpserverrouter.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN17QHttpServerRouter6d_funcEv": ["address", "address"],
@@ -26,6 +26,9 @@
     ],
     "ritual_ZN17QHttpServerRouter11addRuleImplESt10unique_ptrI21QHttpServerRouterRuleSt14default_deleteIS1_EESt16initializer_listI9QMetaTypeE": [
       "address", "address", "address", "address"
+    ],
+    "ritual_cute_http_router_add_rule": [
+      "address", "address", "address", "address", "long long"
     ]
   }
 }

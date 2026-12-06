@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/geometryrenderer_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/geometryrenderer_p.h>
+#include <Qt3DRender/private/geometryrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
@@ -498,7 +498,7 @@ void ritual_set_10Qt3DRender6Render16GeometryRenderer11m_sortIndex(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qgeometryfactory_p.h>
+#include <Qt3DCore/private/qgeometryfactory_p.h>
 
 //  reads the data member Qt3DCore::QGeometryFactoryPtr
 //      Qt3DRender::Render::GeometryRenderer::m_geometryFactory

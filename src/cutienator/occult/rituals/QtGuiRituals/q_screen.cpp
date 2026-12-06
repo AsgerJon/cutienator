@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qscreen.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  instances of templates of the class: 4. Kept as it is when the generator
-//  runs again.
+//  runs again. Edited by hand on 2026-12-06: ritual_cute_screen_native_xcb,
+//  ritual_cute_screen_native_vsp2 and ritual_cute_screen_native_web_os, for
+//  QScreen.nativeInterface.
 #include <QtGui/qscreen.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
@@ -682,3 +684,48 @@ QNativeInterface::QCocoaScreen *ritual_ZNK7QScreen15nativeInterfaceIN16QNativeIn
   return self->nativeInterface<QNativeInterface::QCocoaScreen>();
 }
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by hand on 2026-12-06, for QScreen.nativeInterface: Qt's template
+//  'QScreen::nativeInterface<T>()' for the native interfaces of a QScreen
+//  that Qt declares in a header apart, qpa/qplatformscreen_p.h, which the
+//  instances of 2026-11-25 above do not reach. Each calls Qt's template
+//  itself, so the name and the revision Qt finds the interface by are the
+//  ones the compiler reads off the class, and a class Qt does not declare
+//  for a QScreen is refused by the compiler here. The header stays with
+//  this ritual file.
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtGui/qpa/qplatformscreen_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+#if QT_CONFIG(xcb)
+//  QNativeInterface::Private::QXcbScreen *
+//      QScreen::nativeInterface<
+//      QNativeInterface::Private::QXcbScreen>() const
+extern "C" Q_DECL_EXPORT
+QNativeInterface::Private::QXcbScreen *ritual_cute_screen_native_xcb(
+    const QScreen *self) {
+  return self->nativeInterface<QNativeInterface::Private::QXcbScreen>();
+}
+#endif  // QT_CONFIG(xcb)
+
+#if QT_CONFIG(vsp2)
+//  QNativeInterface::Private::QVsp2Screen *
+//      QScreen::nativeInterface<
+//      QNativeInterface::Private::QVsp2Screen>() const
+extern "C" Q_DECL_EXPORT
+QNativeInterface::Private::QVsp2Screen *ritual_cute_screen_native_vsp2(
+    const QScreen *self) {
+  return self->nativeInterface<QNativeInterface::Private::QVsp2Screen>();
+}
+#endif  // QT_CONFIG(vsp2)
+
+#if defined(Q_OS_WEBOS)
+//  QNativeInterface::Private::QWebOSScreen *
+//      QScreen::nativeInterface<
+//      QNativeInterface::Private::QWebOSScreen>() const
+extern "C" Q_DECL_EXPORT
+QNativeInterface::Private::QWebOSScreen *ritual_cute_screen_native_web_os(
+    const QScreen *self) {
+  return self->nativeInterface<QNativeInterface::Private::QWebOSScreen>();
+}
+#endif  // defined(Q_OS_WEBOS)

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmodel_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmodel_p.h>
+#include <QtQuick3D/private/qquick3dmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -1124,7 +1124,7 @@ void ritual_drop_QQuick3DModel__QQmlListProperty_QQuick3DMorphTarget(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmorphtarget_p.h>
+#include <QtQuick3D/private/qquick3dmorphtarget_p.h>
 #include <QtCore/qobjectdefs.h>
 
 //  reads the data member QUrl QQuick3DModel::m_source

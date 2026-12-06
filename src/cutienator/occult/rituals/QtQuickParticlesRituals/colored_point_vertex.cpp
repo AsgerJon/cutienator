@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickParticles/6.12.0/QtQuickParticles/private/qquickimageparticle_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qtquickparticlesglobal_p.h>
+#include <QtQuickParticles/private/qtquickparticlesglobal_p.h>
 #include <QtQuickParticles/QtQuickParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickimageparticle_p.h>
+#include <QtQuickParticles/private/qquickimageparticle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  ColoredPointVertex::~ColoredPointVertex()
@@ -17,7 +17,7 @@ void ritual_ZN18ColoredPointVertexD1Ev(ColoredPointVertex *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickparticlesystem_p.h>
+#include <QtQuickParticles/private/qquickparticlesystem_p.h>
 
 //  ColoredPointVertex::ColoredPointVertex()
 extern "C" Q_DECL_EXPORT

@@ -2,16 +2,16 @@
 //  QtScxml/6.12.0/QtScxml/private/qscxmlevent_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtScxml/qscxmlglobals.h>
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlglobals_p.h>
+#include <QtScxml/private/qscxmlglobals_p.h>
 #if !defined(BUILD_QSCXMLC)
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlglobals_p.h>
+#include <QtScxml/private/qscxmlglobals_p.h>
 #include <QtScxml/QtScxml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlevent_p.h>
+#include <QtScxml/private/qscxmlevent_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlexecutablecontent_p.h>
+#include <QtScxml/private/qscxmlexecutablecontent_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtScxml/private/qscxmlexecutablecontent_p.h>

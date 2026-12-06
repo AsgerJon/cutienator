@@ -5,9 +5,9 @@
 //  Qt's library offers nothing of this class; its header writes all
 //  of it out.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtCore/6.12.0/QtCore/private/qeventdispatcher_win_p.h>
+#include <QtCore/private/qeventdispatcher_win_p.h>
 #include <cstring>
 
 //  A QZeroTimerEvent that Python can take functions over in. Every

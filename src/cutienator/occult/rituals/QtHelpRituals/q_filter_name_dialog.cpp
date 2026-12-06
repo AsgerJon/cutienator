@@ -9,8 +9,8 @@
 //  'setFilterName' and the slot 'updateOkButton', which Qt's library
 //  offers not.
 #include <QtHelp/qhelp_global.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
-#include <QtHelp/6.12.0/QtHelp/private/qfilternamedialog_p.h>
+#include <QtCore/private/qglobal_p.h>
+#include <QtHelp/private/qfilternamedialog_p.h>
 #include <QtCore/qstring.h>
 
 //  const QMetaObject *QFilterNameDialog::metaObject() const

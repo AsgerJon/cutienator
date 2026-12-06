@@ -8,10 +8,10 @@
 //  expandToContain and fromPoints, which take a QList<Vector3D>, copy the
 //  QList<QVector3D> they are given into a QList<Vector3D> first, through
 //  cutienatorSphereVector3DList below.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/sphere_p.h>
+#include <Qt3DRender/private/sphere_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/qnodeid.h>
 #include <QtGui/qvectornd.h>
@@ -220,7 +220,7 @@ Qt3DRender::RayCasting::QBoundingVolume::Type ritual_ZNK10Qt3DRender6Render6Sphe
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+#include <Qt3DRender/private/qray3d_p.h>
 #include <QtCore/qlist.h>
 
 //  Written by hand on 2026-12-05: Vector3D is an SSE class where the

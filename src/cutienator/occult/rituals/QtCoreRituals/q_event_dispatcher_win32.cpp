@@ -7,9 +7,9 @@
 //  which gives a list of 'TimerInfoV2'; and the constructor taking a
 //  'QEventDispatcherWin32Private &'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtCore/6.12.0/QtCore/private/qeventdispatcher_win_p.h>
+#include <QtCore/private/qeventdispatcher_win_p.h>
 #include <QtCore/qdeadlinetimer.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qstring.h>

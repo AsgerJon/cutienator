@@ -7,9 +7,9 @@
 //  class is built on it: one would need the function Qt's library offers
 //  not.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qwindowsvideodevices_p.h>
+#include <QtMultimedia/private/qwindowsvideodevices_p.h>
 #include <QtCore/qlist.h>
 #include <QtMultimedia/qcameradevice.h>
 

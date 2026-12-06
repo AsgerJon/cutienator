@@ -18,7 +18,7 @@
 //  private ones and moc's code (Qt 6.12.0) put where it includes it.
 //  Nothing is made inline: this is the one definition of each function
 //  in the target file, which the other ritual files of the part call.
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qnativestyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qnativestyle_p.h>
 
 #include <QtGui/qguiapplication.h>
 #include <QtGui/qstylehints.h>
@@ -28,9 +28,9 @@
 #include <QtCore/qthread.h>
 
 #if defined(Q_OS_MACOS)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickmacstyle_mac_p.h>
+#include <QtQuickNativeStyle/private/qquickmacstyle_mac_p.h>
 #elif defined(Q_OS_WINDOWS)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickwindowsxpstyle_p.h>
+#include <QtQuickNativeStyle/private/qquickwindowsxpstyle_p.h>
 #endif
 
 #include <memory>

@@ -2,13 +2,13 @@
 //  QtPrintSupport/6.12.0/QtPrintSupport/private/qprinter_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #include <QtPrintSupport/qprinter.h>
 #include <QtPrintSupport/QtPrintSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprinter_p.h>
+#include <QtPrintSupport/private/qprinter_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtPrintSupport/qprinterinfo.h>
 #include <QtCore/qvariant.h>

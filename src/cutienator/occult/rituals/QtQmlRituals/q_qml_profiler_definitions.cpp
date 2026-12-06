@@ -2,13 +2,13 @@
 //  QtQml/6.12.0/QtQml/private/qqmlprofilerdefinitions_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtQml/qtqmlglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #if QT_CONFIG(qml_debug)
 #if QT_CONFIG(qml_debug)
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlprofilerdefinitions_p.h>
+#include <QtQml/private/qqmlprofilerdefinitions_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlProfilerDefinitions::~QQmlProfilerDefinitions()

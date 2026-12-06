@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickdrawer_p_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickdrawer_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickdrawer_p_p.h>
+#include <QtQuickTemplates2/private/qquickdrawer_p.h>
+#include <QtQuickTemplates2/private/qquickdrawer_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtGui/qeventpoint.h>
@@ -689,7 +689,7 @@ QQuickPopup::PopupType ritual_own_ZNK19QQuickDrawerPrivate17resolvedPopupTypeEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickvelocitycalculator_p_p.h>
+#include <QtQuickTemplates2/private/qquickvelocitycalculator_p_p.h>
 
 //  QQuickDrawerPrivate::QQuickDrawerPrivate()
 extern "C" Q_DECL_EXPORT

@@ -13,9 +13,9 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qv4mm_p.h>
+#include <QtQml/private/qv4mm_p.h>
 
 //  QV4::HugeItemAllocator::~HugeItemAllocator()
 extern "C" Q_DECL_EXPORT

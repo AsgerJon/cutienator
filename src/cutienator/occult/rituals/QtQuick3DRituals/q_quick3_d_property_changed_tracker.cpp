@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#include <QtQuick3D/private/qquick3dshaderutils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -128,7 +128,7 @@ void ritual_drop_QQuick3DPropertyChangedTracker__std_optional_QQuick3DPropertyCh
 //  in the place of an address and a count.
 
 #include <QtQuick3DUtils/QtQuick3DUtils>
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
+#include <QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
 
 //  reads the data member QQuick3DObject *
 //      QQuick3DPropertyChangedTracker::m_owner

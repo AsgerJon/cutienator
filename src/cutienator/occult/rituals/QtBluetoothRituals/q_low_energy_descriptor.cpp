@@ -188,7 +188,7 @@ void ritual_set_20QLowEnergyDescriptor4data(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtBluetooth/QtBluetooth>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergyserviceprivate_p.h>
+#include <QtBluetooth/private/qlowenergyserviceprivate_p.h>
 
 //  reads the data member QSharedPointer<QLowEnergyServicePrivate>
 //      QLowEnergyDescriptor::d_ptr

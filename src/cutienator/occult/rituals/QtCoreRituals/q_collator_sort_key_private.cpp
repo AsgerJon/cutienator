@@ -4,10 +4,10 @@
 //  system: a QByteArray with ICU and on Windows, a list of numbers on macOS
 //  (QList<UCCollationValue>) and on Unix without ICU, given as the bytes of
 //  its numbers. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qcollator_p.h>
+#include <QtCore/private/qcollator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QCollatorSortKeyPrivate::QCollatorSortKeyPrivate(CollatorKeyType &&list)

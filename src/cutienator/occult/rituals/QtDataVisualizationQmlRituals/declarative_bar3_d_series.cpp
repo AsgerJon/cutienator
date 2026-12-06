@@ -13,8 +13,8 @@
 //  library offers not, 'seriesChildren' and the static
 //  'append...' among them.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/declarativeseries_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/declarativeseries_p.h>
 
 //  const QMetaObject *DeclarativeBar3DSeries::metaObject() const
 extern "C" Q_DECL_EXPORT

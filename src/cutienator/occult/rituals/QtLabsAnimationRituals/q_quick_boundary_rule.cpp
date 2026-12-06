@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLabsAnimation/6.12.0/QtLabsAnimation/private/qquickboundaryrule_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLabsAnimation/6.12.0/QtLabsAnimation/private/qqmlanimationglobal_p.h>
+#include <QtLabsAnimation/private/qqmlanimationglobal_p.h>
 #include <QtLabsAnimation/QtLabsAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsAnimation/6.12.0/QtLabsAnimation/private/qquickboundaryrule_p.h>
+#include <QtLabsAnimation/private/qquickboundaryrule_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQml/QtQml>

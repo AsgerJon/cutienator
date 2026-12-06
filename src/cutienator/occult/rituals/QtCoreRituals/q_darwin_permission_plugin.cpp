@@ -6,9 +6,9 @@
 //  'requestPermission' and 'permissionUpdated', which take a
 //  'PermissionCallback', a 'std::function'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN) && QT_CONFIG(permissions)
-#include <QtCore/6.12.0/QtCore/private/qdarwinpermissionplugin_p.h>
+#include <QtCore/private/qdarwinpermissionplugin_p.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qpermissions.h>
 #include <QtCore/qstring.h>

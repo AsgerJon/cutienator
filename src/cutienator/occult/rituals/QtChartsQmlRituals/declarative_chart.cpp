@@ -3,10 +3,10 @@
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechartglobal_p.h>
+#include <QtChartsQml/private/declarativechartglobal_p.h>
 #include <QtChartsQml/QtChartsQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechart_p.h>
+#include <QtChartsQml/private/declarativechart_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
@@ -1767,7 +1767,7 @@ void ritual_drop_DeclarativeChart__QQmlListProperty_QAbstractAxis(
 //  in the place of an address and a count.
 
 #include <QtGui/qevent.h>
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativeabstractrendernode_p.h>
+#include <QtChartsQml/private/declarativeabstractrendernode_p.h>
 
 //  reads the data member QChart * DeclarativeChart::m_chart
 extern "C" Q_DECL_EXPORT

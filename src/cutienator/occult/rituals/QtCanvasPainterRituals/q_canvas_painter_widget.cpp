@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvaspainterwidget.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost. Edited by hand on 2026-12-06:
+//  ritual_cute_canvas_painter_widget_grab_canvas, for
+//  QCanvasPainterWidget.grabCanvas, with the two lines bringing in QImage
+//  and std::shared_ptr for it.
 #include <QtGui/qtguiglobal.h>
 #include <QtCanvasPainter/qtcanvaspainterglobal.h>
 #if 1
@@ -12,7 +15,9 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
+#include <QtGui/qimage.h>
 #include <cstring>
+#include <memory>
 
 //  Only a class built on QCanvasPainterWidget may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1291,6 +1296,51 @@ bool ritual_own_ZN20QCanvasPainterWidget5eventEP6QEvent(
     QEvent *event) {
   return static_cast<OwnQCanvasPainterWidget *>(self)->OwnQCanvasPainterWidget::event(
       event);
+}
+
+//  QCanvasPainterWidget::grabCanvas<Functor>(canvas, context, callback),
+//  written by hand on 2026-12-06, for QCanvasPainterWidget.grabCanvas:
+//  Qt's template with a functor of C++ around two functions of C that
+//  Python hands over. Qt calls the functor with the picture once the
+//  texture is read back, before this returns or later: 'call' gets 'key'
+//  and the address of a copy made here with 'new', which is Python's own
+//  from there. The copy has pixels of its own ('QImage::copy'): the image
+//  Qt hands over may stand on the bytes of the readback, which go with the
+//  call. Qt keeps the functor in a slot object until then, and Python its
+//  function as long: 'drop' is called with 'key' when the last copy of the
+//  functor goes, called or not (a null canvas, or the context removed
+//  first). The shared pointer counts the copies, as C++ copies and moves a
+//  functor on its way in.
+//
+//  Gives false, and calls nothing of Qt's, for a widget that has no
+//  painter: Qt's 'grabCanvasImpl' reads the painter factory of the widget
+//  without asking whether it is there, which ends the program before the
+//  widget is rendered and after its graphics resources are taken. The
+//  factory is a member of the widget's private class, whose header does
+//  not compile from an installed Qt (it brings in "engine/..." beside
+//  itself), so the buffer the widget renders into is asked for in its
+//  place, as QRhiWidget itself asks before it calls 'initialize', which
+//  makes the factory: the colour texture, or with several samples for
+//  each pixel the multisample colour buffer. QRhiWidget makes it just
+//  before that call and takes it away with 'releaseResources', which lets
+//  go of the factory.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_canvas_painter_widget_grab_canvas(
+    QCanvasPainterWidget *self,
+    const QCanvasOffscreenCanvas *canvas,
+    const QObject *context,
+    void (*call)(void *, void *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  if (!self->colorTexture() && !self->msaaColorBuffer())
+    return false;
+  self->grabCanvas(
+      *canvas, context,
+      [call, held](const QImage &image) {
+        call(held.get(), new QImage(image.copy()));
+      });
+  return true;
 }
 
 #endif  // 1

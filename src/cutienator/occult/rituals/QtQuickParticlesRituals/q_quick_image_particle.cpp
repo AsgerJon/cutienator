@@ -4,10 +4,10 @@
 //  templates of the class: 3. Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qtquickparticlesglobal_p.h>
+#include <QtQuickParticles/private/qtquickparticlesglobal_p.h>
 #include <QtQuickParticles/QtQuickParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickimageparticle_p.h>
+#include <QtQuickParticles/private/qquickimageparticle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -1720,7 +1720,7 @@ void ritual_ZN19QQuickImageParticle13initTexCoordsI13ColoredVertexEEvPT_i(QQuick
 //  in the place of an address and a count.
 
 #include <QtQuick/qsgnode.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquicksprite_p.h>
+#include <QtQuick/private/qquicksprite_p.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>

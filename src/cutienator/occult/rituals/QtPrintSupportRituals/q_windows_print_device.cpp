@@ -6,15 +6,15 @@
 //  QPlatformPrintDevice, built on QWindowsPrintDevice. Not written:
 //  'wcharId', which gives a 'wchar_t' text.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if defined(Q_OS_WIN) && !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qwindowsprintdevice_p.h>
+#include <QtPrintSupport/private/qwindowsprintdevice_p.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qpagelayout.h>
 #include <QtGui/qpagesize.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmargins.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprint_p.h>
+#include <QtPrintSupport/private/qprint_p.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmimetype.h>
 #include <QtCore/qlist.h>

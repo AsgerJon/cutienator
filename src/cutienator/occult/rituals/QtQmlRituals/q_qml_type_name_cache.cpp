@@ -2,16 +2,16 @@
 //  QtQml/6.12.0/QtQml/private/qqmltypenamecache_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: added by hand, instances of templates of the class:
 //  4. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltypenamecache_p.h>
-#include <QtQml/6.12.0/QtQml/private/qhashedstring_p.h>
+#include <QtQml/private/qqmltypenamecache_p.h>
+#include <QtQml/private/qhashedstring_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlimport_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4string_p.h>
+#include <QtQml/private/qqmlimport_p.h>
+#include <QtQml/private/qv4string_p.h>
 
 //  QQmlTypeNameCache::QQmlTypeNameCache(const QQmlRefPointer<QQmlImports>
 //      &imports)
@@ -143,7 +143,7 @@ QQmlTypeNameCache::Result *ritual_ZNK17QQmlTypeNameCache5queryILNS_15QueryNamesp
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmltypemoduleversion_p.h>
+#include <QtQml/private/qqmltypemoduleversion_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QQmlTypeModuleVersion>

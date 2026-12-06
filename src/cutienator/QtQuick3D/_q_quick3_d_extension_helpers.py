@@ -5,7 +5,8 @@ QQuick3DExtensionHelpers binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3D/6.12.0/QtQuick3D/ssg/qquick3dextensionhelpers.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'isNull', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..QtQuick3DUtils import QSSGResourceId
 from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Union
 
   from . import QQuick3DObject
 else:
@@ -43,9 +44,9 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DExtensionHelpers that has a ritual and that
-  Python can call so far, 5 names in all: 'getNodeId', 'getResourceId',
-  'getCameraId', 'getExtensionId', 'getNodeIdType'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 6 names in all: 'getNodeId', 'getResourceId',
+  'getCameraId', 'getExtensionId', 'getNodeIdType', 'isNull'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,11 +54,6 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuick3DExtensionHelpers::~QQuick3DExtensionHelpers()': the
     destructor: Python removes its C++ QQuick3DExtensionHelpers by it, and
     has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 9 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -71,9 +67,10 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuick3DExtensionHelpers back gives a copy the ritual
     made for Python, in a new cute QQuick3DExtensionHelpers.
-  - Each name of Qt's QQuick3DExtensionHelpers that has no cute function yet,
-    'isNull', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template taking its type from an argument, 'isNull', is written by
+    hand, on the rituals of the template for Qt's four enums of ids,
+    QSSGNodeId, QSSGResourceId, QSSGCameraId and QSSGExtensionId: the type
+    is that of the id given, as 'isNull(QSSGNodeId.Invalid)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,12 +358,53 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def isNull(*__, **_) -> Never:
+  @overload(QSSGNodeId)
+  @overload(QSSGResourceId)
+  @overload(QSSGCameraId)
+  @overload(QSSGExtensionId)
+  def isNull(
+      id: Union[QSSGNodeId, QSSGResourceId, QSSGCameraId, QSSGExtensionId],
+  ) -> bool:
     """
-    Qt's 'QQuick3DExtensionHelpers::isNull': a template: a pattern and no
-    single function.
+    Says whether an id is the one standing for nothing, 'Invalid', as Qt's
+    template 'bool QQuick3DExtensionHelpers::isNull<QSSGTypeId>(QSSGTypeId
+    id)'. Written by hand, on the rituals of the template for Qt's four
+    enums of ids: the type is that of the id given, as C++ takes it from
+    the argument.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dextensionhelpers.html#isNull
+
+    Parameters
+    ----------
+
+    id : Union[QSSGNodeId, QSSGResourceId, QSSGCameraId, QSSGExtensionId]
+      Passed on as its number.
+
+    Raises
+    ------
+
+    OverflowError
+      The id has a number that the 64 bits of Qt's enums do not hold.
     """
-    raise NotImplementedError(
-        "'QQuick3DExtensionHelpers.isNull' has no cute function yet. Qt's "
-        "'QQuick3DExtensionHelpers::isNull': a template: a pattern and no "
-        "single function.")
+    #  bool QQuick3DExtensionHelpers::isNull<QSSGTypeId>(QSSGTypeId id), the
+    #  ritual of the template for the enum the id is of.
+    start = 'ritual_ZN24QQuick3DExtensionHelpers6isNull'
+    ritualNames = {
+        QSSGNodeId: start + 'I10QSSGNodeIdEEbT_',
+        QSSGResourceId: start + 'I14QSSGResourceIdEEbT_',
+        QSSGCameraId: start + 'I12QSSGCameraIdEEbT_',
+        QSSGExtensionId: start + 'I15QSSGExtensionIdEEbT_',
+    }
+    #  The rituals take the 64 bits of the number as a number with a sign.
+    number = id.value
+    if not -2 ** 63 <= number <= 2 ** 64 - 1:
+      #  Python makes a member of any number; cut to 64 bits, one such as
+      #  2 ** 64 would be taken for 'Invalid'.
+      infoSpec = """Qt keeps a '%s' in 64 bits, which do not hold the
+      number %d."""
+      info = infoSpec % (type(id).__name__, number)
+      raise OverflowError(' '.join(info.split()))
+    if number >= 2 ** 63:
+      number -= 2 ** 64
+    return Rituals.callFrom('QtQuick3D', ritualNames[type(id)], number)

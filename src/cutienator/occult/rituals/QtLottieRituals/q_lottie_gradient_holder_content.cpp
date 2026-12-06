@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLottie/6.12.0/QtLottie/private/qlottiegradientholder_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLottie/QtLottie>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLottie/6.12.0/QtLottie/private/qlottiegradientholder_p.h>
+#include <QtLottie/private/qlottiegradientholder_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 
@@ -77,7 +77,7 @@ void ritual_ZN28QLottieGradientHolderContentD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLottie/6.12.0/QtLottie/private/qlottiespatialproperty_p.h>
+#include <QtLottie/private/qlottiespatialproperty_p.h>
 
 //  QLottieGradientHolderContent::QLottieGradientHolderContent()
 extern "C" Q_DECL_EXPORT

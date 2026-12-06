@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dcustommaterial_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dcustommaterial_p.h>
+#include <QtQuick3D/private/qquick3dcustommaterial_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -930,7 +930,7 @@ void ritual_set_22QQuick3DCustomMaterial11m_lineWidth(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#include <QtQuick3D/private/qquick3dshaderutils_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QSet<QQuick3DShaderUtilsTextureInput *>

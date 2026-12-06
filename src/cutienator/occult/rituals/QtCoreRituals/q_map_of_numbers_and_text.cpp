@@ -10,6 +10,7 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qstring.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QHash<int, int>: QHash<int, int>::QHash()
 extern "C" Q_DECL_EXPORT
@@ -305,4 +306,70 @@ QString *ritual_map_get_QMultiMap_int_QString(
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMultiMap_int_QString(QMultiMap<int, QString> *self) {
   delete self;
+}
+
+//  The QMetaType of each kind above, as QMetaType::fromType gives it, and
+//  its QMetaSequence or QMetaAssociation, as fromContainer gives it
+//  (added by hand on 2026-12-06, as MetaTypeExpert writes it for the
+//  kinds of a class): Qt knows such a type by its name only once
+//  something has registered it.
+
+//  the QMetaType of QHash<int, int>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_int() {
+  return new QMetaType(QMetaType::fromType<QHash<int, int>>());
+}
+
+//  the QMetaType of QHash<int, QString>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QString() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QString>>());
+}
+
+//  the QMetaType of QHash<qsizetype, qsizetype>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_qsizetype_qsizetype() {
+  return new QMetaType(QMetaType::fromType<QHash<qsizetype, qsizetype>>());
+}
+
+//  the QMetaType of QMap<QString, QString>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QString_QString() {
+  return new QMetaType(QMetaType::fromType<QMap<QString, QString>>());
+}
+
+//  the QMetaType of QMultiMap<int, QString>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiMap_int_QString() {
+  return new QMetaType(QMetaType::fromType<QMultiMap<int, QString>>());
+}
+
+//  the QMetaAssociation of QHash<int, int>
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_int() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, int>>());
+}
+
+//  the QMetaAssociation of QHash<int, QString>
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QString() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QString>>());
+}
+
+//  the QMetaAssociation of QHash<qsizetype, qsizetype>
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_qsizetype_qsizetype() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<qsizetype, qsizetype>>());
+}
+
+//  the QMetaAssociation of QMap<QString, QString>
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QString_QString() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QString, QString>>());
+}
+
+//  the QMetaAssociation of QMultiMap<int, QString>
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiMap_int_QString() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiMap<int, QString>>());
 }

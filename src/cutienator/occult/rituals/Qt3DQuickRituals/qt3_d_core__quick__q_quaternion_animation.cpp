@@ -6,10 +6,10 @@
 //  'q_quaternionInterpolator', which is not of the class. The class
 //  declares no virtual function, so it has no 'own_' rituals; the
 //  functions Python takes over are those of its bases.
-#include <Qt3DQuick/6.12.0/Qt3DQuick/private/qt3dquick_global_p.h>
+#include <Qt3DQuick/private/qt3dquick_global_p.h>
 #include <Qt3DQuick/Qt3DQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuick/6.12.0/Qt3DQuick/private/qquaternionanimation_p.h>
+#include <Qt3DQuick/private/qquaternionanimation_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qquaternion.h>

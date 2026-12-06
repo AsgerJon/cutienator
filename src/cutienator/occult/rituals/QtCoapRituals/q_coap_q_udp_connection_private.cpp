@@ -7,10 +7,10 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCoap/QtCoap>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCoap/6.12.0/QtCoap/private/qcoapqudpconnection_p.h>
+#include <QtCoap/private/qcoapqudpconnection_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>

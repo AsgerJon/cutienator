@@ -541,7 +541,7 @@ void ritual_list_drop_QLowEnergyService_ptr(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtBluetooth/QtBluetooth>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergyserviceprivate_p.h>
+#include <QtBluetooth/private/qlowenergyserviceprivate_p.h>
 
 //  reads the data member QSharedPointer<QLowEnergyServicePrivate>
 //      QLowEnergyService::d_ptr

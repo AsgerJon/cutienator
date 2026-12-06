@@ -7,9 +7,9 @@
 //  is taken as a QPlatformAudioSink, and the call stays virtual. Not
 //  written: the constructor, which Qt's library offers not.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qwindowsaudiosink_p.h>
+#include <QtMultimedia/private/qwindowsaudiosink_p.h>
 
 //  QtWASAPI::QWindowsAudioSink::~QWindowsAudioSink()
 extern "C" Q_DECL_EXPORT

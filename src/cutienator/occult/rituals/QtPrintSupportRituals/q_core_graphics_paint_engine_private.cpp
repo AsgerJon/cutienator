@@ -15,10 +15,10 @@
 //  which the header writes out over CoreGraphics, a library outside
 //  Qt.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if defined(Q_OS_MACOS)
 #include <ApplicationServices/ApplicationServices.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qpaintengine_mac_p.h>
+#include <QtPrintSupport/private/qpaintengine_mac_p.h>
 
 //  QCoreGraphicsPaintEnginePrivate::QCoreGraphicsPaintEnginePrivate()
 extern "C" Q_DECL_EXPORT

@@ -2,13 +2,13 @@
 //  QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkreply_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkreply_p.h>
+#include <QtNetwork/private/qhttpnetworkreply_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qbytearrayview.h>
@@ -888,9 +888,9 @@ QHttpNetworkHeaderPrivate *ritual_cast_QHttpNetworkReplyPrivate_QHttpNetworkHead
 
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkrequest_p.h>
+#include <QtNetwork/private/qhttpnetworkrequest_p.h>
 #include <QtCore/qstring.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qbytedatabuffer_p.h>
+#include <QtNetwork/private/qbytedatabuffer_p.h>
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.

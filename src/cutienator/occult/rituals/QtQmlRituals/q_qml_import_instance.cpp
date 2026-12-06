@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlimport_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlimport_p.h>
+#include <QtQml/private/qqmlimport_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qtyperevision.h>
 #include <QtCore/QTypeRevision>
@@ -98,7 +98,7 @@ void ritual_drop_QQmlImportInstance__QQmlDirScripts(QQmlDirScripts *self) {
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
-#include <QtQml/6.12.0/QtQml/private/qqmldirparser_p.h>
+#include <QtQml/private/qqmldirparser_p.h>
 #include <QtCore/qlist.h>
 
 //  QQmlImportInstance::QQmlImportInstance()

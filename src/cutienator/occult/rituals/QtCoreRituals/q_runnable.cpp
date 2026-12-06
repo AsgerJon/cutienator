@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qrunnable.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_runnable_create, for
+//  QRunnable.create.
 #include <QtCore/qrunnable.h>
 #include <cstring>
+#include <memory>
 
 //  A QRunnable that Python can take functions over in. Every QRunnable
 //  Python makes is one. Each function below asks the Python
@@ -124,4 +127,21 @@ QRunnable *ritual_list_at_QRunnable_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QRunnable_ptr(QList<QRunnable *> *self) {
   delete self;
+}
+
+//  QRunnable::create<Callable>(Callable &&functionToRun), written by hand
+//  on 2026-12-06, for QRunnable.create: Qt's template with a functor of C++
+//  around two functions of C that Python hands over. 'run' of the runnable
+//  Qt makes calls 'call' with 'key', in the thread that runs it. Qt keeps
+//  the functor inside the runnable, and Python its function as long: 'drop'
+//  is called with 'key' when the last copy of the functor goes, which is
+//  when the runnable is removed, run or not. The shared pointer counts the
+//  copies, as C++ copies and moves a functor on its way in.
+extern "C" Q_DECL_EXPORT
+QRunnable *ritual_cute_runnable_create(
+    void (*call)(void *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return QRunnable::create([call, held]() { call(held.get()); });
 }

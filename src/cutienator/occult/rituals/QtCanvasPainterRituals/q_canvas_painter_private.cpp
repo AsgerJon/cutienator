@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcanvaspainter_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcanvaspainter_p.h>
+#include <QtCanvasPainter/private/qcanvaspainter_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtCanvasPainter/qcanvasimage.h>
@@ -239,7 +239,7 @@ void ritual_ZN21QCanvasPainterPrivate22setAntialiasingEnabledEb(
 //  in the place of an address and a count.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+#include <QtGui/private/qfixed_p.h>
 
 //  void QCanvasPainterPrivate::fillShapedText(QFontEngine *fontEngine, const
 //      quint32 *glyphIndexes, const QList<QFixedPoint> &glyphPositions)

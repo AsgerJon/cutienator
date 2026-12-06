@@ -9,14 +9,14 @@
 //  runs again.
 #include <QtCore/qglobal.h>
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if !defined(QT_NO_PRINTER) && \
     (!(defined(Q_OS_MACOS) || (defined(Q_OS_UNIX) && QT_CONFIG(cups))) || \
      __has_include(<cups/ppd.h>))
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #include <QtPrintSupport/QtPrintSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/qpa/qplatformprintdevice.h>
+#include <QtPrintSupport/qpa/qplatformprintdevice.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qpagelayout.h>
@@ -24,7 +24,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qmargins.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprint_p.h>
+#include <QtPrintSupport/private/qprint_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #include <QtCore/qmimetype.h>

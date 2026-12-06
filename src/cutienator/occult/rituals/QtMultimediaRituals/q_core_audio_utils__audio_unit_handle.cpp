@@ -8,9 +8,9 @@
 //  from the template QUniqueHandle, with no destructor to undo them; and
 //  'operator='.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qcoreaudioutils_p.h>
+#include <QtMultimedia/private/qcoreaudioutils_p.h>
 
 //  bool QCoreAudioUtils::AudioUnitHandle::isInitialized() const
 extern "C" Q_DECL_EXPORT

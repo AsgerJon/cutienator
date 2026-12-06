@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qphysicsmeshutils_p_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
+#include <QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
 #include <QtQuick3DPhysics/QtQuick3DPhysics>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qphysicsmeshutils_p_p.h>
+#include <QtQuick3DPhysics/private/qphysicsmeshutils_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/QPair>
@@ -55,7 +55,7 @@ void ritual_drop_QQuick3DPhysicsMesh__QPair_QVector3D_QVector3D(
 //  in the place of an address and a count.
 
 #include <QtQuick3DUtils/QtQuick3DUtils>
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgmesh_p.h>
+#include <QtQuick3DUtils/private/qssgmesh_p.h>
 
 //  QQuick3DPhysicsMesh::QQuick3DPhysicsMesh(const QQuick3DPhysicsMesh
 //      &other)

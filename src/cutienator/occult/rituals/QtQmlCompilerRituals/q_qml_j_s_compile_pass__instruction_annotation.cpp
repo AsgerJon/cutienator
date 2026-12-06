@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscompilepass_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlCompiler/QtQmlCompiler>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscompilepass_p.h>
+#include <QtQmlCompiler/private/qqmljscompilepass_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlJSCompilePass::InstructionAnnotation::~InstructionAnnotation()
@@ -18,7 +18,7 @@ void ritual_ZN17QQmlJSCompilePass21InstructionAnnotationD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsregistercontent_p.h>
+#include <QtQmlCompiler/private/qqmljsregistercontent_p.h>
 
 //  QQmlJSCompilePass::InstructionAnnotation::InstructionAnnotation()
 extern "C" Q_DECL_EXPORT

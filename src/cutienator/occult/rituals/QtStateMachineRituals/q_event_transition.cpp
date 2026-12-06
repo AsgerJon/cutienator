@@ -5,7 +5,7 @@
 //  Not written either: the two protected constructors, which take a
 //  'QEventTransitionPrivate &'.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(qeventtransition)
 #include <QtStateMachine/qeventtransition.h>
 #include <QtCore/qstring.h>

@@ -3,12 +3,12 @@
 //  made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtQmlCore/qtqmlcoreexports.h>
-#include <QtQmlCore/6.12.0/QtQmlCore/private/qqmlcoreglobal_p.h>
+#include <QtQmlCore/private/qqmlcoreglobal_p.h>
 #if QT_CONFIG(settings)
-#include <QtQmlCore/6.12.0/QtQmlCore/private/qqmlcoreglobal_p.h>
+#include <QtQmlCore/private/qqmlcoreglobal_p.h>
 #include <QtQmlCore/QtQmlCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCore/6.12.0/QtQmlCore/private/qqmlsettings_p.h>
+#include <QtQmlCore/private/qqmlsettings_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>

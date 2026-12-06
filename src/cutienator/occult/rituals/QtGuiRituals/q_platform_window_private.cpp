@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h>
+#include <QtGui/qpa/qplatformwindow_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

@@ -2,6 +2,7 @@
 //  QtCore/qresultstore.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 20. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_result_store_clear and _clear_all.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(future)
 #if QT_CONFIG(future)
@@ -425,4 +426,61 @@ void ritual_set_9QtPrivate15ResultStoreBase15filteredResults(
 }
 
 #endif  // QT_CONFIG(future)
+//  Added by hand on 2026-12-06, for ResultStoreBase.clear: Qt's
+//  templates 'static void clear<T>(QMap<int, ResultItem> &store)' and
+//  'void clear<T>()' for any T, by its QMetaType and that of QList<T>:
+//  each result is removed as Qt's 'delete' removes it
+//  (QMetaType::destroy). Nothing is removed, and false given, where a
+//  list of results is held and 'listType' is no type.
+static bool cuteHoldsList(const QMap<int, QtPrivate::ResultItem> &store) {
+  for (auto it = store.constBegin(); it != store.constEnd(); ++it) {
+    if (it.value().isVector())
+      return true;
+  }
+  return false;
+}
+
+static void cuteClearResults(
+    QMap<int, QtPrivate::ResultItem> &store,
+    const QMetaType &type,
+    const QMetaType *listType) {
+  for (auto it = store.constBegin(); it != store.constEnd(); ++it) {
+    void *result = const_cast<void *>(it.value().result);
+    if (!result)
+      continue;
+    if (it.value().isVector())
+      listType->destroy(result);
+    else
+      type.destroy(result);
+  }
+  store.clear();
+}
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_result_store_clear(
+    QMap<int, QtPrivate::ResultItem> *store,
+    const QMetaType *type,
+    const QMetaType *listType) {
+  if (!listType && cuteHoldsList(*store))
+    return false;
+  cuteClearResults(*store, *type, listType);
+  return true;
+}
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_result_store_clear_all(
+    QtPrivate::ResultStoreBase *self,
+    const QMetaType *type,
+    const QMetaType *listType) {
+  if (!listType && (cuteHoldsList(self->m_results)
+                    || cuteHoldsList(self->pendingResults)))
+    return false;
+  cuteClearResults(self->m_results, *type, listType);
+  self->resultCount = 0;
+  self->insertIndex = 0;
+  cuteClearResults(self->pendingResults, *type, listType);
+  self->filteredResults = 0;
+  return true;
+}
+
 #endif  // QT_CONFIG(future)

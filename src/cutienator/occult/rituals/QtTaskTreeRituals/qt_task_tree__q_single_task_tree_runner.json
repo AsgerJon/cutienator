@@ -24,6 +24,14 @@
     ],
     "ritual_ZN10QtTaskTree21QSingleTaskTreeRunner9startImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE": [
       "nothing", "address", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_cute_tree_setup_handler": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_tree_done_handler": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_tree_setup_handler_drop": ["nothing", "address"],
+    "ritual_cute_tree_done_handler_drop": ["nothing", "address"]
   }
 }

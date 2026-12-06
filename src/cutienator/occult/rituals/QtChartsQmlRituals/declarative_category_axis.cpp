@@ -9,10 +9,10 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechartglobal_p.h>
+#include <QtChartsQml/private/declarativechartglobal_p.h>
 #include <QtChartsQml/QtChartsQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativecategoryaxis_p.h>
+#include <QtChartsQml/private/declarativecategoryaxis_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQml/QQmlListProperty>

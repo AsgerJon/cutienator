@@ -10,11 +10,11 @@
 //  a known gap. Qt declares sync() and defines it nowhere (its body is
 //  commented out in qquicktimeline.cpp), so every system leaves this
 //  ritual out and the cute function raises NotImplementedError.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquicktimeline_p_p.h>
+#include <QtQuick/private/qquicktimeline_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qeasingcurve.h>

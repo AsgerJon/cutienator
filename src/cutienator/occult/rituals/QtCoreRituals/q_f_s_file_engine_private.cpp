@@ -21,12 +21,12 @@
 //  Microsoft's ABI an inline copy beside it is refused. Kept as it is when
 //  the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(QT_NO_FSFILEENGINE)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qfsfileengine_p.h>
+#include <QtCore/private/qfsfileengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/private/qfilesystementry_p.h>
@@ -713,8 +713,8 @@ void ritual_ZN20QFSFileEnginePrivateD1Ev(QFSFileEnginePrivate *self) {
 //  in the place of an address and a count.
 
 #if !defined(QT_NO_FSFILEENGINE)
-#include <QtCore/6.12.0/QtCore/private/qfilesystementry_p.h>
-#include <QtCore/6.12.0/QtCore/private/qfilesystemmetadata_p.h>
+#include <QtCore/private/qfilesystementry_p.h>
+#include <QtCore/private/qfilesystemmetadata_p.h>
 
 //  QFSFileEnginePrivate::QFSFileEnginePrivate(const QFSFileEnginePrivate
 //      &other)

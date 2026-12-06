@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtProtobuf/6.12.0/QtProtobuf/private/qprotobufserializer_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtProtobuf/QtProtobuf>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtProtobuf/6.12.0/QtProtobuf/private/qprotobufserializer_p.h>
+#include <QtProtobuf/private/qprotobufserializer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qanystringview.h>
@@ -281,7 +281,7 @@ void ritual_ZN25QProtobufDeserializerImpl29setUnexpectedEndOfStreamErrorEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtProtobuf/6.12.0/QtProtobuf/private/qprotobufselfcheckiterator_p.h>
+#include <QtProtobuf/private/qprotobufselfcheckiterator_p.h>
 
 //  reads the data member QProtobufSelfcheckIterator
 //      QProtobufDeserializerImpl::m_it

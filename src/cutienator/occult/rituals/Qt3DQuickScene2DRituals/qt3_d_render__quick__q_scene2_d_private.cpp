@@ -10,10 +10,10 @@
 //  virtual functions, whose destructor the Windows linker found in no
 //  library; the ritual file of Scene2DManager carries the one definition.
 //  Kept as it is when the generator runs again.
-#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
+#include <Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
 #include <Qt3DQuickScene2D/Qt3DQuickScene2D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/qscene2d_p.h>
+#include <Qt3DQuickScene2D/private/qscene2d_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

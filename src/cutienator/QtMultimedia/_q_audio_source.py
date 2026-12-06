@@ -4,7 +4,9 @@ QAudioSource binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qaudiosource.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qaudiosource.h, Qt 6.12.0. Changes made here are lost,
+#  save '_dropStart', '_getStartHold', '_handSamples', 'startImpl', written
+#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtCore import QObject
 from . import QAudio
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, Never, Optional
 
   from ..QtCore import QIODevice, QMetaObject
   from . import QAudioDevice, QAudioFormat
@@ -48,14 +50,15 @@ class QAudioSource(QObject):
   -----------
 
   Every function of Qt's QAudioSource that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'isNull', 'format',
+  call so far, 25 names in all: 'metaObject', 'tr', 'isNull', 'format',
   'start', 'stop', 'reset', 'suspend', 'resume', 'setBufferSize',
   'bufferSize', 'setBufferFrameCount', 'bufferFrameCount',
   'setNativePeriodFrameCount', 'nativePeriodFrameCount', 'bytesAvailable',
   'framesAvailable', 'setVolume', 'volume', 'processedUSecs', 'elapsedUSecs',
-  'error', 'state', 'stateChanged'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QAudioSource that Python can read
-  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'error', 'state', 'stateChanged', 'startImpl'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QAudioSource that
+  Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +75,10 @@ class QAudioSource(QObject):
   What has no ritual
   ------------------
 
-  6 of the 37 functions Qt declares: 2 not a gap; 2 a template; 2 forbidden.
+  4 of the 37 functions Qt declares: 2 not a gap; 2 forbidden. Its 2
+  templates, the form of 'start' taking a functor and its inner step
+  'startImpl', have one ritual written by hand, which 'startImpl' calls;
+  'start' takes no function of Python yet.
 
   What to expect
   --------------
@@ -89,8 +95,15 @@ class QAudioSource(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QAudioSource that has no cute function yet,
-    'startABIImpl', 'startImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'startABIImpl', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
+  - Qt's template taking a functor, 'startImpl', is written by hand, on a
+    ritual written by hand: any function of Python taking one argument is
+    taken, as 'startImpl(function)', as the functor of the type of sample
+    the format of the source names. Qt calls it on its audio thread with a
+    'memoryview' of a copy of the samples, which cannot be written and may
+    be kept. Python holds the function as long as Qt holds its functor, and
+    what it raises is kept and raised where Python next comes back from Qt.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,13 +662,153 @@ class QAudioSource(QObject):
         "QAudioSource::startABIImpl(QtAudioPrivate::AudioSourceCallback "
         "&&a0)': takes a type Python has no way to hand over yet.")
 
+  def startImpl(self, callback: Callable[[memoryview], Any]) -> None:
+    """
+    Starts the source with a function that takes the sound, as Qt's
+    template 'void QAudioSource::startImpl<T>(T &&callback)', the inner
+    step of Qt's 'start(Callback &&cb)': 'source.startImpl(take)'.
+    Written by hand, on a ritual written by hand.
+
+    C++'s 'T' is one of four functors, by the type of the samples it
+    takes, and Qt starts only with the one of the 'sampleFormat' of the
+    'format' of the source. A function of Python takes samples of any
+    type, so it is handed over as the functor of that format: of
+    'float' for Float, 'quint8' for UInt8, 'qint16' for Int16 and
+    'qint32' for Int32. For a format that names no type of sample
+    (Unknown) it is handed over as that of 'float', which Qt refuses as
+    it refuses every other ('error' then gives OpenError).
+
+    Qt's library offers the template under no name of its own on every
+    system, so the ritual calls 'start(Callback &&cb)' with a functor of
+    C++ around the function, which hands it to 'startABIImpl' and that
+    to this template.
+
+    Qt calls the function on its audio thread, each time it has sound,
+    with a 'memoryview' of the samples, one after the other for each
+    channel of a frame, of the format 'f', 'B', 'h' or 'i'. C++ only
+    reads its samples, in Qt's own memory, for the call alone; the view
+    cannot be written either, and stands on a copy that is Python's own,
+    so it may be kept.
+
+    What the function raises is kept by 'Rituals.keepException' and
+    raised where Python next comes back from Qt; while it is still to be
+    raised the function is not called, and the sound Qt has then is not
+    handed over. Python holds the function as long as Qt holds its
+    functor: until 'stop', 'reset', the next start, or the end of the
+    source; and no longer than this call where Qt does not start.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudiosource.html#start
+
+    Parameters
+    ----------
+
+    callback : Callable[[memoryview], Any]
+      Any function of Python taking the samples.
+
+    Raises
+    ------
+
+    TypeException
+      'callback' cannot be called.
+
+    TypeError
+      'callback' cannot be called with one argument, which the C++
+      compiler refuses. Neither reaches C++.
+    """
+    import ctypes
+    import inspect
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    from . import QAudioFormat
+    if not callable(callback):
+      raise TypeException('callback', callback, Callable)
+    #  What the C++ compiler asks of the functor: it takes the samples.
+    #  A function Python cannot read the parameters of is taken as it is.
+    try:
+      signature = inspect.signature(callback)
+    except (TypeError, ValueError):
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(None)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QAudioSource::startImpl' calls the function
+        with the samples and nothing more, which %r does not take: %s."""
+        info = infoSpec % (callback, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    #  The letter of the samples as 'struct' and 'memoryview' write it.
+    sampleFormat = self.format().sampleFormat()
+    letter = {
+        QAudioFormat.SampleFormat.UInt8: 'B',
+        QAudioFormat.SampleFormat.Int16: 'h',
+        QAudioFormat.SampleFormat.Int32: 'i',
+    }.get(sampleFormat, 'f')
+    hold = QAudioSource._getStartHold()
+    key = next(hold[3])
+    hold[2][key] = (callback, letter)
+    try:
+      self.uglySide.call(
+          'ritual_cute_audio_source_start',
+          ctypes.cast(hold[0], ctypes.c_void_p).value,
+          ctypes.cast(hold[1], ctypes.c_void_p).value,
+          key, sampleFormat.value)
+    except BaseException as error:
+      #  Raised before C++, where the target file here has no such
+      #  ritual or Qt has removed the object: Qt never took the
+      #  function, and will not say when to let go of it.
+      if isinstance(error, NotImplementedError) or (
+          self.uglySide.isGone()):
+        hold[2].pop(key, None)
+      raise
+
   @staticmethod
-  def startImpl(*__, **_) -> Never:
-    """
-    Qt's 'QAudioSource::startImpl': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QAudioSource.startImpl' has no cute function yet. Qt's "
-        "'QAudioSource::startImpl': a template: a pattern and no single "
-        "function.")
+  def _getStartHold() -> list:
+    """Gives what 'startImpl' holds, made at the first call and kept as
+    long as the program runs, as C++ keeps only the addresses of the
+    first two: the function of C Qt calls with sound, the one it calls
+    when it lets go of a function, the functions of Python Qt may still
+    call, by key, and the counter the keys come from. Written by
+    hand."""
+    import ctypes
+    import itertools
+    kept = QAudioSource._getStartHold.__dict__
+    found = kept.get('hold', None)
+    if found is None:
+      callType = ctypes.CFUNCTYPE(
+          None, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ssize_t)
+      dropType = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      made = [
+          callType(QAudioSource._handSamples),
+          dropType(QAudioSource._dropStart), dict(), itertools.count(1)]
+      #  This function's own dictionary holds it. 'setdefault' keeps the
+      #  first one made and gives that one to everyone, also where two
+      #  threads come here at once: no function of C goes while Qt may
+      #  hold its address.
+      found = kept.setdefault('hold', made)
+    return found
+
+  @staticmethod
+  def _handSamples(key: int, data: int, count: int) -> None:
+    """Calls for Qt, on its audio thread, the function 'startImpl' holds
+    under a key, with a view of a copy of the 'count' samples Qt has at
+    'data'. Not called while an exception is still to be raised.
+    Whatever is raised is kept by 'Rituals.keepException'. Written by
+    hand."""
+    import ctypes
+    import struct
+    try:
+      link = QAudioSource._getStartHold()[2].get(key, None)
+      if link is None or Rituals.hasKeptException():
+        return
+      function, letter = link
+      size = max(count, 0) * struct.calcsize(letter)
+      copied = ctypes.string_at(data, size) if data else b''
+      function(memoryview(copied).cast(letter))
+    except BaseException as exception:
+      Rituals.keepException(exception)
+
+  @staticmethod
+  def _dropStart(key: int) -> None:
+    """Lets go of the function 'startImpl' holds under a key, when Qt
+    lets go of its functor. Written by hand."""
+    QAudioSource._getStartHold()[2].pop(key, None)

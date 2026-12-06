@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtVirtualKeybo
 //  ard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboardinputcontext_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
 #include <QtVirtualKeyboard/QtVirtualKeyboard>
 #include <QtVirtualKeyboard/qvirtualkeyboardinputcontext.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboardinputcontext_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboardinputcontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>

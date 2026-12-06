@@ -17,10 +17,10 @@
 //  ("inline declaration follows non-inline definition"). It is removed;
 //  no ritual changes.
 #include <QtSerialPort/qserialportglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
 #include <QtSerialPort/QtSerialPort>
-#include <QtSerialPort/6.12.0/QtSerialPort/private/qwinoverlappedionotifier_p.h>
+#include <QtSerialPort/private/qwinoverlappedionotifier_p.h>
 #include <QtCore/qmetaobject.h>
 
 //  const QMetaObject *QWinOverlappedIoNotifier::metaObject() const

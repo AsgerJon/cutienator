@@ -12,13 +12,13 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpcUa/qopcuaglobal.h>
 #include <QtOpcUa/qtopcua-config.h>
 #if QT_CONFIG(gds) && QT_CONFIG(openssl) \
     && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)
 #include <QtOpcUa/QtOpcUa>
-#include <QtOpcUa/6.12.0/QtOpcUa/private/qopcuagdsclient_p.h>
+#include <QtOpcUa/private/qopcuagdsclient_p.h>
 
 //  QOpcUaGdsClientPrivate::~QOpcUaGdsClientPrivate()
 extern "C" Q_DECL_EXPORT

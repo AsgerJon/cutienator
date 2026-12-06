@@ -1,16 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLottie/6.12.0/QtLottie/private/qlottieround_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLottie/QtLottie>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLottie/6.12.0/QtLottie/private/qlottieround_p.h>
+#include <QtLottie/private/qlottieround_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qjsonobject.h>
 #include <QtCore/qpoint.h>
 #include <QtGui/qpainterpath.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLottie/6.12.0/QtLottie/private/qlottietrimpath_p.h>
+#include <QtLottie/private/qlottietrimpath_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #include <QtCore/qstring.h>
@@ -350,7 +350,7 @@ bool ritual_own_ZNK12QLottieRound11acceptsTrimEv(const QLottieRound *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLottie/6.12.0/QtLottie/private/qlottiespatialproperty_p.h>
+#include <QtLottie/private/qlottiespatialproperty_p.h>
 
 //  reads the data member QLottieSpatialProperty QLottieRound::m_position
 extern "C" Q_DECL_EXPORT

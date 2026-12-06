@@ -4,9 +4,9 @@
 //  Not written: 'virtual_hook', which the generator leaves out of
 //  QIconEngine and every class built on it.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtGui/6.12.0/QtGui/private/qappleiconengine_p.h>
+#include <QtGui/private/qappleiconengine_p.h>
 #include <QtGui/qicon.h>
 #include <QtGui/qpainter.h>
 #include <QtGui/qpixmap.h>

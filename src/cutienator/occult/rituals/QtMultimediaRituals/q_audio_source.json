@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtMultimedia/qaudiosource.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK12QAudioSource10metaObjectEv": ["address", "address"],
@@ -61,6 +61,9 @@
     "ritual_take_QAudioSource": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAudioSource": ["address"],
     "ritual_get_12QAudioSource1d": ["address", "address"],
-    "ritual_set_12QAudioSource1d": ["nothing", "address", "address"]
+    "ritual_set_12QAudioSource1d": ["nothing", "address", "address"],
+    "ritual_cute_audio_source_start": [
+      "nothing", "address", "address", "address", "address", "int"
+    ]
   }
 }

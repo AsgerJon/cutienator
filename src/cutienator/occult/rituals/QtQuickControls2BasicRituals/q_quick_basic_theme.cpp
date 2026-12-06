@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickControl
 //  s2Basic/6.12.0/QtQuickControls2Basic/private/qquickbasictheme_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickControls2Basic/QtQuickControls2Basic>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2Basic/6.12.0/QtQuickControls2Basic/private/qquickbasictheme_p.h>
+#include <QtQuickControls2Basic/private/qquickbasictheme_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void QQuickBasicTheme::initialize(QQuickTheme *theme)

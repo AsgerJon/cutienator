@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativepolylinemapitem_p_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativepolylinemapitem_p_p.h>
+#include <QtLocation/private/qdeclarativepolylinemapitem_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpainterpath.h>
 #include <QtCore/qpoint.h>
@@ -403,7 +403,7 @@ void ritual_set_23QGeoMapPolylineGeometry9maxCoord_(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtPositioning/QtPositioning>
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector2d_p.h>
+#include <QtPositioning/private/qdoublevector2d_p.h>
 #include <QtCore/qlist.h>
 
 //  void QGeoMapPolylineGeometry::updateSourcePoints(const QGeoMap &map,

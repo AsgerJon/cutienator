@@ -2,17 +2,17 @@
 //  QtGui/6.12.0/QtGui/private/qtexthtmlparser_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if !defined(QT_NO_TEXTHTMLPARSER)
 #if QT_CONFIG(cssparser)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qtexthtmlparser_p.h>
+#include <QtGui/private/qtexthtmlparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+#include <QtGui/private/qcssparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QTextHtmlParser::ExternalStyleSheet::ExternalStyleSheet()

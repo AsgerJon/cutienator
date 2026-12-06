@@ -8,20 +8,20 @@
 //  header includes 'D3D12MemAlloc.h', a library Qt keeps in its source and
 //  never installs, and no ritual here needs it. Kept as it is when the
 //  generator runs again.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhinull_p.h>
+#include <QtGui/private/qrhinull_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <QtCore/qbytearray.h>
 #include <QtGui/qmatrix4x4.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhi_p.h>
+#include <QtGui/private/qrhi_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -3228,7 +3228,7 @@ void ritual_own_ZN8QRhiNull20setPipelineCacheDataERK10QByteArray(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <QtGui/rhi/qrhi_platform.h>
 
 //  reads the data member QRhiNullNativeHandles QRhiNull::nativeHandlesStruct
 extern "C" Q_DECL_EXPORT

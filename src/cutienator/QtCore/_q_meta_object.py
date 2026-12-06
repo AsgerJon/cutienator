@@ -4,10 +4,13 @@ QMetaObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
+#  'staticMetaObject', 'invokeMethodCallableHelper', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+from types import ModuleType
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +24,7 @@ from ..occult import Rituals
 from . import Qt, QHash, QList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from . import QByteArray, QGenericArgument, QGenericReturnArgument
   from . import QMetaClassInfo, QMetaEnum, QMetaMethod, QMetaProperty
@@ -53,7 +56,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaObject that has a ritual and that Python can
-  call so far, 43 names in all: 'className', 'superClass', 'inherits',
+  call so far, 44 names in all: 'className', 'superClass', 'inherits',
   'cast', 'tr', 'metaType', 'methodOffset', 'enumeratorOffset',
   'propertyOffset', 'classInfoOffset', 'constructorCount', 'methodCount',
   'enumeratorCount', 'propertyCount', 'classInfoCount', 'indexOfConstructor',
@@ -63,8 +66,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   'normalizedSignature', 'normalizedType', 'connect', 'disconnect',
   'disconnectOne', 'connectSlotsByName', 'activate', 'invokeMethod',
   'newInstance', 'static_metacall', 'metacall', 'invokeMethodImpl',
-  'newInstanceImpl', 'connectImpl'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'newInstanceImpl', 'connectImpl', 'invokeMethodCallableHelper'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,7 +80,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 69 functions Qt declares: 15 a template.
+  14 of the 69 functions Qt declares: 14 a template.
 
   What to expect
   --------------
@@ -91,9 +94,19 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaObject back gives a copy the ritual made for
     Python, in a new cute QMetaObject.
-  - Each name of Qt's QMetaObject that has no cute function yet,
-    'invokeMethodCallableHelper', 'staticMetaObject', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'staticMetaObject', are
+    written by hand: the type is an argument, as
+    'staticMetaObject<QTimer::staticMetaObject>()' is
+    'staticMetaObject(QTimer)'.
+  - Qt's template taking a function and any number of arguments,
+    'invokeMethodCallableHelper', is written by hand, on a hand ritual:
+    'invokeMethodCallableHelper(object, function, type, ret, *args)' has
+    Qt call any function of Python for the object, at once or later as
+    'type' says, with the arguments, each handed over as
+    'QVariant.fromValue' makes a value of it. Python holds the function
+    until Qt lets go of it, and what it raises is raised where Python
+    was. A function that does not take the arguments is refused with
+    'TypeError', and never reaches C++.
   """
 
   #  The enums Qt writes inside QMetaObject, each a class in here as in C++,
@@ -2896,26 +2909,394 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def invokeMethodCallableHelper(*__, **_) -> Never:
+  def invokeMethodCallableHelper(
+      object: Optional[QObject],
+      function: Any,
+      type: Qt.ConnectionType,
+      ret: QMetaMethodReturnArgument,
+      *args: Any,
+  ) -> bool:
     """
-    Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a pattern and
-    no single function.
+    Has Qt call a function of Python for an object, in the thread the
+    object lives in, as Qt's template 'bool
+    QMetaObject::invokeMethodCallableHelper<Func, Args...>(QObject
+    *object, Func &&function, Qt::ConnectionType type, const
+    QMetaMethodReturnArgument &ret, Args &&...args)' does with a function
+    of C++: the step Qt's templates of 'invokeMethod' taking a function
+    hand everything to. Written by hand, on the hand ritual
+    'ritual_cute_invoke_callable'. It holds all it needs itself: the two
+    functions of C that Qt calls, made at the first call, and the
+    functions of Python Qt may still call are kept in its own dictionary.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobject.html#invokeMethodCallableHelper
+
+    When Qt calls it
+    ----------------
+
+    By 'type', as 'invokeMethod' says: at once, before this returns
+    ('DirectConnection'); later, from the loop of events of the thread of
+    the object ('QueuedConnection'); the same, with this thread waiting
+    until it has run ('BlockingQueuedConnection'); or at once from the
+    thread of the object and later from any other ('AutoConnection').
+
+    Python holds the function for exactly as long as Qt may call it: Qt
+    says when it lets go, after the call, or when the call will never be
+    made, as when the object is removed first. What the function raises
+    is raised where Python was, by 'Rituals.keepException': here for a
+    call made at once, and where the loop of events runs for a later one.
+
+    What the function is handed
+    ---------------------------
+
+    Each argument goes through Qt as a value of the type of C++ its class
+    stands for, as 'QVariant.fromValue' makes one of it: an int as C++'s
+    'int', or as 'qlonglong' where it is too large for one, a float as
+    'double', text as 'QString', one of cutienator's sized numbers as the
+    number of that width, a value of a class of Qt as a copy, a QObject
+    as its address; a QVariant goes as a QVariant.
+    For a call made later Qt copies the values now, as it does in C++.
+    The function is handed them back as Python has them: a value of a
+    class of Qt as a new cute object, a QObject as its cute object.
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      The object the call is made for. For None Qt makes no call and
+      gives False.
+
+    function : Callable
+      Any function of Python taking the arguments given.
+
+    type : Qt.ConnectionType
+      When Qt calls it; see above.
+
+    ret : QMetaMethodReturnArgument
+      Where Qt puts what the function gives: its 'data' is the address of
+      a value of the type its 'metaType' names. What the function gives
+      is made that type, by 'QVariant.fromValue' and Qt's conversion,
+      and copied there; a number given for a number of C++ is written
+      as C has it, and 'OverflowError' is raised where it does not fit,
+      'TypeError' for a float given for a whole number. One that names
+      no place, as
+      'QMetaMethodReturnArgument()', has it let go.
+
+    *args : Any
+      What the function is called with.
+
+    Returns
+    -------
+
+    bool
+      True where Qt made the call or will make it. False, as Qt gives it,
+      for no object, for a 'type' Qt does not call by, and for a call made
+      later that names a place for what the function gives.
+
+    Raises
+    ------
+
+    TypeException
+      'object' is no QObject and not None, 'function' cannot be called,
+      'type' is no Qt.ConnectionType, or 'ret' is no
+      QMetaMethodReturnArgument.
+
+    TypeError
+      The function does not take the arguments given, which the C++
+      compiler refuses too ("Too many arguments", "Incompatible
+      arguments"); Qt has no QVariant of an argument; or 'ret' names a
+      place and no type.
+
+    RuntimeError
+      'type' is 'BlockingQueuedConnection' and the object lives in this
+      thread: Qt would wait forever for a call only this thread makes.
     """
-    raise NotImplementedError(
-        "'QMetaObject.invokeMethodCallableHelper' has no cute function yet. "
-        "Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a "
-        "pattern and no single function.")
+    import inspect
+    import itertools
+    import math
+    from collections.abc import Callable
+    from ..cute import CuteNumber
+    from ..cute._signal import NUMBERS
+    from . import QMetaMethodReturnArgument, QMetaType, QObject, QThread
+    from . import QVariant
+    if object is not None and not isinstance(object, QObject):
+      raise TypeException('object', object, QObject, NoneType)
+    if not callable(function):
+      raise TypeException('function', function, Callable)
+    if not isinstance(type, Qt.ConnectionType):
+      raise TypeException('type', type, Qt.ConnectionType)
+    if not isinstance(ret, QMetaMethodReturnArgument):
+      raise TypeException('ret', ret, QMetaMethodReturnArgument)
+    #  What the C++ compiler asks of 'Func': it takes these arguments. A
+    #  function Python cannot read the parameters of is taken as it is.
+    try:
+      signature = inspect.signature(function)
+    except (TypeError, ValueError):
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(*args)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QMetaObject::invokeMethodCallableHelper'
+        calls the function with the %d arguments given, which it does not
+        take: %s."""
+        info = infoSpec % (len(args), typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    blocking = Qt.ConnectionType.BlockingQueuedConnection
+    if object is not None and type.value == blocking.value:
+      here = CuteMixin._addressOf(QThread.currentThread(), 'QObject')
+      lives = CuteMixin._addressOf(object.thread(), 'QObject')
+      if here is not None and here == lives:
+        infoSpec = """Qt's 'QMetaObject::invokeMethodCallableHelper'
+        would wait forever: 'BlockingQueuedConnection' waits for a call
+        that only this thread, where the object lives, makes."""
+        raise RuntimeError(' '.join(infoSpec.split()))
+    variantId = QMetaType.fromType(QVariant).id()
+    returnId = 0
+    if ret.data:
+      #  The type of the place, by the ritual reading the member
+      #  'metaType': its number is all that is needed of it.
+      named = QtPrivate.QMetaTypeInterface._cuteAt(ret.uglySide.call(
+          'ritual_get_25QMetaMethodReturnArgument8metaType'))
+      if named is None:
+        infoSpec = """'ret' names a place for what the function gives
+        ('data') and no type of it ('metaType')."""
+        raise TypeError(' '.join(infoSpec.split()))
+      returnId = QMetaType(named).id()
+    #  Each argument in a QVariant, which holds a value of its type of
+    #  C++, and what it is handed back as: None for what the QVariant
+    #  gives as it is, else the class.
+    boxes, readers = [], []
+    for arg in args:
+      cls = None
+      if isinstance(arg, QVariant):
+        #  A QVariant goes as a QVariant: a box holding a copy of it.
+        cls = QVariant
+        box = QVariant._cuteOwning(Rituals.callFrom(
+            'QtCore', 'ritual_cute_variant_of', variantId,
+            CuteMixin._valueOf(arg)))
+      else:
+        box = QVariant.fromValue(arg)
+        if isinstance(arg, CuteNumber):
+          cls = arg.__class__
+        elif not isinstance(arg, QObject) and isinstance(
+            getattr(arg.__class__, '__qt_class__', None), str):
+          cls = QMetaType._findCuteHolder(arg.__class__)
+      boxes.append(box)
+      readers.append((box.typeId(), cls))
+    #  What is held for the functions handed to Qt, made at the first
+    #  call and kept as long as the program runs, as C++ keeps only the
+    #  addresses of the first two: the function of C Qt calls for a
+    #  call, the one it calls when it lets go of a function, the
+    #  functions of Python Qt may still call, by key, and the counter the
+    #  keys come from.
+    kept = QMetaObject.invokeMethodCallableHelper.__dict__
+    hold = kept.get('hold', None)
+    if hold is None:
+      links = dict()
+
+      def callForQt(key: int, handed: int) -> None:
+        """Calls for Qt the function held under a key, with the
+        arguments as Qt hands them over, 'handed[i]' the address of
+        argument i, each read as a QVariant of its type reads it; and
+        puts what the function gives where Qt asked for it, 'handed[0]',
+        where it did, made the type 'ret' named. Whatever is raised is
+        kept by 'Rituals.keepException'."""
+        try:
+          link = links.get(key, None)
+          if link is None:
+            return
+          called, kinds, givenId = link
+          size = ctypes.sizeof(ctypes.c_void_p)
+          values = []
+          for place, (typeId, kind) in enumerate(kinds, 1):
+            address = ctypes.c_void_p.from_address(
+                handed + place * size).value
+            read = QVariant._cuteOwning(Rituals.callFrom(
+                'QtCore', 'ritual_cute_variant_of', typeId, address))
+            if kind is None:
+              values.append(read.value())
+            elif issubclass(kind, CuteNumber):
+              values.append(kind(read.value()))
+            else:
+              values.append(read.value(kind))
+          given = called(*values)
+          if not givenId or not ctypes.c_void_p.from_address(handed).value:
+            return
+          #  A number of Python given for a number of C++ is written as
+          #  C has it: a whole number has to fit the place, a float goes
+          #  to no place of a whole number, and a number too large for
+          #  a float of C is refused, not made infinite.
+          number = NUMBERS.get(givenId, None)
+          if number is not None and isinstance(given, (int, float)):
+            name = QMetaType(givenId).name()
+            if number in (ctypes.c_double, ctypes.c_float):
+              written = number(given)
+              if math.isinf(written.value) and not math.isinf(given):
+                infoSpec = """The function gave %r, which the '%s' Qt
+                asked for cannot hold."""
+                info = infoSpec % (given, name)
+                raise OverflowError(' '.join(info.split()))
+            elif isinstance(given, float):
+              infoSpec = """The function gave the float %r, and the '%s'
+              Qt asked for takes no float."""
+              raise TypeError(' '.join((infoSpec % (given, name)).split()))
+            else:
+              written = number(given)
+              if written.value != given:
+                infoSpec = """The function gave %d, which the '%s' Qt
+                asked for cannot hold."""
+                info = infoSpec % (given, name)
+                raise OverflowError(' '.join(info.split()))
+            Rituals.callFrom(
+                'QtCore', 'ritual_cute_slot_give', handed, givenId,
+                ctypes.addressof(written))
+            return
+          made = QVariant.fromValue(given)
+          if givenId == variantId:
+            made = QVariant._cuteOwning(Rituals.callFrom(
+                'QtCore', 'ritual_cute_variant_of', variantId,
+                CuteMixin._valueOf(made)))
+          elif made.typeId() != givenId:
+            if not made.convert(QMetaType(givenId)):
+              infoSpec = """The function gave a '%s', which Qt cannot
+              make the '%s' it asked for."""
+              info = infoSpec % (
+                  given.__class__.__name__, QMetaType(givenId).name())
+              raise TypeError(' '.join(info.split()))
+          Rituals.callFrom(
+              'QtCore', 'ritual_cute_slot_give', handed, givenId,
+              made.constData())
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def dropForQt(key: int) -> None:
+        """Lets go of the function held under a key, when Qt lets go of
+        it: after the call, or when the call will never be made."""
+        links.pop(key, None)
+
+      callType = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)
+      dropType = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      made = [
+          callType(callForQt), dropType(dropForQt), links,
+          itertools.count(1)]
+      #  This function's own dictionary holds it. 'setdefault' keeps the
+      #  first one made and gives that one to everyone, also where two
+      #  threads come here at once: no function of C goes while Qt may
+      #  hold its address.
+      hold = kept.setdefault('hold', made)
+    key = next(hold[3])
+    hold[2][key] = (function, (*readers,), returnId)
+    #  The ritual takes the addresses of the QVariants, as an array, and
+    #  their count. 'boxes' holds them until it has run.
+    addresses = (ctypes.c_void_p * len(boxes))(
+        *(CuteMixin._valueOf(box) for box in boxes))
+    try:
+      return Rituals.callFrom(
+          'QtCore', 'ritual_cute_invoke_callable',
+          CuteMixin._addressOf(object, 'QObject'),
+          ctypes.cast(hold[0], ctypes.c_void_p).value,
+          ctypes.cast(hold[1], ctypes.c_void_p).value,
+          key, type.value, CuteMixin._valueOf(ret),
+          ctypes.addressof(addresses), len(boxes))
+    except NotImplementedError:
+      #  The target file here has no such ritual: Qt never took the
+      #  function, and will not say when to let go of it.
+      hold[2].pop(key, None)
+      raise
 
   @staticmethod
-  def staticMetaObject(*__, **_) -> Never:
+  @overload(type)
+  def staticMetaObject(cls: type) -> QMetaObject:
     """
-    Qt's 'QMetaObject::staticMetaObject': a template: a pattern and no single
-    function.
+    Gives the meta-object moc wrote for a class or namespace, as Qt's
+    template 'const QMetaObject *QMetaObject::staticMetaObject<const
+    QMetaObject &MO>()' gives 'MO': 'staticMetaObject<
+    QTimer::staticMetaObject>()' is 'staticMetaObject(QTimer)'. Written
+    by hand: a template is no single function the generator can call.
+
+    What it stands on
+    -----------------
+
+    - A QObject of Qt: the ritual of its method list
+      ('ritual_method_list_QTimer'). A class of Python built on one, with
+      signals, slots or class infos of its own: the extra method list
+      made for it, as moc's of a class of C++; else that of the nearest
+      cute class.
+    - A class Qt marks 'Q_GADGET', as QLocale, and the namespace objects
+      of the namespaces Qt marks 'Q_NAMESPACE', as 'Qt': the ritual of
+      its meta-object; see MetaTypeExpert.
+
+    Parameters
+    ----------
+
+    cls : type
+      The class, or the namespace object.
+
+    Returns
+    -------
+
+    QMetaObject
+      The cute QMetaObject in front of Qt's, which lives as long as the
+      program; Python owns nothing.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no meta-object of the class: it marks it neither 'Q_OBJECT'
+      nor 'Q_GADGET' nor 'Q_NAMESPACE', or it is no class of Qt.
     """
-    raise NotImplementedError(
-        "'QMetaObject.staticMetaObject' has no cute function yet. Qt's "
-        "'QMetaObject::staticMetaObject': a template: a pattern and no "
-        "single function.")
+    from ..cute import Signal
+    from . import QObject
+    if issubclass(cls, QObject):
+      if '__qt_class__' not in vars(cls) and Signal._hasEntries(cls):
+        return QMetaObject._cuteAt(Signal._findClassList(cls)[0])
+      return QMetaObject._cuteAt(Signal._findQtMethodList(cls))
+    qtName = vars(cls).get('__qt_class__', None)
+    if isinstance(qtName, str):
+      partName = cls._getPartName()
+    elif cls.__module__.startswith('cutienator.') and not hasattr(
+        cls, '__qt_class__'):
+      #  A namespace object, as 'Qt' of QtCore.
+      qtName = cls.__qualname__.replace('.', '::')
+      partName = cls.__module__.split('.')[1]
+    else:
+      infoSpec = """'%s' has no meta-object: it is no class of Qt."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    ritualName = 'ritual_method_list_%s' % qtName.replace('::', '_')
+    if ritualName not in Rituals.getSigils(partName):
+      infoSpec = """Qt has no meta-object of '%s': it marks it neither
+      Q_OBJECT nor Q_GADGET nor Q_NAMESPACE."""
+      raise TypeError(' '.join((infoSpec % qtName).split()))
+    return QMetaObject._cuteAt(Rituals.callFrom(partName, ritualName))
+
+  @staticmethod
+  @overload(ModuleType)
+  def staticMetaObject(namespace: ModuleType) -> QMetaObject:
+    """
+    Gives the meta-object moc wrote for a namespace Qt marks
+    'Q_NAMESPACE', where cutienator makes the namespace a package
+    because it holds classes, as 'Qt' of QtCore: 'staticMetaObject(Qt)'.
+    Written by hand, as the one taking a class.
+
+    Raises
+    ------
+
+    TypeError
+      The package is no namespace of Qt with a meta-object.
+    """
+    pieces = namespace.__name__.split('.')
+    if len(pieces) < 3 or pieces[0] != 'cutienator':
+      infoSpec = """'%s' is no namespace of Qt."""
+      raise TypeError(' '.join((infoSpec % namespace.__name__).split()))
+    partName, qtName = pieces[1], '::'.join(pieces[2:])
+    ritualName = 'ritual_method_list_%s' % qtName.replace('::', '_')
+    if ritualName not in Rituals.getSigils(partName):
+      infoSpec = """Qt has no meta-object of '%s': it marks it no
+      Q_NAMESPACE."""
+      raise TypeError(' '.join((infoSpec % qtName).split()))
+    return QMetaObject._cuteAt(Rituals.callFrom(partName, ritualName))
 
 
 #  Qt's 'QList<QMetaObject>': the list of QMetaObject, which

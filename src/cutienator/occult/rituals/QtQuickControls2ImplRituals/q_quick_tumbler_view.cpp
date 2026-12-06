@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickControl
 //  s2Impl/6.12.0/QtQuickControls2Impl/private/qquicktumblerview_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuickControls2Impl/qtquickcontrols2implexports.h>
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
+#include <QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
 #if QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
+#include <QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
 #include <QtQuickControls2Impl/QtQuickControls2Impl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qquicktumblerview_p.h>
+#include <QtQuickControls2Impl/private/qquicktumblerview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

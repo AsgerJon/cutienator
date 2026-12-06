@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4compilercontext_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4compilercontext_p.h>
+#include <QtQml/private/qv4compilercontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QV4::Compiler::ImportEntry::~ImportEntry()
@@ -19,7 +19,7 @@ void ritual_ZN3QV48Compiler11ImportEntryD1Ev(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
-#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtQml/private/qv4compileddata_p.h>
 #include <QtCore/qlist.h>
 
 //  QV4::Compiler::ImportEntry::ImportEntry()

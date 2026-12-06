@@ -3,12 +3,12 @@
 //  2026-11-25: added by hand, instances of templates of the class: 5. Kept
 //  as it is when the generator runs again.
 #include <QtQml/qtqmlglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #if !(!QT_CONFIG(qml_debug))
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlprofiler_p.h>
+#include <QtQml/private/qqmlprofiler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>

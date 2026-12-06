@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtBluetooth/6.
 //  12.0/QtBluetooth/private/qbluetoothservicediscoveryagent_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #include <QtBluetooth/qbluetoothservicediscoveryagent.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothservicediscoveryagent_p.h>
+#include <QtBluetooth/private/qbluetoothservicediscoveryagent_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/qbluetoothdeviceinfo.h>
 #include <QtBluetooth/qbluetoothserviceinfo.h>

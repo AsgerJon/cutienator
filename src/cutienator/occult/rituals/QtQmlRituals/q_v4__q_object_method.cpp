@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4qobjectwrapper_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4qobjectwrapper_p.h>
+#include <QtQml/private/qv4qobjectwrapper_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlobjectorgadget_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertydata_p.h>
+#include <QtQml/private/qqmlobjectorgadget_p.h>
+#include <QtQml/private/qqmlpropertydata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <utility>
 #include <QtCore/QObject>

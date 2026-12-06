@@ -35,6 +35,9 @@
     "ritual_ZNK21QGrpcInterceptorChain14capabilitiesAtEx": [
       "unsigned long long", "address", "long long"
     ],
+    "ritual_cute_chain_add": [
+      "bool", "address", "address", "address", "address", "long long"
+    ],
     "ritual_get_21QGrpcInterceptorChain5d_ptr": ["address", "address"],
     "ritual_set_21QGrpcInterceptorChain5d_ptr": [
       "nothing", "address", "address"

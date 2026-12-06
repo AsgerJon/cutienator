@@ -93,6 +93,7 @@
     "ritual_ZNK17QtProtobufPrivate14QProtobufOneof7isEqualI10QByteArrayLb1EEEbRKT_i": [
       "bool", "address", "address", "int"
     ],
+    "ritual_cute_oneof_number_type": ["int", "int", "bool"],
     "ritual_ZN17QtProtobufPrivate14QProtobufOneofaSERKS0_": [
       "address", "address", "address"
     ],

@@ -6,10 +6,10 @@
 //  Not written: the constructor, the other protected functions (not
 //  exported), 'd_func' (its private class is not complete in any header
 //  Qt installs).
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/loadskeletonjob_p.h>
+#include <Qt3DRender/private/loadskeletonjob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void Qt3DRender::Render::LoadSkeletonJob::setNodeManagers(NodeManagers
@@ -53,10 +53,10 @@ void ritual_set_10Qt3DRender6Render15LoadSkeletonJob14m_nodeManagers(
 //  the cute class calls that this file, edited by hand before the
 //  generator of 2026-11-26, did not have yet.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/skeletondata_p.h>
+#include <Qt3DRender/private/skeletondata_p.h>
 #include <QtCore/qstring.h>
 #include <Qt3DCore/Qt3DCore>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/sqt_p.h>
+#include <Qt3DCore/private/sqt_p.h>
 #include <QtGui/qmatrix4x4.h>
 #include <Qt3DCore/qnodeid.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

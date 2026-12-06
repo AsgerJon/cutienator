@@ -4,7 +4,9 @@ QMetaEnum binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromType', 'value_helper', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -76,9 +78,16 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaEnum back gives a copy the ritual made for
     Python, in a new cute QMetaEnum.
-  - Each name of Qt's QMetaEnum that has no cute function yet, 'fromType',
-    'value_helper', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's templates choosing a type at the call, 'fromType', are written by
+    hand: the type is an argument, as 'fromType<Qt::AlignmentFlag>()' is
+    'fromType(Qt.AlignmentFlag)'.
+  - Qt's template 'value_helper', its own inner step of 'value64', is
+    written by hand, in Python and on no ritual: 'value_helper(index)'
+    reads the value in the mode Qt chooses for the enum, and
+    'value_helper(index, mode)' in the mode given, a whole number: below 0
+    with a sign, 0 without one, above 0 all 64 bits. A place the enum has
+    no key at is refused with 'IndexError', and all 64 bits of an enum
+    that has 32 with 'ValueError'; neither reaches C++.
   """
 
   #  The classes Qt writes inside QMetaEnum, each a class in here as in C++.
@@ -868,22 +877,171 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def fromType(*__, **_) -> Never:
+  @overload(type)
+  def fromType(cls: type) -> QMetaEnum:
     """
-    Qt's 'QMetaEnum::fromType': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QMetaEnum.fromType' has no cute function yet. Qt's "
-        "'QMetaEnum::fromType': a template: a pattern and no single "
-        "function.")
+    Gives what Qt's meta-object system knows of an enum or flags of Qt,
+    as Qt's template 'QMetaEnum QMetaEnum::fromType<T>()':
+    'fromType<Qt::AlignmentFlag>()' is 'fromType(Qt.AlignmentFlag)'.
+    Written by hand: a template is no single function the generator can
+    call.
 
-  @staticmethod
-  def value_helper(*__, **_) -> Never:
+    As in C++, it is found in the meta-object of the class or namespace
+    Qt writes the enum in ('QMetaObject.staticMetaObject'), by its name:
+    the name of the enum, or for flags also that of their combinations,
+    as 'Alignment'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#fromType
+
+    Parameters
+    ----------
+
+    cls : type
+      The cute enum or flags, as 'Qt.AlignmentFlag' or
+      'QLocale.Language'.
+
+    Returns
+    -------
+
+    QMetaEnum
+      A new cute QMetaEnum. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The class is no enum of Qt, or Qt declares it without 'Q_ENUM' or
+      'Q_FLAG', so its meta-object does not know it: C++ refuses
+      'fromType' of it when compiling.
     """
-    Qt's 'QMetaEnum::value_helper': a template: a pattern and no single
-    function.
+    import sys
+    from ..cute import CuteFlags, CuteNum
+    from . import QMetaObject
+    if not issubclass(cls, (CuteNum, CuteFlags)):
+      raise TypeException('cls', cls, CuteNum, CuteFlags)
+    owner = sys.modules[cls.__module__]
+    for name in cls.__qualname__.split('.')[:-1]:
+      owner = getattr(owner, name)
+    metaObject = QMetaObject.staticMetaObject(owner)
+    index = metaObject.indexOfEnumerator(cls.__name__)
+    if index < 0:
+      infoSpec = """The meta-object of '%s' knows no enum '%s': Qt
+      declares it without Q_ENUM or Q_FLAG, and C++ refuses 'fromType' of
+      it too."""
+      info = infoSpec % (metaObject.className(), cls.__name__)
+      raise TypeError(' '.join(info.split()))
+    return metaObject.enumerator(index)
+
+  @overload(int)
+  def value_helper(self, index: int) -> int:
     """
-    raise NotImplementedError(
-        "'QMetaEnum.value_helper' has no cute function yet. Qt's "
-        "'QMetaEnum::value_helper': a template: a pattern and no single "
-        "function.")
+    Gives the value of the key at an index as one number of 64 bits, as
+    Qt's template 'quint64 QMetaEnum::value_helper<Mode...>(uint index,
+    Mode... modes) const' does with no mode: the mode is then the one Qt
+    chooses for the enum, and the number is the one 'value64' gives.
+    Written by hand: the mode is an argument Qt fills in itself, so this
+    is one more signature of the function taking it.
+
+    How Qt chooses, as its source writes it: an enum of 64 bits is read
+    whole (64); flags, and an enum whose numbers have no sign, without a
+    sign (0); any other enum with a sign (-1).
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#value_helper
+
+    Parameters
+    ----------
+
+    index : int
+      The place of the key, from 0 to 'keyCount()' less 1.
+
+    Returns
+    -------
+
+    int
+      The number, from 0 to 2 ** 64 less 1.
+
+    Raises
+    ------
+
+    IndexError
+      The enum has no key at 'index'.
+    """
+    from . import QMetaType
+    unsigned = QMetaType.TypeFlag.IsUnsignedEnumeration.value
+    if self.is64Bit():
+      mode = 64
+    elif self.isFlag() or self.metaType().flags().value & unsigned:
+      mode = 0
+    else:
+      mode = -1
+    return self.value_helper(index, mode)
+
+  @overload(int, int)
+  def value_helper(self, index: int, mode: int) -> int:
+    """
+    Gives the value of the key at an index as one number of 64 bits, read
+    in a mode, as Qt's template 'quint64
+    QMetaEnum::value_helper<Mode...>(uint index, Mode... modes) const'
+    does with one mode: Qt's own inner step of 'value64', 'keyToValue64'
+    and 'valueToKey'. Written by hand, in Python, on 'value' and
+    'value64': Qt writes the template in its own source alone, where no
+    ritual reaches it. The type of the mode is that of the number given,
+    as C++ takes it from the argument, and Qt reads only whether it is
+    below 0, 0 or above 0.
+
+    The modes, by the names Qt's source has for them:
+
+    - below 0, 'SignExtend' (-1): the 32 bits of the value read with a
+      sign, so that -1 comes back as 2 ** 64 less 1;
+    - 0, 'ZeroExtend': the 32 bits of the value read without a sign, so
+      that -1 comes back as 2 ** 32 less 1;
+    - above 0, 'Use64Bit' (64): all 64 bits of the value, of an enum of
+      64 bits.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#value_helper
+
+    Parameters
+    ----------
+
+    index : int
+      The place of the key, from 0 to 'keyCount()' less 1.
+
+    mode : int
+      How the value is read; see above.
+
+    Returns
+    -------
+
+    int
+      The number, from 0 to 2 ** 64 less 1.
+
+    Raises
+    ------
+
+    IndexError
+      The enum has no key at 'index'. Qt checks nothing here and would
+      read past the end of its table.
+
+    ValueError
+      'mode' is above 0 and the enum is not of 64 bits ('is64Bit'): Qt
+      would take the upper half of the number from what follows the enum
+      in its table.
+    """
+    if not 0 <= index < self.keyCount():
+      infoSpec = """Qt's 'QMetaEnum::value_helper' takes the place of a
+      key of the enum, which has %d keys and none at %d."""
+      info = infoSpec % (self.keyCount(), index)
+      raise IndexError(' '.join(info.split()))
+    if mode > 0:
+      if not self.is64Bit():
+        infoSpec = """Qt's 'QMetaEnum::value_helper' reads all 64 bits
+        (a mode above 0, here %d) only of an enum of 64 bits, which
+        '%s' is not."""
+        info = infoSpec % (mode, self.name())
+        raise ValueError(' '.join(info.split()))
+      return self.value64(index)
+    #  'value' gives the lower 32 bits of the number, whatever the enum.
+    lower = self.value(index) & 0xFFFFFFFF
+    if mode < 0 and lower & 0x80000000:
+      return lower | 0xFFFFFFFF00000000
+    return lower

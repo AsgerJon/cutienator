@@ -3,15 +3,15 @@
 //  here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h>
+#include <QtQuick/private/qsgcontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick/qquickgraphicsconfiguration.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgrenderer_p.h>
+#include <QtQuick/private/qsgrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qrawfont.h>
 #include <QtGui/qimage.h>
@@ -916,7 +916,7 @@ QRhi *ritual_own_ZNK16QSGRenderContext3rhiEv(const QSGRenderContext *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick/6.12.0/QtQuick/private/qsgadaptationlayer_p.h>
+#include <QtQuick/private/qsgadaptationlayer_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QSGDistanceFieldGlyphCache *>
@@ -983,7 +983,7 @@ void ritual_qset_drop_QSGRenderContext_ptr(QSet<QSGRenderContext *> *self) {
 #include <QtCore/qobject.h>
 #include <QtQuick/qsgtexture.h>
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontengine_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 

@@ -8,9 +8,9 @@
 //  Not written: the constructors, 'macPrinter' and 'macPaper', which
 //  Qt's library offers not.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if defined(Q_OS_MACOS) && !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qcocoaprintdevice_p.h>
+#include <QtPrintSupport/private/qcocoaprintdevice_p.h>
 #include <QtCore/qmargins.h>
 #include <QtGui/qpagelayout.h>
 #include <QtGui/qpagesize.h>

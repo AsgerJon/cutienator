@@ -10,7 +10,7 @@
 //  context first.
 #include <QtMultimedia/qtmultimediaglobal.h>
 #if defined(Q_OS_DARWIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qavfvideodevices_p.h>
+#include <QtMultimedia/private/qavfvideodevices_p.h>
 #include <functional>
 
 //  QAVFVideoDevices::QAVFVideoDevices(QPlatformMediaIntegration

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmltypecompiler_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltypecompiler_p.h>
+#include <QtQml/private/qqmltypecompiler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -321,8 +321,8 @@ void ritual_ZN21SignalHandlerResolverD1Ev(SignalHandlerResolver *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlcustomparser_p.h>
+#include <QtQml/private/qqmlirbuilder_p.h>
+#include <QtQml/private/qqmlcustomparser_p.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
@@ -393,7 +393,7 @@ const QQmlPropertyCacheVector *ritual_get_21SignalHandlerResolver14propertyCache
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
+#include <QtQml/private/qqmlpropertycache_p.h>
 
 //  bool SignalHandlerResolver::resolveSignalHandlerExpressions(const
 //      QmlIR::Object *obj, const QString &typeName, const

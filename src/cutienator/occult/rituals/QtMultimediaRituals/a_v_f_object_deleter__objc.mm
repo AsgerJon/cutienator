@@ -5,8 +5,8 @@
 //  Objective-C++ on Apple's systems reads it; 'summon' builds this file
 //  there only. Each function is Qt's code in the header.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#if __has_include(<QtMultimedia/6.12.0/QtMultimedia/private/qavfcamerautility_p.h>)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qavfcamerautility_p.h>
+#if __has_include(<QtMultimedia/private/qavfcamerautility_p.h>)
+#include <QtMultimedia/private/qavfcamerautility_p.h>
 
 //  AVFObjectDeleter::AVFObjectDeleter()
 extern "C" Q_DECL_EXPORT
@@ -27,4 +27,4 @@ void ritual_ZN16AVFObjectDeleterclEP8NSObject(
   self->operator()(a0);
 }
 
-#endif  // __has_include(<QtMultimedia/6.12.0/QtMultimedia/private/qavfcamerautility_p.h>)
+#endif  // __has_include(<QtMultimedia/private/qavfcamerautility_p.h>)

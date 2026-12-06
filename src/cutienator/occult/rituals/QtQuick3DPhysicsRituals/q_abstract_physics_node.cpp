@@ -3,10 +3,10 @@
 //  Changes made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
+#include <QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
 #include <QtQuick3DPhysics/QtQuick3DPhysics>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qabstractphysicsnode_p.h>
+#include <QtQuick3DPhysics/private/qabstractphysicsnode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -704,7 +704,7 @@ void ritual_drop_QAbstractPhysicsNode__QQmlListProperty_QAbstractCollisionShape(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qabstractcollisionshape_p.h>
+#include <QtQuick3DPhysics/private/qabstractcollisionshape_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QVector<QAbstractCollisionShape *>

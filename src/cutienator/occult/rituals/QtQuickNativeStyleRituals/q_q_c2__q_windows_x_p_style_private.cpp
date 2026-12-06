@@ -8,9 +8,9 @@
 //  Qt's library offers not, and 'hasTheme', which reads the class's
 //  'm_themes', which it offers not either.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickwindowsxpstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qquickwindowsxpstyle_p_p.h>
 
 //  HDC QQC2::QWindowsXPStylePrivate::bufferHDC()
 extern "C" Q_DECL_EXPORT

@@ -241,6 +241,12 @@ class CuteValue:
       held = value._addressAs(qtClass)
       typeId = Rituals.callFrom(
           'QtCore', 'ritual_cute_type_id', qtClass.encode())
+      if not typeId:
+        #  A type nothing has registered yet, as QFileInfo or a
+        #  specialization: its QMetaType as C++ has the compiler fill it
+        #  in, which registers it (2026-12-06).
+        from ..QtCore import QMetaType
+        typeId = QMetaType.fromType(type(value)).id()
       if typeId:
         address = Rituals.callFrom(
             'QtCore', 'ritual_cute_variant_of', typeId, held)

@@ -2,10 +2,10 @@
 //  cles/6.12.0/QtQuick3DParticles/private/qquick3dparticleshapedatautils_p.h
 //  , Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
+#include <QtQuick3DParticles/private/qtquick3dparticlesglobal_p.h>
 #include <QtQuick3DParticles/QtQuick3DParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleshapedatautils_p.h>
+#include <QtQuick3DParticles/private/qquick3dparticleshapedatautils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #include <QtCore/qstring.h>

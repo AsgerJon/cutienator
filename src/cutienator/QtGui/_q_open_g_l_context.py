@@ -4,7 +4,9 @@ QOpenGLContext binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost, save
+#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QOpenGLContextGroup, QOpenGLContextPrivate
@@ -51,15 +53,15 @@ class QOpenGLContext(QObject):
   -----------
 
   Every function of Qt's QOpenGLContext that has a ritual and that Python can
-  call so far, 34 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
+  call so far, 35 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
   'setShareContext', 'setScreen', 'create', 'isValid', 'format',
   'shareContext', 'shareGroup', 'screen', 'defaultFramebufferObject',
   'makeCurrent', 'doneCurrent', 'swapBuffers', 'getProcAddress', 'surface',
   'currentContext', 'areSharing', 'handle', 'shareHandle', 'functions',
   'extraFunctions', 'extensions', 'hasExtension', 'openGLModuleType',
   'isOpenGLES', 'supportsThreadedOpenGL', 'globalShareContext',
-  'resolveInterface', 'aboutToBeDestroyed', 'textureFunctions', 'destroy'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'resolveInterface', 'aboutToBeDestroyed', 'textureFunctions', 'destroy',
+  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,7 +81,7 @@ class QOpenGLContext(QObject):
   What has no ritual
   ------------------
 
-  3 of the 44 functions Qt declares: 2 not a gap; 1 a template.
+  2 of the 44 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -96,8 +98,16 @@ class QOpenGLContext(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOpenGLContext that has no cute function yet,
-    'nativeInterface', 'setTextureFunctions', holds a function that raises
+    'setTextureFunctions', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'nativeInterface', are
+    written by hand: the type is an argument, as
+    'nativeInterface<QNativeInterface::QEGLContext>()' is
+    'nativeInterface(QNativeInterface.QEGLContext)'. It gives the cute
+    object of that class standing for Qt's own native interface, or None
+    where the context has none of that class. A class that is no native
+    interface Qt declares for a QOpenGLContext is refused with 'TypeError',
+    and never reaches C++.
   """
 
   #  The enums Qt writes inside QOpenGLContext, each a class in here as in
@@ -884,16 +894,81 @@ class QOpenGLContext(QObject):
     #  void QOpenGLContext::destroy()
     self.uglySide.call('ritual_ZN14QOpenGLContext7destroyEv')
 
-  @staticmethod
-  def nativeInterface(*__, **_) -> Never:
+  def nativeInterface(self, cls: type) -> Optional[Any]:
     """
-    Qt's 'QOpenGLContext::nativeInterface': a template: a pattern and no
-    single function.
+    Gives the native interface of one class that the context has, or None
+    where it has none of that class, as Qt's template 'NativeInterface
+    *QOpenGLContext::nativeInterface<NativeInterface>() const':
+    'nativeInterface<QNativeInterface::QEGLContext>()' is
+    'nativeInterface(QNativeInterface.QEGLContext)'. Written by hand, on
+    the rituals of the template for each native interface Qt declares for
+    a QOpenGLContext, written by hand on 2026-11-25.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglcontext.html#nativeInterface
+
+    Parameters
+    ----------
+
+    cls : type
+      The cute class of a native interface Qt declares for a
+      QOpenGLContext. In 'cutienator.QtGui.QNativeInterface' these are
+      'QEGLContext' and 'QGLXContext'.
+
+    Returns
+    -------
+
+    Optional[Any]
+      The cute object of 'cls' standing for the native interface, which
+      is Qt's own: Python never removes it. None where the context has no
+      native interface of that class: none at all before 'create', and
+      none of a way to OpenGL the context was not made by, as a
+      QGLXContext where it was made by EGL. It is a part of what Qt made
+      for the context on the platform, and goes with it at 'destroy': it
+      is not to be used after that, as in C++.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no cute class of a native interface Qt declares for a
+      QOpenGLContext, which the C++ compiler refuses as well.
+
+    NotImplementedError
+      Qt declares that native interface on another system only, so the
+      target file of this machine has no ritual for it.
     """
-    raise NotImplementedError(
-        "'QOpenGLContext.nativeInterface' has no cute function yet. Qt's "
-        "'QOpenGLContext::nativeInterface': a template: a pattern and no "
-        "single function.")
+    #  The native interfaces Qt declares for a QOpenGLContext, each by the
+    #  name C++ has for it, with the ritual of Qt's template for it.
+    rituals = {
+        'QNativeInterface::QCocoaGLContext': (
+            'ritual_ZNK14QOpenGLContext15nativeInterfaceIN16QNativeInterface'
+            '15QCocoaGLContextE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QWGLContext': (
+            'ritual_ZNK14QOpenGLContext15nativeInterfaceIN16QNativeInterface'
+            '11QWGLContextE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QGLXContext': (
+            'ritual_ZNK14QOpenGLContext15nativeInterfaceIN16QNativeInterface'
+            '11QGLXContextE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QEGLContext': (
+            'ritual_ZNK14QOpenGLContext15nativeInterfaceIN16QNativeInterface'
+            '11QEGLContextE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+    }
+    name = None
+    if isinstance(cls, type):
+      name = vars(cls).get('__qt_class__', None)
+    if name not in rituals:
+      infoSpec = """Qt's 'QOpenGLContext::nativeInterface' takes the cute
+      class of a native interface Qt declares for a QOpenGLContext (%s),
+      not %r."""
+      known = ', '.join("'%s'" % key for key in rituals)
+      raise TypeError(' '.join((infoSpec % (known, cls)).split()))
+    address = self.uglySide.call(rituals[name])
+    return cls._cuteAt(address)
 
   @staticmethod
   def setTextureFunctions(*__, **_) -> Never:

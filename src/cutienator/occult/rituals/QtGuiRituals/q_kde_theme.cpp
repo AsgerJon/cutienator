@@ -3,12 +3,12 @@
 //  are lost.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_UNIX) && QT_CONFIG(settings) && QT_CONFIG(dbus) && (QT_CONFIG(xcb) || QT_CONFIG(wayland))
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qkdetheme_p.h>
+#include <QtGui/private/qkdetheme_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

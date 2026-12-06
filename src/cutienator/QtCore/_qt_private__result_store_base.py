@@ -4,7 +4,10 @@ QtPrivate::ResultStoreBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qresultstore.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qresultstore.h, Qt 6.12.0. Changes made here are lost, save
+#  '_clearBy', '_refuseWide', 'addCanceledResults', 'clear', 'emplaceResult',
+#  'moveResult', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +22,7 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any
 
 
 class ResultStoreBase(CuteMixin, metaclass=MetaCute):
@@ -70,9 +73,18 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::ResultStoreBase back gives a copy the
     ritual made for Python, in a new cute QtPrivate::ResultStoreBase.
-  - Each name of Qt's QtPrivate::ResultStoreBase that has no cute function
-    yet, 'addCanceledResults', 'clear', 'emplaceResult', 'moveResult', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'addCanceledResults',
+    'clear', are written by hand: the type is an argument, as 'clear<QUrl>()'
+    is 'clear(QUrl)'.
+  - Qt's template choosing a type at the call and taking any number of
+    arguments, 'emplaceResult', is written by hand, on 'moveResult': the
+    class comes after the arguments it is made of, as
+    'emplaceResult<QUrl>(0, text)' is 'emplaceResult(0, text, QUrl)' and
+    'emplaceResult<int>(0)' is 'emplaceResult(0, int)'.
+  - Qt's template taking the type from the argument, 'moveResult', is
+    written by hand: the type is that of the class of the value given, as
+    C++ takes it, so 'moveResult(0, 5)' is 'moveResult<int>(0, 5)', which
+    'resultAt(0).value(int)' reads and 'clear(int)' removes.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,47 +671,300 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate15ResultStoreBase17addCanceledResultEi', index,
     )
 
-  @staticmethod
-  def addCanceledResults(*__, **_) -> Never:
+  @overload(int, int, type)
+  def addCanceledResults(self, index: int, _count: int, cls: type) -> int:
     """
-    Qt's 'QtPrivate::ResultStoreBase::addCanceledResults': a template: a
-    pattern and no single function.
+    Adds results that were canceled, as Qt's template 'int
+    QtPrivate::ResultStoreBase::addCanceledResults<T>(int index, int
+    _count)': 'addCanceledResults<QUrl>(i, n)' is 'addCanceledResults(i,
+    n, QUrl)'. Written by hand, as Qt's: -1 where a valid result is at
+    'index' already; else a new empty 'QList<T>' ('QList[cls]', made by
+    its QMetaType) handed to 'addResults', or no list where the store
+    filters and results are counted.
+
+    Qt's own words: Qt documents no private class.
+
+    Raises
+    ------
+
+    TypeError
+      cutienator has no specialization 'QList[cls]'.
     """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.addCanceledResults' has no cute "
-        "function yet. Qt's "
-        "'QtPrivate::ResultStoreBase::addCanceledResults': a template: a "
-        "pattern and no single function.")
+    from . import QList, QMetaType
+    if self.containsValidResultItem(index):
+      return -1
+    if self.filterMode() and _count:
+      return self.addResults(index, None, 0, _count)
+    made = QMetaType.fromType(QList[cls]).create()
+    return self.addResults(index, made, 0, _count)
+
+  @overload(type)
+  def clear(self, cls: type) -> None:
+    """
+    Removes every result of the store and its pending results, as Qt's
+    template 'void QtPrivate::ResultStoreBase::clear<T>()':
+    'clear<QUrl>()' is 'clear(QUrl)'. Written by hand: each result is
+    removed as Qt's 'delete' removes a 'T' or a 'QList<T>', by their
+    QMetaTypes ('QMetaType.fromType'), by a ritual written by hand.
+
+    Raises
+    ------
+
+    TypeError
+      The store holds a list of results and cutienator has no
+      specialization 'QList[cls]' to remove it by; nothing is removed.
+    """
+    self._clearBy('ritual_cute_result_store_clear_all',
+                  CuteMixin._valueOf(self), cls)
+
+  @overload(object, type)
+  def clear(self, store: object, cls: type) -> None:
+    """
+    Removes every result of a map of results, as Qt's template 'static
+    void QtPrivate::ResultStoreBase::clear<T>(QMap<int, ResultItem>
+    &store)': the map by its address. Written by hand, as the one taking
+    no map.
+    """
+    self._clearBy('ritual_cute_result_store_clear', store, cls)
+
+  def _clearBy(self, ritualName: str, held: Any, cls: type) -> None:
+    """Runs one of the two rituals of 'clear' with the QMetaTypes of T
+    and, where cutienator has the specialization, of QList<T>. For a
+    QObject class T is 'QObject *', as 'value' reads it and 'moveResult'
+    adds it: the address is removed, never the object. Written by
+    hand."""
+    from . import QList, QMetaType, QObject, QVariant
+    if isinstance(cls, type) and issubclass(cls, QObject):
+      metaType = QMetaType(QVariant.__qobject_star__)
+    else:
+      metaType = QMetaType.fromType(cls)
+    try:
+      listType = QMetaType.fromType(QList[cls])
+    except (TypeError, KeyError, NotImplementedError):
+      listType = None
+    done = Rituals.callFrom(
+        'QtCore', ritualName, held, CuteMixin._valueOf(metaType),
+        None if listType is None else CuteMixin._valueOf(listType))
+    if not done:
+      infoSpec = """The store holds a list of results, and cutienator has
+      no 'QList[%s]' to remove it by: nothing is removed."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+
+  def emplaceResult(self, index: int, *args: Any) -> int:
+    """
+    Adds at an index a new result made of the arguments given, as Qt's
+    template 'int QtPrivate::ResultStoreBase::emplaceResult<T,
+    Args...>(int index, Args &&...args)'. The class C++ writes in angle
+    brackets comes last, after the arguments the result is made of:
+    'emplaceResult<QUrl>(0, text)' is 'emplaceResult(0, text, QUrl)', and
+    'emplaceResult<int>(0)' is 'emplaceResult(0, int)'. Written by hand,
+    as Qt's: the value is made as C++ makes 'new T(args...)', and
+    'moveResult' adds it, which gives -1 where a valid result is at
+    'index' already. So 'resultAt(index).value(cls)' reads the result and
+    'clear(cls)' removes it.
+
+    Qt's own words: Qt documents no private class.
+
+    How the value is made
+    ---------------------
+
+    - A value class of Qt, as QUrl or QVariant: 'cls(*args)', so the
+      arguments are those of one of its constructors.
+    - bool, int, float, str, bytes, list, dict: without an argument the
+      empty one, as 0 and ''; with one, that value as the class, where
+      worktoy's 'typeCast' makes it so without loss, as 5 for a float
+      and not 2.5 for an int.
+    - A QObject class: C++'s 'T' is then the address, 'cls *', and the
+      one argument an object of the class: 'emplaceResult(0, timer,
+      QTimer)'. A new QObject in the store itself is not made: Qt could
+      neither copy it out nor read it.
+
+    Parameters
+    ----------
+
+    index : int
+      An 'int' of C++: a whole number, -1 for the next index, as Qt
+      takes it. A bool or a float is refused, as is a number no 'int' of
+      C++ holds, before anything is made.
+
+    *args : Any
+      What the result is made of, and after it the class.
+
+    Returns
+    -------
+
+    int
+      The index the result is at, or -1 where a valid result was at
+      'index' already, as Qt says. The value is made either way, where
+      C++ makes none for -1.
+
+    Raises
+    ------
+
+    TypeException
+      'index' is no whole number, as a bool or a float.
+
+    TypeError
+      No class comes last, or the arguments make no value of it, or
+      'moveResult' has no way to add a value of the class; see there.
+
+    OverflowError
+      'index' is a number no 'int' of C++ holds. Or as 'moveResult'
+      raises it: a result that is an int no 'int' of C++ holds.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.utilities import typeCast
+    from . import QObject
+    #  The index goes to Qt as an 'int' of C++, which would take a bool
+    #  or a float as another number, and cut what it cannot hold.
+    if isinstance(index, bool) or not isinstance(index, int):
+      raise TypeException('index', index, int)
+    if not -2 ** 31 <= index < 2 ** 31:
+      infoSpec = """The index of a result is an 'int' of C++, which holds
+      -2147483648 to 2147483647, not %d."""
+      raise OverflowError(' '.join((infoSpec % index).split()))
+    if not args or not isinstance(args[-1], type):
+      infoSpec = """Qt's 'emplaceResult<T>(index, args...)' is
+      'emplaceResult(index, *args, T)' in Python: the class comes last,
+      and %s is none."""
+      last = repr(args[-1]) if args else 'nothing'
+      raise TypeError(' '.join((infoSpec % last).split()))
+    given, cls = args[:-1], args[-1]
+    if issubclass(cls, QObject):
+      if len(given) != 1 or not isinstance(given[0], cls):
+        infoSpec = """A QObject is a result by its address, C++'s '%s
+        *': 'emplaceResult(index, object, %s)' takes one object of the
+        class, not %s."""
+        shown = ', '.join(type(each).__name__ for each in given)
+        info = infoSpec % (cls.__name__, cls.__name__, shown or 'nothing')
+        raise TypeError(' '.join(info.split()))
+      made = given[0]
+    elif isinstance(getattr(cls, '__qt_class__', None), str):
+      made = cls(*given)
+    elif not given:
+      made = cls()
+    elif len(given) == 1:
+      made = typeCast(cls, given[0])
+      if type(made) is not cls:
+        #  A bool for an int stays a bool with 'typeCast', and the store
+        #  would keep it as C++'s 'bool'.
+        made = cls(made)
+    else:
+      infoSpec = """A '%s' is made of one value or of none, not of %d
+      arguments."""
+      info = infoSpec % (cls.__name__, len(given))
+      raise TypeError(' '.join(info.split()))
+    return self.moveResult(index, made)
+
+  @overload(int, object)
+  def moveResult(self, index: int, result: object) -> int:
+    """
+    Adds a result at an index, as Qt's template 'int
+    QtPrivate::ResultStoreBase::moveResult<T>(int index, T &&result)'.
+    Written by hand, as Qt's: -1 where a valid result is at 'index'
+    already; else a new 'T' made of the value by its QMetaType
+    ('QMetaType.create'), handed to 'addResult'. C++ takes 'T' from the
+    argument, and so does Python: it is the class of the value given, so
+    'moveResult(0, 5)' is 'moveResult<int>(0, 5)'. The store keeps no
+    type beside a result, so the class says the type the same way where
+    the result is read and removed: what 'moveResult(0, value)' adds,
+    'resultAt(0).value(type(value))' reads and 'clear(type(value))'
+    removes. Where C++ moves the value into the store, Python hands the
+    store a copy and keeps its own.
+
+    Qt's own words: Qt documents no private class.
+
+    What the result is taken as
+    ---------------------------
+
+    The type 'QMetaType.fromType' gives for its class:
+
+    - bool, int, float, str, bytes: 'bool', 'int', 'double', 'QString',
+      'QByteArray'. An int is C++'s 'int' whatever its size, so one that
+      no 'int' holds is refused.
+    - A list and a dict with text keys: 'QVariantList' and 'QVariantMap',
+      a list of text alone too; a QStringList says 'QStringList'.
+    - A value of a class of Qt, a QVariant too: its class.
+    - A QObject: 'QObject *', the address of the object, as
+      'resultAt(0).value(cls)' reads it for a QObject class.
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    result : object
+      The result.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QMetaType for the class of the result, or no QVariant of
+      the result: so for None, a tuple, a member of an enum and one of
+      cutienator's sized numbers, which 'value' and 'clear' could not
+      name either. Or Qt cannot copy a value of its class, and Python has
+      no way to move one.
+
+    OverflowError
+      The result is an int that no 'int' of C++ holds, or holds, in a
+      list or a dict, an int that no 'qlonglong' holds.
+    """
+    from . import QMetaType, QObject, QVariant
+    qtClass = getattr(type(result), '__qt_class__', None)
+    if isinstance(result, QObject):
+      held = QVariant.fromValue(result)
+      target, place = held.metaType(), held.constData()
+    elif isinstance(qtClass, str):
+      #  A value of a class of Qt is copied from where it is.
+      held = result
+      target = QMetaType.fromType(type(result))
+      place = result._addressAs(qtClass)
+    else:
+      target = QMetaType.fromType(type(result))
+      if type(result) is int and not -2 ** 31 <= result < 2 ** 31:
+        infoSpec = """A result that is an int is stored as an 'int' of
+        C++, which holds -2147483648 to 2147483647, not %d."""
+        raise OverflowError(' '.join((infoSpec % result).split()))
+      ResultStoreBase._refuseWide(result)
+      #  The QVariant is held until Qt has copied what is in it. A list
+      #  of text alone comes as a 'QStringList', and is made the
+      #  'QVariantList' a list is read as.
+      held = QVariant.fromValue(result)
+      if held.typeId() != target.id() and not held.convert(target):
+        infoSpec = """Qt cannot make a '%s' of the '%s' given."""
+        info = infoSpec % (target.name(), type(result).__name__)
+        raise TypeError(' '.join(info.split()))
+      place = held.constData()
+    if self.containsValidResultItem(index):
+      return -1
+    made = target.create(place)
+    if made is None:
+      infoSpec = """Qt cannot copy a '%s', and Python has no way to move
+      one into the store."""
+      info = infoSpec % type(result).__name__
+      raise TypeError(' '.join(info.split()))
+    return self.addResult(index, made)
 
   @staticmethod
-  def clear(*__, **_) -> Never:
-    """
-    Qt's 'QtPrivate::ResultStoreBase::clear': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.clear' has no cute function yet. Qt's "
-        "'QtPrivate::ResultStoreBase::clear': a template: a pattern and no "
-        "single function.")
+  def _refuseWide(value: Any) -> None:
+    """Refuses an int that no 'qlonglong' holds, the value itself or one
+    in a list, a tuple or a dict in it: 'QVariant.fromValue' takes such
+    an int as another number. Written by hand, for 'moveResult'.
 
-  @staticmethod
-  def emplaceResult(*__, **_) -> Never:
-    """
-    Qt's 'QtPrivate::ResultStoreBase::emplaceResult': a template: a pattern
-    and no single function.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.emplaceResult' has no cute function "
-        "yet. Qt's 'QtPrivate::ResultStoreBase::emplaceResult': a template: "
-        "a pattern and no single function.")
+    Raises
+    ------
 
-  @staticmethod
-  def moveResult(*__, **_) -> Never:
-    """
-    Qt's 'QtPrivate::ResultStoreBase::moveResult': a template: a pattern and
-    no single function.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.moveResult' has no cute function yet. "
-        "Qt's 'QtPrivate::ResultStoreBase::moveResult': a template: a "
-        "pattern and no single function.")
+    OverflowError
+      There is such an int."""
+    from ..cute import CuteNumber, qint64
+    if isinstance(value, dict):
+      value = [*value.values()]
+    if isinstance(value, (list, tuple)):
+      for each in value:
+        ResultStoreBase._refuseWide(each)
+    elif isinstance(value, int) and not isinstance(
+        value, (bool, CuteNumber)):
+      qint64(value)

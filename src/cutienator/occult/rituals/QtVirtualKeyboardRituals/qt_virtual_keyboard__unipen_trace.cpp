@@ -2,12 +2,12 @@
 //  QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/unipentrace_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtVirtualKeyboard/qvirtualkeyboard_global.h>
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
 #if QT_CONFIG(vkb_record_trace_input)
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
 #include <QtVirtualKeyboard/QtVirtualKeyboard>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/unipentrace_p.h>
+#include <QtVirtualKeyboard/private/unipentrace_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

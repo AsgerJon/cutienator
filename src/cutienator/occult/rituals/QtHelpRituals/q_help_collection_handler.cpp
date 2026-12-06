@@ -8,10 +8,10 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtHelp/QtHelp>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHelp/6.12.0/QtHelp/private/qhelpcollectionhandler_p.h>
+#include <QtHelp/private/qhelpcollectionhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qversionnumber.h>
@@ -2719,7 +2719,7 @@ void ritual_set_22QHelpCollectionHandler10m_readOnly(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtHelp/6.12.0/QtHelp/private/qhelpdbreader_p.h>
+#include <QtHelp/private/qhelpdbreader_p.h>
 
 //  bool QHelpCollectionHandler::registerIndexTable(const
 //      QHelpDBReader::IndexTable &indexTable, int nsId, int vfId, const

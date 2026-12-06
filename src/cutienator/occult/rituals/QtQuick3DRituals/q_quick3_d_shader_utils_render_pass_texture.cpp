@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#include <QtQuick3D/private/qquick3dshaderutils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick3DUtils/QtQuick3DUtils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
+#include <QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick3D/qquick3dobject.h>
 #include <QtCore/qmetaobject.h>
@@ -439,7 +439,7 @@ const QMetaObject *ritual_method_list_QQuick3DShaderUtilsRenderPassTexture() {
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
 
 //  reads the data member std::shared_ptr<QSSGAllocateTexture>
 //      QQuick3DShaderUtilsRenderPassTexture::command

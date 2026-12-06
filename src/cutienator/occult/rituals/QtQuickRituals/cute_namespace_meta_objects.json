@@ -1,0 +1,10 @@
+{
+  "about": [
+    "Written by hand: the meta-object of each namespace of QtQuick Qt",
+    "marks Q_NAMESPACE. See cute_namespace_meta_objects.cpp."
+  ],
+  "sigils": {
+    "ritual_method_list_QQuickFontEnums": ["address"],
+    "ritual_method_list_QQuickColorSpaceEnums": ["address"]
+  }
+}

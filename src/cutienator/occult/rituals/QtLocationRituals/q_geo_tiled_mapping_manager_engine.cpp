@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeotiledmappingmanagerengine_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeotiledmappingmanagerengine_p.h>
+#include <QtLocation/private/qgeotiledmappingmanagerengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtLocation/private/qgeotilespec_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
@@ -656,7 +656,7 @@ void ritual_own_ZN29QGeoTiledMappingManagerEngine18updateTileRequestsEP12QGeoTil
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qabstractgeotilecache_p.h>
+#include <QtLocation/private/qabstractgeotilecache_p.h>
 
 //  a QSharedPointer<QGeoTileTexture> Python holds (get)
 extern "C" Q_DECL_EXPORT

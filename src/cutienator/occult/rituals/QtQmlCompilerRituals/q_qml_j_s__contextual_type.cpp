@@ -8,10 +8,10 @@
 //  'QQmlJSScope::ConstPtr', which are templates ('QQmlJS::ImportedScope'
 //  is the base of this class, and the generator wrote its name without
 //  the namespace 'QQmlJS').
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlCompiler/QtQmlCompiler>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscontextualtypes_p.h>
+#include <QtQmlCompiler/private/qqmljscontextualtypes_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlJS::ContextualType::ContextualType()

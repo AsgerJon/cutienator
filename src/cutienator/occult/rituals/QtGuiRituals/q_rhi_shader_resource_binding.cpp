@@ -1,9 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+//  Edited by hand on 2026-12-06:
+//  ritual_cute_rhi_serialize_layout_description.
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QRhiShaderResourceBinding::QRhiShaderResourceBinding()
@@ -327,4 +329,24 @@ void ritual_set_25QRhiShaderResourceBinding1d(
     QRhiShaderResourceBinding *self,
     const QRhiShaderResourceBinding::Data *value) {
   self->d = *value;
+}
+
+//  QRhiShaderResourceBinding::serializeLayoutDescription<Output>(first,
+//  last, dst), written by hand on 2026-12-06. Python hands the addresses of
+//  the objects of one iterable and their count; Qt's template runs over
+//  copies made here and writes its numbers, through a std::back_inserter
+//  as 'Output', into a new QList<quint32>, which Python owns.
+extern "C" Q_DECL_EXPORT
+QList<quint32> *ritual_cute_rhi_serialize_layout_description(
+    const QRhiShaderResourceBinding *const *items,
+    qsizetype count) {
+  QVarLengthArray<QRhiShaderResourceBinding, 8> copies;
+  for (qsizetype i = 0; i < count; ++i)
+    copies.append(*items[i]);
+  QList<quint32> written;
+  written.reserve(
+      count * QRhiShaderResourceBinding::LAYOUT_DESC_ENTRIES_PER_BINDING);
+  QRhiShaderResourceBinding::serializeLayoutDescription(
+      copies.cbegin(), copies.cend(), std::back_inserter(written));
+  return new QList<quint32>(std::move(written));
 }

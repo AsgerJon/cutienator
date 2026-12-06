@@ -2,13 +2,13 @@
 //  QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
-#if __has_include(<QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>)
+#include <QtGui/private/qtguiglobal_p.h>
+#if __has_include(<QtGui/private/qspi_struct_marshallers_p.h>)
 #if QT_CONFIG(accessibility)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>
+#include <QtGui/private/qspi_struct_marshallers_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSpiMatchRule::~QSpiMatchRule()
@@ -18,13 +18,13 @@ void ritual_ZN13QSpiMatchRuleD1Ev(QSpiMatchRule *self) {
 }
 
 #endif  // QT_CONFIG(accessibility)
-#endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>)
+#endif  // __has_include(<QtGui/private/qspi_struct_marshallers_p.h>)
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if __has_include(<QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>)
+#if __has_include(<QtGui/private/qspi_struct_marshallers_p.h>)
 #if QT_CONFIG(accessibility)
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -152,7 +152,7 @@ void ritual_set_13QSpiMatchRule6invert(QSpiMatchRule *self, bool value) {
 }
 
 #endif  // QT_CONFIG(accessibility)
-#endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>)
+#endif  // __has_include(<QtGui/private/qspi_struct_marshallers_p.h>)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
@@ -162,7 +162,7 @@ void ritual_set_13QSpiMatchRule6invert(QSpiMatchRule *self, bool value) {
 #include <QtCore/qhash.h>
 #include <iterator>
 
-#if __has_include(<QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>)
+#if __has_include(<QtGui/private/qspi_struct_marshallers_p.h>)
 #if QT_CONFIG(accessibility)
 
 //  reads the data member QSpiAttributeSet QSpiMatchRule::attributes
@@ -181,4 +181,4 @@ void ritual_set_13QSpiMatchRule10attributes(
 }
 
 #endif  // QT_CONFIG(accessibility)
-#endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>)
+#endif  // __has_include(<QtGui/private/qspi_struct_marshallers_p.h>)

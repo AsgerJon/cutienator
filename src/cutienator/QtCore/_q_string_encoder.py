@@ -4,7 +4,9 @@ QStringEncoder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost, save
+#  'encode', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -66,9 +68,15 @@ class QStringEncoder(QStringConverter):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QStringEncoder.
-  - Each name of Qt's QStringEncoder that has no cute function yet, 'encode',
+  - Each name of Qt's QStringEncoder that has no cute function yet,
     'finalize', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - Qt's 'encode', which gives a struct template, 'DecodedData', that has
+    no cute class, is written by hand: 'encoder.encode(text)' takes a str
+    and gives the bytes, a QByteArray, as C++ gets them by taking Qt's
+    result as a QByteArray. It is Qt's own line in Python, on
+    'encodeAsByteArray', and has no ritual of its own. Bytes are refused
+    with 'TypeError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,23 +369,59 @@ class QStringEncoder(QStringConverter):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
-  @staticmethod
-  def encode(*__, **_) -> Never:
+  @overload(str)
+  def encode(self, in_: str) -> QByteArray:
     """
-    - Qt's 'QStringEncoder::encode': a template: a pattern and no single
-      function.
-    - Qt's 'DecodedData<QStringView> QStringEncoder::encode(QStringView in)':
-      the compiler refuses its ritual as it would be written here: no
-      template named 'DecodedData'; did you mean
-      'QStringEncoder::DecodedData'?.
+    Encodes text into bytes, as Qt's 'DecodedData<const QString &>
+    QStringEncoder::encode(const QString &str)' and
+    'DecodedData<QStringView> QStringEncoder::encode(QStringView in)'
+    taken as a QByteArray: 'data = encoder.encode("abc")'. Written by
+    hand, in Python as Qt's own line, on 'encodeAsByteArray'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringencoder.html#encode
+
+    What comes back
+    ---------------
+
+    Qt gives a 'DecodedData', a struct template that has no cute class:
+    it holds the encoder and the text, and encodes it only when C++ takes
+    it as a QByteArray, by 'encodeAsByteArray'. Python has nothing that
+    waits, so the text is encoded at the call, by 'encodeAsByteArray' as
+    well, and the bytes come back as a cute QByteArray. As in C++, the
+    encoder keeps what half a letter at the end needs, for the next call.
+
+    Parameters
+    ----------
+
+    in_ : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QStringEncoder.encode' has no cute function yet. Qt's "
-        "'QStringEncoder::encode': a template: a pattern and no single "
-        "function. Qt's 'DecodedData<QStringView> "
-        "QStringEncoder::encode(QStringView in)': the compiler refuses its "
-        "ritual as it would be written here: no template named "
-        "'DecodedData'; did you mean 'QStringEncoder::DecodedData'?.")
+    #  QStringEncoder::DecodedData<QStringView>::operator QByteArray() const
+    return self.encodeAsByteArray(in_)
+
+  @overload(bytes)
+  @overload(bytearray)
+  def encode(self, in_: object) -> Never:
+    """
+    Refuses bytes: Qt's 'QStringEncoder::encode' takes text, and bytes are
+    encoded already. Written by hand, as a signature of its own: left to
+    itself, worktoy hands bytes on as the text they say in UTF-8.
+
+    Raises
+    ------
+
+    TypeError
+      Always.
+    """
+    infoSpec = """Qt's 'QStringEncoder::encode' takes text, a str, not a
+    '%s', which holds bytes already."""
+    raise TypeError(' '.join((infoSpec % type(in_).__name__).split()))
 
   @staticmethod
   def finalize(*__, **_) -> Never:

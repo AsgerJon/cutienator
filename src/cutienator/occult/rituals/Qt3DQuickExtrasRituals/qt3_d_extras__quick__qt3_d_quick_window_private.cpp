@@ -12,9 +12,9 @@
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
 #include <Qt3DQuickExtras/qt3dquickextras_global.h>
-#include <Qt3DQuickExtras/6.12.0/Qt3DQuickExtras/private/qt3dquickextras_global_p.h>
+#include <Qt3DQuickExtras/private/qt3dquickextras_global_p.h>
 #include <Qt3DQuickExtras/qt3dquickwindow.h>
-#include <Qt3DQuickExtras/6.12.0/Qt3DQuickExtras/private/qt3dquickwindow_p.h>
+#include <Qt3DQuickExtras/private/qt3dquickwindow_p.h>
 
 //  Qt3DExtras::Quick::Qt3DQuickWindowPrivate::~Qt3DQuickWindowPrivate()
 extern "C" Q_DECL_EXPORT

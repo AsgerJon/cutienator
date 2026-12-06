@@ -2,13 +2,13 @@
 //  QtQml/6.12.0/QtQml/private/qqmlextensionplugin_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtQml/qtqmlglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #if QT_DEPRECATED_SINCE(6, 3)
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #include <QtQml/qqmlextensionplugin.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlextensionplugin_p.h>
+#include <QtQml/private/qqmlextensionplugin_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlExtensionPlugin *QQmlExtensionPluginPrivate::q_func()

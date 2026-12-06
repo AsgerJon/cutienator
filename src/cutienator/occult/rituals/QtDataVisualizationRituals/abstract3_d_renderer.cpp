@@ -7,10 +7,10 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
 #include <QtDataVisualization/QtDataVisualization>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/abstract3drenderer_p.h>
+#include <QtDataVisualization/private/abstract3drenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtDataVisualization/qabstract3dseries.h>
 #include <QtDataVisualization/qcustom3ditem.h>
@@ -5677,8 +5677,8 @@ void ritual_own_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbstract
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/seriesrendercache_p.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/customrenderitem_p.h>
+#include <QtDataVisualization/private/seriesrendercache_p.h>
+#include <QtDataVisualization/private/customrenderitem_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

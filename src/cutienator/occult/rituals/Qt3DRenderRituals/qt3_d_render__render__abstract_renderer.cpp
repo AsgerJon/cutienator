@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/abstractrenderer_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/abstractrenderer_p.h>
+#include <Qt3DRender/private/abstractrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -1257,7 +1257,7 @@ void ritual_set_10Qt3DRender6Render16AbstractRenderer30m_cachedGeneratedShaderGr
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/resourceaccessor_p.h>
+#include <Qt3DRender/private/resourceaccessor_p.h>
 
 //  a QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor>
 //      Python holds (get)

@@ -2,9 +2,9 @@
 //  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <QtOpenGL/qtopenglglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(QT_NO_OPENGL)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpenGL/qopenglversionfunctions.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtOpenGL/qopenglversionfunctions.h>

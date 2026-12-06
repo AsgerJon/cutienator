@@ -2,13 +2,13 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qgraphicsanchorlayout_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qgraphicsanchorlayout_p.h>
+#include <QtWidgets/private/qgraphicsanchorlayout_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -82,7 +82,7 @@ bool ritual_take_QtGraphicsAnchorLayout_ParallelAnchorData(
 
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-#include <QtWidgets/6.12.0/QtWidgets/private/qsimplex_p.h>
+#include <QtWidgets/private/qsimplex_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member AnchorData *

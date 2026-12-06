@@ -2,6 +2,7 @@
 //  QtCore/qresultstore.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 20. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_result_item_at.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(future)
 #if QT_CONFIG(future)
@@ -280,4 +281,13 @@ void ritual_set_9QtPrivate18ResultIteratorBase13m_vectorIndex(
 }
 
 #endif  // QT_CONFIG(future)
+//  Added by hand on 2026-12-06, for ResultIteratorBase.pointer and
+//  value: the result item the iterator is at, 'mapIterator.value()', as
+//  Qt's templates 'pointer<T>' and 'value<T>' read it.
+extern "C" Q_DECL_EXPORT
+const QtPrivate::ResultItem *ritual_cute_result_item_at(
+    const QtPrivate::ResultIteratorBase *self) {
+  return &self->mapIterator.value();
+}
+
 #endif  // QT_CONFIG(future)

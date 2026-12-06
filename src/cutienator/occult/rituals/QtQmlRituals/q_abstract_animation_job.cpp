@@ -2,13 +2,13 @@
 //  QtQml/6.12.0/QtQml/private/qabstractanimationjob_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtQml/qtqmlglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #if QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qabstractanimationjob_p.h>
+#include <QtQml/private/qabstractanimationjob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qdebug.h>
 #include <cstring>
@@ -602,7 +602,7 @@ void ritual_own_ZNK21QAbstractAnimationJob14debugAnimationE6QDebug(
 
 #if QT_CONFIG(qml_animation)
 #if QT_CONFIG(qml_animation)
-#include <QtQml/6.12.0/QtQml/private/qanimationjobutil_p.h>
+#include <QtQml/private/qanimationjobutil_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member SelfDeletable

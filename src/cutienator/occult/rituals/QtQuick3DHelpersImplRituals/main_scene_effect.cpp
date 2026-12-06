@@ -9,7 +9,7 @@
 //  unregisterWithEnv.
 //  Not written: the constructor.
 #include <QtQuick3D/qtquick3dglobal.h>
-#include <QtQuick3DHelpersImpl/6.12.0/QtQuick3DHelpersImpl/private/sceneeffects_p.h>
+#include <QtQuick3DHelpersImpl/private/sceneeffects_p.h>
 
 //  const QMetaObject *MainSceneEffect::metaObject() const
 extern "C" Q_DECL_EXPORT

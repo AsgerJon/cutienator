@@ -3,13 +3,13 @@
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlfiltercompositor_p.h>
+#include <QtQmlModels/private/qqmlfiltercompositor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -62,7 +62,7 @@ void ritual_ZN27QQmlFilterCompositorPrivate4initEv(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlfilterbase_p.h>
+#include <QtQmlModels/private/qqmlfilterbase_p.h>
 #include <QtCore/qlist.h>
 
 //  QQmlFilterCompositorPrivate::QQmlFilterCompositorPrivate()

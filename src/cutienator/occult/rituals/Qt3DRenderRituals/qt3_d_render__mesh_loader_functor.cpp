@@ -3,10 +3,10 @@
 //  hand on 2026-11-30: the constructor, with the code its table of
 //  virtual functions needs, is added at the end. Kept as it is when the
 //  generator runs again.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qmesh_p.h>
+#include <Qt3DRender/private/qmesh_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtCore/qurl.h>

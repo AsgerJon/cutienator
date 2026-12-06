@@ -4,7 +4,8 @@ QScreen binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qscreen.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize, QSizeF
   from . import QPixmap, QPlatformScreen, QScreenPrivate, QTransform
@@ -46,7 +47,7 @@ class QScreen(QObject):
   -----------
 
   Every function of Qt's QScreen that has a ritual and that Python can call
-  so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'handle', 'name',
+  so far, 48 names in all: 'metaObject', 'tr', 'd_func', 'handle', 'name',
   'manufacturer', 'model', 'serialNumber', 'depth', 'size', 'geometry',
   'physicalSize', 'physicalDotsPerInchX', 'physicalDotsPerInchY',
   'physicalDotsPerInch', 'logicalDotsPerInchX', 'logicalDotsPerInchY',
@@ -59,8 +60,8 @@ class QScreen(QObject):
   'availableGeometryChanged', 'physicalSizeChanged',
   'physicalDotsPerInchChanged', 'logicalDotsPerInchChanged',
   'virtualGeometryChanged', 'primaryOrientationChanged',
-  'orientationChanged', 'refreshRateChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  'orientationChanged', 'refreshRateChanged', 'nativeInterface'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,7 +78,7 @@ class QScreen(QObject):
   What has no ritual
   ------------------
 
-  5 of the 57 functions Qt declares: 2 not a gap; 2 forbidden; 1 a template.
+  4 of the 57 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -92,9 +93,14 @@ class QScreen(QObject):
   - Qt tells when it has removed the C++ QScreen. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QScreen that has no cute function yet,
-    'nativeInterface', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's templates choosing a type at the call, 'nativeInterface', are
+    written by hand: the type is an argument, as
+    'nativeInterface<QNativeInterface::QWaylandScreen>()' is
+    'nativeInterface(QNativeInterface.QWaylandScreen)'. It gives the cute
+    object of that class standing for Qt's own native interface, or None
+    where the screen has none of that class. A class that is no native
+    interface Qt declares for a QScreen is refused with 'TypeError', and
+    never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1102,16 +1108,85 @@ class QScreen(QObject):
         'ritual_ZN7QScreen18refreshRateChangedEd', refreshRate,
     )
 
-  @staticmethod
-  def nativeInterface(*__, **_) -> Never:
+  def nativeInterface(self, cls: type) -> Optional[Any]:
     """
-    Qt's 'QScreen::nativeInterface': a template: a pattern and no single
-    function.
+    Gives the native interface of one class that the screen has, or None
+    where it has none of that class, as Qt's template 'NativeInterface
+    *QScreen::nativeInterface<NativeInterface>() const':
+    'nativeInterface<QNativeInterface::QWaylandScreen>()' is
+    'nativeInterface(QNativeInterface.QWaylandScreen)'. Written by hand,
+    on the rituals of the template for each native interface Qt declares
+    for a QScreen, written by hand on 2026-11-25 and, for those Qt
+    declares in a header apart, on 2026-12-06.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscreen.html#nativeInterface
+
+    Parameters
+    ----------
+
+    cls : type
+      The cute class of a native interface Qt declares for a QScreen. In
+      'cutienator.QtGui.QNativeInterface' these are 'QWaylandScreen',
+      'Private.QXcbScreen' and 'Private.QVsp2Screen'.
+
+    Returns
+    -------
+
+    Optional[Any]
+      The cute object of 'cls' standing for the native interface, which
+      is Qt's own: Python never removes it. None where the screen has no
+      native interface of that class, as none of a platform the program
+      does not run on: a QXcbScreen under Wayland.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no cute class of a native interface Qt declares for a
+      QScreen, which the C++ compiler refuses as well.
+
+    NotImplementedError
+      Qt declares that native interface on another system only, so the
+      target file of this machine has no ritual for it.
     """
-    raise NotImplementedError(
-        "'QScreen.nativeInterface' has no cute function yet. Qt's "
-        "'QScreen::nativeInterface': a template: a pattern and no single "
-        "function.")
+    #  The native interfaces Qt declares for a QScreen, each by the name
+    #  C++ has for it, with the ritual of Qt's template for it; all but
+    #  QOhosScreen, of OpenHarmony alone, which has no ritual and no cute
+    #  class.
+    rituals = {
+        'QNativeInterface::QWindowsScreen': (
+            'ritual_ZNK7QScreen15nativeInterfaceIN16QNativeInterface'
+            '14QWindowsScreenE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QWaylandScreen': (
+            'ritual_ZNK7QScreen15nativeInterfaceIN16QNativeInterface'
+            '14QWaylandScreenE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QAndroidScreen': (
+            'ritual_ZNK7QScreen15nativeInterfaceIN16QNativeInterface'
+            '14QAndroidScreenE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QCocoaScreen': (
+            'ritual_ZNK7QScreen15nativeInterfaceIN16QNativeInterface'
+            '12QCocoaScreenE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::Private::QXcbScreen': (
+            'ritual_cute_screen_native_xcb'),
+        'QNativeInterface::Private::QVsp2Screen': (
+            'ritual_cute_screen_native_vsp2'),
+        'QNativeInterface::Private::QWebOSScreen': (
+            'ritual_cute_screen_native_web_os'),
+    }
+    name = None
+    if isinstance(cls, type):
+      name = vars(cls).get('__qt_class__', None)
+    if name not in rituals:
+      infoSpec = """Qt's 'QScreen::nativeInterface' takes the cute class
+      of a native interface Qt declares for a QScreen (%s), not %r."""
+      known = ', '.join("'%s'" % key for key in rituals)
+      raise TypeError(' '.join((infoSpec % (known, cls)).split()))
+    address = self.uglySide.call(rituals[name])
+    return cls._cuteAt(address)
 
 
 #  Qt's 'QList<QScreen *>': the list of QScreen, which 'QList[QScreen]'

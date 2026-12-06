@@ -2,10 +2,10 @@
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativegeocodemodel_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeocodemodel_p.h>
+#include <QtLocation/private/qdeclarativegeocodemodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qabstractitemmodel.h>
@@ -1595,7 +1595,7 @@ QVariant *ritual_own_ZNK24QDeclarativeGeocodeModel4dataERK11QModelIndexi(
 
 #include <QtPositioning/qgeoshape.h>
 #include <QtPositioningQuick/QtPositioningQuick>
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativegeolocation_p.h>
+#include <QtPositioningQuick/private/qdeclarativegeolocation_p.h>
 #include <QtPositioning/qgeocoordinate.h>
 
 //  reads the data member bool QDeclarativeGeocodeModel::autoUpdate_

@@ -8,10 +8,10 @@
 //  Not written: the constructor, 'unregister' and 'maybeRegister',
 //  which Qt's library offers not.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qsignaltransition.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qsignaltransition_p.h>
+#include <QtStateMachine/private/qsignaltransition_p.h>
 #include <QtCore/qbytearray.h>
 
 //  QSignalTransitionPrivate *QSignalTransitionPrivate::get(QSignalTransition

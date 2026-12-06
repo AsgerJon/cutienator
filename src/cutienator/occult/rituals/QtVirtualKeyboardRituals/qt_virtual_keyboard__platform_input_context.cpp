@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtVirtualKeybo
 //  ard/6.12.0/QtVirtualKeyboard/private/platforminputcontext_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
 #include <QtVirtualKeyboard/QtVirtualKeyboard>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/platforminputcontext_p.h>
+#include <QtVirtualKeyboard/private/platforminputcontext_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
@@ -964,8 +964,8 @@ void ritual_set_17QtVirtualKeyboard20PlatformInputContext21m_desktopModeDisabled
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtVirtualKeyboard/qvirtualkeyboardinputcontext.h>
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/abstractinputpanel_p.h>
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/desktopinputselectioncontrol_p.h>
+#include <QtVirtualKeyboard/private/abstractinputpanel_p.h>
+#include <QtVirtualKeyboard/private/desktopinputselectioncontrol_p.h>
 #include <QtCore/qobject.h>
 
 //  reads the data member QPointer<QVirtualKeyboardInputContext>

@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLabsQmlModels/6.12.0/QtLabsQmlModels/private/qqmltreerow_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #include <QtLabsQmlModels/qtlabsqmlmodelsexports.h>
-#include <QtLabsQmlModels/6.12.0/QtLabsQmlModels/private/qqmlmodelsglobal_p.h>
+#include <QtLabsQmlModels/private/qqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_tree_model)
 #if QT_CONFIG(qml_tree_model)
-#include <QtLabsQmlModels/6.12.0/QtLabsQmlModels/private/qqmlmodelsglobal_p.h>
+#include <QtLabsQmlModels/private/qqmlmodelsglobal_p.h>
 #include <QtLabsQmlModels/QtLabsQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsQmlModels/6.12.0/QtLabsQmlModels/private/qqmltreerow_p.h>
+#include <QtLabsQmlModels/private/qqmltreerow_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #include <QtCore/qstring.h>

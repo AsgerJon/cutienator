@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderloadedtexture_p.
 //  h, Qt 6.12.0. Changes made here are lost.
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
+#include <QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderloadedtexture_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderloadedtexture_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick3DUtils/QtQuick3DUtils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
+#include <QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSSGLoadedTexture::~QSSGLoadedTexture()
@@ -93,7 +93,7 @@ QSSGLoadedTexture *ritual_ZN17QSSGLoadedTexture17loadLightmapImageERK7QStringRK2
 //  in the place of an address and a count.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qtexturefiledata_p.h>
+#include <QtGui/private/qtexturefiledata_p.h>
 #include <QtGui/qimage.h>
 
 //  QSSGLoadedTexture::QSSGLoadedTexture()

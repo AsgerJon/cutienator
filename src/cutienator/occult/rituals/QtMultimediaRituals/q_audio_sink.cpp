@@ -1,11 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/qaudiosink.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_audio_sink_start, for
+//  QAudioSink.startImpl, with the three lines bringing in QSpan, the sized
+//  numbers of C++ and std::shared_ptr for it.
 #include <QtMultimedia/qaudiosink.h>
 #include <QtCore/qstring.h>
 #include <QtMultimedia/qaudioformat.h>
 #include <QtMultimedia/qaudiodevice.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qspan.h>
+#include <cstdint>
 #include <cstring>
+#include <memory>
 
 //  A QAudioSink that Python can take functions over in. Every QAudioSink
 //  Python makes is one. Each function below asks the Python
@@ -468,4 +474,63 @@ QPlatformAudioSink *ritual_get_10QAudioSink1d(QAudioSink *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_10QAudioSink1d(QAudioSink *self, QPlatformAudioSink *value) {
   self->d = value;
+}
+
+//  QAudioSink::startImpl<T>(callback), written by hand on 2026-12-06, for
+//  QAudioSink.startImpl: Qt's template with a functor of C++ around two
+//  functions of C that Python hands over.
+//
+//  Qt writes the template in its .cpp alone and its library offers it
+//  under no name on every system, so it is reached as Qt's own code
+//  reaches it: by the public template 'start(Callback &&cb)', which makes
+//  Qt's variant of the functor and hands it to 'startABIImpl', and that
+//  to 'startImpl'. The type of sample the functor takes says which of the
+//  four alternatives of the variant it is; 'sampleFormat' is the number
+//  of the QAudioFormat::SampleFormat of the sink, and any other number
+//  than those of UInt8, Int16 and Int32 gives the functor of 'float',
+//  Qt's for Float.
+//
+//  Qt calls the functor on its audio thread each time it wants sound:
+//  'call' gets 'key', where the samples to write begin and how many they
+//  are. Qt keeps the functor until the sink stops, and Python its function
+//  as long: 'drop' is called with 'key' when the last copy of the functor
+//  goes, which is before this returns where Qt does not start. The shared
+//  pointer counts the copies, as C++ copies and moves a functor on its
+//  way in.
+namespace {
+
+template <typename Sample>
+void cuteStartAudioSink(
+    QAudioSink *self,
+    void (*call)(void *, void *, qsizetype),
+    const std::shared_ptr<void> &held) {
+  self->start([call, held](QSpan<Sample> samples) {
+    call(held.get(), samples.data(), samples.size());
+  });
+}
+
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_audio_sink_start(
+    QAudioSink *self,
+    void (*call)(void *, void *, qsizetype),
+    void (*drop)(void *),
+    void *key,
+    int sampleFormat) {
+  std::shared_ptr<void> held(key, drop);
+  switch (sampleFormat) {
+  case QAudioFormat::UInt8:
+    cuteStartAudioSink<std::uint8_t>(self, call, held);
+    break;
+  case QAudioFormat::Int16:
+    cuteStartAudioSink<std::int16_t>(self, call, held);
+    break;
+  case QAudioFormat::Int32:
+    cuteStartAudioSink<std::int32_t>(self, call, held);
+    break;
+  default:
+    cuteStartAudioSink<float>(self, call, held);
+    break;
+  }
 }

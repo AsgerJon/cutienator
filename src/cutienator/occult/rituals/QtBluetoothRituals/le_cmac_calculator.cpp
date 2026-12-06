@@ -4,11 +4,11 @@
 //  'QT_CONFIG(bluez_le)', the condition Qt builds 'lecmaccalculator.cpp'
 //  under, whose code and Linux headers it takes. Kept as it is when the
 //  generator runs again.
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if QT_CONFIG(bluez_le)
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/lecmaccalculator_p.h>
+#include <QtBluetooth/private/lecmaccalculator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/private/lecmaccalculator_p.h>

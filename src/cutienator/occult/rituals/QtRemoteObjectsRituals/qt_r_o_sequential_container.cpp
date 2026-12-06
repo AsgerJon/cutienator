@@ -4,10 +4,10 @@
 //  QIterator<QMetaSequence> and QConstIterator<QMetaSequence> on Windows,
 //  which Qt's library there does not export (see the block after the
 //  includes). Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtRemoteObjects/QtRemoteObjects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectcontainers_p.h>
+#include <QtRemoteObjects/private/qremoteobjectcontainers_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetasequence.h>
 #include <QtCore/qbytearray.h>

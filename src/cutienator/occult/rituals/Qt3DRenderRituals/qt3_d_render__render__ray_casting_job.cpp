@@ -5,10 +5,10 @@
 //  read, so it cannot be named). Left out: both pick
 //  (QAbstractRayCaster::Hits, QList) and dispatchHits (std::vector) are
 //  not written.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/raycastingjob_p.h>
+#include <Qt3DRender/private/raycastingjob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

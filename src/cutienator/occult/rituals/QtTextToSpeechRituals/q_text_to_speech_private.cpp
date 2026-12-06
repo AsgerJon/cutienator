@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTextToSpeech/6.12.0/QtTextToSpeech/private/qtexttospeech_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtTextToSpeech/qtexttospeech.h>
 #include <QtTextToSpeech/QtTextToSpeech>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtTextToSpeech/6.12.0/QtTextToSpeech/private/qtexttospeech_p.h>
+#include <QtTextToSpeech/private/qtexttospeech_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QMultiHash>
 #include <QtCore/QString>

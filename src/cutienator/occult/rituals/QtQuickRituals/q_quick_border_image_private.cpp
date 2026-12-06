@@ -2,11 +2,11 @@
 //  QtQuick/6.12.0/QtQuick/private/qquickborderimage_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickborderimage_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickborderimage_p_p.h>
+#include <QtQuick/private/qquickborderimage_p.h>
+#include <QtQuick/private/qquickborderimage_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #include <cstring>

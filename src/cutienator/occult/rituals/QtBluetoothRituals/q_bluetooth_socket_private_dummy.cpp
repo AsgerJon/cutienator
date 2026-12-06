@@ -8,12 +8,12 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
-#if __has_include(<QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothsocket_dummy_p.h>)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
+#if __has_include(<QtBluetooth/private/qbluetoothsocket_dummy_p.h>)
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothsocket_dummy_p.h>
+#include <QtBluetooth/private/qbluetoothsocket_dummy_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/qbluetoothaddress.h>
 #include <QtBluetooth/qbluetoothserviceinfo.h>
@@ -402,4 +402,4 @@ qint64 ritual_ZNK28QBluetoothSocketPrivateDummy12bytesToWriteEv(
   return self->bytesToWrite();
 }
 
-#endif  // __has_include(<QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothsocket_dummy_p.h>)
+#endif  // __has_include(<QtBluetooth/private/qbluetoothsocket_dummy_p.h>)

@@ -8,9 +8,9 @@
 //  Not written: the constructor and 'tr'.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtLabsPlatform/qtlabsplatformexports.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(systemtrayicon)
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qwidgetplatformsystemtrayicon_p.h>
+#include <QtLabsPlatform/private/qwidgetplatformsystemtrayicon_p.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qicon.h>

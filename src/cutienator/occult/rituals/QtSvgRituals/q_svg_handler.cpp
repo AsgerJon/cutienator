@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSvg/6.12.0/QtSvg/private/qsvghandler_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtSvg/6.12.0/QtSvg/private/qtsvgglobal_p.h>
+#include <QtSvg/private/qtsvgglobal_p.h>
 #include <QtSvg/QtSvg>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvghandler_p.h>
+#include <QtSvg/private/qsvghandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
@@ -275,9 +275,9 @@ void ritual_ZN11QSvgHandler12resolveNodesEv(QSvgHandler *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtSvg/6.12.0/QtSvg/private/qsvgnode_p.h>
-#include <QtSvg/6.12.0/QtSvg/private/qsvgstyle_p.h>
-#include <QtSvg/6.12.0/QtSvg/private/qsvgcsshandler_p.h>
+#include <QtSvg/private/qsvgnode_p.h>
+#include <QtSvg/private/qsvgstyle_p.h>
+#include <QtSvg/private/qsvgcsshandler_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QSvgNode *> QSvgHandler::m_toBeResolved
@@ -417,8 +417,8 @@ QtSvg::AnimatorType ritual_get_11QSvgHandler14m_animatorType(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtSvg/6.12.0/QtSvg/private/qsvgdocument_p.h>
-#include <QtSvg/6.12.0/QtSvg/private/qsvgpaintserver_p.h>
+#include <QtSvg/private/qsvgdocument_p.h>
+#include <QtSvg/private/qsvgpaintserver_p.h>
 
 //  std::unique_ptr<QSvgDocument> QSvgHandler::takeDocument()
 extern "C" Q_DECL_EXPORT

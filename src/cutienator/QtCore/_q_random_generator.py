@@ -4,7 +4,9 @@ QRandomGenerator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost, save
+#  '_findUIntRow', 'fillRange', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -35,12 +37,12 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRandomGenerator that has a ritual and that Python
-  can call so far, 15 names in all: '__eq__', '__ne__', 'generate',
+  can call so far, 16 names in all: '__eq__', '__ne__', 'generate',
   'generate64', 'generateDouble', 'bounded', '__call__', 'seed', 'discard',
-  'min', 'max', 'system', 'global_', 'securelySeeded', '_fillRange'. It can
-  be made from Python, in 4 ways; see '__init__'. The data members of Qt's
-  QRandomGenerator that Python can read are attributes, 2 in all: 'type',
-  'storage'; see the section 'NAMESPACE'.
+  'min', 'max', 'system', 'global_', 'securelySeeded', '_fillRange',
+  'fillRange'. It can be made from Python, in 4 ways; see '__init__'. The
+  data members of Qt's QRandomGenerator that Python can read are attributes,
+  2 in all: 'type', 'storage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,7 +91,7 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 41 functions Qt declares: 4 a template.
+  2 of the 41 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -103,9 +105,13 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRandomGenerator back gives a copy the ritual made
     for Python, in a new cute QRandomGenerator.
-  - Each name of Qt's QRandomGenerator that has no cute function yet,
-    'fillRange', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's templates taking their type from an argument, 'fillRange' with a
+    count and 'fillRange' for an array, are written by hand as one function,
+    on the rituals of the first for 'quint32' and 'quint64': the type is
+    the one the buffer says its numbers have, as
+    'fillRange((ctypes.c_uint64 * 4)())'. A buffer Qt's templates refuse,
+    of numbers with a sign or narrower than 32 bits, is refused with
+    'TypeError' and never reaches C++.
   """
 
   #  The classes Qt writes inside QRandomGenerator, each a class in here as
@@ -1028,13 +1034,112 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QRandomGenerator10_fillRangeEPvx', buffer[0], count,
     )
 
+  @overload(object)
+  @overload(object, int)
+  def fillRange(self, buffer: object, count: Optional[int] = None) -> None:
+    """
+    Fills a row of whole numbers with random numbers, as Qt's templates
+    'void QRandomGenerator::fillRange<UInt>(UInt *buffer, qsizetype
+    count)' and, without 'count', 'void QRandomGenerator::fillRange<UInt,
+    N>(UInt (&buffer)[N])'. Written by hand, on the rituals of the first
+    template for 'quint32' and for 'quint64': the type is the one the
+    buffer says its numbers have, as C++ takes it from the argument.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrandomgenerator.html#fillRange
+
+    Parameters
+    ----------
+
+    buffer : object
+      Memory Qt writes: a writable object with the buffer protocol holding
+      one row of whole numbers without a sign, of 32 or 64 bits each: an
+      array of ctypes, as '(ctypes.c_uint32 * 8)()', an array.array of 'I',
+      'L' or 'Q', or a memoryview cast to one of the three or to 'N', C's
+      'size_t'. Qt is handed where it begins.
+
+    count : Optional[int]
+      How many numbers Qt writes, from the first on. May be left out: it is
+      then every number of the buffer, as with Qt's template for an array.
+      With 0, Qt is not called: it would write nothing, and still read 8
+      bytes where the buffer begins, which an empty buffer does not have.
+
+    Raises
+    ------
+
+    TypeError
+      The buffer is no such row: Qt's templates refuse numbers with a sign
+      and numbers narrower than 32 bits. Or it cannot be written.
+
+    ValueError
+      'count' is below 0 or more than the buffer has room for, the memory
+      of the buffer is not one piece, or it does not begin at a multiple of
+      4 bytes, which Qt asks for.
+    """
+    view = QRandomGenerator._findUIntRow(buffer)
+    room = view.nbytes // view.itemsize
+    if count is None:
+      count = room
+    if not 0 <= count <= room:
+      infoSpec = """The buffer has room for %d numbers, and
+      'QRandomGenerator.fillRange' was asked to write %d."""
+      raise ValueError(' '.join((infoSpec % (room, count)).split()))
+    if view.itemsize == 4:
+      #  void QRandomGenerator::fillRange<quint32>(quint32 *buffer,
+      #      qsizetype count)
+      ritualName = 'ritual_ZN16QRandomGenerator9fillRangeIjLb1EEvPT_l'
+    else:
+      #  void QRandomGenerator::fillRange<quint64>(quint64 *buffer,
+      #      qsizetype count)
+      ritualName = 'ritual_ZN16QRandomGenerator9fillRangeIyLb1EEvPT_l'
+    memory = self._memoryOf(buffer, None, True)
+    if memory[0] % 4:
+      #  Qt writes numbers of 32 bits there and asks for memory that fits
+      #  them, checking it only where it is built for debugging.
+      infoSpec = """Qt's 'QRandomGenerator::fillRange' takes memory that
+      begins at a multiple of 4 bytes, and this buffer begins at the
+      address %d."""
+      raise ValueError(' '.join((infoSpec % memory[0]).split()))
+    if not count:
+      #  Asked for no number, Qt's 'QRandomGenerator::_fillRange' writes
+      #  nothing and takes nothing from the generator, and still reads the
+      #  first 8 bytes of the buffer: it is not called.
+      return
+    self.uglySide.call(ritualName, memory[0], count)
+
   @staticmethod
-  def fillRange(*__, **_) -> Never:
+  def _findUIntRow(buffer: object) -> memoryview:
+    """Gives the memory of a buffer 'fillRange' fills, having read what
+    the buffer says of its numbers: Qt's templates take whole numbers
+    without a sign of 32 bits or wider ('std::is_unsigned', and no
+    narrower than 'uint'), and C++ takes them in one row. Written by
+    hand.
+
+    Raises
+    ------
+
+    TypeError
+      The buffer is no such row, or has no buffer protocol.
     """
-    Qt's 'QRandomGenerator::fillRange': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QRandomGenerator.fillRange' has no cute function yet. Qt's "
-        "'QRandomGenerator::fillRange': a template: a pattern and no single "
-        "function.")
+    import sys
+    infoSpec = """Qt's 'QRandomGenerator::fillRange' takes one row of
+    whole numbers without a sign, of 32 or 64 bits each, as
+    '(ctypes.c_uint32 * 8)()' or an array.array of 'I', 'L' or 'Q'. It
+    was given an object of the class '%s', %s."""
+    name = type(buffer).__name__
+    try:
+      view = memoryview(buffer)
+    except TypeError:
+      given = 'which has no buffer protocol'
+      raise TypeError(' '.join((infoSpec % (name, given)).split()))
+    #  The letter Python's 'struct' has for the numbers, after the sign
+    #  for the order of bytes of this machine, which some buffers write:
+    #  'I', 'L' and 'Q' for C's 'unsigned int', 'unsigned long' and
+    #  'unsigned long long', and 'N' for its 'size_t'.
+    order = '<' if sys.byteorder == 'little' else '>'
+    letter = view.format.lstrip('@=%s' % order)
+    if view.ndim == 1 and letter in ('I', 'L', 'Q', 'N'):
+      if view.itemsize in (4, 8):
+        return view
+    given = "whose numbers have the format '%s' and the shape %s" % (
+        view.format, view.shape)
+    raise TypeError(' '.join((infoSpec % (name, given)).split()))

@@ -4,7 +4,9 @@ QSGTexture binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgtexture.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgtexture.h, Qt 6.12.0. Changes made here are lost, save
+#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize
   from ..QtGui import QRhi, QRhiResourceUpdateBatch, QRhiTexture
@@ -48,14 +50,15 @@ class QSGTexture(QObject):
   -----------
 
   Every function of Qt's QSGTexture that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 25 names in all: 'metaObject', 'tr', 'd_func',
   'comparisonKey', 'rhiTexture', 'textureSize', 'hasAlphaChannel',
   'hasMipmaps', 'normalizedTextureSubRect', 'isAtlasTexture',
   'removedFromAtlas', 'commitTextureOperations', 'setMipmapFiltering',
   'mipmapFiltering', 'setFiltering', 'filtering', 'setAnisotropyLevel',
   'anisotropyLevel', 'setHorizontalWrapMode', 'horizontalWrapMode',
   'setVerticalWrapMode', 'verticalWrapMode', 'convertToNormalizedSourceRect',
-  'resolveInterface'. It can be made from Python, in 2 ways; see '__init__'.
+  'resolveInterface', 'nativeInterface'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +75,7 @@ class QSGTexture(QObject):
   What has no ritual
   ------------------
 
-  3 of the 33 functions Qt declares: 2 not a gap; 1 a template.
+  2 of the 33 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -87,9 +90,13 @@ class QSGTexture(QObject):
   - Qt tells when it has removed the C++ QSGTexture. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSGTexture that has no cute function yet,
-    'nativeInterface', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's templates choosing a type at the call, 'nativeInterface', are
+    written by hand: the type is an argument, as
+    'nativeInterface<QNativeInterface::QSGOpenGLTexture>()' is
+    'nativeInterface(QNativeInterface.QSGOpenGLTexture)'. It gives the cute
+    object of that class standing for Qt's own native interface, a part of
+    the texture. A class that is no native interface Qt declares for a
+    QSGTexture is refused with 'TypeError', and never reaches C++.
   """
 
   #  The enums Qt writes inside QSGTexture, each a class in here as in C++,
@@ -803,16 +810,81 @@ class QSGTexture(QObject):
         ritual, self._addressOf(rhi), self._addressOf(resourceUpdates),
     )
 
-  @staticmethod
-  def nativeInterface(*__, **_) -> Never:
+  def nativeInterface(self, cls: type) -> Optional[Any]:
     """
-    Qt's 'QSGTexture::nativeInterface': a template: a pattern and no single
-    function.
+    Gives the native interface of one class that the texture has, as Qt's
+    template 'NativeInterface
+    *QSGTexture::nativeInterface<NativeInterface>() const':
+    'nativeInterface<QNativeInterface::QSGOpenGLTexture>()' is
+    'nativeInterface(QNativeInterface.QSGOpenGLTexture)'. Written by hand,
+    on the rituals of the template for each native interface Qt declares
+    for a QSGTexture, written by hand on 2026-11-25.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#nativeInterface
+
+    Parameters
+    ----------
+
+    cls : type
+      The cute class of a native interface Qt declares for a QSGTexture. In
+      'cutienator.QtQuick.QNativeInterface' these are 'QSGOpenGLTexture',
+      'QSGVulkanTexture' and 'QSGMetalTexture'.
+
+    Returns
+    -------
+
+    Optional[Any]
+      The cute object of 'cls' standing for the native interface, which
+      is Qt's own and a part of the texture: Python never removes it, and
+      it is gone when the texture is. Qt keeps one of each class in every
+      texture, whatever draws the texture, so it is there for each class
+      the Qt of the machine has; None when Qt gave back none.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no cute class of a native interface Qt declares for a
+      QSGTexture, which the C++ compiler refuses as well.
+
+    NotImplementedError
+      The Qt of this machine has no such native interface, as Metal on
+      Linux, so the target file of this machine has no ritual for it.
     """
-    raise NotImplementedError(
-        "'QSGTexture.nativeInterface' has no cute function yet. Qt's "
-        "'QSGTexture::nativeInterface': a template: a pattern and no single "
-        "function.")
+    #  The native interfaces Qt declares for a QSGTexture, each by the name
+    #  C++ has for it, with the ritual of Qt's template for it.
+    rituals = {
+        'QNativeInterface::QSGOpenGLTexture': (
+            'ritual_ZNK10QSGTexture15nativeInterfaceIN16QNativeInterface'
+            '16QSGOpenGLTextureE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QSGVulkanTexture': (
+            'ritual_ZNK10QSGTexture15nativeInterfaceIN16QNativeInterface'
+            '16QSGVulkanTextureE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QSGD3D11Texture': (
+            'ritual_ZNK10QSGTexture15nativeInterfaceIN16QNativeInterface'
+            '15QSGD3D11TextureE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QSGD3D12Texture': (
+            'ritual_ZNK10QSGTexture15nativeInterfaceIN16QNativeInterface'
+            '15QSGD3D12TextureE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+        'QNativeInterface::QSGMetalTexture': (
+            'ritual_ZNK10QSGTexture15nativeInterfaceIN16QNativeInterface'
+            '15QSGMetalTextureE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+    }
+    name = None
+    if isinstance(cls, type):
+      name = vars(cls).get('__qt_class__', None)
+    if name not in rituals:
+      infoSpec = """Qt's 'QSGTexture::nativeInterface' takes the cute class
+      of a native interface Qt declares for a QSGTexture (%s), not %r."""
+      known = ', '.join("'%s'" % key for key in rituals)
+      raise TypeError(' '.join((infoSpec % (known, cls)).split()))
+    address = self.uglySide.call(rituals[name])
+    return cls._cuteAt(address)
 
 
 #  Qt's 'QList<QSGTexture *>': the list of QSGTexture, which

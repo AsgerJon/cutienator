@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsggradientcache_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsggradientcache_p.h>
+#include <QtQuick/private/qsggradientcache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSGGradientCache::QSGGradientCache()
@@ -48,7 +48,7 @@ void ritual_ZN16QSGGradientCache14setTextureDataEP15QSGPlainTextureRK19QSGGradie
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick/6.12.0/QtQuick/private/qsgplaintexture_p.h>
+#include <QtQuick/private/qsgplaintexture_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QSGPlainTexture *>

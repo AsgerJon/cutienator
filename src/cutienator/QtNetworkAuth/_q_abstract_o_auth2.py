@@ -4,7 +4,9 @@ QAbstractOAuth2 binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetworkAuth/qabstractoauth2.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetworkAuth/qabstractoauth2.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setNetworkRequestModifier', written by hand on 2026-12-06 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..QtCore import QMap, QObject, QSet, QtPrivate
 from . import QAbstractOAuth
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QByteArray, QDateTime, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QHttpMultiPart, QNetworkAccessManager
@@ -108,9 +110,15 @@ class QAbstractOAuth2(QAbstractOAuth):
   - Qt tells when it has removed the C++ QAbstractOAuth2. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractOAuth2 that has no cute function yet,
-    'setNetworkRequestModifier', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's template taking a function, 'setNetworkRequestModifier', is
+    written by hand, in Python on 'setNetworkRequestModifierImpl' and on no
+    ritual of its own: any callable of Python is taken, as
+    'flow.setNetworkRequestModifier(flow, modify)'. Qt calls it with the
+    QNetworkRequest it is about to send, in place, and the
+    QAbstractOAuth.Stage of the request; one taking the request alone, or
+    nothing, is called so. Python holds the function exactly as long as Qt
+    keeps it, and holds no context, as C++ holds its address; what the
+    function raises is raised where Python was.
   """
 
   #  The enums Qt writes inside QAbstractOAuth2, each a class in here as in
@@ -1975,13 +1983,187 @@ class QAbstractOAuth2(QAbstractOAuth):
     from . import QAbstractOAuth2Private
     return QAbstractOAuth2Private._cuteAt(address)
 
-  @staticmethod
-  def setNetworkRequestModifier(*__, **_) -> Never:
+  @overload(QObject, object)
+  def setNetworkRequestModifier(
+      self,
+      context: QObject,
+      callback: Callable,
+  ) -> None:
     """
-    Qt's 'QAbstractOAuth2::setNetworkRequestModifier': a template: a pattern
-    and no single function.
+    Sets the function that changes each request before Qt sends it to the
+    server, as Qt's template 'void
+    QAbstractOAuth2::setNetworkRequestModifier(const
+    ContextTypeForFunctor<Functor> *context, Functor &&callback)' does.
+    Written by hand, as Qt's: 'setNetworkRequestModifierImpl' with a slot
+    object that calls the function, as Qt's
+    'QtPrivate::makeCallableObject' makes one of a functor of C++. It
+    stands on no ritual of its own: the slot object is a QSlotObjectBase
+    of Qt around one function of C, which 'ctypes' makes of a function of
+    Python, once for all of them.
+
+    Qt calls the function with the QNetworkRequest it has prepared and the
+    QAbstractOAuth.Stage the request is of:
+
+      def modify(request: QNetworkRequest,
+                 stage: QAbstractOAuth.Stage) -> None:
+        request.setRawHeader(QByteArray(b'X-Device'), QByteArray(b'cute'))
+
+      flow.setNetworkRequestModifier(flow, modify)
+
+    The request is Qt's own, in place: Qt sends it as the function leaves
+    it. It is good until the function returns. A function taking the
+    request alone, or nothing, is called so.
+
+    Python holds the function exactly as long as Qt keeps it: until
+    'clearNetworkRequestModifier', until another function is set, or
+    until Qt removes the QAbstractOAuth2; Qt calls it while the context
+    lives. What it raises is raised where Python was, by
+    'Rituals.keepException'; while an exception is kept, it is not
+    called.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#setNetworkRequestModifier
+
+    Parameters
+    ----------
+
+    context : QObject
+      The object the function goes with: Qt calls the function while it
+      lives. Where it lives in another thread than the QAbstractOAuth2,
+      Qt takes no function, with a warning, and the one set before
+      stays; the function is then not held.
+
+    callback : Callable
+      Any callable of Python. A function of the class of the context,
+      read through the class as C++ writes '&Receiver::slot', or read
+      through the context, is called on the context. The context is not
+      held: as C++ holds the address of the receiver, Python holds the
+      address of the context and finds its cute object at each call.
+
+    Raises
+    ------
+
+    TypeException
+      'callback' cannot be called.
+
+    TypeError
+      What the C++ compiler refuses: a function that cannot be called
+      with the request and the stage, or with the first of them. Nothing
+      reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.setNetworkRequestModifier' has no cute function "
-        "yet. Qt's 'QAbstractOAuth2::setNetworkRequestModifier': a "
-        "template: a pattern and no single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    from ..cute import Signal
+    if not callable(callback):
+      raise TypeException('callback', callback, Callable)
+    name = getattr(callback, '__name__', None)
+    member = None
+    if isinstance(name, str):
+      inClass = getattr(type(context), name, None)
+      if inClass is not None and (
+          inClass is callback
+          or getattr(callback, '__self__', None) is context):
+        #  A method of the context: read through it here, for what it
+        #  takes, and at each call through the cute object of the
+        #  address, so that Python holds no context, as C++ holds no
+        #  receiver.
+        member = name
+        callback = getattr(context, name)
+    count = Signal._countTaken(callback, 2)
+    try:
+      signature = inspect.signature(callback)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is handed the
+      #  request and the stage.
+      signature = None
+    if signature is not None and Signal._findDispatcher(callback) is None:
+      try:
+        signature.bind(*('request', 'stage')[:count])
+      except TypeError as typeError:
+        infoSpec = """Qt's 'setNetworkRequestModifier' takes a function
+        it can call with the QNetworkRequest and the QAbstractOAuth.Stage,
+        or with the first of them, and %r cannot be called so: %s."""
+        info = infoSpec % (callback, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    here = self.thread().uglySide.getAddress()
+    if context.thread().uglySide.getAddress() != here:
+      #  Qt takes no function with a context of another thread, and says
+      #  so in a warning. It would never let go of a slot object handed
+      #  over with it, so none is made.
+      self.setNetworkRequestModifierImpl(context, None)
+      return
+    kept = callback if member is None else None
+    if member is not None:
+      contextClass = type(context)
+      contextAddress = context.uglySide.getAddress()
+    del callback
+
+    def call(args: int) -> None:
+      """Hands the function what Qt hands the slot object: 'args' is
+      where the addresses of the request and of the stage stand, after
+      the place of a return value."""
+      size = ctypes.sizeof(ctypes.c_void_p)
+      request = ctypes.c_void_p.from_address(args + size).value
+      stage = ctypes.c_void_p.from_address(args + 2 * size).value
+      handed = (
+          #  Qt's own, which the function changes in place.
+          CuteMixin._cuteOfHanded(
+              'address', 'QtNetwork:QNetworkRequest', request),
+          QAbstractOAuth.Stage(ctypes.c_int.from_address(stage).value),
+      )
+      function = kept
+      if function is None:
+        function = getattr(contextClass._cuteAt(contextAddress), member)
+      function(*handed[:count])
+
+    state = globals().get('__request_modifiers__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  what each slot object calls, by the address of the slot object,
+      #  and the one function of C all of them have.
+      held = dict()
+
+      def run(which: int, this: int, receiver: int, args: int,
+              ret: int) -> None:
+        """Qt's 'ImplFn' of every slot object made here: called with 0
+        to remove the slot object at 'this', with 1 to call it, and with
+        2 to compare it."""
+        try:
+          if which == 1:
+            if not Rituals.hasKeptException():
+              held[this](args)
+          elif which == 0:
+            held.pop(this, None)
+            Rituals.callFrom(
+                'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBaseD1Ev', this)
+          elif which == 2 and ret:
+            #  Qt compares slot objects to end a connection by a function
+            #  of C++, which none of these is.
+            ctypes.c_bool.from_address(ret).value = False
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      implShape = ctypes.CFUNCTYPE(
+          None, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p,
+          ctypes.c_void_p, ctypes.c_void_p)
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault(
+          '__request_modifiers__', (held, implShape(run)))
+    held, run = state
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QtPrivate15QSlotObjectBaseC1EPFviPS0_P7QObjectPPvPbE',
+        ctypes.cast(run, ctypes.c_void_p).value)
+    held[address] = call
+    slot = QtPrivate.QSlotObjectBase._cuteAt(address)
+    try:
+      self.setNetworkRequestModifierImpl(context, slot)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      slot.destroyIfLastRef()
+      raise

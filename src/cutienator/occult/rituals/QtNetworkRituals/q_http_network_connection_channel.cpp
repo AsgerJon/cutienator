@@ -8,13 +8,13 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkconnectionchannel_p.h>
+#include <QtNetwork/private/qhttpnetworkconnectionchannel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qsslerror.h>
 #include <QtNetwork/qsslconfiguration.h>
@@ -2339,7 +2339,7 @@ bool ritual_ZNK29QHttpNetworkConnectionChannel15isSocketReadingEv(
 
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkrequest_p.h>
+#include <QtNetwork/private/qhttpnetworkrequest_p.h>
 #include <QtCore/qbytearray.h>
 
 //  reads the data member QIODevice * QHttpNetworkConnectionChannel::socket

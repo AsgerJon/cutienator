@@ -2,10 +2,10 @@
 //  QtQml/6.12.0/QtQml/private/qv4mm_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 10. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4mm_p.h>
+#include <QtQml/private/qv4mm_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <vector>
 #include <QtCore/QObject>
@@ -209,11 +209,11 @@ void ritual_drop_QV4_MemoryManager__std_vector_QObject(
   delete self;
 }
 
-#include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4arrayobject_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4string_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4internalclass_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4scopedvalue_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4arrayobject_p.h>
+#include <QtQml/private/qv4string_p.h>
+#include <QtQml/private/qv4internalclass_p.h>
+#include <QtQml/private/qv4scopedvalue_p.h>
 
 //  QV4::Object::Data *QV4::MemoryManager::allocManaged<QV4::Object>(
 //      std::size_t size, Heap::InternalClass *ic)
@@ -300,8 +300,8 @@ QV4::Heap::String *ritual_ZN3QV413MemoryManager19allocWithStringDataINS_6StringE
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4vtable_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4vtable_p.h>
+#include <QtQml/private/qv4value_p.h>
 #include <QtCore/qlist.h>
 
 //  Heap::Object *QV4::MemoryManager::allocObjectWithMemberData(const

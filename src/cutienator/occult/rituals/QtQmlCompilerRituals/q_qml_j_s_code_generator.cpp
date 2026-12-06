@@ -2,16 +2,16 @@
 //  QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscodegenerator_p.h, Qt
 //  6.12.0. Edited by hand on 2026-11-25: added by hand, instances of
 //  templates of the class: 3. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlCompiler/QtQmlCompiler>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscodegenerator_p.h>
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscompiler_p.h>
+#include <QtQmlCompiler/private/qqmljscodegenerator_p.h>
+#include <QtQmlCompiler/private/qqmljscompiler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsregistercontent_p.h>
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsmetatypes_p.h>
+#include <QtQmlCompiler/private/qqmljsregistercontent_p.h>
+#include <QtQmlCompiler/private/qqmljsmetatypes_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <cstring>

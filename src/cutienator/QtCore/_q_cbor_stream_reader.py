@@ -4,7 +4,9 @@ QCborStreamReader binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcborstreamreader.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcborstreamreader.h, Qt 6.12.0. Changes made here are lost, save
+#  '_toFloatingPoint', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -20,7 +22,7 @@ from ..occult import Rituals
 from . import QCborSimpleType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from . import QByteArray, QCborError, QIODevice, qfloat16
 else:
@@ -78,7 +80,9 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   14 of the 81 functions Qt declares: 7 the compiler refuses its ritual as it
   would be written here; 3 not a gap; 2 forbidden; 1 a template; 1 Qt's
   library has no name for it, and its code in Qt's source does not compile
-  apart from its file.
+  apart from its file. The template, '_toFloatingPoint', can be called: it
+  is written in Python, on 'toFloat16', 'toFloat', 'toDouble' and
+  'value64'.
 
   What to expect
   --------------
@@ -93,9 +97,17 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QCborStreamReader.
   - Each name of Qt's QCborStreamReader that has no cute function yet,
     '_readByteArray_helper', '_readString_helper', '_readUtf8String_helper',
-    '_toFloatingPoint', 'preparse', 'readByteArray', 'readString',
-    'readStringChunk', 'readUtf8String', 'toNegativeInteger', 'toTag', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'preparse', 'readByteArray', 'readString', 'readStringChunk',
+    'readUtf8String', 'toNegativeInteger', 'toTag', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
+  - Qt's template choosing a type at the call, '_toFloatingPoint', the
+    inner step of 'toFloat16', 'toFloat' and 'toDouble', is written by
+    hand: the type is an argument, as '_toFloatingPoint<double>()' is
+    '_toFloatingPoint(float)'. C++'s 'float', which Python has no class
+    of, is named as Qt writes it, '_toFloatingPoint('float')', and Qt's
+    'qfloat16' by its cute class. As C++ takes a type of whole numbers
+    too, int and cutienator's sized numbers give the lowest bits of
+    'value64'. Any other type is refused with 'TypeError'.
   """
 
   #  The enums Qt writes inside QCborStreamReader, each a class in here as in
@@ -1222,16 +1234,87 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         "its ritual as it would be written here: no template named "
         "'StringResult'.")
 
-  @staticmethod
-  def _toFloatingPoint(*__, **_) -> Never:
+  def _toFloatingPoint(self, cls: Any) -> Any:
     """
-    Qt's 'QCborStreamReader::_toFloatingPoint': a template: a pattern and no
-    single function.
+    Gives the bits Qt holds of the element the reader is at as a number
+    of one type, as Qt's template 'FP
+    QCborStreamReader::_toFloatingPoint<FP>() const' does: the inner step
+    of Qt's 'toFloat16', 'toFloat' and 'toDouble'. C++ writes the type in
+    angle brackets, so it is the argument: '_toFloatingPoint<double>()'
+    is '_toFloatingPoint(float)'. Written by hand, in Python: for the
+    three floating-point types on the cute functions of the three, each
+    of which is the template for its type after a check that the element
+    is of that type, which Qt makes only where it is built for debugging
+    ('Q_ASSERT') and a target file never holds. So, as the template, this
+    asks nothing of the element: for one of another type the number is
+    whatever its bits say, as in C++. The template takes any type of 1,
+    2, 4 or 8 bytes, and copies that many of the lowest bytes of
+    'value64' into it; so a type of whole numbers is taken too, read
+    from 'value64' as C++ reads those bits.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#_toFloatingPoint
+
+    Parameters
+    ----------
+
+    cls : Any
+      The type of the number: float for C++'s 'double'; the cute class
+      qfloat16 for Qt's 'qfloat16'; for C++'s 'float', which Python has
+      no class of, the name Qt writes it by, 'float', as 'QList['float']'
+      names it; int for C++'s 'int'; or one of cutienator's sized
+      numbers, as 'quint8' or 'qint64'.
+
+    Returns
+    -------
+
+    Any
+      A float for 'double' and for 'float', whose every number a float
+      of Python holds as it is; for qfloat16 a new cute qfloat16 around
+      the copy Qt gave back, which Python owns; an int for 'int', and a
+      number of the sized class for one of those.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is none of these. bool is refused: C++ gives no defined
+      'bool' of a byte that is neither 0 nor 1. A class of Qt of such a
+      size, as QPoint, is refused too: Python has no way to make one of
+      bits.
     """
-    raise NotImplementedError(
-        "'QCborStreamReader._toFloatingPoint' has no cute function yet. "
-        "Qt's 'QCborStreamReader::_toFloatingPoint': a template: a pattern "
-        "and no single function.")
+    from ..cute import CuteNumber
+    from . import qfloat16
+    if cls is float:
+      #  double QCborStreamReader::_toFloatingPoint<double>() const, by
+      #      double QCborStreamReader::toDouble() const
+      return self.toDouble()
+    if isinstance(cls, str) and cls == 'float':
+      #  float QCborStreamReader::_toFloatingPoint<float>() const, by float
+      #      QCborStreamReader::toFloat() const
+      return self.toFloat()
+    if cls is qfloat16:
+      #  qfloat16 QCborStreamReader::_toFloatingPoint<qfloat16>() const, by
+      #      qfloat16 QCborStreamReader::toFloat16() const
+      return self.toFloat16()
+    sized = isinstance(cls, type) and issubclass(cls, CuteNumber)
+    if cls is int or (sized and cls.__qt_type__ is not None):
+      #  FP QCborStreamReader::_toFloatingPoint<FP>() const for a type of
+      #  whole numbers: the lowest bits of 'quint64 value64', as many as
+      #  the type has, read as C++ reads them, with a sign or without.
+      least = -2 ** 31 if cls is int else cls.__least__
+      most = 2 ** 31 - 1 if cls is int else cls.__most__
+      bits = (most - least).bit_length()
+      number = int(self.value64) & ((1 << bits) - 1)
+      if least < 0 and number >> (bits - 1):
+        number -= 1 << bits
+      return number if cls is int else cls(number)
+    shown = cls.__name__ if isinstance(cls, type) else repr(cls)
+    infoSpec = """Qt's 'QCborStreamReader::_toFloatingPoint' gives a
+    number of C++: float for a 'double', the name 'float' for a 'float',
+    qfloat16, int for an 'int' or one of cutienator's sized numbers, not
+    %s."""
+    raise TypeError(' '.join((infoSpec % shown).split()))
 
   @staticmethod
   def preparse(*__, **_) -> Never:

@@ -14,13 +14,13 @@
 //  writing 'httpRequest' calls and Qt's library offers under no name, is
 //  taken from Qt's source, before that ritual.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qnetworkreplyhttpimpl_p.h>
+#include <QtNetwork/private/qnetworkreplyhttpimpl_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtNetwork/qnetworkrequest.h>
@@ -1270,7 +1270,7 @@ bool ritual_take_QNetworkReplyHttpImplPrivate(
 
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkrequest_p.h>
+#include <QtNetwork/private/qhttpnetworkrequest_p.h>
 #include <QtNetwork/qnetworkproxy.h>
 
 //  reads the data member QNetworkAccessManager *

@@ -555,7 +555,7 @@ void ritual_list_drop_QRemoteObjectReplica_ptr(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtRemoteObjects/QtRemoteObjects>
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectreplica_p.h>
+#include <QtRemoteObjects/private/qremoteobjectreplica_p.h>
 
 //  reads the data member QSharedPointer<QReplicaImplementationInterface>
 //      QRemoteObjectReplica::d_impl

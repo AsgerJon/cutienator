@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_request_permission, for
+//  QCoreApplication.requestPermission.
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qdeadlinetimer.h>
@@ -7,6 +9,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <memory>
 
 //  Only a class built on QCoreApplication may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -937,3 +940,31 @@ bool ritual_own_ZN16QCoreApplication13compressEventEP6QEventP7QObjectP14QPostEve
 }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #endif  // !defined(QT_NO_QOBJECT)
+
+#if QT_CONFIG(permissions) || defined(Q_QDOC)
+//  QCoreApplication::requestPermission<Functor>(const QPermission
+//  &permission, const QObject *context, Functor &&functor), written by hand
+//  on 2026-12-06, for QCoreApplication.requestPermission: Qt's template
+//  with a functor of C++ around two functions of C that Python hands over.
+//  Once the request is answered Qt calls the functor with the permission,
+//  in the thread of the context: 'call' gets 'key' and the address of that
+//  QPermission, which is Qt's own and good for the call alone. 'context'
+//  may be no object, as in Qt's form without one. Qt keeps the functor in
+//  a slot object until then, and Python its function as long: 'drop' is
+//  called with 'key' when the last copy of the functor goes, answered or
+//  not. The shared pointer counts the copies, as C++ copies and moves a
+//  functor on its way in.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_request_permission(
+    QCoreApplication *self,
+    const QPermission *permission,
+    const QObject *context,
+    void (*call)(void *, const QPermission *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->requestPermission(
+      *permission, context,
+      [call, held](const QPermission &given) { call(held.get(), &given); });
+}
+#endif  // QT_CONFIG(permissions) || defined(Q_QDOC)

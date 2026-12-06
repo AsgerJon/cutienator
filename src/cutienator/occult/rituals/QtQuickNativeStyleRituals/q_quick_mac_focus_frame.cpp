@@ -7,10 +7,10 @@
 //  is gone. Qt builds the class for macOS only.
 //  Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
 #include <QtQuickNativeStyle/qtquicknativestyleexports.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickmacfocusframe_p.h>
+#include <QtQuickNativeStyle/private/qquickmacfocusframe_p.h>
 #include <QtCore/qstring.h>
 
 //  const QMetaObject *QQuickMacFocusFrame::metaObject() const

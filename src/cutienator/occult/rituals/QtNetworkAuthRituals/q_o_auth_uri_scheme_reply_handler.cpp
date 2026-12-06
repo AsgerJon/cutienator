@@ -7,7 +7,7 @@
 //  stands under it. The feature is private to the part, its line is in
 //  the private config header, which comes first.
 #include <QtNetworkAuth/qoauthglobal.h>
-#include <QtNetworkAuth/6.12.0/QtNetworkAuth/private/qtnetworkauth-config_p.h>
+#include <QtNetworkAuth/private/qtnetworkauth-config_p.h>
 #if QT_CONFIG(urischeme_replyhandler)
 #include <QtNetworkAuth/qoauthurischemereplyhandler.h>
 #include <QtCore/qstring.h>

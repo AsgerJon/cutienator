@@ -3,13 +3,13 @@
 //  hand on 2026-11-25: added by hand, rituals for functions the generator
 //  leaves out: 2. Kept as it is when the generator runs again.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(ssl)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/qsslsocket.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qsslsocket_p.h>
+#include <QtNetwork/private/qsslsocket_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qsslcipher.h>
 #include <QtNetwork/qsslellipticcurve.h>

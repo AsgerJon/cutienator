@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQmlDesignSup
 //  port/6.12.0/QtQmlDesignSupport/private/qmultiobjectregistryref_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlDesignSupport/QtQmlDesignSupport>
 #include <QtQmlDesignSupport/qmultiobjectregistryref.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qmultiobjectregistryref_p.h>
+#include <QtQmlDesignSupport/private/qmultiobjectregistryref_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QMultiObjectRegistryRef *QMultiObjectRegistryRefPrivate::q_func()

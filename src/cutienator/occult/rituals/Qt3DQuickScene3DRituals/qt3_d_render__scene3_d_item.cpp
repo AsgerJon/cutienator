@@ -3,10 +3,10 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <Qt3DQuickScene3D/Qt3DQuickScene3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuickScene3D/6.12.0/Qt3DQuickScene3D/private/scene3ditem_p.h>
+#include <Qt3DQuickScene3D/private/scene3ditem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>

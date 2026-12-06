@@ -10,7 +10,7 @@
 #include <QtCore/qobject.h>
 #include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qvariant.h>
-#include <QtQuick3DHelpersImpl/6.12.0/QtQuick3DHelpersImpl/private/qquick3drenderstatspassesmodel_p.h>
+#include <QtQuick3DHelpersImpl/private/qquick3drenderstatspassesmodel_p.h>
 
 //  const QMetaObject *QQuick3DRenderStatsPassesModel::metaObject() const
 extern "C" Q_DECL_EXPORT

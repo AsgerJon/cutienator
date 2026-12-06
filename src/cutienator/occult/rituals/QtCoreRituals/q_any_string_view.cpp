@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qanystringview.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 5. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-06:
+//  ritual_cute_any_string_view_arg, for QAnyStringView.arg.
 #include <QtCore/qanystringview.h>
 #include <QtCore/qchar.h>
 #include <QtCore/qbytearray.h>
@@ -10,6 +11,7 @@
 #include <QtCore/qstringview.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qutf8stringview.h>
+#include <QtCore/qvarlengtharray.h>
 
 //  QChar QAnyStringView::toQChar(char ch)
 extern "C" Q_DECL_EXPORT
@@ -480,4 +482,32 @@ size_t ritual_get_14QAnyStringView6m_size(QAnyStringView *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_14QAnyStringView6m_size(QAnyStringView *self, size_t value) {
   self->m_size = value;
+}
+
+//  QString QAnyStringView::arg<Args...>(Args &&...args) const, written by
+//  hand on 2026-12-06, for QAnyStringView.arg, and for the 'arg' of
+//  QStringView and of QLatin1String, which make a QAnyStringView of
+//  themselves first, as Qt's templates of them do. C++ writes the arguments
+//  out where the call is compiled, so no function of Qt's library takes a
+//  number of them known only as the program runs, but the one the template
+//  hands them all to: 'QtPrivate::argToQString'. Python hands the addresses
+//  of the views it made of the arguments, as an array, and their count.
+//  Each view goes through Qt's 'QtPrivate::qStringLikeToArg', as the
+//  template sends it, and the addresses of what that gave are handed on,
+//  ended by one of nothing, as Qt's own array of them ends.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_any_string_view_arg(
+    const QAnyStringView *self,
+    const QAnyStringView *const *args,
+    qsizetype count) {
+  QVarLengthArray<QtPrivate::QAnyStringArg, 8> held;
+  for (qsizetype i = 0; i < count; ++i)
+    held.append(QtPrivate::qStringLikeToArg(*args[i]));
+  //  Filled after 'held', which may move what it holds while it grows.
+  QVarLengthArray<const QtPrivate::ArgBase *, 9> bases;
+  for (qsizetype i = 0; i < count; ++i)
+    bases.append(&held[i]);
+  bases.append(nullptr);
+  return new QString(
+      QtPrivate::argToQString(*self, size_t(count), bases.data()));
 }

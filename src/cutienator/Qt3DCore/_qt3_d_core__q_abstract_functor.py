@@ -4,7 +4,9 @@ Qt3DCore::QAbstractFunctor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qabstractfunctor.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qabstractfunctor.h, Qt 6.12.0. Changes made here are lost, save
+#  'functor_cast', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +17,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any
 
 
 class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
@@ -52,9 +54,13 @@ class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAbstractFunctor.
-  - Each name of Qt's Qt3DCore::QAbstractFunctor that has no cute function
-    yet, 'functor_cast', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's template choosing a type at the call, 'functor_cast', is written by
+    hand, in Python: the type is an argument after the functor, as
+    'functor_cast<MyFunctor>(other)' is 'functor_cast(other, MyFunctor)'. It
+    gives the functor where the functor is of the class and 'id' gives the
+    number of the class for it, else None. A class of a program gives one
+    number of its own from 'id', as Python's 'id(MyFunctor)', where C++
+    writes 'QT3D_FUNCTOR(MyFunctor)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,13 +166,70 @@ class QAbstractFunctor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def functor_cast(*__, **_) -> Never:
+  @overload(object, type)
+  def functor_cast(self, other: QAbstractFunctor, cls: type) -> Any:
     """
-    Qt's 'Qt3DCore::QAbstractFunctor::functor_cast': a template: a pattern
-    and no single function.
+    Gives a functor back where it is one of a class, and None where it is
+    not, as Qt's template 'const T
+    *Qt3DCore::QAbstractFunctor::functor_cast<T>(const QAbstractFunctor
+    *other) const': 'functor_cast<MyFunctor>(other)' is
+    'functor_cast(other, MyFunctor)'. Written by hand, in Python, as
+    Qt's.
+
+    Qt compares the number 'other->id()' gives with the number of the
+    class, which the 'id' of that class gives: C++ writes that 'id' with
+    'QT3D_FUNCTOR(MyFunctor)'. So does Python: the functor is of the class
+    where it is an object of it and its 'id' gives what the 'id' the
+    class itself has gives for it. A class built on 'cls' that writes an
+    'id' of its own is another class of functor, as in C++; one that
+    writes none is of the class 'cls' still. A class whose 'id' is still
+    to be written, as QAbstractFunctor itself, has no number, and no
+    functor is of it alone. A class of a program gives one number of its
+    own from 'id', as Python's 'id(MyFunctor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractfunctor.html#functor_cast
+
+    Parameters
+    ----------
+
+    other : QAbstractFunctor
+      The functor asked about. Qt takes no None here: C++ would read the
+      'id' of no object.
+
+    cls : type
+      The class asked for: QAbstractFunctor or a class built on it, of Qt
+      or of a program.
+
+    Returns
+    -------
+
+    Any
+      'other' itself, which Python has as its class already, or None.
+
+    Raises
+    ------
+
+    TypeError
+      'other' is no QAbstractFunctor, or 'cls' is no class built on
+      QAbstractFunctor, which the C++ compiler refuses to cast to.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractFunctor.functor_cast' has no cute function yet. "
-        "Qt's 'Qt3DCore::QAbstractFunctor::functor_cast': a template: a "
-        "pattern and no single function.")
+    from worktoy.waitaminute import TypeException
+    if not isinstance(other, QAbstractFunctor):
+      raise TypeException('other', other, QAbstractFunctor)
+    if not issubclass(cls, QAbstractFunctor):
+      infoSpec = """Qt's 'Qt3DCore::QAbstractFunctor::functor_cast' casts
+      to QAbstractFunctor or a class built on it, not to '%s'."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    if not isinstance(other, cls):
+      return None
+    #  'other->id() == functorTypeId<T>()': the number of the class is
+    #  what its own 'id' gives, here for 'other', which is of the class.
+    number = cls.id(other)
+    if number is None:
+      #  The 'id' of the class is still to be written: it gives no
+      #  number, and no functor is of that class alone.
+      return None
+    if other.id() == number:
+      return other
+    return None

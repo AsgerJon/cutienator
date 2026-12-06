@@ -16,10 +16,10 @@
 //  Also added by hand on 2026-11-25, instances of templates of the class:
 //  15.
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_delegate_model)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmldmlistaccessordata_p.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmladaptormodel_p.h>
+#include <QtQmlModels/private/qqmldmlistaccessordata_p.h>
+#include <QtQmlModels/private/qqmladaptormodel_p.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

@@ -2,12 +2,12 @@
 //  Qt3DInput/6.12.0/Qt3DInput/private/qgamepadinput_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <Qt3DInput/qt3dinput_global.h>
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
+#include <Qt3DInput/private/qt3dinput_global_p.h>
 #if 0
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
+#include <Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qgamepadinput_p.h>
+#include <Qt3DInput/private/qgamepadinput_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 

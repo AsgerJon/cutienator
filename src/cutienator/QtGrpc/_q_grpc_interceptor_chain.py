@@ -4,7 +4,10 @@ QGrpcInterceptorChain binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpcinterceptorchain.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qgrpcinterceptorchain.h, Qt 6.12.0. Changes made here are lost,
+#  save 'add', 'addHelper', '_getLetGoCall', '_letGoForQt', 'set',
+#  'setHelper', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -37,11 +40,12 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorChain that has a ritual and that
-  Python can call so far, 8 names in all: 'swap', 'clear', 'size', 'isEmpty',
-  'empty', 'hasHandlerFor', 'warnNullInterceptor', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGrpcInterceptorChain that Python can read are attributes, 1 in all:
-  'd_ptr'; see the section 'NAMESPACE'.
+  Python can call so far, 12 names in all: 'swap', 'clear', 'size',
+  'isEmpty', 'empty', 'hasHandlerFor', 'warnNullInterceptor', 'd_func',
+  'add', 'addHelper', 'set', 'setHelper'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QGrpcInterceptorChain that
+  Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +67,10 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 29 functions Qt declares: 7 forbidden; 6 a template; 2 takes or
-  gives a number that is not equally wide on every system.
+  9 of the 29 functions Qt declares: 7 forbidden; 2 takes or gives a number
+  that is not equally wide on every system. Its 6 templates, 'add' and 'set'
+  twice each, 'addHelper' and 'setHelper', are written by hand on one ritual
+  written by hand.
 
   What to expect
   --------------
@@ -78,9 +84,17 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGrpcInterceptorChain.
   - Each name of Qt's QGrpcInterceptorChain that has no cute function yet,
-    'add', 'addHelper', 'addImpl', 'capabilities', 'capabilitiesAt', 'set',
-    'setHelper', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'addImpl', 'capabilities', 'capabilitiesAt', holds a function that raises
+    'NotImplementedError', and its docstring says why.
+  - Qt's templates taking their types from the arguments, 'add' and 'set'
+    with their inner steps 'addHelper' and 'setHelper', are written by hand:
+    an interceptor is an object of a class of the program built on one or
+    several of Qt's interceptor classes, as 'chain.add(interceptor)' and
+    'chain.set(first, second)'. Qt's form for an address and its form for a
+    'std::unique_ptr' are one: the chain keeps the interceptor for as long
+    as Qt may call it, and lets go of it when Qt does. What an interceptor
+    raises is raised where Python was. An object of another class is refused
+    with 'TypeError' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,27 +334,161 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     from . import QGrpcInterceptorChainPrivate
     return QGrpcInterceptorChainPrivate._cuteAt(address)
 
-  @staticmethod
-  def add(*__, **_) -> Never:
+  def add(self, interceptor: object) -> bool:
     """
-    Qt's 'QGrpcInterceptorChain::add': a template: a pattern and no single
-    function.
+    Adds an interceptor at the end of the chain, as Qt's templates 'bool
+    QGrpcInterceptorChain::add<T>(T *interceptor)' and 'bool
+    QGrpcInterceptorChain::add<T>(std::unique_ptr<T> &&interceptor)'.
+    Written by hand: the type is that of the object given, as C++ takes it
+    from the argument, and both of Qt's forms are this one. The chain, and
+    the channel that takes it, keep the interceptor of Python for as long
+    as Qt may call it, and let go of it when Qt lets go: the program need
+    not keep it, and nothing removes it under the program. A chain Python
+    made is never removed, as the class says, so it lets go at 'clear' and
+    at 'set' alone. This is Qt's 'addHelper', as in C++.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcinterceptorchain.html#add
+
+    Parameters
+    ----------
+
+    interceptor : object
+      An object of a class of the program built on one or several of Qt's
+      interceptor classes, as QGrpcStartInterceptor and
+      QGrpcFinishedInterceptor. Qt calls the functions that class wrote,
+      as 'onStart'; what one raises is raised where Python was. None is
+      taken as C++ takes no object: Qt warns and adds nothing.
+
+    Returns
+    -------
+
+    bool
+      True when the interceptor was added, False for None.
+
+    Raises
+    ------
+
+    TypeError
+      'interceptor' is of a class built on none of Qt's interceptor
+      classes, which Qt's template refuses while C++ compiles.
+
+    NotImplementedError
+      Its class is built on an interceptor class whose function cannot be
+      handed to Python yet; see
+      'QtGrpcPrivate.InterceptorCapabilityBinding.extractFrom'.
     """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.add' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::add': a template: a pattern and no single "
-        "function.")
+    return self.addHelper(interceptor)
+
+  def addHelper(self, interceptor: object) -> bool:
+    """
+    Adds an interceptor at the end of the chain, as Qt's template 'bool
+    QGrpcInterceptorChain::addHelper<T>(T &&interceptor)', the inner step
+    of 'add' and of 'setHelper'. Written by hand, as Qt's own lines: for
+    None, 'warnNullInterceptor' and False; else the bindings that
+    'QtGrpcPrivate.InterceptorCapabilityBinding.extractFrom' gives for the
+    interceptor, handed to Qt's 'addImpl' by a ritual written by hand,
+    with the address of the C++ object standing for the interceptor.
+
+    Qt takes, as the deleter of the interceptor, a function of Python
+    that removes nothing: Qt calls it when the chain, or the channel that
+    took the chain, lets go of the interceptor, and Python then lets go of
+    the interceptor it kept for Qt until then; see '_letGoForQt'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcinterceptorchain.html
+
+    Parameters
+    ----------
+
+    interceptor : object
+      The interceptor, as 'add' takes it.
+
+    Returns
+    -------
+
+    bool
+      True when Qt added the interceptor, False for None.
+
+    Raises
+    ------
+
+    TypeError
+      'interceptor' is of a class built on none of Qt's interceptor
+      classes.
+
+    NotImplementedError
+      Its class is built on an interceptor class whose function cannot be
+      handed to Python yet.
+    """
+    import ctypes
+    from . import QtGrpcPrivate
+    binding = QtGrpcPrivate.InterceptorCapabilityBinding
+    if interceptor is None:
+      self.warnNullInterceptor()
+      return False
+    bindings = binding.extractFrom(interceptor)
+    address = binding._findCppInterceptor(interceptor)
+    letGo = QGrpcInterceptorChain._getLetGoCall()
+    kept = vars(QGrpcInterceptorChain)['__kept_interceptors__']
+    #  Kept before Qt has it, and counted once for each time a chain
+    #  takes it, as Qt calls the deleter once for each.
+    held = kept.setdefault(address, [interceptor, 0])
+    held[1] += 1
+    #  The ritual takes the addresses of the bindings, as an array, and
+    #  their count. 'bindings' holds them until it has run.
+    row = (ctypes.c_void_p * len(bindings))(
+        *(self._valueOf(one) for one in bindings))
+    try:
+      #  bool QGrpcInterceptorChain::addImpl(void *interceptor, DeleterFn
+      #      deleter, QSpan<const
+      #      QtGrpcPrivate::InterceptorCapabilityBinding> bindings)
+      added = self.uglySide.call(
+          'ritual_cute_chain_add', address,
+          ctypes.cast(letGo, ctypes.c_void_p).value,
+          ctypes.addressof(row), len(bindings))
+    except BaseException:
+      QGrpcInterceptorChain._letGoForQt(address)
+      raise
+    if not added:
+      #  Qt did not take it, and so will never call the deleter for it.
+      QGrpcInterceptorChain._letGoForQt(address)
+    return added
 
   @staticmethod
-  def addHelper(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcInterceptorChain::addHelper': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.addHelper' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::addHelper': a template: a pattern and no "
-        "single function.")
+  def _getLetGoCall() -> object:
+    """Gives the function of C that Qt is handed as the deleter of every
+    interceptor of Python; see '_letGoForQt'. Made once and held on the
+    class, with the table of the interceptors kept for Qt, as C++ keeps
+    only its address. Written by hand, for 'addHelper'."""
+    import ctypes
+    cls = QGrpcInterceptorChain
+    held = vars(cls).get('__let_go_call__', None)
+    if held is None:
+      held = ctypes.CFUNCTYPE(None, ctypes.c_void_p)(cls._letGoForQt)
+      type.__setattr__(cls, '__let_go_call__', held)
+      #  Each interceptor a chain of Qt holds, by the address of its C++
+      #  object, with the number of times chains hold it.
+      type.__setattr__(cls, '__kept_interceptors__', dict())
+    return held
+
+  @staticmethod
+  def _letGoForQt(address: int) -> None:
+    """Lets go of an interceptor of Python once, for one time a chain held
+    it. Qt calls this, as the deleter it was handed, with the address of
+    the C++ object standing for the interceptor, when a chain or the
+    channel that took it lets go of the interceptor: at 'clear', at 'set',
+    and when it is removed itself. Held by no chain any more, the
+    interceptor is the program's alone again, and goes when the program
+    lets go of it. Written by hand, for 'addHelper'."""
+    try:
+      kept = vars(QGrpcInterceptorChain).get('__kept_interceptors__', None)
+      held = (kept or dict()).get(address, None)
+      if held is None:
+        return
+      held[1] -= 1
+      if held[1] < 1:
+        del kept[address]
+    except BaseException as exception:
+      Rituals.keepException(exception)
 
   @staticmethod
   def addImpl(*__, **_) -> Never:
@@ -385,24 +533,104 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
         "takes or gives a number that is not equally wide on every system: "
         "QtGrpc::InterceptorCapabilities.")
 
-  @staticmethod
-  def set(*__, **_) -> Never:
+  def set(self, *interceptors: object) -> bool:
     """
-    Qt's 'QGrpcInterceptorChain::set': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.set' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::set': a template: a pattern and no single "
-        "function.")
+    Puts the interceptors given in the place of what the chain holds, in
+    the order given, as Qt's templates 'bool
+    QGrpcInterceptorChain::set<Ts...>(Ts *...interceptors)' and 'bool
+    QGrpcInterceptorChain::set<Ts...>(std::unique_ptr<Ts>
+    &&...interceptors)'. Written by hand: any number of interceptors, one
+    at least, each as 'add' takes it, of whatever classes. The chain lets
+    go of the interceptors it held before. This is Qt's 'setHelper', as in
+    C++.
 
-  @staticmethod
-  def setHelper(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcinterceptorchain.html#set
+
+    Parameters
+    ----------
+
+    *interceptors : object
+      The interceptors, each as 'add' takes it. With a None among them Qt
+      warns, and the chain stays as it was.
+
+    Returns
+    -------
+
+    bool
+      True when the chain holds the interceptors given; False when it was
+      left as it was, for a None among them.
+
+    Raises
+    ------
+
+    TypeError
+      No interceptor is given, or one of them is of a class built on none
+      of Qt's interceptor classes; the chain stays as it was.
+
+    NotImplementedError
+      The class of one is built on an interceptor class whose function
+      cannot be handed to Python yet; the chain stays as it was.
     """
-    Qt's 'QGrpcInterceptorChain::setHelper': a template: a pattern and no
-    single function.
+    return self.setHelper(*interceptors)
+
+  def setHelper(self, *interceptors: object) -> bool:
     """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.setHelper' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::setHelper': a template: a pattern and no "
-        "single function.")
+    Puts the interceptors given in the place of what the chain holds, as
+    Qt's template 'bool QGrpcInterceptorChain::setHelper<Ts...>(Ts
+    &&...interceptors)', the inner step of 'set'. Written by hand, as Qt's
+    own lines: for a None among them, 'warnNullInterceptor' with its place
+    and the last place, and False; else each is added by 'addHelper' to a
+    new chain, which is then moved into this one by Qt's 'operator='. The
+    new chain is Python's own, and is removed with what it then holds:
+    the interceptors this chain held before, or, when adding failed, the
+    ones added until then.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcinterceptorchain.html
+
+    Parameters
+    ----------
+
+    *interceptors : object
+      The interceptors, as 'set' takes them.
+
+    Returns
+    -------
+
+    bool
+      True when the chain holds the interceptors given, else False.
+
+    Raises
+    ------
+
+    TypeError
+      No interceptor is given, or one of them is of a class built on none
+      of Qt's interceptor classes: what the C++ compiler refuses is
+      refused before anything is done, a None among them or not.
+
+    NotImplementedError
+      The class of one is built on an interceptor class whose function
+      cannot be handed to Python yet.
+    """
+    from . import QtGrpcPrivate
+    binding = QtGrpcPrivate.InterceptorCapabilityBinding
+    if not interceptors:
+      infoSpec = """Qt's 'QGrpcInterceptorChain::set' takes one interceptor
+      at least; 'clear' empties the chain."""
+      raise TypeError(' '.join(infoSpec.split()))
+    for one in interceptors:
+      if one is not None:
+        binding._findCppInterceptor(one)
+    for place, one in enumerate(interceptors):
+      if one is None:
+        self.warnNullInterceptor(place, len(interceptors) - 1)
+        return False
+    other = QGrpcInterceptorChain()
+    other.uglySide.setDeleteRitual('ritual_ZN21QGrpcInterceptorChainD1Ev')
+    for one in interceptors:
+      if not other.addHelper(one):
+        return False
+    #  QGrpcInterceptorChain
+    #      &QGrpcInterceptorChain::operator=(QGrpcInterceptorChain &&other)
+    self.uglySide.call(
+        'ritual_ZN21QGrpcInterceptorChainaSEOS_', self._valueOf(other))
+    return True

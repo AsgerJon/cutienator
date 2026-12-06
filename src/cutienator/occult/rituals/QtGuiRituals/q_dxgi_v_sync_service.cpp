@@ -5,9 +5,9 @@
 //  A 'LUID' of Windows is passed as the address of one. Not written:
 //  'registerCallback', which takes a 'std::function'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qdxgivsyncservice_p.h>
+#include <QtGui/private/qdxgivsyncservice_p.h>
 #include <QtGui/qwindow.h>
 
 //  QDxgiVSyncService *QDxgiVSyncService::instance()

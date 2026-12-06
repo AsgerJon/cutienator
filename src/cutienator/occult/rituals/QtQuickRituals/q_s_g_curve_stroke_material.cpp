@@ -4,10 +4,10 @@
 //  again. Its inline code compiles only with
 //  'QT_USE_QSTRINGBUILDER' defined, which 'Summon' tells the
 //  compiler.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgcurvestrokenode_p.h>
+#include <QtQuick/private/qsgcurvestrokenode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

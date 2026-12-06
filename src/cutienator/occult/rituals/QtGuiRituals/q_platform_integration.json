@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/6.12.0/QtGui/qpa/qplatformintegration.h, Qt 6.12.0. Changes",
-    "made here are lost."
+    "QtGui/6.12.0/QtGui/qpa/qplatformintegration.h, Qt 6.12.0. Edited by",
+    "hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN20QPlatformIntegrationD1Ev": ["nothing", "address"],
@@ -172,6 +172,19 @@
     ],
     "ritual_own_ZNK20QPlatformIntegration10themeNamesEv": [
       "address", "address"
+    ],
+    "ritual_cute_integration_call_egl_create_context": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_integration_call_glx_create_context": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_cute_integration_call_cocoa_create_context": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_integration_call_wgl_module_handle": ["address", "address"],
+    "ritual_cute_integration_call_wgl_create_context": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

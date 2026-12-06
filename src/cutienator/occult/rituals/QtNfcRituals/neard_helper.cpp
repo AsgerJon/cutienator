@@ -17,9 +17,9 @@
 //  refused.
 #include <QtNfc/qtnfcglobal.h>
 #include <QtNfc/qtnfc-config.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(neard)
-#include <QtNfc/6.12.0/QtNfc/private/neard_helper_p.h>
+#include <QtNfc/private/neard_helper_p.h>
 #include <QtCore/qmetaobject.h>
 
 //  const QMetaObject *NeardHelper::metaObject() const

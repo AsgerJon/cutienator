@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/6.12.0/Qt3DCore/private/qaspectengine_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
 #include <Qt3DCore/Qt3DCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qaspectengine_p.h>
+#include <Qt3DCore/private/qaspectengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
@@ -230,7 +230,7 @@ void ritual_drop_Qt3DCore_QAspectEnginePrivate__QList_Qt3DCore_QNode(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qaspectfactory_p.h>
+#include <Qt3DCore/private/qaspectfactory_p.h>
 #include <Qt3DCore/qabstractaspect.h>
 
 //  reads the data member QAspectFactory

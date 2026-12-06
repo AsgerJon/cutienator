@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitembase_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitembase_p.h>
+#include <QtLocation/private/qdeclarativegeomapitembase_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QGeoMapViewportChangeEvent::~QGeoMapViewportChangeEvent()
@@ -18,7 +18,7 @@ void ritual_ZN26QGeoMapViewportChangeEventD1Ev(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
+#include <QtLocation/private/qgeocameradata_p.h>
 #include <QtCore/qsize.h>
 
 //  QGeoMapViewportChangeEvent::QGeoMapViewportChangeEvent()

@@ -8,10 +8,10 @@
 //  'callOnExit', 'emitEntered' and 'emitExited', which Qt's
 //  library offers not.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qabstractstate.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qabstractstate_p.h>
+#include <QtStateMachine/private/qabstractstate_p.h>
 
 //  QAbstractStatePrivate *QAbstractStatePrivate::get(QAbstractState *q)
 extern "C" Q_DECL_EXPORT

@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeotilefetcher_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilefetcher_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilefetcher_p_p.h>
+#include <QtLocation/private/qgeotilefetcher_p.h>
+#include <QtLocation/private/qgeotilefetcher_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QGeoTileFetcher *QGeoTileFetcherPrivate::q_func()
@@ -26,7 +26,7 @@ const QGeoTileFetcher *ritual_ZNK22QGeoTileFetcherPrivate6q_funcEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtLocation/private/qgeotilespec_p.h>
 #include <QtCore/qlist.h>
 
 //  QGeoTileFetcherPrivate::QGeoTileFetcherPrivate()
@@ -86,7 +86,7 @@ void ritual_set_22QGeoTileFetcherPrivate8enabled_(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeotiledmapreply_p.h>
+#include <QtLocation/private/qgeotiledmapreply_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

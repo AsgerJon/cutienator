@@ -2,12 +2,12 @@
 //  QtGraphs/6.12.0/QtGraphs/private/axisrenderer_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtGraphs/qgraphsglobal.h>
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphsglobal_p.h>
+#include <QtGraphs/private/qgraphsglobal_p.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
-#include <QtGraphs/6.12.0/QtGraphs/private/qgraphsglobal_p.h>
+#include <QtGraphs/private/qgraphsglobal_p.h>
 #include <QtGraphs/QtGraphs>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphs/6.12.0/QtGraphs/private/axisrenderer_p.h>
+#include <QtGraphs/private/axisrenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 

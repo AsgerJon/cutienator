@@ -4,7 +4,9 @@ QMetaAssociation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromContainer', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -76,9 +78,9 @@ class QMetaAssociation(QMetaContainer):
     is as in C++.
   - A function giving a QMetaAssociation back gives a copy the ritual made
     for Python, in a new cute QMetaAssociation.
-  - Each name of Qt's QMetaAssociation that has no cute function yet,
-    'fromContainer', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's templates choosing a type at the call, 'fromContainer', are written
+    by hand: the type is an argument, as 'fromContainer<QMap<QString,
+    QVariant>>()' is 'fromContainer(QMap[str, QVariant])'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -948,12 +950,43 @@ class QMetaAssociation(QMetaContainer):
     )
 
   @staticmethod
-  def fromContainer(*__, **_) -> Never:
+  @overload(type)
+  def fromContainer(kind: type) -> QMetaAssociation:
     """
-    Qt's 'QMetaAssociation::fromContainer': a template: a pattern and no
-    single function.
+    Gives what Qt's meta-type system knows of a specialization of a map
+    as an association, as Qt's template 'QMetaAssociation
+    QMetaAssociation::fromContainer<C>()':
+    'fromContainer<QMap<QString, QVariant>>()' is
+    'fromContainer(QMap[str, QVariant])'. Written by hand: a template is
+    no single function the generator can call; it stands on the ritual
+    of the specialization ('ritual_map_meta_association_...'), which the
+    compiler fills in as in C++; see MetaTypeExpert.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#fromContainer
+
+    Parameters
+    ----------
+
+    kind : type
+      The specialization.
+
+    Returns
+    -------
+
+    QMetaAssociation
+      A new cute QMetaAssociation. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      'kind' is no specialization of a map.
     """
-    raise NotImplementedError(
-        "'QMetaAssociation.fromContainer' has no cute function yet. Qt's "
-        "'QMetaAssociation::fromContainer': a template: a pattern and no "
-        "single function.")
+    rituals = getattr(kind, '__map_rituals__', None)
+    if not rituals:
+      infoSpec = """'%s' is no specialization of a map of Qt."""
+      raise TypeError(' '.join((infoSpec % kind.__name__).split()))
+    ritualName = rituals['make'].replace('_make_', '_meta_association_', 1)
+    address = Rituals.callFrom(kind._getPartName(), ritualName)
+    return QMetaAssociation._cuteOwning(address)

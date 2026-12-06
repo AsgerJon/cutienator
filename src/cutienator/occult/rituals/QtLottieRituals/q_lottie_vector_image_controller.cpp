@@ -5,10 +5,10 @@
 //  reader refused the header in the folder it made from Qt's source; its
 //  text compiles against an installed Qt, so the file stands under no
 //  system '#if'. Not written: the signals.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLottie/QtLottie>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLottie/6.12.0/QtLottie/private/qlottievectorimagecontroller_p.h>
+#include <QtLottie/private/qlottievectorimagecontroller_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qstring.h>

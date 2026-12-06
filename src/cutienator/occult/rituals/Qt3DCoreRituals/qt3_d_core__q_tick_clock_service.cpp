@@ -7,8 +7,8 @@
 //  does not export, directly: those rituals take 'self' as the
 //  QAbstractFrameAdvanceService that declares them, so the call stays
 //  virtual. Not written: the constructor and 'tr'.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qtickclockservice_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qtickclockservice_p.h>
 
 //  const QMetaObject *Qt3DCore::QTickClockService::metaObject() const
 extern "C" Q_DECL_EXPORT

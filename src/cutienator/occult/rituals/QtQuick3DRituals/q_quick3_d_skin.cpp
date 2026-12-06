@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dskin_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dskin_p.h>
+#include <QtQuick3D/private/qquick3dskin_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qmatrix4x4.h>
@@ -484,7 +484,7 @@ void ritual_drop_QQuick3DSkin__QQmlListProperty_QQuick3DNode(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dnode_p.h>
+#include <QtQuick3D/private/qquick3dnode_p.h>
 #include <QtCore/qbytearray.h>
 
 //  reads the data member QVector<QQuick3DNode *> QQuick3DSkin::m_joints

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/renderpass_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/renderpass_p.h>
+#include <Qt3DRender/private/renderpass_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
@@ -181,7 +181,7 @@ void ritual_drop_Qt3DRender_Render_RenderPass__QList_Qt3DCore_QNodeId(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/parameterpack_p.h>
+#include <Qt3DRender/private/parameterpack_p.h>
 
 //  reads the data member Qt3DCore::QNodeId
 //      Qt3DRender::Render::RenderPass::m_shaderUuid

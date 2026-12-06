@@ -3,8 +3,8 @@
 //  from Qt's source. Kept as it is when the generator runs again. Not
 //  written: 'addWatcher' and 'removeWatcher' (they take a QWeakPointer, a
 //  template).
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/calcboundingvolumejob_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/calcboundingvolumejob_p.h>
 #include <cstring>
 
 //  A Qt3DCore::CalculateBoundingVolumeJob that Python can take functions over

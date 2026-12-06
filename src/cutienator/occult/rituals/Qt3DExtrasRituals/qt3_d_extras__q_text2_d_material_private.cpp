@@ -5,11 +5,11 @@
 //  class (Qt's qtext2dmaterial.cpp does the same); written with the
 //  generator's probe compiled as the summon compiles the file. Kept as it
 //  is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <Qt3DExtras/Qt3DExtras>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DExtras/6.12.0/Qt3DExtras/private/qtext2dmaterial_p.h>
-#include <Qt3DExtras/6.12.0/Qt3DExtras/private/qtext2dmaterial_p_p.h>
+#include <Qt3DExtras/private/qtext2dmaterial_p.h>
+#include <Qt3DExtras/private/qtext2dmaterial_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

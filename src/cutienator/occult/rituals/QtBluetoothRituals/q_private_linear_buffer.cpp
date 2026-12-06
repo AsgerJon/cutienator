@@ -23,7 +23,7 @@
 #define QPRIVATELINEARBUFFER_BUFFERSIZE Q_INT64_C(16384)
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qprivatelinearbuffer_p.h>
+#include <QtBluetooth/private/qprivatelinearbuffer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QPrivateLinearBuffer::~QPrivateLinearBuffer()

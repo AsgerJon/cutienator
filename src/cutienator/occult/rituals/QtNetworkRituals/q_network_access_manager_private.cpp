@@ -5,11 +5,11 @@
 //  header only when it is built with its feature 'private_tests', and
 //  nothing in this file uses what it declares. Kept as it is when the
 //  generator runs again.
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/qnetworkaccessmanager.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qnetworkaccessmanager_p.h>
+#include <QtNetwork/private/qnetworkaccessmanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtNetwork/qsslerror.h>
 #include <QtNetwork/qnetworkproxy.h>
@@ -364,7 +364,7 @@ const QNetworkAccessManager *ritual_ZNK28QNetworkAccessManagerPrivate6q_funcEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtNetwork/6.12.0/QtNetwork/private/qhsts_p.h>
+#include <QtNetwork/private/qhsts_p.h>
 
 //  reads the data member QAbstractNetworkCache *
 //      QNetworkAccessManagerPrivate::networkCache

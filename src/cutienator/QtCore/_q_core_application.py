@@ -4,9 +4,13 @@ QCoreApplication binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcoreapplication.h, Qt 6.12.0. Changes made here are lost, save
+#  'nativeInterface', 'requestPermission', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +20,7 @@ from ..occult import Rituals
 from . import Qt, QEventLoop, QObject, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from . import QAbstractEventDispatcher, QAbstractNativeEventFilter
   from . import QCoreApplicationPrivate, QDeadlineTimer, QEvent, QMetaObject
@@ -51,7 +55,7 @@ class QCoreApplication(QObject):
   -----------
 
   Every function of Qt's QCoreApplication that has a ritual and that Python
-  can call so far, 58 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 59 names in all: 'metaObject', 'tr', 'd_func',
   'arguments', 'setAttribute', 'testAttribute', 'setOrganizationDomain',
   'organizationDomain', 'setOrganizationName', 'organizationName',
   'setApplicationName', 'applicationName', 'setApplicationVersion',
@@ -60,10 +64,11 @@ class QCoreApplication(QObject):
   'sendPostedEvents', 'removePostedEvents', 'eventDispatcher',
   'setEventDispatcher', 'notify', 'startingUp', 'closingDown',
   'applicationDirPath', 'applicationFilePath', 'applicationPid',
-  'checkPermission', 'setLibraryPaths', 'libraryPaths', 'addLibraryPath',
-  'removeLibraryPath', 'installTranslator', 'removeTranslator', 'translate',
-  'resolveInterface', 'installNativeEventFilter', 'removeNativeEventFilter',
-  'isQuitLockEnabled', 'setQuitLockEnabled', 'quit', 'exit', 'aboutToQuit',
+  'checkPermission', 'requestPermission', 'setLibraryPaths', 'libraryPaths',
+  'addLibraryPath', 'removeLibraryPath', 'installTranslator',
+  'removeTranslator', 'translate', 'resolveInterface',
+  'installNativeEventFilter', 'removeNativeEventFilter', 'isQuitLockEnabled',
+  'setQuitLockEnabled', 'quit', 'exit', 'aboutToQuit',
   'organizationNameChanged', 'organizationDomainChanged',
   'applicationNameChanged', 'applicationVersionChanged', 'event',
   'compressEvent', 'sendSpontaneousEvent', 'notifyInternal2', 'forwardEvent',
@@ -86,7 +91,9 @@ class QCoreApplication(QObject):
   What has no ritual
   ------------------
 
-  7 of the 73 functions Qt declares: 3 a template; 2 not a gap; 2 forbidden.
+  5 of the 73 functions Qt declares: 1 a template; 2 not a gap; 2 forbidden.
+  2 more templates, the two forms of 'requestPermission', have one ritual
+  written by hand.
 
   What to expect
   --------------
@@ -102,9 +109,18 @@ class QCoreApplication(QObject):
   - Qt tells when it has removed the C++ QCoreApplication. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QCoreApplication that has no cute function yet,
-    'nativeInterface', 'requestPermission', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's template choosing a type at the call, 'nativeInterface', is written
+    by hand, on 'resolveInterface' and no ritual of its own: the type is an
+    argument, as 'nativeInterface<QNativeInterface::QX11Application>()' is
+    'nativeInterface(QNativeInterface.QX11Application)'. An interface of
+    another application class is refused with 'TypeError', as the C++
+    compiler refuses it.
+  - Qt's templates taking a functor, the two forms of 'requestPermission',
+    are written by hand, on a ritual written by hand: any callable of Python
+    that takes the QPermission or nothing is taken, as
+    'requestPermission(permission, functor)' and
+    'requestPermission(permission, context, functor)'. Python holds the
+    function until Qt lets go of the request.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1742,24 +1758,238 @@ class QCoreApplication(QObject):
         'QtPrivate::QSlotObjectBase'), self._addressOf(context, 'QObject'),
     )
 
-  @staticmethod
-  def nativeInterface(*__, **_) -> Never:
+  @overload(type)
+  def nativeInterface(self, cls: type) -> Any:
     """
-    Qt's 'QCoreApplication::nativeInterface': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QCoreApplication.nativeInterface' has no cute function yet. Qt's "
-        "'QCoreApplication::nativeInterface': a template: a pattern and no "
-        "single function.")
+    Gives what the application is to the system it runs on, as one of
+    Qt's native interfaces, as Qt's template 'NativeInterface
+    *QCoreApplication::nativeInterface<NativeInterface>() const' does:
+    'nativeInterface<QNativeInterface::QX11Application>()' is
+    'nativeInterface(QNativeInterface.QX11Application)'. Written by hand,
+    as Qt's: 'resolveInterface' of the class of the application, asked by
+    the name and the revision Qt declares for the interface, and the cute
+    object of the interface at the address it gives. The cute
+    QGuiApplication and QApplication have this function from here, and
+    ask their own 'resolveInterface', as theirs of C++ do.
 
-  @staticmethod
-  def requestPermission(*__, **_) -> Never:
+    Qt writes the name, the revision and the application class of an
+    interface where it declares it ('QT_DECLARE_NATIVE_INTERFACE'), for
+    the C++ compiler alone: no ritual reads them. They stand here as Qt
+    6.12.0 declares them, for each interface of an application it has.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreapplication.html#nativeInterface
+
+    Parameters
+    ----------
+
+    cls : type
+      The cute class of the interface, as
+      'QNativeInterface.QX11Application' of QtGui.
+
+    Returns
+    -------
+
+    Any
+      The cute object of 'cls' standing for the interface. None where the
+      application has no such interface, as on another system or another
+      platform plugin.
+
+    Raises
+    ------
+
+    TypeError
+      What the C++ compiler refuses: 'cls' is no native interface of an
+      application, or one of an application class this application is
+      not, as QX11Application for a QCoreApplication that is no
+      QGuiApplication. Nothing reaches C++ then.
     """
-    Qt's 'QCoreApplication::requestPermission': a template: a pattern and no
-    single function.
+    #  Qt's QT_DECLARE_NATIVE_INTERFACE lines for applications, of
+    #  qcoreapplication_platform.h, qguiapplication_platform.h and
+    #  qguiapplication_p.h: the revision, and the class the interface is of.
+    declared = {
+        'QNativeInterface::QAndroidApplication': (1, 'QCoreApplication'),
+        'QNativeInterface::QX11Application': (1, 'QGuiApplication'),
+        'QNativeInterface::QWaylandApplication': (2, 'QGuiApplication'),
+        'QNativeInterface::QVisionOSApplication': (1, 'QGuiApplication'),
+        'QNativeInterface::Private::QWindowsApplication': (
+            1, 'QGuiApplication'),
+    }
+    #  The cute class itself: a class of a program built on one stands
+    #  for no class of C++ that Qt's object could be.
+    qtClass = vars(cls).get('__qt_class__', None)
+    if qtClass not in declared:
+      infoSpec = """Qt's 'nativeInterface' takes the cute class of a
+      native interface of an application, as
+      QNativeInterface.QX11Application, and '%s' is none Qt 6.12.0
+      declares."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    revision, base = declared[qtClass]
+    if not any(vars(each).get('__qt_class__', None) == base
+               for each in type(self).__mro__):
+      infoSpec = """'%s' is a native interface of a %s, and this
+      application is a '%s', which is none."""
+      info = infoSpec % (cls.__name__, base, type(self).__name__)
+      raise TypeError(' '.join(info.split()))
+    #  Qt names an interface by its own name alone, without what it is
+    #  written inside.
+    address = self.resolveInterface(qtClass.rpartition('::')[2], revision)
+    return cls._cuteAt(address)
+
+  @overload(QPermission, Callable)
+  def requestPermission(
+      self,
+      permission: QPermission,
+      functor: Callable,
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QCoreApplication.requestPermission' has no cute function yet. "
-        "Qt's 'QCoreApplication::requestPermission': a template: a pattern "
-        "and no single function.")
+    Requests a permission and has a function called with the answer, as
+    Qt's template 'void QCoreApplication::requestPermission(const
+    QPermission &permission, Functor &&functor)' does. Written by hand, as
+    Qt's: 'requestPermission(permission, None, functor)'; see the form
+    taking a context.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreapplication.html#requestPermission
+    """
+    self.requestPermission(permission, None, functor)
+
+  @overload(QPermission, QObject, Callable)
+  @overload(QPermission, NoneType, Callable)
+  def requestPermission(
+      self,
+      permission: QPermission,
+      context: Optional[QObject],
+      functor: Callable,
+  ) -> None:
+    """
+    Requests a permission and has a function called with the answer in
+    the context of an object, as Qt's template 'void
+    QCoreApplication::requestPermission(const QPermission &permission,
+    const QObject *context, Functor functor)' does. Written by hand: a
+    ritual written by hand runs Qt's template with a functor of C++ that
+    calls the function of Python.
+
+    Qt calls the function once, from its loop of events, in the thread of
+    the context, with a QPermission whose 'status' says what was
+    answered; where Qt has removed the context by then, it is not
+    called. Python holds the function until Qt lets go of the request,
+    answered or not. What the function raises is raised where Python
+    was, by 'Rituals.keepException'.
+
+    A function of the class of the context, read through the class as C++
+    writes '&Receiver::slot', is called on the context:
+    'requestPermission(permission, receiver, Receiver.slot)' is
+    'requestPermission(permission, receiver, receiver.slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreapplication.html#requestPermission-1
+
+    Parameters
+    ----------
+
+    permission : QPermission
+      Passed on as a value: Qt reads the C++ QPermission, which stays
+      Python's own.
+
+    context : Optional[QObject]
+      The object the request goes with. None is no object, as in Qt's
+      form without one: the function is then called in the main thread.
+
+    functor : Callable
+      The function, called with a copy of the QPermission that Python
+      owns, or with nothing where it takes nothing.
+
+    Raises
+    ------
+
+    TypeError
+      The function can be called neither with one argument nor with
+      nothing, which the C++ compiler refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import inspect
+    import itertools
+    from ..cute import Signal
+    name = getattr(functor, '__name__', None)
+    if context is not None and isinstance(name, str) and getattr(
+        type(context), name, None) is functor:
+      #  The function the class of the context holds under that name:
+      #  read through the context, a method of it.
+      functor = getattr(context, name)
+    try:
+      signature = inspect.signature(functor)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is handed the
+      #  permission.
+      signature = None
+    count = 1
+    if Signal._findDispatcher(functor) is not None:
+      #  A cute function of overloads: the most that one of its forms
+      #  takes, as a signal counts it.
+      count = Signal._countTaken(functor, 1)
+    elif signature is not None:
+      try:
+        signature.bind(permission)
+      except TypeError:
+        count = 0
+        try:
+          signature.bind()
+        except TypeError as typeError:
+          infoSpec = """Qt's 'requestPermission' takes a function it can
+          call with the QPermission or with nothing, and %r cannot be
+          called so: %s."""
+          info = infoSpec % (functor, typeError)
+          raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__permission_functions__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  the function of each request by its key, with whether it takes
+      #  the permission, the two functions of C every request calls, and
+      #  the next key.
+      waiting = dict()
+
+      def call(key: int, address: int) -> None:
+        """Hands the answer of a request to its function, for Qt."""
+        try:
+          function, takes = waiting[key]
+          if not takes:
+            function()
+            return
+          #  The QPermission is Qt's own, for this call alone: the
+          #  function gets a copy Python owns.
+          from . import QPermission
+          copy = Rituals.callFrom(
+              'QtCore', 'ritual_ZN11QPermissionC1ERKS_', address)
+          function(QPermission._cuteOwning(copy))
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of the function of a request Qt is done with."""
+        waiting.pop(key, None)
+
+      state = (
+          waiting,
+          ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)(call),
+          ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
+          itertools.count(1),
+      )
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__permission_functions__', state)
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = (functor, count)
+    try:
+      self.uglySide.call(
+          'ritual_cute_request_permission', self._valueOf(permission),
+          self._addressOf(context, 'QObject'),
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key,
+      )
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(key, None)
+      raise

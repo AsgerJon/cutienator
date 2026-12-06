@@ -4,9 +4,12 @@ QJSPrimitiveValue binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost, save
+#  'operate', 'operateOnIntegers', 'to', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import builtins
 import ctypes
 from typing import TYPE_CHECKING
 
@@ -90,9 +93,10 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJSPrimitiveValue back gives a copy the ritual made
     for Python, in a new cute QJSPrimitiveValue.
-  - Each name of Qt's QJSPrimitiveValue that has no cute function yet,
-    'operate', 'operateOnIntegers', 'to', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'operate',
+    'operateOnIntegers', 'to', are written by hand: the type is an argument,
+    as 'to<QJSPrimitiveValue::Integer>()' is
+    'to(QJSPrimitiveValue.Type.Integer)'.
   """
 
   #  The enums Qt writes inside QJSPrimitiveValue, each a class in here as in
@@ -2643,35 +2647,118 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #  void *QJSPrimitiveValue::data()
     return self.uglySide.call('ritual_ZN17QJSPrimitiveValue4dataEv')
 
-  @staticmethod
-  def operate(*__, **_) -> Never:
-    """
-    Qt's 'QJSPrimitiveValue::operate': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.operate' has no cute function yet. Qt's "
-        "'QJSPrimitiveValue::operate': a template: a pattern and no single "
-        "function.")
+  #  The structs of operators 'operate' and 'operateOnIntegers' take, by
+  #  name, and the whole numbers 'operateOnIntegers' reads (by hand,
+  #  2026-12-06).
+  __operator_names__ = (
+      'AddOperators', 'SubOperators', 'MulOperators', 'DivOperators')
+  __integer_names__ = {int: 'int', bool: 'bool'}
 
   @staticmethod
-  def operateOnIntegers(*__, **_) -> Never:
+  @overload(THIS, THIS, builtins.type)
+  def operate(
+      lhs: QJSPrimitiveValue,
+      rhs: QJSPrimitiveValue,
+      operators: type,
+  ) -> QJSPrimitiveValue:
     """
-    Qt's 'QJSPrimitiveValue::operateOnIntegers': a template: a pattern and no
-    single function.
+    Applies one of JavaScript's four operators to two primitive values,
+    as Qt's template 'static QJSPrimitiveValue
+    QJSPrimitiveValue::operate<Operators>(const QJSPrimitiveValue &lhs,
+    const QJSPrimitiveValue &rhs)', on which '+', '-', '*' and '/' stand:
+    'operate<AddOperators>(a, b)' is 'operate(a, b,
+    QJSPrimitiveValue.AddOperators)'. Written by hand, a ritual for each
+    of the four.
+
+    Raises
+    ------
+
+    TypeError
+      'operators' is none of QJSPrimitiveValue.AddOperators,
+      SubOperators, MulOperators and DivOperators.
     """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.operateOnIntegers' has no cute function yet. "
-        "Qt's 'QJSPrimitiveValue::operateOnIntegers': a template: a pattern "
-        "and no single function.")
+    name = QJSPrimitiveValue._findOperatorName(operators)
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_cute_operate_%s' % name,
+        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs))
+    return QJSPrimitiveValue._cuteOwning(address)
 
   @staticmethod
-  def to(*__, **_) -> Never:
+  @overload(THIS, THIS, builtins.type, builtins.type, builtins.type)
+  def operateOnIntegers(
+      lhs: QJSPrimitiveValue,
+      rhs: QJSPrimitiveValue,
+      operators: type,
+      lhsType: type,
+      rhsType: type,
+  ) -> QJSPrimitiveValue:
     """
-    Qt's 'QJSPrimitiveValue::to': a template: a pattern and no single
-    function.
+    Applies one of JavaScript's four operators to two whole numbers, a
+    whole number back where it fits and a double where it does not, as
+    Qt's template 'static QJSPrimitiveValue
+    QJSPrimitiveValue::operateOnIntegers<Operators, Lhs, Rhs>(...)':
+    'operateOnIntegers<AddOperators, int, bool>(a, b)' is
+    'operateOnIntegers(a, b, QJSPrimitiveValue.AddOperators, int, bool)'.
+    Written by hand, a ritual for each struct and each of 'int' and
+    'bool' on each side, as Qt's 'operate' calls it. As in C++, each
+    side is read as the type named.
+
+    Raises
+    ------
+
+    TypeError
+      'operators' is no struct of operators, or a side is named neither
+      int nor bool.
     """
-    raise NotImplementedError(
-        "'QJSPrimitiveValue.to' has no cute function yet. Qt's "
-        "'QJSPrimitiveValue::to': a template: a pattern and no single "
-        "function.")
+    name = QJSPrimitiveValue._findOperatorName(operators)
+    sides = QJSPrimitiveValue.__integer_names__
+    if lhsType not in sides or rhsType not in sides:
+      infoSpec = """Each side is read as int or as bool, not as '%s' and
+      '%s'."""
+      info = infoSpec % (lhsType.__name__, rhsType.__name__)
+      raise TypeError(' '.join(info.split()))
+    ritualName = 'ritual_cute_operate_on_integers_%s_%s_%s' % (
+        name, sides[lhsType], sides[rhsType])
+    address = Rituals.callFrom(
+        'QtQml', ritualName,
+        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs))
+    return QJSPrimitiveValue._cuteOwning(address)
+
+  @staticmethod
+  def _findOperatorName(operators: type) -> str:
+    """Gives the name of a struct of operators of QJSPrimitiveValue, for
+    'operate' and 'operateOnIntegers'. Written by hand."""
+    name = getattr(operators, '__name__', None)
+    if name not in QJSPrimitiveValue.__operator_names__ or getattr(
+        QJSPrimitiveValue, name) is not operators:
+      infoSpec = """'%s' is none of QJSPrimitiveValue.AddOperators,
+      SubOperators, MulOperators and DivOperators."""
+      raise TypeError(' '.join((infoSpec % name).split()))
+    return name
+
+  def to(self, type: QJSPrimitiveValue.Type) -> QJSPrimitiveValue:
+    """
+    Gives the value as a primitive value of another type, as JavaScript
+    converts it, as Qt's template 'QJSPrimitiveValue
+    QJSPrimitiveValue::to<Type type>() const':
+    'to<QJSPrimitiveValue::Integer>()' is
+    'to(QJSPrimitiveValue.Type.Integer)'. Written by hand, as Qt's:
+    undefined, null, or 'toBoolean', 'toInteger', 'toDouble', 'toString'.
+
+    Raises
+    ------
+
+    TypeError
+      'type' is no 'QJSPrimitiveValue.Type'.
+    """
+    from . import QJSPrimitiveNull
+    kind = QJSPrimitiveValue.Type
+    if not isinstance(type, kind):
+      raise TypeException('type', type, kind)
+    if type == kind.Undefined:
+      return QJSPrimitiveValue()
+    if type == kind.Null:
+      return QJSPrimitiveValue(QJSPrimitiveNull())
+    readers = {kind.Boolean: self.toBoolean, kind.Integer: self.toInteger,
+               kind.Double: self.toDouble, kind.String: self.toString}
+    return QJSPrimitiveValue(readers[type]())

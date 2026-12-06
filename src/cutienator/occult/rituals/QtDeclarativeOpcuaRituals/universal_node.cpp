@@ -7,9 +7,9 @@
 //  Not written: the constructors, 'tr', 'operator=' and every other
 //  function, which Qt's library offers not.
 #include <QtOpcUa/qopcuaglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(Q_OS_QNX) && !defined(Q_OS_WASM)
-#include <QtDeclarativeOpcua/6.12.0/QtDeclarativeOpcua/private/universalnode_p.h>
+#include <QtDeclarativeOpcua/private/universalnode_p.h>
 #include <QtCore/qstring.h>
 
 //  const QMetaObject *UniversalNode::metaObject() const

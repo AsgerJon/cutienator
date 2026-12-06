@@ -6,10 +6,10 @@
 //  header writes out is called.
 //  Not written: 'swap', which changes the object handed to it.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine) && QT_CONFIG(animation)
 #include <QtStateMachine/qstatemachine.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachine_p.h>
+#include <QtStateMachine/private/qstatemachine_p.h>
 
 //  QStateMachinePrivate::InitializeAnimationResult::~InitializeAnimationResu
 //      lt()

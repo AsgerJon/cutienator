@@ -2,15 +2,15 @@
 //  QtCore/6.12.0/QtCore/private/qidentityproxymodel_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
 #include <QtCore/qidentityproxymodel.h>
 #endif
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qidentityproxymodel_p.h>
+#include <QtCore/private/qidentityproxymodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>

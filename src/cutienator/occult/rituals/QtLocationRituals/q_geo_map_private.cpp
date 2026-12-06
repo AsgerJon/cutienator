@@ -1,17 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeomap_p_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeomap_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeomap_p_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameracapabilities_p.h>
+#include <QtLocation/private/qgeomap_p.h>
+#include <QtLocation/private/qgeomap_p_p.h>
+#include <QtLocation/private/qgeocameracapabilities_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeomaptype_p.h>
+#include <QtLocation/private/qgeocameradata_p.h>
+#include <QtLocation/private/qgeomaptype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <cstring>
@@ -567,7 +567,7 @@ QRectF *ritual_own_ZNK14QGeoMapPrivate11visibleAreaEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitembase_p.h>
+#include <QtLocation/private/qdeclarativegeomapitembase_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QSize QGeoMapPrivate::m_viewportSize
@@ -711,7 +711,7 @@ void ritual_set_14QGeoMapPrivate25m_minimumViewportLatitude(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeomappingmanagerengine_p.h>
+#include <QtLocation/private/qgeomappingmanagerengine_p.h>
 
 //  reads the data member QPointer<QGeoMappingManagerEngine>
 //      QGeoMapPrivate::m_engine

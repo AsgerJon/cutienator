@@ -10,7 +10,7 @@
 //  signal 'textureDataChanged'. The destructor is implicit in the
 //  header and is written as the virtual destructor it inherits.
 #include <QtCore/qglobal.h>
-#include <QtQuick3DHelpersImpl/6.12.0/QtQuick3DHelpersImpl/private/qquick3drenderstatstexturesmodel_p.h>
+#include <QtQuick3DHelpersImpl/private/qquick3drenderstatstexturesmodel_p.h>
 #include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qvariant.h>
 

@@ -3,10 +3,10 @@
 //  Qt 6.12.0, as the Qt of macOS and of Windows install it, and that
 //  of Linux alike. Kept as it is when the generator runs again.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qfinalstate.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qfinalstate_p.h>
+#include <QtStateMachine/private/qfinalstate_p.h>
 
 //  QFinalStatePrivate::QFinalStatePrivate()
 extern "C" Q_DECL_EXPORT

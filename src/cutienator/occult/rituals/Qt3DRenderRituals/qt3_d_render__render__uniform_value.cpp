@@ -7,10 +7,10 @@
 //  constructor taking a QList is taken out (Qt's lists are not written).
 //  Kept as it is when the generator runs again. Also added by hand on
 //  2026-11-25, instances of templates of the class: 6.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/uniform_p.h>
+#include <Qt3DRender/private/uniform_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 #include <QtGui/qmatrix4x4.h>

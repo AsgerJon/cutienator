@@ -224,6 +224,11 @@ class RitualFileExpert(RitualExpert):
       includeLines.append('#include <iterator>')
     if cuteExpert.hasCuteClass():
       includeLines.append('#include <cstring>')
+    if any(plan['kind'] == 'meta type' for plan in generator.getWritten()):
+      #  The rituals of MetaTypeExpert, ListExpert and MapExpert giving a
+      #  QMetaType, a QMetaSequence or a QMetaAssociation.
+      if '#include <QtCore/qmetatype.h>' not in includeLines:
+        includeLines.append('#include <QtCore/qmetatype.h>')
     #  What the held values of the rituals name, defined in full.
     heldExpert = generator.getExpert(HeldValueExpert)
     smartExpert = generator.getExpert(SmartPointerExpert)
@@ -238,10 +243,17 @@ class RitualFileExpert(RitualExpert):
     #  'operator+' of two QVariant for everybody, which makes the '+' of
     #  two QLatin1StringView in 'qdbusabstractinterface.cpp' ambiguous.
     #  Qt's header files for everybody are meant to be read together.
-    apart = re.compile(r'^#include <Qt\w+/\d+\.\d+\.\d+/Qt\w+/')
+    #  Each named without the version of Qt, as Qt's own files name
+    #  them ('QtCore/private/qobject_p.h'): 'Summon' looks in the folder
+    #  of the version it builds against, so the file compiles against
+    #  any version of Qt.
+    includeLines = [HeaderReader.dropVersion(one) for one in includeLines]
+    apart = re.compile(r'^#include <(\S+)>$')
     grouped = []  # type: List[str]
     for line in includeLines:
-      if line == privateLine or not apart.match(line):
+      named = apart.match(line)
+      if line == privateLine or named is None or (
+          not HeaderReader.isApartName(named.group(1))):
         grouped.append(line)
         continue
       if grouped and grouped[-1] == self.__not_common_end__:
@@ -390,7 +402,7 @@ class RitualFileExpert(RitualExpert):
   def _getPrivateGlobalLine(self) -> str:
     """
     Gives the line pulling in the private global header file of the
-    part of the class, as '#include <QtWidgets/6.12.0/QtWidgets/private/
+    part of the class, as '#include <QtWidgets/private/
     qtwidgetsglobal_p.h>', where the ritual file needs it: the class is
     declared in a header file Qt keeps apart, or code taken from Qt's
     source stands in the file. Else ''.
@@ -411,9 +423,8 @@ class RitualFileExpert(RitualExpert):
       #  A part with no such file of its own, as QtXml, has no private
       #  switches: its files ask those of QtCore.
       partName = 'QtCore'
-    return '#include <%s/%s/%s/private/%s>' % (
-        partName, HeaderReader.getQtVersion(), partName,
-        HeaderFolder.getPrivateGlobalHeader(partName))
+    return '#include <%s/private/%s>' % (
+        partName, HeaderFolder.getPrivateGlobalHeader(partName))
 
   def writeRitual(self, plan: Record, body: List[str]) -> str:
     """

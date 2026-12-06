@@ -2,11 +2,11 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qcommonstyle_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/qcommonstyle.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qcommonstyle_p.h>
+#include <QtWidgets/private/qcommonstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qtextoption.h>

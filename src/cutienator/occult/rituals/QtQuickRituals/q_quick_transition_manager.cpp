@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquicktransitionmanager_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquicktransitionmanager_p_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickstate_p.h>
+#include <QtQuick/private/qquicktransitionmanager_p_p.h>
+#include <QtQuick/private/qquickstate_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <cstring>
@@ -126,7 +126,7 @@ void ritual_own_ZN23QQuickTransitionManager8finishedEv(
 //  in the place of an address and a count.
 
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qanimationjobutil_p.h>
+#include <QtQml/private/qanimationjobutil_p.h>
 
 //  reads the data member SelfDeletable
 //      QQuickTransitionManager::m_selfDeletable

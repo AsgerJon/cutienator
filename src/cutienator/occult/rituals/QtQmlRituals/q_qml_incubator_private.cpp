@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlincubator_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlincubator_p.h>
+#include <QtQml/private/qqmlincubator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQmlIncubatorPrivate::QQmlIncubatorPrivate(QQmlIncubator *q,
@@ -102,9 +102,9 @@ QSharedData *ritual_cast_QQmlIncubatorPrivate_QSharedData(
 //  in the place of an address and a count.
 
 #include <QtQml/qqmlerror.h>
-#include <QtQml/6.12.0/QtQml/private/qqmlvme_p.h>
-#include <QtQml/6.12.0/QtQml/private/qintrusivelist_p.h>
-#include <QtQml/6.12.0/QtQml/private/qrecursionwatcher_p.h>
+#include <QtQml/private/qqmlvme_p.h>
+#include <QtQml/private/qintrusivelist_p.h>
+#include <QtQml/private/qrecursionwatcher_p.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>

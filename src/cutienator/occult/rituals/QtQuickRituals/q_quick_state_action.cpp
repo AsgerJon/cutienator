@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquickstate_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickstate_p.h>
+#include <QtQuick/private/qquickstate_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -91,7 +91,7 @@ void ritual_list_drop_QQuickStateAction(QList<QQuickStateAction> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmlanybinding_p.h>
+#include <QtQml/private/qqmlanybinding_p.h>
 
 //  QQuickStateAction::QQuickStateAction(const QQuickStateAction &other)
 extern "C" Q_DECL_EXPORT

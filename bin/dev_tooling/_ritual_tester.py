@@ -341,7 +341,6 @@ class RitualTester:
           if owner is not None and owner[0] not in wanted:
             wanted.append(owner[0])
       lines = []  # type: List[str]
-      version = HeaderReader.getQtVersion()
       for partName in wanted:
         if partName not in held:
           continue
@@ -350,9 +349,8 @@ class RitualTester:
         if not HeaderFolder.getPrivateGlobalHeader(partName):
           #  A part with no private switches of its own, as QtXml.
           continue
-        lines.append('#include <%s/%s/%s/private/%s>' % (
-            partName, version, partName,
-            HeaderFolder.getPrivateGlobalHeader(partName)))
+        lines.append('#include <%s/private/%s>' % (
+            partName, HeaderFolder.getPrivateGlobalHeader(partName)))
       for index, condition in enumerate(asked):
         lines.extend((
             '#if %s' % condition, 'cutienator_held_%d' % index, '#endif'))
@@ -520,11 +518,11 @@ class RitualTester:
     #  removing a held value Python got, and the one running just the
     #  class's own function, which is named after that function.
     apart = ('cast', 'take', 'own', 'list', 'map', 'drop',
-             'method list', 'smart helper')
+             'method list', 'smart helper', 'meta type')
     for ritual in written:
       name, kind = ritual['ritualName'], ritual['kind']
       if kind in ('cast', 'take', 'list', 'map', 'drop', 'method list',
-                  'smart helper'):
+                  'smart helper', 'meta type'):
         continue
       start = len('ritual_own') if kind == 'own' else len('ritual')
       if name[start:] not in compilerNames:

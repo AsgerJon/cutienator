@@ -4,9 +4,13 @@ QRhiVertexInputLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setAttributes', 'setBindings', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -16,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDebug
   from . import QRhiVertexInputAttribute, QRhiVertexInputBinding
@@ -40,20 +44,23 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiVertexInputLayout that has a ritual and that
-  Python can call so far, 11 names in all: 'cbeginBindings', 'cendBindings',
-  'bindingAt', 'bindingCount', 'cbeginAttributes', 'cendAttributes',
-  'attributeAt', 'attributeCount', '__eq__', '__ne__', '__rlshift__'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 13 names in all: 'setBindings', 'cbeginBindings',
+  'cendBindings', 'bindingAt', 'bindingCount', 'setAttributes',
+  'cbeginAttributes', 'cendAttributes', 'attributeAt', 'attributeCount',
+  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QRhiVertexInputLayout::setBindings(std::
-    initializer_list<QRhiVertexInputBinding> list)': takes a type Python has
-    no way to hand over yet.
+    initializer_list<QRhiVertexInputBinding> list)': its ritual is not
+    called: 'setBindings' takes one iterable of Python for this form too,
+    by the ritual written by hand.
   - Qt's 'void QRhiVertexInputLayout::setAttributes(std::
-    initializer_list<QRhiVertexInputAttribute> list)': takes a type Python
-    has no way to hand over yet.
+    initializer_list<QRhiVertexInputAttribute> list)': its ritual is not
+    called: 'setAttributes' takes one iterable of Python for this form too,
+    by the ritual written by hand.
   - Qt's 'QRhiVertexInputLayout::~QRhiVertexInputLayout()': the destructor:
     Python removes its C++ QRhiVertexInputLayout by it, and has no other use
     for it.
@@ -61,7 +68,8 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 18 functions Qt declares: 2 a template.
+  None of the 18 functions Qt declares: its 2 templates, 'setBindings' and
+  'setAttributes', have a ritual written by hand each.
 
   What to expect
   --------------
@@ -75,9 +83,12 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRhiVertexInputLayout back gives a copy the ritual
     made for Python, in a new cute QRhiVertexInputLayout.
-  - Each name of Qt's QRhiVertexInputLayout that has no cute function yet,
-    'setAttributes', 'setBindings', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's templates taking a pair of iterators, 'setBindings' and
+    'setAttributes', are written by hand: the pair is one iterable of
+    Python, as 'setBindings(first, last)' is 'setBindings([a, b])', and the
+    list in braces of C++ is called the same way. What is no iterable, or
+    holds anything but objects of the class Qt takes, is refused with
+    'TypeException' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,36 +486,106 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def setAttributes(*__, **_) -> Never:
+  def setAttributes(self, list: Iterable[QRhiVertexInputAttribute]) -> None:
     """
-    - Qt's 'void QRhiVertexInputLayout::setAttributes(std::
-      initializer_list<QRhiVertexInputAttribute> list)': takes a type Python
-      has no way to hand over yet.
-    - Qt's 'QRhiVertexInputLayout::setAttributes': a template: a pattern and
-      no single function.
-    """
-    raise NotImplementedError(
-        "'QRhiVertexInputLayout.setAttributes' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiVertexInputLayout::setAttributes(std::initializer_list<QRhiVert"
-        "exInputAttribute> list)': takes a type Python has no way to hand "
-        "over yet. Qt's 'QRhiVertexInputLayout::setAttributes': a template: "
-        "a pattern and no single function.")
+    Sets the attributes of the layout, as Qt's template 'void
+    QRhiVertexInputLayout::setAttributes<InputIterator>(InputIterator
+    first, InputIterator last)' and Qt's 'void
+    QRhiVertexInputLayout::setAttributes(std::
+    initializer_list<QRhiVertexInputAttribute> list)': the pair of
+    iterators and the list in braces of C++ are one iterable of Python, as
+    'setAttributes([first, second])'. Written by hand: a ritual written by
+    hand runs Qt's template over the objects, and Qt keeps a copy of each.
 
-  @staticmethod
-  def setBindings(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivertexinputlayout.html#setAttributes
+
+    Parameters
+    ----------
+
+    list : Iterable[QRhiVertexInputAttribute]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QRhiVertexInputAttribute objects and nothing else. An empty one
+      leaves the layout without attributes.
+
+    Raises
+    ------
+
+    TypeException
+      'list' is no iterable, or holds something that is no
+      QRhiVertexInputAttribute. Nothing reaches C++ then, and the layout
+      keeps what it had.
     """
-    - Qt's 'void QRhiVertexInputLayout::setBindings(std::
-      initializer_list<QRhiVertexInputBinding> list)': takes a type Python
-      has no way to hand over yet.
-    - Qt's 'QRhiVertexInputLayout::setBindings': a template: a pattern and no
-      single function.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.waitaminute import TypeException
+    from . import QRhiVertexInputAttribute
+    try:
+      iterator = iter(list)
+    except TypeError as typeError:
+      raise TypeException('list', list, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiVertexInputAttribute):
+        raise TypeException(
+            'list[%d]' % index, item, QRhiVertexInputAttribute)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_vertex_attributes',
+        ctypes.addressof(array), len(items),
+    )
+
+  def setBindings(self, list: Iterable[QRhiVertexInputBinding]) -> None:
     """
-    raise NotImplementedError(
-        "'QRhiVertexInputLayout.setBindings' has no cute function yet. Qt's "
-        "'void "
-        "QRhiVertexInputLayout::setBindings(std::initializer_list<QRhiVertex"
-        "InputBinding> list)': takes a type Python has no way to hand over "
-        "yet. Qt's 'QRhiVertexInputLayout::setBindings': a template: a "
-        "pattern and no single function.")
+    Sets the bindings of the layout, as Qt's template 'void
+    QRhiVertexInputLayout::setBindings<InputIterator>(InputIterator first,
+    InputIterator last)' and Qt's 'void
+    QRhiVertexInputLayout::setBindings(std::
+    initializer_list<QRhiVertexInputBinding> list)': the pair of iterators
+    and the list in braces of C++ are one iterable of Python, as
+    'setBindings([first, second])'. Written by hand: a ritual written by
+    hand runs Qt's template over the objects, and Qt keeps a copy of each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivertexinputlayout.html#setBindings
+
+    Parameters
+    ----------
+
+    list : Iterable[QRhiVertexInputBinding]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QRhiVertexInputBinding objects and nothing else. An empty one leaves
+      the layout without bindings.
+
+    Raises
+    ------
+
+    TypeException
+      'list' is no iterable, or holds something that is no
+      QRhiVertexInputBinding. Nothing reaches C++ then, and the layout
+      keeps what it had.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.waitaminute import TypeException
+    from . import QRhiVertexInputBinding
+    try:
+      iterator = iter(list)
+    except TypeError as typeError:
+      raise TypeException('list', list, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiVertexInputBinding):
+        raise TypeException(
+            'list[%d]' % index, item, QRhiVertexInputBinding)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_vertex_bindings',
+        ctypes.addressof(array), len(items),
+    )

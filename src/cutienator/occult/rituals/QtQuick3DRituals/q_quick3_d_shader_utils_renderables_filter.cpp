@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#include <QtQuick3D/private/qquick3dshaderutils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQuick3D/qquick3dobject.h>
@@ -483,7 +483,7 @@ QSSGCommand *ritual_own_ZN36QQuick3DShaderUtilsRenderablesFilter12cloneCommandEv
 //  in the place of an address and a count.
 
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
 
 //  reads the data member QSSGRenderablesFilterCommand
 //      QQuick3DShaderUtilsRenderablesFilter::command

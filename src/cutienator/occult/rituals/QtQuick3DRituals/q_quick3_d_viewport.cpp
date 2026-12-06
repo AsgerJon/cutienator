@@ -3,15 +3,15 @@
 //  Changes made here are lost.
 #include <QtQuick/qtquickglobal.h>
 #include <QtGui/qtguiglobal.h>
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dviewport_p.h>
+#include <QtQuick3D/private/qquick3dviewport_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dpickresult_p.h>
+#include <QtQuick3D/private/qquick3dpickresult_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/QtQml>
 #include <QtQml/qjsvalue.h>
@@ -23,7 +23,7 @@
 #include <QtQuick/qquickitem.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrenderpickresult.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrenderpickresult.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qeventpoint.h>
 #include <QtCore/qvariant.h>
@@ -2214,7 +2214,7 @@ void ritual_set_16QQuick3DViewport11profilingId(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dsceneenvironment_p.h>
+#include <QtQuick3D/private/qquick3dsceneenvironment_p.h>
 
 //  reads the data member QPointer<QQuick3DSceneEnvironment>
 //      QQuick3DViewport::m_builtInEnvironment

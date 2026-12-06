@@ -2,10 +2,10 @@
 //  QtQml/6.12.0/QtQml/private/qv4staticvalue_p.h, Qt 6.12.0. Edited by hand
 //  on 2026-11-25: added by hand, instances of templates of the class: 3.
 //  Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4staticvalue_p.h>
+#include <QtQml/private/qv4staticvalue_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  ReturnedValue QV4::Encode::undefined()
@@ -81,9 +81,9 @@ void ritual_ZN3QV46EncodeD1Ev(QV4::Encode *self) {
   delete self;
 }
 
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4string_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4string_p.h>
 
 //  QV4::Encode::Encode<QV4::Heap::Base>(QV4::Heap::Base *o)
 extern "C" Q_DECL_EXPORT

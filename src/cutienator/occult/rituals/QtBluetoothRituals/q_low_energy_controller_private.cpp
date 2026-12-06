@@ -9,11 +9,11 @@
 //  defined(Q_OS_LINUX), which Qt does not write there; its rituals no longer
 //  stand under defined(Q_OS_LINUX), as the code taken from Qt they call no
 //  longer does. Kept as it is when the generator runs again.
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #include <QtBluetooth/qlowenergycontroller.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergycontrollerbase_p.h>
+#include <QtBluetooth/private/qlowenergycontrollerbase_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/qbluetoothuuid.h>
 #include <QtCore/qbytearray.h>

@@ -4,9 +4,9 @@
 //  Not written: 'versionsForImage', 'applicationVersion' and
 //  'libraryVersion', which give a 'std::pair'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
+#include <QtCore/private/qcore_mac_p.h>
 #include <QtCore/qoperatingsystemversion.h>
 
 //  QOperatingSystemVersion QMacVersion::buildSDK(VersionTarget target)

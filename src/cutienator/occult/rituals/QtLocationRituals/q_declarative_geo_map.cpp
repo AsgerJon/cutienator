@@ -3,14 +3,14 @@
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomap_p.h>
+#include <QtLocation/private/qdeclarativegeomap_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeomaptype_p.h>
+#include <QtLocation/private/qgeomaptype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtPositioning/qgeocoordinate.h>
 #include <QtPositioning/qgeoshape.h>
@@ -24,8 +24,8 @@
 #include <QtQuick/qquickitem.h>
 #include <QtGui/qimage.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameracapabilities_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
+#include <QtLocation/private/qgeocameracapabilities_p.h>
+#include <QtLocation/private/qgeocameradata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -1864,7 +1864,7 @@ void ritual_own_ZN18QDeclarativeGeoMap14geometryChangeERK6QRectFS2_(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitemview_p.h>
+#include <QtLocation/private/qdeclarativegeomapitemview_p.h>
 #include <QtPositioning/qgeorectangle.h>
 
 //  reads the data member QQuickWindow * QDeclarativeGeoMap::m_window
@@ -2396,8 +2396,8 @@ void ritual_set_18QDeclarativeGeoMap13m_visibleArea(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeomap_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapcopyrightsnotice_p.h>
+#include <QtLocation/private/qgeomap_p.h>
+#include <QtLocation/private/qdeclarativegeomapcopyrightsnotice_p.h>
 
 //  reads the data member QPointer<QGeoMap> QDeclarativeGeoMap::m_map
 extern "C" Q_DECL_EXPORT

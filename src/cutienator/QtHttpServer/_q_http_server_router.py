@@ -4,7 +4,9 @@ QHttpServerRouter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtHttpServer/qhttpserverrouter.h, Qt 6.12.0. Changes made here are lost.
+#  QtHttpServer/qhttpserverrouter.h, Qt 6.12.0. Changes made here are lost,
+#  save 'addRule', 'addRuleHelper', '_refuseHandedRule', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, Never, Optional, Tuple
 
   from ..QtCore import QMetaType
   from . import QAbstractHttpServer, QHttpServerRequest, QHttpServerResponder
@@ -44,9 +46,9 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouter that has a ritual and that Python
-  can call so far, 6 names in all: 'd_func', 'addConverter',
-  'removeConverter', 'clearConverters', 'converters', 'handleRequest'. It can
-  be made from Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'd_func', 'addConverter',
+  'removeConverter', 'clearConverters', 'converters', 'handleRequest',
+  'addRuleHelper'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +66,8 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 18 functions Qt declares: 4 forbidden; 3 a template; 1 not a gap.
+  7 of the 18 functions Qt declares: 4 forbidden; 2 a template; 1 not a gap.
+  One more template, 'addRuleHelper', has a ritual written by hand.
 
   What to expect
   --------------
@@ -78,8 +81,23 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QHttpServerRouter.
   - Each name of Qt's QHttpServerRouter that has no cute function yet,
-    'addRule', 'addRuleHelper', 'addRuleImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addRuleImpl', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
+  - Qt's template 'addRule', which C++ is told the type of a handler in
+    angle brackets, is written by hand, in Python on 'addRuleHelper': the
+    handler itself comes after the rule, as 'router.addRule(rule, page)',
+    and the types C++ reads off its declaration are the classes its
+    parameters are annotated with, as 'def page(number: int) -> str'. They
+    may be handed over as a tuple after it, which is what C++ writes as
+    'ViewTraits'. Qt owns the rule from the call on, and removes one it
+    refuses: None comes back then, and the rule handed over is gone. A
+    rule handed over again is refused with 'RuntimeError'.
+  - Qt's template 'addRuleHelper', the inner step of 'addRule', is written
+    by hand, on a ritual written by hand: the places C++ writes as the type
+    of an empty object are any iterable of whole numbers, and the classes
+    of the parameters come after them, as 'router.addRuleHelper(rule,
+    range(2), (int, str))'. Qt is handed the QMetaType of each, at most 64
+    of them.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,27 +313,240 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     #  void QHttpServerRouter::clearConverters()
     self.uglySide.call('ritual_ZN17QHttpServerRouter15clearConvertersEv')
 
-  @staticmethod
-  def addRule(*__, **_) -> Never:
+  @overload(WAIT['QHttpServerRouterRule'], object)
+  @overload(WAIT['QHttpServerRouterRule'], object, tuple)
+  def addRule(
+      self,
+      rule: Any,
+      viewHandler: Callable,
+      viewTraits: Optional[Tuple[type, ...]] = None,
+  ) -> Any:
     """
-    Qt's 'QHttpServerRouter::addRule': a template: a pattern and no single
-    function.
+    Adds a rule to the router, for a handler taking the pieces of the path
+    of the rule, as Qt's template 'QHttpServerRouterRule
+    *QHttpServerRouter::addRule<ViewHandler,
+    ViewTraits>(std::unique_ptr<QHttpServerRouterRule> rule)' does. Written
+    by hand, as Qt's: 'addRuleHelper' over every parameter of the handler.
+
+    C++ is told the type of the handler in angle brackets, and reads the
+    types of its parameters off it: by them Qt writes the regular
+    expression each '<arg>' of the path of the rule is found by. Python is
+    handed the handler itself, after the rule, and reads the classes of its
+    parameters off its annotations, see
+    'QHttpServerRouterRule._findViewTraits'; or takes them as 'viewTraits',
+    after the handler, as C++ writes 'ViewTraits' after 'ViewHandler':
+
+      def page(name: str, number: int) -> None:
+        ...
+
+      router.addRule(rule, page)
+      router.addRule(rule, page, (str, int))
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrouter.html#addRule
+
+    Parameters
+    ----------
+
+    rule : QHttpServerRouterRule
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QHttpServerRouterRule> of C++; Python must have owned
+      it alone.
+
+    viewHandler : Callable
+      The handler the rule calls, read for the classes of its parameters
+      and not kept: the rule has the function Qt calls.
+
+    viewTraits : Optional[Tuple[type, ...]]
+      The class of each parameter of the handler, in order. May be left
+      out: they are then read off the handler.
+
+    Returns
+    -------
+
+    Optional[QHttpServerRouterRule]
+      The rule, which the router now holds. None where Qt refuses the rule:
+      its methods are none Qt knows, its path has an '<arg>' no parameter
+      fills, a parameter is of a type the router has no converter for, or
+      its context lives in another thread than the server. Qt has removed
+      the rule then, as C++ removes what a std::unique_ptr held: the cute
+      rule handed over stands for nothing, and must not be used again.
+
+    Raises
+    ------
+
+    TypeError
+      What the C++ compiler refuses: a handler with a parameter that says
+      no class, or one of a type that cannot be copied. Nothing reaches
+      C++ then, and the rule stays as it was.
+
+    RuntimeError
+      The rule was handed to Qt before, which owns it or has removed it;
+      see 'addRuleHelper'.
     """
-    raise NotImplementedError(
-        "'QHttpServerRouter.addRule' has no cute function yet. Qt's "
-        "'QHttpServerRouter::addRule': a template: a pattern and no single "
-        "function.")
+    from . import QHttpServerRouterRule
+    #  Asked first: a rule Qt has removed must not be asked for its
+    #  context.
+    QHttpServerRouter._refuseHandedRule(rule)
+    if viewTraits is None:
+      viewTraits = QHttpServerRouterRule._findViewTraits(
+          rule.contextObject(), viewHandler)
+    #  Qt's 'ViewTraits::Arguments::Indexes': the place of every parameter.
+    return self.addRuleHelper(rule, range(len(viewTraits)), viewTraits)
+
+  @overload(WAIT['QHttpServerRouterRule'], object, tuple)
+  def addRuleHelper(
+      self,
+      rule: Any,
+      indexes: Any,
+      viewTraits: Tuple[type, ...],
+  ) -> Any:
+    """
+    Adds a rule to the router by the types of the parameters of a handler
+    at the places given, as Qt's template 'QHttpServerRouterRule
+    *QHttpServerRouter::addRuleHelper<ViewTraits,
+    Idx...>(std::unique_ptr<QHttpServerRouterRule> rule,
+    std::index_sequence<Idx...>)' does, the inner step of 'addRule'.
+    Written by hand: Qt's line is 'addRuleImpl' with the list of the
+    QMetaType of each place, and a ritual written by hand runs Qt's
+    'addRuleImpl' with that list. What Python refuses, it refuses before
+    anything reaches C++: the rule then stays as it was.
+
+    The places, which C++ writes as the type of an empty object, are any
+    iterable of whole numbers, as 'range(2)' or '(0, 1)'. The classes of
+    the parameters, which C++ writes as 'ViewTraits' in angle brackets,
+    come after the values. For the QMetaType of a class see
+    'QHttpServerRouterRule._findMetaType': a QHttpServerRequest and a
+    QHttpServerResponder are 'void', which stands for no piece of a path.
+
+    C++ makes the list Qt takes only of types written out in the code, so
+    the ritual holds one written out for each length up to 64, and a longer
+    one is refused here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverrouter.html#addRuleHelper
+
+    Parameters
+    ----------
+
+    rule : QHttpServerRouterRule
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QHttpServerRouterRule> of C++; Python must have owned
+      it alone.
+
+    indexes : Any
+      The places of the parameters Qt is told the types of, counted from 0.
+
+    viewTraits : Tuple[type, ...]
+      The class of each parameter of the handler, in order.
+
+    Returns
+    -------
+
+    Optional[QHttpServerRouterRule]
+      The rule, which the router now holds. None where Qt refuses the rule,
+      which it has removed then; see 'addRule'.
+
+    Raises
+    ------
+
+    TypeException
+      'indexes' is no iterable of whole numbers.
+
+    IndexError
+      A place is none of a parameter of the handler.
+
+    TypeError
+      What the C++ compiler refuses: a parameter of a type that cannot be
+      copied, or of no type Qt knows.
+
+    ValueError
+      More than 64 places are given.
+
+    RuntimeError
+      The rule was handed to Qt before, by this function or another:
+      Qt owns it, or removed it, and would remove it twice, where C++
+      has no std::unique_ptr of it any more to hand over.
+    """
+    import ctypes
+    import weakref
+    from collections.abc import Iterable
+    from worktoy.waitaminute import TypeException
+    from . import QHttpServerRouterRule
+    try:
+      places = [*iter(indexes)]
+    except TypeError as typeError:
+      raise TypeException('indexes', indexes, Iterable) from typeError
+    metaTypes = []
+    for place in places:
+      if isinstance(place, bool) or not isinstance(place, int):
+        raise TypeException('indexes', place, int)
+      if not 0 <= place < len(viewTraits):
+        infoSpec = """The handler has %d parameters, and none at the place
+        %d."""
+        info = infoSpec % (len(viewTraits), place)
+        raise IndexError(' '.join(info.split()))
+      metaTypes.append(
+          QHttpServerRouterRule._findMetaType(viewTraits[place]))
+    #  As many as the ritual has a list written out for: 'cuteMostTypes' of
+    #  its ritual file.
+    if len(metaTypes) > 64:
+      infoSpec = """Qt's 'addRuleImpl' takes the types as a list written
+      out in C++, which the ritual has for up to 64 types, and %d are
+      given."""
+      raise ValueError(' '.join((infoSpec % len(metaTypes)).split()))
+    handed = QHttpServerRouter._refuseHandedRule(rule)
+    ruleAddress = self._addressOf(rule)
+    #  The ritual takes the addresses of the QMetaType objects, as an
+    #  array, and their count. 'metaTypes' holds the objects until it has
+    #  run; Qt copies what it keeps.
+    addresses = [self._valueOf(metaType) for metaType in metaTypes]
+    array = (ctypes.c_void_p * len(addresses))(*addresses)
+    address = self.uglySide.call(
+        'ritual_cute_http_router_add_rule', ruleAddress,
+        ctypes.addressof(array), len(addresses),
+    )
+
+    def forget(ref: Any, at: int = ruleAddress) -> None:
+      """Lets go of the note of a rule whose cute object has gone."""
+      if handed.get(at, None) is ref:
+        del handed[at]
+
+    handed[ruleAddress] = weakref.ref(rule, forget)
+    return QHttpServerRouterRule._cuteAt(address)
 
   @staticmethod
-  def addRuleHelper(*__, **_) -> Never:
+  def _refuseHandedRule(rule: Any) -> dict:
     """
-    Qt's 'QHttpServerRouter::addRuleHelper': a template: a pattern and no
-    single function.
+    Refuses a rule handed to Qt before, which C++ cannot do, as Qt takes
+    a rule as a std::unique_ptr the caller has no more after the call.
+    Qt owns such a rule, or has removed it where it refused it: handed
+    again, Qt would remove it twice, and a removed one must not even be
+    asked for its context. Written by hand, for 'addRule' and
+    'addRuleHelper'.
+
+    Returns
+    -------
+
+    dict
+      The notes of the rules handed to Qt: by the address of each, a
+      weak reference to its cute object, which 'addRuleHelper' adds the
+      rule to once Qt has it. A note goes with its cute object.
+
+    Raises
+    ------
+
+    RuntimeError
+      The rule was handed to Qt before.
     """
-    raise NotImplementedError(
-        "'QHttpServerRouter.addRuleHelper' has no cute function yet. Qt's "
-        "'QHttpServerRouter::addRuleHelper': a template: a pattern and no "
-        "single function.")
+    handed = globals().setdefault('__handed_rules__', dict())
+    address = rule.uglySide.getAddress()
+    before = handed.get(address, None)
+    if before is not None and before() is rule:
+      infoSpec = """The rule at %s was handed to Qt before, which owns
+      it from then on, or has removed it where it refused it. Make a
+      new rule."""
+      raise RuntimeError(' '.join((infoSpec % hex(address)).split()))
+    return handed
 
   @staticmethod
   def addRuleImpl(*__, **_) -> Never:

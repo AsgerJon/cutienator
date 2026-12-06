@@ -3,6 +3,7 @@
 //  ritual file of a class holds these, as 'q_url.cpp' holds the rituals
 //  of the list of QUrl.
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 #include <QtCore/qstring.h>
 
 //  QList<QString>::QList()
@@ -35,4 +36,22 @@ QString *ritual_list_at_QString(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QString(QList<QString> *self) {
   delete self;
+}
+
+//  The QMetaType of each kind above, as QMetaType::fromType gives it, and
+//  its QMetaSequence or QMetaAssociation, as fromContainer gives it
+//  (added by hand on 2026-12-06, as MetaTypeExpert writes it for the
+//  kinds of a class): Qt knows such a type by its name only once
+//  something has registered it.
+
+//  the QMetaType of QList<QString>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QString() {
+  return new QMetaType(QMetaType::fromType<QList<QString>>());
+}
+
+//  the QMetaSequence of QList<QString>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QString() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QString>>());
 }

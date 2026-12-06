@@ -5,9 +5,9 @@
 //  header writes out is called, and its virtual destructor through the
 //  object. Not written: the constructors and 'waitCallback'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtCore/6.12.0/QtCore/private/qwineventnotifier_p.h>
+#include <QtCore/private/qwineventnotifier_p.h>
 
 //  QWinEventNotifier *QWinEventNotifierPrivate::q_func()
 extern "C" Q_DECL_EXPORT

@@ -1,7 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPdf/qpdfselection.h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtPdf/6.12.0/QtPdf/private/qtpdfglobal_p.h>
+#include <QtPdf/private/qtpdfglobal_p.h>
 #include <QtPdf/qpdfselection.h>
 #include <QtGui/qpolygon.h>
 #include <QtCore/qstring.h>

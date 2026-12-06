@@ -20,16 +20,16 @@
 //  of the file that changes while Qt runs is this file's own, for the
 //  objects made here.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickmacstyle_mac_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickmacstyle_mac_p_p.h>
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
-#include <QtGui/6.12.0/QtGui/private/qcoregraphics_p.h>
-#include <QtGui/6.12.0/QtGui/private/qguiapplication_p.h>
-#include <QtGui/6.12.0/QtGui/private/qmacstyle_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickcontrol_p.h>
+#include <QtQuickNativeStyle/private/qquickmacstyle_mac_p.h>
+#include <QtQuickNativeStyle/private/qquickmacstyle_mac_p_p.h>
+#include <QtCore/private/qcore_mac_p.h>
+#include <QtGui/private/qcoregraphics_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtGui/private/qmacstyle_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtQuickTemplates2/private/qquickcontrol_p.h>
 #include <qpa/qplatformfontdatabase.h>
 #include <qpa/qplatformnativeinterface.h>
 #include <qpa/qplatformtheme.h>

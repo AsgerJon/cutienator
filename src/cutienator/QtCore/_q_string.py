@@ -6,8 +6,10 @@ QString binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstring.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written
-#  by hand on 2026-12-05 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-05, and '_findWholeArg', 'arg', '_findChar8',
+#  '_nextTokens', '_walkTokens', 'assign_helper_char8', 'removeIf',
+#  'removeIf_helper', 'tokenize', written by hand on 2026-12-06 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +23,7 @@ from ..occult import Rituals
 from . import Qt, QArrayData, QChar, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Never, Optional, Tuple
+  from typing import Any, Iterator, Never, Optional, Tuple, Union
 
   from . import QByteArray, QByteArrayView, QLatin1String, QRegularExpression
   from . import QRegularExpressionMatch
@@ -53,7 +55,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QString that has a ritual and that Python can call
-  so far, 128 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
+  so far, 132 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
   'isEmpty', 'resize', 'resizeForOverwrite', 'fill', 'truncate', 'chop',
   'slice', 'capacity', 'reserve', 'squeeze', 'unicode', 'data', 'constData',
   'detach', 'isDetached', 'isSharedWith', 'clear', 'at', '__getitem__',
@@ -77,8 +79,9 @@ class QString(CuteMixin, metaclass=MetaCute):
   'sliced_helper', 'toLower_helper', 'toUpper_helper', 'toCaseFolded_helper',
   'trimmed_helper', 'simplified_helper', 'toLatin1_helper',
   'toLatin1_helper_inplace', 'toUtf8_helper', 'toLocal8Bit_helper',
-  'toUcs4_helper', 'toIntegral_helper', 'verify'. It can be made from Python,
-  in 7 ways; see '__init__'.
+  'toUcs4_helper', 'toIntegral_helper', 'verify', 'arg',
+  'assign_helper_char8', 'removeIf_helper', 'tokenize'. It can be made from
+  Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -452,7 +455,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  36 of the 417 functions Qt declares: 18 a template; 17 not a gap; 1 takes
+  32 of the 417 functions Qt declares: 14 a template; 17 not a gap; 1 takes
   any number of arguments.
 
   What to expect
@@ -466,13 +469,34 @@ class QString(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QString back gives a copy the ritual made for Python,
     in a new cute QString.
-  - Each name of Qt's QString that has no cute function yet, 'arg',
-    'asprintf', 'assign_helper_char8', 'crbegin', 'crend', 'data_ptr',
-    'fromStdString', 'fromStdU16String', 'fromStdU32String',
-    'fromStdWString', 'rbegin', 'removeIf', 'removeIf_helper', 'rend',
-    'toStdString', 'toStdU16String', 'toStdU32String', 'toStdWString',
-    'tokenize', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QString that has no cute function yet, 'asprintf',
+    'crbegin', 'crend', 'data_ptr', 'fromStdString', 'fromStdU16String',
+    'fromStdU32String', 'fromStdWString', 'rbegin', 'rend', 'toStdString',
+    'toStdU16String', 'toStdU32String', 'toStdWString', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's templates taking a function, 'removeIf' and its inner step
+    'removeIf_helper', are written by hand: any callable of Python is
+    taken, as 'removeIf(lambda c: c.isDigit())'. Qt calls it with each
+    element, a QChar, while the call runs; what it raises is raised by the
+    call, and the text then stays as it was. 'removeIf' is Qt's own two
+    lines in Python, on 'removeIf_helper', and has no ritual of its own.
+  - Qt's template taking any number of flags, 'tokenize', is written by
+    hand: the needle is a str, a QChar, a QLatin1Char or a QLatin1String,
+    and after it come at most one Qt.SplitBehavior and one
+    Qt.CaseSensitivity, in either order, as 'tokenize(",",
+    Qt.SplitBehavior.SkipEmptyParts)'. Qt's 'QStringTokenizer', which has
+    no cute class, is an iterator of Python: it gives each token as a str,
+    found when it is asked for, and holds a copy of the text.
+  - Qt's template taking a pair of iterators, 'assign_helper_char8', is
+    written by hand: the pair is one iterable of Python giving single
+    bytes, as 'assign_helper_char8(b"abc")', which Qt reads as UTF-8.
+  - Qt's template taking its type from an argument, 'arg' for a whole
+    number, is written by hand: the type is that of the number given, a
+    bool, an int for C++'s 'int', one of cutienator's sized numbers, as
+    'arg(quint64(7))', or a member of an enum of Qt. Qt's other templates of
+    'arg', for a number with a fraction, for text and for several texts,
+    have no cute function yet: 'arg' with a 'float' or with one 'str' raises
+    'NotImplementedError'.
   """
 
   #  The enums Qt writes inside QString, each a class in here as in C++, and
@@ -6178,12 +6202,191 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  void QString::verify(qsizetype pos, qsizetype n) const
     self.uglySide.call('ritual_ZNK7QString6verifyExx', pos, n)
 
-  @staticmethod
-  def arg(*__, **_) -> Never:
-    """Qt's 'QString::arg': a template: a pattern and no single function."""
+  @overload(int)
+  @overload(int, int)
+  @overload(int, int, int)
+  @overload(int, int, int, QChar)
+  @overload(CuteNum)
+  @overload(CuteNum, int)
+  @overload(CuteNum, int, int)
+  @overload(CuteNum, int, int, QChar)
+  @overload(CuteFlags)
+  @overload(CuteFlags, int)
+  @overload(CuteFlags, int, int)
+  @overload(CuteFlags, int, int, QChar)
+  def arg(
+      self,
+      a: Union[int, CuteNum, CuteFlags],
+      fieldWidth: int = 0,
+      base: int = 10,
+      fillChar: Optional[QChar] = None,
+  ) -> str:
+    """
+    Gives a copy of this text with its lowest numbered place marker, as
+    '%1', replaced by a whole number, as Qt's template 'QString
+    QString::arg<T>(T a, int fieldWidth, int base, QChar fillChar) const'
+    for whole numbers. Written by hand: the type is that of the number
+    given, as C++ takes it from the argument, and it decides whether Qt
+    writes the number with a sign or without one:
+
+    - An int is C++'s 'int', written with a sign, by the ritual of the
+      template for 'int'. One that C++'s 'int' cannot hold is the wider
+      number with a sign C++ has there, a 'qlonglong'.
+    - A bool is C++'s 'bool', written as 1 or 0, by the ritual of the
+      template for 'bool'.
+    - One of cutienator's sized numbers is written with a sign, as
+      'qint64', or without one, as 'quint64', by the function Qt's template
+      hands every whole number to, 'arg_impl'.
+    - A member of an enum of Qt, or a value of a flags enum, is written as
+      its number, by 'arg_impl' as well. C++ refuses a member of a scoped
+      enum ('enum class'), and so does this.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#arg
+
+    Parameters
+    ----------
+
+    a : Union[int, CuteNum, CuteFlags]
+      The whole number.
+
+    fieldWidth : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    base : int
+      The base the number is written in, from 2 to 36, passed on as it is.
+      May be left out, as in Qt: it is then 10.
+
+    fillChar : Optional[QChar]
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+      May be left out, as in Qt: it is then a space.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+
+    Raises
+    ------
+
+    TypeError
+      'a' is a member of a scoped enum.
+
+    OverflowError
+      'a' is an int that no 'qlonglong' holds, or the number of a member
+      that 64 bits do not hold.
+
+    ValueError
+      'base' is not from 2 to 36, which Qt asks for.
+    """
+    ritualName, number = QString._findWholeArg(a)
+    if not 2 <= base <= 36:
+      #  Qt says the base "must be between 2 and 36" and checks nothing:
+      #  with 0 or 1 its writing of the digits ends the program.
+      infoSpec = """Qt's 'QString::arg' writes a whole number in a base
+      from 2 to 36, not %d."""
+      raise ValueError(' '.join((infoSpec % base).split()))
+    fill = QChar(0x20, 0) if fillChar is None else fillChar
+    #  QString QString::arg<T>(T a, int fieldWidth, int base, QChar
+    #      fillChar) const
+    return self.uglySide.call(
+        ritualName, number, fieldWidth, base, self._valueOf(fill),
+    )
+
+  @overload(float)
+  @overload(float, int)
+  @overload(float, int, int)
+  @overload(float, int, int, QChar)
+  @overload(float, int, str)
+  @overload(float, int, str, int)
+  @overload(float, int, str, int, QChar)
+  @overload(str)
+  @overload(str, int)
+  @overload(str, int, QChar)
+  def arg(self, *__: object, **_: object) -> Never:
+    """
+    Qt's other templates of 'QString::arg', for a number with a fraction
+    and for text: each a template, a pattern and no single function, with
+    no cute function yet. A 'float' is refused here even where it is a
+    whole number, which the cute function for whole numbers would write
+    as one.
+    """
     raise NotImplementedError(
-        "'QString.arg' has no cute function yet. Qt's 'QString::arg': a "
-        "template: a pattern and no single function.")
+        "'QString.arg' has no cute function yet for a number with a "
+        "fraction or for text. Qt's 'QString::arg': a template: a pattern "
+        "and no single function.")
+
+  @overload(complex)
+  @overload(complex, int)
+  @overload(complex, int, int)
+  @overload(complex, int, int, QChar)
+  def arg(self, a: complex, *__: object) -> Never:
+    """
+    Refuses a complex number, also one that is a whole number, as 3+0j:
+    none of Qt's templates of 'QString::arg' takes one, and the cute
+    function for whole numbers would write it as the int 3. Written by
+    hand.
+    """
+    infoSpec = """Qt's 'QString::arg' takes a whole number, a number
+    with a fraction or text, not a 'complex'."""
+    raise TypeError(' '.join(infoSpec.split()))
+
+  @staticmethod
+  def _findWholeArg(a: Any) -> Tuple[str, Any]:
+    """Gives the ritual a whole number goes to in Qt's template of 'arg'
+    for whole numbers, and the number as that ritual takes it: the ritual
+    of the template for 'int' or for 'bool', or the one of Qt's
+    'arg_impl' with a sign ('qlonglong') or without ('qulonglong'), which
+    the template hands a whole number of every other type to. Written by
+    hand.
+
+    Raises
+    ------
+
+    TypeError
+      'a' is a member of a scoped enum, which Qt's template refuses.
+
+    OverflowError
+      'a' is an int that no 'qlonglong' holds, or the number of a member
+      that 64 bits do not hold.
+    """
+    from ..cute import CuteNumber
+    signedRitual = 'ritual_ZNK7QString8arg_implExii5QChar'
+    unsignedRitual = 'ritual_ZNK7QString8arg_implEyii5QChar'
+    if isinstance(a, (CuteNum, CuteFlags)):
+      if type(a).isScoped():
+        infoSpec = """Qt's 'QString::arg' takes a member of an enum, but
+        not of a scoped one ('enum class'), as '%s': give its number, as
+        'member.value'."""
+        raise TypeError(' '.join((infoSpec % type(a).__name__).split()))
+      #  Qt writes it as the whole number the enum is kept as, with a sign
+      #  or without. A number below 0 is kept with a sign; any other reads
+      #  the same either way.
+      number = a.value
+      if not -2 ** 63 <= number <= 2 ** 64 - 1:
+        infoSpec = """C++ keeps a member of an enum in 64 bits at most,
+        and '%s' has the number %d: 'QString.arg' cannot write it."""
+        info = infoSpec % (type(a).__name__, number)
+        raise OverflowError(' '.join(info.split()))
+      return (signedRitual if number < 0 else unsignedRitual), number
+    if type(a) is bool:
+      #  QString QString::arg<bool>(bool a, int fieldWidth, int base, QChar
+      #      fillChar) const
+      return 'ritual_ZNK7QString3argIbLb1EEES_T_ii5QChar', a
+    if isinstance(a, CuteNumber):
+      signed = type(a).__least__ < 0
+      return (signedRitual if signed else unsignedRitual), int(a)
+    number = int(a)
+    if -2 ** 31 <= number <= 2 ** 31 - 1:
+      #  QString QString::arg<int>(int a, int fieldWidth, int base, QChar
+      #      fillChar) const
+      return 'ritual_ZNK7QString3argIiLb1EEES_T_ii5QChar', number
+    if -2 ** 63 <= number <= 2 ** 63 - 1:
+      return signedRitual, number
+    infoSpec = """Qt's 'QString::arg' takes a whole number that a
+    'qlonglong' holds, from -9223372036854775808 to 9223372036854775807,
+    not %d: a larger one without a sign is given as 'quint64'."""
+    raise OverflowError(' '.join((infoSpec % number).split()))
 
   @staticmethod
   def asprintf(*__, **_) -> Never:
@@ -6196,16 +6399,119 @@ class QString(CuteMixin, metaclass=MetaCute):
         "QString::asprintf(const char *format)': takes any number of "
         "arguments.")
 
+  def assign_helper_char8(self, first: Any) -> None:
+    """
+    Makes this text what a row of single bytes says in UTF-8, as Qt's
+    template 'void QString::assign_helper_char8<InputIterator>(
+    InputIterator first, InputIterator last)', the inner step of Qt's
+    'assign' for iterators giving single bytes: the pair of iterators of
+    C++ is one iterable of Python, which ends by itself, as
+    'assign_helper_char8(b"abc")'. Written by hand: the bytes are gathered
+    and checked in Python, and a ritual written by hand runs Qt's template
+    over them, one byte at a time, and ends the text in a zero as Qt's
+    'assign' does after its helper.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#assign
+
+    Parameters
+    ----------
+
+    first : Any
+      A bytes, a bytearray, a cute QByteArray, a list, a generator or any
+      other iterable of Python but a str, giving single bytes and nothing
+      else. A single byte is an int from 0 to 255, as going through bytes
+      gives it, a 'quint8', or a str of one letter up to U+00FF, which is
+      C++'s 'char' as going through a cute QByteArray gives it. An empty
+      iterable leaves the text empty. Bytes that are no UTF-8 give U+FFFD,
+      and a letter cut short at the end gives nothing, as Qt's decoder has
+      it when it is handed one byte at a time.
+
+    Raises
+    ------
+
+    TypeError
+      'first' is no iterable ('TypeException'), or is a str, which is text
+      and no row of bytes; or it gives something that is no single byte:
+      a bool, a float, a bytes, a member of an enum, a sized number wider
+      than 8 bits. Qt's template refuses each as it is compiled.
+
+    OverflowError
+      It gives an int that is not from 0 to 255.
+
+    ValueError
+      It gives a str that is not one letter, or a letter beyond U+00FF.
+
+    Nothing reaches C++ then, and the text stays as it was.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing these in.
+    from collections.abc import Iterable
+    from worktoy.waitaminute import TypeException
+    if isinstance(first, str):
+      infoSpec = """Qt's 'QString::assign_helper_char8' takes single
+      bytes, which it reads as UTF-8, not a str, which is text already:
+      'assign' takes that."""
+      raise TypeError(' '.join(infoSpec.split()))
+    try:
+      iterator = iter(first)
+    except TypeError as typeError:
+      raise TypeException('first', first, Iterable) from typeError
+    data = bytes(
+        QString._findChar8(index, unit)
+        for index, unit in enumerate(iterator))
+    #  void QString::assign_helper_char8<InputIterator>(InputIterator
+    #      first, InputIterator last)
+    self.uglySide.call(
+        'ritual_cute_string_assign_helper_char8', data, len(data),
+    )
+
   @staticmethod
-  def assign_helper_char8(*__, **_) -> Never:
+  def _findChar8(index: int, unit: Any) -> int:
+    """Gives the number, from 0 to 255, of one single byte that the
+    iterable handed to 'assign_helper_char8' gave at the place 'index':
+    an int from 0 to 255, a sized number of 8 bits, as 'quint8', or a str
+    of one letter up to U+00FF, which is C++'s 'char' as a cute QByteArray
+    gives it. Written by hand: Qt's template takes 'char', 'uchar',
+    'signed char' and 'char8_t', and refuses every other type as it is
+    compiled.
+
+    Raises
+    ------
+
+    TypeError
+      'unit' is of a type that is no single byte.
+
+    OverflowError
+      'unit' is an int that is not from 0 to 255.
+
+    ValueError
+      'unit' is a str that is not one letter, or a letter beyond U+00FF.
     """
-    Qt's 'QString::assign_helper_char8': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QString.assign_helper_char8' has no cute function yet. Qt's "
-        "'QString::assign_helper_char8': a template: a pattern and no "
-        "single function.")
+    from ..cute import CuteNumber
+    cls = type(unit)
+    if cls is str:
+      if len(unit) == 1 and ord(unit) <= 0xff:
+        return ord(unit)
+      infoSpec = """Qt's 'QString::assign_helper_char8' takes single
+      bytes, and a str stands for one only where it is one letter up to
+      U+00FF: %r, given at place %d, is none."""
+      raise ValueError(' '.join((infoSpec % (unit, index)).split()))
+    if cls is int:
+      if 0 <= unit <= 0xff:
+        return unit
+      infoSpec = """Qt's 'QString::assign_helper_char8' takes single
+      bytes, from 0 to 255, not %d, given at place %d."""
+      raise OverflowError(' '.join((infoSpec % (unit, index)).split()))
+    if isinstance(unit, CuteNumber):
+      #  A sized number of 8 bits, with a sign or without: C++'s 'signed
+      #  char' or 'uchar'. One with a sign below 0 is the byte C++ keeps
+      #  it as.
+      if cls.__most__ - cls.__least__ == 0xff:
+        return int(unit) & 0xff
+    infoSpec = """Qt's 'QString::assign_helper_char8' takes single bytes:
+    an int from 0 to 255, a 'quint8' or a str of one letter, not a '%s',
+    given at place %d."""
+    raise TypeError(' '.join((infoSpec % (cls.__name__, index)).split()))
 
   @staticmethod
   def crbegin(*__, **_) -> Never:
@@ -6311,25 +6617,105 @@ class QString(CuteMixin, metaclass=MetaCute):
         "iterator of C++, 'QString::const_reverse_iterator', which has no "
         "cute class: Python goes through it backwards with reversed(x).")
 
-  @staticmethod
-  def removeIf(*__, **_) -> Never:
+  def removeIf(self, pred: Any) -> str:
     """
-    Qt's 'QString::removeIf': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QString.removeIf' has no cute function yet. Qt's "
-        "'QString::removeIf': a template: a pattern and no single function.")
+    Removes every element a function of Python says yes to, as Qt's
+    template 'QString &QString::removeIf<Predicate>(Predicate pred)':
+    'text.removeIf(lambda c: c.isDigit())'. Written by hand, as Qt's own
+    two lines: 'removeIf_helper' does the removing, and the text is given
+    back.
 
-  @staticmethod
-  def removeIf_helper(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#removeIf
+
+    Parameters
+    ----------
+
+    pred : Any
+      Any callable of Python taking one element, a QChar, and giving
+      something true where the element is to go; see 'removeIf_helper'.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+
+    Raises
+    ------
+
+    TypeException
+      'pred' is no callable. Nothing reaches C++ then.
+
+    BaseException
+      Whatever 'pred' raised. The text stays as it was.
     """
-    Qt's 'QString::removeIf_helper': a template: a pattern and no single
-    function.
+    self.removeIf_helper(pred)
+    return Rituals.takeText(self._valueOf(self))
+
+  def removeIf_helper(self, pred: Any) -> int:
     """
-    raise NotImplementedError(
-        "'QString.removeIf_helper' has no cute function yet. Qt's "
-        "'QString::removeIf_helper': a template: a pattern and no single "
-        "function.")
+    Removes every element a function of Python says yes to and gives how
+    many went, as Qt's template 'qsizetype
+    QString::removeIf_helper<Predicate>(Predicate pred)', the inner step
+    of 'removeIf'. Written by hand: a ritual written by hand runs Qt's
+    template with a predicate of C++ that asks the function of Python.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#removeIf
+
+    Parameters
+    ----------
+
+    pred : Any
+      Any callable of Python. Qt calls it once for each element, from the
+      first to the last, with the element as a new cute QChar, as 'at'
+      gives it, and removes the element where what comes back is true, as
+      'bool' has it. Qt calls it only while this call runs, so nothing
+      holds it afterwards.
+
+    Returns
+    -------
+
+    int
+      How many elements were removed.
+
+    Raises
+    ------
+
+    TypeException
+      'pred' is no callable. Nothing reaches C++ then.
+
+    BaseException
+      Whatever 'pred' raised, raised here once Qt is done: 'pred' is asked
+      no more after it, and the text stays as it was, with every element.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing these in.
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    if not callable(pred):
+      raise TypeException('pred', pred, Callable)
+    raised = []
+
+    def askPython(unit: int) -> int:
+      """Asks 'pred' for Qt about the element of the number 'unit': 1 to
+      remove it, 0 to keep it, -1 where 'pred' raised."""
+      try:
+        return 1 if pred(QChar.fromUcs2(unit)) else 0
+      except BaseException as exception:
+        raised.append(exception)
+        return -1
+
+    #  The function of C Qt's predicate calls, held until the ritual has
+    #  run: C++ has its address alone.
+    call = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_ushort)(askPython)
+    #  qsizetype QString::removeIf_helper<Predicate>(Predicate pred)
+    removed = self.uglySide.call(
+        'ritual_cute_string_remove_if',
+        ctypes.cast(call, ctypes.c_void_p).value,
+    )
+    if raised:
+      raise raised[0]
+    return removed
 
   @staticmethod
   def rend(*__, **_) -> Never:
@@ -6394,11 +6780,198 @@ class QString(CuteMixin, metaclass=MetaCute):
         "'std::wstring QString::toStdWString() const': gives a type Python "
         "has no way to take yet.")
 
+  @overload(str)
+  @overload(str, Qt.SplitBehavior)
+  @overload(str, Qt.CaseSensitivity)
+  @overload(str, Qt.SplitBehavior, Qt.CaseSensitivity)
+  @overload(str, Qt.CaseSensitivity, Qt.SplitBehavior)
+  def tokenize(
+      self,
+      needle: str,
+      *flags: Union[Qt.SplitBehavior, Qt.CaseSensitivity],
+  ) -> Iterator[str]:
+    """
+    Gives the parts of this text that lie between the places where another
+    text occurs, one at a time, as Qt's template 'auto
+    QString::tokenize<Needle, Flags...>(Needle &&needle, Flags...flags)':
+    'for token in text.tokenize(",")'. Written by hand: rituals written by
+    hand start Qt's tokenizer and ask it for each token.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#tokenize
+
+    What comes back
+    ---------------
+
+    Qt gives a 'QStringTokenizer', a class template that has no cute class:
+    something to go through from the first token to the last, each token
+    found only when it is asked for. In Python that is an iterator, gone
+    through once, and each token is a str; '[*text.tokenize(",")]' is its
+    'toContainer()'. The iterator holds a copy of the text and of the
+    needle, as Qt's tokenizer does for a text about to go: this QString
+    may change, or go, while the tokens are gone through, and they stay
+    those of the text as it was at the call.
+
+    Parameters
+    ----------
+
+    needle : str
+      What lies between two tokens, taken as a QString. An empty one lies
+      before the first letter, between every two letters and after the
+      last.
+
+    *flags : Union[Qt.SplitBehavior, Qt.CaseSensitivity]
+      At most one Qt.SplitBehavior and at most one Qt.CaseSensitivity, in
+      either order, as in Qt. Left out, they are
+      Qt.SplitBehavior.KeepEmptyParts and Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    Iterator[str]
+      The tokens, each found when it is asked for.
+    """
+    #  auto QString::tokenize<QString, Qt::SplitBehavior,
+    #      Qt::CaseSensitivity>(QString &&needle, Qt::SplitBehavior sb,
+    #      Qt::CaseSensitivity cs) &&
+    return self._walkTokens(
+        'ritual_cute_string_tokenize', needle, None, flags)
+
+  @overload(QChar)
+  @overload(QChar, Qt.SplitBehavior)
+  @overload(QChar, Qt.CaseSensitivity)
+  @overload(QChar, Qt.SplitBehavior, Qt.CaseSensitivity)
+  @overload(QChar, Qt.CaseSensitivity, Qt.SplitBehavior)
+  @overload(WAIT['QLatin1Char'])
+  @overload(WAIT['QLatin1Char'], Qt.SplitBehavior)
+  @overload(WAIT['QLatin1Char'], Qt.CaseSensitivity)
+  @overload(WAIT['QLatin1Char'], Qt.SplitBehavior, Qt.CaseSensitivity)
+  @overload(WAIT['QLatin1Char'], Qt.CaseSensitivity, Qt.SplitBehavior)
+  def tokenize(
+      self,
+      needle: Any,
+      *flags: Union[Qt.SplitBehavior, Qt.CaseSensitivity],
+  ) -> Iterator[str]:
+    """
+    Gives the parts of this text that lie between the places where a
+    letter occurs, one at a time, as Qt's template 'auto
+    QString::tokenize<Needle, Flags...>(Needle &&needle, Flags...flags)'
+    with a QChar for a needle. Written by hand; see 'tokenize' with a str
+    for what comes back.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#tokenize
+
+    Parameters
+    ----------
+
+    needle : Any
+      The letter that lies between two tokens: a QChar, or a QLatin1Char,
+      which is taken as the QChar it stands for, as in C++.
+
+    *flags : Union[Qt.SplitBehavior, Qt.CaseSensitivity]
+      At most one Qt.SplitBehavior and at most one Qt.CaseSensitivity, in
+      either order, as in Qt. Left out, they are
+      Qt.SplitBehavior.KeepEmptyParts and Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    Iterator[str]
+      The tokens, each found when it is asked for.
+    """
+    if not isinstance(needle, QChar):
+      needle = QChar.fromUcs2(needle.unicode())
+    #  auto QString::tokenize<QChar, Qt::SplitBehavior,
+    #      Qt::CaseSensitivity>(QChar &&needle, Qt::SplitBehavior sb,
+    #      Qt::CaseSensitivity cs) &&
+    return self._walkTokens(
+        'ritual_cute_string_tokenize_char', self._valueOf(needle), None,
+        flags)
+
+  @overload(QLatin1String)
+  @overload(QLatin1String, Qt.SplitBehavior)
+  @overload(QLatin1String, Qt.CaseSensitivity)
+  @overload(QLatin1String, Qt.SplitBehavior, Qt.CaseSensitivity)
+  @overload(QLatin1String, Qt.CaseSensitivity, Qt.SplitBehavior)
+  def tokenize(
+      self,
+      needle: QLatin1String,
+      *flags: Union[Qt.SplitBehavior, Qt.CaseSensitivity],
+  ) -> Iterator[str]:
+    """
+    Gives the parts of this text that lie between the places where a text
+    of Latin-1 occurs, one at a time, as Qt's template 'auto
+    QString::tokenize<Needle, Flags...>(Needle &&needle, Flags...flags)'
+    with a QLatin1StringView for a needle. Written by hand; see 'tokenize'
+    with a str for what comes back.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#tokenize
+
+    Parameters
+    ----------
+
+    needle : QLatin1String
+      What lies between two tokens. Qt's tokenizer keeps the view and not
+      the letters it shows, so the iterator holds the cute QLatin1String
+      for as long as it is gone through.
+
+    *flags : Union[Qt.SplitBehavior, Qt.CaseSensitivity]
+      At most one Qt.SplitBehavior and at most one Qt.CaseSensitivity, in
+      either order, as in Qt. Left out, they are
+      Qt.SplitBehavior.KeepEmptyParts and Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    Iterator[str]
+      The tokens, each found when it is asked for.
+    """
+    #  auto QString::tokenize<QLatin1StringView, Qt::SplitBehavior,
+    #      Qt::CaseSensitivity>(QLatin1StringView &&needle,
+    #      Qt::SplitBehavior sb, Qt::CaseSensitivity cs) &&
+    return self._walkTokens(
+        'ritual_cute_string_tokenize_latin1', self._valueOf(needle), needle,
+        flags)
+
+  def _walkTokens(
+      self,
+      ritualName: str,
+      needle: Any,
+      held: Any,
+      flags: Tuple[Any, ...],
+  ) -> Iterator[str]:
+    """Starts Qt's tokenizer on a copy of this text, by the ritual named,
+    which takes the needle as 'needle', and gives the iterator of its
+    tokens; see '_nextTokens'. Of 'flags', the one that is a
+    Qt.CaseSensitivity says whether case counts and the other how empty
+    tokens are treated: Qt tells the two apart by their types as well.
+    What C++ made for the walk is removed when the iterator goes. Written
+    by hand, for 'tokenize'."""
+    import weakref
+    behavior = Qt.SplitBehavior.KeepEmptyParts
+    cs = Qt.CaseSensitivity.CaseSensitive
+    for flag in flags:
+      if isinstance(flag, Qt.CaseSensitivity):
+        cs = flag
+      else:
+        behavior = flag
+    walk = self.uglySide.call(ritualName, needle, behavior.value, cs.value)
+    tokens = QString._nextTokens(walk, held)
+    dropping = weakref.finalize(
+        tokens, Rituals.callFrom,
+        'QtCore', 'ritual_cute_string_token_drop', walk)
+    dropping.atexit = False
+    return tokens
+
   @staticmethod
-  def tokenize(*__, **_) -> Never:
-    """
-    Qt's 'QString::tokenize': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QString.tokenize' has no cute function yet. Qt's "
-        "'QString::tokenize': a template: a pattern and no single function.")
+  def _nextTokens(walk: int, held: Any) -> Iterator[str]:
+    """Gives each token of a walk of Qt's tokenizer as a str, and has Qt
+    find the next one only when Python asks for it. 'held' is what the
+    walk reads and does not hold itself, a cute QLatin1String or None: it
+    is kept here until the last token is given. Written by hand, for
+    'tokenize'."""
+    while True:
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_cute_string_token_next', walk)
+      if address is None:
+        return
+      yield Rituals.takeText(address)

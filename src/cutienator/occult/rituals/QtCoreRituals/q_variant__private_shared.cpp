@@ -3,7 +3,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qvariant_p.h>
+#include <QtCore/private/qvariant_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QVariant::PrivateShared::PrivateShared()

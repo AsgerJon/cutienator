@@ -3,11 +3,11 @@
 //  on 2026-11-25: added by hand, instances of templates of the class: 2.
 //  Kept as it is when the generator runs again. Also added by hand on
 //  2026-11-25, rituals for functions the generator leaves out: 2.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4staticvalue_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4staticvalue_p.h>
+#include <QtQml/private/qv4value_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QV4::StaticValue::StaticValue()

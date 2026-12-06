@@ -5,9 +5,9 @@
 //  exported one being no exported class itself: only what its header
 //  writes out is called. Not written: the friend 'qHash'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtGui/6.12.0/QtGui/private/qappleiconengine_p.h>
+#include <QtGui/private/qappleiconengine_p.h>
 #include <QtGui/qpalette.h>
 #include <QtCore/qsize.h>
 

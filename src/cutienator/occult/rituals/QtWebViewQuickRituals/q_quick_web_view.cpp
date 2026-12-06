@@ -3,10 +3,10 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtWebViewQuick/6.12.0/QtWebViewQuick/private/qtwebviewquickglobal_p.h>
+#include <QtWebViewQuick/private/qtwebviewquickglobal_p.h>
 #include <QtWebViewQuick/QtWebViewQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebViewQuick/6.12.0/QtWebViewQuick/private/qquickwebview_p.h>
+#include <QtWebViewQuick/private/qquickwebview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>

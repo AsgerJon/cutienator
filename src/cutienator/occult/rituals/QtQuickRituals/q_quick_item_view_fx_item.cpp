@@ -2,13 +2,13 @@
 //  QtQuick/6.12.0/QtQuick/private/qquickitemviewfxitem_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_itemview)
 #if QT_CONFIG(quick_itemview)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemviewfxitem_p_p.h>
+#include <QtQuick/private/qquickitemviewfxitem_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>
@@ -353,7 +353,7 @@ bool ritual_take_QQuickItemViewFxItem(
 #if QT_CONFIG(quick_itemview)
 #if QT_CONFIG(quick_itemview)
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qanimationjobutil_p.h>
+#include <QtQml/private/qanimationjobutil_p.h>
 
 //  reads the data member SelfDeletable QQuickItemViewFxItem::m_selfDeletable
 extern "C" Q_DECL_EXPORT

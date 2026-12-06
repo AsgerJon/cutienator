@@ -6,14 +6,14 @@
 //  generator runs again.
 #include <QtGraphs/qgraphsglobal.h>
 #include <QtGraphsWidgets/qgraphswidgetsglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(graphs_3d_bars3d)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
-#include <QtGraphs/6.12.0/QtGraphs/private/qquickgraphsitem_p.h>
+#include <QtCore/private/qglobal_p.h>
+#include <QtGraphs/private/qquickgraphsitem_p.h>
 #include <QtGraphsWidgets/q3dbarswidgetitem.h>
 #include <QtGraphsWidgets/QtGraphsWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphsWidgets/6.12.0/QtGraphsWidgets/private/q3dbarswidgetitem_p.h>
+#include <QtGraphsWidgets/private/q3dbarswidgetitem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Q3DBarsWidgetItem *Q3DBarsWidgetItemPrivate::q_func()

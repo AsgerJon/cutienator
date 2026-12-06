@@ -10,10 +10,10 @@
 //  Not written: the constructor, 'tr' and the other functions, which
 //  are defined outside the header; the signals.
 #include <QtCore/qglobal.h>
-#include <QtQuickControls2/6.12.0/QtQuickControls2/private/qtquickcontrols2-config_p.h>
+#include <QtQuickControls2/private/qtquickcontrols2-config_p.h>
 #if QT_CONFIG(quickcontrols2_ios)
 #include <QtQuickControls2IOSStyleImpl/qtquickcontrols2iosstyleimplexports.h>
-#include <QtQuickControls2IOSStyleImpl/6.12.0/QtQuickControls2IOSStyleImpl/private/qquickioscursorflashtimer_p.h>
+#include <QtQuickControls2IOSStyleImpl/private/qquickioscursorflashtimer_p.h>
 
 //  const QMetaObject *QQuickIOSCursorFlashTimer::metaObject() const
 extern "C" Q_DECL_EXPORT
@@ -110,7 +110,7 @@ void ritual_set_25QQuickIOSCursorFlashTimer9m_running(
 //  the cute class calls that this file, edited by hand before the
 //  generator of 2026-11-26, did not have yet.
 
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(quickcontrols2_ios)
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuickControls2IOSStyleImpl/private/qquickioscursorflashtimer_p.h>

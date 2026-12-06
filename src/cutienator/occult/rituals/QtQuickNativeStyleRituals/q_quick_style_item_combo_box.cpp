@@ -19,9 +19,9 @@
 //  own: that file holds the one definition there (Windows' linker
 //  refused the two).
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitemcombobox_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitemcombobox_p.h>
 #include <QtGui/qfont.h>
 
 //  const QMetaObject *QQuickStyleItemComboBox::metaObject() const
@@ -74,7 +74,7 @@ StyleItemGeometry *ritual_ZN23QQuickStyleItemComboBox17calculateGeometryEv(
 //  of the classes its probe refused): the rituals the cute class
 //  calls that this file did not have yet.
 
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 #if QT_CONFIG(qml_delegate_model)
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

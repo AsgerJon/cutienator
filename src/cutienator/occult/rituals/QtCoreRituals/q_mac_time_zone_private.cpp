@@ -9,9 +9,9 @@
 //  calls stay virtual.
 //  Not written: 'nsTimeZone', which Qt's library offers not.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(timezone) && !QT_CONFIG(timezone_tzdb) && defined(Q_OS_DARWIN)
-#include <QtCore/6.12.0/QtCore/private/qtimezoneprivate_p.h>
+#include <QtCore/private/qtimezoneprivate_p.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qlist.h>

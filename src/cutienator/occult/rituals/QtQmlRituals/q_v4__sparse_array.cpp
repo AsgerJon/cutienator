@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4sparsearray_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4sparsearray_p.h>
+#include <QtQml/private/qv4sparsearray_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QList>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -270,7 +270,7 @@ void ritual_drop_QV4_SparseArray__QList_int(QList<int> *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4value_p.h>
 
 //  reads the data member Value QV4::SparseArray::freeList
 extern "C" Q_DECL_EXPORT

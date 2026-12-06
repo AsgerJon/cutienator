@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/6.12.0/QtMultimedia/private/qmediarecorder_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/qmediarecorder.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qmediarecorder_p.h>
+#include <QtMultimedia/private/qmediarecorder_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 
@@ -45,7 +45,7 @@ void ritual_ZN21QMediaRecorderPrivateD1Ev(QMediaRecorderPrivate *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qplatformmediarecorder_p.h>
+#include <QtMultimedia/private/qplatformmediarecorder_p.h>
 
 //  QMediaRecorderPrivate::QMediaRecorderPrivate(const QMediaRecorderPrivate
 //      &other)

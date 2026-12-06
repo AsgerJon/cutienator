@@ -42,6 +42,12 @@
       "address", "address", "address"
     ],
     "ritual_ZN21QRhiVertexInputLayoutD1Ev": ["nothing", "address"],
-    "ritual_ZN21QRhiVertexInputLayoutC1ERKS_": ["address", "address"]
+    "ritual_ZN21QRhiVertexInputLayoutC1ERKS_": ["address", "address"],
+    "ritual_cute_rhi_set_vertex_bindings": [
+      "nothing", "address", "address", "long long"
+    ],
+    "ritual_cute_rhi_set_vertex_attributes": [
+      "nothing", "address", "address", "long long"
+    ]
   }
 }

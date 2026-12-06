@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtLabsFolderLi
 //  stModel/6.12.0/QtLabsFolderListModel/private/fileproperty_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLabsFolderListModel/6.12.0/QtLabsFolderListModel/private/qquickfolderlistmodelglobal_p.h>
+#include <QtLabsFolderListModel/private/qquickfolderlistmodelglobal_p.h>
 #include <QtLabsFolderListModel/QtLabsFolderListModel>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsFolderListModel/6.12.0/QtLabsFolderListModel/private/fileproperty_p.h>
+#include <QtLabsFolderListModel/private/fileproperty_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qstring.h>

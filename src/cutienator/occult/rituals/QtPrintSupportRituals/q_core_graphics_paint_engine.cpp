@@ -14,10 +14,10 @@
 //  'updateRenderHints', 'handle', 'initialize', 'cleanup' and
 //  'supportedRenderHints', which Qt's library offers not.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if defined(Q_OS_MACOS)
 #include <ApplicationServices/ApplicationServices.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qpaintengine_mac_p.h>
+#include <QtPrintSupport/private/qpaintengine_mac_p.h>
 #include <QtGui/qimage.h>
 #include <QtGui/qpainterpath.h>
 #include <QtGui/qpixmap.h>

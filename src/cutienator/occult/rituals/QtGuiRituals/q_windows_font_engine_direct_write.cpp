@@ -6,9 +6,9 @@
 //  'fontEngineData', which pass a 'QSharedPointer'; with no constructor
 //  to make one, no Cute class either.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN) && QT_CONFIG(directwrite)
-#include <QtGui/6.12.0/QtGui/private/qwindowsfontenginedirectwrite_p.h>
+#include <QtGui/private/qwindowsfontenginedirectwrite_p.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qcolor.h>
 #include <QtGui/qimage.h>

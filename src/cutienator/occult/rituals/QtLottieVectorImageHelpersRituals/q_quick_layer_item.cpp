@@ -3,10 +3,10 @@
 //  h, Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLottieVectorImageHelpers/QtLottieVectorImageHelpers>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLottieVectorImageHelpers/6.12.0/QtLottieVectorImageHelpers/private/qquicklayeritem_p.h>
+#include <QtLottieVectorImageHelpers/private/qquicklayeritem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qmatrix4x4.h>

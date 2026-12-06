@@ -3,12 +3,12 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineQuick/qtwebenginequickglobal.h>
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
+#include <QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
 #if QT_CONFIG(accessibility)
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
+#include <QtWebEngineQuick/private/qtwebenginequickglobal_p.h>
 #include <QtWebEngineQuick/QtWebEngineQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengine_accessible_p.h>
+#include <QtWebEngineQuick/private/qquickwebengine_accessible_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qaccessible.h>
@@ -99,6 +99,18 @@ namespace QtWebEngineCore {
 inline int RenderWidgetHostViewQtDelegateQuickAccessible::indexOfChild(const QAccessibleInterface *c) const
 {
     return viewAccessible()->indexOfChild(c);
+}
+}  // namespace QtWebEngineCore
+
+//  copied by hand on 2026-12-06: the four horsemen (run 47644432407)
+//  found Qt's library does not offer it, and RetakeExpert had added its
+//  ritual without the copy (qtwebengine-everywhere-src-6.12.0-beta2, as
+//  the copies above).
+//  from ../qtwebengine/src/webenginequick/qquickwebengine_accessible.cpp, line 144, as _ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAccessible14viewAccessibleEv
+namespace QtWebEngineCore {
+inline QQuickWebEngineViewAccessible *RenderWidgetHostViewQtDelegateQuickAccessible::viewAccessible() const
+{
+    return static_cast<QQuickWebEngineViewAccessible *>(QAccessible::queryAccessibleInterface(m_view));
 }
 }  // namespace QtWebEngineCore
 //  -----------------------------------------------------------------------
@@ -208,7 +220,7 @@ QAccessible::Role ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegat
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengineview_p.h>
+#include <QtWebEngineQuick/private/qquickwebengineview_p.h>
 
 #if QT_CONFIG(accessibility)
 

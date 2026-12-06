@@ -3,10 +3,10 @@
 //  6.12.0. Edited by hand on 2026-11-27: code taken from Qt's source no
 //  longer stands under defined(Q_OS_LINUX), which Qt does not write there.
 //  Kept as it is when the generator runs again.
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qnetworkaccessfilebackend_p.h>
+#include <QtNetwork/private/qnetworkaccessfilebackend_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtNetwork/qnetworkrequest.h>

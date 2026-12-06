@@ -9,10 +9,10 @@
 //  Qt does not write there; its rituals no longer stand under
 //  defined(Q_OS_LINUX), as the code taken from Qt they call no longer does.
 //  Kept as it is when the generator runs again.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qvideowindow_p.h>
+#include <QtMultimedia/private/qvideowindow_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

@@ -8,12 +8,12 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if QT_CONFIG(bluez)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothsocket_bluez_p.h>
+#include <QtBluetooth/private/qbluetoothsocket_bluez_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/private/qbluetoothsocketbase_p.h>
@@ -356,7 +356,7 @@ qint64 ritual_ZNK28QBluetoothSocketPrivateBluez12bytesToWriteEv(
 //  generator of 2026-11-26, did not have yet.
 
 #if QT_CONFIG(bluez)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/bluez_data_p.h>
+#include <QtBluetooth/private/bluez_data_p.h>
 #include <QtCore/qstring.h>
 
 //  Qt's own code, from here to the line of dashes: taken from

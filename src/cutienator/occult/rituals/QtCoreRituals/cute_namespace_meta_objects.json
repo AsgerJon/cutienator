@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand: the meta-object of each namespace of QtCore Qt",
+    "marks Q_NAMESPACE. See cute_namespace_meta_objects.cpp."
+  ],
+  "sigils": {
+    "ritual_method_list_Qt": ["address"]
+  }
+}

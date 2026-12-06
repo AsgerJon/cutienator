@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/scene2d_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
+#include <Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
 #include <Qt3DQuickScene2D/Qt3DQuickScene2D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/scene2d_p.h>
+#include <Qt3DQuickScene2D/private/scene2d_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
@@ -179,7 +179,7 @@ void ritual_own_ZN10Qt3DRender6Render5Quick7Scene2D16syncFromFrontEndEPKN8Qt3DCo
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/attachmentpack_p.h>
+#include <Qt3DRender/private/attachmentpack_p.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qobjectdefs.h>
 #include <QtCore/qlist.h>
@@ -441,7 +441,7 @@ void ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_connections(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/scene2dsharedobject_p.h>
+#include <Qt3DQuickScene2D/private/scene2dsharedobject_p.h>
 #include <Qt3DRender/qpickevent.h>
 
 //  reads the data member

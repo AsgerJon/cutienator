@@ -100,6 +100,9 @@
     ],
     "ritual_ZN14QAnyStringViewC1ERKS_": ["address", "text"],
     "ritual_get_14QAnyStringView6m_size": ["size_t", "address"],
-    "ritual_set_14QAnyStringView6m_size": ["nothing", "address", "size_t"]
+    "ritual_set_14QAnyStringView6m_size": ["nothing", "address", "size_t"],
+    "ritual_cute_any_string_view_arg": [
+      "text", "address", "address", "long long"
+    ]
   }
 }

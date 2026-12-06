@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickDialogs2/6.12.0/QtQuickDialogs2/private/qquickfontdialog_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuickDialogs2/6.12.0/QtQuickDialogs2/private/qtquickdialogs2global_p.h>
+#include <QtQuickDialogs2/private/qtquickdialogs2global_p.h>
 #include <QtQuickDialogs2/QtQuickDialogs2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2/6.12.0/QtQuickDialogs2/private/qquickfontdialog_p.h>
+#include <QtQuickDialogs2/private/qquickfontdialog_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qfont.h>
@@ -215,7 +215,7 @@ void ritual_set_16QQuickFontDialog14m_selectedFont(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtGui/qpa/qplatformdialoghelper.h>
 
 //  reads the data member QSharedPointer<QFontDialogOptions>
 //      QQuickFontDialog::m_options

@@ -2,13 +2,13 @@
 //  QtQuick/6.12.0/QtQuick/private/qquickitemviewtransition_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_viewtransitions)
 #if QT_CONFIG(quick_viewtransitions)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemviewtransition_p.h>
+#include <QtQuick/private/qquickitemviewtransition_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #include <QtCore/qrect.h>
@@ -161,7 +161,7 @@ void ritual_ZN32QQuickItemViewTransitionableItem14stopTransitionEv(
 #if QT_CONFIG(quick_viewtransitions)
 #if QT_CONFIG(quick_viewtransitions)
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qanimationjobutil_p.h>
+#include <QtQml/private/qanimationjobutil_p.h>
 
 //  QQuickItemViewTransitionableItem::QQuickItemViewTransitionableItem(const
 //      QQuickItemViewTransitionableItem &other)

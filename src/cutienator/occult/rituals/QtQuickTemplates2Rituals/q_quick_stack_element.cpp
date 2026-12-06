@@ -3,16 +3,16 @@
 //  Changes made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickstackelement_p_p.h>
+#include <QtQuickTemplates2/private/qquickstackelement_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -875,7 +875,7 @@ void ritual_list_drop_QQuickStackElement_ptr(
 //  in the place of an address and a count.
 
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtQml/private/qv4persistent_p.h>
 
 //  reads the data member int QQuickStackElement::index
 extern "C" Q_DECL_EXPORT

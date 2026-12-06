@@ -7,9 +7,9 @@
 //  addresses.
 //  Not written: 'qHash'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qrhid3d11_p.h>
+#include <QtGui/private/qrhid3d11_p.h>
 
 //  QRhiD3D11::BytecodeCacheKey::~BytecodeCacheKey()
 extern "C" Q_DECL_EXPORT

@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitstyle_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitstyle_p.h>
+#include <QtLabsStyleKit/private/qqstylekitstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcustomtheme_p.h>
+#include <QtLabsStyleKit/private/qqstylekitcustomtheme_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpalette.h>
 #include <QtGui/qfont.h>
@@ -705,9 +705,9 @@ void ritual_set_15QQStyleKitStyle18m_customThemeNames(
 
 #include <QtQml/QtQml>
 #include <QtQml/qqmlcomponent.h>
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekittheme_p.h>
+#include <QtLabsStyleKit/private/qqstylekittheme_p.h>
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qquickpalette_p.h>
+#include <QtQuick/private/qquickpalette_p.h>
 
 //  reads the data member QPointer<QQmlComponent> QQStyleKitStyle::m_light
 extern "C" Q_DECL_EXPORT

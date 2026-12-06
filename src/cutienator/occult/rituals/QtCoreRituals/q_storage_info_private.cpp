@@ -2,10 +2,10 @@
 //  QtCore/6.12.0/QtCore/private/qstorageinfo_p.h, Qt 6.12.0. Edited by hand
 //  on 2026-11-25: added by hand, instances of templates of the class: 2.
 //  Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qstorageinfo_p.h>
+#include <QtCore/private/qstorageinfo_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstorageinfo.h>
 #include <QtCore/qstring.h>

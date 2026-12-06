@@ -9,12 +9,12 @@
 //  A copy of a meta-object is a second one: 'qobject_cast' between it and
 //  Qt's own does not match. Kept as it is when the generator runs again.
 #include <QtSerialBus/qtserialbusglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(modbus_serialport)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtSerialBus/QtSerialBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSerialBus/6.12.0/QtSerialBus/private/qmodbusrtuserialclient_p.h>
+#include <QtSerialBus/private/qmodbusrtuserialclient_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

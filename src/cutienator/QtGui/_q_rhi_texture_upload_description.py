@@ -4,9 +4,13 @@ QRhiTextureUploadDescription binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setEntries', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -16,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QRhiTextureUploadEntry
 else:
@@ -40,7 +44,7 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiTextureUploadDescription that has a ritual and
-  that Python can call so far, 4 names in all: 'cbeginEntries',
+  that Python can call so far, 5 names in all: 'setEntries', 'cbeginEntries',
   'cendEntries', 'entryAt', 'entryCount'. It can be made from Python, in 3
   ways; see '__init__'.
 
@@ -51,8 +55,9 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
     initializer_list<QRhiTextureUploadEntry> list)': takes a type Python has
     no way to hand over yet.
   - Qt's 'void QRhiTextureUploadDescription::setEntries(std::
-    initializer_list<QRhiTextureUploadEntry> list)': takes a type Python has
-    no way to hand over yet.
+    initializer_list<QRhiTextureUploadEntry> list)': its ritual is not
+    called: 'setEntries' takes one iterable of Python for this form too, by
+    the ritual written by hand.
   - Qt's 'QRhiTextureUploadDescription::~QRhiTextureUploadDescription()': the
     destructor: Python removes its C++ QRhiTextureUploadDescription by it,
     and has no other use for it.
@@ -60,7 +65,8 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 11 functions Qt declares: 1 a template.
+  None of the 11 functions Qt declares: its 1 template, 'setEntries', has a
+  ritual written by hand.
 
   What to expect
   --------------
@@ -74,9 +80,11 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRhiTextureUploadDescription back gives a copy the
     ritual made for Python, in a new cute QRhiTextureUploadDescription.
-  - Each name of Qt's QRhiTextureUploadDescription that has no cute function
-    yet, 'setEntries', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's template taking a pair of iterators, 'setEntries', is written by
+    hand: the pair is one iterable of Python, as 'setEntries(first, last)'
+    is 'setEntries([a, b])', and the list in braces of C++ is called the
+    same way. What is no iterable, or holds anything but objects of the
+    class Qt takes, is refused with 'TypeException' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,19 +327,54 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def setEntries(*__, **_) -> Never:
+  def setEntries(self, list: Iterable[QRhiTextureUploadEntry]) -> None:
     """
-    - Qt's 'void QRhiTextureUploadDescription::setEntries(std::
-      initializer_list<QRhiTextureUploadEntry> list)': takes a type Python
-      has no way to hand over yet.
-    - Qt's 'QRhiTextureUploadDescription::setEntries': a template: a pattern
-      and no single function.
+    Sets the entries of the description, as Qt's template 'void
+    QRhiTextureUploadDescription::setEntries<InputIterator>(InputIterator
+    first, InputIterator last)' and Qt's 'void
+    QRhiTextureUploadDescription::setEntries(std::
+    initializer_list<QRhiTextureUploadEntry> list)': the pair of iterators
+    and the list in braces of C++ are one iterable of Python, as
+    'setEntries([first, second])'. Written by hand: a ritual written by
+    hand runs Qt's template over the objects, and Qt keeps a copy of each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitextureuploaddescription.html#setEntries
+
+    Parameters
+    ----------
+
+    list : Iterable[QRhiTextureUploadEntry]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QRhiTextureUploadEntry objects and nothing else. An empty one leaves
+      the description without entries.
+
+    Raises
+    ------
+
+    TypeException
+      'list' is no iterable, or holds something that is no
+      QRhiTextureUploadEntry. Nothing reaches C++ then, and the description
+      keeps what it had.
     """
-    raise NotImplementedError(
-        "'QRhiTextureUploadDescription.setEntries' has no cute function "
-        "yet. Qt's 'void "
-        "QRhiTextureUploadDescription::setEntries(std::initializer_list<QRhi"
-        "TextureUploadEntry> list)': takes a type Python has no way to hand "
-        "over yet. Qt's 'QRhiTextureUploadDescription::setEntries': a "
-        "template: a pattern and no single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.waitaminute import TypeException
+    from . import QRhiTextureUploadEntry
+    try:
+      iterator = iter(list)
+    except TypeError as typeError:
+      raise TypeException('list', list, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiTextureUploadEntry):
+        raise TypeException(
+            'list[%d]' % index, item, QRhiTextureUploadEntry)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_upload_entries',
+        ctypes.addressof(array), len(items),
+    )

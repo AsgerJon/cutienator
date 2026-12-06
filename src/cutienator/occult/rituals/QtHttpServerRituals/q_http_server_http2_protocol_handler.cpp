@@ -3,14 +3,14 @@
 //  6.12.0. Changes made here are lost.
 #include <QtNetwork/qtnetworkglobal.h>
 #include <QtHttpServer/qthttpserverglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(http) && QT_CONFIG(ssl)
 #if QT_CONFIG(http)
 #if QT_CONFIG(ssl)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtHttpServer/QtHttpServer>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverhttp2protocolhandler_p.h>
+#include <QtHttpServer/private/qhttpserverhttp2protocolhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtNetwork/qhttpheaders.h>
@@ -768,7 +768,7 @@ void ritual_set_31QHttpServerHttp2ProtocolHandler15lastActiveTimer(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverresponder_p.h>
+#include <QtHttpServer/private/qhttpserverresponder_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

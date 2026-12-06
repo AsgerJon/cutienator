@@ -2,18 +2,18 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qfusionstyle_p_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(style_fusion)
 #if QT_CONFIG(style_fusion)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(style_fusion)
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qfusionstyle_p.h>
+#include <QtWidgets/private/qfusionstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qfusionstyle_p_p.h>
+#include <QtWidgets/private/qfusionstyle_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpalette.h>
 #include <QtGui/qcolor.h>

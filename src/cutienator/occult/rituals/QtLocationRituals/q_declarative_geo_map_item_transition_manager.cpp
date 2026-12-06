@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtLocation/6.1
 //  2.0/QtLocation/private/qdeclarativegeomapitemtransitionmanager_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitemtransitionmanager_p.h>
+#include <QtLocation/private/qdeclarativegeomapitemtransitionmanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -178,7 +178,7 @@ void ritual_own_ZN39QDeclarativeGeoMapItemTransitionManager8finishedEv(
 //  in the place of an address and a count.
 
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qquickstate_p.h>
+#include <QtQuick/private/qquickstate_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QObject *

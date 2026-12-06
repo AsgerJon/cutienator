@@ -11,7 +11,7 @@
 #include <QtCore/qdebug.h>
 #include <QtHttpServer/QtHttpServer>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverparser_p.h>
+#include <QtHttpServer/private/qhttpserverparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QHttpServerRequest::QHttpServerRequest()

@@ -2,10 +2,10 @@
 //  QtDesigner/6.12.0/QtDesigner/private/qdesigner_command_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtDesigner/QtDesigner>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/qdesigner_command_p.h>
+#include <QtDesigner/private/qdesigner_command_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qlist.h>
@@ -274,7 +274,7 @@ void ritual_set_18qdesigner_internal18BreakLayoutCommand14m_propertyMask(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtDesigner/6.12.0/QtDesigner/private/layout_p.h>
+#include <QtDesigner/private/layout_p.h>
 
 //  reads the data member QPointer<QWidget>
 //      qdesigner_internal::BreakLayoutCommand::m_layoutBase

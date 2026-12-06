@@ -3,12 +3,12 @@
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtChartsQml/qtchartsqmlexports.h>
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechartglobal_p.h>
+#include <QtChartsQml/private/declarativechartglobal_p.h>
 #if QT_CONFIG(opengl)
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativechartglobal_p.h>
+#include <QtChartsQml/private/declarativechartglobal_p.h>
 #include <QtChartsQml/QtChartsQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativeopenglrendernode_p.h>
+#include <QtChartsQml/private/declarativeopenglrendernode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
@@ -1095,7 +1095,7 @@ void ritual_own_ZN27DeclarativeOpenGLRenderNode15setAntialiasingEb(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(opengl)
-#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativeabstractrendernode_p.h>
+#include <QtChartsQml/private/declarativeabstractrendernode_p.h>
 #include <QtCore/qpoint.h>
 
 //  reads the data member QSGTexture * DeclarativeOpenGLRenderNode::m_texture

@@ -317,10 +317,11 @@ class ClassTester:
           if plan['baseName'] in one.getFurtherBaseNames():
             named.append(plan['ritualName'])
           continue
-        if plan['kind'] in ('drop', 'smart helper'):
+        if plan['kind'] in ('drop', 'smart helper', 'meta type'):
           #  No function of Qt: it removes a value Python holds of a type
-          #  no cute class stands for, as 'QBindable<bool>'. No file
-          #  calls it until the cute side takes such values.
+          #  no cute class stands for, as 'QBindable<bool>', or gives the
+          #  QMetaType of the class, whose name the cute side makes from
+          #  the class's. No file names it.
           continue
         if plan['kind'] in ('take', 'list', 'map', 'method list'):
           #  No function of Qt either: the class names it as the ritual

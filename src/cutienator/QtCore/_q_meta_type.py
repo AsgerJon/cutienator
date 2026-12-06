@@ -4,10 +4,18 @@ QMetaType binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromType', '_findCuteHolder', 'registerConverter', '_convertForQt',
+#  'registerMutableView', '_findPlace', '_viewForQt',
+#  'unregisterConverterFunction', 'unregisterMutableViewFunction',
+#  'registerConverterImpl', 'registerMutableViewImpl', '_createImplCall',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import builtins
 import ctypes
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +29,7 @@ from ..occult import Rituals
 from . import QHash, QList, Qt, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Any, Dict, Never, Optional, Tuple
 
   from . import QByteArrayView, QDataStream, QDebug, QMetaObject
   from . import QPartialOrdering
@@ -103,12 +111,25 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaType back gives a copy the ritual made for
     Python, in a new cute QMetaType.
-  - Each name of Qt's QMetaType that has no cute function yet, 'fromType',
-    'registerConverter', 'registerConverterFunction',
-    'registerConverterImpl', 'registerMutableView',
-    'registerMutableViewFunction', 'registerMutableViewImpl',
+  - Each name of Qt's QMetaType that has no cute function yet,
+    'registerConverterFunction', 'registerMutableViewFunction',
     'registerNormalizedTypedef', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'fromType',
+    'registerConverter', are written by hand: the type is an argument, as
+    'fromType<QColor>()' is 'fromType(QColor)'.
+  - Qt's template taking its types from a function of a class,
+    'registerMutableView', is written by hand: the two types are arguments
+    before the function, as 'registerConverter' has them, so
+    'registerMutableView(From, To, function)'.
+  - Qt's templates 'registerConverterImpl' and 'registerMutableViewImpl',
+    the inner steps of those two, are written by hand, on their hand
+    rituals: the two types first again, then what Qt's takes, so
+    'registerConverterImpl(From, To, converter, fromType, toType)'. The
+    converter, or the view, is any function of Python taking the two
+    addresses Qt hands it and giving True or False; it is held until the
+    pair of types is unregistered, and what it raises is raised where
+    Python was.
   """
 
   #  The enums Qt writes inside QMetaType, each a class in here as in C++,
@@ -961,6 +982,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMetaType27unregisterConverterFunctionES_S_',
         CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
     )
+    #  The function of Python 'registerConverter' held for the pair goes
+    #  too, now that Qt holds it no more (by hand, 2026-12-06).
+    QMetaType.__converters__.pop((from_.id(), to.id()), None)
 
   @staticmethod
   @overload(THIS, THIS)
@@ -989,6 +1013,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMetaType29unregisterMutableViewFunctionES_S_',
         CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
     )
+    #  The function of Python 'registerMutableView' held for the pair goes
+    #  too, now that Qt holds it no more (by hand, 2026-12-06).
+    QMetaType.__mutable_views__.pop((from_.id(), to.id()), None)
 
   @staticmethod
   @overload(THIS)
@@ -1059,9 +1086,29 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   #  every C++ QMetaType behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN9QMetaTypeD1Ev'
 
+  #  The types of Qt 'fromType' gives for Python's own, as C++ types a
+  #  literal: 'int' for int (by hand, 2026-12-06).
+  __python_types__ = {
+      bool: 'bool', int: 'int', float: 'double', str: 'QString',
+      bytes: 'QByteArray', list: 'QVariantList', dict: 'QVariantMap',
+  }
+
+  #  The function of C Qt calls for a converter 'registerConverter' gave
+  #  it: the number of the converter, the address of the value and that
+  #  of the value to write (by hand, 2026-12-06).
+  __converter_shape__ = ctypes.CFUNCTYPE(
+      ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)
+
   #  Fallback Variables
 
   #  Private Variables
+  #  Each converter 'registerConverter' gave Qt, by the numbers of its two
+  #  types: the function of C Qt holds the address of, the classes and the
+  #  function of Python. Held until 'unregisterConverterFunction'.
+  __converters__ = dict()  # type: Dict[Tuple[int, int], Tuple[Any, ...]]
+  #  Each mutable view 'registerMutableView' gave Qt, held the same way,
+  #  until 'unregisterMutableViewFunction' (by hand, 2026-12-06).
+  __mutable_views__ = dict()  # type: Dict[Tuple[int, int], Tuple[Any, ...]]
 
   #  Public Variables
   #  The data members of Qt's QMetaType, each read and written by rituals of
@@ -2025,25 +2072,206 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
   @staticmethod
-  def fromType(*__, **_) -> Never:
+  @overload(builtins.type)
+  def fromType(cls: type) -> QMetaType:
     """
-    Qt's 'QMetaType::fromType': a template: a pattern and no single function.
+    Gives the QMetaType of a class, as Qt's template 'QMetaType
+    QMetaType::fromType<T>()' does: 'fromType<QFileInfo>()' is
+    'fromType(QFileInfo)'. Written by hand: a template is no single
+    function the generator can call.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#fromType
+
+    What it stands on
+    -----------------
+
+    - A cute class of a value, as QFileInfo, and a specialization, as
+      'QList[int]': the type Qt knows by that name, once the library of
+      its part is open; where Qt knows none yet, the ritual giving its
+      QMetaType, which the compiler fills in as in C++
+      ('ritual_meta_type_QFileInfo'; see MetaTypeExpert), and Qt knows
+      the type by its name from then on.
+    - A QObject: its meta-object ('metaObject().metaType()'); a class of
+      Python built on one, that of the nearest cute class.
+    - An enum or flags of Qt: 'QMetaEnum.fromType(cls).metaType()'.
+    - bool, int, float, str, bytes, list, dict: 'bool', 'int' (as C++
+      types a literal), 'double', 'QString', 'QByteArray',
+      'QVariantList', 'QVariantMap'.
+
+    Parameters
+    ----------
+
+    cls : type
+      The class.
+
+    Returns
+    -------
+
+    QMetaType
+      A new cute QMetaType. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      The class is no class of Qt and none of Python's own above.
     """
-    raise NotImplementedError(
-        "'QMetaType.fromType' has no cute function yet. Qt's "
-        "'QMetaType::fromType': a template: a pattern and no single "
-        "function.")
+    from ..cute import CuteFlags, CuteNum
+    held = QMetaType.__python_types__.get(cls, None)
+    if held is not None:
+      return QMetaType(Rituals.callFrom(
+          'QtCore', 'ritual_cute_type_id', held.encode()))
+    if issubclass(cls, (CuteNum, CuteFlags)):
+      from . import QMetaEnum
+      return QMetaEnum.fromType(cls).metaType()
+    from . import QMetaObject, QObject
+    holder = QMetaType._findCuteHolder(cls)
+    if issubclass(holder, QObject):
+      return QMetaObject.staticMetaObject(holder).metaType()
+    #  A type Qt knows by its name already, as QVariant or QColor, once
+    #  the library of its part is open; else the ritual, which has the
+    #  compiler fill it in and registers it.
+    partName = holder._getPartName()
+    Rituals.getOpened(partName)
+    known = Rituals.callFrom(
+        'QtCore', 'ritual_cute_type_id',
+        vars(holder)['__qt_class__'].encode())
+    if known:
+      return QMetaType(known)
+    rituals = (getattr(holder, '__list_rituals__', None)
+               or getattr(holder, '__map_rituals__', None))
+    if rituals:
+      #  'ritual_list_make_QUrl' -> 'ritual_list_meta_type_QUrl'.
+      ritualName = rituals['make'].replace('_make_', '_meta_type_', 1)
+    else:
+      ritualName = 'ritual_meta_type_%s' % (
+          vars(holder)['__qt_class__'].replace('::', '_'))
+    address = Rituals.callFrom(partName, ritualName)
+    return QMetaType._cuteOwning(address)
 
   @staticmethod
-  def registerConverter(*__, **_) -> Never:
+  def _findCuteHolder(cls: type) -> type:
+    """Gives the nearest class of 'cls' that stands for a class of Qt:
+    itself, for a cute class or a specialization, else the nearest cute
+    class it is built on. Written by hand, for 'fromType'.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is built on no class of Qt."""
+    for holder in cls.__mro__:
+      if '__qt_class__' in vars(holder):
+        return holder
+      if getattr(holder, '__list_rituals__', None) or getattr(
+          holder, '__map_rituals__', None):
+        return holder
+    infoSpec = """'%s' has no QMetaType: it is no class of Qt and none of
+    bool, int, float, str, bytes, list or dict."""
+    raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+
+  @staticmethod
+  @overload(builtins.type, builtins.type)
+  def registerConverter(fromClass: type, toClass: type) -> bool:
     """
-    Qt's 'QMetaType::registerConverter': a template: a pattern and no single
-    function.
+    Teaches Qt to convert a value of 'fromClass' to 'toClass' by making
+    one of the other ('toClass(value)'), as Qt's template 'bool
+    QMetaType::registerConverter<From, To>()' teaches it C++'s
+    conversion of the one to the other. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetatype.html#registerConverter
+
+    Returns
+    -------
+
+    bool
+      False where Qt has a converter for the pair already, as Qt says.
     """
-    raise NotImplementedError(
-        "'QMetaType.registerConverter' has no cute function yet. Qt's "
-        "'QMetaType::registerConverter': a template: a pattern and no "
-        "single function.")
+    return QMetaType.registerConverter(fromClass, toClass, toClass)
+
+  @staticmethod
+  @overload(builtins.type, builtins.type, object)
+  def registerConverter(
+      fromClass: type,
+      toClass: type,
+      function: Callable,
+  ) -> bool:
+    """
+    Teaches Qt to convert a value of 'fromClass' to 'toClass' by a
+    function of Python, as Qt's templates 'bool
+    QMetaType::registerConverter<From, To>(UnaryFunction)' and
+    'registerConverter<From, To>(To (From::*)() const)' do with a
+    function of C++: 'registerConverter(QPoint, str, lambda p: ...)', or
+    'registerConverter(QColor, str, QColor.name)'. Written by hand.
+
+    Qt calls the function with a copy of the value, as 'fromClass', and
+    takes what it gives as 'toClass' (by 'QVariant.fromValue', so 'int'
+    and 'str' do for numbers and text), or None for no value, as a
+    converter giving 'std::optional<To>' does. What it raises is raised
+    where Python was, by 'Rituals.keepException'. The function is held
+    until 'unregisterConverterFunction' of the two types.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetatype.html#registerConverter-1
+
+    Returns
+    -------
+
+    bool
+      False where Qt has a converter for the pair already, as Qt says;
+      the function is then not held.
+    """
+    if not callable(function):
+      raise TypeException('function', function, Callable)
+    fromType = QMetaType.fromType(fromClass)
+    toType = QMetaType.fromType(toClass)
+    key = (fromType.id(), toType.id())
+    call = QMetaType.__converter_shape__(QMetaType._convertForQt)
+    done = Rituals.callFrom(
+        'QtCore', 'ritual_cute_register_converter',
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
+        ctypes.cast(call, ctypes.c_void_p).value,
+        (key[0] << 32) | (key[1] & 0xFFFFFFFF))
+    if not done:
+      #  Qt keeps the converter it had, and what Python holds for that
+      #  one stays as it is: Qt still calls its function of C.
+      return False
+    held = (call, fromClass, toClass, toType, function)
+    QMetaType.__converters__[key] = held
+    return True
+
+  @staticmethod
+  def _convertForQt(number: int, source: int, target: int) -> bool:
+    """Converts for Qt by the function of Python 'registerConverter'
+    holds under the number: reads the value at 'source', calls the
+    function, and writes what it gives at 'target', a value of the type
+    converted to that Qt made already. What the function raises is
+    kept by 'Rituals.keepException'. Written by hand."""
+    from . import QVariant
+    try:
+      key = (number >> 32, number & 0xFFFFFFFF)
+      held = QMetaType.__converters__.get(key, None)
+      if held is None:
+        return False
+      _, fromClass, toClass, toType, function = held
+      box = QVariant._cuteOwning(Rituals.callFrom(
+          'QtCore', 'ritual_cute_variant_of', key[0], source))
+      made = function(box.value(fromClass))
+      if made is None:
+        return False
+      made = QVariant.fromValue(made)
+      if made.typeId() != key[1] and not made.convert(toType):
+        infoSpec = """The converter to '%s' gave a '%s', which Qt
+        cannot convert to it."""
+        info = infoSpec % (toClass.__name__, made.typeName())
+        raise TypeError(' '.join(info.split()))
+      toType.destruct(target)
+      toType.construct(target, made.constData())
+      return True
+    except BaseException as exception:
+      Rituals.keepException(exception)
+      return False
 
   @staticmethod
   def registerConverterFunction(*__, **_) -> Never:
@@ -2059,26 +2287,324 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         "'QMetaType::ConverterFunction', which has no cute class yet.")
 
   @staticmethod
-  def registerConverterImpl(*__, **_) -> Never:
+  @overload(builtins.type, builtins.type, object, THIS, THIS)
+  def registerConverterImpl(
+      fromClass: type,
+      toClass: type,
+      converter: Callable,
+      fromType: QMetaType,
+      toType: QMetaType,
+  ) -> bool:
     """
-    Qt's 'QMetaType::registerConverterImpl': a template: a pattern and no
-    single function.
+    Teaches Qt to convert a value of one type to another by a converter
+    as Qt itself keeps one, as Qt's template 'bool
+    QMetaType::registerConverterImpl<From, To>(ConverterFunction
+    converter, QMetaType fromType, QMetaType toType)' does, the inner
+    step of 'registerConverter': the two classes come first, as
+    'registerConverter' has them, so 'registerConverterImpl(From, To,
+    converter, fromType, toType)'. Written by hand, on the hand ritual
+    of 'registerConverter'.
+
+    The converter is Qt's 'ConverterFunction', a function of two
+    addresses. Qt calls it with the address of the value to convert,
+    which it only reads, and the address of a value of the type converted
+    to, which Qt made already and the converter writes; it gives True
+    where it converted and False where it could not. 'registerConverter'
+    is this with the reading and the writing done. What the converter
+    raises is raised where Python was, by 'Rituals.keepException', and so
+    is 'TypeError' where it gives anything but True or False. It is held
+    until 'unregisterConverterFunction' of the two types.
+
+    C++ uses 'From' and 'To' for one thing: to take the converter back
+    when the program ends, once for each pair of them. Python notes them
+    with the converter it holds, and checks them against nothing, as
+    C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetatype.html#registerConverterImpl
+
+    Parameters
+    ----------
+
+    fromClass : type
+      The class C++ names 'From'.
+
+    toClass : type
+      The class C++ names 'To'.
+
+    converter : Callable
+      Called with the two addresses, each an int; gives True or False.
+
+    fromType : QMetaType
+      The type converted from.
+
+    toType : QMetaType
+      The type converted to.
+
+    Returns
+    -------
+
+    bool
+      False where Qt has a converter for the pair already, as Qt says;
+      the converter is then not held.
+
+    Raises
+    ------
+
+    TypeException
+      'converter' cannot be called.
+
+    TypeError
+      'converter' does not take two arguments, which the C++ compiler
+      refuses too. Nothing reaches Qt then.
     """
-    raise NotImplementedError(
-        "'QMetaType.registerConverterImpl' has no cute function yet. Qt's "
-        "'QMetaType::registerConverterImpl': a template: a pattern and no "
-        "single function.")
+    if not callable(converter):
+      raise TypeException('converter', converter, Callable)
+    key = (fromType.id(), toType.id())
+    call = QMetaType._createImplCall('converter', converter)
+    done = Rituals.callFrom(
+        'QtCore', 'ritual_cute_register_converter',
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
+        ctypes.cast(call, ctypes.c_void_p).value,
+        (key[0] << 32) | (key[1] & 0xFFFFFFFF))
+    if not done:
+      #  Qt keeps the converter it had, and what Python holds for that
+      #  one stays as it is: Qt still calls its function of C.
+      return False
+    held = (call, fromClass, toClass, toType, converter)
+    QMetaType.__converters__[key] = held
+    return True
 
   @staticmethod
-  def registerMutableView(*__, **_) -> Never:
+  def _createImplCall(role: str, function: Callable) -> Any:
+    """Gives the function of C Qt calls for a converter or a mutable view
+    handed over as Qt keeps one, a function of two addresses: it calls
+    'function' with the address of the value and that of the value to
+    write, and gives Qt its answer, True or False. What 'function'
+    raises is kept by 'Rituals.keepException', and so is 'TypeError' for
+    an answer that is neither; Qt is then told False. 'role' names what
+    it is in the errors. A function that cannot take two addresses is
+    refused with 'TypeError' here, as the C++ compiler refuses one that
+    is no 'ConverterFunction'. Written by hand, for
+    'registerConverterImpl' and 'registerMutableViewImpl', which hold
+    what this gives for as long as Qt may call it."""
+    import inspect
+    try:
+      signature = inspect.signature(function)
+    except (TypeError, ValueError):
+      #  A function Python cannot read the parameters of is taken.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(0, 0)
+      except TypeError as typeError:
+        infoSpec = """Qt calls the %s with two addresses, which it does
+        not take: %s."""
+        info = infoSpec % (role, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+
+    def callForQt(number: int, source: int, target: int) -> bool:
+      """Calls the function for Qt; 'number' is not needed here."""
+      try:
+        answer = function(source, target)
+        if answer is True or answer is False:
+          return answer
+        infoSpec = """The %s Qt called gave %r, and Qt has to be told
+        True, for done, or False."""
+        raise TypeError(' '.join((infoSpec % (role, answer)).split()))
+      except BaseException as exception:
+        Rituals.keepException(exception)
+        return False
+
+    return QMetaType.__converter_shape__(callForQt)
+
+  @staticmethod
+  @overload(builtins.type, builtins.type, object)
+  def registerMutableView(
+      fromClass: type,
+      toClass: type,
+      function: Callable,
+  ) -> bool:
     """
-    Qt's 'QMetaType::registerMutableView': a template: a pattern and no
-    single function.
+    Teaches Qt to view a value of 'fromClass' as one of 'toClass' by a
+    function of Python, as Qt's templates 'bool
+    QMetaType::registerMutableView<From, To>(To (From::*function)())' and
+    'registerMutableView<From, To>(UnaryFunction)' do with a function of
+    C++. A member function names both types in C++; Python names them as
+    arguments, as 'registerConverter' does: 'registerMutableView(QFileInfo,
+    str, QFileInfo.fileName)', or the same with any callable. Written by
+    hand.
+
+    Qt calls the function with the value itself, where it is, and not
+    with a copy: what the function changes through it is changed for Qt,
+    which is what makes the view mutable. It is a cute object of
+    'fromClass' that stands for the value until the function returns, or,
+    for bool, int and float, the 'ctypes' number there ('c_bool', 'c_int',
+    'c_double'), whose 'value' reads and writes it; for one of
+    cutienator's sized numbers, the 'ctypes' number of its width and
+    sign, as 'c_uint' for 'quint32'. Qt takes what the function gives as
+    'toClass' (by 'QVariant.fromValue', so 'int' and 'str' do for numbers
+    and text). A whole number given for int, C++'s 'int', or for a sized
+    number has to fit it: C++ would cut it short, Python raises
+    'OverflowError'. What the function raises is raised where Python was,
+    by 'Rituals.keepException'. The function is held until
+    'unregisterMutableViewFunction' of the two types. 'QMetaType.view'
+    and 'QVariant.view' then go through it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetatype.html#registerMutableView
+
+    Parameters
+    ----------
+
+    fromClass : type
+      The class of the value Qt hands the function, as 'From': a cute
+      class, bool, int, float, or one of cutienator's sized numbers, as
+      'quint32', for the number of C++ of that width and sign.
+
+    toClass : type
+      The class of what the function gives, as 'To': as 'fromClass', and
+      also str, bytes, list, dict or an enum of Qt, of which the function
+      gives a member.
+
+    function : Callable
+      Called with the value of 'fromClass' in place; gives a 'toClass'.
+
+    Returns
+    -------
+
+    bool
+      False where Qt has a mutable view for the pair already, as Qt says;
+      the function is then not held.
+
+    Raises
+    ------
+
+    TypeError
+      What the C++ compiler refuses: both types are Qt's own built-in
+      ones, where Qt wants at least one custom type, or 'toClass' is a
+      QObject class, which C++ cannot assign. Also where 'fromClass' is
+      text, bytes, a list, a dict or an enum, which Python has no object
+      in place for, and where a class has no QMetaType; see 'fromType'.
+
+    TypeException
+      'function' cannot be called.
     """
-    raise NotImplementedError(
-        "'QMetaType.registerMutableView' has no cute function yet. Qt's "
-        "'QMetaType::registerMutableView': a template: a pattern and no "
-        "single function.")
+    from ..cute import CuteNumber
+    from . import QObject
+    if not callable(function):
+      raise TypeException('function', function, Callable)
+    plain = (str, bytes, list, dict)
+    if fromClass in plain or issubclass(fromClass, (CuteNum, CuteFlags)):
+      infoSpec = """Python has no '%s' in place for a mutable view to
+      change: 'registerConverter' takes a copy of one."""
+      raise TypeError(' '.join((infoSpec % fromClass.__name__).split()))
+    if issubclass(toClass, QObject):
+      infoSpec = """A mutable view gives a value Qt assigns, and C++
+      cannot assign a QObject as '%s'."""
+      raise TypeError(' '.join((infoSpec % toClass.__name__).split()))
+    found = []
+    for cls in (fromClass, toClass):
+      if issubclass(cls, CuteNumber) and cls.__qt_type__ is not None:
+        #  One of cutienator's sized numbers: the number of C++ of that
+        #  width and sign, by the name Qt's meta-types give it.
+        found.append(QMetaType(Rituals.callFrom(
+            'QtCore', 'ritual_cute_type_id', cls.__qt_type__.encode())))
+      else:
+        found.append(QMetaType.fromType(cls))
+    fromType, toType = found
+    key = (fromType.id(), toType.id())
+    custom = QMetaType.Type.User.value
+    if key[0] < custom and key[1] < custom:
+      infoSpec = """QMetaType::registerMutableView: At least one of the
+      types must be a custom type, and '%s' and '%s' are Qt's own."""
+      info = infoSpec % (fromType.name(), toType.name())
+      raise TypeError(' '.join(info.split()))
+    call = QMetaType.__converter_shape__(QMetaType._viewForQt)
+    done = Rituals.callFrom(
+        'QtCore', 'ritual_cute_register_mutable_view',
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
+        ctypes.cast(call, ctypes.c_void_p).value,
+        (key[0] << 32) | (key[1] & 0xFFFFFFFF))
+    if not done:
+      #  Qt keeps the view it had, and what Python holds for that one
+      #  stays as it is.
+      return False
+    held = (call, fromClass, toClass, toType, function)
+    QMetaType.__mutable_views__[key] = held
+    return True
+
+  @staticmethod
+  def _findPlace(cls: type, address: int) -> Any:
+    """Gives what stands for the value of 'cls' at an address, in place:
+    the 'ctypes' number there for bool, int, float and cutienator's sized
+    numbers, the cute object of a QObject, and else a new cute object of
+    'cls' that owns nothing and is good as long as the value is there.
+    Written by hand, for 'registerMutableView'."""
+    from ..cute import CuteNumber
+    from ..cute._signal import SIZED
+    from . import QObject
+    numbers = {
+        bool: ctypes.c_bool, int: ctypes.c_int, float: ctypes.c_double}
+    if cls in numbers:
+      return numbers[cls].from_address(address)
+    if issubclass(cls, CuteNumber):
+      return SIZED[cls.__qt_type__].from_address(address)
+    if issubclass(cls, QObject):
+      return QObject._cuteAt(address)
+    return cls._cuteInside(address, None)
+
+  @staticmethod
+  def _viewForQt(number: int, source: int, target: int) -> bool:
+    """Views for Qt by the function of Python 'registerMutableView' holds
+    under the number: hands it the value at 'source' in place, and writes
+    what it gives at 'target', a value of the type viewed as that Qt made
+    already. A whole number given for C++'s 'int' or for a sized number
+    is made that size first, which raises 'OverflowError' for what it
+    cannot hold; a member given for its enum goes as its number. What the
+    function raises is kept by 'Rituals.keepException'. Written by
+    hand."""
+    from ..cute import CuteJoin, CuteNumber, qint32
+    from . import QVariant
+    try:
+      key = (number >> 32, number & 0xFFFFFFFF)
+      held = QMetaType.__mutable_views__.get(key, None)
+      if held is None:
+        return False
+      _, fromClass, toClass, toType, function = held
+      made = function(QMetaType._findPlace(fromClass, source))
+      if made is None:
+        infoSpec = """The mutable view to '%s' gave None, and Qt has to
+        be given a value of it."""
+        raise TypeError(' '.join((infoSpec % toClass.__name__).split()))
+      if issubclass(toClass, (CuteNum, CuteFlags)):
+        #  A member of the enum the view gives, or a join of members of
+        #  its flags, is handed to Qt as its number, which Qt makes the
+        #  enum of. A member of another enum is not, as in C++.
+        if isinstance(made, toClass):
+          made = made.value
+        elif isinstance(made, CuteJoin) and issubclass(toClass, CuteFlags):
+          made = made.value
+      elif isinstance(made, int) and not isinstance(made, bool):
+        #  A whole number of Python has no size. Where the view gives
+        #  one of a size, it is made that size here, which refuses what
+        #  the size cannot hold; Qt would cut it short without a word.
+        if toClass is int:
+          made = qint32(made)
+        elif issubclass(toClass, CuteNumber):
+          made = toClass(made)
+      made = QVariant.fromValue(made)
+      if made.typeId() != key[1] and not made.convert(toType):
+        infoSpec = """The mutable view to '%s' gave a '%s', which Qt
+        cannot convert to it."""
+        info = infoSpec % (toClass.__name__, made.typeName())
+        raise TypeError(' '.join(info.split()))
+      toType.destruct(target)
+      toType.construct(target, made.constData())
+      return True
+    except BaseException as exception:
+      Rituals.keepException(exception)
+      return False
 
   @staticmethod
   def registerMutableViewFunction(*__, **_) -> Never:
@@ -2094,15 +2620,92 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         "'QMetaType::MutableViewFunction', which has no cute class yet.")
 
   @staticmethod
-  def registerMutableViewImpl(*__, **_) -> Never:
+  @overload(builtins.type, builtins.type, object, THIS, THIS)
+  def registerMutableViewImpl(
+      fromClass: type,
+      toClass: type,
+      view: Callable,
+      fromType: QMetaType,
+      toType: QMetaType,
+  ) -> bool:
     """
-    Qt's 'QMetaType::registerMutableViewImpl': a template: a pattern and no
-    single function.
+    Teaches Qt to view a value of one type as one of another by a view as
+    Qt itself keeps one, as Qt's template 'bool
+    QMetaType::registerMutableViewImpl<From, To>(MutableViewFunction
+    view, QMetaType fromType, QMetaType toType)' does, the inner step of
+    'registerMutableView': the two classes come first, as
+    'registerMutableView' has them, so 'registerMutableViewImpl(From, To,
+    view, fromType, toType)'. Written by hand, on the hand ritual of
+    'registerMutableView'.
+
+    The view is Qt's 'MutableViewFunction', a function of two addresses.
+    Qt calls it with the address of the value viewed, which it may
+    change, and the address of a value of the type viewed as, which Qt
+    made already and the view writes; it gives True where it did and
+    False where it could not. 'registerMutableView' is this with the
+    reading and the writing done. What the view raises is raised where
+    Python was, by 'Rituals.keepException', and so is 'TypeError' where
+    it gives anything but True or False. It is held until
+    'unregisterMutableViewFunction' of the two types.
+
+    C++ uses 'From' and 'To' for one thing: to take the view back when
+    the program ends, once for each pair of them. Python notes them with
+    the view it holds, and checks them against nothing, as C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetatype.html#registerMutableViewImpl
+
+    Parameters
+    ----------
+
+    fromClass : type
+      The class C++ names 'From'.
+
+    toClass : type
+      The class C++ names 'To'.
+
+    view : Callable
+      Called with the two addresses, each an int; gives True or False.
+
+    fromType : QMetaType
+      The type of the value viewed.
+
+    toType : QMetaType
+      The type it is viewed as.
+
+    Returns
+    -------
+
+    bool
+      False where Qt has a mutable view for the pair already, as Qt says;
+      the view is then not held.
+
+    Raises
+    ------
+
+    TypeException
+      'view' cannot be called.
+
+    TypeError
+      'view' does not take two arguments, which the C++ compiler refuses
+      too. Nothing reaches Qt then.
     """
-    raise NotImplementedError(
-        "'QMetaType.registerMutableViewImpl' has no cute function yet. Qt's "
-        "'QMetaType::registerMutableViewImpl': a template: a pattern and no "
-        "single function.")
+    if not callable(view):
+      raise TypeException('view', view, Callable)
+    key = (fromType.id(), toType.id())
+    call = QMetaType._createImplCall('mutable view', view)
+    done = Rituals.callFrom(
+        'QtCore', 'ritual_cute_register_mutable_view',
+        CuteMixin._valueOf(fromType), CuteMixin._valueOf(toType),
+        ctypes.cast(call, ctypes.c_void_p).value,
+        (key[0] << 32) | (key[1] & 0xFFFFFFFF))
+    if not done:
+      #  Qt keeps the view it had, and what Python holds for that one
+      #  stays as it is.
+      return False
+    held = (call, fromClass, toClass, toType, view)
+    QMetaType.__mutable_views__[key] = held
+    return True
 
   @staticmethod
   def registerNormalizedTypedef(*__, **_) -> Never:

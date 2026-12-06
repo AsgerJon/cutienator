@@ -3,18 +3,18 @@
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_animatedimage)
 #if QT_CONFIG(quick_animatedimage)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_animatedimage)
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickanimatedimage_p.h>
+#include <QtQuick/private/qquickanimatedimage_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickanimatedimage_p_p.h>
+#include <QtQuick/private/qquickanimatedimage_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -547,7 +547,7 @@ bool ritual_take_QQuickAnimatedImagePrivate(
 
 #if QT_CONFIG(quick_animatedimage)
 #if QT_CONFIG(quick_animatedimage)
-#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtQuick/private/qquickpixmap_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlNetwork/6.12.0/QtQmlNetwork/private/qqmlnetworkinformation_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlNetwork/QtQmlNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlNetwork/6.12.0/QtQmlNetwork/private/qqmlnetworkinformation_p.h>
+#include <QtQmlNetwork/private/qqmlnetworkinformation_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void QQmlNetworkInformation::qt_qmlMarker_foreign()

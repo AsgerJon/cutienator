@@ -2,15 +2,15 @@
 //  QtGui/6.12.0/QtGui/private/qvectorpath_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 2. Kept
 //  as it is when the generator runs again.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qvectorpath_p.h>
+#include <QtGui/private/qvectorpath_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtGui/qpainterpath.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qpainterpath_p.h>
+#include <QtGui/private/qpainterpath_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QVectorPath::QVectorPath(const qreal *points, int count, const

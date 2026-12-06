@@ -7,7 +7,7 @@
 //  rituals call it.
 #include <QtGui/qtguiglobal.h>
 #if defined(Q_OS_DARWIN)
-#include <QtGui/6.12.0/QtGui/private/qapplefileiconengine_p.h>
+#include <QtGui/private/qapplefileiconengine_p.h>
 #include <QtCore/qfileinfo.h>
 #include <QtGui/qpixmap.h>
 

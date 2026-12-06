@@ -3,10 +3,10 @@
 //  2026-11-25: added by hand, instances of templates of the class: 7. Kept
 //  as it is when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4engine_p.h>
+#include <QtQml/private/qv4engine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -14,7 +14,7 @@
 #include <QtCore/qregularexpression.h>
 #include <QtCore/qurl.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4value_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetatype.h>
 #include <QtQml/qqmlerror.h>
@@ -2142,10 +2142,10 @@ void ritual_drop_QV4_ExecutionEngine__QV4_ExecutionEngine_Module(
   delete self;
 }
 
-#include <QtQml/6.12.0/QtQml/private/qv4function_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4stackframe_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmltypeloader_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4scopedvalue_p.h>
+#include <QtQml/private/qv4function_p.h>
+#include <QtQml/private/qv4stackframe_p.h>
+#include <QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qv4scopedvalue_p.h>
 
 //  bool QV4::ExecutionEngine::canJIT<QV4::Function>(Function *jittable)
 //      const
@@ -2208,7 +2208,7 @@ QQmlTypeLoader *ritual_ZN3QV415ExecutionEngine10typeLoaderI14QQmlTypeLoaderEEPT_
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4global_p.h>
+#include <QtQml/private/qv4global_p.h>
 #include <QtCore/qelapsedtimer.h>
 
 //  reads the data member ExecutableAllocator *

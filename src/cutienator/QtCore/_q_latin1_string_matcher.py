@@ -4,7 +4,9 @@ QLatin1StringMatcher binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlatin1stringmatcher.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qlatin1stringmatcher.h, Qt 6.12.0. Changes made here are lost,
+#  save 'indexIn_helper', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,8 +21,6 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QLatin1String
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -72,9 +72,13 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLatin1StringMatcher back gives a copy the ritual
     made for Python, in a new cute QLatin1StringMatcher.
-  - Each name of Qt's QLatin1StringMatcher that has no cute function yet,
-    'indexIn_helper', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's template taking its type from an argument, 'indexIn_helper', the
+    inner step of 'indexIn', is written by hand, on 'indexIn', which hands
+    it every call: the type is that of the text searched, a QLatin1String,
+    or a str or a QStringView for Qt's QStringView, as
+    "indexIn_helper('abc', 0)". Any other text is refused with 'TypeError',
+    as C++ refuses it, and a place to begin at that lies before the text
+    with 'ValueError', as Qt checks none. Neither reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,13 +447,84 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
     #  void QLatin1StringMatcher::freeSearcher()
     self.uglySide.call('ritual_ZN20QLatin1StringMatcher12freeSearcherEv')
 
-  @staticmethod
-  def indexIn_helper(*__, **_) -> Never:
+  @overload(object, int)
+  def indexIn_helper(self, haystack: object, from_: int) -> int:
     """
-    Qt's 'QLatin1StringMatcher::indexIn_helper': a template: a pattern and no
-    single function.
+    Searches a text for the pattern, from a place on, as Qt's template
+    'qsizetype QLatin1StringMatcher::indexIn_helper<String>(String haystack,
+    qsizetype from) const', the inner step of both forms of 'indexIn': each
+    hands its two arguments to this template and gives what it gives.
+    Written by hand, on 'indexIn', since Qt's library offers the template
+    under no name of its own: the type is that of the text given, as C++
+    takes it from the argument, and Qt's template takes a view of Latin-1
+    or of UTF-16 and no other text.
+
+    Qt's own words: Qt documents no private function.
+
+    Parameters
+    ----------
+
+    haystack : object
+      The text searched: a QLatin1String, or a str or a QStringView, which
+      are Qt's QStringView.
+
+    from_ : int
+      Where the search begins. A place below 0 is counted from the end of
+      the text, as in Qt. Qt's template has no number for it where it is
+      left out, so it is not left out.
+
+    Returns
+    -------
+
+    int
+      Where the pattern is found first, or -1 where it is not found.
+
+    Raises
+    ------
+
+    TypeError
+      'haystack' is none of those, as bytes or a QByteArray.
+
+    ValueError
+      'from_' is below 0 by more than the text has letters. Qt checks
+      nothing there, and would search the memory before the text.
+
+    OverflowError
+      'from_' is a number C++'s 'qsizetype' cannot hold.
     """
-    raise NotImplementedError(
-        "'QLatin1StringMatcher.indexIn_helper' has no cute function yet. "
-        "Qt's 'QLatin1StringMatcher::indexIn_helper': a template: a pattern "
-        "and no single function.")
+    import ctypes
+    from . import QLatin1String, QStringView
+    #  The signature takes any object, and the type is read here: with one
+    #  signature for a str, worktoy makes a str of bytes to fit the call,
+    #  and Qt's template refuses every text but its two views
+    #  ('static_assert(QtPrivate::isLatin1OrUtf16View<String>)').
+    if isinstance(haystack, QStringView):
+      haystack = haystack.toString()
+    if not isinstance(haystack, (QLatin1String, str)):
+      infoSpec = """Qt's 'QLatin1StringMatcher::indexIn_helper' takes a
+      view of Latin-1 or of UTF-16: a QLatin1String, or a str or a
+      QStringView; not a '%s'."""
+      info = infoSpec % type(haystack).__name__
+      raise TypeError(' '.join(info.split()))
+    if isinstance(haystack, str):
+      #  In letters of two bytes, as Qt counts them.
+      letters = haystack.encode(Rituals.__text_encoding__, 'surrogatepass')
+      size = len(letters) // 2
+    else:
+      size = haystack.size()
+    if from_ < -size:
+      #  'if (from < 0) from += haystack.size();' leaves such a place
+      #  below 0, and Qt begins to search that far before the text.
+      infoSpec = """Qt's 'QLatin1StringMatcher::indexIn_helper' counts a
+      place below 0 from the end of the text, and this text has %d
+      letters: the place %d lies before its first letter."""
+      raise ValueError(' '.join((infoSpec % (size, from_)).split()))
+    width = 8 * ctypes.sizeof(ctypes.c_ssize_t)
+    if from_ >= 1 << (width - 1):
+      #  Handed on, such a number would lose its upper bits on the way.
+      infoSpec = """Qt's 'QLatin1StringMatcher::indexIn_helper' takes a
+      place C++'s 'qsizetype' holds, of %d bits with a sign, not %d."""
+      raise OverflowError(' '.join((infoSpec % (width, from_)).split()))
+    #  'return indexIn_helper(haystack, from);' is all of both forms of
+    #  Qt's 'indexIn'.
+    return self.indexIn(haystack, from_)

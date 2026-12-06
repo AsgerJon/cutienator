@@ -8,17 +8,17 @@
 //  includes, includes that header of CUPS, as in q_print_device.cpp. Kept as
 //  it is when the generator runs again.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if defined(Q_OS_MACOS)
 #if !defined(QT_NO_PRINTER)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #include <QtPrintSupport/QtPrintSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qcocoaprintersupport_p.h>
+#include <QtPrintSupport/private/qcocoaprintersupport_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #if __has_include(<cups/ppd.h>)
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qprintdevice_p.h>
+#include <QtPrintSupport/private/qprintdevice_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif  // __has_include(<cups/ppd.h>)
 #include <QtCore/qstring.h>

@@ -4,7 +4,9 @@ QSensorBackend binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSensors/qsensorbackend.h, Qt 6.12.0. Changes made here are lost.
+#  QtSensors/qsensorbackend.h, Qt 6.12.0. Changes made here are lost, save
+#  'setReading', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..QtCore import QObject
 from . import QSensor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QSensorReading
@@ -81,9 +83,14 @@ class QSensorBackend(QObject):
   - Qt tells when it has removed the C++ QSensorBackend. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSensorBackend that has no cute function yet,
-    'setReading', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template taking a class in angle brackets, 'setReading', is
+    written by hand, in Python as Qt's inline lines, on 'setReadings' and
+    no ritual of its own: the class comes after the reading, as
+    'setReading<QAccelerometerReading>(nullptr)' is 'setReading(None,
+    QAccelerometerReading)', and may be left out where a reading is given,
+    whose class it then is, as 'setReading(reading)'. What is no class
+    built on QSensorReading, and a reading of another class, are refused
+    and never reach C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,13 +554,83 @@ class QSensorBackend(QObject):
     #  QSensorBackendPrivate *QSensorBackend::d_func()
     return self.uglySide.call('ritual_ZN14QSensorBackend6d_funcEv')
 
-  @staticmethod
-  def setReading(*__, **_) -> Never:
+  @overload(QSensorReading)
+  def setReading(self, readingClass: QSensorReading) -> QSensorReading:
     """
-    Qt's 'QSensorBackend::setReading': a template: a pattern and no single
-    function.
+    Sets up the readings of the sensor, the backend having made one, as
+    Qt's template 'T *QSensorBackend::setReading<T>(T *readingClass)'
+    where C++ takes 'T' from the argument: 'setReading(reading)'. The
+    class of the readings is that of the reading given: it is
+    'setReading(reading, type(reading))'; see there. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#setReading
     """
-    raise NotImplementedError(
-        "'QSensorBackend.setReading' has no cute function yet. Qt's "
-        "'QSensorBackend::setReading': a template: a pattern and no single "
-        "function.")
+    return self.setReading(readingClass, type(readingClass))
+
+  @overload(QSensorReading, type)
+  @overload(NoneType, type)
+  def setReading(
+      self,
+      readingClass: Optional[QSensorReading],
+      cls: type,
+  ) -> QSensorReading:
+    """
+    Sets up the readings of the sensor, as Qt's template 'T
+    *QSensorBackend::setReading<T>(T *readingClass)': the class C++
+    writes in angle brackets comes after the reading, so
+    'setReading<QAccelerometerReading>(nullptr)' is 'setReading(None,
+    QAccelerometerReading)'. Written by hand, in Python as Qt's inline
+    lines, on 'setReadings' and no ritual of its own.
+
+    As in C++: where no reading is given, one is made, 'cls(self)'; two
+    more are made the same way, the one Qt hands the filters and the one
+    the sensor shows; and 'setReadings' is called with the three. Each
+    reading made has this backend for its parent, so Qt removes it with
+    the backend.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensorbackend.html#setReading
+
+    Parameters
+    ----------
+
+    readingClass : Optional[QSensorReading]
+      The reading the backend writes what it measures into, or None to
+      have one made.
+
+    cls : type
+      The class of the readings, C++'s 'T': a class built on
+      QSensorReading that is made with a parent, as
+      'QAccelerometerReading'.
+
+    Returns
+    -------
+
+    QSensorReading
+      The reading the backend writes into: the one given, or the one
+      made. 'reading' gives it again.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no class built on QSensorReading, which the C++ compiler
+      refuses.
+
+    TypeException
+      'readingClass' is no reading of 'cls', which the C++ compiler
+      refuses. Neither reaches C++.
+    """
+    from worktoy.waitaminute import TypeException
+    from . import QSensorReading
+    if not issubclass(cls, QSensorReading):
+      infoSpec = """Qt's 'QSensorBackend::setReading' takes a class of
+      readings, one built on QSensorReading, not '%s'."""
+      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    if readingClass is None:
+      readingClass = cls(self)
+    elif not isinstance(readingClass, cls):
+      raise TypeException('readingClass', readingClass, cls)
+    #  void setReadings(QSensorReading *device, QSensorReading *filter,
+    #      QSensorReading *cache)
+    self.setReadings(readingClass, cls(self), cls(self))
+    return readingClass

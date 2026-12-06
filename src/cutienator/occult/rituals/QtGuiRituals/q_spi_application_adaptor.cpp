@@ -2,13 +2,13 @@
 //  QtGui/6.12.0/QtGui/private/qspiapplicationadaptor_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
-#if __has_include(<QtGui/6.12.0/QtGui/private/qspiapplicationadaptor_p.h>)
+#include <QtGui/private/qtguiglobal_p.h>
+#if __has_include(<QtGui/private/qspiapplicationadaptor_p.h>)
 #if QT_CONFIG(accessibility)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qspiapplicationadaptor_p.h>
+#include <QtGui/private/qspiapplicationadaptor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtDBus/qdbusmessage.h>
 #include <QtDBus/qdbuserror.h>
@@ -447,13 +447,13 @@ const QMetaObject *ritual_method_list_QSpiApplicationAdaptor() {
 }
 
 #endif  // QT_CONFIG(accessibility)
-#endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspiapplicationadaptor_p.h>)
+#endif  // __has_include(<QtGui/private/qspiapplicationadaptor_p.h>)
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#if __has_include(<QtGui/6.12.0/QtGui/private/qspiapplicationadaptor_p.h>)
+#if __has_include(<QtGui/private/qspiapplicationadaptor_p.h>)
 #if QT_CONFIG(accessibility)
 #include <QtDBus/qdbusconnection.h>
 
@@ -475,4 +475,4 @@ void ritual_set_22QSpiApplicationAdaptor14dbusConnection(
 }
 
 #endif  // QT_CONFIG(accessibility)
-#endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspiapplicationadaptor_p.h>)
+#endif  // __has_include(<QtGui/private/qspiapplicationadaptor_p.h>)

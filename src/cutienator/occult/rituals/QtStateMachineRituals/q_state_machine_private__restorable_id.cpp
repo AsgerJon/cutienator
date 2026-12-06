@@ -6,10 +6,10 @@
 //  header writes out is called.
 //  Not written: 'qHash', a helper of Qt's own.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine) && !defined(QT_NO_PROPERTIES)
 #include <QtStateMachine/qstatemachine.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachine_p.h>
+#include <QtStateMachine/private/qstatemachine_p.h>
 #include <QtCore/qbytearray.h>
 
 //  QStateMachinePrivate::RestorableId::RestorableId(QObject *o, QByteArray

@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of Qt3DQuickExtra
 //  s/6.12.0/Qt3DQuickExtras/private/qt3dquickextrasnodefactory_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <Qt3DQuickExtras/6.12.0/Qt3DQuickExtras/private/qt3dquickextras_global_p.h>
+#include <Qt3DQuickExtras/private/qt3dquickextras_global_p.h>
 #include <Qt3DQuickExtras/Qt3DQuickExtras>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuickExtras/6.12.0/Qt3DQuickExtras/private/qt3dquickextrasnodefactory_p.h>
+#include <Qt3DQuickExtras/private/qt3dquickextrasnodefactory_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
+#include <QtQml/private/qqmltype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt3DExtras::QuickExtrasNodeFactory::Type::Type()

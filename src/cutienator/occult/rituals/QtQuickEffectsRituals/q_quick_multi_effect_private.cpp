@@ -4,13 +4,13 @@
 #include <QtQuick/qtquickglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtQuickEffects/qtquickeffectsexports.h>
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qtquickeffectsglobal_p.h>
+#include <QtQuickEffects/private/qtquickeffectsglobal_p.h>
 #if QT_CONFIG(quick_shadereffect)
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qtquickeffectsglobal_p.h>
+#include <QtQuickEffects/private/qtquickeffectsglobal_p.h>
 #include <QtQuickEffects/QtQuickEffects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qquickmultieffect_p.h>
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qquickmultieffect_p_p.h>
+#include <QtQuickEffects/private/qquickmultieffect_p.h>
+#include <QtQuickEffects/private/qquickmultieffect_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtGui/qcolor.h>
@@ -1540,7 +1540,7 @@ bool ritual_take_QQuickMultiEffectPrivate(
 
 #if QT_CONFIG(quick_shadereffect)
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qquickshadereffect_p.h>
+#include <QtQuick/private/qquickshadereffect_p.h>
 #include <QtCore/qsize.h>
 #include <QtGui/qvectornd.h>
 #include <QtCore/qlist.h>

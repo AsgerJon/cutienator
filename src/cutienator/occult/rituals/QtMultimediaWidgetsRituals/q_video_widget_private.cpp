@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimediaWidgets/6.12.0/QtMultimediaWidgets/private/qvideowidget_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtMultimediaWidgets/qvideowidget.h>
 #include <QtMultimediaWidgets/QtMultimediaWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimediaWidgets/6.12.0/QtMultimediaWidgets/private/qvideowidget_p.h>
+#include <QtMultimediaWidgets/private/qvideowidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QVideoWidget *QVideoWidgetPrivate::q_func()

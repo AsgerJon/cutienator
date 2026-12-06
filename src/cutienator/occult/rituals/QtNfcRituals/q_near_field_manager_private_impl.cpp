@@ -8,10 +8,10 @@
 //  Not written: the constructor, 'tr', the slots 'onCardInserted'
 //  and 'onTargetLost', and the signals.
 #include <QtNfc/qtnfcglobal.h>
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/qtnfc-config.h>
 #if QT_CONFIG(pcsclite)
-#include <QtNfc/6.12.0/QtNfc/private/qnearfieldmanager_pcsc_p.h>
+#include <QtNfc/private/qnearfieldmanager_pcsc_p.h>
 #include <QtCore/qstring.h>
 
 //  const QMetaObject *QNearFieldManagerPrivateImpl::metaObject() const

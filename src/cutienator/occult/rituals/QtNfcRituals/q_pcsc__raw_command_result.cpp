@@ -6,10 +6,10 @@
 //  header writes out is called. Not written: 'QPcsc::errorMessage',
 //  which Qt's library offers not by name.
 #include <QtNfc/qtnfcglobal.h>
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/qtnfc-config.h>
 #if (defined(Q_OS_WIN) || defined(Q_OS_MACOS)) && QT_CONFIG(pcsclite)
-#include <QtNfc/6.12.0/QtNfc/private/qpcsc_p.h>
+#include <QtNfc/private/qpcsc_p.h>
 
 //  bool QPcsc::RawCommandResult::isOk() const
 extern "C" Q_DECL_EXPORT

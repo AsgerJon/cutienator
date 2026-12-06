@@ -21,7 +21,9 @@ its work to, one kind of work each.
 - The rest, one job each: 'ConditionExpert' finds the '#if' lines,
   'SpellingExpert' writes names in full, 'ProbeExpert' asks the
   compiler, 'CuteClassExpert' writes the Cute++ class through which
-  Python takes functions over, 'FieldExpert' writes the rituals that
+  Python takes functions over, 'MetaTypeExpert' writes the rituals
+  giving the QMetaType of a class and the meta-object of a class Qt
+  marks 'Q_GADGET', 'FieldExpert' writes the rituals that
   read and write the data members, 'RitualFileExpert' writes the text
   of the ritual file and of the sigil file, and 'RetakeExpert' brings a
   ritual file the repository ships up to what RitualGenerator writes
@@ -70,6 +72,7 @@ from ._cute_class_expert import CuteClassExpert
 from ._ritual_file_expert import RitualFileExpert
 from ._field_expert import FieldExpert
 from ._retake_expert import RetakeExpert
+from ._meta_type_expert import MetaTypeExpert
 
 __all__ = (
     'RitualExpert', 'CppText',
@@ -83,4 +86,5 @@ __all__ = (
     'HeldValueExpert',
     'ConditionExpert', 'SpellingExpert', 'ProbeExpert',
     'CuteClassExpert', 'RitualFileExpert', 'FieldExpert', 'RetakeExpert',
+    'MetaTypeExpert',
 )

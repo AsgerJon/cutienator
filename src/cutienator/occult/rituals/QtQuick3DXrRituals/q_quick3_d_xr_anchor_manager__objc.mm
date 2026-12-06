@@ -11,12 +11,12 @@
 //  found through the object and the signal by its name. An object of
 //  ARKit a function takes, as 'ar_data_providers_t', crosses as its
 //  address, and the ritual is named as if the function took 'void *'.
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #if defined(Q_OS_VISIONOS)
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxranchormanager_visionos_p.h>
+#include <QtQuick3DXr/private/qquick3dxranchormanager_visionos_p.h>
 #include <QtQuick3DUtils/private/qssgassert_p.h>
 #include <QtQuick3DUtils/private/qssgutils_p.h>
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrspatialanchor_p.h>
+#include <QtQuick3DXr/private/qquick3dxrspatialanchor_p.h>
 #include <QtCore/qreadwritelock.h>
 
 //  Qt's own code, from here to the line of dashes: taken from

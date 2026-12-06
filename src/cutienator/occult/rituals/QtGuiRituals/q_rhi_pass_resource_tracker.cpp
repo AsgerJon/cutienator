@@ -7,10 +7,10 @@
 //  only where the 'D3D12MemAlloc.h' it includes is there, which Qt's
 //  Windows kit does not carry; nothing here uses either. Kept as it
 //  is when the generator runs again.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhi_p.h>
+#include <QtGui/private/qrhi_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/private/qrhi_p.h>

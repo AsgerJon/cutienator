@@ -2,21 +2,21 @@
 //  QtQml/6.12.0/QtQml/private/qv4executablecompilationunit_p.h, Qt 6.12.0.
 //  Edited by hand on 2026-11-25: added by hand, instances of templates of
 //  the class: 1. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4executablecompilationunit_p.h>
+#include <QtQml/private/qv4executablecompilationunit_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
+#include <QtQml/private/qqmlpropertycache_p.h>
+#include <QtQml/private/qqmltype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetatype.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4identifierhash_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4identifierhash_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -544,7 +544,7 @@ void ritual_drop_QV4_ExecutableCompilationUnit__QQmlRefPointer_QV4_ExecutableCom
   delete self;
 }
 
-#include <QtQml/6.12.0/QtQml/private/qv4engine_p.h>
+#include <QtQml/private/qv4engine_p.h>
 
 //  QQmlRefPointer<QV4::ExecutableCompilationUnit>
 //      QV4::ExecutableCompilationUnit::dependentModule<

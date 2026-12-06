@@ -9,10 +9,10 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtHttpServer/QtHttpServer>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverstream_p.h>
+#include <QtHttpServer/private/qhttpserverstream_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -779,7 +779,7 @@ const QMetaObject *ritual_method_list_QHttpServerStream() {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverparser_p.h>
+#include <QtHttpServer/private/qhttpserverparser_p.h>
 #include <QtNetwork/qsslconfiguration.h>
 
 //  reads the data member QHttpServerParser QHttpServerStream::parser

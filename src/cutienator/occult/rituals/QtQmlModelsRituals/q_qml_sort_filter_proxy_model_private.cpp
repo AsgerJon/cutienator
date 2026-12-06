@@ -13,13 +13,13 @@
 //  again.
 #include <QtCore/qglobal.h>
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlsortfilterproxymodel_p.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlsortfilterproxymodel_p_p.h>
+#include <QtQmlModels/private/qqmlsortfilterproxymodel_p.h>
+#include <QtQmlModels/private/qqmlsortfilterproxymodel_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qlist.h>
@@ -2182,7 +2182,7 @@ void ritual_drop_QQmlSortFilterProxyModelPrivate__QList_std_pair_int_QList_int(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qsortfilterproxymodelhelper_p.h>
+#include <QtQmlModels/private/qsortfilterproxymodelhelper_p.h>
 
 //  reads the data member QModelIndex
 //      QQmlSortFilterProxyModelPrivate::m_lastTopSource

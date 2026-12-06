@@ -3,10 +3,10 @@
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLabsStyleKitImpl/QtLabsStyleKitImpl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKitImpl/6.12.0/QtLabsStyleKitImpl/private/qqstylekitdelegatecontainer_p.h>
+#include <QtLabsStyleKitImpl/private/qqstylekitdelegatecontainer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
@@ -18,6 +18,7 @@
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick/private/qquickitem_p.h>
 #include <QtLabsStyleKitImpl/private/qqstylekitdelegatecontainer_p.h>
+#include <QtLabsStyleKit/private/qqstylekitcontrolproperties_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -46,6 +47,48 @@ inline QObject *QQStyleKitDelegateContainer::quickControl() const
 inline QQuickItem *QQStyleKitDelegateContainer::delegateInstance() const
 {
     return m_delegateInstance;
+}
+
+//  copied by hand on 2026-12-06: the four horsemen (run 47644432407)
+//  found Qt's library offers neither, and RetakeExpert had added their
+//  rituals without the copy.
+//  from ../qtdeclarative/src/labs/stylekit/impl/qqstylekitdelegatecontainer.cpp, line 28, as _ZNK27QQStyleKitDelegateContainer13delegateStyleEv
+inline QQStyleKitDelegateProperties *QQStyleKitDelegateContainer::delegateStyle() const
+{
+    return m_delegateProperties;
+}
+
+//  from ../qtdeclarative/src/labs/stylekit/impl/qqstylekitdelegatecontainer.cpp, line 69, as _ZN27QQStyleKitDelegateContainer18updateImplicitSizeEv
+inline void QQStyleKitDelegateContainer::updateImplicitSize()
+{
+    if (m_inGeometryChange) {
+        /* The delegate instance is expected (but not restricted) to bind its size to the parent
+         * container since the final size of the control (and its delegates) is set from the
+         * application. However, some delegates also change their implicit size when resized.
+         * Shape, for example, recomputes its implicit size from the bounding rect of its
+         * ShapePaths, which may in turn depend on the Shape's own size. And a change to the
+         * implicit size can cause the layout that the control is in to relayout (and resize)
+         * the control once more, which causes a binding loop. To prevent this, we ignore changes
+         * to the delegate's implicit size while we're resizing it. */
+        return;
+    }
+
+    qreal implicitWidth = 0;
+    qreal implicitHeight = 0;
+
+    if (m_delegateInstance) {
+        implicitWidth = m_delegateInstance->implicitWidth();
+        implicitHeight = m_delegateInstance->implicitHeight();
+    } else if (m_delegateProperties) {
+        /* The delegate instance may not exist yet (e.g. because it is hidden),
+         * but the container should still report the style's implicit size so
+         * that it reserves the correct space in a layout. */
+        implicitWidth = qMax(m_delegateProperties->minimumWidth(), m_delegateProperties->width());
+        implicitHeight = qMax(m_delegateProperties->minimumHeight(), m_delegateProperties->height());
+    }
+
+    setImplicitWidth(implicitWidth);
+    setImplicitHeight(implicitHeight);
 }
 //  -----------------------------------------------------------------------
 
@@ -1059,7 +1102,7 @@ void ritual_set_27QQStyleKitDelegateContainer18m_inGeometryChange(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtLabsStyleKit/QtLabsStyleKit>
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrolproperties_p.h>
+#include <QtLabsStyleKit/private/qqstylekitcontrolproperties_p.h>
 #include <QtCore/qobject.h>
 #include <QtQml/QtQml>
 #include <QtQml/qqmlcomponent.h>

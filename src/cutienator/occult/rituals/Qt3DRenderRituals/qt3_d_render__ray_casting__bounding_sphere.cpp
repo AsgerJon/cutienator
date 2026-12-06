@@ -4,15 +4,15 @@
 //  system, and Matrix4x4 the same, so each value taken is made as
 //  Vector3D(*x) or Matrix4x4(*x), and each value given is built from its
 //  coordinates. Kept as it is when the generator runs again.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/boundingsphere_p.h>
+#include <Qt3DRender/private/boundingsphere_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 #include <Qt3DCore/qnodeid.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+#include <Qt3DRender/private/qray3d_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

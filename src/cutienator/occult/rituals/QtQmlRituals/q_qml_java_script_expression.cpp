@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmljavascriptexpression_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmljavascriptexpression_p.h>
+#include <QtQml/private/qqmljavascriptexpression_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/qqmlerror.h>
 #include <cstring>
@@ -480,7 +480,7 @@ void ritual_drop_QQmlJavaScriptExpression__QQmlRefPointer_QQmlContextData(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtQml/private/qv4persistent_p.h>
 
 //  reads the data member QQmlContextData *
 //      QQmlJavaScriptExpression::m_context

@@ -11,13 +11,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/6.12.0/QtCore/private/qlibrary_p.h, Qt 6.12.0.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(library)
 #if QT_CONFIG(library)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qlibrary_p.h>
+#include <QtCore/private/qlibrary_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstringview.h>
 #include <QtCore/qstring.h>
@@ -153,7 +153,7 @@ void ritual_ZN15QLibraryPrivate14mergeLoadHintsE6QFlagsIN8QLibrary8LoadHintEE(
 
 #if QT_CONFIG(library)
 #if QT_CONFIG(library)
-#include <QtCore/6.12.0/QtCore/private/qplugin_p.h>
+#include <QtCore/private/qplugin_p.h>
 #include <QtCore/qatomic.h>
 
 //  reads the data member const QString QLibraryPrivate::fileName

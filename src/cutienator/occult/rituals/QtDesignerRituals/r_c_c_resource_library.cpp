@@ -5,10 +5,10 @@
 //  and so is the line pulling in 'zstd.h': where Qt is built with zstd
 //  they call 'ZSTD_freeCCtx' and 'ZSTD_maxCLevel' of zstd, a library
 //  outside Qt. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtDesigner/QtDesigner>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/6.12.0/QtDesigner/private/rcc_p.h>
+#include <QtDesigner/private/rcc_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>

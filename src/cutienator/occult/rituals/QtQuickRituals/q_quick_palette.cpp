@@ -3,10 +3,10 @@
 //  hand on 2026-11-25, mended on 2026-11-26: added by hand, rituals for
 //  functions the generator leaves out: 1. Kept as it is when the generator
 //  runs again.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickpalette_p.h>
+#include <QtQuick/private/qquickpalette_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qpalette.h>

@@ -28,6 +28,9 @@
       "long long", "address"
     ],
     "ritual_ZN28QRhiTextureUploadDescriptionD1Ev": ["nothing", "address"],
-    "ritual_ZN28QRhiTextureUploadDescriptionC1ERKS_": ["address", "address"]
+    "ritual_ZN28QRhiTextureUploadDescriptionC1ERKS_": ["address", "address"],
+    "ritual_cute_rhi_set_upload_entries": [
+      "nothing", "address", "address", "long long"
+    ]
   }
 }

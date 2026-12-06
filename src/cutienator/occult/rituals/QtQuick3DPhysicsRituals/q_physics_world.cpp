@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qphysicsworld_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
+#include <QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
 #include <QtQuick3DPhysics/QtQuick3DPhysics>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qphysicsworld_p.h>
+#include <QtQuick3DPhysics/private/qphysicsworld_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -857,10 +857,10 @@ void ritual_own_ZN13QPhysicsWorld17componentCompleteEv(QPhysicsWorld *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qjoint_p.h>
-#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qabstractphysicsnode_p.h>
+#include <QtQuick3DPhysics/private/qjoint_p.h>
+#include <QtQuick3DPhysics/private/qabstractphysicsnode_p.h>
 #include <QtQuick3D/QtQuick3D>
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dprincipledmaterial_p.h>
+#include <QtQuick3D/private/qquick3dprincipledmaterial_p.h>
 #include <QtCore/qelapsedtimer.h>
 #include <QtCore/qlist.h>
 

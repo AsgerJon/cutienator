@@ -4,7 +4,9 @@ QMediaMetaData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qmediametadata.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qmediametadata.h, Qt 6.12.0. Changes made here are lost,
+#  save 'asKeyValueRange', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import List, Optional, Tuple
 
   from ..QtCore import QDebug, QMetaType, QVariant
 else:
@@ -74,9 +76,10 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMediaMetaData back gives a copy the ritual made for
     Python, in a new cute QMediaMetaData.
-  - Each name of Qt's QMediaMetaData that has no cute function yet,
-    'asKeyValueRange', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's template giving a range of C++, 'asKeyValueRange', is written by
+    hand, in Python as Qt's inline line, on no ritual of its own: the
+    range is a list of Python, each pair of it a tuple of the key and its
+    value, as 'for key, value in data.asKeyValueRange()'.
   """
 
   #  The enums Qt writes inside QMediaMetaData, each a class in here as in
@@ -579,16 +582,33 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     #  void QMediaMetaData::clear()
     self.uglySide.call('ritual_ZN14QMediaMetaData5clearEv')
 
-  @staticmethod
-  def asKeyValueRange(*__, **_) -> Never:
+  def asKeyValueRange(self) -> List[Tuple[Key, QVariant]]:
     """
-    Qt's 'QMediaMetaData::asKeyValueRange': a template: a pattern and no
-    single function.
+    Gives each key with its value, as Qt's 'auto
+    QMediaMetaData::asKeyValueRange() const', which gives the range of
+    C++ its member 'data' gives ('QHash::asKeyValueRange()', a template):
+    'for key, value in metaData.asKeyValueRange()' goes through the
+    pairs, as 'for (auto [key, value] : metaData.asKeyValueRange())'
+    does. Written by hand, in Python as Qt's inline line: it is
+    'self.data.items()', on no ritual of its own.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediametadata.html#asKeyValueRange
+
+    Returns
+    -------
+
+    List[Tuple[Key, QVariant]]
+      The pairs as a list of Python, in the order Qt keeps them, which is
+      that of 'keys': each a tuple of the key and a new cute QVariant
+      around a copy of its value, which Python owns. C++'s range reads
+      the QMediaMetaData as it is gone through; the list holds what it
+      held at the call, so the QMediaMetaData may be changed while the
+      list is gone through.
     """
-    raise NotImplementedError(
-        "'QMediaMetaData.asKeyValueRange' has no cute function yet. Qt's "
-        "'QMediaMetaData::asKeyValueRange': a template: a pattern and no "
-        "single function.")
+    #  auto QMediaMetaData::asKeyValueRange() const
+    #      { return data.asKeyValueRange(); }
+    return self.data.items()
 
 
 #  Qt's 'QList<QMediaMetaData>': the list of QMediaMetaData, which

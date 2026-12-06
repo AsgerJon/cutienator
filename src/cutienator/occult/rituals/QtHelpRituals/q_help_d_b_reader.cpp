@@ -8,10 +8,10 @@
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtHelp/QtHelp>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtHelp/6.12.0/QtHelp/private/qhelpdbreader_p.h>
+#include <QtHelp/private/qhelpdbreader_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>

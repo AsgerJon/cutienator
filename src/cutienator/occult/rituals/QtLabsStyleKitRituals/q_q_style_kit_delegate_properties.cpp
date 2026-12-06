@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtLabsStyleKit
 //  /6.12.0/QtLabsStyleKit/private/qqstylekitcontrolproperties_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrolproperties_p.h>
+#include <QtLabsStyleKit/private/qqstylekitcontrolproperties_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qcolor.h>
@@ -742,7 +742,7 @@ void ritual_set_28QQStyleKitDelegateProperties7m_image(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtQuick/QtQuick>
-#include <QtQuick/6.12.0/QtQuick/private/qquickrectangle_p.h>
+#include <QtQuick/private/qquickrectangle_p.h>
 
 //  reads the data member QPointer<QQuickGradient>
 //      QQStyleKitDelegateProperties::m_gradient

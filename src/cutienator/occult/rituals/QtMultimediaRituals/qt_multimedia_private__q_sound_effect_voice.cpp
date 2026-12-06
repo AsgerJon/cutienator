@@ -3,10 +3,10 @@
 //  6.12.0. Edited by hand on 2026-11-25: added by hand, rituals for
 //  functions the generator leaves out: 1. Kept as it is when the generator
 //  runs again.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qsoundeffectwithplayer_p.h>
+#include <QtMultimedia/private/qsoundeffectwithplayer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qaudioformat.h>
 #include <memory>

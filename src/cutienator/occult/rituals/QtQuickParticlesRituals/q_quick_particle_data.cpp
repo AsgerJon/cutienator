@@ -3,11 +3,11 @@
 //  Changes made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qtquickparticlesglobal_p.h>
+#include <QtQuickParticles/private/qtquickparticlesglobal_p.h>
 #include <QtQuickParticles/QtQuickParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickparticlesystem_p.h>
-#include <QtQuickParticles/6.12.0/QtQuickParticles/private/qquickv4particledata_p.h>
+#include <QtQuickParticles/private/qquickparticlesystem_p.h>
+#include <QtQuickParticles/private/qquickv4particledata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 

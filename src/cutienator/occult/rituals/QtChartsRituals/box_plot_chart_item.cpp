@@ -3,12 +3,12 @@
 //  made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtCharts/qchartglobal.h>
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #if QT_CONFIG(charts_boxplot_chart)
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/boxplotchartitem_p.h>
+#include <QtCharts/private/boxplotchartitem_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
@@ -1347,7 +1347,7 @@ void ritual_own_ZN16BoxPlotChartItem19handleDomainUpdatedEv(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(charts_boxplot_chart)
-#include <QtCharts/6.12.0/QtCharts/private/boxwhiskers_p.h>
+#include <QtCharts/private/boxwhiskers_p.h>
 
 //  reads the data member QBoxPlotSeries * BoxPlotChartItem::m_series
 extern "C" Q_DECL_EXPORT

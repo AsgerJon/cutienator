@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DAsset
 //  Import/6.12.0/QtQuick3DAssetImport/private/qssgassetimportmanager_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DAssetImport/6.12.0/QtQuick3DAssetImport/private/qtquick3dassetimportglobal_p.h>
+#include <QtQuick3DAssetImport/private/qtquick3dassetimportglobal_p.h>
 #include <QtQuick3DAssetImport/QtQuick3DAssetImport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DAssetImport/6.12.0/QtQuick3DAssetImport/private/qssgassetimportmanager_p.h>
+#include <QtQuick3DAssetImport/private/qssgassetimportmanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qdir.h>
@@ -391,7 +391,7 @@ void ritual_drop_QSSGAssetImportManager__QHash_QString_QStringList(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick3DAssetImport/6.12.0/QtQuick3DAssetImport/private/qssgassetimporter_p.h>
+#include <QtQuick3DAssetImport/private/qssgassetimporter_p.h>
 
 //  reads the data member QVector<QSSGAssetImporter *>
 //      QSSGAssetImportManager::m_assetImporters

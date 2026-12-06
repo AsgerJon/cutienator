@@ -8,10 +8,10 @@
 //  includes): Qt's library there exports neither the instances it makes of
 //  the templates nor the category. Kept as it is when the generator runs
 //  again.
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidgetrepaintmanager_p.h>
+#include <QtWidgets/private/qwidgetrepaintmanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qregion.h>
 #include <QtCore/qpoint.h>

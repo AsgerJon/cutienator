@@ -8,10 +8,10 @@
 //  so Qt's library offers it by name.
 //  Not written: nothing; the class has no other function.
 #include <QtCore/qglobal.h>
-#include <QtQuickControls2/6.12.0/QtQuickControls2/private/qtquickcontrols2-config_p.h>
+#include <QtQuickControls2/private/qtquickcontrols2-config_p.h>
 #if QT_CONFIG(quickcontrols2_ios)
 #include <QtQuickControls2IOS/qtquickcontrols2iosexports.h>
-#include <QtQuickControls2IOS/6.12.0/QtQuickControls2IOS/private/qquickiostheme_p.h>
+#include <QtQuickControls2IOS/private/qquickiostheme_p.h>
 
 //  void QQuickIOSTheme::initialize(QQuickTheme *theme)
 extern "C" Q_DECL_EXPORT

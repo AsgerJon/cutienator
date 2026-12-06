@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickControl
 //  s2Basic/6.12.0/QtQuickControls2Basic/private/qtquickcontrols2basicforeign
 //  _p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
+#include <QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickControls2Basic/qtquickcontrols2basicexports.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(quicktemplates2_container)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickControls2Basic/QtQuickControls2Basic>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2Basic/6.12.0/QtQuickControls2Basic/private/qtquickcontrols2basicforeign_p.h>
+#include <QtQuickControls2Basic/private/qtquickcontrols2basicforeign_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void QQuickSplitHandleAttachedForeign::qt_qmlMarker_foreign()

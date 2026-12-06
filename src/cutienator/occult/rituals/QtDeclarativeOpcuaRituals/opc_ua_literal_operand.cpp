@@ -8,9 +8,9 @@
 //  'type' and 'setType', which are not virtual and are defined
 //  outside the header; the signal 'dataChanged'.
 #include <QtOpcUa/qopcuaglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(Q_OS_QNX) && !defined(Q_OS_WASM)
-#include <QtDeclarativeOpcua/6.12.0/QtDeclarativeOpcua/private/opcualiteraloperand_p.h>
+#include <QtDeclarativeOpcua/private/opcualiteraloperand_p.h>
 #include <QtCore/qvariant.h>
 
 //  const QMetaObject *OpcUaLiteralOperand::metaObject() const

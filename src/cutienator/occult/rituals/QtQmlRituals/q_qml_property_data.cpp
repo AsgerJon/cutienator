@@ -2,10 +2,10 @@
 //  QtQml/6.12.0/QtQml/private/qqmlpropertydata_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: added by hand, instances of templates of the class:
 //  5. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertydata_p.h>
+#include <QtQml/private/qqmlpropertydata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetatype.h>
 #include <QtCore/qtyperevision.h>

@@ -1,7 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_with_cancel, for
+//  ExecutableItem.withCancel, ritual_cute_with_accept, for
+//  ExecutableItem.withAccept, and ritual_cute_connect_trigger, for
+//  ExecutableItem.connectWrapper.
 #include <QtTaskTree/qtasktree.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qobject.h>
+#include <QtCore/qmetaobject.h>
+#include <functional>
+#include <memory>
 
 //  Group QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds
 //      timeout, const std::function<void ()> &handler) const
@@ -117,4 +125,81 @@ extern "C" Q_DECL_EXPORT
 QtTaskTree::ExecutableItem *ritual_ZN10QtTaskTree14ExecutableItemC1ERKS0_(
     const QtTaskTree::ExecutableItem *other) {
   return new QtTaskTree::ExecutableItem(*other);
+}
+
+//  QtTaskTree::ExecutableItem::withCancel<ObjectSignalGetter>(
+//      ObjectSignalGetter &&getter, std::initializer_list<GroupItem>
+//      postCancelRecipe) const, written by hand on 2026-12-06, for
+//  ExecutableItem.withCancel: the one line of Qt's template,
+//  'withCancelImpl(connectWrapper(getter), postCancelRecipe)', with a
+//  connect wrapper of C++ around two functions of C that Python hands
+//  over. The wrapper of Qt's own 'connectWrapper' connects a signal C++
+//  names as a member function, which a signal of Python is not, so it is
+//  not used: as the task starts, Qt calls this wrapper, which calls 'call'
+//  with 'key', the guard and the trigger, and Python connects the signal
+//  its getter gives, by ritual_cute_connect_trigger. Qt keeps the wrapper
+//  in the group and in every copy of it, a running task tree among them,
+//  and Python its function as long: 'drop' is called with 'key' when the
+//  last copy of the wrapper goes, which the shared pointer counts. The
+//  recipe is the items at the 'count' addresses of 'items', a copy of each.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::Group *ritual_cute_with_cancel(
+    void (*call)(void *, QObject *, const std::function<void()> *),
+    void (*drop)(void *),
+    void *key,
+    const QtTaskTree::ExecutableItem *self,
+    const QtTaskTree::GroupItem *const *items,
+    int count) {
+  std::shared_ptr<void> held(key, drop);
+  QtTaskTree::GroupItems recipe;
+  for (int i = 0; i < count; ++i)
+    recipe.append(*items[i]);
+  return new QtTaskTree::Group(self->withCancelImpl(
+      [call, held](QObject *guard, const std::function<void()> &trigger) {
+        call(held.get(), guard, &trigger);
+      },
+      recipe));
+}
+
+//  QtTaskTree::ExecutableItem::withAccept<ObjectSignalGetter>(
+//      ObjectSignalGetter &&getter) const, written by hand on 2026-12-06,
+//  for ExecutableItem.withAccept: the one line of Qt's template,
+//  'withAcceptImpl(connectWrapper(getter))', with the connect wrapper of
+//  ritual_cute_with_cancel, kept and let go the same way.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::Group *ritual_cute_with_accept(
+    void (*call)(void *, QObject *, const std::function<void()> *),
+    void (*drop)(void *),
+    void *key,
+    const QtTaskTree::ExecutableItem *self) {
+  std::shared_ptr<void> held(key, drop);
+  return new QtTaskTree::Group(self->withAcceptImpl(
+      [call, held](QObject *guard, const std::function<void()> &trigger) {
+        call(held.get(), guard, &trigger);
+      }));
+}
+
+//  Connects for ExecutableItem.connectWrapper, written by hand on
+//  2026-12-06, as the wrapper of Qt's template 'connectWrapper' connects:
+//  the signal of 'sender' at a method index of its meta-object to a copy
+//  of Qt's trigger, queued and for one emission, with the guard as the
+//  context, so the connection ends with the guard. The signal is a
+//  QMetaMethod where Qt's template has a member function, so
+//  'QMetaObject::connect' makes the connection 'QObject::connect' makes
+//  there. Gives false where Qt refused to connect, and where there is no
+//  sender, no guard or no trigger to connect.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_connect_trigger(
+    const QObject *sender,
+    int signalIndex,
+    const QObject *guard,
+    const std::function<void()> *trigger) {
+  if (!sender || !guard || !trigger)
+    return false;
+  const QMetaMethod signal = sender->metaObject()->method(signalIndex);
+  const QMetaObject::Connection made = QMetaObject::connect(
+      sender, signal, guard, std::function<void()>(*trigger),
+      static_cast<Qt::ConnectionType>(
+          Qt::QueuedConnection | Qt::SingleShotConnection));
+  return static_cast<bool>(made);
 }

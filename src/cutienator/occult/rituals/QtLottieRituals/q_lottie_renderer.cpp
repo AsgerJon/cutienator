@@ -3,31 +3,31 @@
 //  Edited by hand on 2026-11-25: included QtGui/qtransform.h before the
 //  private header, whose line 91 uses QTransform without including it. Kept
 //  as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLottie/QtLottie>
 #include <QtGui/qtransform.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLottie/6.12.0/QtLottie/private/qlottierenderer_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottieprecomposition_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottielayer_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottieflatlayers_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottietextlayer_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiegroup_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottierect_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottieellipse_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiepolystar_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottieround_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiefill_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiegfill_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottieimage_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiestroke_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiebasictransform_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottieshapetransform_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiefreeformshape_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottietrimpath_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiefilleffect_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottierepeater_p.h>
-#include <QtLottie/6.12.0/QtLottie/private/qlottiebase_p.h>
+#include <QtLottie/private/qlottierenderer_p.h>
+#include <QtLottie/private/qlottieprecomposition_p.h>
+#include <QtLottie/private/qlottielayer_p.h>
+#include <QtLottie/private/qlottieflatlayers_p.h>
+#include <QtLottie/private/qlottietextlayer_p.h>
+#include <QtLottie/private/qlottiegroup_p.h>
+#include <QtLottie/private/qlottierect_p.h>
+#include <QtLottie/private/qlottieellipse_p.h>
+#include <QtLottie/private/qlottiepolystar_p.h>
+#include <QtLottie/private/qlottieround_p.h>
+#include <QtLottie/private/qlottiefill_p.h>
+#include <QtLottie/private/qlottiegfill_p.h>
+#include <QtLottie/private/qlottieimage_p.h>
+#include <QtLottie/private/qlottiestroke_p.h>
+#include <QtLottie/private/qlottiebasictransform_p.h>
+#include <QtLottie/private/qlottieshapetransform_p.h>
+#include <QtLottie/private/qlottiefreeformshape_p.h>
+#include <QtLottie/private/qlottietrimpath_p.h>
+#include <QtLottie/private/qlottiefilleffect_p.h>
+#include <QtLottie/private/qlottierepeater_p.h>
+#include <QtLottie/private/qlottiebase_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <cstring>

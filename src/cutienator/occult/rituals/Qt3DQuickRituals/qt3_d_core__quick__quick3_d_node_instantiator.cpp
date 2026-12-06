@@ -4,10 +4,10 @@
 //  again.
 //  Not written: 'qt_metacast', and the 'Q_PRIVATE_SLOT' functions of
 //  the private class, which are not of this class.
-#include <Qt3DQuick/6.12.0/Qt3DQuick/private/qt3dquick_global_p.h>
+#include <Qt3DQuick/private/qt3dquick_global_p.h>
 #include <Qt3DQuick/Qt3DQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuick/6.12.0/Qt3DQuick/private/quick3dnodeinstantiator_p.h>
+#include <Qt3DQuick/private/quick3dnodeinstantiator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

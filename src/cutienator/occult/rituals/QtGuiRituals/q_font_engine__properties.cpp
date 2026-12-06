@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qfontengine_p.h, Qt 6.12.0. Changes made here
 //  are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QFontEngine::Properties::~Properties()
@@ -19,7 +19,7 @@ void ritual_ZN11QFontEngine10PropertiesD1Ev(QFontEngine::Properties *self) {
 
 #include <QtCore/qbytearray.h>
 #include <QtCore/qrect.h>
-#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+#include <QtGui/private/qfixed_p.h>
 
 //  QFontEngine::Properties::Properties()
 extern "C" Q_DECL_EXPORT

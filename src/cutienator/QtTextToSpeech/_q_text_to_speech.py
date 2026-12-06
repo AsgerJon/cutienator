@@ -4,7 +4,11 @@ QTextToSpeech binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTextToSpeech/qtexttospeech.h, Qt 6.12.0. Changes made here are lost.
+#  QtTextToSpeech/qtexttospeech.h, Qt 6.12.0. Changes made here are lost,
+#  save '_callSynthesized', '_countSynthesizeTaken', '_dropSynthesized',
+#  '_findVoiceCriteria', '_getSynthesizeHold', 'findVoices', 'synthesize',
+#  'voiceMatches', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, List, Optional
 
   from ..QtCore import QLocale, QMetaObject, QVariant
   from . import QTextToSpeechPrivate, QVoice
@@ -46,15 +50,15 @@ class QTextToSpeech(QObject):
   -----------
 
   Every function of Qt's QTextToSpeech that has a ritual and that Python can
-  call so far, 39 names in all: 'metaObject', 'tr', 'd_func', 'setEngine',
+  call so far, 40 names in all: 'metaObject', 'tr', 'd_func', 'setEngine',
   'engine', 'engineCapabilities', 'state', 'errorReason', 'errorString',
   'availableLocales', 'locale', 'voice', 'availableVoices', 'rate', 'pitch',
   'volume', 'availableEngines', 'say', 'enqueue', 'stop', 'pause', 'resume',
   'setLocale', 'setRate', 'setPitch', 'setVolume', 'setVoice',
   'engineChanged', 'stateChanged', 'errorOccurred', 'localeChanged',
   'rateChanged', 'pitchChanged', 'volumeChanged', 'voiceChanged',
-  'sayingWord', 'aboutToSynthesize', 'allVoices', 'synthesizeImpl'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  'sayingWord', 'aboutToSynthesize', 'allVoices', 'synthesizeImpl',
+  'synthesize'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +75,10 @@ class QTextToSpeech(QObject):
   What has no ritual
   ------------------
 
-  8 of the 54 functions Qt declares: 4 a template; 2 not a gap; 2 forbidden.
+  6 of the 54 functions Qt declares: 2 a template, 'findVoices' and
+  'voiceMatches', which are written by hand in Python; 2 not a gap; 2
+  forbidden. The 2 templates of 'synthesize' have one ritual written by
+  hand.
 
   What to expect
   --------------
@@ -87,9 +94,20 @@ class QTextToSpeech(QObject):
   - Qt tells when it has removed the C++ QTextToSpeech. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QTextToSpeech that has no cute function yet,
-    'findVoices', 'synthesize', 'voiceMatches', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's templates taking any number of arguments, 'findVoices' and its
+    inner step 'voiceMatches', are written by hand, in Python as Qt's
+    inline lines: the criteria are the arguments, each matched to what
+    its type says, as 'findVoices(QLocale.Language.English,
+    QVoice.Gender.Female, "Mary")'. A criterion of a type Qt matches to
+    nothing of a voice, and a second one of a type, are refused with
+    'TypeError' and never reach C++.
+  - Qt's templates taking a functor, the two forms of 'synthesize', are
+    written by hand, on a ritual written by hand: any function of Python
+    is taken, as 'synthesize(text, receiver, function)' and
+    'synthesize(text, function)'. One taking two arguments is handed the
+    QAudioFormat and the QByteArray of each piece of sound, one taking
+    one the QAudioBuffer. Python holds the function as long as Qt holds
+    its functor, and what it raises is raised where Python was.
   """
 
   #  The enums Qt writes inside QTextToSpeech, each a class in here as in
@@ -1090,35 +1108,366 @@ class QTextToSpeech(QObject):
         self._addressOf(context, 'QObject'), overload.value,
     )
 
-  @staticmethod
-  def findVoices(*__, **_) -> Never:
+  def findVoices(self, *args: Any) -> QList[QVoice]:
     """
-    Qt's 'QTextToSpeech::findVoices': a template: a pattern and no single
-    function.
+    Gives the voices of the engine that fit every criterion given, as
+    Qt's template 'QList<QVoice> QTextToSpeech::findVoices<Args...>(Args
+    &&...args) const': 'findVoices(QLocale.Language.English,
+    QVoice.Gender.Female)', and 'findVoices()' for every voice. Written by
+    hand, in Python as Qt's inline lines, on 'allVoices' and
+    'voiceMatches' and no ritual of its own.
+
+    What a criterion is matched to is the type of it, as in C++:
+
+    - a QLocale: the locale of the voice. Qt then asks the engine for
+      the voices of that locale alone;
+    - a QLocale.Language: the language of that locale;
+    - a QLocale.Country, Qt's 'QLocale::Territory': its territory;
+    - a QVoice.Gender and a QVoice.Age: the gender and the age;
+    - a str: the name, the whole of it;
+    - a QRegularExpression: the name, which it has to match somewhere.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#findVoices
+
+    Parameters
+    ----------
+
+    *args : Any
+      The criteria, in any order, at most one of each type.
+
+    Returns
+    -------
+
+    QList[QVoice]
+      A new cute list of the voices. Python owns it. It is empty where
+      the object has no engine.
+
+    Raises
+    ------
+
+    TypeError
+      A criterion is of a type Qt matches to nothing of a voice, or two
+      are of one type: what the C++ compiler refuses ("Type cannot be
+      matched to a QVoice property!", "Using multiple criteria of the
+      same type is not supported"). Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QTextToSpeech.findVoices' has no cute function yet. Qt's "
-        "'QTextToSpeech::findVoices': a template: a pattern and no single "
-        "function.")
+    from ..QtCore import QLocale
+    from . import QVoice
+    QTextToSpeech._findVoiceCriteria('findVoices', args)
+    #  The voices of the locale given, or of every locale. Qt reads the
+    #  locale during the call and keeps nothing of it, so it is handed
+    #  over as a value and stays Python's own.
+    locale = None
+    for arg in args:
+      if isinstance(arg, QLocale):
+        locale = self._valueOf(arg)
+    #  QList<QVoice> QTextToSpeech::allVoices(const QLocale *locale) const
+    voices = QList[QVoice]._cuteOwning(self.uglySide.call(
+        'ritual_ZNK13QTextToSpeech9allVoicesEPK7QLocale', locale))
+    if not args:
+      return voices
+    return QList[QVoice]([
+        voice for voice in voices if self.voiceMatches(voice, *args)])
+
+  @overload(str, object)
+  def synthesize(self, text: str, func: Callable) -> None:
+    """
+    Has the engine make the sound of a text and hand it to a function,
+    as Qt's template 'void QTextToSpeech::synthesize<Functor>(const
+    QString &text, Functor &&func)', the form without a receiver: it is
+    'synthesize(text, None, func)'; see there. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#synthesize
+    """
+    self.synthesize(text, None, func)
+
+  @overload(str, QObject, object)
+  @overload(str, NoneType, object)
+  def synthesize(
+      self,
+      text: str,
+      receiver: Optional[QObject],
+      func: Callable,
+  ) -> None:
+    """
+    Has the engine make the sound of a text and hand it to a function, as
+    Qt's template 'void QTextToSpeech::synthesize<Functor>(const QString
+    &text, const QObject *receiver, Functor &&func)':
+    'tts.synthesize("Hello", receiver, lambda buffer: ...)'. Written by
+    hand, on a ritual written by hand, which calls Qt's template with a
+    functor of C++ around the function.
+
+    The sound comes in pieces, and Qt calls the function with each, in
+    the thread of the receiver, or of this object without one. What the
+    function is handed goes by how many arguments it takes, where C++
+    goes by their types:
+
+    - two (or any number): the QAudioFormat of the piece and its bytes,
+      a QByteArray;
+    - one: the piece as a QAudioBuffer, made of the two as Qt makes it;
+    - none: nothing, as Qt calls a functor of C++ that takes nothing.
+
+    Each is a copy of Python's own, which the function may keep. What
+    the function raises is raised where Python was, by
+    'Rituals.keepException', and it is not called again while that is
+    still to be raised.
+
+    Python holds the function as long as Qt holds its functor: until the
+    engine is done with the text and those enqueued after it, until the
+    next 'synthesize', or, where the receiver is removed first, as long
+    as the object lives, without calling it.
+
+    As in C++ with Qt 6.12.0: a 'synthesize' that comes while the engine
+    is still at the text of another puts its text after that one, and
+    its function takes the pieces of both from then on; and Qt hands
+    every piece once more than before, to it and to the function of
+    every later 'synthesize' of this object.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#synthesize
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object: the function is then called in the thread of this object.
+
+    func : Callable
+      Any function of Python taking two arguments, one or none.
+
+    Raises
+    ------
+
+    TypeException
+      'func' cannot be called.
+
+    TypeError
+      'func' cannot be called with two arguments, with one or with none,
+      which the C++ compiler refuses ("Incompatible functor signature,
+      must be either (QAudioFormat, QByteArray) or (QAudioBuffer)!").
+      Neither reaches C++.
+    """
+    import ctypes
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    if not callable(func):
+      raise TypeException('func', func, Callable)
+    count = QTextToSpeech._countSynthesizeTaken(func)
+    context = self._addressOf(receiver, 'QObject')
+    hold = QTextToSpeech._getSynthesizeHold()
+    key = next(hold[3])
+    hold[2][key] = (func, count)
+    try:
+      self.uglySide.call(
+          'ritual_cute_text_to_speech_synthesize', text, context,
+          ctypes.cast(hold[0], ctypes.c_void_p).value,
+          ctypes.cast(hold[1], ctypes.c_void_p).value,
+          key, 1 if count == 1 else 0)
+    except BaseException as error:
+      #  Raised before C++, where the target file here has no such
+      #  ritual or Qt has removed the object: Qt never took the
+      #  function, and will not say when to let go of it.
+      if isinstance(error, NotImplementedError) or (
+          self.uglySide.isGone()):
+        hold[2].pop(key, None)
+      raise
 
   @staticmethod
-  def synthesize(*__, **_) -> Never:
+  def _countSynthesizeTaken(func: Callable) -> int:
     """
-    Qt's 'QTextToSpeech::synthesize': a template: a pattern and no single
-    function.
+    Gives how many of the two things Qt hands a function of 'synthesize'
+    it takes, 2, 1 or 0: as many as it has parameters taken by place, 2
+    for one taking any number, and 2 for one Python cannot read the
+    parameters of, as a function of C. Written by hand.
+
+    Raises
+    ------
+
+    TypeError
+      The function cannot be called with two arguments, one or none: it
+      needs more than two, or one by its name.
     """
-    raise NotImplementedError(
-        "'QTextToSpeech.synthesize' has no cute function yet. Qt's "
-        "'QTextToSpeech::synthesize': a template: a pattern and no single "
-        "function.")
+    import inspect
+    try:
+      parameters = [*inspect.signature(func).parameters.values()]
+    except (TypeError, ValueError):
+      return 2
+    taken, needed, named = 0, 0, False
+    for parameter in parameters:
+      free = parameter.default is parameter.empty
+      if parameter.kind == parameter.VAR_POSITIONAL:
+        taken = 2
+      elif parameter.kind == parameter.KEYWORD_ONLY:
+        #  Qt hands nothing over by a name: the function needs this one
+        #  or does without it.
+        named = named or free
+      elif parameter.kind != parameter.VAR_KEYWORD:
+        taken += 1
+        needed += 1 if free else 0
+    if named or needed > 2:
+      infoSpec = """Qt's 'QTextToSpeech::synthesize' takes a function of
+      two arguments, a QAudioFormat and a QByteArray, of one, a
+      QAudioBuffer, or of none, not %r, which needs other arguments."""
+      raise TypeError(' '.join((infoSpec % (func,)).split()))
+    return min(taken, 2)
 
   @staticmethod
-  def voiceMatches(*__, **_) -> Never:
+  def _getSynthesizeHold() -> list:
+    """Gives what 'synthesize' holds, made at the first call and kept as
+    long as the program runs, as C++ keeps only the addresses of the
+    first two: the function of C Qt calls with a piece of sound, the one
+    it calls when it lets go of a function, the functions of Python Qt
+    may still call, by key, and the counter the keys come from. Written
+    by hand."""
+    import ctypes
+    import itertools
+    kept = QTextToSpeech._getSynthesizeHold.__dict__
+    found = kept.get('hold', None)
+    if found is None:
+      callType = ctypes.CFUNCTYPE(
+          None, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)
+      dropType = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      made = [
+          callType(QTextToSpeech._callSynthesized),
+          dropType(QTextToSpeech._dropSynthesized), dict(),
+          itertools.count(1)]
+      #  This function's own dictionary holds it. 'setdefault' keeps the
+      #  first one made and gives that one to everyone, also where two
+      #  threads come here at once: no function of C goes while Qt may
+      #  hold its address.
+      found = kept.setdefault('hold', made)
+    return found
+
+  @staticmethod
+  def _callSynthesized(key: int, first: int, second: int) -> None:
+    """Calls for Qt the function 'synthesize' holds under a key, with a
+    piece of sound: 'first' and 'second' are where the copies lie that
+    the ritual made for Python, of the QAudioFormat and the QByteArray,
+    or of the QAudioBuffer and nothing. They are Python's own from here,
+    handed on or not. Whatever is raised is kept by
+    'Rituals.keepException'. Written by hand."""
+    try:
+      from ..QtCore import QByteArray
+      from ..QtMultimedia import QAudioBuffer, QAudioFormat
+      if second:
+        given = (
+            QAudioFormat._cuteOwning(first), QByteArray._cuteOwning(second))
+      else:
+        given = (QAudioBuffer._cuteOwning(first),)
+      link = QTextToSpeech._getSynthesizeHold()[2].get(key, None)
+      if link is None or Rituals.hasKeptException():
+        return
+      function, count = link
+      function(*given[:count])
+    except BaseException as exception:
+      Rituals.keepException(exception)
+
+  @staticmethod
+  def _dropSynthesized(key: int) -> None:
+    """Lets go of the function 'synthesize' holds under a key, when Qt
+    lets go of its functor. Written by hand."""
+    QTextToSpeech._getSynthesizeHold()[2].pop(key, None)
+
+  def voiceMatches(self, voice: QVoice, *args: Any) -> bool:
     """
-    Qt's 'QTextToSpeech::voiceMatches': a template: a pattern and no single
-    function.
+    Says whether a voice fits every criterion given, as Qt's template
+    'bool QTextToSpeech::voiceMatches<Arg0, Args...>(const QVoice &voice,
+    Arg0 &&arg0, Args &&...args) const', the inner step of 'findVoices':
+    'voiceMatches(voice, QVoice.Age.Adult, "Bob")'. Written by hand, in
+    Python as Qt's inline lines, on the cute functions of QVoice and
+    QLocale and no ritual of its own.
+
+    What a criterion is matched to is the type of it; see 'findVoices'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexttospeech.html#voiceMatches
+
+    Parameters
+    ----------
+
+    voice : QVoice
+      The voice.
+
+    *args : Any
+      The criteria, at least one, in any order, at most one of each type.
+
+    Raises
+    ------
+
+    TypeException
+      'voice' is no QVoice.
+
+    TypeError
+      No criterion is given, one is of a type Qt matches to nothing of a
+      voice, or two are of one type: what the C++ compiler refuses.
     """
-    raise NotImplementedError(
-        "'QTextToSpeech.voiceMatches' has no cute function yet. Qt's "
-        "'QTextToSpeech::voiceMatches': a template: a pattern and no single "
-        "function.")
+    from worktoy.waitaminute import TypeException
+    from . import QVoice
+    if not isinstance(voice, QVoice):
+      raise TypeException('voice', voice, QVoice)
+    kinds = QTextToSpeech._findVoiceCriteria('voiceMatches', args)
+    if not kinds:
+      infoSpec = """Qt's 'QTextToSpeech::voiceMatches' takes a voice and
+      at least one criterion to match it to."""
+      raise TypeError(' '.join(infoSpec.split()))
+    for kind, arg in zip(kinds, args):
+      if kind == 'QLocale':
+        matches = voice.locale() == arg
+      elif kind == 'QLocale::Language':
+        matches = voice.locale().language() == arg
+      elif kind == 'QLocale::Territory':
+        matches = voice.locale().territory() == arg
+      elif kind == 'QVoice::Gender':
+        matches = voice.gender() == arg
+      elif kind == 'QVoice::Age':
+        matches = voice.age() == arg
+      elif kind == 'QString':
+        matches = voice.name() == arg
+      else:
+        matches = arg.match(voice.name()).hasMatch()
+      if not matches:
+        return False
+    return True
+
+  @staticmethod
+  def _findVoiceCriteria(taker: str, args: tuple) -> List[str]:
+    """
+    Gives, for each criterion of 'findVoices' and 'voiceMatches', the
+    type of C++ it stands for, which says what of a voice it is matched
+    to. Written by hand.
+
+    Raises
+    ------
+
+    TypeError
+      A criterion is of a type Qt matches to nothing of a voice, or two
+      are of one type, which the C++ compiler refuses.
+    """
+    from ..QtCore import QLocale, QRegularExpression
+    from . import QVoice
+    known = (
+        (QLocale, 'QLocale'), (QLocale.Language, 'QLocale::Language'),
+        (QLocale.Country, 'QLocale::Territory'),
+        (QVoice.Gender, 'QVoice::Gender'), (QVoice.Age, 'QVoice::Age'),
+        (str, 'QString'), (QRegularExpression, 'QRegularExpression'))
+    kinds = []  # type: List[str]
+    for arg in args:
+      for cls, kind in known:
+        if isinstance(arg, cls):
+          break
+      else:
+        infoSpec = """Qt's 'QTextToSpeech::%s' cannot match a '%s' to a
+        property of a voice. It takes a QLocale, a QLocale.Language, a
+        QLocale.Country (Qt's Territory), a QVoice.Gender, a QVoice.Age,
+        a str for the name and a QRegularExpression."""
+        info = infoSpec % (taker, type(arg).__name__)
+        raise TypeError(' '.join(info.split()))
+      if kind in kinds:
+        infoSpec = """Qt's 'QTextToSpeech::%s' takes one criterion of a
+        type, not two of '%s'."""
+        raise TypeError(' '.join((infoSpec % (taker, kind)).split()))
+      kinds.append(kind)
+    return kinds

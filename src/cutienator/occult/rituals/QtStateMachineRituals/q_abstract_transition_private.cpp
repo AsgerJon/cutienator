@@ -3,10 +3,10 @@
 //  Qt 6.12.0, as the Qt of macOS and of Windows install it, and that
 //  of Linux alike. Kept as it is when the generator runs again.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
 #include <QtStateMachine/qabstracttransition.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qabstracttransition_p.h>
+#include <QtStateMachine/private/qabstracttransition_p.h>
 #include <cstring>
 
 //  A QAbstractTransitionPrivate that Python can take functions over in. Every

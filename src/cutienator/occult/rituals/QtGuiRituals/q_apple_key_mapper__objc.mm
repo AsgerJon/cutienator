@@ -12,7 +12,7 @@
 #include <QtGui/qtguiglobal.h>
 #if defined(Q_OS_MACOS)
 #include <AppKit/AppKit.h>
-#include <QtGui/6.12.0/QtGui/private/qapplekeymapper_p.h>
+#include <QtGui/private/qapplekeymapper_p.h>
 #include <QtGui/qevent.h>
 
 //  Qt::KeyboardModifiers QAppleKeyMapper::queryKeyboardModifiers() const

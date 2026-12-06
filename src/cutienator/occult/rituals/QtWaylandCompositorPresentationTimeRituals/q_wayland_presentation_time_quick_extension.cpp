@@ -16,7 +16,7 @@
 //  'QQmlListProperty', a template.
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #if QT_CONFIG(wayland_compositor_quick)
-#include <QtWaylandCompositorPresentationTime/6.12.0/QtWaylandCompositorPresentationTime/private/qwaylandcompositorpresentationtimeforeign_p.h>
+#include <QtWaylandCompositorPresentationTime/private/qwaylandcompositorpresentationtimeforeign_p.h>
 
 //  const QMetaObject *QWaylandPresentationTimeQuickExtension::metaObject()
 //      const

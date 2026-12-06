@@ -2,10 +2,10 @@
 //  QtGui/6.12.0/QtGui/private/qvulkaninstance_p.h, Qt 6.12.0, as the Qt
 //  of Windows installs it. Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
-#include <QtGui/6.12.0/QtGui/private/qvulkaninstance_p.h>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformvulkaninstance.h>
+#include <QtGui/private/qvulkaninstance_p.h>
+#include <QtGui/qpa/qplatformvulkaninstance.h>
 
 //  QVulkanInstancePrivate::QVulkanInstancePrivate(QVulkanInstance *q)
 extern "C" Q_DECL_EXPORT

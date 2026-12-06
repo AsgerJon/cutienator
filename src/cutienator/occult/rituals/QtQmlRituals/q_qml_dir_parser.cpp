@@ -2,14 +2,14 @@
 //  QtQml/6.12.0/QtQml/private/qqmldirparser_p.h, Qt 6.12.0. Edited by hand
 //  on 2026-11-25: added by hand, rituals for functions the generator leaves
 //  out: 1. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmldirparser_p.h>
+#include <QtQml/private/qqmldirparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h>
+#include <QtQml/private/qqmljsdiagnosticmessage_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qtyperevision.h>
 #include <QtCore/qlist.h>

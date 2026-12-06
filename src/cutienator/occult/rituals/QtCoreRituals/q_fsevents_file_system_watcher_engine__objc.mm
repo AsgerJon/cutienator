@@ -11,9 +11,9 @@
 //  code for the class, after the includes; the rituals not written can
 //  be written now.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) && QT_CONFIG(filesystemwatcher)
-#include <QtCore/6.12.0/QtCore/private/qfilesystemwatcher_fsevents_p.h>
+#include <QtCore/private/qfilesystemwatcher_fsevents_p.h>
 #include <QtCore/qstringlist.h>
 #include <qplatformdefs.h>
 #include <QtCore/qdiriterator.h>

@@ -1,5 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSerialBus/qmodbuspdu.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_modbus_pdu_encode_quint8,
+//  ritual_cute_modbus_pdu_encode_quint16,
+//  ritual_cute_modbus_pdu_encode_list_quint8,
+//  ritual_cute_modbus_pdu_encode_list_quint16,
+//  ritual_cute_modbus_pdu_decode_quint8 and
+//  ritual_cute_modbus_pdu_decode_quint16.
 #include <QtSerialBus/qmodbuspdu.h>
 #include <QtCore/qbytearray.h>
 #include <cstring>
@@ -173,4 +179,72 @@ void ritual_set_10QModbusPdu6m_data(
     QModbusPdu *self,
     const QByteArray *value) {
   self->m_data = *value;
+}
+
+//  Written by hand on 2026-12-06: Qt's templates of QModbusPdu that take
+//  one number or one list, for each type Qt's own 'static_assert' lets
+//  through: quint8 and quint16. Each ritual calls the template as Qt's own
+//  'encode(Args ... newData)' and 'decode(Args ... newData)' call it, with
+//  a stream and one argument, so the compiler picks the same template.
+//  The templates taking any number of arguments have no ritual: C++ fixes
+//  their count when it compiles, so the cute functions 'encode' and
+//  'decode' do their few lines in Python and call these once for each
+//  argument.
+
+//  void QModbusPdu::encode<quint8>(QDataStream *stream, const quint8 &t)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_modbus_pdu_encode_quint8(
+    QModbusPdu *self,
+    QDataStream *stream,
+    quint8 t) {
+  self->encode(stream, t);
+}
+
+//  void QModbusPdu::encode<quint16>(QDataStream *stream, const quint16 &t)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_modbus_pdu_encode_quint16(
+    QModbusPdu *self,
+    QDataStream *stream,
+    quint16 t) {
+  self->encode(stream, t);
+}
+
+//  void QModbusPdu::encode<quint8>(QDataStream *stream,
+//      const QList<quint8> &vector)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_modbus_pdu_encode_list_quint8(
+    QModbusPdu *self,
+    QDataStream *stream,
+    const QList<quint8> *vector) {
+  self->encode(stream, *vector);
+}
+
+//  void QModbusPdu::encode<quint16>(QDataStream *stream,
+//      const QList<quint16> &vector)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_modbus_pdu_encode_list_quint16(
+    QModbusPdu *self,
+    QDataStream *stream,
+    const QList<quint16> *vector) {
+  self->encode(stream, *vector);
+}
+
+//  void QModbusPdu::decode<quint8 *>(QDataStream *stream, quint8 *&t)
+//      const: Qt's template takes the address of the number it reads into.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_modbus_pdu_decode_quint8(
+    const QModbusPdu *self,
+    QDataStream *stream,
+    quint8 *t) {
+  self->decode(stream, t);
+}
+
+//  void QModbusPdu::decode<quint16 *>(QDataStream *stream, quint16 *&t)
+//      const: Qt's template takes the address of the number it reads into.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_modbus_pdu_decode_quint16(
+    const QModbusPdu *self,
+    QDataStream *stream,
+    quint16 *t) {
+  self->decode(stream, t);
 }

@@ -14,8 +14,8 @@
 //  are not virtual and which Qt's library offers not; and
 //  'm_stops', a variable and a QList.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/colorgradient_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/colorgradient_p.h>
 
 //  const QMetaObject *ColorGradient::metaObject() const
 extern "C" Q_DECL_EXPORT

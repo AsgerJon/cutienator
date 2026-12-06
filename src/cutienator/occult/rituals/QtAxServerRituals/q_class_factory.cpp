@@ -15,7 +15,7 @@
 //  the same header makes it for 'IClassFactory2'.
 #include <QtCore/qglobal.h>
 #if defined(Q_OS_WIN)
-#include <QtAxServer/6.12.0/QtAxServer/private/qclassfactory_p.h>
+#include <QtAxServer/private/qclassfactory_p.h>
 #include <cstring>
 
 //  A QClassFactory that Python can take functions over in. Every

@@ -5,8 +5,8 @@
 //  The two 'params' functions are written, with the Array named in full
 //  (QScxmlExecutableContent::Array), as the generator wrote it without
 //  its namespace. Array itself is a template and gets none.
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlglobals_p.h>
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlexecutablecontent_p.h>
+#include <QtScxml/private/qscxmlglobals_p.h>
+#include <QtScxml/private/qscxmlexecutablecontent_p.h>
 
 //  InstructionType QScxmlExecutableContent::Send::kind()
 extern "C" Q_DECL_EXPORT

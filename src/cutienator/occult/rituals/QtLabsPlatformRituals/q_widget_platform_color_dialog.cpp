@@ -8,9 +8,9 @@
 //  Not written: the constructor and 'tr'.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtLabsPlatform/qtlabsplatformexports.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(colordialog)
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qwidgetplatformcolordialog_p.h>
+#include <QtLabsPlatform/private/qwidgetplatformcolordialog_p.h>
 #include <QtGui/qcolor.h>
 #include <QtGui/qwindow.h>
 

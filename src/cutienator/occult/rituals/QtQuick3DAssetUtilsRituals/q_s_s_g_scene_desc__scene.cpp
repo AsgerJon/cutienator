@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3DAssetUtils/6.12.0/QtQuick3DAssetUtils/private/qssgscenedesc_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuick3DAssetUtils/6.12.0/QtQuick3DAssetUtils/private/qtquick3dassetutilsglobal_p.h>
+#include <QtQuick3DAssetUtils/private/qtquick3dassetutilsglobal_p.h>
 #include <QtQuick3DAssetUtils/QtQuick3DAssetUtils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DAssetUtils/6.12.0/QtQuick3DAssetUtils/private/qssgscenedesc_p.h>
+#include <QtQuick3DAssetUtils/private/qssgscenedesc_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void QSSGSceneDesc::Scene::reset()
@@ -31,7 +31,7 @@ void ritual_ZN13QSSGSceneDesc5SceneD1Ev(QSSGSceneDesc::Scene *self) {
 
 #include <QtCore/qstring.h>
 #include <QtQuick3DUtils/QtQuick3DUtils>
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgmesh_p.h>
+#include <QtQuick3DUtils/private/qssgmesh_p.h>
 #include <QtCore/qlist.h>
 
 //  QSSGSceneDesc::Scene::Scene()

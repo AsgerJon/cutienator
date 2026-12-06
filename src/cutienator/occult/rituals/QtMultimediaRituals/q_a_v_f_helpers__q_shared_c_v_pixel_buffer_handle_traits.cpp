@@ -4,9 +4,9 @@
 //  A 'CVPixelBufferRef' is passed as an address. Not written: 'ref' and
 //  'unref', which call CoreVideo, a library outside Qt.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qavfhelpers_p.h>
+#include <QtMultimedia/private/qavfhelpers_p.h>
 
 //  Type QAVFHelpers::QSharedCVPixelBufferHandleTraits::invalidValue()
 extern "C" Q_DECL_EXPORT

@@ -7,11 +7,11 @@
 #include <QtGui/qbrush.h>
 #include <QtGui/qfont.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGraphs/6.12.0/QtGraphs/private/qquickgraphscolor_p.h>
+#include <QtGraphs/private/qquickgraphscolor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickrectangle_p.h>
+#include <QtQuick/private/qquickrectangle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>

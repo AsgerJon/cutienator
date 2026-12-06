@@ -7,10 +7,10 @@
 //  is gone. Qt builds the class for Windows only.
 //  Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
 #include <QtQuickNativeStyle/qtquicknativestyleexports.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickwindowsfocusframe_p.h>
+#include <QtQuickNativeStyle/private/qquickwindowsfocusframe_p.h>
 #include <QtCore/qstring.h>
 
 //  const QMetaObject *QQuickWindowsFocusFrame::metaObject() const

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlCore/6.12.0/QtQmlCore/private/qqmlsysteminformation_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQmlCore/6.12.0/QtQmlCore/private/qqmlcoreglobal_p.h>
+#include <QtQmlCore/private/qqmlcoreglobal_p.h>
 #include <QtQmlCore/QtQmlCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCore/6.12.0/QtQmlCore/private/qqmlsysteminformation_p.h>
+#include <QtQmlCore/private/qqmlsysteminformation_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>

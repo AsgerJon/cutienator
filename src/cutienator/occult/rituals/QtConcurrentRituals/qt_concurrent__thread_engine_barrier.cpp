@@ -2,9 +2,9 @@
 //  QtConcurrent/qtconcurrentthreadengine.h, Qt 6.12.0. Changes made here are
 //  lost.
 #include <QtConcurrent/qtconcurrent_global.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtConcurrent/qtconcurrentthreadengine.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtConcurrent/qtconcurrentthreadengine.h>

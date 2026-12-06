@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/6.12.0/Qt3DCore/private/qabstractskeleton_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
 #include <Qt3DCore/Qt3DCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qabstractskeleton_p.h>
+#include <Qt3DCore/private/qabstractskeleton_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -134,7 +134,7 @@ bool ritual_take_Qt3DCore_QAbstractSkeletonPrivate(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DCore/6.12.0/Qt3DCore/private/sqt_p.h>
+#include <Qt3DCore/private/sqt_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 

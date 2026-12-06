@@ -3,7 +3,7 @@
 //  Edited by hand on 2026-11-25: 'd_func' gives the private class as
 //  QtTaskTree::<Class>Private, as the compiler needs it written.
 //  Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qttasktreeglobal.h>
 #if QT_CONFIG(network)
 #include <QtTaskTree/qnetworkreplywrappertask.h>

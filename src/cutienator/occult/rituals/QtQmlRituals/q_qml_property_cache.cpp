@@ -2,14 +2,14 @@
 //  QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h, Qt 6.12.0. Edited by
 //  hand on 2026-11-25: added by hand, instances of templates of the class:
 //  3. Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
+#include <QtQml/private/qqmlpropertycache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qtyperevision.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlpropertydata_p.h>
+#include <QtQml/private/qqmlpropertydata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
@@ -18,7 +18,7 @@
 #include <QtCore/qobjectdefs.h>
 #include <QtCore/qmetatype.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlenumvalue_p.h>
+#include <QtQml/private/qqmlenumvalue_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <QtCore/QTypeRevision>
@@ -701,7 +701,7 @@ const QQmlPropertyData * ritual_ZNK17QQmlPropertyCache8propertyI7QStringEEPK16QQ
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmlenumdata_p.h>
+#include <QtQml/private/qqmlenumdata_p.h>
 
 //  reads the data member int QQmlPropertyCache::propertyIndexCacheStart
 extern "C" Q_DECL_EXPORT

@@ -14,7 +14,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qnamespace.h>
-#include <QtQuick3DHelpersImpl/6.12.0/QtQuick3DHelpersImpl/private/qquick3drenderstatsmeshesmodel_p.h>
+#include <QtQuick3DHelpersImpl/private/qquick3drenderstatsmeshesmodel_p.h>
 
 //  QQuick3DRenderStatsMeshesModel::metaObject() const
 extern "C" Q_DECL_EXPORT

@@ -5,9 +5,9 @@
 //  Not written: the signals 'bytesWritten' and 'writeFailed', and the
 //  template 'writeImpl'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtCore/6.12.0/QtCore/private/qwindowspipewriter_p.h>
+#include <QtCore/private/qwindowspipewriter_p.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qstring.h>

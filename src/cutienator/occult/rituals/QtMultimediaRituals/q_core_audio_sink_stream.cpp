@@ -9,9 +9,9 @@
 //  'stop', 'suspend', 'resume' and the others its header declares, which
 //  Qt's library offers not.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qcoreaaudiosink_p.h>
+#include <QtMultimedia/private/qcoreaaudiosink_p.h>
 
 //  void QCoreAudioSinkStream::updateStreamIdle(bool arg)
 extern "C" Q_DECL_EXPORT

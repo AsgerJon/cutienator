@@ -2,15 +2,15 @@
 //  QtGui/6.12.0/QtGui/private/qguiapplication_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtCore/qglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/qguiapplication.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qguiapplication_p.h>
+#include <QtGui/private/qguiapplication_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdrag.h>
+#include <QtGui/qpa/qplatformdrag.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 #include <QtGui/qpixmap.h>
@@ -1471,7 +1471,7 @@ void ritual_set_22QGuiApplicationPrivate21ownGlobalShareContext(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtGui/6.12.0/QtGui/private/qcolortrclut_p.h>
+#include <QtGui/private/qcolortrclut_p.h>
 
 //  reads the data member std::shared_ptr<QColorTrcLut>
 //      QGuiApplicationPrivate::m_a32ColorProfile

@@ -12,15 +12,15 @@
 //  definition the target file has of each, which the ritual files of other
 //  classes of the part call, as Microsoft's ABI emits an 'inline' one only
 //  where it is used. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtWebSockets/QtWebSockets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebSockets/6.12.0/QtWebSockets/private/qwebsocketdataprocessor_p.h>
+#include <QtWebSockets/private/qwebsocketdataprocessor_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebSockets/6.12.0/QtWebSockets/private/qwebsocketframe_p.h>
+#include <QtWebSockets/private/qwebsocketframe_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>

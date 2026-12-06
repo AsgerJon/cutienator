@@ -3,11 +3,11 @@
 //  Edited by hand on 2026-11-25: the ritual of the copy constructor
 //  is taken out, as Qt's library does not offer it (undefined
 //  reference). Kept as it is when the generator runs again.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/qtextdocument.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qtextdocument_p.h>
+#include <QtGui/private/qtextdocument_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstringview.h>
 #include <QtCore/qstring.h>
@@ -819,7 +819,7 @@ void ritual_ZN20QTextDocumentPrivate20mergeCachedResourcesEPKS_(
 //  in the place of an address and a count.
 
 #include <QtGui/qtextoption.h>
-#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+#include <QtGui/private/qcssparser_p.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qlist.h>
@@ -1415,7 +1415,7 @@ void ritual_set_20QTextDocumentPrivate7baseUrl(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtGui/6.12.0/QtGui/private/qtextcursor_p.h>
+#include <QtGui/private/qtextcursor_p.h>
 #include <QtCore/qvariant.h>
 
 //  FragmentIterator QTextDocumentPrivate::find(int pos) const

@@ -5,10 +5,12 @@ QThread binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost, save 'wait',
-#  written by hand on 2026-12-03 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-03, and 'create', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +21,7 @@ from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from . import QAbstractEventDispatcher, QDeadlineTimer, QEvent, QMetaObject
   from . import QThreadPrivate
@@ -49,15 +51,16 @@ class QThread(QObject):
   -----------
 
   Every function of Qt's QThread that has a ritual and that Python can call
-  so far, 37 names in all: 'metaObject', 'tr', 'currentThreadId',
+  so far, 38 names in all: 'metaObject', 'tr', 'currentThreadId',
   'currentThread', 'isMainThread', 'idealThreadCount', 'yieldCurrentThread',
   'setPriority', 'priority', 'isFinished', 'isRunning',
   'requestInterruption', 'isInterruptionRequested', 'setStackSize',
   'stackSize', 'eventDispatcher', 'setEventDispatcher', 'event', 'loopLevel',
-  'isCurrentThread', 'setServiceLevel', 'serviceLevel', 'start', 'terminate',
-  'exit', 'quit', 'wait', 'sleep', 'msleep', 'usleep', 'started', 'finished',
-  'run', 'exec', 'setTerminationEnabled', 'd_func', 'currentThreadIdImpl'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'isCurrentThread', 'setServiceLevel', 'serviceLevel', 'create', 'start',
+  'terminate', 'exit', 'quit', 'wait', 'sleep', 'msleep', 'usleep',
+  'started', 'finished', 'run', 'exec', 'setTerminationEnabled', 'd_func',
+  'currentThreadIdImpl'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,7 +81,8 @@ class QThread(QObject):
   What has no ritual
   ------------------
 
-  3 of the 49 functions Qt declares: 2 not a gap; 1 a template.
+  2 of the 49 functions Qt declares: 2 not a gap. Its 1 template, 'create',
+  has a ritual written by hand.
 
   What to expect
   --------------
@@ -93,9 +97,15 @@ class QThread(QObject):
   - Qt tells when it has removed the C++ QThread. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QThread that has no cute function yet, 'create',
+  - Each name of Qt's QThread that has no cute function yet,
     'createThreadImpl', holds a function that raises 'NotImplementedError',
     and its docstring says why.
+  - Qt's template taking a functor and any number of arguments, 'create', is
+    written by hand, on a ritual written by hand: any callable of Python is
+    taken, and the arguments after it are Python's '*args', as
+    'QThread.create(function, 1, "two")'. Python holds the function and the
+    arguments as long as Qt keeps the thread, and what the function raises
+    in that thread is raised where Python next comes back from Qt.
   """
 
   #  The enums Qt writes inside QThread, each a class in here as in C++, and
@@ -860,13 +870,113 @@ class QThread(QObject):
     return QThreadPrivate._cuteAt(address)
 
   @staticmethod
-  def create(*__, **_) -> Never:
+  def create(f: Callable, *args: Any) -> QThread:
     """
-    Qt's 'QThread::create': a template: a pattern and no single function.
+    Gives a new QThread that, once started, calls a function with the
+    arguments given, as Qt's template 'QThread *QThread::create(Function
+    &&f, Args &&...args)' does: 'QThread.create(function, 1, "two")'.
+    Written by hand: a ritual written by hand runs Qt's template with a
+    functor of C++ that calls the function of Python, which holds the
+    arguments itself, as they are.
+
+    Qt keeps the functor with the thread, and Python holds the function
+    and its arguments exactly as long: Qt lets go of the functor when the
+    function has returned in the thread, and for a thread never started
+    when it removes the thread, as after 'deleteLater'. The function is
+    called in the new thread, after 'start'. What it raises is kept by
+    'Rituals.keepException' and raised where Python next comes back from
+    Qt, as from 'wait'. The thread is not started here, and it is the
+    caller's, as in C++: Python never removes it.
+
+    A thread made here is started once. Started again after it has
+    finished, Qt's thread finds no function left, and C++ ends the
+    program ('std::future_error'), as it does for C++'s own callers:
+    make a new thread instead.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthread.html#create
+
+    Parameters
+    ----------
+
+    f : Callable
+      The function.
+
+    *args : Any
+      What the function is called with, each handed on as it is.
+
+    Returns
+    -------
+
+    QThread
+      The cute object standing for the thread Qt made.
+
+    Raises
+    ------
+
+    TypeException
+      'f' cannot be called.
+
+    TypeError
+      'f' cannot be called with these arguments, which the C++ compiler
+      refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QThread.create' has no cute function yet. Qt's 'QThread::create': "
-        "a template: a pattern and no single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import inspect
+    import itertools
+    from worktoy.waitaminute import TypeException
+    if not callable(f):
+      raise TypeException('f', f, Callable)
+    try:
+      signature = inspect.signature(f)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(*args)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QThread::create' takes a function it can call
+        with the arguments given, and %r cannot be called so: %s."""
+        info = infoSpec % (f, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__thread_functions__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  the function and arguments of each thread by its key, the two
+      #  functions of C every such thread calls, and the next key.
+      waiting = dict()
+
+      def call(key: int) -> None:
+        """Runs the function of a thread, for Qt, in that thread."""
+        try:
+          function, given = waiting[key]
+          function(*given)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of the function of a thread Qt removes."""
+        waiting.pop(key, None)
+
+      shape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (waiting, shape(call), shape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__thread_functions__', state)
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = (f, args)
+    try:
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_cute_thread_create',
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(key, None)
+      raise
+    return QThread._cuteAt(address)
 
   @staticmethod
   def createThreadImpl(*__, **_) -> Never:

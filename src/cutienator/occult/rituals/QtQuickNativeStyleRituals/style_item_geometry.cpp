@@ -16,9 +16,9 @@
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
 
 //  StyleItemGeometry::StyleItemGeometry()
 extern "C" Q_DECL_EXPORT

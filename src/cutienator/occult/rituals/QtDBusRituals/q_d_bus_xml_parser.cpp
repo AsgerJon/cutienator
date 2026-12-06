@@ -2,12 +2,12 @@
 //  QtDBus/6.12.0/QtDBus/private/qdbusxmlparser_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/QtDBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/6.12.0/QtDBus/private/qdbusxmlparser_p.h>
+#include <QtDBus/private/qdbusxmlparser_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QSharedDataPointer>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -113,7 +113,7 @@ void ritual_drop_QDBusXmlParser__QSharedDataPointer_QDBusIntrospection_Object(
 
 #if !defined(QT_NO_DBUS)
 #include <QtCore/qstring.h>
-#include <QtDBus/6.12.0/QtDBus/private/qdbusintrospection_p.h>
+#include <QtDBus/private/qdbusintrospection_p.h>
 
 //  reads the data member QString QDBusXmlParser::m_service
 extern "C" Q_DECL_EXPORT

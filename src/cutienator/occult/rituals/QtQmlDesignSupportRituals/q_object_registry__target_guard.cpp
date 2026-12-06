@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistry_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlDesignSupport/QtQmlDesignSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistry_p.h>
+#include <QtQmlDesignSupport/private/qobjectregistry_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QObjectRegistry::TargetGuard::TargetGuard(QObjectRegistry *owner)

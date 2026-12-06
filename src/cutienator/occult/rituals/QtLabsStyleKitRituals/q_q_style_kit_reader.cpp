@@ -6,10 +6,10 @@
 //  by hand on 2026-11-30: the ritual is written again, doing what Qt's
 //  one-line body does on the object, with its row.
 //  Kept as it is when the generator runs again.
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitreader_p.h>
+#include <QtLabsStyleKit/private/qqstylekitreader_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qpalette.h>

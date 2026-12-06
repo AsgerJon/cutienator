@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DSpati
 //  alAudio/6.12.0/QtQuick3DSpatialAudio/private/qquick3daudioroom_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuick3DSpatialAudio/6.12.0/QtQuick3DSpatialAudio/private/qtquick3daudioglobal_p.h>
+#include <QtQuick3DSpatialAudio/private/qtquick3daudioglobal_p.h>
 #include <QtQuick3DSpatialAudio/QtQuick3DSpatialAudio>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DSpatialAudio/6.12.0/QtQuick3DSpatialAudio/private/qquick3daudioroom_p.h>
+#include <QtQuick3DSpatialAudio/private/qquick3daudioroom_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 #include <QtCore/qmetaobject.h>

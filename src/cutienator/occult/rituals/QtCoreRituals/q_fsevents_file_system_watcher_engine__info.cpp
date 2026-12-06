@@ -4,9 +4,9 @@
 //  generator runs again.
 //  A 'timespec' is passed as an address.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) && QT_CONFIG(filesystemwatcher)
-#include <QtCore/6.12.0/QtCore/private/qfilesystemwatcher_fsevents_p.h>
+#include <QtCore/private/qfilesystemwatcher_fsevents_p.h>
 #include <QtCore/qstring.h>
 
 //  QFseventsFileSystemWatcherEngine::Info::Info()

@@ -8,9 +8,9 @@
 //  function of the class, slots included, as none is virtual or
 //  defined in the header; the signal 'filterChanged'.
 #include <QtOpcUa/qopcuaglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(Q_OS_QNX) && !defined(Q_OS_WASM)
-#include <QtDeclarativeOpcua/6.12.0/QtDeclarativeOpcua/private/opcuadatachangefilter_p.h>
+#include <QtDeclarativeOpcua/private/opcuadatachangefilter_p.h>
 
 //  const QMetaObject *OpcUaDataChangeFilter::metaObject() const
 extern "C" Q_DECL_EXPORT

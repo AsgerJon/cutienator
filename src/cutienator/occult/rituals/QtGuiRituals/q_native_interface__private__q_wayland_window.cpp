@@ -1,13 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h, Qt 6.12.0. Changes made here
-//  are lost.
+//  are lost. Edited by hand on 2026-12-06: ritual_cute_surface_role.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(wayland)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h>
+#include <QtGui/qpa/qplatformwindow_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmargins.h>
@@ -532,6 +532,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QNativeInterface_Private_QWaylandWindow__std_any(
     std::any *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-06, for surfaceRole: Qt's template
+//  'T *surfaceRole() const' for each Wayland struct Qt's own Wayland
+//  code gives as a role (QWaylandWindow::_surfaceRole and the shell
+//  integrations), named by the struct; nullptr where the role is of
+//  another struct, as Qt's gives. The structs are Wayland's, declared
+//  here as its headers declare them; std::any finds them by name.
+struct wl_subsurface;
+struct xdg_toplevel;
+struct xdg_popup;
+struct zwp_fullscreen_shell_v1;
+struct wl_shell_surface;
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_surface_role(
+    const QNativeInterface::Private::QWaylandWindow *self,
+    const char *name) {
+  const QByteArray wanted(name);
+  if (wanted == "wl_subsurface")
+    return self->surfaceRole<wl_subsurface>();
+  if (wanted == "xdg_toplevel")
+    return self->surfaceRole<xdg_toplevel>();
+  if (wanted == "xdg_popup")
+    return self->surfaceRole<xdg_popup>();
+  if (wanted == "zwp_fullscreen_shell_v1")
+    return self->surfaceRole<zwp_fullscreen_shell_v1>();
+  if (wanted == "wl_shell_surface")
+    return self->surfaceRole<wl_shell_surface>();
+  return nullptr;
 }
 
 #endif  // QT_CONFIG(wayland)

@@ -6,9 +6,9 @@
 //  refused it). Kept as it is when the generator runs again.
 //  An 'os_log_t' is passed as an address.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN) && !defined(QT_BOOTSTRAPPED)
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
+#include <QtCore/private/qcore_mac_p.h>
 #include <QtCore/qstring.h>
 
 //  bool AppleUnifiedLogger::messageHandler(QtMsgType msgType, const

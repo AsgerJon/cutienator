@@ -2,19 +2,19 @@
 //  QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h, Qt 6.12.0. Edited by hand
 //  on 2026-11-25: added by hand, instances of templates of the class: 5.
 //  Kept as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
+#include <QtQml/private/qqmlirbuilder_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtQml/private/qv4compileddata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstringview.h>
 #include <QtCore/qtyperevision.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/private/qqmljssourcelocation_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -4383,7 +4383,7 @@ QmlIR::Signal * ritual_ZN5QmlIR9IRBuilder3NewINS_6SignalEEEPT_v(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h>
+#include <QtQml/private/qqmljsdiagnosticmessage_p.h>
 #include <QtCore/qlist.h>
 
 //  QmlIR::IRBuilder::IRBuilder(const QmlIR::IRBuilder &other)

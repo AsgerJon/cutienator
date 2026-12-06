@@ -3,10 +3,10 @@
 //  Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtPdfWidgets/QtPdfWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPdfWidgets/6.12.0/QtPdfWidgets/private/qpdfpageselector_p.h>
+#include <QtPdfWidgets/private/qpdfpageselector_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>

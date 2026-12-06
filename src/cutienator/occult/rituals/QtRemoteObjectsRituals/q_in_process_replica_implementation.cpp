@@ -6,10 +6,10 @@
 //  ('QRemoteObjectSourceBase::qobjectPropertyOffset'), copied with it
 //  'inline' from Qt's source, drafted by a copy of the generator that takes
 //  it along. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtRemoteObjects/QtRemoteObjects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectreplica_p.h>
+#include <QtRemoteObjects/private/qremoteobjectreplica_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
 #include <QtRemoteObjects/qremoteobjectpendingcall.h>

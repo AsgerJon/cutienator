@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtPositioningQ
 //  uick/6.12.0/QtPositioningQuick/private/qdeclarativepositionsource_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qpositioningquickglobal_p.h>
+#include <QtPositioningQuick/private/qpositioningquickglobal_p.h>
 #include <QtPositioningQuick/QtPositioningQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepositionsource_p.h>
+#include <QtPositioningQuick/private/qdeclarativepositionsource_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -839,7 +839,7 @@ void ritual_drop_QDeclarativePositionSource__QBindable_QDeclarativePosition(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
+#include <QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QGeoPositionInfoSource *

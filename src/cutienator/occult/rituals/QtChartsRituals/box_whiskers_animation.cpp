@@ -3,17 +3,17 @@
 //  Changes made here are lost.
 #include <QtCore/qglobal.h>
 #include <QtCharts/qchartglobal.h>
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #if QT_CONFIG(charts_boxplot_chart)
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/boxwhiskersanimation_p.h>
+#include <QtCharts/private/boxwhiskersanimation_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/boxwhiskersdata_p.h>
+#include <QtCharts/private/boxwhiskersdata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>

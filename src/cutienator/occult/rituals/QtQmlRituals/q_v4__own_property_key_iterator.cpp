@@ -12,11 +12,11 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4vtable_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4propertykey_p.h>
+#include <QtQml/private/qv4vtable_p.h>
 #include <cstring>
 
 //  A QV4::OwnPropertyKeyIterator that Python can take functions over in.

@@ -13,10 +13,10 @@
 //  Microsoft's ABI its own copy of the constructor wrote the table of
 //  virtual functions there, with a destructor no library has). Kept as it is
 //  when the generator runs again.
-#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
+#include <Qt3DQuickScene2D/private/qt3dquickscene2d_global_p.h>
 #include <Qt3DQuickScene2D/Qt3DQuickScene2D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/scene2dmanager_p.h>
+#include <Qt3DQuickScene2D/private/scene2dmanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

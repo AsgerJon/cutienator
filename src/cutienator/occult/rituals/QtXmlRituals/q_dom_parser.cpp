@@ -2,13 +2,13 @@
 //  QtXml/6.12.0/QtXml/private/qdomhelpers_p.h, Qt 6.12.0. Changes made here
 //  are lost.
 #include <QtXml/qtxmlglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(dom)
 #if QT_CONFIG(dom)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtXml/QtXml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtXml/6.12.0/QtXml/private/qdomhelpers_p.h>
+#include <QtXml/private/qdomhelpers_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtXml/qdom.h>

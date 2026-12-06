@@ -3,12 +3,12 @@
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtVirtualKeyboard/qvirtualkeyboard_global.h>
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
 #if QT_CONFIG(vkb_desktop)
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
+#include <QtVirtualKeyboard/private/qvirtualkeyboard_global_p.h>
 #include <QtVirtualKeyboard/QtVirtualKeyboard>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/inputview_p.h>
+#include <QtVirtualKeyboard/private/inputview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>

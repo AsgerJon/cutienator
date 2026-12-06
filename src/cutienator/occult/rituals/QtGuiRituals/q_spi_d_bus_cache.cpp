@@ -2,14 +2,14 @@
 //  QtGui/6.12.0/QtGui/private/qspidbuscache_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
-#if __has_include(<QtGui/6.12.0/QtGui/private/qspidbuscache_p.h>)
+#include <QtGui/private/qtguiglobal_p.h>
+#if __has_include(<QtGui/private/qspidbuscache_p.h>)
 #if QT_CONFIG(accessibility)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qspidbuscache_p.h>
-#include <QtGui/6.12.0/QtGui/private/qspi_struct_marshallers_p.h>
+#include <QtGui/private/qspidbuscache_p.h>
+#include <QtGui/private/qspi_struct_marshallers_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
@@ -364,4 +364,4 @@ const QMetaObject *ritual_method_list_QSpiDBusCache() {
 }
 
 #endif  // QT_CONFIG(accessibility)
-#endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspidbuscache_p.h>)
+#endif  // __has_include(<QtGui/private/qspidbuscache_p.h>)

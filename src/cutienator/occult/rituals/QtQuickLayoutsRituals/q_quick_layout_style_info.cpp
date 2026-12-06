@@ -5,10 +5,10 @@
 //  its rituals no longer stand under defined(Q_OS_LINUX), as the code taken
 //  from Qt they call no longer does. Kept as it is when the generator runs
 //  again.
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklayoutglobal_p.h>
+#include <QtQuickLayouts/private/qquicklayoutglobal_p.h>
 #include <QtQuickLayouts/QtQuickLayouts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquicklayoutstyleinfo_p.h>
+#include <QtQuickLayouts/private/qquicklayoutstyleinfo_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

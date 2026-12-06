@@ -2,10 +2,10 @@
 //  Utils/6.12.0/QtQuick3DAssetUtils/private/qquick3druntimeloader_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtQuick3DAssetUtils/6.12.0/QtQuick3DAssetUtils/private/qtquick3dassetutilsglobal_p.h>
+#include <QtQuick3DAssetUtils/private/qtquick3dassetutilsglobal_p.h>
 #include <QtQuick3DAssetUtils/QtQuick3DAssetUtils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DAssetUtils/6.12.0/QtQuick3DAssetUtils/private/qquick3druntimeloader_p.h>
+#include <QtQuick3DAssetUtils/private/qquick3druntimeloader_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -14,7 +14,7 @@
 #endif
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmodel_p.h>
+#include <QtQuick3D/private/qquick3dmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick3D/qquick3dobject.h>
 #include <QtCore/qlist.h>
@@ -371,7 +371,7 @@ void ritual_set_21QQuick3DRuntimeLoader19m_instancingChanged(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dnode_p.h>
+#include <QtQuick3D/private/qquick3dnode_p.h>
 
 //  reads the data member QPointer<QQuick3DNode>
 //      QQuick3DRuntimeLoader::m_root

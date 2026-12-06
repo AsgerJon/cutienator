@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/skeletondata_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/skeletondata_p.h>
+#include <Qt3DRender/private/skeletondata_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DRender/private/skeletondata_p.h>
@@ -63,7 +63,7 @@ void ritual_ZN10Qt3DRender6Render12SkeletonDataD1Ev(
 //  in the place of an address and a count.
 
 #include <Qt3DCore/Qt3DCore>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/sqt_p.h>
+#include <Qt3DCore/private/sqt_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 

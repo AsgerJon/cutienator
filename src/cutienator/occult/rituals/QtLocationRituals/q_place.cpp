@@ -1,6 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/qplace.h, Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/qplace.h>
 #include <QtLocation/qplacecategory.h>
 #include <QtPositioning/qgeolocation.h>

@@ -3,12 +3,12 @@
 //  Edited by hand on 2026-11-25: the header of ChartTheme is included,
 //  for QScopedPointer<ChartTheme> needs the complete type. Kept as it
 //  is when the generator runs again.
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/chartthememanager_p.h>
+#include <QtCharts/private/chartthememanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/charttheme_p.h>
+#include <QtCharts/private/charttheme_p.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qcolor.h>
 #include <QtGui/qbrush.h>

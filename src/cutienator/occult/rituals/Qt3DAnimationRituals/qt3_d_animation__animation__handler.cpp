@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/6.12.0/Qt3DAnimation/private/handler_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
+#include <Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/handler_p.h>
+#include <Qt3DAnimation/private/handler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/qnodeid.h>
 #include <QtCore/QVector>
@@ -1540,9 +1540,9 @@ void ritual_set_13Qt3DAnimation9Animation7Handler16m_simulationTime(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/loadanimationclipjob_p.h>
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/findrunningclipanimatorsjob_p.h>
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/buildblendtreesjob_p.h>
+#include <Qt3DAnimation/private/loadanimationclipjob_p.h>
+#include <Qt3DAnimation/private/findrunningclipanimatorsjob_p.h>
+#include <Qt3DAnimation/private/buildblendtreesjob_p.h>
 
 //  reads the data member QSharedPointer<LoadAnimationClipJob>
 //      Qt3DAnimation::Animation::Handler::m_loadAnimationClipJob

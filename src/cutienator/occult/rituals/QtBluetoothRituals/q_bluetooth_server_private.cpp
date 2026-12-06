@@ -6,12 +6,12 @@
 //  takes. The rituals of the class on macOS and Windows, from Qt's
 //  'qbluetoothserver_macos.mm' and 'qbluetoothserver_winrt.cpp', are still
 //  to write. Kept as it is when the generator runs again.
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if QT_CONFIG(bluez)
 #include <QtBluetooth/qbluetoothserver.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothserver_p.h>
+#include <QtBluetooth/private/qbluetoothserver_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/qbluetoothsocket.h>

@@ -6,9 +6,9 @@
 //  enums as numbers. Not written: 'localeString', taking a 'wchar_t []',
 //  and the template 'collectAdditionalNames'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN) && QT_CONFIG(directwrite3)
-#include <QtGui/6.12.0/QtGui/private/qwindowsdirectwritefontdatabase_p.h>
+#include <QtGui/private/qwindowsdirectwritefontdatabase_p.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qstringlist.h>
 #include <cstring>

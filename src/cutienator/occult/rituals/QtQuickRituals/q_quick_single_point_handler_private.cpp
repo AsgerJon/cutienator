@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquicksinglepointhandler_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquicksinglepointhandler_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquicksinglepointhandler_p_p.h>
+#include <QtQuick/private/qquicksinglepointhandler_p.h>
+#include <QtQuick/private/qquicksinglepointhandler_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -136,7 +136,7 @@ bool ritual_take_QQuickSinglePointHandlerPrivate(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick/6.12.0/QtQuick/private/qquickhandlerpoint_p.h>
+#include <QtQuick/private/qquickhandlerpoint_p.h>
 
 //  reads the data member QQuickHandlerPoint
 //      QQuickSinglePointHandlerPrivate::pointInfo

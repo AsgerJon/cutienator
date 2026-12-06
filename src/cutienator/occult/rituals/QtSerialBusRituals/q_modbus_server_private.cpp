@@ -1,15 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSerialBus/6.12.0/QtSerialBus/private/qmodbusserver_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtSerialBus/qmodbusserver.h>
 #include <QtSerialBus/QtSerialBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSerialBus/6.12.0/QtSerialBus/private/qmodbusserver_p.h>
+#include <QtSerialBus/private/qmodbusserver_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtSerialBus/qmodbuspdu.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSerialBus/6.12.0/QtSerialBus/private/qmodbuscommevent_p.h>
+#include <QtSerialBus/private/qmodbuscommevent_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

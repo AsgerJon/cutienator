@@ -2,12 +2,12 @@
 //  QtMultimedia/6.12.0/QtMultimedia/private/qdmabuftextureimporter_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if QT_CONFIG(linux_dmabuf)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qdmabuftextureimporter_p.h>
+#include <QtMultimedia/private/qdmabuftextureimporter_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <array>
 #include <memory>

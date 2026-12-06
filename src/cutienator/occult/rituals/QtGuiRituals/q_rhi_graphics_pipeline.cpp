@@ -1,9 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+//  Edited by hand on 2026-12-06: ritual_cute_rhi_set_target_blends and
+//  ritual_cute_rhi_set_shader_stages.
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -887,4 +889,40 @@ void ritual_set_20QRhiGraphicsPipeline16m_renderPassDesc(
     QRhiGraphicsPipeline *self,
     QRhiRenderPassDescriptor *value) {
   self->m_renderPassDesc = value;
+}
+
+//  QRhiGraphicsPipeline::setTargetBlends<InputIterator>(first, last),
+//  written by hand on 2026-12-06. Python hands the addresses of the objects
+//  of one iterable and their count; Qt's template runs over copies made
+//  here and copies each into Qt's own container, so Python keeps its own.
+//  The copies are made first: Qt's template empties its container before
+//  it reads, and an object handed over may live in that very container,
+//  as one that 'targetBlendAt' gave.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_set_target_blends(
+    QRhiGraphicsPipeline *self,
+    const QRhiGraphicsPipeline::TargetBlend *const *items,
+    qsizetype count) {
+  QVarLengthArray<QRhiGraphicsPipeline::TargetBlend, 8> copies;
+  for (qsizetype i = 0; i < count; ++i)
+    copies.append(*items[i]);
+  self->setTargetBlends(copies.cbegin(), copies.cend());
+}
+
+//  QRhiGraphicsPipeline::setShaderStages<InputIterator>(first, last),
+//  written by hand on 2026-12-06. Python hands the addresses of the objects
+//  of one iterable and their count; Qt's template runs over copies made
+//  here and copies each into Qt's own container, so Python keeps its own.
+//  The copies are made first: Qt's template empties its container before
+//  it reads, and an object handed over may live in that very container,
+//  as one that 'shaderStageAt' gave.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_set_shader_stages(
+    QRhiGraphicsPipeline *self,
+    const QRhiShaderStage *const *items,
+    qsizetype count) {
+  QVarLengthArray<QRhiShaderStage, 8> copies;
+  for (qsizetype i = 0; i < count; ++i)
+    copies.append(*items[i]);
+  self->setShaderStages(copies.cbegin(), copies.cend());
 }

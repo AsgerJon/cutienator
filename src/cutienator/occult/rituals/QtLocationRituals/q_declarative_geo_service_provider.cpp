@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativegeoserviceprovider_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeoserviceprovider_p.h>
+#include <QtLocation/private/qdeclarativegeoserviceprovider_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -629,7 +629,7 @@ void ritual_drop_QDeclarativeGeoServiceProvider__QQmlListProperty_QDeclarativePl
 //  in the place of an address and a count.
 
 #include <QtPositioningQuick/QtPositioningQuick>
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
+#include <QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
 
 //  reads the data member QString QDeclarativeGeoServiceProvider::name_
 extern "C" Q_DECL_EXPORT

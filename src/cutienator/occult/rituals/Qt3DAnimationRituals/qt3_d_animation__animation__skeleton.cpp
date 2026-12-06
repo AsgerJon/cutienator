@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/6.12.0/Qt3DAnimation/private/skeleton_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
+#include <Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/skeleton_p.h>
+#include <Qt3DAnimation/private/skeleton_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -221,7 +221,7 @@ void ritual_drop_Qt3DAnimation_Animation_Skeleton__QVector_Qt3DCore_Sqt(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DCore/6.12.0/Qt3DCore/private/sqt_p.h>
+#include <Qt3DCore/private/sqt_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QVector<QString>

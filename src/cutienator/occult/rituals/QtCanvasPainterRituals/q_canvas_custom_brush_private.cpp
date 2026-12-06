@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcanvascustombrush_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcanvascustombrush_p.h>
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcpaint_p.h>
+#include <QtCanvasPainter/private/qcanvascustombrush_p.h>
+#include <QtCanvasPainter/private/qcpaint_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCanvasPainter/qcanvascustombrush.h>
 #include <QtCanvasPainter/qcanvasbrush.h>
@@ -250,7 +250,7 @@ QCPaint *ritual_own_ZNK25QCanvasCustomBrushPrivate11createPaintEP14QCanvasPainte
 //  in the place of an address and a count.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtGui/rhi/qshader.h>
 
 //  reads the data member QShader QCanvasCustomBrushPrivate::fragmentShader
 extern "C" Q_DECL_EXPORT

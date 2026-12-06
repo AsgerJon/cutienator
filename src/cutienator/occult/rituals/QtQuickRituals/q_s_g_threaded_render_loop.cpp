@@ -7,12 +7,12 @@
 //  whole. Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(thread)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgthreadedrenderloop_p.h>
+#include <QtQuick/private/qsgthreadedrenderloop_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtCore/qmetaobject.h>
@@ -2250,7 +2250,7 @@ void ritual_set_21QSGThreadedRenderLoop10m_inPolish(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h>
+#include <QtQuick/private/qsgcontext_p.h>
 #include <QtCore/qlist.h>
 
 #if QT_CONFIG(thread)

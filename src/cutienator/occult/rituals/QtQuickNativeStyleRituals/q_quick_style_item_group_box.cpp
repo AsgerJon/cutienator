@@ -20,9 +20,9 @@
 //  own: that file holds the one definition there (Windows' linker
 //  refused the two).
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitemgroupbox_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitemgroupbox_p.h>
 #include <QtGui/qfont.h>
 
 //  const QMetaObject *QQuickStyleItemGroupBox::metaObject() const
@@ -70,7 +70,7 @@ StyleItemGeometry *ritual_ZN23QQuickStyleItemGroupBox17calculateGeometryEv(
 
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 #include <QtQuickNativeStyle/QtQuickNativeStyle>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
 #include <QtCore/qpoint.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuickNativeStyle/private/qquickstyleitem_p.h>

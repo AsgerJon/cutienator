@@ -2,12 +2,12 @@
 //  QtGui/6.12.0/QtGui/qpa/qplatformsystemtrayicon.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if !defined(QT_NO_SYSTEMTRAYICON)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/qpa/qplatformsystemtrayicon.h>
+#include <QtGui/qpa/qplatformsystemtrayicon.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qicon.h>

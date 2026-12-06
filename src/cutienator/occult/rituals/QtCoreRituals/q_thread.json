@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qthread.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qthread.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK7QThread10metaObjectEv": ["address", "address"],
@@ -73,6 +74,9 @@
     "ritual_take_QThread": ["bool", "address", "chars", "address"],
     "ritual_method_list_QThread": ["address"],
     "ritual_own_ZN7QThread5eventEP6QEvent": ["bool", "address", "address"],
-    "ritual_own_ZN7QThread3runEv": ["nothing", "address"]
+    "ritual_own_ZN7QThread3runEv": ["nothing", "address"],
+    "ritual_cute_thread_create": [
+      "address", "address", "address", "address"
+    ]
   }
 }

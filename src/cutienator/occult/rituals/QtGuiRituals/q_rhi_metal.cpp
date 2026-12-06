@@ -2,16 +2,16 @@
 //  QtGui/6.12.0/QtGui/private/qrhimetal_p.h, Qt 6.12.0. Changes made here
 //  are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(metal)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhimetal_p.h>
+#include <QtGui/private/qrhimetal_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <QtCore/qbytearray.h>
@@ -1763,7 +1763,7 @@ void ritual_drop_QRhiMetal__QList_int(QList<int> *self) {
 //  in the place of an address and a count.
 
 #if QT_CONFIG(metal)
-#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <QtGui/rhi/qrhi_platform.h>
 
 //  reads the data member QRhi::Flags QRhiMetal::rhiFlags
 extern "C" Q_DECL_EXPORT

@@ -5,10 +5,10 @@
 //  ontrolEEE', 'ritual_callback_ZN21QQuick3DLightmapBaker7denoiseESt8functio
 //  nIFvRK4QMapI7QString8QVariantEPNS_13BakingControlEEE'. Kept as it is when
 //  the generator runs again.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dlightmapbaker_p.h>
+#include <QtQuick3D/private/qquick3dlightmapbaker_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

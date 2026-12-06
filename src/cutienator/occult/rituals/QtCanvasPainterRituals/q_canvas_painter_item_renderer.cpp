@@ -1,13 +1,19 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvaspainteritemrenderer.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  here are lost. Edited by hand on 2026-12-06:
+//  ritual_cute_canvas_painter_item_renderer_grab_canvas, for
+//  QCanvasPainterItemRenderer.grabCanvas, with the three lines bringing in
+//  QObject, QImage and std::shared_ptr for it.
 #include <QtCanvasPainter/qtcanvaspainterglobal.h>
 #if 1
 #include <QtCanvasPainter/QtCanvasPainter>
 #include <QtCanvasPainter/qcanvaspainteritemrenderer.h>
 #include <QtGui/qcolor.h>
 #include <QtCanvasPainter/qcanvasoffscreencanvas.h>
+#include <QtCore/qobject.h>
+#include <QtGui/qimage.h>
 #include <cstring>
+#include <memory>
 
 //  Only a class built on QCanvasPainterItemRenderer may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -379,6 +385,45 @@ void ritual_own_ZN26QCanvasPainterItemRenderer11synchronizeEP13QQuickRhiItem(
     QQuickRhiItem *item) {
   static_cast<OwnQCanvasPainterItemRenderer *>(self)->OwnQCanvasPainterItemRenderer::synchronize(
       item);
+}
+
+//  QCanvasPainterItemRenderer::grabCanvas<Functor>(canvas, context,
+//  callback), written by hand on 2026-12-06, for
+//  QCanvasPainterItemRenderer.grabCanvas: Qt's template with a functor of
+//  C++ around two functions of C that Python hands over. Qt calls the
+//  functor on the render thread with the picture once the texture is read
+//  back, before this returns or later: 'call' gets 'key' and the address of
+//  a copy made here with 'new', which is Python's own from there. The copy
+//  has pixels of its own ('QImage::copy'): the image Qt hands over may
+//  stand on the bytes of the readback, which go with the call. Qt keeps
+//  the functor in a slot object until then, and Python its function as
+//  long: 'drop' is called with 'key' when the last copy of the functor
+//  goes, called or not (a null canvas, or the context removed first). The
+//  shared pointer counts the copies, as C++ copies and moves a functor on
+//  its way in.
+//
+//  Gives false, and calls nothing of Qt's, for a renderer that has no
+//  painter: Qt's 'grabCanvasImpl' reads the painter factory of the
+//  renderer without asking whether it is there, which ends the program
+//  before the first 'initialize'. Qt's 'painter()' gives the painter only
+//  where the factory is there and valid.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_canvas_painter_item_renderer_grab_canvas(
+    QCanvasPainterItemRenderer *self,
+    const QCanvasOffscreenCanvas *canvas,
+    const QObject *context,
+    void (*call)(void *, void *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  if (!self->painter())
+    return false;
+  self->grabCanvas(
+      *canvas, context,
+      [call, held](const QImage &image) {
+        call(held.get(), new QImage(image.copy()));
+      });
+  return true;
 }
 
 #endif  // 1

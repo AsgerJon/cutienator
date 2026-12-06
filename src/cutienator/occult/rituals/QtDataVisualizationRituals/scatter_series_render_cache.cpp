@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtDataVisualiz
 //  ation/6.12.0/QtDataVisualization/private/scatterseriesrendercache_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
 #include <QtDataVisualization/QtDataVisualization>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatterseriesrendercache_p.h>
+#include <QtDataVisualization/private/scatterseriesrendercache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <cstring>
@@ -356,7 +356,7 @@ bool ritual_take_ScatterSeriesRenderCache(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatterrenderitem_p.h>
+#include <QtDataVisualization/private/scatterrenderitem_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member ScatterRenderItemArray

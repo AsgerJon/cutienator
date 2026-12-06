@@ -8,7 +8,7 @@
 //  'AVCaptureDevice' crosses as its address.
 #include <QtMultimedia/qtmultimediaglobal.h>
 #if defined(Q_OS_DARWIN)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qavfcamerabase_p.h>
+#include <QtMultimedia/private/qavfcamerabase_p.h>
 
 //  bool QAVFCameraBase::isActive() const
 extern "C" Q_DECL_EXPORT

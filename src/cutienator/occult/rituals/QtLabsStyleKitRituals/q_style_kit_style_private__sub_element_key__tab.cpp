@@ -2,12 +2,12 @@
 //  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtLabsStyleKit/qtlabsstylekitexports.h>
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #if 1
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qstylekitstyle_p.h>
+#include <QtLabsStyleKit/private/qstylekitstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  bool operator==(const Tab &l, const Tab &r)

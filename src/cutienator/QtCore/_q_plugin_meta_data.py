@@ -4,7 +4,9 @@ QPluginMetaData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qplugin.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qplugin.h, Qt 6.12.0. Changes made here are lost, save 'copy',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QPluginMetaData(CuteMixin, metaclass=MetaCute):
@@ -64,9 +66,11 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPluginMetaData back gives a copy the ritual made for
     Python, in a new cute QPluginMetaData.
-  - Each name of Qt's QPluginMetaData that has no cute function yet, 'copy',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's template over two arrays of a size fixed when C++ compiles, 'copy',
+    is written by hand, in Python as Qt's lines and on no ritual: the size
+    of an array is the length of the Python value, as 'copy(out, in_)' with
+    a bytearray and bytes. An 'out' longer than 'in_', which the C++
+    compiler refuses, is refused with 'TypeError'.
   """
 
   #  The classes Qt writes inside QPluginMetaData, each a class in here as in
@@ -926,12 +930,76 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def copy(*__, **_) -> Never:
+  @overload(object, object)
+  def copy(out: object, in_: object) -> None:
     """
-    Qt's 'QPluginMetaData::copy': a template: a pattern and no single
-    function.
+    Copies the first items of one array over every item of another, as
+    Qt's template 'void QPluginMetaData::copy<OSize, OO, ISize, II>(OO
+    (&out)[OSize], II (&in)[ISize])' does: 'copy(out, in_)', where C++
+    names the second array 'in', a word Python keeps for itself. Written
+    by hand, in Python as Qt's line 'q20::copy_n(in, OSize, out)', on no
+    ritual: Qt's function is one the C++ compiler runs, and no library
+    holds it.
+
+    The sizes C++ fixes when it compiles are the lengths of the Python
+    values: 'len(out)' items are copied, 'out[i] = in_[i]' for each, so
+    'out' takes each item as it takes any item given to it. Where it
+    refuses one, as a bytearray refuses 256, what it held is put back
+    and its error raised.
+
+    Qt's own words: Qt documents no such function.
+
+    Parameters
+    ----------
+
+    out : object
+      The array written to: a row of items with a length that can be
+      written at each place, as a list, a bytearray, an array.array, an
+      array of ctypes or a writable memoryview of one row.
+
+    in_ : object
+      The array read: a row of items with a length, at least as long as
+      'out', as bytes, a str, a tuple or any of those 'out' may be.
+
+    Raises
+    ------
+
+    TypeError
+      'out' is no row that can be written, or 'in_' no row with a
+      length. Or 'out' is longer than 'in_', which the C++ compiler
+      refuses: "Output would not be fully initialized".
     """
-    raise NotImplementedError(
-        "'QPluginMetaData.copy' has no cute function yet. Qt's "
-        "'QPluginMetaData::copy': a template: a pattern and no single "
-        "function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Mapping
+    for name, row, written in (('out', out, True), ('in_', in_, False)):
+      held = type(row)
+      isRow = hasattr(held, '__len__') and hasattr(held, '__getitem__')
+      if isRow and isinstance(row, memoryview):
+        isRow = row.ndim == 1 and not (written and row.readonly)
+      if isRow and written:
+        isRow = hasattr(held, '__setitem__')
+      if not isRow or isinstance(row, Mapping):
+        infoSpec = """Qt's 'QPluginMetaData::copy' takes an array for
+        '%s': a row of items with a length%s, not a '%s'."""
+        more = ' that can be written at each place' if written else ''
+        info = infoSpec % (name, more, held.__name__)
+        raise TypeError(' '.join(info.split()))
+    size = len(out)
+    if size > len(in_):
+      infoSpec = """Output would not be fully initialized: 'out' holds %d
+      items and 'in_' only %d. Qt's 'QPluginMetaData::copy' takes an
+      'in_' at least as long as 'out'."""
+      raise TypeError(' '.join((infoSpec % (size, len(in_))).split()))
+    items = [in_[index] for index in range(size)]
+    before = [out[index] for index in range(size)]
+    done = 0
+    try:
+      for item in items:
+        out[done] = item
+        done += 1
+    except BaseException:
+      #  Nothing half copied is left behind.
+      for index in range(done):
+        out[index] = before[index]
+      raise

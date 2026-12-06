@@ -16,14 +16,14 @@
 //  private ones and moc's code (Qt 6.12.0) put where it includes it.
 //  Nothing is made inline: this is the one definition of each function
 //  in the target file, which the other ritual files of the part call.
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
 
-#include <QtGui/6.12.0/QtGui/private/qguiapplication_p.h>
-#include <QtGui/6.12.0/QtGui/private/qhexstring_p.h>
-#include <QtGui/6.12.0/QtGui/private/qhighdpiscaling_p.h>
-#include <QtGui/6.12.0/QtGui/private/qmath_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtGui/private/qhexstring_p.h>
+#include <QtGui/private/qhighdpiscaling_p.h>
+#include <QtGui/private/qmath_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
 
 #include <QtGui/qpainter.h>
 #include <QtGui/qpixmapcache.h>

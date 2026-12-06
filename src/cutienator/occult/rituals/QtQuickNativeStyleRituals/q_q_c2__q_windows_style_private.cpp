@@ -8,9 +8,9 @@
 //  call and Qt's library does not export, is taken from
 //  qquickwindowsstyle.cpp. Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickwindowsstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qquickwindowsstyle_p_p.h>
 #include <QtGui/qwindow.h>
 #include <QtGui/qguiapplication.h>
 

@@ -4,8 +4,8 @@
 //  Qt's library offers nothing of this class by name: it has no
 //  virtual function and its functions are all inline. Not written: the
 //  constructor, and 'comments', which gives a QList.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljsengine_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qqmljsengine_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
 
@@ -111,7 +111,7 @@ QStringView *ritual_ZN6QQmlJS6Engine12newStringRefEPK5QChari(
 //  in the place of an address and a count.
 
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/private/qqmljssourcelocation_p.h>
 #include <QtCore/qlist.h>
 
 //  QQmlJS::Engine::Engine()

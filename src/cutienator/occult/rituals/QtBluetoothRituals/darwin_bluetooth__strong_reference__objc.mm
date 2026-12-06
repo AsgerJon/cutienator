@@ -10,9 +10,9 @@
 //  reads; 'summon' builds this file there only. The rituals the generator
 //  writes for the class are in 'darwin_bluetooth__strong_reference.cpp'.
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
-#if __has_include(<QtBluetooth/6.12.0/QtBluetooth/private/btraii_p.h>)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/btraii_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
+#if __has_include(<QtBluetooth/private/btraii_p.h>)
+#include <QtBluetooth/private/btraii_p.h>
 #include <Foundation/Foundation.h>
 #include <utility>
 

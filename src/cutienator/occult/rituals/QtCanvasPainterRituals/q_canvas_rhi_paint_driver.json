@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCanvasPainter/qcanvasrhipaintdriver.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN21QCanvasRhiPaintDriverC1Ev": ["address"],
@@ -28,6 +28,10 @@
     ],
     "ritual_ZN21QCanvasRhiPaintDriver14grabCanvasImplERK22QCanvasOffscreenCanvasPK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_canvas_rhi_paint_driver_grab_canvas": [
+      "bool", "address", "address", "address", "address", "address",
+      "address"
     ]
   }
 }

@@ -28,10 +28,10 @@
 //  ("redefinition", "inline declaration follows non-inline definition").
 //  No ritual changed.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
 #include <QtQuickNativeStyle/qtquicknativestyleexports.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <QtGui/qfont.h>
@@ -45,13 +45,13 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
 
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickbutton_p.h>
-#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickcontrol_p.h>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitembutton_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickwindow_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>
+#include <QtQuickTemplates2/private/qquickbutton_p.h>
+#include <QtQuickTemplates2/private/qquickcontrol_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitembutton_p.h>
+#include <QtQuick/private/qquickwindow_p.h>
 
 #include <QtQuick/qquickrendercontrol.h>
 #include <QtQuick/qquickwindow.h>
@@ -612,7 +612,7 @@ QT_END_NAMESPACE
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>

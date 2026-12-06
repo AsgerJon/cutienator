@@ -5,7 +5,8 @@ QNativeInterface::Private::QWaylandWindow binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'surfaceRole', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -92,8 +93,11 @@ class QWaylandWindow(QObject):
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
   - Each name of Qt's QNativeInterface::Private::QWaylandWindow that has no
-    cute function yet, '__init__', '_surfaceRole', 'surfaceRole', holds a
+    cute function yet, '__init__', '_surfaceRole', holds a
     function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's templates choosing a type at the call, 'surfaceRole', are written by
+    hand: the type is an argument, as 'surfaceRole<xdg_toplevel>()' is
+    'surfaceRole(\'xdg_toplevel\')'.
   """
 
   #  The enums Qt writes inside QNativeInterface::Private::QWaylandWindow,
@@ -713,14 +717,44 @@ class QWaylandWindow(QObject):
         "QNativeInterface::Private::QWaylandWindow::_surfaceRole() const': "
         "gives a type Python has no way to take yet.")
 
-  @staticmethod
-  def surfaceRole(*__, **_) -> Never:
+  #  The Wayland structs Qt's own Wayland code gives as the role of a
+  #  surface, which 'surfaceRole' takes by name (by hand, 2026-12-06).
+  __surface_roles__ = ('wl_subsurface', 'xdg_toplevel', 'xdg_popup',
+                       'zwp_fullscreen_shell_v1', 'wl_shell_surface')
+
+  def surfaceRole(self, role: str) -> Optional[int]:
     """
-    Qt's 'QNativeInterface::Private::QWaylandWindow::surfaceRole': a
-    template: a pattern and no single function.
+    Gives the role of the window's Wayland surface, as Qt's template 'T
+    *QNativeInterface::Private::QWaylandWindow::surfaceRole<T>() const':
+    'surfaceRole<xdg_toplevel>()' is 'surfaceRole(\'xdg_toplevel\')'.
+    Written by hand: T is a struct of Wayland's C, which Python has no
+    class for, so it is named; the ritual asks Qt with that struct.
+
+    Parameters
+    ----------
+
+    role : str
+      The struct: 'wl_subsurface', 'xdg_toplevel', 'xdg_popup',
+      'zwp_fullscreen_shell_v1' or 'wl_shell_surface', the roles Qt's own
+      Wayland code gives.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address of the Wayland object, for Wayland's own functions;
+      None where the surface has no role of that struct, as Qt gives
+      nullptr.
+
+    Raises
+    ------
+
+    ValueError
+      Qt's Wayland code gives no role of a struct of that name.
     """
-    raise NotImplementedError(
-        "'QNativeInterface.Private.QWaylandWindow.surfaceRole' has no cute "
-        "function yet. Qt's "
-        "'QNativeInterface::Private::QWaylandWindow::surfaceRole': a "
-        "template: a pattern and no single function.")
+    if role not in self.__surface_roles__:
+      infoSpec = """Qt's Wayland code gives no surface role '%s'; it gives
+      %s."""
+      info = infoSpec % (role, ', '.join(self.__surface_roles__))
+      raise ValueError(' '.join(info.split()))
+    return self.uglySide.call('ritual_cute_surface_role', role.encode())

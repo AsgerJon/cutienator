@@ -1,22 +1,22 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapecurverenderer_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapesglobal_p.h>
+#include <QtQuickShapes/private/qquickshapesglobal_p.h>
 #include <QtQuickShapes/QtQuickShapes>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickShapes/6.12.0/QtQuickShapes/private/qquickshapecurverenderer_p.h>
+#include <QtQuickShapes/private/qquickshapecurverenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsggradientcache_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtQuick/private/qsggradientcache_p.h>
+#include <QtQuick/private/qsgtransform_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <QtGui/qpen.h>
 #include <QtGui/qpainterpath.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquadpath_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qsgcurveabstractnode_p.h>
+#include <QtQuick/private/qquadpath_p.h>
+#include <QtQuick/private/qsgcurveabstractnode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 

@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qmetatype.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 15. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-06:
+//  ritual_cute_register_converter, for QMetaType.registerConverter, and
+//  ritual_cute_register_mutable_view, for QMetaType.registerMutableView.
 #include <QtCore/qmetatype.h>
 #include <QtCore/qnamespace.h>
 #include <QtCore/qcompare.h>
@@ -526,6 +528,23 @@ void ritual_ZN9QMetaType27unregisterConverterFunctionES_S_(
   QMetaType::unregisterConverterFunction(*from, *to);
 }
 
+//  Added by hand on 2026-12-06, for QMetaType.registerConverter: teaches
+//  Qt to convert from 'from' to 'to' by a function of Python. Qt calls
+//  'call' with 'number', the address of the value and that of the value
+//  to write, a value of 'to' Qt made already, and takes its answer.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_register_converter(
+    const QMetaType *from,
+    const QMetaType *to,
+    bool (*call)(void *, const void *, void *),
+    void *number) {
+  return QMetaType::registerConverterFunction(
+      [call, number](const void *source, void *target) {
+        return call(number, source, target);
+      },
+      *from, *to);
+}
+
 //  bool QMetaType::registerMutableViewFunction(const MutableViewFunction &f,
 //      QMetaType from, QMetaType to)
 extern "C" Q_DECL_EXPORT
@@ -534,6 +553,24 @@ bool ritual_ZN9QMetaType27registerMutableViewFunctionERKSt8functionIFbPvS1_EES_S
     const QMetaType *from,
     const QMetaType *to) {
   return QMetaType::registerMutableViewFunction(*f, *from, *to);
+}
+
+//  Added by hand on 2026-12-06, for QMetaType.registerMutableView: teaches
+//  Qt to view a value of 'from' as one of 'to' by a function of Python. Qt
+//  calls 'call' with 'number', the address of the value, which the
+//  function may change, and that of the value to write, a value of 'to'
+//  Qt made already, and takes its answer.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_register_mutable_view(
+    const QMetaType *from,
+    const QMetaType *to,
+    bool (*call)(void *, void *, void *),
+    void *number) {
+  return QMetaType::registerMutableViewFunction(
+      [call, number](void *source, void *target) {
+        return call(number, source, target);
+      },
+      *from, *to);
 }
 
 //  void QMetaType::unregisterMutableViewFunction(QMetaType from, QMetaType

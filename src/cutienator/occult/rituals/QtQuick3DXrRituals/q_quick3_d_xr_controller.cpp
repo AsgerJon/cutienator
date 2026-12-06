@@ -3,10 +3,10 @@
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #include <QtQuick3DXr/QtQuick3DXr>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrcontroller_p.h>
+#include <QtQuick3DXr/private/qquick3dxrcontroller_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -304,7 +304,7 @@ void ritual_qset_drop_QQuick3DXrController_ptr(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrinputmanager_p.h>
+#include <QtQuick3DXr/private/qquick3dxrinputmanager_p.h>
 
 //  reads the data member QPointer<QQuick3DXrInputManager>
 //      QQuick3DXrController::m_inputManager

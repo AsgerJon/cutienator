@@ -560,7 +560,8 @@ class ListExpert(TypeExpert):
     Works out the five rituals of each specialization of a list that holds
     the class: the one making an empty list, the one adding an element, the
     one giving how many it holds, the one giving the element at a
-    place, and the one removing the list.
+    place, and the one removing the list; and, of kind 'meta type', the
+    ones giving its QMetaType and its QMetaSequence.
     """
     from . import RitualFileExpert
     fileExpert = self.getGenerator().getExpert(RitualFileExpert)
@@ -619,4 +620,35 @@ class ListExpert(TypeExpert):
         )
         plan['text'] = fileExpert.writeRitual(plan, ['  %s' % line])
         plans.append(plan)
+      #  The QMetaType of the specialization, as 'QMetaType::fromType'
+      #  gives it: Qt knows 'QList<int>' by its name only once something
+      #  has registered it; see 'MetaTypeExpert'.
+      plan = dict(
+          ritualName=listed['stem'] % 'meta_type',
+          function='the QMetaType of %s, as QMetaType::fromType gives it'
+                   % listType,
+          kind='meta type', gives='QMetaType *', takes=(),
+          sigil=('address',), needs=(), unknownTypes=(), unsureNumbers=(),
+          words=(), variadic=False, name='', arguments=(), giving=None,
+          inPlace=False, listed=listed,
+      )
+      plan['text'] = fileExpert.writeRitual(plan, [
+          '  return new QMetaType(QMetaType::fromType<%s>());' % listType])
+      plans.append(plan)
+      #  What Qt's meta-type system knows of it as a sequence, as
+      #  'QMetaSequence::fromContainer' gives it; Qt gives it at run time
+      #  only for a type 'qRegisterMetaType' was called for.
+      plan = dict(
+          ritualName=listed['stem'] % 'meta_sequence',
+          function='the QMetaSequence of %s, as '
+                   'QMetaSequence::fromContainer gives it' % listType,
+          kind='meta type', gives='QMetaSequence *', takes=(),
+          sigil=('address',), needs=(), unknownTypes=(), unsureNumbers=(),
+          words=(), variadic=False, name='', arguments=(), giving=None,
+          inPlace=False, listed=listed,
+      )
+      plan['text'] = fileExpert.writeRitual(plan, [
+          '  return new QMetaSequence(QMetaSequence::fromContainer<%s>());'
+          % listType])
+      plans.append(plan)
     return plans

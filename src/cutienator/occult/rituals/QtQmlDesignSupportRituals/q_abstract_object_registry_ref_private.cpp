@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQmlDesignSup
 //  port/6.12.0/QtQmlDesignSupport/private/qabstractobjectregistryref_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlDesignSupport/QtQmlDesignSupport>
 #include <QtQmlDesignSupport/qabstractobjectregistryref.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qabstractobjectregistryref_p.h>
+#include <QtQmlDesignSupport/private/qabstractobjectregistryref_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 
@@ -162,7 +162,7 @@ void ritual_set_33QAbstractObjectRegistryRefPrivate6m_data(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistrysingleton_p.h>
+#include <QtQmlDesignSupport/private/qobjectregistrysingleton_p.h>
 
 //  reads the data member QPointer<QObjectRegistrySingleton>
 //      QAbstractObjectRegistryRefPrivate::m_registry

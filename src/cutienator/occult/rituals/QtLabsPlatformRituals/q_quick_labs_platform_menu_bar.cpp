@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtLabsPlatform
 //  /6.12.0/QtLabsPlatform/private/qquicklabsplatformmenubar_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtLabsPlatform/QtLabsPlatform>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenubar_p.h>
+#include <QtLabsPlatform/private/qquicklabsplatformmenubar_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -733,7 +733,7 @@ void ritual_drop_QQuickLabsPlatformMenuBar__QQmlListProperty_QQuickLabsPlatformM
 //  in the place of an address and a count.
 
 #include <QtCore/qobject.h>
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenu_p.h>
+#include <QtLabsPlatform/private/qquicklabsplatformmenu_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member bool QQuickLabsPlatformMenuBar::m_complete

@@ -3,16 +3,16 @@
 //  here are lost.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(filesystemmodel)
 #if QT_CONFIG(filesystemmodel)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(filesystemmodel)
 #include <QtGui/qfilesystemmodel.h>
 #endif
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfilesystemmodel_p.h>
+#include <QtGui/private/qfilesystemmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>

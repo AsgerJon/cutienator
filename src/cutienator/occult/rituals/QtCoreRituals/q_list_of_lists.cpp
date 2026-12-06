@@ -5,6 +5,7 @@
 //  'QList<QList<QBarDataItem>>'. A list held crosses as a value does,
 //  by the address of its C++ list. See 'ListExpert.getPlainNested'.
 #include <QtCore/qlist.h>
+#include <QtCore/qmetatype.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringlist.h>
 
@@ -41,4 +42,22 @@ QList<QString> *ritual_list_at_QList_QString(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QList_QString(QList<QList<QString>> *self) {
   delete self;
+}
+
+//  The QMetaType of each kind above, as QMetaType::fromType gives it, and
+//  its QMetaSequence or QMetaAssociation, as fromContainer gives it
+//  (added by hand on 2026-12-06, as MetaTypeExpert writes it for the
+//  kinds of a class): Qt knows such a type by its name only once
+//  something has registered it.
+
+//  the QMetaType of QList<QList<QString>>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QList_QString() {
+  return new QMetaType(QMetaType::fromType<QList<QList<QString>>>());
+}
+
+//  the QMetaSequence of QList<QList<QString>>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QList_QString() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QList<QString>>>());
 }

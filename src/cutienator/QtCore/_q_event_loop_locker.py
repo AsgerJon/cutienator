@@ -4,9 +4,12 @@ QEventLoopLocker binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qeventloop.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qeventloop.h, Qt 6.12.0. Changes made here are lost, save 'visit',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,7 +22,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QEventLoop, QThread
 else:
@@ -75,9 +78,10 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QEventLoopLocker.
-  - Each name of Qt's QEventLoopLocker that has no cute function yet,
-    'visit', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template taking a functor, 'visit', is written by hand, in Python
+    as Qt's lines and on no ritual of its own: any callable of Python is
+    taken, as 'visit(func)', and called at once with the QEventLoop, the
+    QThread or the QCoreApplication the locker operates on.
   """
 
   #  The enums Qt writes inside QEventLoopLocker, each a class in here as in
@@ -293,13 +297,48 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QEventLoopLocker4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def visit(*__, **_) -> Never:
+  @overload(Callable)
+  def visit(self, func: Callable) -> None:
     """
-    Qt's 'QEventLoopLocker::visit': a template: a pattern and no single
-    function.
+    Calls a function with what the locker operates on, as Qt's template
+    'void QEventLoopLocker::visit(Func func) const' does: the QEventLoop,
+    the QThread or the QCoreApplication the locker was made for, as an
+    object of its cute class. Qt's own constructor and destructor use it
+    to count the lockers of that object. Written by hand, in Python as
+    Qt's lines, on 'pointer' and 'type': Qt writes the template in its
+    source file alone, so its library offers none to call.
+
+    The function is called before 'visit' returns, and not kept. What it
+    raises is raised from 'visit', and what it gives is let go, as the
+    functor of C++ gives nothing.
+
+    Qt's own words: Qt documents no private function.
+
+    Parameters
+    ----------
+
+    func : Callable
+      Called with the one object. Not called where the locker operates
+      on nothing, as one made for None or one moved from.
+
+    Raises
+    ------
+
+    RuntimeError
+      'type' gives a member without a name, which C++ calls unreachable.
     """
-    raise NotImplementedError(
-        "'QEventLoopLocker.visit' has no cute function yet. Qt's "
-        "'QEventLoopLocker::visit': a template: a pattern and no single "
-        "function.")
+    from . import QCoreApplication, QEventLoop, QThread
+    address = self.pointer()
+    if not address:
+      return
+    kinds = {
+        QEventLoopLocker.Type.EventLoop: QEventLoop,
+        QEventLoopLocker.Type.Thread: QThread,
+        QEventLoopLocker.Type.Application: QCoreApplication,
+    }
+    kind = self.type()
+    if kind not in kinds:
+      infoSpec = """The QEventLoopLocker says it operates on a '%r',
+      which Qt has no object for."""
+      raise RuntimeError(' '.join((infoSpec % (kind,)).split()))
+    func(kinds[kind]._cuteAt(address))

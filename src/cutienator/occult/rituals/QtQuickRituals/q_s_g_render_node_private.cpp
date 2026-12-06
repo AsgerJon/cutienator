@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsgrendernode_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgrendernode_p.h>
+#include <QtQuick/private/qsgrendernode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSGRenderNodePrivate::QSGRenderNodePrivate()
@@ -30,7 +30,7 @@ void ritual_ZN20QSGRenderNodePrivateD1Ev(QSGRenderNodePrivate *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick/6.12.0/QtQuick/private/qsgrenderer_p.h>
+#include <QtQuick/private/qsgrenderer_p.h>
 #include <QtGui/qmatrix4x4.h>
 
 //  QSGRenderNodePrivate::QSGRenderNodePrivate(const QSGRenderNodePrivate

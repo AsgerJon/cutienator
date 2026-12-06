@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcpainterengineutils_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcpainterengineutils_p.h>
+#include <QtCanvasPainter/private/qcpainterengineutils_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QCState::~QCState()
@@ -19,7 +19,7 @@ void ritual_ZN7QCStateD1Ev(QCState *self) {
 
 #include <QtGui/qtransform.h>
 #include <QtGui/qfont.h>
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcpaint_p.h>
+#include <QtCanvasPainter/private/qcpaint_p.h>
 #include <QtCanvasPainter/qcanvasbrush.h>
 #include <QtCore/qlist.h>
 

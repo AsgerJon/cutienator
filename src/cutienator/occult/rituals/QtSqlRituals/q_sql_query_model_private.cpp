@@ -3,16 +3,16 @@
 //  here are lost.
 #include <QtCore/qglobal.h>
 #include <QtSql/qtsqlglobal.h>
-#include <QtSql/6.12.0/QtSql/private/qtsqlglobal_p.h>
+#include <QtSql/private/qtsqlglobal_p.h>
 #if QT_CONFIG(sqlmodel)
 #if QT_CONFIG(sqlmodel)
-#include <QtSql/6.12.0/QtSql/private/qtsqlglobal_p.h>
+#include <QtSql/private/qtsqlglobal_p.h>
 #if QT_CONFIG(sqlmodel)
 #include <QtSql/qsqlquerymodel.h>
 #endif
 #include <QtSql/QtSql>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSql/6.12.0/QtSql/private/qsqlquerymodel_p.h>
+#include <QtSql/private/qsqlquerymodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

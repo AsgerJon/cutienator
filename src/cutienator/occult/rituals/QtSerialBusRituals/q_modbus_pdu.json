@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtSerialBus/qmodbuspdu.h, Qt 6.12.0. Changes made here are lost."
+    "QtSerialBus/qmodbuspdu.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand on 2026-12-06: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN10QModbusPduC1Ev": ["address"],
@@ -31,6 +32,24 @@
     "ritual_get_10QModbusPdu6m_code": ["int", "address"],
     "ritual_set_10QModbusPdu6m_code": ["nothing", "address", "int"],
     "ritual_get_10QModbusPdu6m_data": ["address", "address"],
-    "ritual_set_10QModbusPdu6m_data": ["nothing", "address", "address"]
+    "ritual_set_10QModbusPdu6m_data": ["nothing", "address", "address"],
+    "ritual_cute_modbus_pdu_encode_quint8": [
+      "nothing", "address", "address", "unsigned char"
+    ],
+    "ritual_cute_modbus_pdu_encode_quint16": [
+      "nothing", "address", "address", "unsigned short"
+    ],
+    "ritual_cute_modbus_pdu_encode_list_quint8": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_modbus_pdu_encode_list_quint16": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_modbus_pdu_decode_quint8": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_modbus_pdu_decode_quint16": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

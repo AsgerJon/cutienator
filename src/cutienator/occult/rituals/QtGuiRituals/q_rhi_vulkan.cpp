@@ -10,16 +10,16 @@
 //  installs, and no ritual here needs it; Windows dropped the line. Kept as
 //  it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrhivulkan_p.h>
+#include <QtGui/private/qrhivulkan_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <QtCore/qbytearray.h>
@@ -2611,7 +2611,7 @@ bool ritual_own_ZNK10QRhiVulkan12isDeviceLostEv(const QRhiVulkan *self) {
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #if QT_CONFIG(vulkan)
 #include <QtCore/qbitarray.h>
-#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <QtGui/rhi/qrhi_platform.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QVulkanInstance * QRhiVulkan::inst

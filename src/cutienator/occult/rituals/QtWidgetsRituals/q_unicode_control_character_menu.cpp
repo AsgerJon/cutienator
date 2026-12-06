@@ -2,14 +2,14 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qwidgettextcontrol_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(widgettextcontrol)
 #if QT_CONFIG(widgettextcontrol)
 #if !defined(QT_NO_CONTEXTMENU)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidgettextcontrol_p.h>
+#include <QtWidgets/private/qwidgettextcontrol_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  const QMetaObject *QUnicodeControlCharacterMenu::metaObject() const

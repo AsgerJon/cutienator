@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN25QRhiShaderResourceBindingC1Ev": ["address"],
@@ -65,6 +65,9 @@
     "ritual_get_25QRhiShaderResourceBinding1d": ["address", "address"],
     "ritual_set_25QRhiShaderResourceBinding1d": [
       "nothing", "address", "address"
+    ],
+    "ritual_cute_rhi_serialize_layout_description": [
+      "address", "address", "long long"
     ]
   }
 }

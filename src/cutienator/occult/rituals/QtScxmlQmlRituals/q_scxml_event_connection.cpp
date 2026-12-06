@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtScxmlQml/6.12.0/QtScxmlQml/private/eventconnection_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtScxmlQml/6.12.0/QtScxmlQml/private/qscxmlqmlglobals_p.h>
+#include <QtScxmlQml/private/qscxmlqmlglobals_p.h>
 #include <QtScxmlQml/QtScxmlQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtScxmlQml/6.12.0/QtScxmlQml/private/eventconnection_p.h>
+#include <QtScxmlQml/private/eventconnection_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtScxml/qscxmlevent.h>

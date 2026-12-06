@@ -9,9 +9,9 @@
 //  Qt's library offers not.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtLabsPlatform/qtlabsplatformexports.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(menu)
-#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qwidgetplatformmenuitem_p.h>
+#include <QtLabsPlatform/private/qwidgetplatformmenuitem_p.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qfont.h>
 #include <QtGui/qicon.h>

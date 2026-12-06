@@ -2,14 +2,14 @@
 //  stModel/6.12.0/QtLabsFolderListModel/private/fileinfothread_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtLabsFolderListModel/6.12.0/QtLabsFolderListModel/private/qquickfolderlistmodelglobal_p.h>
+#include <QtLabsFolderListModel/private/qquickfolderlistmodelglobal_p.h>
 #include <QtLabsFolderListModel/QtLabsFolderListModel>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsFolderListModel/6.12.0/QtLabsFolderListModel/private/fileinfothread_p.h>
+#include <QtLabsFolderListModel/private/fileinfothread_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsFolderListModel/6.12.0/QtLabsFolderListModel/private/fileproperty_p.h>
+#include <QtLabsFolderListModel/private/fileproperty_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>

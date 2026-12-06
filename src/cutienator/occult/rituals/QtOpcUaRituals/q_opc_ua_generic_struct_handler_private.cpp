@@ -2,11 +2,11 @@
 //  QtOpcUa/6.12.0/QtOpcUa/private/qopcuagenericstructhandler_p.h, Qt 6.12.0.
 //  Edited by hand on 2026-11-25: added by hand, instances of templates of
 //  the class: 10. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpcUa/qopcuagenericstructhandler.h>
 #include <QtOpcUa/QtOpcUa>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtOpcUa/6.12.0/QtOpcUa/private/qopcuagenericstructhandler_p.h>
+#include <QtOpcUa/private/qopcuagenericstructhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtOpcUa/qopcuagenericstructvalue.h>

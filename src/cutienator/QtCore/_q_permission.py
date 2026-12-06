@@ -4,7 +4,9 @@ QPermission binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost, save
+#  'value', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from . import QDebug, QMetaType
 else:
@@ -71,9 +73,9 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPermission back gives a copy the ritual made for
     Python, in a new cute QPermission.
-  - Each name of Qt's QPermission that has no cute function yet, 'value',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's templates choosing a type at the call, 'value', are written by hand:
+    the type is an argument, as 'value<QCameraPermission>()' is
+    'value(QCameraPermission)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,12 +339,28 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def value(*__, **_) -> Never:
+  def value(self, cls: type) -> Any:
     """
-    Qt's 'QPermission::value': a template: a pattern and no single function.
+    Gives the permission held as one of its own class, or None where it
+    is of another, as Qt's template 'std::optional<T> QPermission::value()
+    const': 'value<QCameraPermission>()' is 'value(QCameraPermission)'.
+    Written by hand, as Qt's: 'data' of the class's QMetaType
+    ('QMetaType.fromType'), and a copy of what is there.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpermission.html#value
+
+    Returns
+    -------
+
+    Any
+      A new cute object of 'cls', a copy Python owns; None where the
+      permission is of another class.
     """
-    raise NotImplementedError(
-        "'QPermission.value' has no cute function yet. Qt's "
-        "'QPermission::value': a template: a pattern and no single function."
-    )
+    from . import QMetaType, QVariant
+    metaType = QMetaType.fromType(cls)
+    found = self.data(metaType)
+    if not found:
+      return None
+    box = QVariant._cuteOwning(Rituals.callFrom(
+        'QtCore', 'ritual_cute_variant_of', metaType.id(), found))
+    return box.value(cls)

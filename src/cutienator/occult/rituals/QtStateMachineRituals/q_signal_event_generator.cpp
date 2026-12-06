@@ -7,9 +7,9 @@
 //  header writes out.
 //  Not written: the constructor, 'tr' and the slot 'execute'.
 #include <QtStateMachine/qstatemachineglobal.h>
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qstatemachineglobal_p.h>
+#include <QtStateMachine/private/qstatemachineglobal_p.h>
 #if QT_CONFIG(statemachine)
-#include <QtStateMachine/6.12.0/QtStateMachine/private/qsignaleventgenerator_p.h>
+#include <QtStateMachine/private/qsignaleventgenerator_p.h>
 
 //  const QMetaObject *QSignalEventGenerator::metaObject() const
 extern "C" Q_DECL_EXPORT

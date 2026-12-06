@@ -15,8 +15,8 @@
 //  'themeChildren', 'baseColors', 'baseGradients' and the static
 //  '...Func' among them.
 #include <QtDataVisualization/qdatavisualizationglobal.h>
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
-#include <QtDataVisualizationQml/6.12.0/QtDataVisualizationQml/private/declarativetheme_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualizationQml/private/declarativetheme_p.h>
 
 //  const QMetaObject *DeclarativeTheme3D::metaObject() const
 extern "C" Q_DECL_EXPORT

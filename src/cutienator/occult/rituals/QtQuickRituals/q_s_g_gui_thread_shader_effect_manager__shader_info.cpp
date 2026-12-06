@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsgadaptationlayer_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgadaptationlayer_p.h>
+#include <QtQuick/private/qsgadaptationlayer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSGGuiThreadShaderEffectManager::ShaderInfo::~ShaderInfo()
@@ -20,7 +20,7 @@ void ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoD1Ev(
 
 #include <QtCore/qstring.h>
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtGui/rhi/qshader.h>
 #include <QtCore/qlist.h>
 
 //  QSGGuiThreadShaderEffectManager::ShaderInfo::ShaderInfo()

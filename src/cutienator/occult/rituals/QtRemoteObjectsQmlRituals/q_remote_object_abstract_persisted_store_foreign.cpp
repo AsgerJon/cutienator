@@ -16,7 +16,7 @@
 #include <QtRemoteObjects/qtremoteobjectglobal.h>
 #include <QtNetwork/qtnetworkglobal.h>
 #if QT_CONFIG(localserver)
-#include <QtRemoteObjectsQml/6.12.0/QtRemoteObjectsQml/private/qremoteobjectsqml_p.h>
+#include <QtRemoteObjectsQml/private/qremoteobjectsqml_p.h>
 
 //  QRemoteObjectAbstractPersistedStoreForeign::
 //      ~QRemoteObjectAbstractPersistedStoreForeign()

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenerenderer_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenerenderer_p.h>
+#include <QtQuick3D/private/qquick3dscenerenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const
@@ -56,7 +56,7 @@ QQuick3DRenderLayerHelpers *ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
 
 //  a std::shared_ptr<QSSGRenderContextInterface> Python holds (get)
 extern "C" Q_DECL_EXPORT

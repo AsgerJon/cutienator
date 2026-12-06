@@ -7,10 +7,10 @@
 //  wanted ~QRasterizerPrivate() from Qt, which exports none); the copied
 //  qSafeFloatToQScFixed lost its x86_64-only condition, which Qt's
 //  source does not have, so rasterizeLine compiles on Apple silicon.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qrasterizer_p.h>
+#include <QtGui/private/qrasterizer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/private/qrasterizer_p.h>

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmltypeloaderqmldircontent_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmltypeloaderqmldircontent_p.h>
+#include <QtQml/private/qqmltypeloaderqmldircontent_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtQml/qqmlerror.h>
@@ -250,7 +250,7 @@ void ritual_drop_QQmlTypeLoaderQmldirContent__QQmlDirImports(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qqmldirparser_p.h>
+#include <QtQml/private/qqmldirparser_p.h>
 
 //  reads the data member QQmlDirParser QQmlTypeLoaderQmldirContent::m_parser
 extern "C" Q_DECL_EXPORT

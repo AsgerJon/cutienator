@@ -12,6 +12,8 @@
     "ritual_map_has_QHash_int_int": ["bool", "address", "int"],
     "ritual_map_get_QHash_int_int": ["int", "address", "int"],
     "ritual_map_drop_QHash_int_int": ["nothing", "address"],
+    "ritual_map_meta_type_QHash_int_int": ["address"],
+    "ritual_map_meta_association_QHash_int_int": ["address"],
     "ritual_map_make_QHash_int_QString": ["address"],
     "ritual_map_put_QHash_int_QString": ["nothing", "address", "int", "text"],
     "ritual_map_size_QHash_int_QString": ["long long", "address"],
@@ -20,6 +22,8 @@
     "ritual_map_has_QHash_int_QString": ["bool", "address", "int"],
     "ritual_map_get_QHash_int_QString": ["text", "address", "int"],
     "ritual_map_drop_QHash_int_QString": ["nothing", "address"],
+    "ritual_map_meta_type_QHash_int_QString": ["address"],
+    "ritual_map_meta_association_QHash_int_QString": ["address"],
     "ritual_map_make_QHash_qsizetype_qsizetype": ["address"],
     "ritual_map_put_QHash_qsizetype_qsizetype": [
       "nothing", "address", "long long", "long long"
@@ -38,6 +42,8 @@
       "long long", "address", "long long"
     ],
     "ritual_map_drop_QHash_qsizetype_qsizetype": ["nothing", "address"],
+    "ritual_map_meta_type_QHash_qsizetype_qsizetype": ["address"],
+    "ritual_map_meta_association_QHash_qsizetype_qsizetype": ["address"],
     "ritual_map_make_QMap_QString_QString": ["address"],
     "ritual_map_put_QMap_QString_QString": [
       "nothing", "address", "text", "text"
@@ -48,6 +54,8 @@
     "ritual_map_has_QMap_QString_QString": ["bool", "address", "text"],
     "ritual_map_get_QMap_QString_QString": ["text", "address", "text"],
     "ritual_map_drop_QMap_QString_QString": ["nothing", "address"],
+    "ritual_map_meta_type_QMap_QString_QString": ["address"],
+    "ritual_map_meta_association_QMap_QString_QString": ["address"],
     "ritual_map_make_QMultiMap_int_QString": ["address"],
     "ritual_map_put_QMultiMap_int_QString": [
       "nothing", "address", "int", "text"
@@ -59,6 +67,8 @@
     ],
     "ritual_map_has_QMultiMap_int_QString": ["bool", "address", "int"],
     "ritual_map_get_QMultiMap_int_QString": ["text", "address", "int"],
-    "ritual_map_drop_QMultiMap_int_QString": ["nothing", "address"]
+    "ritual_map_drop_QMultiMap_int_QString": ["nothing", "address"],
+    "ritual_map_meta_type_QMultiMap_int_QString": ["address"],
+    "ritual_map_meta_association_QMultiMap_int_QString": ["address"]
   }
 }

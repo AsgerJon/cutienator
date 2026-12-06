@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickControl
 //  s2Universal/6.12.0/QtQuickControls2Universal/private/qquickuniversalstyle
 //  _p.h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQuickControls2Universal/QtQuickControls2Universal>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2Universal/6.12.0/QtQuickControls2Universal/private/qquickuniversalstyle_p.h>
+#include <QtQuickControls2Universal/private/qquickuniversalstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>

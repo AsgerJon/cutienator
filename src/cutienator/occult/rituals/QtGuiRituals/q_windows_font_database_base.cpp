@@ -8,9 +8,9 @@
 //  'LOGFONT' is another type where 'UNICODE' is defined than where not;
 //  and 'createDirectWriteFaces', giving a list of DirectWrite's faces.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qwindowsfontdatabasebase_p.h>
+#include <QtGui/private/qwindowsfontdatabasebase_p.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qstringlist.h>
 #include <cstring>

@@ -10,10 +10,10 @@
 //  Not written: the constructor, 'tr' and 'url', which are defined
 //  outside the header.
 #include <QtCore/qglobal.h>
-#include <QtQuickControls2/6.12.0/QtQuickControls2/private/qtquickcontrols2-config_p.h>
+#include <QtQuickControls2/private/qtquickcontrols2-config_p.h>
 #if QT_CONFIG(quickcontrols2_ios)
 #include <QtQuickControls2IOSStyleImpl/qtquickcontrols2iosstyleimplexports.h>
-#include <QtQuickControls2IOSStyleImpl/6.12.0/QtQuickControls2IOSStyleImpl/private/qquickiosstyle_p.h>
+#include <QtQuickControls2IOSStyleImpl/private/qquickiosstyle_p.h>
 
 //  const QMetaObject *QQuickIOSStyle::metaObject() const
 extern "C" Q_DECL_EXPORT

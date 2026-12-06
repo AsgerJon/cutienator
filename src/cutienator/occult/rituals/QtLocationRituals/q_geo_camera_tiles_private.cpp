@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeocameratiles_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameratiles_p_p.h>
+#include <QtLocation/private/qgeocameratiles_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtPositioning/QtPositioning>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector3d_p.h>
+#include <QtPositioning/private/qdoublevector3d_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <QtCore/QPair>
@@ -140,8 +140,8 @@ void ritual_drop_QGeoCameraTilesPrivate__QSet_QGeoTileSpec(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeomaptype_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
+#include <QtLocation/private/qgeomaptype_p.h>
+#include <QtLocation/private/qgeocameradata_p.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qrect.h>
 
@@ -343,7 +343,7 @@ void ritual_set_22QGeoCameraTilesPrivate15m_viewExpansion(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtLocation/private/qgeotilespec_p.h>
 
 //  reads the data member QSet<QGeoTileSpec> QGeoCameraTilesPrivate::m_tiles
 extern "C" Q_DECL_EXPORT

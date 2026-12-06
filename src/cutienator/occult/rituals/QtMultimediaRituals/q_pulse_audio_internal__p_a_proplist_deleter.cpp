@@ -6,12 +6,12 @@
 //  without the development headers of PulseAudio lacks. Kept as it is when
 //  the generator runs again.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qpulsehelpers_p.h>
+#include <QtMultimedia/private/qpulsehelpers_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QPulseAudioInternal::PAProplistDeleter::~PAProplistDeleter()

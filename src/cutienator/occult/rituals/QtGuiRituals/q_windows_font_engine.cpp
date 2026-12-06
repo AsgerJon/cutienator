@@ -8,9 +8,9 @@
 //  'drawGDIGlyph', 'hasCFFTable' and 'hasCMapTable', which Qt's library
 //  offers not, and 'fontEngineData', which gives a 'QSharedPointer'.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtGui/6.12.0/QtGui/private/qwindowsfontengine_p.h>
+#include <QtGui/private/qwindowsfontengine_p.h>
 #include <QtGui/qimage.h>
 #include <QtGui/qpainterpath.h>
 #include <QtGui/qtransform.h>

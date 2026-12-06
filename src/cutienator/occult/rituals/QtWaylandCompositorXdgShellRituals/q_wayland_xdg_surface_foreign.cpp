@@ -17,7 +17,7 @@
 //  moc's.
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #if QT_CONFIG(wayland_compositor_quick)
-#include <QtWaylandCompositorXdgShell/6.12.0/QtWaylandCompositorXdgShell/private/qwaylandcompositorxdgshell_p.h>
+#include <QtWaylandCompositorXdgShell/private/qwaylandcompositorxdgshell_p.h>
 
 //  QWaylandXdgSurfaceForeign::~QWaylandXdgSurfaceForeign()
 extern "C" Q_DECL_EXPORT

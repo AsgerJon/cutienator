@@ -6,12 +6,12 @@
 //  as the summon compiles the file, which its probe of every part at once
 //  refused. Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(animation)
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qsequentialanimationgroup_p.h>
+#include <QtCore/private/qsequentialanimationgroup_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSequentialAnimationGroupPrivate::AnimationIndex::AnimationIndex()

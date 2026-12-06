@@ -9,8 +9,8 @@
 //  'getChildStates', 'allInFinalStates', 'someInFinalStates').
 //  'invokedServicesActualCalculation' gives a QList, written as a new
 //  list given as an address.
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlglobals_p.h>
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlstatemachine_p.h>
+#include <QtScxml/private/qscxmlglobals_p.h>
+#include <QtScxml/private/qscxmlstatemachine_p.h>
 #include <QtScxml/qscxmlinvokableservice.h>
 #include <QtCore/qstring.h>
 #include <utility>
@@ -488,7 +488,7 @@ QList<QScxmlInvokableService *> *ritual_ZNK25QScxmlStateMachinePrivate32invokedS
 //  in the place of an address and a count.
 
 #include <QtScxml/QtScxml>
-#include <QtScxml/6.12.0/QtScxml/private/qscxmlcompiler_p.h>
+#include <QtScxml/private/qscxmlcompiler_p.h>
 
 //  reads the data member QString QScxmlStateMachinePrivate::m_sessionId
 extern "C" Q_DECL_EXPORT

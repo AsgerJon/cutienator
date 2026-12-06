@@ -8,10 +8,10 @@
 //  Not written: the constructor, 'tr', 'processStateChange' and
 //  'invalidateInsertedCard', which Qt's library offers not by name.
 #include <QtNfc/qtnfcglobal.h>
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/qtnfc-config.h>
 #if (defined(Q_OS_WIN) || defined(Q_OS_MACOS)) && QT_CONFIG(pcsclite)
-#include <QtNfc/6.12.0/QtNfc/private/qpcscslot_p.h>
+#include <QtNfc/private/qpcscslot_p.h>
 
 //  const QMetaObject *QPcscSlot::metaObject() const
 extern "C" Q_DECL_EXPORT

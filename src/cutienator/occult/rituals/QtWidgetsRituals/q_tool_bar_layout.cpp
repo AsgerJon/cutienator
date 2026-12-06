@@ -15,13 +15,13 @@
 //  updateMacBorderMetrics calls them there and Qt's library for macOS
 //  exports none of them. Kept as it is when the generator runs again.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(toolbar)
 #if QT_CONFIG(toolbar)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qtoolbarlayout_p.h>
+#include <QtWidgets/private/qtoolbarlayout_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
@@ -1831,7 +1831,7 @@ QSize *ritual_own_ZNK14QToolBarLayout8sizeHintEv(
 
 #if QT_CONFIG(toolbar)
 #if QT_CONFIG(toolbar)
-#include <QtWidgets/6.12.0/QtWidgets/private/qlayoutengine_p.h>
+#include <QtWidgets/private/qlayoutengine_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member bool QToolBarLayout::expanded

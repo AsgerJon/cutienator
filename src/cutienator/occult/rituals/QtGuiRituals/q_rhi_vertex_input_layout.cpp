@@ -1,9 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+//  Edited by hand on 2026-12-06: ritual_cute_rhi_set_vertex_bindings and
+//  ritual_cute_rhi_set_vertex_attributes.
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qdebug.h>
 
@@ -136,4 +138,40 @@ extern "C" Q_DECL_EXPORT
 QRhiVertexInputLayout *ritual_ZN21QRhiVertexInputLayoutC1ERKS_(
     const QRhiVertexInputLayout *other) {
   return new QRhiVertexInputLayout(*other);
+}
+
+//  QRhiVertexInputLayout::setBindings<InputIterator>(first, last),
+//  written by hand on 2026-12-06. Python hands the addresses of the objects
+//  of one iterable and their count; Qt's template runs over copies made
+//  here and copies each into Qt's own container, so Python keeps its own.
+//  The copies are made first: Qt's template empties its container before
+//  it reads, and an object handed over may live in that very container,
+//  as one that 'bindingAt' gave.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_set_vertex_bindings(
+    QRhiVertexInputLayout *self,
+    const QRhiVertexInputBinding *const *items,
+    qsizetype count) {
+  QVarLengthArray<QRhiVertexInputBinding, 8> copies;
+  for (qsizetype i = 0; i < count; ++i)
+    copies.append(*items[i]);
+  self->setBindings(copies.cbegin(), copies.cend());
+}
+
+//  QRhiVertexInputLayout::setAttributes<InputIterator>(first, last),
+//  written by hand on 2026-12-06. Python hands the addresses of the objects
+//  of one iterable and their count; Qt's template runs over copies made
+//  here and copies each into Qt's own container, so Python keeps its own.
+//  The copies are made first: Qt's template empties its container before
+//  it reads, and an object handed over may live in that very container,
+//  as one that 'attributeAt' gave.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_set_vertex_attributes(
+    QRhiVertexInputLayout *self,
+    const QRhiVertexInputAttribute *const *items,
+    qsizetype count) {
+  QVarLengthArray<QRhiVertexInputAttribute, 8> copies;
+  for (qsizetype i = 0; i < count; ++i)
+    copies.append(*items[i]);
+  self->setAttributes(copies.cbegin(), copies.cend());
 }

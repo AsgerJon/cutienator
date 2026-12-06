@@ -4,7 +4,7 @@
 #include <QtCore/qstring.h>
 #include <QtSerialPort/QtSerialPort>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSerialPort/6.12.0/QtSerialPort/private/qserialportinfo_p.h>
+#include <QtSerialPort/private/qserialportinfo_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <QtCore/QList>

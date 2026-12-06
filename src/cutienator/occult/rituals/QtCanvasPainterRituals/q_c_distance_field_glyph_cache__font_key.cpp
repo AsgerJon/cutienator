@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtCanvasPainte
 //  r/6.12.0/QtCanvasPainter/private/qcdistancefieldglyphcache_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcdistancefieldglyphcache_p.h>
+#include <QtCanvasPainter/private/qcdistancefieldglyphcache_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qrawfont.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -56,7 +56,7 @@ void ritual_ZN25QCDistanceFieldGlyphCache7FontKeyD1Ev(
 //  in the place of an address and a count.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontengine_p.h>
 #include <QtCore/qstring.h>
 
 //  QCDistanceFieldGlyphCache::FontKey::FontKey(const

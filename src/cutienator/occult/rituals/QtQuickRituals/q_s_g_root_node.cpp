@@ -86,7 +86,7 @@ bool ritual_take_QSGRootNode(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQuick/6.12.0/QtQuick/private/qsgabstractrenderer_p.h>
+#include <QtQuick/private/qsgabstractrenderer_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QSGAbstractRenderer *>

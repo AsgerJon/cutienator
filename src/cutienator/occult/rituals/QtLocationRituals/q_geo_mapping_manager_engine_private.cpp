@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeomappingmanagerengine_p_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeomappingmanagerengine_p_p.h>
+#include <QtLocation/private/qgeomappingmanagerengine_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtLocation/private/qgeomappingmanagerengine_p.h>
@@ -49,9 +49,9 @@ void ritual_ZN31QGeoMappingManagerEnginePrivateD1Ev(
 //  in the place of an address and a count.
 
 #include <QtCore/qstring.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeomaptype_p.h>
+#include <QtLocation/private/qgeomaptype_p.h>
 #include <QtCore/qlocale.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameracapabilities_p.h>
+#include <QtLocation/private/qgeocameracapabilities_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QString

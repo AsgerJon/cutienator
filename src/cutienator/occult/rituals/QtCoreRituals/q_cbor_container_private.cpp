@@ -8,10 +8,10 @@
 //  QStringView, Qt::CaseSensitivity)', which Qt's library does not
 //  export; its code (and the plain 'simdCompareAscii' it calls) is now
 //  copied from Qt's source below.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qcborvalue_p.h>
+#include <QtCore/private/qcborvalue_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlatin1stringview.h>
 #include <QtCore/qstringview.h>

@@ -3,18 +3,18 @@
 //  Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_sprite)
 #if QT_CONFIG(quick_sprite)
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if QT_CONFIG(quick_sprite)
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickspritesequence_p.h>
+#include <QtQuick/private/qquickspritesequence_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickspritesequence_p_p.h>
+#include <QtQuick/private/qquickspritesequence_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -399,7 +399,7 @@ bool ritual_take_QQuickSpriteSequencePrivate(
 
 #if QT_CONFIG(quick_sprite)
 #if QT_CONFIG(quick_sprite)
-#include <QtQuick/6.12.0/QtQuick/private/qquicksprite_p.h>
+#include <QtQuick/private/qquicksprite_p.h>
 #include <QtCore/qelapsedtimer.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>

@@ -9,11 +9,11 @@
 //  Edited by hand on 2026-12-05: the rituals added on 2026-12-02
 //  (qt_metacast, qt_metacall, attributes get and set) put under the
 //  same '!defined(Q_OS_MACOS)' as the rest, for the same reason.
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if !defined(Q_OS_MACOS)
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothserviceinfo_p.h>
+#include <QtBluetooth/private/qbluetoothserviceinfo_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/qbluetoothserviceinfo.h>
 #include <QtCore/qmetaobject.h>

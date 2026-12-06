@@ -10,10 +10,10 @@
 //  there: Qt defines it on every processor (Apple silicon refused the
 //  decoder's destructor without it). Kept as it is when the generator runs
 //  again.
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qtspatialaudioglobal_p.h>
+#include <QtSpatialAudio/private/qtspatialaudioglobal_p.h>
 #include <QtSpatialAudio/QtSpatialAudio>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qaudioengine_threaded_p.h>
+#include <QtSpatialAudio/private/qaudioengine_threaded_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qaudiodevice.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

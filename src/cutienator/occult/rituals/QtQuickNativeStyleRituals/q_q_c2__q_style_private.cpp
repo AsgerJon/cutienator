@@ -9,9 +9,9 @@
 //  holds, and only the one in 'QQC2' is meant here.
 //  Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
+#include <QtQuickNativeStyle/private/qqc2qstyle_p_p.h>
 
 //  QStyle *QQC2::QStylePrivate::q_func()
 extern "C" Q_DECL_EXPORT

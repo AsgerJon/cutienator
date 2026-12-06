@@ -4,9 +4,13 @@ QRhiShaderResourceBindings binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setBindings', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -20,7 +24,7 @@ from ..QtCore import QList
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QRhiImplementation, QRhiShaderResourceBinding
 else:
@@ -46,27 +50,29 @@ class QRhiShaderResourceBindings(QRhiResource):
   -----------
 
   Every function of Qt's QRhiShaderResourceBindings that has a ritual and
-  that Python can call so far, 9 names in all: 'resourceType',
-  'cbeginBindings', 'cendBindings', 'bindingAt', 'bindingCount',
-  'isLayoutCompatible', 'serializedLayoutDescription', 'create',
-  'updateResources'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QRhiShaderResourceBindings that Python can read
-  are attributes, 2 in all: 'm_layoutDescHash', 'm_layoutDesc'; see the
-  section 'NAMESPACE'.
+  that Python can call so far, 10 names in all: 'resourceType',
+  'setBindings', 'cbeginBindings', 'cendBindings', 'bindingAt',
+  'bindingCount', 'isLayoutCompatible', 'serializedLayoutDescription',
+  'create', 'updateResources'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QRhiShaderResourceBindings that Python
+  can read are attributes, 2 in all: 'm_layoutDescHash', 'm_layoutDesc'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QRhiShaderResourceBindings::setBindings(std::
-    initializer_list<QRhiShaderResourceBinding> list)': takes a type Python
-    has no way to hand over yet.
+    initializer_list<QRhiShaderResourceBinding> list)': its ritual is not
+    called: 'setBindings' takes one iterable of Python for this form too,
+    by the ritual written by hand.
   - Qt's 'QDebug operator<<(QDebug a0, const QRhiShaderResourceBindings
     &a1)': an operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
 
-  1 of the 13 functions Qt declares: 1 a template.
+  None of the 13 functions Qt declares: its 1 template, 'setBindings', has
+  a ritual written by hand.
 
   What to expect
   --------------
@@ -79,9 +85,11 @@ class QRhiShaderResourceBindings(QRhiResource):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRhiShaderResourceBindings.
-  - Each name of Qt's QRhiShaderResourceBindings that has no cute function
-    yet, 'setBindings', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's template taking a pair of iterators, 'setBindings', is written by
+    hand: the pair is one iterable of Python, as 'setBindings(first, last)'
+    is 'setBindings([a, b])', and the list in braces of C++ is called the
+    same way. What is no iterable, or holds anything but objects of the
+    class Qt takes, is refused with 'TypeException' and never reaches C++.
   """
 
   #  The enums Qt writes inside QRhiShaderResourceBindings, each a class in
@@ -475,19 +483,54 @@ class QRhiShaderResourceBindings(QRhiResource):
       Passed on as its number.
     """
 
-  @staticmethod
-  def setBindings(*__, **_) -> Never:
+  def setBindings(self, list: Iterable[QRhiShaderResourceBinding]) -> None:
     """
-    - Qt's 'void QRhiShaderResourceBindings::setBindings(std::
-      initializer_list<QRhiShaderResourceBinding> list)': takes a type Python
-      has no way to hand over yet.
-    - Qt's 'QRhiShaderResourceBindings::setBindings': a template: a pattern
-      and no single function.
+    Sets the bindings of the object, as Qt's template 'void
+    QRhiShaderResourceBindings::setBindings<InputIterator>(InputIterator
+    first, InputIterator last)' and Qt's 'void
+    QRhiShaderResourceBindings::setBindings(std::
+    initializer_list<QRhiShaderResourceBinding> list)': the pair of
+    iterators and the list in braces of C++ are one iterable of Python, as
+    'setBindings([first, second])'. Written by hand: a ritual written by
+    hand runs Qt's template over the objects, and Qt keeps a copy of each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhishaderresourcebindings.html#setBindings
+
+    Parameters
+    ----------
+
+    list : Iterable[QRhiShaderResourceBinding]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QRhiShaderResourceBinding objects and nothing else. An empty one leaves
+      the object without bindings.
+
+    Raises
+    ------
+
+    TypeException
+      'list' is no iterable, or holds something that is no
+      QRhiShaderResourceBinding. Nothing reaches C++ then, and the object
+      keeps what it had.
     """
-    raise NotImplementedError(
-        "'QRhiShaderResourceBindings.setBindings' has no cute function yet. "
-        "Qt's 'void "
-        "QRhiShaderResourceBindings::setBindings(std::initializer_list<QRhiS"
-        "haderResourceBinding> list)': takes a type Python has no way to "
-        "hand over yet. Qt's 'QRhiShaderResourceBindings::setBindings': a "
-        "template: a pattern and no single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    from worktoy.waitaminute import TypeException
+    from . import QRhiShaderResourceBinding
+    try:
+      iterator = iter(list)
+    except TypeError as typeError:
+      raise TypeException('list', list, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiShaderResourceBinding):
+        raise TypeException(
+            'list[%d]' % index, item, QRhiShaderResourceBinding)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    self.uglySide.call(
+        'ritual_cute_rhi_set_resource_bindings',
+        ctypes.addressof(array), len(items),
+    )

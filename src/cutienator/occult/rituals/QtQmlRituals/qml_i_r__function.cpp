@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
+#include <QtQml/private/qqmlirbuilder_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  const Parameter *QmlIR::Function::formalsBegin() const
@@ -31,7 +31,7 @@ void ritual_ZN5QmlIR8FunctionD1Ev(QmlIR::Function *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtQml/private/qv4compileddata_p.h>
 
 //  QmlIR::Function::Function()
 extern "C" Q_DECL_EXPORT

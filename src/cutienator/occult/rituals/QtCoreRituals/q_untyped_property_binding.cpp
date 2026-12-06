@@ -93,7 +93,7 @@ QUntypedPropertyBinding *ritual_ZN23QUntypedPropertyBindingC1EPv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/qpropertyprivate.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/private/qproperty_p.h>

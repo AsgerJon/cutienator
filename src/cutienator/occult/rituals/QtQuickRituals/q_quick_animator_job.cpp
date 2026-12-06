@@ -3,11 +3,11 @@
 //  made here are lost.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickanimatorjob_p.h>
+#include <QtQuick/private/qquickanimatorjob_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #if QT_CONFIG(easingcurve)
 #include <QtCore/qeasingcurve.h>

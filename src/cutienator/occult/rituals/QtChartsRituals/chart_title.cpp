@@ -2,10 +2,10 @@
 //  QtCharts/6.12.0/QtCharts/private/charttitle_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/charttitle_p.h>
+#include <QtCharts/private/charttitle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #include <QtCore/qstring.h>

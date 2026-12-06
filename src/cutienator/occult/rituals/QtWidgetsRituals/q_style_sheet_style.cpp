@@ -2,14 +2,14 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qstylesheetstyle_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(style_stylesheet)
 #if QT_CONFIG(style_windows)
 #if QT_CONFIG(style_stylesheet)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qstylesheetstyle_p.h>
+#include <QtWidgets/private/qstylesheetstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtGui/qpixmap.h>
@@ -1857,7 +1857,7 @@ void ritual_drop_QStyleSheetStyle__QHash_QStyle_SubControl_QRect(
 #if QT_CONFIG(style_windows)
 #if QT_CONFIG(style_stylesheet)
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+#include <QtGui/private/qcssparser_p.h>
 
 //  reads the data member QStyle * QStyleSheetStyle::base
 extern "C" Q_DECL_EXPORT

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekit_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekit_p.h>
+#include <QtLabsStyleKit/private/qqstylekit_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <QtCore/qmetaobject.h>
@@ -466,7 +466,7 @@ void ritual_set_18QQStyleKitAttached10m_styleUrl(
 
 #include <QtQml/QtQml>
 #include <QtQml/qqmlengine.h>
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitstyle_p.h>
+#include <QtLabsStyleKit/private/qqstylekitstyle_p.h>
 
 //  reads the data member QPointer<QQmlEngine> QQStyleKitAttached::m_engine
 extern "C" Q_DECL_EXPORT

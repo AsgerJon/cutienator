@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtPositioningQ
 //  uick/6.12.0/QtPositioningQuick/private/qdeclarativesatellitesource_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qpositioningquickglobal_p.h>
+#include <QtPositioningQuick/private/qpositioningquickglobal_p.h>
 #include <QtPositioningQuick/QtPositioningQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativesatellitesource_p.h>
+#include <QtPositioningQuick/private/qdeclarativesatellitesource_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtPositioning/qgeosatelliteinfo.h>
@@ -660,7 +660,7 @@ void ritual_drop_QDeclarativeSatelliteSource__QQmlListProperty_QDeclarativePlugi
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
+#include <QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
 
 //  reads the data member QList<QDeclarativePluginParameter *>
 //      QDeclarativeSatelliteSource::m_parameters

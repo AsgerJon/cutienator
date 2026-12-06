@@ -25,7 +25,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qvariant.h>
-#include <QtCore/6.12.0/QtCore/private/qmetaobjectbuilder_p.h>
+#include <QtCore/private/qmetaobjectbuilder_p.h>
 
 //  The function Python gives for a call: the key, and Qt's arguments.
 typedef void (*CuteSlotCall)(void *key, void **args);

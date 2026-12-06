@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtDataVisualiz
 //  ation/6.12.0/QtDataVisualization/private/surface3drenderer_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/datavisualizationglobal_p.h>
+#include <QtDataVisualization/private/datavisualizationglobal_p.h>
 #include <QtDataVisualization/QtDataVisualization>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/surface3drenderer_p.h>
+#include <QtDataVisualization/private/surface3drenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtDataVisualization/qabstract3dseries.h>
@@ -2864,7 +2864,7 @@ void ritual_own_ZN17Surface3DRenderer17updateDepthBufferEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtDataVisualization/6.12.0/QtDataVisualization/private/abstractrenderitem_p.h>
+#include <QtDataVisualization/private/abstractrenderitem_p.h>
 
 //  reads the data member bool Surface3DRenderer::m_cachedIsSlicingActivated
 extern "C" Q_DECL_EXPORT

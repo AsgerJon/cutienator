@@ -2,12 +2,12 @@
 //  QtNfc/6.12.0/QtNfc/private/qiosndefnotifier_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtNfc/qtnfcglobal.h>
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #if defined(Q_OS_IOS)
-#include <QtNfc/6.12.0/QtNfc/private/qtnfcglobal_p.h>
+#include <QtNfc/private/qtnfcglobal_p.h>
 #include <QtNfc/QtNfc>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNfc/6.12.0/QtNfc/private/qiosndefnotifier_p.h>
+#include <QtNfc/private/qiosndefnotifier_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtNfc/qnearfieldtarget.h>

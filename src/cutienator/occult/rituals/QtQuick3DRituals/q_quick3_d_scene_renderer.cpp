@@ -1,23 +1,23 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenerenderer_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
+#include <QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenerenderer_p.h>
+#include <QtQuick3D/private/qquick3dscenerenderer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qpoint.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderray_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderray_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
 #include <QtQuick3DUtils/QtQuick3DUtils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgfrustum_p.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtQuick3DUtils/private/qssgfrustum_p.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #include <optional>
@@ -870,7 +870,7 @@ void ritual_drop_QQuick3DSceneRenderer__QList_const_QSSGRenderNode(
 //  in the place of an address and a count.
 
 #include <QtGui/qcolor.h>
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssglightmapper.h>
+#include <QtQuick3DRuntimeRender/ssg/qssglightmapper.h>
 
 //  QQuick3DSceneRenderer::QQuick3DSceneRenderer(const QQuick3DSceneRenderer
 //      &other)
@@ -1501,9 +1501,9 @@ void ritual_set_21QQuick3DSceneRenderer11profilingId(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenemanager_p.h>
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3drenderstats_p.h>
+#include <QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
+#include <QtQuick3D/private/qquick3dscenemanager_p.h>
+#include <QtQuick3D/private/qquick3drenderstats_p.h>
 
 //  reads the data member std::shared_ptr<QSSGRenderContextInterface>
 //      QQuick3DSceneRenderer::m_sgContext

@@ -9,10 +9,10 @@
 //  copy of the generator that lets those names through. A copy of a meta-
 //  object is a second one: 'qobject_cast' between it and Qt's own does not
 //  match. Kept as it is when the generator runs again.
-#include <QtPositioning/6.12.0/QtPositioning/private/qpositioningglobal_p.h>
+#include <QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/QtPositioning>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/6.12.0/QtPositioning/private/qnmeapositioninfosource_p.h>
+#include <QtPositioning/private/qnmeapositioninfosource_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearrayview.h>

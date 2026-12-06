@@ -2,10 +2,10 @@
 //  QtLocation/6.12.0/QtLocation/private/qdeclarativeplacecontentmodel_p.h,
 //  Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qglobal.h>
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativeplacecontentmodel_p.h>
+#include <QtLocation/private/qdeclarativeplacecontentmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #if QT_CONFIG(itemmodel)
 #include <QtCore/qabstractitemmodel.h>

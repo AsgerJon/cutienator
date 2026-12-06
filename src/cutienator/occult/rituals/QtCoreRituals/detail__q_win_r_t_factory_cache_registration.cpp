@@ -10,7 +10,7 @@
 //  Summon: -std=c++20
 #include <QtCore/qglobal.h>
 #if defined(Q_OS_WIN) && QT_CONFIG(cpp_winrt)
-#include <QtCore/6.12.0/QtCore/private/qfactorycacheregistration_p.h>
+#include <QtCore/private/qfactorycacheregistration_p.h>
 #ifdef QT_USE_FACTORY_CACHE_REGISTRATION
 
 //  detail::QWinRTFactoryCacheRegistration::QWinRTFactoryCacheRegistration(

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/6.12.0/Qt3DCore/private/qcoreaspect_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
 #include <Qt3DCore/Qt3DCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qcoreaspect_p.h>
+#include <Qt3DCore/private/qcoreaspect_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -224,7 +224,7 @@ void ritual_set_8Qt3DCore18QCoreAspectPrivate24m_boundingVolumesEnabled(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DCore/6.12.0/Qt3DCore/private/calcboundingvolumejob_p.h>
+#include <Qt3DCore/private/calcboundingvolumejob_p.h>
 
 //  reads the data member CalculateBoundingVolumeJobPtr
 //      Qt3DCore::QCoreAspectPrivate::m_calculateBoundingVolumeJob

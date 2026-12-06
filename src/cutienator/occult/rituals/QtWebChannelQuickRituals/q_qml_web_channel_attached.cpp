@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtWebChannelQu
 //  ick/6.12.0/QtWebChannelQuick/private/qqmlwebchannelattached_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtWebChannelQuick/QtWebChannelQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebChannelQuick/6.12.0/QtWebChannelQuick/private/qqmlwebchannelattached_p.h>
+#include <QtWebChannelQuick/private/qqmlwebchannelattached_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

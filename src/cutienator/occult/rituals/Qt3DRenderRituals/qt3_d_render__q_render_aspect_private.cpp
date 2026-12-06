@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/qrenderaspect_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qrenderaspect_p.h>
+#include <Qt3DRender/private/qrenderaspect_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qobjectdefs.h>
@@ -333,8 +333,8 @@ void ritual_drop_Qt3DRender_QRenderAspectPrivate__std_vector_Qt3DCore_QAspectJob
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qsceneimporter_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qrenderplugin_p.h>
+#include <Qt3DRender/private/qsceneimporter_p.h>
+#include <Qt3DRender/private/qrenderplugin_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member Render::NodeManagers *
@@ -519,16 +519,16 @@ void ritual_set_10Qt3DRender20QRenderAspectPrivate16m_submissionType(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <Qt3DRender/6.12.0/Qt3DRender/private/updatetreeenabledjob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/updateworldtransformjob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/expandboundingvolumejob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/calcboundingvolumejob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/updateworldboundingvolumejob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/updateskinningpalettejob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/updatelevelofdetailjob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/updateentitylayersjob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumejob_p.h>
-#include <Qt3DRender/6.12.0/Qt3DRender/private/raycastingjob_p.h>
+#include <Qt3DRender/private/updatetreeenabledjob_p.h>
+#include <Qt3DRender/private/updateworldtransformjob_p.h>
+#include <Qt3DRender/private/expandboundingvolumejob_p.h>
+#include <Qt3DRender/private/calcboundingvolumejob_p.h>
+#include <Qt3DRender/private/updateworldboundingvolumejob_p.h>
+#include <Qt3DRender/private/updateskinningpalettejob_p.h>
+#include <Qt3DRender/private/updatelevelofdetailjob_p.h>
+#include <Qt3DRender/private/updateentitylayersjob_p.h>
+#include <Qt3DRender/private/pickboundingvolumejob_p.h>
+#include <Qt3DRender/private/raycastingjob_p.h>
 
 //  reads the data member Render::UpdateTreeEnabledJobPtr
 //      Qt3DRender::QRenderAspectPrivate::m_updateTreeEnabledJob

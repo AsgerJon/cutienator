@@ -1,8 +1,8 @@
 //  Written by hand on 2026-11-25 from
 //  Qt3DCore/6.12.0/Qt3DCore/private/qeventfilterservice_p.h, Qt 6.12.0, from
 //  Qt's source. Kept as it is when the generator runs again.
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qt3dcore_global_p.h>
-#include <Qt3DCore/6.12.0/Qt3DCore/private/qeventfilterservice_p.h>
+#include <Qt3DCore/private/qt3dcore_global_p.h>
+#include <Qt3DCore/private/qeventfilterservice_p.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>

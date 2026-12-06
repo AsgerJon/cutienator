@@ -5,8 +5,8 @@
 //  Its header pulls in 'private/qqmljsgrammar_p.h', which Qt makes as it
 //  builds and an installed Qt has.
 #include <QtQml/qtqmlglobal.h>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljslexer_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qqmljslexer_p.h>
 #include <QtCore/qdebug.h>
 
 //  QQmlJS::Lexer::State::~State()

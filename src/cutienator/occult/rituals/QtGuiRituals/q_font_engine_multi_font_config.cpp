@@ -6,21 +6,21 @@
 //  but no development headers of fontconfig lacks. Kept as it is when
 //  the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(fontconfig) && QT_CONFIG(freetype) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN) && __has_include(<fontconfig/fontconfig.h>)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfontenginemultifontconfig_p.h>
-#include <QtGui/6.12.0/QtGui/private/qtextengine_p.h>
-#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+#include <QtGui/private/qfontenginemultifontconfig_p.h>
+#include <QtGui/private/qtextengine_p.h>
+#include <QtGui/private/qfixed_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtGui/qtransform.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlatin1stringview.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qcolor.h>
 #include <cstring>

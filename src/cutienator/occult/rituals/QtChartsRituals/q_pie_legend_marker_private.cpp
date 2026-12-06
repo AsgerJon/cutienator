@@ -2,15 +2,15 @@
 //  QtCharts/6.12.0/QtCharts/private/qpielegendmarker_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtCharts/qchartglobal.h>
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #if QT_CONFIG(charts_pie_chart)
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #if QT_CONFIG(charts_pie_chart)
 #include <QtCharts/qpielegendmarker.h>
 #endif
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/qpielegendmarker_p.h>
+#include <QtCharts/private/qpielegendmarker_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>

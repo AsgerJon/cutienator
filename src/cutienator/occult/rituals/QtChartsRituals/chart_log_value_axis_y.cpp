@@ -2,10 +2,10 @@
 //  QtCharts/6.12.0/QtCharts/private/chartlogvalueaxisy_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtCharts/6.12.0/QtCharts/private/qchartglobal_p.h>
+#include <QtCharts/private/qchartglobal_p.h>
 #include <QtCharts/QtCharts>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCharts/6.12.0/QtCharts/private/chartlogvalueaxisy_p.h>
+#include <QtCharts/private/chartlogvalueaxisy_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtLabsStyleKit
 //  /6.12.0/QtLabsStyleKit/private/qqstylekitstyleandthemebase_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitglobal_p.h>
+#include <QtLabsStyleKit/private/qqstylekitglobal_p.h>
 #include <QtLabsStyleKit/QtLabsStyleKit>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitstyleandthemebase_p.h>
+#include <QtLabsStyleKit/private/qqstylekitstyleandthemebase_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtLabsStyleKit/private/qqstylekitfont_p.h>
@@ -159,7 +159,7 @@ void ritual_ZN27QQStyleKitStyleAndThemeBase15palettesChangedEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitvariation_p.h>
+#include <QtLabsStyleKit/private/qqstylekitvariation_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QList<QQStyleKitVariation *>

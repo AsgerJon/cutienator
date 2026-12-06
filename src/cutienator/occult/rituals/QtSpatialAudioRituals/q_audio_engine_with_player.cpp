@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSpatialAudio/6.12.0/QtSpatialAudio/private/qaudioengine_withplayer_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qtspatialaudioglobal_p.h>
+#include <QtSpatialAudio/private/qtspatialaudioglobal_p.h>
 #include <QtSpatialAudio/QtSpatialAudio>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qaudioengine_withplayer_p.h>
+#include <QtSpatialAudio/private/qaudioengine_withplayer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qaudiodevice.h>
 #include <QtMultimedia/qaudioformat.h>
@@ -181,8 +181,8 @@ void ritual_set_22QAudioEngineWithPlayer8m_paused(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtMultimedia/QtMultimedia>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qrtaudioengine_p.h>
-#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qspatialaudiosound_p.h>
+#include <QtMultimedia/private/qrtaudioengine_p.h>
+#include <QtSpatialAudio/private/qspatialaudiosound_p.h>
 
 //  reads the data member std::shared_ptr<QRtAudioEngine>
 //      QAudioEngineWithPlayer::m_playbackEngine

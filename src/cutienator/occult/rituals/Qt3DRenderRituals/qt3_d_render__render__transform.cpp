@@ -6,10 +6,10 @@
 //  class); the ritual hands the alias 'Matrix4x4', as Qt writes it, so
 //  that it is right for both. Kept as it is when the generator runs
 //  again.
-#include <Qt3DRender/6.12.0/Qt3DRender/private/qt3drender_global_p.h>
+#include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DRender/6.12.0/Qt3DRender/private/transform_p.h>
+#include <Qt3DRender/private/transform_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qmatrix4x4.h>
 

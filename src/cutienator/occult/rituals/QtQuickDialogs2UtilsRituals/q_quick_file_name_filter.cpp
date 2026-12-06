@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickDialogs
 //  2Utils/6.12.0/QtQuickDialogs2Utils/private/qquickfilenamefilter_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtQuickDialogs2Utils/6.12.0/QtQuickDialogs2Utils/private/qtquickdialogs2utilsglobal_p.h>
+#include <QtQuickDialogs2Utils/private/qtquickdialogs2utilsglobal_p.h>
 #include <QtQuickDialogs2Utils/QtQuickDialogs2Utils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickDialogs2Utils/6.12.0/QtQuickDialogs2Utils/private/qquickfilenamefilter_p.h>
+#include <QtQuickDialogs2Utils/private/qquickfilenamefilter_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -236,7 +236,7 @@ void ritual_set_20QQuickFileNameFilter7m_globs(
 //  constructors of a class whose abstract methods Python now writes.
 
 #include <QtGui/QtGui>
-#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtGui/qpa/qplatformdialoghelper.h>
 
 //  reads the data member QSharedPointer<QFileDialogOptions>
 //      QQuickFileNameFilter::m_options

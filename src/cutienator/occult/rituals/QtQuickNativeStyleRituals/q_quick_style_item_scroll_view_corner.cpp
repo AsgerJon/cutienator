@@ -26,9 +26,9 @@
 //  definition in the whole of Qt's source above); the ritual of
 //  'initStyleOption' calls that one definition.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitemscrollviewcorner_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitemscrollviewcorner_p.h>
 
 #if defined(Q_OS_MACOS)
 //  Qt's own code, from here to the line of dashes: taken from

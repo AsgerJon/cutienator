@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtRemoteObject
 //  s/6.12.0/QtRemoteObjects/private/qremoteobjectabstractitemmodelreplica_p.
 //  h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtRemoteObjects/QtRemoteObjects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectabstractitemmodelreplica_p.h>
+#include <QtRemoteObjects/private/qremoteobjectabstractitemmodelreplica_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  RequestedData::~RequestedData()
@@ -17,7 +17,7 @@ void ritual_ZN13RequestedDataD1Ev(RequestedData *self) {
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectabstractitemmodeltypes_p.h>
+#include <QtRemoteObjects/private/qremoteobjectabstractitemmodeltypes_p.h>
 #include <QtCore/qlist.h>
 
 //  RequestedData::RequestedData()

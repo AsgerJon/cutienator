@@ -5,14 +5,14 @@
 //  rituals no longer stand under defined(Q_OS_LINUX), as the code taken from
 //  Qt they call no longer does. Kept as it is when the generator runs again.
 #include <QtNetwork/qtnetworkglobal.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
-#include <QtNetwork/6.12.0/QtNetwork/private/qtnetworkglobal_p.h>
+#include <QtNetwork/private/qtnetworkglobal_p.h>
 #include <QtNetwork/QtNetwork>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkconnection_p.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkrequest_p.h>
+#include <QtNetwork/private/qhttpnetworkconnection_p.h>
+#include <QtNetwork/private/qhttpnetworkrequest_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -2300,7 +2300,7 @@ void ritual_ZN29QHttpNetworkConnectionPrivate31emitProxyAuthenticationRequiredEP
 #if QT_CONFIG(http)
 #if QT_CONFIG(http)
 #include <QtNetwork/qhttp2configuration.h>
-#include <QtNetwork/6.12.0/QtNetwork/private/qtcpkeepaliveconfiguration_p.h>
+#include <QtNetwork/private/qtcpkeepaliveconfiguration_p.h>
 
 //  reads the data member ConnectionState
 //      QHttpNetworkConnectionPrivate::state

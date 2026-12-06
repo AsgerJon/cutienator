@@ -1,11 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpcUa/6.12.0/QtOpcUa/private/qopcuanode_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpcUa/qopcuanode.h>
 #include <QtOpcUa/QtOpcUa>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtOpcUa/6.12.0/QtOpcUa/private/qopcuanode_p.h>
+#include <QtOpcUa/private/qopcuanode_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtOpcUa/qopcuareadresult.h>
 #include <QtCore/qvariant.h>

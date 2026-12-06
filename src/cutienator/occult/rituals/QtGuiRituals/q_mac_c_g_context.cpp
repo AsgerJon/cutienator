@@ -6,9 +6,9 @@
 //  releases the context by 'CFRelease', a function of Apple's
 //  CoreFoundation, a library outside Qt.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtGui/6.12.0/QtGui/private/qcoregraphics_p.h>
+#include <QtGui/private/qcoregraphics_p.h>
 #include <QtGui/qimage.h>
 #include <QtGui/qpaintdevice.h>
 #include <QtGui/qpainter.h>

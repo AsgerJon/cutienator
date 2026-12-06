@@ -581,7 +581,7 @@ void ritual_list_drop_QTableWidgetItem_ptr(QList<QTableWidgetItem *> *self) {
 #if QT_CONFIG(tablewidget)
 #if QT_CONFIG(tablewidget)
 #include <QtWidgets/QtWidgets>
-#include <QtWidgets/6.12.0/QtWidgets/private/qwidgetitemdata_p.h>
+#include <QtWidgets/private/qwidgetitemdata_p.h>
 
 //  reads the data member int QTableWidgetItem::rtti
 extern "C" Q_DECL_EXPORT

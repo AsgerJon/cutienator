@@ -2,10 +2,10 @@
 //  QtQml/6.12.0/QtQml/private/qv4mmdefs_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 4. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4mmdefs_p.h>
+#include <QtQml/private/qv4mmdefs_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Heap::Base *QV4::HeapItem::operator QV4::Heap::Base *()
@@ -53,10 +53,10 @@ void ritual_ZN3QV48HeapItemD1Ev(QV4::HeapItem *self) {
   delete self;
 }
 
-#include <QtQml/6.12.0/QtQml/private/qv4object_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4string_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4functionobject_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4arrayobject_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4string_p.h>
+#include <QtQml/private/qv4functionobject_p.h>
+#include <QtQml/private/qv4arrayobject_p.h>
 
 //  QV4::Heap::Object *QV4::HeapItem::as<QV4::Heap::Object>()
 extern "C" Q_DECL_EXPORT

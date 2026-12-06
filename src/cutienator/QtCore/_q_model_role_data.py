@@ -4,7 +4,9 @@ QModelRoleData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseWide', 'setData', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from . import QVariant
 
@@ -36,10 +38,10 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModelRoleData that has a ritual and that Python can
-  call so far, 3 names in all: 'role', 'data', 'clearData'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QModelRoleData that Python can read are attributes, 2 in all: 'm_role',
-  'm_data'; see the section 'NAMESPACE'.
+  call so far, 4 names in all: 'role', 'data', 'clearData', 'setData'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QModelRoleData that Python can read are attributes, 2 in all:
+  'm_role', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,11 +50,6 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     'QVariant &QModelRoleData::data()' takes.
   - Qt's 'QModelRoleData::~QModelRoleData()': the destructor: Python removes
     its C++ QModelRoleData by it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -66,9 +63,10 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QModelRoleData back gives a copy the ritual made for
     Python, in a new cute QModelRoleData.
-  - Each name of Qt's QModelRoleData that has no cute function yet,
-    'setData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template taking the type from the argument, 'setData', is written
+    by hand: the type is that of the value given, as C++ takes it, so
+    'setData(5)' is 'setData<int>(5)'. It stands on the ritual of Qt's own
+    'setData<QVariant>'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,13 +273,70 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     #  void QModelRoleData::clearData()
     self.uglySide.call('ritual_ZN14QModelRoleData9clearDataEv')
 
+  def setData(self, value: Any) -> None:
+    """
+    Sets the data held, as Qt's template 'void
+    QModelRoleData::setData<T>(T &&value)'. Written by hand, as Qt's: the
+    QVariant the QModelRoleData holds is set to the value
+    ('m_data.setValue'), by 'QVariant.fromValue' and the ritual of Qt's
+    'setData<QVariant>'. C++ takes 'T' from the argument, and so does
+    Python: the QVariant holds the value as the type 'QVariant.fromValue'
+    takes it as, so 'setData(5)' is 'setData<int>(5)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelroledata.html#setData
+
+    Parameters
+    ----------
+
+    value : Any
+      What the QModelRoleData holds from here on, as a copy: bool, int,
+      float, str, bytes, a list or a tuple, a dict with text keys, one of
+      cutienator's sized numbers, a value of a class of Qt, or a QObject,
+      by its address. A QVariant is taken as it is.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no QVariant of such a value: its type has no QMetaType, as
+      that of None or of a member of an enum, or Qt cannot copy a value
+      of its class, where C++ does not compile.
+
+    OverflowError
+      The value is an int that no 'qlonglong' holds, or holds one in a
+      list or a dict; a 'quint64' is taken as 'qulonglong'.
+    """
+    from . import QVariant
+    QModelRoleData._refuseWide(value)
+    held = QVariant.fromValue(value)
+    if not held.isValid() and not isinstance(value, QVariant):
+      infoSpec = """Qt cannot copy a '%s', so no QVariant holds one; C++
+      does not compile it either."""
+      info = infoSpec % type(value).__name__
+      raise TypeError(' '.join(info.split()))
+    #  void QModelRoleData::setData<QVariant>(QVariant &&value)
+    self.uglySide.call(
+        'ritual_ZN14QModelRoleData7setDataI8QVariantEEvOT_',
+        self._valueOf(held),
+    )
+
   @staticmethod
-  def setData(*__, **_) -> Never:
-    """
-    Qt's 'QModelRoleData::setData': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QModelRoleData.setData' has no cute function yet. Qt's "
-        "'QModelRoleData::setData': a template: a pattern and no single "
-        "function.")
+  def _refuseWide(value: Any) -> None:
+    """Refuses an int that no 'qlonglong' holds, the value itself or one
+    in a list, a tuple or a dict in it: 'QVariant.fromValue' takes such
+    an int as another number. Written by hand, for 'setData'.
+
+    Raises
+    ------
+
+    OverflowError
+      There is such an int."""
+    from ..cute import CuteNumber, qint64
+    if isinstance(value, dict):
+      value = [*value.values()]
+    if isinstance(value, (list, tuple)):
+      for each in value:
+        QModelRoleData._refuseWide(each)
+    elif isinstance(value, int) and not isinstance(
+        value, (bool, CuteNumber)):
+      qint64(value)

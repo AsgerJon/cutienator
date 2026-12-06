@@ -4,9 +4,9 @@
 //  A 'CFStringRef' is passed as an address.
 //  Not written: what it has from the template QCFType.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
+#include <QtCore/private/qcore_mac_p.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qstring.h>
 

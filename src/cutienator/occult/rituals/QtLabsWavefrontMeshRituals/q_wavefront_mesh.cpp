@@ -2,10 +2,10 @@
 //  tMesh/6.12.0/QtLabsWavefrontMesh/private/qwavefrontmesh_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtQuick/qtquickglobal.h>
-#include <QtLabsWavefrontMesh/6.12.0/QtLabsWavefrontMesh/private/qqmlwavefrontmeshglobal_p.h>
+#include <QtLabsWavefrontMesh/private/qqmlwavefrontmeshglobal_p.h>
 #include <QtLabsWavefrontMesh/QtLabsWavefrontMesh>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsWavefrontMesh/6.12.0/QtLabsWavefrontMesh/private/qwavefrontmesh_p.h>
+#include <QtLabsWavefrontMesh/private/qwavefrontmesh_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>

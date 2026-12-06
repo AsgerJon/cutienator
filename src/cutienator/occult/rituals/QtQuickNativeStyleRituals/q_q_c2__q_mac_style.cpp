@@ -8,9 +8,9 @@
 //  through the object, and its inline functions. Not written: the
 //  constructor, 'create', 'tr'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickmacstyle_mac_p.h>
+#include <QtQuickNativeStyle/private/qquickmacstyle_mac_p.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>

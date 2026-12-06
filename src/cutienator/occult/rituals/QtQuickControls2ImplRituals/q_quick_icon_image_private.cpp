@@ -2,11 +2,11 @@
 //  s2Impl/6.12.0/QtQuickControls2Impl/private/qquickiconimage_p_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
+#include <QtQuickControls2Impl/private/qtquickcontrols2implglobal_p.h>
 #include <QtQuickControls2Impl/QtQuickControls2Impl>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qquickiconimage_p.h>
-#include <QtQuickControls2Impl/6.12.0/QtQuickControls2Impl/private/qquickiconimage_p_p.h>
+#include <QtQuickControls2Impl/private/qquickiconimage_p.h>
+#include <QtQuickControls2Impl/private/qquickiconimage_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 

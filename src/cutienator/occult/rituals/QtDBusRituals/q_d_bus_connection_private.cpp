@@ -2,13 +2,13 @@
 //  QtDBus/6.12.0/QtDBus/private/qdbusconnection_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtDBus/qtdbusglobal.h>
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
 #if !defined(QT_BOOTSTRAPPED)
-#include <QtDBus/6.12.0/QtDBus/private/qtdbusglobal_p.h>
+#include <QtDBus/private/qtdbusglobal_p.h>
 #include <QtDBus/QtDBus>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDBus/6.12.0/QtDBus/private/qdbusconnection_p.h>
+#include <QtDBus/private/qdbusconnection_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -1338,8 +1338,8 @@ const QMetaObject *ritual_method_list_QDBusConnectionPrivate() {
 #if !defined(QT_NO_DBUS)
 #if !defined(QT_BOOTSTRAPPED)
 #include <QtCore/qatomic.h>
-#include <QtDBus/6.12.0/QtDBus/private/qdbusmetaobject_p.h>
-#include <QtDBus/6.12.0/QtDBus/private/qdbuspendingcall_p.h>
+#include <QtDBus/private/qdbusmetaobject_p.h>
+#include <QtDBus/private/qdbuspendingcall_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

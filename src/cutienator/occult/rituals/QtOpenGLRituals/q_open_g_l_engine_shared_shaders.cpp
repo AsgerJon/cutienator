@@ -4,10 +4,10 @@
 //  Edited by hand on 2026-11-25: took out snippetNameStr, a function of Qt's
 //  debug build that its library does not offer, and its row. Kept as it is
 //  when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtOpenGL/QtOpenGL>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtOpenGL/6.12.0/QtOpenGL/private/qopenglengineshadermanager_p.h>
+#include <QtOpenGL/private/qopenglengineshadermanager_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qbytearray.h>
 

@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsgadaptationlayer_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qsgadaptationlayer_p.h>
+#include <QtQuick/private/qsgadaptationlayer_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QSGDistanceFieldGlyphConsumer::~QSGDistanceFieldGlyphConsumer()
@@ -28,7 +28,7 @@ void ritual_ZN29QSGDistanceFieldGlyphConsumer16invalidateGlyphsERK5QListIjE(
 //  in the place of an address and a count.
 
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qintrusivelist_p.h>
+#include <QtQml/private/qintrusivelist_p.h>
 
 //  reads the data member QIntrusiveListNode
 //      QSGDistanceFieldGlyphConsumer::node

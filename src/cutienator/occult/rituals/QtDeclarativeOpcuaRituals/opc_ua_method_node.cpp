@@ -14,9 +14,9 @@
 //  Its destructor, which the class does not declare, is virtual, as
 //  QObject's is, and is called through 'delete'.
 #include <QtOpcUa/qopcuaglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if !defined(Q_OS_QNX) && !defined(Q_OS_WASM)
-#include <QtDeclarativeOpcua/6.12.0/QtDeclarativeOpcua/private/opcuamethodnode_p.h>
+#include <QtDeclarativeOpcua/private/opcuamethodnode_p.h>
 #include <QtCore/qstring.h>
 
 //  const QMetaObject *OpcUaMethodNode::metaObject() const

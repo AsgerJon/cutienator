@@ -14,12 +14,12 @@
 //  'clang++' has only from C++20 on.
 //  Summon: -std=c++20
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #if defined(Q_OS_WIN) && QT_CONFIG(cpp_winrt)
 #ifndef QT_WINRT_BLUETOOTH
 #define QT_WINRT_BLUETOOTH
 #endif  // QT_WINRT_BLUETOOTH
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qbluetoothlocaldevice_p.h>
+#include <QtBluetooth/private/qbluetoothlocaldevice_p.h>
 
 //  const QMetaObject *QBluetoothLocalDevicePrivate::metaObject() const
 extern "C" Q_DECL_EXPORT

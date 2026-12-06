@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DInput/6.12.0/Qt3DInput/private/inputhandler_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qt3dinput_global_p.h>
+#include <Qt3DInput/private/qt3dinput_global_p.h>
 #include <Qt3DInput/Qt3DInput>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DInput/6.12.0/Qt3DInput/private/inputhandler_p.h>
+#include <Qt3DInput/private/inputhandler_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DCore/qnodeid.h>
 #include <QtCore/QList>
@@ -1444,7 +1444,7 @@ void ritual_drop_Qt3DInput_Input_InputHandler__QList_Qt3DInput_QInputDeviceInteg
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <Qt3DInput/6.12.0/Qt3DInput/private/qinputdeviceintegration_p.h>
+#include <Qt3DInput/private/qinputdeviceintegration_p.h>
 
 //  Qt3DInput::Input::InputHandler::InputHandler(const
 //      Qt3DInput::Input::InputHandler &other)

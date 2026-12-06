@@ -1659,7 +1659,7 @@ class ClassGenerator:
     #  function, where the ordinary ritual lets C++ look the function
     #  up in the object: it belongs to the function of that name.
     apart = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field',
-             'method list', 'smart helper')
+             'method list', 'smart helper', 'meta type')
     written = self.getRitualGenerator().getWritten()
     start = len('ritual_own')
     owned = {

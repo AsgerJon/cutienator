@@ -2,10 +2,10 @@
 //  gets/6.12.0/QtWebEngineWidgets/private/autofillpopupwidget_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtWebEngineWidgets/QtWebEngineWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineWidgets/6.12.0/QtWebEngineWidgets/private/autofillpopupwidget_p.h>
+#include <QtWebEngineWidgets/private/autofillpopupwidget_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>

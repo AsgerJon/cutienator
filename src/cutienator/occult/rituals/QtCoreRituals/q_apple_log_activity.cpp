@@ -5,9 +5,9 @@
 //  constructor taking a 'QAppleLogActivity &&', 'enter', which gives
 //  one, and 'swap'.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN) && !defined(QT_BOOTSTRAPPED) && !__has_feature(objc_arc)
-#include <QtCore/6.12.0/QtCore/private/qcore_mac_p.h>
+#include <QtCore/private/qcore_mac_p.h>
 
 //  QAppleLogActivity::QAppleLogActivity()
 extern "C" Q_DECL_EXPORT

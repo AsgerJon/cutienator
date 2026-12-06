@@ -11,8 +11,8 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljsast_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qqmljsast_p.h>
 #include <cstring>
 
 //  A QQmlJS::AST::Statement that Python can take functions over in.

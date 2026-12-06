@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qquickvideooutput_p.h,
 //  Qt 6.12.0. Changes made here are lost.
-#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
+#include <QtMultimediaQuick/private/qtmultimediaquickglobal_p.h>
 #include <QtMultimediaQuick/QtMultimediaQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimediaQuick/6.12.0/QtMultimediaQuick/private/qquickvideooutput_p.h>
+#include <QtMultimediaQuick/private/qquickvideooutput_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  QQuickVideoOutput::DestructorGuard::DestructorGuard()

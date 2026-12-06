@@ -7,9 +7,9 @@
 //  'timersForObject'; and 'handleRunLoopActivity', whose
 //  'CFRunLoopActivity' the SDKs of Apple spell in more than one way.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_DARWIN)
-#include <QtCore/6.12.0/QtCore/private/qeventdispatcher_cf_p.h>
+#include <QtCore/private/qeventdispatcher_cf_p.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qstring.h>
 #include <cstring>

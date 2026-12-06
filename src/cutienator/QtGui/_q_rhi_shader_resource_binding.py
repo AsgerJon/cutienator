@@ -4,10 +4,13 @@ QRhiShaderResourceBinding binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'serializeLayoutDescription', written by hand on 2026-12-06 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -49,13 +52,14 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiShaderResourceBinding that has a ritual and that
-  Python can call so far, 14 names in all: 'isLayoutCompatible',
+  Python can call so far, 15 names in all: 'isLayoutCompatible',
   'uniformBuffer', 'uniformBufferWithDynamicOffset', 'sampledTexture',
   'sampledTextures', 'texture', 'textures', 'sampler', 'imageLoad',
   'imageStore', 'imageLoadStore', 'bufferLoad', 'bufferStore',
-  'bufferLoadStore'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QRhiShaderResourceBinding that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'bufferLoadStore', 'serializeLayoutDescription'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRhiShaderResourceBinding that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +71,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 22 functions Qt declares: 1 a template.
+  None of the 22 functions Qt declares: its 1 template,
+  'serializeLayoutDescription', has a ritual written by hand.
 
   What to expect
   --------------
@@ -81,9 +86,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRhiShaderResourceBinding back gives a copy the
     ritual made for Python, in a new cute QRhiShaderResourceBinding.
-  - Each name of Qt's QRhiShaderResourceBinding that has no cute function
-    yet, 'serializeLayoutDescription', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's template taking the type from the argument,
+    'serializeLayoutDescription', is written by hand: the pair of addresses
+    of C++ is one iterable of Python, and the numbers C++ writes through its
+    last argument come back, as 'serializeLayoutDescription([first,
+    second])'.
   """
 
   #  The enums Qt writes inside QRhiShaderResourceBinding, each a class in
@@ -2710,13 +2717,66 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def serializeLayoutDescription(*__, **_) -> Never:
+  def serializeLayoutDescription(
+      bindings: Iterable[QRhiShaderResourceBinding],
+  ) -> QList['quint32']:
     """
-    Qt's 'QRhiShaderResourceBinding::serializeLayoutDescription': a template:
-    a pattern and no single function.
+    Gives the numbers Qt describes the layout of bindings by, as Qt's
+    template 'void
+    QRhiShaderResourceBinding::serializeLayoutDescription<Output>(const
+    QRhiShaderResourceBinding *first, const QRhiShaderResourceBinding
+    *last, Output dst)' writes them: the pair of addresses of C++ is one
+    iterable of Python, and the numbers C++ writes through 'dst' come
+    back, as 'serializeLayoutDescription([first, second])'. Written by
+    hand: a ritual written by hand runs Qt's template over the objects,
+    with a 'std::back_inserter' of a 'QList<quint32>' as 'Output'.
+
+    Qt writes its 'LAYOUT_DESC_ENTRIES_PER_BINDING' numbers, 4, for each
+    binding, in the order given: the binding number, the stages, the type
+    and the size of the array. Two lists of bindings with the same
+    numbers have the same layout; see 'isLayoutCompatible'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhishaderresourcebinding.html
+
+    Parameters
+    ----------
+
+    bindings : Iterable[QRhiShaderResourceBinding]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QRhiShaderResourceBinding objects and nothing else. An empty one
+      gives an empty list.
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list of the numbers Qt wrote. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      'bindings' is no iterable, or holds something that is no
+      QRhiShaderResourceBinding. Nothing reaches C++ then. What the
+      iterable raises by itself while it is gone through is raised as it
+      is.
     """
-    raise NotImplementedError(
-        "'QRhiShaderResourceBinding.serializeLayoutDescription' has no cute "
-        "function yet. Qt's "
-        "'QRhiShaderResourceBinding::serializeLayoutDescription': a "
-        "template: a pattern and no single function.")
+    from ..QtCore import QList
+    try:
+      given = iter(bindings)
+    except TypeError as typeError:
+      raise TypeException('bindings', bindings, Iterable) from typeError
+    #  Gone through outside the 'try': a TypeError raised inside a
+    #  generator of the program is its own, and not a wrong argument.
+    items = [*given]
+    for index, item in enumerate(items):
+      if not isinstance(item, QRhiShaderResourceBinding):
+        name = 'bindings[%d]' % index
+        raise TypeException(name, item, QRhiShaderResourceBinding)
+    addresses = [CuteMixin._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_cute_rhi_serialize_layout_description',
+        ctypes.addressof(array), len(items),
+    )
+    return QList['quint32']._cuteOwning(address)

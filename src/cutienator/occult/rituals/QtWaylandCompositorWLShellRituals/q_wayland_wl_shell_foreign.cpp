@@ -17,7 +17,7 @@
 //  moc's.
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #if QT_CONFIG(wayland_compositor_quick)
-#include <QtWaylandCompositorWLShell/6.12.0/QtWaylandCompositorWLShell/private/qwaylandcompositorwlshell_p.h>
+#include <QtWaylandCompositorWLShell/private/qwaylandcompositorwlshell_p.h>
 
 //  QWaylandWlShellForeign::~QWaylandWlShellForeign()
 extern "C" Q_DECL_EXPORT

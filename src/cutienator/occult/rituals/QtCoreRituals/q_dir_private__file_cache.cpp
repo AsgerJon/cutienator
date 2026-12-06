@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/6.12.0/QtCore/private/qdir_p.h, Qt 6.12.0. Changes made here are
 //  lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtCore/6.12.0/QtCore/private/qdir_p.h>
+#include <QtCore/private/qdir_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
@@ -13,8 +13,8 @@
 
 #include <QtCore/qstring.h>
 #include <QtCore/qfileinfo.h>
-#include <QtCore/6.12.0/QtCore/private/qfilesystementry_p.h>
-#include <QtCore/6.12.0/QtCore/private/qfilesystemmetadata_p.h>
+#include <QtCore/private/qfilesystementry_p.h>
+#include <QtCore/private/qfilesystemmetadata_p.h>
 #include <QtCore/qlist.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/private/qfilesystementry_p.h>

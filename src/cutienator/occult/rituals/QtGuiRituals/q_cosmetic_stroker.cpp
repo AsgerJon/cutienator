@@ -7,10 +7,10 @@
 //  (rituals ritual_ZN16QCosmeticStroker18calculateLastPointEdddd and
 //  ritual_ZN16QCosmeticStroker8drawPathERK11QVectorPath). The wrapper is
 //  gone, and FDot16 has Qt's own 32-bit branch again.
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qcosmeticstroker_p.h>
+#include <QtGui/private/qcosmeticstroker_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qpoint.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER

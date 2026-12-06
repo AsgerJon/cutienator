@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtLabsSharedIm
 //  age/6.12.0/QtLabsSharedImage/private/qsharedimageprovider_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLabsSharedImage/6.12.0/QtLabsSharedImage/private/qtlabssharedimageglobal_p.h>
+#include <QtLabsSharedImage/private/qtlabssharedimageglobal_p.h>
 #include <QtLabsSharedImage/QtLabsSharedImage>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLabsSharedImage/6.12.0/QtLabsSharedImage/private/qsharedimageprovider_p.h>
+#include <QtLabsSharedImage/private/qsharedimageprovider_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qimage.h>

@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/qabstractaspect.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  added by hand, instances of templates of the class: 6. Kept as it is when
-//  the generator runs again.
+//  the generator runs again. Edited by hand on 2026-12-06:
+//  ritual_cute_share_backend_node_mapper and
+//  ritual_cute_drop_backend_node_mapper, for
+//  QAbstractAspect.registerBackendType.
 #include <Qt3DCore/qabstractaspect.h>
 #include <QtCore/qstring.h>
 #include <Qt3DCore/qnodeid.h>
@@ -716,4 +719,36 @@ QVariant *ritual_own_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStr
   return new QVariant(
       self->Qt3DCore::QAbstractAspect::executeCommand(
           *args));
+}
+
+//  Written by hand on 2026-12-06, for QAbstractAspect.registerBackendType:
+//  a QBackendNodeMapperPtr, the QSharedPointer<QBackendNodeMapper> Qt's
+//  registerBackendType takes, made of a mapper Python made, of a class of
+//  the program. Its deleter removes nothing: it tells Python, by the
+//  function of C 'letGo', that the last copy of this pointer is gone, so
+//  Python lets go of the cute mapper it held for as long as Qt might call
+//  it. The C++ mapper is not removed, as Python never removes a C++
+//  QBackendNodeMapper: so two pointers made of one mapper, for two
+//  aspects, never remove it twice. No mapper gives a pointer to none.
+typedef void (*CuteBackendNodeMapperLetGo)(Qt3DCore::QBackendNodeMapper *);
+
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBackendNodeMapperPtr *ritual_cute_share_backend_node_mapper(
+    Qt3DCore::QBackendNodeMapper *mapper,
+    void *letGo) {
+  if (mapper == nullptr)
+    return new Qt3DCore::QBackendNodeMapperPtr();
+  const CuteBackendNodeMapperLetGo call =
+      reinterpret_cast<CuteBackendNodeMapperLetGo>(letGo);
+  return new Qt3DCore::QBackendNodeMapperPtr(
+      mapper, [call](Qt3DCore::QBackendNodeMapper *gone) { call(gone); });
+}
+
+//  Written by hand on 2026-12-06: removes the copy of a
+//  QBackendNodeMapperPtr that ritual_cute_share_backend_node_mapper gave
+//  Python, once Qt's registerBackendType has taken its own copy.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_drop_backend_node_mapper(
+    Qt3DCore::QBackendNodeMapperPtr *held) {
+  delete held;
 }

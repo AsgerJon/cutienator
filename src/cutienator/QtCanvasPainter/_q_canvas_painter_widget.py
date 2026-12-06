@@ -5,7 +5,8 @@ QCanvasPainterWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCanvasPainter/qcanvaspainterwidget.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'grabCanvas', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Optional
 
   from ..QtCore import QEvent, QMetaObject, QObject
   from ..QtGui import QColor, QRhiCommandBuffer
@@ -49,12 +50,12 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterWidget that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr', 'fillColor',
+  Python can call so far, 19 names in all: 'metaObject', 'tr', 'fillColor',
   'setFillColor', 'hasSharedPainter', 'setSharedPainter',
   'initializeResources', 'prePaint', 'paint', 'graphicsResourcesInvalidated',
   'initialize', 'render', 'releaseResources', 'event', 'beginCanvasPainting',
-  'endCanvasPainting', 'd_func', 'grabCanvasImpl'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'endCanvasPainting', 'd_func', 'grabCanvasImpl', 'grabCanvas'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +73,8 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 26 functions Qt declares: 2 not a gap; 1 a template.
+  2 of the 26 functions Qt declares: 2 not a gap. Its 1 template,
+  'grabCanvas', has a ritual written by hand.
 
   What to expect
   --------------
@@ -88,9 +90,15 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QCanvasPainterWidget. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QCanvasPainterWidget that has no cute function yet,
-    'grabCanvas', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template taking a functor, 'grabCanvas', is written by hand, on a
+    ritual written by hand: any function of Python is taken, as
+    'grabCanvas(canvas, context, function)', and Qt calls it with the
+    picture, a QImage that is Python's own. Python holds the function as
+    long as Qt holds its functor, and what it raises is raised where Python
+    was. What cannot be called with the picture or with nothing is refused
+    and never reaches C++; and a widget Qt has not rendered yet has no
+    painter to grab by, which C++ ends the program for and Python refuses
+    with 'RuntimeError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,13 +631,94 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
         self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
     )
 
-  @staticmethod
-  def grabCanvas(*__, **_) -> Never:
+  @overload(QCanvasOffscreenCanvas, QObject, object)
+  @overload(QCanvasOffscreenCanvas, NoneType, object)
+  def grabCanvas(
+      self,
+      canvas: QCanvasOffscreenCanvas,
+      context: Optional[QObject],
+      callback: Callable,
+  ) -> None:
     """
-    Qt's 'QCanvasPainterWidget::grabCanvas': a template: a pattern and no
-    single function.
+    Asks for the picture of an offscreen canvas and hands it to a
+    function, as Qt's template 'void
+    QCanvasPainterWidget::grabCanvas<Functor>(const QCanvasOffscreenCanvas
+    &canvas, const QObject *context, Functor &&callback)':
+    'widget.grabCanvas(canvas, context, lambda image:
+    image.save("result.png"))'. Written by hand, on a ritual written by
+    hand, which calls Qt's template with a functor of C++ around the
+    function.
+
+    Qt calls the function in this thread once the texture is read back,
+    before this returns or later, with the picture, a QImage: a copy
+    with pixels of its own, which is Python's and may be kept, where the
+    image of C++ is good for the call alone. A function taking nothing
+    is called with nothing, as Qt calls a functor of C++ that takes
+    nothing. What the function raises is raised where Python was, by
+    'Rituals.keepException'.
+
+    Python holds the function as long as Qt holds its functor: until it
+    is called, or until Qt lets go of it uncalled, which it does for a
+    null canvas and where the context is removed first.
+
+    Qt's own reads the painter of the widget without asking whether it
+    is there, and the widget has none before Qt has rendered it and
+    after Qt has taken its graphics resources: C++ ends the program
+    there. Python refuses instead. Nothing of Qt says whether the
+    painter is there, so the ritual asks for the buffer the widget
+    renders into ('QRhiWidget::colorTexture()', or 'msaaColorBuffer()'
+    with several samples for each pixel), which Qt makes just before it
+    gives the widget its painter and takes away with it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainterwidget.html#grabCanvas
+
+    Parameters
+    ----------
+
+    canvas : QCanvasOffscreenCanvas
+      Passed on as a value: Qt reads the C++ QCanvasOffscreenCanvas, which
+      stays Python's own.
+
+    context : Optional[QObject]
+      Passed on as the address of its C++ object. Where Qt removes it
+      before the picture is there, the function is not called. None is
+      passed on as no object.
+
+    callback : Callable
+      Any function of Python taking the picture, or nothing.
+
+    Raises
+    ------
+
+    TypeException
+      'callback' cannot be called.
+
+    TypeError
+      'callback' cannot be called with one argument or with none, which
+      the C++ compiler refuses. Neither reaches C++.
+
+    RuntimeError
+      The widget has no painter: Qt has not rendered it yet, or has
+      taken its graphics resources. Qt's 'grabCanvas' is not called.
     """
-    raise NotImplementedError(
-        "'QCanvasPainterWidget.grabCanvas' has no cute function yet. Qt's "
-        "'QCanvasPainterWidget::grabCanvas': a template: a pattern and no "
-        "single function.")
+    from . import QCanvasRhiPaintDriver
+    given = (self._valueOf(canvas), self._addressOf(context, 'QObject'))
+    held = QCanvasRhiPaintDriver._holdGrab('QCanvasPainterWidget', callback)
+    try:
+      taken = self.uglySide.call(
+          'ritual_cute_canvas_painter_widget_grab_canvas', *given, *held)
+    except BaseException as error:
+      #  Raised before C++, where the target file here has no such
+      #  ritual or Qt has removed the object: Qt never took the
+      #  function, and will not say when to let go of it.
+      if isinstance(error, NotImplementedError) or (
+          self.uglySide.isGone()):
+        QCanvasRhiPaintDriver._dropGrabbed(held[2])
+      raise
+    if not taken:
+      infoSpec = """Qt's 'QCanvasPainterWidget::grabCanvas' reads the
+      painter of the widget, and this widget has none: Qt has not rendered
+      it yet, or has taken its graphics resources. The painter is there
+      from 'initializeResources' on, as in 'paint'."""
+      raise RuntimeError(' '.join(infoSpec.split()))

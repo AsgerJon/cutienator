@@ -3,18 +3,18 @@
 //  2026-11-25: added by hand: 'ritual_ZN17QPdfEnginePrivate7xprintfEPKcz'.
 //  Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #if !defined(QT_NO_PDF)
-#include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
+#include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qpdf_p.h>
+#include <QtGui/private/qpdf_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qimage.h>
 #include <QtGui/qtransform.h>
 #include <QtCore/qpoint.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtGui/6.12.0/QtGui/private/qtextengine_p.h>
+#include <QtGui/private/qtextengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qbrush.h>
 #include <QtGui/qcolor.h>
@@ -1074,8 +1074,8 @@ void ritual_set_17QPdfEnginePrivate19xmpDocumentMetadata(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
-#include <QtGui/6.12.0/QtGui/private/qfontsubset_p.h>
+#include <QtGui/private/qfontengine_p.h>
+#include <QtGui/private/qfontsubset_p.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>

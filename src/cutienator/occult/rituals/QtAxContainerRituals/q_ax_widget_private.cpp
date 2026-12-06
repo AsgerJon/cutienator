@@ -8,9 +8,9 @@
 //  'container' holds a 'QAxClientSite', a class its header only names.
 //  Nothing it declares is left out.
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #if defined(Q_OS_WIN)
-#include <QtAxContainer/6.12.0/QtAxContainer/private/qaxwidget_p.h>
+#include <QtAxContainer/private/qaxwidget_p.h>
 #include <QtCore/qstring.h>
 
 //  QAxWidget *QAxWidgetPrivate::q_func()

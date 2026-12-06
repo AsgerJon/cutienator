@@ -4,7 +4,9 @@ QMetaMethod binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromSignal', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +23,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from . import QByteArray, QByteArrayView, QGenericArgument
   from . import QGenericReturnArgument, QMetaObject, QMetaType, QObject
@@ -87,9 +89,13 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMetaMethod back gives a copy the ritual made for
     Python, in a new cute QMetaMethod.
-  - Each name of Qt's QMetaMethod that has no cute function yet,
-    'fromSignal', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's template taking its type from an argument, 'fromSignal', is
+    written by hand, in Python and on no ritual: the signal of C++, as
+    '&QTimer::timeout', is the signal of the cute class, so
+    'QMetaMethod.fromSignal(QTimer.timeout)'; it is found by its name in
+    the meta-object of its class. Of a signal with several forms it gives
+    the first one Qt declares. What is no signal is refused with
+    'TypeException'.
   """
 
   #  The enums Qt writes inside QMetaMethod, each a class in here as in C++,
@@ -1786,12 +1792,78 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     return types.value
 
   @staticmethod
-  def fromSignal(*__, **_) -> Never:
+  def fromSignal(signal: Any) -> QMetaMethod:
     """
-    Qt's 'QMetaMethod::fromSignal': a template: a pattern and no single
-    function.
+    Gives the QMetaMethod of a signal, as Qt's template 'QMetaMethod
+    QMetaMethod::fromSignal<PointerToMemberFunction>(
+    PointerToMemberFunction signal)' does: C++'s '&QTimer::timeout' is
+    the signal of the cute class, so 'fromSignal(QTimer.timeout)'.
+    Written by hand, in Python: C++ finds the signal by the address of
+    its function, which Python has none of. Python finds it by its name,
+    among the signals of the meta-object of the class that declares it
+    ('QMetaObject.staticMetaObject'), then of the classes that one is
+    built on, the way Qt's 'fromSignalImpl' goes through them.
+
+    The signal read through its class, through a class built on it, or
+    through an object, as 'timer.timeout', is the signal of the class
+    that declares it each time, as in C++. A signal a class of a program
+    declares, as 'Counter.changed', is found the same way, in the
+    meta-object made for that class.
+
+    Of a signal with several forms, as 'QCompleter.activated', this gives
+    the first form Qt declares, the one 'connect' of the signal connects:
+    C++ names a form by the types of its function, and a cute signal
+    names none yet. A form Qt makes of a default argument, as 'clicked()'
+    of 'clicked(bool)', is never given, in C++ neither.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#fromSignal
+
+    Parameters
+    ----------
+
+    signal : Signal
+      The signal, of 'cutienator.cute'.
+
+    Returns
+    -------
+
+    QMetaMethod
+      A new cute QMetaMethod. Python owns it. One that is not valid
+      ('isValid') where the meta-object has no signal of that name, as Qt
+      gives.
+
+    Raises
+    ------
+
+    TypeException
+      'signal' is no signal.
+
+    TypeError
+      The signal is in no class, or in one Qt has no meta-object of. C++
+      refuses it when compiling: "No Q_OBJECT in the class with the
+      signal".
     """
-    raise NotImplementedError(
-        "'QMetaMethod.fromSignal' has no cute function yet. Qt's "
-        "'QMetaMethod::fromSignal': a template: a pattern and no single "
-        "function.")
+    from ..cute import Signal
+    from . import QMetaObject
+    if not isinstance(signal, Signal):
+      raise TypeException('signal', signal, Signal)
+    owner = signal.getFieldOwner()
+    if owner is None:
+      infoSpec = """No Q_OBJECT in the class with the signal: %r is in
+      no class. Qt's 'QMetaMethod::fromSignal' takes a signal of a
+      QObject class, as 'QTimer.timeout'."""
+      raise TypeError(' '.join((infoSpec % (signal,)).split()))
+    wanted = signal.getFieldName().encode()
+    kind = QMetaMethod.MethodType.Signal
+    cloned = QMetaMethod.Attributes.Cloned.value
+    meta = QMetaObject.staticMetaObject(owner)
+    while meta is not None:
+      #  The methods this class adds, in the order Qt declares them.
+      for index in range(meta.methodOffset(), meta.methodCount()):
+        method = meta.method(index)
+        if method.methodType() != kind or method.attributes() & cloned:
+          continue
+        if bytes(method.name()) == wanted:
+          return method
+      meta = meta.superClass()
+    return QMetaMethod()

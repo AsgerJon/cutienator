@@ -5,10 +5,10 @@
 //  by dev_tooling.RitualGenerator, with its probe compiled as the summon
 //  compiles the file, which its probe of every part at once refused. Kept as
 //  it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4mmdefs_p.h>
+#include <QtQml/private/qv4mmdefs_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  HeapItem *QV4::Chunk::realBase()

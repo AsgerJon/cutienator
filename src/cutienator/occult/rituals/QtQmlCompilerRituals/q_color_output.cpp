@@ -2,10 +2,10 @@
 //  QtQmlCompiler/6.12.0/QtQmlCompiler/private/qcoloroutput_p.h, Qt 6.12.0.
 //  Edited by hand on 2026-11-25: added by hand, instances of templates of
 //  the class: 1. Kept as it is when the generator runs again.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtQmlCompiler/QtQmlCompiler>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qcoloroutput_p.h>
+#include <QtQmlCompiler/private/qcoloroutput_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>

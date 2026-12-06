@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtWebEngineWid
 //  gets/6.12.0/QtWebEngineWidgets/private/qwebenginenotificationpresenter_p.
 //  h, Qt 6.12.0. Changes made here are lost.
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtWebEngineWidgets/QtWebEngineWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWebEngineWidgets/6.12.0/QtWebEngineWidgets/private/qwebenginenotificationpresenter_p.h>
+#include <QtWebEngineWidgets/private/qwebenginenotificationpresenter_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>

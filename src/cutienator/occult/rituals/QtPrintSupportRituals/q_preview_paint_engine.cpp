@@ -2,13 +2,13 @@
 //  QtPrintSupport/6.12.0/QtPrintSupport/private/qpaintengine_preview_p.h, Qt
 //  6.12.0. Changes made here are lost.
 #include <QtPrintSupport/qtprintsupportglobal.h>
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #if QT_CONFIG(printpreviewwidget)
 #if QT_CONFIG(printpreviewwidget)
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qtprintsupportglobal_p.h>
+#include <QtPrintSupport/private/qtprintsupportglobal_p.h>
 #include <QtPrintSupport/QtPrintSupport>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPrintSupport/6.12.0/QtPrintSupport/private/qpaintengine_preview_p.h>
+#include <QtPrintSupport/private/qpaintengine_preview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpaintengine.h>
 #include <QtGui/qpainterpath.h>

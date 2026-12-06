@@ -2,13 +2,13 @@
 //  QtSql/6.12.0/QtSql/private/qsqltablemodel_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtSql/qtsqlglobal.h>
-#include <QtSql/6.12.0/QtSql/private/qtsqlglobal_p.h>
+#include <QtSql/private/qtsqlglobal_p.h>
 #if QT_CONFIG(sqlmodel)
 #if QT_CONFIG(sqlmodel)
-#include <QtSql/6.12.0/QtSql/private/qtsqlglobal_p.h>
+#include <QtSql/private/qtsqlglobal_p.h>
 #include <QtSql/QtSql>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSql/6.12.0/QtSql/private/qsqltablemodel_p.h>
+#include <QtSql/private/qsqltablemodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtSql/qsqlrecord.h>
 #include <QtCore/qvariant.h>

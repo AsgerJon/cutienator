@@ -2,12 +2,12 @@
 //  QtQuick/6.12.0/QtQuick/private/qquickloader_p_p.h, Qt 6.12.0. Changes
 //  made here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickloader_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickloader_p_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qquickitemchangelistener_p.h>
+#include <QtQuick/private/qquickloader_p.h>
+#include <QtQuick/private/qquickloader_p_p.h>
+#include <QtQuick/private/qquickitemchangelistener_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #include <cstring>
@@ -995,7 +995,7 @@ qreal ritual_own_ZNK19QQuickLoaderPrivate17getImplicitHeightEv(
 
 #include <QtCore/qurl.h>
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtQml/private/qv4persistent_p.h>
 
 //  reads the data member QUrl QQuickLoaderPrivate::source
 extern "C" Q_DECL_EXPORT

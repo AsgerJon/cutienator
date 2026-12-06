@@ -4,9 +4,13 @@ QRunnable binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qrunnable.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qrunnable.h, Qt 6.12.0. Changes made here are lost, save 'create',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -36,7 +40,7 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRunnable that has a ritual and that Python can call
-  so far, 4 names in all: 'run', 'autoDelete', 'setAutoDelete',
+  so far, 5 names in all: 'run', 'create', 'autoDelete', 'setAutoDelete',
   'warnNullCallable'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QRunnable that Python can read are attributes, 1
   in all: 'm_autoDelete'; see the section 'NAMESPACE'.
@@ -50,7 +54,8 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 10 functions Qt declares: 3 forbidden; 1 a template.
+  3 of the 10 functions Qt declares: 3 forbidden. Its 1 template, 'create',
+  has a ritual written by hand.
 
   What to expect
   --------------
@@ -62,9 +67,11 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRunnable.
-  - Each name of Qt's QRunnable that has no cute function yet, 'create',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's template taking a functor, 'create', is written by hand, on a
+    ritual written by hand: any callable of Python that can be called with
+    nothing is taken, as 'QRunnable.create(function)'. Python holds the
+    function as long as Qt keeps the runnable, and what it raises in the
+    thread running it is raised where Python next comes back from Qt.
   """
 
   #  The classes Qt writes inside QRunnable, each a class in here as in C++.
@@ -655,13 +662,99 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
     """
 
   @staticmethod
-  def create(*__, **_) -> Never:
+  @overload(Callable)
+  def create(functionToRun: Callable) -> QRunnable:
     """
-    Qt's 'QRunnable::create': a template: a pattern and no single function.
+    Gives a new QRunnable whose 'run' calls a function, as Qt's template
+    'QRunnable *QRunnable::create(Callable &&functionToRun)' does:
+    'QThreadPool.globalInstance().start(QRunnable.create(function))'.
+    Written by hand: a ritual written by hand runs Qt's template with a
+    functor of C++ that calls the function of Python.
+
+    Qt keeps the functor inside the runnable, and Python holds the
+    function exactly as long: it is let go when Qt removes the runnable,
+    as a QThreadPool does after running it ('autoDelete' is True, as Qt
+    makes it). The function is called in the thread that runs the
+    runnable. What it raises is kept by 'Rituals.keepException' and
+    raised where Python next comes back from Qt, as from 'waitForDone'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrunnable.html#create
+
+    Parameters
+    ----------
+
+    functionToRun : Callable
+      The function, called with nothing. None is refused, as C++ refuses
+      'nullptr'.
+
+    Returns
+    -------
+
+    QRunnable
+      The cute object standing for the runnable Qt made. Qt's own class of
+      it, 'QRunnable::QGenericRunnable', runs the function; 'run' of the
+      cute object stays the abstract method of QRunnable.
+
+    Raises
+    ------
+
+    TypeError
+      The function cannot be called with nothing, which the C++ compiler
+      refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QRunnable.create' has no cute function yet. Qt's "
-        "'QRunnable::create': a template: a pattern and no single function.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import inspect
+    import itertools
+    try:
+      signature = inspect.signature(functionToRun)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind()
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QRunnable::create' takes a function it can
+        call with nothing, and %r cannot be called so: %s."""
+        info = infoSpec % (functionToRun, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__runnable_functions__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  the function of each runnable by its key, the two functions of C
+      #  every runnable calls, and the next key.
+      waiting = dict()
+
+      def call(key: int) -> None:
+        """Runs the function of a runnable, for Qt."""
+        try:
+          waiting[key]()
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of the function of a runnable Qt removes."""
+        waiting.pop(key, None)
+
+      shape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (waiting, shape(call), shape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__runnable_functions__', state)
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = functionToRun
+    try:
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_cute_runnable_create',
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(key, None)
+      raise
+    return QRunnable._cuteAnew(address)
 
 
 #  Qt's 'QList<QRunnable *>': the list of QRunnable, which 'QList[QRunnable]'

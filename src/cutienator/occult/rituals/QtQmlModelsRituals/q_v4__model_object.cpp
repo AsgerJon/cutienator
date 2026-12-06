@@ -6,13 +6,13 @@
 //  as the summon compiles the file, which its probe of every part at once
 //  refused. Kept as it is when the generator runs again.
 #include <QtQmlModels/qtqmlmodelsglobal.h>
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #if QT_CONFIG(qml_list_model)
 #if QT_CONFIG(qml_list_model)
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qtqmlmodelsglobal_p.h>
+#include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
 #include <QtQmlModels/QtQmlModels>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmllistmodel_p_p.h>
+#include <QtQmlModels/private/qqmllistmodel_p_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQmlModels/private/qqmllistmodel_p_p.h>
@@ -289,7 +289,7 @@ QV4::OwnPropertyKeyIterator *ritual_ZN3QV411ModelObject22virtualOwnPropertyKeysE
 #if QT_CONFIG(qml_list_model)
 #if QT_CONFIG(qml_list_model)
 #include <QtQml/QtQml>
-#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
+#include <QtQml/private/qv4propertykey_p.h>
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.

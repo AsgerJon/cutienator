@@ -21,7 +21,7 @@
 //  'qt_metacall'.
 #include <QtCore/qglobal.h>
 #if defined(Q_OS_WIN)
-#include <QtAxServer/6.12.0/QtAxServer/private/qaxserverbase_p.h>
+#include <QtAxServer/private/qaxserverbase_p.h>
 #include <QtCore/qcoreevent.h>
 #include <QtCore/qmetaobject.h>
 #include <QtWidgets/qmenu.h>

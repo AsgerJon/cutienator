@@ -18,11 +18,11 @@
 //  own: that file holds the one definition there (Windows' linker
 //  refused the two).
 #include <QtCore/qglobal.h>
-#include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquick-config_p.h>
+#include <QtCore/private/qglobal_p.h>
+#include <QtQuick/private/qtquick-config_p.h>
 #if (defined(Q_OS_MACOS) || defined(Q_OS_WIN)) \
     && QT_CONFIG(quick_treeview)
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitemtreeindicator_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitemtreeindicator_p.h>
 #include <QtGui/qfont.h>
 #include <QtGui/qpainter.h>
 #include <QtCore/qmetaobject.h>
@@ -62,11 +62,11 @@ StyleItemGeometry *ritual_ZN28QQuickStyleItemTreeIndicator17calculateGeometryEv(
 //  of the classes its probe refused): the rituals the cute class
 //  calls that this file did not have yet.
 
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #if (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #if QT_CONFIG(quick_treeview)
 #include <QtQuickNativeStyle/QtQuickNativeStyle>
-#include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qquickstyleitem_p.h>
+#include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuickNativeStyle/private/qquickstyleitem_p.h>
 #include <QtQuickNativeStyle/private/qqc2qstylehelper_p.h>

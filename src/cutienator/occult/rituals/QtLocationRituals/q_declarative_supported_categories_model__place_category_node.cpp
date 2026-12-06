@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtLocation/6.1
 //  2.0/QtLocation/private/qdeclarativesupportedcategoriesmodel_p.h, Qt
 //  6.12.0. Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativesupportedcategoriesmodel_p.h>
+#include <QtLocation/private/qdeclarativesupportedcategoriesmodel_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -66,7 +66,7 @@ void ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCategoryNodeD1Ev(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qdeclarativecategory_p.h>
+#include <QtLocation/private/qdeclarativecategory_p.h>
 
 //  reads the data member QSharedPointer<QDeclarativeCategory>
 //      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::declCategory

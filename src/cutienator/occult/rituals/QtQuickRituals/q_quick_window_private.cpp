@@ -2,11 +2,11 @@
 //  QtQuick/6.12.0/QtQuick/private/qquickwindow_p.h, Qt 6.12.0. Changes made
 //  here are lost.
 #include <QtGui/qtguiglobal.h>
-#include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickwindow.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick/6.12.0/QtQuick/private/qquickwindow_p.h>
+#include <QtQuick/private/qquickwindow_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qpalette.h>
 #include <QtCore/qpoint.h>
@@ -1441,7 +1441,7 @@ void ritual_set_19QQuickWindowPrivate15parentlessItems(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQuick/6.12.0/QtQuick/private/qquickpalette_p.h>
+#include <QtQuick/private/qquickpalette_p.h>
 
 //  reads the data member QPointer<QQuickPalette>
 //      QQuickWindowPrivate::windowPaletteRef

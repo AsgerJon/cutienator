@@ -9,19 +9,19 @@
 //  category 'lcQuick3DXr' is written out, as it is in qquick3dxrmanager.cpp.
 //  An object of ARKit a function takes, as 'ar_data_providers_t', crosses
 //  as its address, and the ritual is named as if it took 'void *'.
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #if defined(Q_OS_VISIONOS)
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrinputmanager_p.h>
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrinputmanager_visionos_p.h>
+#include <QtQuick3DXr/private/qquick3dxrinputmanager_p.h>
+#include <QtQuick3DXr/private/qquick3dxrinputmanager_visionos_p.h>
 #include <QtQuick3DUtils/private/qssgassert_p.h>
 #include <QtCore/qloggingcategory.h>
 #include <QtCore/qvarlengtharray.h>
 #include <QtCore/qjsonobject.h>
 #include <QtCore/qjsonarray.h>
-#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dviewport_p.h>
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrcontroller_p.h>
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrhandinput_p.h>
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxractionmapper_p.h>
+#include <QtQuick3D/private/qquick3dviewport_p.h>
+#include <QtQuick3DXr/private/qquick3dxrcontroller_p.h>
+#include <QtQuick3DXr/private/qquick3dxrhandinput_p.h>
+#include <QtQuick3DXr/private/qquick3dxractionmapper_p.h>
 #include <QtQuick3DUtils/private/qssgutils_p.h>
 
 //  Qt's own code, from here to the line of dashes: taken from

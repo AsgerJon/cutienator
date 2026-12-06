@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPositioning/6.12.0/QtPositioning/private/qgeopolygon_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtPositioning/6.12.0/QtPositioning/private/qpositioningglobal_p.h>
+#include <QtPositioning/private/qpositioningglobal_p.h>
 #include <QtPositioning/QtPositioning>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtPositioning/6.12.0/QtPositioning/private/qgeopolygon_p.h>
+#include <QtPositioning/private/qgeopolygon_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtPositioning/qgeocoordinate.h>
 #include <QtPositioning/qgeorectangle.h>
@@ -547,7 +547,7 @@ void ritual_own_ZN18QGeoPolygonPrivate9markDirtyEv(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtPositioning/6.12.0/QtPositioning/private/qclipperutils_p.h>
+#include <QtPositioning/private/qclipperutils_p.h>
 
 //  reads the data member QClipperUtils QGeoPolygonPrivate::m_clipperWrapper
 extern "C" Q_DECL_EXPORT

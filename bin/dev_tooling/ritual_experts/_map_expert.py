@@ -397,7 +397,8 @@ class MapExpert(TypeExpert):
     has a key, the one giving the value at a key, and the one removing the
     map. Putting a value at a key is Qt's 'insert', which in a QMap and
     a QHash puts the value in the place of the one there, and in a
-    QMultiMap and a QMultiHash puts it beside it.
+    QMultiMap and a QMultiHash puts it beside it. Last, of kind 'meta
+    type', the ones giving its QMetaType and its QMetaAssociation.
     """
     from . import RitualFileExpert
     fileExpert = self.getGenerator().getExpert(RitualFileExpert)
@@ -450,4 +451,33 @@ class MapExpert(TypeExpert):
         )
         plan['text'] = fileExpert.writeRitual(plan, ['  %s' % line])
         plans.append(plan)
+      #  The QMetaType of the specialization, as 'QMetaType::fromType'
+      #  gives it; see 'MetaTypeExpert'.
+      plan = dict(
+          ritualName='ritual_map_meta_type_%s' % mapped['tag'],
+          function='the QMetaType of %s, as QMetaType::fromType gives it'
+                   % mapType,
+          kind='meta type', gives='QMetaType *', takes=(),
+          sigil=('address',), needs=(), unknownTypes=(), unsureNumbers=(),
+          words=(), variadic=False, name='', arguments=(), giving=None,
+          inPlace=False, mapped=mapped,
+      )
+      plan['text'] = fileExpert.writeRitual(plan, [
+          '  return new QMetaType(QMetaType::fromType<%s>());' % mapType])
+      plans.append(plan)
+      #  What Qt's meta-type system knows of it as an association, as
+      #  'QMetaAssociation::fromContainer' gives it.
+      plan = dict(
+          ritualName='ritual_map_meta_association_%s' % mapped['tag'],
+          function='the QMetaAssociation of %s, as '
+                   'QMetaAssociation::fromContainer gives it' % mapType,
+          kind='meta type', gives='QMetaAssociation *', takes=(),
+          sigil=('address',), needs=(), unknownTypes=(), unsureNumbers=(),
+          words=(), variadic=False, name='', arguments=(), giving=None,
+          inPlace=False, mapped=mapped,
+      )
+      plan['text'] = fileExpert.writeRitual(plan, [
+          '  return new QMetaAssociation('
+          'QMetaAssociation::fromContainer<%s>());' % mapType])
+      plans.append(plan)
     return plans

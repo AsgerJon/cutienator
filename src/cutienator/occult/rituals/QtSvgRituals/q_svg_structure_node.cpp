@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSvg/6.12.0/QtSvg/private/qsvgstructure_p.h, Qt 6.12.0. Changes made
 //  here are lost.
-#include <QtSvg/6.12.0/QtSvg/private/qtsvgglobal_p.h>
+#include <QtSvg/private/qtsvgglobal_p.h>
 #include <QtSvg/QtSvg>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvgstructure_p.h>
+#include <QtSvg/private/qsvgstructure_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qrect.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtSvg/6.12.0/QtSvg/private/qsvgstyle_p.h>
+#include <QtSvg/private/qsvgstyle_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
 
@@ -299,7 +299,7 @@ QRectF *ritual_own_ZNK17QSvgStructureNode23decoratedInternalBoundsEP8QPainterR15
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtSvg/6.12.0/QtSvg/private/qsvgnode_p.h>
+#include <QtSvg/private/qsvgnode_p.h>
 #include <QtCore/qstring.h>
 
 //  void QSvgStructureNode::addChild(QSvgDocument *doc,

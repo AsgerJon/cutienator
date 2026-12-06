@@ -1,10 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/6.12.0/Qt3DAnimation/private/animationclip_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/qt3danimation_global_p.h>
+#include <Qt3DAnimation/private/qt3danimation_global_p.h>
 #include <Qt3DAnimation/Qt3DAnimation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/animationclip_p.h>
+#include <Qt3DAnimation/private/animationclip_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qurl.h>
 #include <Qt3DCore/qnodeid.h>
@@ -1736,7 +1736,7 @@ void ritual_own_ZN13Qt3DAnimation9Animation13AnimationClip16syncFromFrontEndEPKN
 //  in the place of an address and a count.
 
 #include <Qt3DAnimation/qanimationclipdata.h>
-#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/fcurve_p.h>
+#include <Qt3DAnimation/private/fcurve_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QUrl

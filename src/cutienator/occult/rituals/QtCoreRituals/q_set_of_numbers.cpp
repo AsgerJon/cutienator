@@ -8,6 +8,7 @@
 #include <QtCore/qglobal.h>
 #include <QtCore/qset.h>
 #include <iterator>
+#include <QtCore/qmetatype.h>
 
 //  QSet<int>::QSet()
 extern "C" Q_DECL_EXPORT
@@ -379,4 +380,154 @@ bool ritual_qset_at_bool(const QSet<bool> *self, long long index) {
 extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_bool(QSet<bool> *self) {
   delete self;
+}
+
+//  The QMetaType of each kind above, as QMetaType::fromType gives it, and
+//  its QMetaSequence or QMetaAssociation, as fromContainer gives it
+//  (added by hand on 2026-12-06, as MetaTypeExpert writes it for the
+//  kinds of a class): Qt knows such a type by its name only once
+//  something has registered it.
+
+//  the QMetaType of QSet<int>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_int() {
+  return new QMetaType(QMetaType::fromType<QSet<int>>());
+}
+
+//  the QMetaType of QSet<qreal>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_qreal() {
+  return new QMetaType(QMetaType::fromType<QSet<qreal>>());
+}
+
+//  the QMetaType of QSet<float>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_float() {
+  return new QMetaType(QMetaType::fromType<QSet<float>>());
+}
+
+//  the QMetaType of QSet<quint32>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_quint32() {
+  return new QMetaType(QMetaType::fromType<QSet<quint32>>());
+}
+
+//  the QMetaType of QSet<qint64>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_qint64() {
+  return new QMetaType(QMetaType::fromType<QSet<qint64>>());
+}
+
+//  the QMetaType of QSet<quint64>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_quint64() {
+  return new QMetaType(QMetaType::fromType<QSet<quint64>>());
+}
+
+//  the QMetaType of QSet<qsizetype>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_qsizetype() {
+  return new QMetaType(QMetaType::fromType<QSet<qsizetype>>());
+}
+
+//  the QMetaType of QSet<qint16>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_qint16() {
+  return new QMetaType(QMetaType::fromType<QSet<qint16>>());
+}
+
+//  the QMetaType of QSet<quint16>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_quint16() {
+  return new QMetaType(QMetaType::fromType<QSet<quint16>>());
+}
+
+//  the QMetaType of QSet<quint8>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_quint8() {
+  return new QMetaType(QMetaType::fromType<QSet<quint8>>());
+}
+
+//  the QMetaType of QSet<qint8>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_qint8() {
+  return new QMetaType(QMetaType::fromType<QSet<qint8>>());
+}
+
+//  the QMetaType of QSet<bool>
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_bool() {
+  return new QMetaType(QMetaType::fromType<QSet<bool>>());
+}
+
+//  the QMetaSequence of QSet<int>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_int() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<int>>());
+}
+
+//  the QMetaSequence of QSet<qreal>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_qreal() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<qreal>>());
+}
+
+//  the QMetaSequence of QSet<float>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_float() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<float>>());
+}
+
+//  the QMetaSequence of QSet<quint32>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_quint32() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint32>>());
+}
+
+//  the QMetaSequence of QSet<qint64>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_qint64() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<qint64>>());
+}
+
+//  the QMetaSequence of QSet<quint64>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_quint64() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint64>>());
+}
+
+//  the QMetaSequence of QSet<qsizetype>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_qsizetype() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<qsizetype>>());
+}
+
+//  the QMetaSequence of QSet<qint16>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_qint16() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<qint16>>());
+}
+
+//  the QMetaSequence of QSet<quint16>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_quint16() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint16>>());
+}
+
+//  the QMetaSequence of QSet<quint8>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_quint8() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<quint8>>());
+}
+
+//  the QMetaSequence of QSet<qint8>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_qint8() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<qint8>>());
+}
+
+//  the QMetaSequence of QSet<bool>
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_bool() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<bool>>());
 }

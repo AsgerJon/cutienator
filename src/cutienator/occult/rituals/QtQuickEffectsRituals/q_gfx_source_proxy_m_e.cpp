@@ -11,10 +11,10 @@
 //  runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qtquickeffectsglobal_p.h>
+#include <QtQuickEffects/private/qtquickeffectsglobal_p.h>
 #include <QtQuickEffects/QtQuickEffects>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuickEffects/6.12.0/QtQuickEffects/private/qgfxsourceproxy_p.h>
+#include <QtQuickEffects/private/qgfxsourceproxy_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>

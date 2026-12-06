@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4identifiertable_p.h, Qt 6.12.0. Changes
 //  made here are lost.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4identifiertable_p.h>
+#include <QtQml/private/qv4identifiertable_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
+#include <QtQml/private/qv4propertykey_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  void QV4::IdentifierTable::addEntry(Heap::StringOrSymbol *str)
@@ -257,7 +257,7 @@ void ritual_set_3QV415IdentifierTable11entriesById(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtQml/6.12.0/QtQml/private/qv4identifierhashdata_p.h>
+#include <QtQml/private/qv4identifierhashdata_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member QSet<IdentifierHashData *>

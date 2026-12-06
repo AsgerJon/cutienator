@@ -4,7 +4,9 @@ QOffscreenSurface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qoffscreensurface.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qoffscreensurface.h, Qt 6.12.0. Changes made here are lost, save
+#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..QtCore import QObject
 from . import QSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QSize
   from . import QOffscreenSurfacePrivate, QPlatformOffscreenSurface
@@ -48,11 +50,11 @@ class QOffscreenSurface(QObject, QSurface):
   -----------
 
   Every function of Qt's QOffscreenSurface that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
   'surfaceType', 'create', 'destroy', 'isValid', 'setFormat', 'format',
   'requestedFormat', 'size', 'screen', 'setScreen', 'handle',
-  'resolveInterface', 'screenChanged', 'screenDestroyed', 'surfaceHandle'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'resolveInterface', 'screenChanged', 'screenDestroyed', 'surfaceHandle',
+  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +72,7 @@ class QOffscreenSurface(QObject, QSurface):
   What has no ritual
   ------------------
 
-  5 of the 28 functions Qt declares: 2 not a gap; 2 forbidden; 1 a template.
+  4 of the 28 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -86,9 +88,14 @@ class QOffscreenSurface(QObject, QSurface):
   - Qt tells when it has removed the C++ QOffscreenSurface. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOffscreenSurface that has no cute function yet,
-    'nativeInterface', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's templates choosing a type at the call, 'nativeInterface', are
+    written by hand: the type is an argument, as
+    'nativeInterface<QNativeInterface::QAndroidOffscreenSurface>()' is
+    'nativeInterface(QNativeInterface.QAndroidOffscreenSurface)'. Qt
+    declares that one native interface for a QOffscreenSurface, on Android
+    alone, and cutienator has no cute class of it: on Linux, macOS and
+    Windows every class is refused with 'TypeError', as the C++ compiler
+    refuses every class there, and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,13 +581,67 @@ class QOffscreenSurface(QObject, QSurface):
         self._addressOf(screen, 'QObject'),
     )
 
-  @staticmethod
-  def nativeInterface(*__, **_) -> Never:
+  def nativeInterface(self, cls: type) -> Optional[Any]:
     """
-    Qt's 'QOffscreenSurface::nativeInterface': a template: a pattern and no
-    single function.
+    Gives the native interface of one class that the surface has, or None
+    where it has none of that class, as Qt's template 'NativeInterface
+    *QOffscreenSurface::nativeInterface<NativeInterface>() const':
+    'nativeInterface<QNativeInterface::QAndroidOffscreenSurface>()' is
+    'nativeInterface(QNativeInterface.QAndroidOffscreenSurface)'. Written
+    by hand, on the ritual of the template for the one native interface Qt
+    declares for a QOffscreenSurface, written by hand on 2026-11-25.
+
+    Qt declares that one, 'QNativeInterface::QAndroidOffscreenSurface', on
+    Android alone. On Linux, macOS and Windows no class of C++ can be
+    written in the angle brackets, and cutienator has no cute class to
+    give here: every class is refused, as the C++ compiler refuses every
+    class there.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoffscreensurface.html#nativeInterface
+
+    Parameters
+    ----------
+
+    cls : type
+      The cute class of a native interface Qt declares for a
+      QOffscreenSurface.
+
+    Returns
+    -------
+
+    Optional[Any]
+      The cute object of 'cls' standing for the native interface, which
+      is Qt's own: Python never removes it. None where the surface has no
+      native interface of that class.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no cute class of a native interface Qt declares for a
+      QOffscreenSurface, which the C++ compiler refuses as well.
+
+    NotImplementedError
+      Qt declares that native interface on another system only, so the
+      target file of this machine has no ritual for it.
     """
-    raise NotImplementedError(
-        "'QOffscreenSurface.nativeInterface' has no cute function yet. Qt's "
-        "'QOffscreenSurface::nativeInterface': a template: a pattern and no "
-        "single function.")
+    #  The native interfaces Qt declares for a QOffscreenSurface, each by
+    #  the name C++ has for it, with the ritual of Qt's template for it.
+    rituals = {
+        'QNativeInterface::QAndroidOffscreenSurface': (
+            'ritual_ZNK17QOffscreenSurface15nativeInterfaceI'
+            'N16QNativeInterface24QAndroidOffscreenSurfaceE'
+            'NS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v'),
+    }
+    name = None
+    if isinstance(cls, type):
+      name = vars(cls).get('__qt_class__', None)
+    if name not in rituals:
+      infoSpec = """Qt's 'QOffscreenSurface::nativeInterface' takes the
+      cute class of a native interface Qt declares for a
+      QOffscreenSurface (%s), not %r."""
+      known = ', '.join("'%s'" % key for key in rituals)
+      raise TypeError(' '.join((infoSpec % (known, cls)).split()))
+    address = self.uglySide.call(rituals[name])
+    return cls._cuteAt(address)

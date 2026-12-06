@@ -16,9 +16,9 @@
 //  refused.
 #include <QtCore/qset.h>
 #include <iterator>
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljsast_p.h>
-#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qqmljsast_p.h>
+#include <QtQml/private/qqmljssourcelocation_p.h>
 #include <cstring>
 
 //  A QQmlJS::AST::Node that Python can take functions over in. Every

@@ -3,12 +3,12 @@
 //  6.12.0. Edited by hand on 2026-11-25: added by hand, instances of
 //  templates of the class: 2. Kept as it is when the generator runs again.
 #include <QtMultimedia/qtmultimediaglobal.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #if !(defined(__cpp_lib_ranges))
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qmultimedia_ranges_p.h>
+#include <QtMultimedia/private/qmultimedia_ranges_p.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qstring.h>
 #include <functional>

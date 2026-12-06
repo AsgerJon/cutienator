@@ -1,12 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeotiledmapscene_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
-#include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
+#include <QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtLocation/6.12.0/QtLocation/private/qgeotiledmapscene_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeotiledmapscene_p_p.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtLocation/private/qgeotiledmapscene_p.h>
+#include <QtLocation/private/qgeotiledmapscene_p_p.h>
+#include <QtLocation/private/qgeotilespec_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QSharedPointer>
 
@@ -104,10 +104,10 @@ bool ritual_ZNK24QGeoTiledMapScenePrivate17isTiltedOrRotatedEv(
 //  in the place of an address and a count.
 
 #include <QtCore/qsize.h>
-#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
+#include <QtLocation/private/qgeocameradata_p.h>
 #include <QtCore/qrect.h>
 #include <QtPositioning/QtPositioning>
-#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector3d_p.h>
+#include <QtPositioning/private/qdoublevector3d_p.h>
 #include <QtGui/qmatrix4x4.h>
 #include <QtCore/qlist.h>
 
@@ -433,7 +433,7 @@ void ritual_set_24QGeoTiledMapScenePrivate14m_visibleTiles(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#include <QtLocation/6.12.0/QtLocation/private/qabstractgeotilecache_p.h>
+#include <QtLocation/private/qabstractgeotilecache_p.h>
 
 //  a QSharedPointer<QGeoTileTexture> Python holds (get)
 extern "C" Q_DECL_EXPORT

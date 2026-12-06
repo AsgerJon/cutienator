@@ -2,13 +2,13 @@
 //  QtWidgets/6.12.0/QtWidgets/private/qmainwindowlayout_p.h, Qt 6.12.0.
 //  Changes made here are lost.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(mainwindow)
 #if QT_CONFIG(mainwindow)
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtWidgets/6.12.0/QtWidgets/private/qmainwindowlayout_p.h>
+#include <QtWidgets/private/qmainwindowlayout_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/QList>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -2096,8 +2096,8 @@ void ritual_drop_QMainWindowLayoutState__QList_int(QList<int> *self) {
 #if QT_CONFIG(mainwindow)
 #if QT_CONFIG(mainwindow)
 #include <QtCore/qrect.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtoolbararealayout_p.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qdockarealayout_p.h>
+#include <QtWidgets/private/qtoolbararealayout_p.h>
+#include <QtWidgets/private/qdockarealayout_p.h>
 
 //  QMainWindowLayoutState::QMainWindowLayoutState(const
 //      QMainWindowLayoutState &other)

@@ -119,8 +119,14 @@
     "ritual_ZN9QMetaType27unregisterConverterFunctionES_S_": [
       "nothing", "address", "address"
     ],
+    "ritual_cute_register_converter": [
+      "bool", "address", "address", "address", "address"
+    ],
     "ritual_ZN9QMetaType27registerMutableViewFunctionERKSt8functionIFbPvS1_EES_S_": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_cute_register_mutable_view": [
+      "bool", "address", "address", "address", "address"
     ],
     "ritual_ZN9QMetaType29unregisterMutableViewFunctionES_S_": [
       "nothing", "address", "address"

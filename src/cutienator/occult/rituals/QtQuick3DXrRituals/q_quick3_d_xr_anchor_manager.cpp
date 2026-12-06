@@ -15,12 +15,12 @@
 //  version: what calls OpenXRHelpers::checkXrResult or
 //  resolveXrFunction, which Qt does not export, the constructor, the
 //  signals, and what takes or gives a QList or a QSet.
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qtquick3dxrglobal_p.h>
+#include <QtQuick3DXr/private/qtquick3dxrglobal_p.h>
 #if defined(Q_OS_VISIONOS) || __has_include(<openxr/openxr.h>)
 #if defined(Q_OS_VISIONOS)
 #include <QtQuick3DXr/QtQuick3DXr>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxranchormanager_visionos_p.h>
+#include <QtQuick3DXr/private/qquick3dxranchormanager_visionos_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuick3DXr/private/qquick3dxrspatialanchor_p.h>
@@ -34,8 +34,8 @@
 #else
 #include <QtQuick3DXr/QtQuick3DXr>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxranchormanager_openxr_p.h>
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qopenxrhelpers_p.h>
+#include <QtQuick3DXr/private/qquick3dxranchormanager_openxr_p.h>
+#include <QtQuick3DXr/private/qopenxrhelpers_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #endif  // defined(Q_OS_VISIONOS), else OpenXR
 
@@ -338,7 +338,7 @@ XrResult ritual_ZN23QQuick3DXrAnchorManager19requestSceneCaptureEPK27XrSceneCapt
 //  in the place of an address and a count.
 
 #if defined(Q_OS_VISIONOS)
-#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrspatialanchor_p.h>
+#include <QtQuick3DXr/private/qquick3dxrspatialanchor_p.h>
 #include <QtCore/qlist.h>
 
 //  reads the data member ar_plane_detection_provider_t

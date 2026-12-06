@@ -2,11 +2,11 @@
 //  QtQml/6.12.0/QtQml/private/qv4calldata_p.h, Qt 6.12.0. Edited by hand on
 //  2026-11-25: added by hand, instances of templates of the class: 2. Kept
 //  as it is when the generator runs again.
-#include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
+#include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtQml/6.12.0/QtQml/private/qv4calldata_p.h>
-#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4calldata_p.h>
+#include <QtQml/private/qv4value_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  int QV4::CallData::argc() const
@@ -59,7 +59,7 @@ const QV4::Value *ritual_ZNK3QV48CallData9argValuesINS_5ValueEEEPKT_v(
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
 
-#include <QtQml/6.12.0/QtQml/private/qv4staticvalue_p.h>
+#include <QtQml/private/qv4staticvalue_p.h>
 
 //  QV4::CallData::CallData()
 extern "C" Q_DECL_EXPORT

@@ -9,9 +9,9 @@
 //  'titleBarSizeDp', 'frameSize' and 'captionSize', which the header
 //  writes out over functions and a number Qt's library offers not.
 #include <QtWidgets/qtwidgetsglobal.h>
-#include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
+#include <QtWidgets/private/qtwidgetsglobal_p.h>
 #if defined(Q_OS_WIN) && QT_CONFIG(style_windowsvista) && QT_CONFIG(wizard)
-#include <QtWidgets/6.12.0/QtWidgets/private/qwizard_win_p.h>
+#include <QtWidgets/private/qwizard_win_p.h>
 #include <QtGui/qpaintdevice.h>
 #include <QtCore/qcoreevent.h>
 

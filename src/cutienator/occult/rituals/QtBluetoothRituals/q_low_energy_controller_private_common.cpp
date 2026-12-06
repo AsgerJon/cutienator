@@ -8,12 +8,12 @@
 //  between it and Qt's own does not match. Kept as it is when the generator
 //  runs again.
 #include <QtBluetooth/qtbluetoothglobal.h>
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
-#if __has_include(<QtBluetooth/6.12.0/QtBluetooth/private/qlowenergycontroller_dummy_p.h>)
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qtbluetoothglobal_p.h>
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
+#if __has_include(<QtBluetooth/private/qlowenergycontroller_dummy_p.h>)
+#include <QtBluetooth/private/qtbluetoothglobal_p.h>
 #include <QtBluetooth/QtBluetooth>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergycontroller_dummy_p.h>
+#include <QtBluetooth/private/qlowenergycontroller_dummy_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtBluetooth/qbluetoothuuid.h>
 #include <QtBluetooth/qlowenergyadvertisingparameters.h>
@@ -343,4 +343,4 @@ int ritual_ZNK33QLowEnergyControllerPrivateCommon3mtuEv(
   return self->mtu();
 }
 
-#endif  // __has_include(<QtBluetooth/6.12.0/QtBluetooth/private/qlowenergycontroller_dummy_p.h>)
+#endif  // __has_include(<QtBluetooth/private/qlowenergycontroller_dummy_p.h>)

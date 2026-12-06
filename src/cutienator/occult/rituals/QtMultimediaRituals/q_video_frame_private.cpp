@@ -6,10 +6,10 @@
 //  from qvideoframe.cpp (QT_DEFINE_QESDP_SPECIALIZATION_DTOR), which Qt's
 //  library for macOS carries under no name (see the block after the
 //  includes). Kept as it is when the generator runs again.
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qtmultimediaglobal_p.h>
+#include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qvideoframe_p.h>
+#include <QtMultimedia/private/qvideoframe_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtMultimedia/qvideoframe.h>
 #include <memory>
@@ -131,7 +131,7 @@ QVideoFrame * ritual_ZN18QVideoFramePrivate11createFrameI14QHwVideoBufferEE11QVi
 #include <QtMultimedia/qvideoframeformat.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qimage.h>
-#include <QtMultimedia/6.12.0/QtMultimedia/private/qvideotransformation_p.h>
+#include <QtMultimedia/private/qvideotransformation_p.h>
 
 //  reads the data member qint64 QVideoFramePrivate::startTime
 extern "C" Q_DECL_EXPORT
