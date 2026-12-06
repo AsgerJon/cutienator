@@ -62,19 +62,22 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
   'ensureVisible', 'ensureCursorVisible', 'updateViewport', 'append',
   'cursorPositionChanged', 'placeHolderTextToBeShown'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QPlainTextEditPrivate that Python can read are attributes, 17 in all:
+  QPlainTextEditPrivate that Python can read are attributes, 18 in all:
   'autoScrollDragPos', 'placeholderText', 'control', 'topLineFracture',
   'pageUpDownLastCursorY', 'lineWrap', 'wordWrap', 'originalOffsetY',
   'topLine', 'tabChangesFocus', 'showCursorOnInitialShow',
   'backgroundVisible', 'centerOnScroll', 'inDrag', 'clickCausedFocus',
-  'pageUpDownLastCursorYIsValid', 'placeholderTextShown'; see the section
-  'NAMESPACE'.
+  'pageUpDownLastCursorYIsValid', 'placeholderTextShown',
+  'documentLayoutPtr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QPlainTextEdit *QPlainTextEditPrivate::q_func() const': takes
     in Python what 'QPlainTextEdit *QPlainTextEditPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QPlainTextDocumentLayout>
+    QPlainTextEditPrivate::documentLayoutPtr': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -144,6 +147,7 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
   clickCausedFocus = Field()
   pageUpDownLastCursorYIsValid = Field()
   placeholderTextShown = Field()
+  documentLayoutPtr = Field()
 
   #  Virtual Variables
 
@@ -336,6 +340,20 @@ class QPlainTextEditPrivate(QAbstractScrollAreaPrivate):
     return self.uglySide.call(
         'ritual_get_21QPlainTextEditPrivate20placeholderTextShown',
     )
+
+  @documentLayoutPtr.GET
+  def _getDocumentLayoutPtr(self) -> Optional[QPlainTextDocumentLayout]:
+    """
+    Reads Qt's data member 'QPointer<QPlainTextDocumentLayout>
+    QPlainTextEditPrivate::documentLayoutPtr'.
+    """
+    #  reads the data member QPointer<QPlainTextDocumentLayout>
+    #      QPlainTextEditPrivate::documentLayoutPtr
+    address = self.uglySide.call(
+        'ritual_get_21QPlainTextEditPrivate17documentLayoutPtr',
+    )
+    from . import QPlainTextDocumentLayout
+    return QPlainTextDocumentLayout._cuteAt(address)
 
   @overload(QPoint)
   def mapToContents(self, point: QPoint) -> QPoint:

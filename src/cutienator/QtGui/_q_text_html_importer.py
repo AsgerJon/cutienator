@@ -140,14 +140,17 @@ class QTextHtmlImporter(QTextHtmlParser):
 
     No function of Qt's QTextHtmlImporter::List yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QTextHtmlImporter::List that Python can read are attributes, 2 in all:
-    'format', 'listNode'; see the section 'NAMESPACE'.
+    QTextHtmlImporter::List that Python can read are attributes, 3 in all:
+    'format', 'listNode', 'list'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QTextHtmlImporter::List::~List()': the destructor: Python removes
       its C++ QTextHtmlImporter::List by it, and has no other use for it.
+    - Qt's 'writes the data member QPointer<QTextList>
+      QTextHtmlImporter::List::list': a data member of a type Python has no
+      way to hand over yet.
 
     What to expect
     --------------
@@ -193,6 +196,7 @@ class QTextHtmlImporter(QTextHtmlParser):
     #  refused.
     format = Field()
     listNode = Field()
+    list = Field()
 
     #  Virtual Variables
 
@@ -225,6 +229,20 @@ class QTextHtmlImporter(QTextHtmlParser):
       return self.uglySide.call(
           'ritual_get_17QTextHtmlImporter4List8listNode',
       )
+
+    @list.GET
+    def _getList(self) -> Optional[QTextList]:
+      """
+      Reads Qt's data member 'QPointer<QTextList>
+      QTextHtmlImporter::List::list'.
+      """
+      #  reads the data member QPointer<QTextList>
+      #      QTextHtmlImporter::List::list
+      address = self.uglySide.call(
+          'ritual_get_17QTextHtmlImporter4List4list',
+      )
+      from . import QTextList
+      return QTextList._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,9 +650,9 @@ class QTextHtmlImporter(QTextHtmlParser):
 
     No function of Qt's QTextHtmlImporter::Table yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QTextHtmlImporter::Table that Python can read are attributes, 5 in all:
-    'isTextFrame', 'rows', 'columns', 'currentRow', 'lastIndent'; see the
-    section 'NAMESPACE'.
+    QTextHtmlImporter::Table that Python can read are attributes, 6 in all:
+    'frame', 'isTextFrame', 'rows', 'columns', 'currentRow', 'lastIndent';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -642,6 +660,9 @@ class QTextHtmlImporter(QTextHtmlParser):
     - Qt's 'QTextHtmlImporter::Table::~Table()': the destructor: Python
       removes its C++ QTextHtmlImporter::Table by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QTextFrame>
+      QTextHtmlImporter::Table::frame': a data member of a type Python has no
+      way to hand over yet.
     - Qt's 'reads the data member TableCellIterator
       QTextHtmlImporter::Table::currentCell': names
       'QTextHtmlImporter::TableCellIterator', which stands beside this class
@@ -689,6 +710,7 @@ class QTextHtmlImporter(QTextHtmlParser):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    frame = Field()
     isTextFrame = Field()
     rows = Field()
     columns = Field()
@@ -700,6 +722,20 @@ class QTextHtmlImporter(QTextHtmlParser):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @frame.GET
+    def _getFrame(self) -> Optional[QTextFrame]:
+      """
+      Reads Qt's data member 'QPointer<QTextFrame>
+      QTextHtmlImporter::Table::frame'.
+      """
+      #  reads the data member QPointer<QTextFrame>
+      #      QTextHtmlImporter::Table::frame
+      address = self.uglySide.call(
+          'ritual_get_17QTextHtmlImporter5Table5frame',
+      )
+      from . import QTextFrame
+      return QTextFrame._cuteAt(address)
 
     @isTextFrame.GET
     def _getIsTextFrame(self) -> bool:

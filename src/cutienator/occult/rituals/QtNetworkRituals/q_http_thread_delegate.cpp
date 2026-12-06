@@ -1794,3 +1794,105 @@ void ritual_set_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeconds(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qatomic.h>
+#include <QtNetwork/6.12.0/QtNetwork/private/qnetworkaccessauthenticationmanager_p.h>
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  reads the data member std::shared_ptr<QAtomicInt>
+//      QHttpThreadDelegate::pendingDownloadData
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QAtomicInt> *ritual_get_19QHttpThreadDelegate19pendingDownloadData(
+    QHttpThreadDelegate *self) {
+  return new std::shared_ptr<QAtomicInt>(self->pendingDownloadData);
+}
+
+//  writes the data member std::shared_ptr<QAtomicInt>
+//      QHttpThreadDelegate::pendingDownloadData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate19pendingDownloadData(
+    QHttpThreadDelegate *self,
+    const std::shared_ptr<QAtomicInt> *value) {
+  self->pendingDownloadData = value ? *value : std::shared_ptr<QAtomicInt>();
+}
+
+//  reads the data member std::shared_ptr<QAtomicInt>
+//      QHttpThreadDelegate::pendingDownloadProgress
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QAtomicInt> *ritual_get_19QHttpThreadDelegate23pendingDownloadProgress(
+    QHttpThreadDelegate *self) {
+  return new std::shared_ptr<QAtomicInt>(self->pendingDownloadProgress);
+}
+
+//  writes the data member std::shared_ptr<QAtomicInt>
+//      QHttpThreadDelegate::pendingDownloadProgress
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate23pendingDownloadProgress(
+    QHttpThreadDelegate *self,
+    const std::shared_ptr<QAtomicInt> *value) {
+  self->pendingDownloadProgress = value ? *value : std::shared_ptr<QAtomicInt>();
+}
+
+//  reads the data member
+//      std::shared_ptr<QNetworkAccessAuthenticationManager>
+//      QHttpThreadDelegate::authenticationManager
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QNetworkAccessAuthenticationManager> *ritual_get_19QHttpThreadDelegate21authenticationManager(
+    QHttpThreadDelegate *self) {
+  return new std::shared_ptr<QNetworkAccessAuthenticationManager>(self->authenticationManager);
+}
+
+//  writes the data member
+//      std::shared_ptr<QNetworkAccessAuthenticationManager>
+//      QHttpThreadDelegate::authenticationManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate21authenticationManager(
+    QHttpThreadDelegate *self,
+    const std::shared_ptr<QNetworkAccessAuthenticationManager> *value) {
+  self->authenticationManager = value ? *value : std::shared_ptr<QNetworkAccessAuthenticationManager>();
+}
+
+//  a std::shared_ptr<QAtomicInt> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_QHttpThreadDelegate__ssp_QAtomicInt(
+    std::shared_ptr<QAtomicInt> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QAtomicInt> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QAtomicInt> *ritual_share_QHttpThreadDelegate__ssp_QAtomicInt(
+    QAtomicInt *self) {
+  return new std::shared_ptr<QAtomicInt>(self);
+}
+
+//  a std::shared_ptr<QAtomicInt> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QHttpThreadDelegate__ssp_QAtomicInt(
+    std::shared_ptr<QAtomicInt> *self) {
+  delete self;
+}
+
+//  a std::shared_ptr<QNetworkAccessAuthenticationManager> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QNetworkAccessAuthenticationManager *ritual_get_QHttpThreadDelegate__ssp_QNetworkAccessAuthenticationManager(
+    std::shared_ptr<QNetworkAccessAuthenticationManager> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QNetworkAccessAuthenticationManager> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QHttpThreadDelegate__ssp_QNetworkAccessAuthenticationManager(
+    std::shared_ptr<QNetworkAccessAuthenticationManager> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

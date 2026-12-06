@@ -40,6 +40,9 @@
     "ritual_method_list_QQnxNativeServer": ["address"],
     "ritual_drop_QQnxNativeServer__QSharedPointer_QIOQnxSource": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_QQnxNativeServer__qsp_QIOQnxSource": ["address", "address"],
+    "ritual_share_QQnxNativeServer__qsp_QIOQnxSource": ["address", "address"],
+    "ritual_drop_QQnxNativeServer__qsp_QIOQnxSource": ["nothing", "address"]
   }
 }

@@ -326,3 +326,38 @@ void ritual_set_18QEventPointPrivate6accept(
     bool value) {
   self->accept = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QWindow> QEventPointPrivate::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_18QEventPointPrivate6window(QEventPointPrivate *self) {
+  return (self->window).data();
+}
+
+//  writes the data member QPointer<QWindow> QEventPointPrivate::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QEventPointPrivate6window(
+    QEventPointPrivate *self,
+    QWindow *value) {
+  self->window = QPointer<QWindow>(value);
+}
+
+//  reads the data member QPointer<QObject> QEventPointPrivate::target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18QEventPointPrivate6target(QEventPointPrivate *self) {
+  return (self->target).data();
+}
+
+//  writes the data member QPointer<QObject> QEventPointPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QEventPointPrivate6target(
+    QEventPointPrivate *self,
+    QObject *value) {
+  self->target = QPointer<QObject>(value);
+}

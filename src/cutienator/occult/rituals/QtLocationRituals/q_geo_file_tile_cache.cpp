@@ -17,6 +17,36 @@
 #include <QtCore/QSharedPointer>
 #include <QtCore/QString>
 #include <QtGui/QImage>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtLocation/private/qgeofiletilecache_p.h>
+#include <QtLocation/private/qgeotilespec_p.h>
+#include <QtLocation/private/qgeomappingmanager_p.h>
+#include <QtCore/QDir>
+#include <QtCore/QStandardPaths>
+#include <QtCore/QMetaType>
+#include <QtGui/QPixmap>
+#include <QtCore/QDebug>
+#include <QtCore/qsavefile.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from ../qtlocation/src/location/maps/qgeofiletilecache.cpp, line 51, as _ZN18QGeoCachedTileDiskD1Ev
+inline QGeoCachedTileDisk::~QGeoCachedTileDisk()
+{
+    if (cache)
+        cache->evictFromDiskCache(this);
+}
+//  -----------------------------------------------------------------------
 
 //  Only a class built on QGeoFileTileCache may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1410,4 +1440,52 @@ void ritual_set_17QGeoFileTileCache17isTextureCostSet_(
     QGeoFileTileCache *self,
     bool value) {
   self->isTextureCostSet_ = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qabstractgeotilecache_p.h>
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QGeoTileTexture *ritual_get_QGeoFileTileCache__qsp_QGeoTileTexture(
+    QSharedPointer<QGeoTileTexture> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QGeoTileTexture> *ritual_share_QGeoFileTileCache__qsp_QGeoTileTexture(
+    QGeoTileTexture *self) {
+  return new QSharedPointer<QGeoTileTexture>(self);
+}
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QGeoFileTileCache__qsp_QGeoTileTexture(
+    QSharedPointer<QGeoTileTexture> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<QGeoCachedTileDisk> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QGeoCachedTileDisk *ritual_get_QGeoFileTileCache__qsp_QGeoCachedTileDisk(
+    QSharedPointer<QGeoCachedTileDisk> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QGeoCachedTileDisk> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QGeoCachedTileDisk> *ritual_share_QGeoFileTileCache__qsp_QGeoCachedTileDisk(
+    QGeoCachedTileDisk *self) {
+  return new QSharedPointer<QGeoCachedTileDisk>(self);
+}
+
+//  a QSharedPointer<QGeoCachedTileDisk> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QGeoFileTileCache__qsp_QGeoCachedTileDisk(
+    QSharedPointer<QGeoCachedTileDisk> *self) {
+  delete self;
 }

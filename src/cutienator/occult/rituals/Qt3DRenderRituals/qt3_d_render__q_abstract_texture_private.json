@@ -149,6 +149,21 @@
     ],
     "ritual_set_10Qt3DRender23QAbstractTexturePrivate20m_pendingDataUpdates": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate13m_dataFunctor": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate13m_dataFunctor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_QAbstractTexturePrivate__qsp_Qt3DRender_QTextureGenerator": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QAbstractTexturePrivate__qsp_Qt3DRender_QTextureGenerator": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QAbstractTexturePrivate__qsp_Qt3DRender_QTextureGenerator": [
+      "nothing", "address"
     ]
   }
 }

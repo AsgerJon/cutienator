@@ -622,3 +622,33 @@ void ritual_set_19QAudioEnginePrivate10m_position(
     const QVector3D *value) {
   self->m_position = value ? std::optional<QVector3D>(*value) : std::optional<QVector3D>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtSpatialAudio/6.12.0/QtSpatialAudio/private/qspatialaudiosound_p.h>
+
+//  a std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>
+//      Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSpatialAudioPrivate::QSpatialAudioPlaybackState *ritual_get_QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState(
+    std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>
+//      Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *ritual_share_QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState(
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState *self) {
+  return new std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>(self);
+}
+
+//  a std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>
+//      Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState(
+    std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *self) {
+  delete self;
+}

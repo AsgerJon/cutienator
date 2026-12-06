@@ -69,11 +69,12 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
   'deliverLeaveEvent', 'deliverEvent', 'startDrag', 'createMimeData',
   'loadPixmap'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQuickDragAttachedPrivate that Python can read are
-  attributes, 19 in all: 'dragGrabber', 'attachedItem', 'mimeData',
-  'proposedAction', 'supportedActions', 'active', 'listening', 'inEvent',
-  'executingNativeDrag', 'dragRestarted', 'itemMoved', 'eventQueued',
-  'overrideActions', 'hotSpot', 'imageSource', 'imageSourceSize', 'keys',
-  'externalMimeData', 'dragType'; see the section 'NAMESPACE'.
+  attributes, 22 in all: 'dragGrabber', 'source', 'target', 'window',
+  'attachedItem', 'mimeData', 'proposedAction', 'supportedActions', 'active',
+  'listening', 'inEvent', 'executingNativeDrag', 'dragRestarted',
+  'itemMoved', 'eventQueued', 'overrideActions', 'hotSpot', 'imageSource',
+  'imageSourceSize', 'keys', 'externalMimeData', 'dragType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +84,15 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
     *QQuickDragAttachedPrivate::q_func()' takes.
   - Qt's 'void QQuickDragAttachedPrivate::qt_qmlMarker_anonymous()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQuickDragAttachedPrivate::source': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQuickDragAttachedPrivate::target': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickWindow>
+    QQuickDragAttachedPrivate::window': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -210,6 +220,9 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   dragGrabber = Field()
+  source = Field()
+  target = Field()
+  window = Field()
   attachedItem = Field()
   mimeData = Field()
   proposedAction = Field()
@@ -250,6 +263,48 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
     )
     from . import QQuickDragGrabber
     return QQuickDragGrabber._cuteInside(address, self)
+
+  @source.GET
+  def _getSource(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QQuickDragAttachedPrivate::source'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QQuickDragAttachedPrivate::source
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate6source',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @target.GET
+  def _getTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QQuickDragAttachedPrivate::target'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QQuickDragAttachedPrivate::target
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate6target',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @window.GET
+  def _getWindow(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindow>
+    QQuickDragAttachedPrivate::window'.
+    """
+    #  reads the data member QPointer<QQuickWindow>
+    #      QQuickDragAttachedPrivate::window
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate6window',
+    )
+    from . import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   @attachedItem.GET
   def _getAttachedItem(self) -> Optional[QQuickItem]:

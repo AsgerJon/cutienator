@@ -74,6 +74,15 @@
     ],
     "ritual_set_24QQuickAnimatorController18m_runningAnimators": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickAnimatorController__qsp_QAbstractAnimationJob": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickAnimatorController__qsp_QAbstractAnimationJob": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickAnimatorController__qsp_QAbstractAnimationJob": [
+      "nothing", "address"
     ]
   }
 }

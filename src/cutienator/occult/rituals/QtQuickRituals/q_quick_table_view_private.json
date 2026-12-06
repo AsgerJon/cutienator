@@ -978,6 +978,26 @@
     "ritual_get_22QQuickTableViewPrivate12reusableFlag": ["int", "address"],
     "ritual_set_22QQuickTableViewPrivate12reusableFlag": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate10tableModel": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate10tableModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate16assignedSyncView": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate16assignedSyncView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate8syncView": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate8syncView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate14selectionModel": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate14selectionModel": [
+      "nothing", "address", "address"
     ]
   }
 }

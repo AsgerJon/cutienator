@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +56,9 @@ class QOpcUaNodePrivate(QObjectPrivate):
   can call so far, 6 names in all: 'q_func', 'createConnections',
   'handleAttributesRead', 'handleAttributesWritten',
   'handleMonitoringEnableDisable', 'handleMonitoringStatusChange'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpcUaNodePrivate that Python can read are attributes, 1 in all:
+  'm_client'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +67,9 @@ class QOpcUaNodePrivate(QObjectPrivate):
     Python what 'QOpcUaNode *QOpcUaNodePrivate::q_func()' takes.
   - Qt's 'QOpcUaNodePrivate::~QOpcUaNodePrivate()': the destructor: Python
     never removes a C++ QOpcUaNodePrivate.
+  - Qt's 'writes the data member QPointer<QOpcUaClient>
+    QOpcUaNodePrivate::m_client': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -100,12 +106,30 @@ class QOpcUaNodePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpcUaNodePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_client = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_client.GET
+  def _getM_client(self) -> Optional[QOpcUaClient]:
+    """
+    Reads Qt's data member 'QPointer<QOpcUaClient>
+    QOpcUaNodePrivate::m_client'.
+    """
+    #  reads the data member QPointer<QOpcUaClient>
+    #      QOpcUaNodePrivate::m_client
+    address = self.uglySide.call('ritual_get_17QOpcUaNodePrivate8m_client')
+    from . import QOpcUaClient
+    return QOpcUaClient._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

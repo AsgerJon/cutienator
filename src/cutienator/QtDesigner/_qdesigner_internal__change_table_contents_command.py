@@ -58,8 +58,15 @@ class ChangeTableContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   has a ritual and that Python can call so far, 3 names in all: 'init',
   'redo', 'undo'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's qdesigner_internal::ChangeTableContentsCommand that
-  Python can read are attributes, 3 in all: 'm_oldContents', 'm_newContents',
-  'm_iconCache'; see the section 'NAMESPACE'.
+  Python can read are attributes, 4 in all: 'm_tableWidget', 'm_oldContents',
+  'm_newContents', 'm_iconCache'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QTableWidget>
+    qdesigner_internal::ChangeTableContentsCommand::m_tableWidget': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -98,6 +105,7 @@ class ChangeTableContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_tableWidget = Field()
   m_oldContents = Field()
   m_newContents = Field()
   m_iconCache = Field()
@@ -107,6 +115,21 @@ class ChangeTableContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tableWidget.GET
+  def _getM_tableWidget(self) -> Optional[QTableWidget]:
+    """
+    Reads Qt's data member 'QPointer<QTableWidget>
+    qdesigner_internal::ChangeTableContentsCommand::m_tableWidget'.
+    """
+    #  reads the data member QPointer<QTableWidget>
+    #      qdesigner_internal::ChangeTableContentsCommand::m_tableWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal26ChangeTableContentsCommand13m_tab'
+        'leWidget',
+    )
+    from ..QtWidgets import QTableWidget
+    return QTableWidget._cuteAt(address)
 
   @m_oldContents.GET
   def _getM_oldContents(self) -> qdesigner_internal.TableWidgetContents:

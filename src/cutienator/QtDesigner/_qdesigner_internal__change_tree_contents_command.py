@@ -59,8 +59,15 @@ class ChangeTreeContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   has a ritual and that Python can call so far, 3 names in all: 'init',
   'redo', 'undo'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's qdesigner_internal::ChangeTreeContentsCommand that
-  Python can read are attributes, 3 in all: 'm_oldState', 'm_newState',
-  'm_iconCache'; see the section 'NAMESPACE'.
+  Python can read are attributes, 4 in all: 'm_treeWidget', 'm_oldState',
+  'm_newState', 'm_iconCache'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QTreeWidget>
+    qdesigner_internal::ChangeTreeContentsCommand::m_treeWidget': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -113,6 +120,7 @@ class ChangeTreeContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_treeWidget = Field()
   m_oldState = Field()
   m_newState = Field()
   m_iconCache = Field()
@@ -122,6 +130,21 @@ class ChangeTreeContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_treeWidget.GET
+  def _getM_treeWidget(self) -> Optional[QTreeWidget]:
+    """
+    Reads Qt's data member 'QPointer<QTreeWidget>
+    qdesigner_internal::ChangeTreeContentsCommand::m_treeWidget'.
+    """
+    #  reads the data member QPointer<QTreeWidget>
+    #      qdesigner_internal::ChangeTreeContentsCommand::m_treeWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ChangeTreeContentsCommand12m_tree'
+        'Widget',
+    )
+    from ..QtWidgets import QTreeWidget
+    return QTreeWidget._cuteAt(address)
 
   @m_oldState.GET
   def _getM_oldState(self) -> qdesigner_internal.TreeWidgetContents:

@@ -68,8 +68,8 @@ class QGeoMapPrivate(QObjectPrivate):
   'minimumCenterLatitudeAtZoom', 'setVisibleArea', 'visibleArea',
   'clampVisibleArea'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QGeoMapPrivate that Python can read are
-  attributes, 9 in all: 'm_viewportSize', 'm_geoProjection', 'm_cameraData',
-  'm_activeMapType', 'm_mapItems', 'm_cameraCapabilities',
+  attributes, 10 in all: 'm_viewportSize', 'm_geoProjection', 'm_engine',
+  'm_cameraData', 'm_activeMapType', 'm_mapItems', 'm_cameraCapabilities',
   'm_copyrightVisible', 'm_maximumViewportLatitude',
   'm_minimumViewportLatitude'; see the section 'NAMESPACE'.
 
@@ -80,6 +80,9 @@ class QGeoMapPrivate(QObjectPrivate):
     what 'QGeoMap *QGeoMapPrivate::q_func()' takes.
   - Qt's 'QGeoMapPrivate::~QGeoMapPrivate()': the destructor: Python never
     removes a C++ QGeoMapPrivate.
+  - Qt's 'writes the data member QPointer<QGeoMappingManagerEngine>
+    QGeoMapPrivate::m_engine': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -262,6 +265,7 @@ class QGeoMapPrivate(QObjectPrivate):
   #  changed has no function writing it, and writing it is refused.
   m_viewportSize = Field()
   m_geoProjection = Field()
+  m_engine = Field()
   m_cameraData = Field()
   m_activeMapType = Field()
   m_mapItems = Field()
@@ -302,6 +306,18 @@ class QGeoMapPrivate(QObjectPrivate):
     )
     from . import QGeoProjection
     return QGeoProjection._cuteAt(address)
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QGeoMappingManagerEngine]:
+    """
+    Reads Qt's data member 'QPointer<QGeoMappingManagerEngine>
+    QGeoMapPrivate::m_engine'.
+    """
+    #  reads the data member QPointer<QGeoMappingManagerEngine>
+    #      QGeoMapPrivate::m_engine
+    address = self.uglySide.call('ritual_get_14QGeoMapPrivate8m_engine')
+    from . import QGeoMappingManagerEngine
+    return QGeoMappingManagerEngine._cuteAt(address)
 
   @m_cameraData.GET
   def _getM_cameraData(self) -> QGeoCameraData:

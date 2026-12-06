@@ -25,6 +25,8 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtGui import QImage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -47,10 +49,10 @@ class QPaintedTextureImageDataGenerator(Qt3DRender.QTextureImageDataGenerator):
   -----------
 
   Every function of Qt's Qt3DRender::QPaintedTextureImageDataGenerator that
-  has a ritual and that Python can call so far, 2 names in all: '__eq__',
-  'id'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's Qt3DRender::QPaintedTextureImageDataGenerator that Python
-  can read are attributes, 3 in all: 'm_image', 'm_generation',
+  has a ritual and that Python can call so far, 3 names in all: '__call__',
+  '__eq__', 'id'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's Qt3DRender::QPaintedTextureImageDataGenerator that
+  Python can read are attributes, 3 in all: 'm_image', 'm_generation',
   'm_paintedTextureImageId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -59,9 +61,6 @@ class QPaintedTextureImageDataGenerator(Qt3DRender.QTextureImageDataGenerator):
   - Qt's 'Qt3DRender::QPaintedTextureImageDataGenerator::
     ~QPaintedTextureImageDataGenerator()': the destructor: Python never
     removes a C++ Qt3DRender::QPaintedTextureImageDataGenerator.
-  - Qt's 'QTextureImageDataPtr
-    Qt3DRender::QPaintedTextureImageDataGenerator::operator()()': gives a
-    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -242,6 +241,34 @@ class QPaintedTextureImageDataGenerator(Qt3DRender.QTextureImageDataGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __call__(self) -> Optional[Qt3DRender.QTextureImageData]:
+    """
+    Calls Qt's 'QTextureImageDataPtr
+    Qt3DRender::QPaintedTextureImageDataGenerator::operator()()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qpaintedtextureimagedatagenerator.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageData]
+      The cute object the QSharedPointer<Qt3DRender::QTextureImageData> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataPtr
+    #      Qt3DRender::QPaintedTextureImageDataGenerator::operator()()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender33QPaintedTextureImageDataGeneratorclEv',
+    )
+    return Qt3DRender.QTextureImageData._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QPaintedTextureImageDataGenerator__qsp_Qt3DRender_'
+            'QTextureImageData'))
 
   @overload(Qt3DRender.QTextureImageDataGenerator)
   def __eq__(self, other: Qt3DRender.QTextureImageDataGenerator) -> bool:

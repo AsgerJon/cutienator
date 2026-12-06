@@ -56,13 +56,14 @@ class QActionPrivate(QObjectPrivate):
   'setEnabled', 'setVisible', 'menu', 'setMenu', 'redoGrab',
   'setShortcutEnabled', 'showStatusText', 'sendDataChanged'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QActionPrivate that Python can read are attributes, 26 in all: 'text',
-  'iconText', 'icon', 'tooltip', 'statustip', 'whatsthis', 'shortcuts',
-  'userData', 'associatedObjects', 'shortcutIds', 'shortcutContext',
-  'autorepeat', 'font', 'enabled', 'explicitEnabled', 'explicitEnabledValue',
-  'visible', 'forceInvisible', 'checkable', 'checked', 'separator',
-  'fontSet', 'iconVisibleInMenu', 'shortcutVisibleInContextMenu', 'menuRole',
-  'priority'; see the section 'NAMESPACE'.
+  QActionPrivate that Python can read are attributes, 27 in all: 'group',
+  'text', 'iconText', 'icon', 'tooltip', 'statustip', 'whatsthis',
+  'shortcuts', 'userData', 'associatedObjects', 'shortcutIds',
+  'shortcutContext', 'autorepeat', 'font', 'enabled', 'explicitEnabled',
+  'explicitEnabledValue', 'visible', 'forceInvisible', 'checkable',
+  'checked', 'separator', 'fontSet', 'iconVisibleInMenu',
+  'shortcutVisibleInContextMenu', 'menuRole', 'priority'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +72,9 @@ class QActionPrivate(QObjectPrivate):
     what 'QAction *QActionPrivate::q_func()' takes.
   - Qt's 'QActionPrivate::~QActionPrivate()': the destructor: Python never
     removes a C++ QActionPrivate.
+  - Qt's 'writes the data member QPointer<QActionGroup>
+    QActionPrivate::group': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -186,6 +190,7 @@ class QActionPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  group = Field()
   text = Field()
   iconText = Field()
   icon = Field()
@@ -218,6 +223,16 @@ class QActionPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @group.GET
+  def _getGroup(self) -> Optional[QActionGroup]:
+    """
+    Reads Qt's data member 'QPointer<QActionGroup> QActionPrivate::group'.
+    """
+    #  reads the data member QPointer<QActionGroup> QActionPrivate::group
+    address = self.uglySide.call('ritual_get_14QActionPrivate5group')
+    from . import QActionGroup
+    return QActionGroup._cuteAt(address)
 
   @text.GET
   def _getText(self) -> str:

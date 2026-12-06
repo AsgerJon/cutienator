@@ -62,7 +62,15 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
   'reverseOperation', 'doOperation'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's
   qdesigner_internal::ChangeFormLayoutItemRoleCommand that Python can read
-  are attributes, 1 in all: 'm_operation'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'm_widget', 'm_operation'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ChangeFormLayoutItemRoleCommand::m_widget': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -235,6 +243,7 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_widget = Field()
   m_operation = Field()
 
   #  Virtual Variables
@@ -242,6 +251,21 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ChangeFormLayoutItemRoleCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ChangeFormLayoutItemRoleCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal31ChangeFormLayoutItemRoleCommand8m'
+        '_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_operation.GET
   def _getM_operation(self) -> Operation:

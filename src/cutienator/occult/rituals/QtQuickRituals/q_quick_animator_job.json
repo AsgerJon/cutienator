@@ -95,6 +95,10 @@
     "ritual_qset_at_QQuickAnimatorJob_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QQuickAnimatorJob_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QQuickAnimatorJob_ptr": ["nothing", "address"],
+    "ritual_get_17QQuickAnimatorJob8m_target": ["address", "address"],
+    "ritual_set_17QQuickAnimatorJob8m_target": [
+      "nothing", "address", "address"
+    ]
   }
 }

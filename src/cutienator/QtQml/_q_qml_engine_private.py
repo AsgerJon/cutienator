@@ -30,6 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaType, QObject, QUrl
   from . import QQmlContext, QQmlEngine, QQmlError, QQmlGadgetPtrWrapper
+  from . import QQmlImageProviderBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -58,12 +59,12 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   -----------
 
   Every function of Qt's QQmlEnginePrivate that has a ritual and that Python
-  can call so far, 17 names in all: 'q_func', 'init',
-  '_qt_property_translationLanguage_offset', 'referenceScarceResources',
-  'dereferenceScarceResources', 'offlineStorageDatabaseDirectory',
-  'sendQuit', 'sendExit', 'warning', 'get', 'qmlErrorFromDiagnostics',
-  'designerMode', 'activateDesignerMode', 'valueTypeInstance',
-  'executeRuntimeFunction', 'compilationUnitFromUrl',
+  can call so far, 18 names in all: 'q_func', 'init',
+  '_qt_property_translationLanguage_offset', 'imageProvider',
+  'referenceScarceResources', 'dereferenceScarceResources',
+  'offlineStorageDatabaseDirectory', 'sendQuit', 'sendExit', 'warning',
+  'get', 'qmlErrorFromDiagnostics', 'designerMode', 'activateDesignerMode',
+  'valueTypeInstance', 'executeRuntimeFunction', 'compilationUnitFromUrl',
   'cleanupScarceResources'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQmlEnginePrivate that Python can read
   are attributes, 15 in all: 'propertyCapture', 'rootContext', 'profiler',
@@ -80,9 +81,6 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Python what 'QQmlEngine *QQmlEnginePrivate::q_func()' takes.
   - Qt's 'QQmlEnginePrivate::~QQmlEnginePrivate()': the destructor: Python
     never removes a C++ QQmlEnginePrivate.
-  - Qt's 'QSharedPointer<QQmlImageProviderBase>
-    QQmlEnginePrivate::imageProvider(const QString &providerId) const': gives
-    a type Python has no way to take yet.
   - Qt's 'void QQmlEnginePrivate::incubate(QQmlIncubator &a0, const
     QQmlRefPointer<QQmlContextData> &a1)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
@@ -127,9 +125,9 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     is as in C++.
   - Python never removes the C++ QQmlEnginePrivate.
   - Each name of Qt's QQmlEnginePrivate that has no cute function yet,
-    'createBareContext', 'createComponentRootContext', 'imageProvider',
-    'incubate', 'setInternalContext', 'singletonInstance', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'createBareContext', 'createComponentRootContext', 'incubate',
+    'setInternalContext', 'singletonInstance', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlEnginePrivate, each a class in here as
@@ -975,6 +973,44 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     from . import QQmlGadgetPtrWrapper
     return QHash[int, QQmlGadgetPtrWrapper]._cuteInside(address, self)
 
+  @overload(str)
+  def imageProvider(
+      self,
+      providerId: str,
+  ) -> Optional[QQmlImageProviderBase]:
+    """
+    Calls Qt's 'QSharedPointer<QQmlImageProviderBase>
+    QQmlEnginePrivate::imageProvider(const QString &providerId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlengineprivate.html#imageProvider
+
+    Parameters
+    ----------
+
+    providerId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QQmlImageProviderBase]
+      The cute object the QSharedPointer<QQmlImageProviderBase> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QQmlImageProviderBase>
+    #      QQmlEnginePrivate::imageProvider(const QString &providerId) const
+    address = self.uglySide.call(
+        'ritual_ZNK17QQmlEnginePrivate13imageProviderERK7QString',
+        providerId,
+    )
+    from . import QQmlImageProviderBase
+    return QQmlImageProviderBase._cuteShared(
+        address,
+        'QtQml',
+        'QQmlEnginePrivate__qsp_QQmlImageProviderBase')
+
   def offlineStorageDatabaseDirectory(self) -> str:
     """
     Calls Qt's 'QString QQmlEnginePrivate::offlineStorageDatabaseDirectory()
@@ -1793,19 +1829,6 @@ class QQmlEnginePrivate(QJSEnginePrivate):
         "subComponentIndex)': names "
         "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def imageProvider(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QQmlImageProviderBase>
-    QQmlEnginePrivate::imageProvider(const QString &providerId) const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlEnginePrivate.imageProvider' has no cute function yet. Qt's "
-        "'QSharedPointer<QQmlImageProviderBase> "
-        "QQmlEnginePrivate::imageProvider(const QString &providerId) "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def incubate(*__, **_) -> Never:

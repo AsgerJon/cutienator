@@ -55,7 +55,8 @@ class QQuickSelectionRectangleAttached(QObject):
   'control', 'setControl', 'dragging', 'setDragging', 'controlChanged',
   'draggingChanged'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQuickSelectionRectangleAttached that Python can
-  read are attributes, 1 in all: 'm_dragging'; see the section 'NAMESPACE'.
+  read are attributes, 2 in all: 'm_control', 'm_dragging'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +65,9 @@ class QQuickSelectionRectangleAttached(QObject):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QQuickSelectionRectangleAttached::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuickSelectionRectangle>
+    QQuickSelectionRectangleAttached::m_control': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -164,6 +168,7 @@ class QQuickSelectionRectangleAttached(QObject):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_control = Field()
   m_dragging = Field()
 
   #  Virtual Variables
@@ -171,6 +176,20 @@ class QQuickSelectionRectangleAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_control.GET
+  def _getM_control(self) -> Optional[QQuickSelectionRectangle]:
+    """
+    Reads Qt's data member 'QPointer<QQuickSelectionRectangle>
+    QQuickSelectionRectangleAttached::m_control'.
+    """
+    #  reads the data member QPointer<QQuickSelectionRectangle>
+    #      QQuickSelectionRectangleAttached::m_control
+    address = self.uglySide.call(
+        'ritual_get_32QQuickSelectionRectangleAttached9m_control',
+    )
+    from . import QQuickSelectionRectangle
+    return QQuickSelectionRectangle._cuteAt(address)
 
   @m_dragging.GET
   def _getM_dragging(self) -> bool:

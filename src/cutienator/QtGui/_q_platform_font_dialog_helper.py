@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -20,12 +21,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QFont
+  from . import QFont, QFontDialogOptions
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QFont = WAIT['QFont']
+  QFontDialogOptions = WAIT['QFontDialogOptions']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,10 +47,12 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
   -----------
 
   Every function of Qt's QPlatformFontDialogHelper that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'setCurrentFont', 'currentFont', 'currentFontChanged', 'fontSelected'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 8 names in all: 'metaObject', 'tr',
+  'setCurrentFont', 'currentFont', 'options', 'setOptions',
+  'currentFontChanged', 'fontSelected'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QPlatformFontDialogHelper that Python can read are
+  attributes, 1 in all: 'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,12 +61,9 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
     of Qt's own inner workings.
   - Qt's 'int QPlatformFontDialogHelper::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSharedPointer<QFontDialogOptions>
-    &QPlatformFontDialogHelper::options() const': gives
-    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
-  - Qt's 'void QPlatformFontDialogHelper::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': names
-    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
+  - Qt's 'writes the data member QSharedPointer<QFontDialogOptions>
+    QPlatformFontDialogHelper::m_options': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,8 +87,8 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformFontDialogHelper that has no cute function
-    yet, '__init__', 'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,12 +174,35 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformFontDialogHelper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFontDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFontDialogOptions>
+    QPlatformFontDialogHelper::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFontDialogOptions>
+    #      QPlatformFontDialogHelper::m_options
+    address = self.uglySide.call(
+        'ritual_get_25QPlatformFontDialogHelper9m_options',
+    )
+    from . import QFontDialogOptions
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QPlatformFontDialogHelper__qsp_QFontDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -220,6 +244,33 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
       A new cute QFont around the copy Qt gave back. Python owns it.
     """
 
+  def options(self) -> Optional[QFontDialogOptions]:
+    """
+    Calls Qt's 'const QSharedPointer<QFontDialogOptions>
+    &QPlatformFontDialogHelper::options() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdialoghelper.html#options
+
+    Returns
+    -------
+
+    Optional[QFontDialogOptions]
+      The cute object the QSharedPointer<QFontDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  const QSharedPointer<QFontDialogOptions>
+    #      &QPlatformFontDialogHelper::options() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QPlatformFontDialogHelper7optionsEv',
+    )
+    from . import QFontDialogOptions
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QPlatformFontDialogHelper__qsp_QFontDialogOptions')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +293,33 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
     a0 : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
+
+  @overload(QFontDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QFontDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QPlatformFontDialogHelper::setOptions(const
+    QSharedPointer<QFontDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdialoghelper.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QFontDialogOptions]
+      Passed on as a QSharedPointer<QFontDialogOptions> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QPlatformFontDialogHelper::setOptions(const
+    #      QSharedPointer<QFontDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN25QPlatformFontDialogHelper10setOptionsERK14QSharedPointe'
+        'rI18QFontDialogOptionsE',
+        self._sharedOf(options, 'QtGui',
+        'QPlatformFontDialogHelper__qsp_QFontDialogOptions'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,29 +407,3 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
         'ritual_ZN25QPlatformFontDialogHelper12fontSelectedERK5QFont',
         self._valueOf(font),
     )
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'const QSharedPointer<QFontDialogOptions>
-    &QPlatformFontDialogHelper::options() const': gives
-    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformFontDialogHelper.options' has no cute function yet. Qt's "
-        "'const QSharedPointer<QFontDialogOptions> "
-        "&QPlatformFontDialogHelper::options() const': gives "
-        "'QSharedPointer<QFontDialogOptions>', which has no cute class yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformFontDialogHelper::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': names
-    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformFontDialogHelper.setOptions' has no cute function yet. "
-        "Qt's 'void QPlatformFontDialogHelper::setOptions(const "
-        "QSharedPointer<QFontDialogOptions> &options)': names "
-        "'QSharedPointer<QFontDialogOptions>', which has no cute class yet.")

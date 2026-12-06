@@ -775,3 +775,28 @@ void ritual_set_24QQuickAnimatorController18m_runningAnimators(
     const QSet<QQuickAnimatorJob *> *value) {
   self->m_runningAnimators = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  a QSharedPointer<QAbstractAnimationJob> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob *ritual_get_QQuickAnimatorController__qsp_QAbstractAnimationJob(
+    QSharedPointer<QAbstractAnimationJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QAbstractAnimationJob> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QAbstractAnimationJob> *ritual_share_QQuickAnimatorController__qsp_QAbstractAnimationJob(
+    QAbstractAnimationJob *self) {
+  return new QSharedPointer<QAbstractAnimationJob>(self);
+}
+
+//  a QSharedPointer<QAbstractAnimationJob> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickAnimatorController__qsp_QAbstractAnimationJob(
+    QSharedPointer<QAbstractAnimationJob> *self) {
+  delete self;
+}

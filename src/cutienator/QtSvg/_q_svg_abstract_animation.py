@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QSvgAbstractAnimatedProperty, QSvgEasingInterface
 else:
@@ -32,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSvgAbstractAnimatedProperty = WAIT['QSvgAbstractAnimatedProperty']
+  QSvgEasingInterface = WAIT['QSvgEasingInterface']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,13 +48,14 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgAbstractAnimation that has a ritual and that
-  Python can call so far, 12 names in all: 'animationType',
+  Python can call so far, 13 names in all: 'animationType',
   'evaluateAnimation', 'setRunningTime', 'start', 'duration',
-  'setIterationCount', 'iterationCount', 'easing', 'appendProperty',
-  'properties', 'finished', 'isActive'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QSvgAbstractAnimation that Python
-  can read are attributes, 5 in all: 'm_start', 'm_duration', 'm_finished',
-  'm_iterationCount', 'm_properties'; see the section 'NAMESPACE'.
+  'setIterationCount', 'iterationCount', 'setEasing', 'easing',
+  'appendProperty', 'properties', 'finished', 'isActive'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgAbstractAnimation that Python can read are attributes, 5 in all:
+  'm_start', 'm_duration', 'm_finished', 'm_iterationCount', 'm_properties';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +66,7 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 19 functions Qt declares: 4 forbidden; 1 the compiler refuses its
-  ritual as it would be written here.
+  4 of the 19 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -78,9 +79,6 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgAbstractAnimation.
-  - Each name of Qt's QSvgAbstractAnimation that has no cute function yet,
-    'setEasing', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QSvgAbstractAnimation, each a class in here
@@ -482,6 +480,32 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
         count,
     )
 
+  @overload(QSvgEasingInterface)
+  @overload(NoneType)
+  def setEasing(self, easing: Optional[QSvgEasingInterface]) -> None:
+    """
+    Calls Qt's 'void QSvgAbstractAnimation::setEasing(QSvgEasingInterfacePtr
+    easing)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgabstractanimation.html#setEasing
+
+    Parameters
+    ----------
+
+    easing : Optional[QSvgEasingInterface]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QSvgEasingInterface> of C++; Python must have owned it
+      alone. None is passed on as no object.
+    """
+    #  void QSvgAbstractAnimation::setEasing(QSvgEasingInterfacePtr easing)
+    self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_ZN21QSvgAbstractAnimation9setEasingESt10unique_ptrI19QSvgEa'
+        'singInterfaceSt14default_deleteIS1_EE',
+        self._addressOf(easing),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,21 +607,6 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN21QSvgAbstractAnimation14appendPropertyEP28QSvgAbst'
           'ractAnimatedProperty')
     self._callAs('QSvgAbstractAnimation', ritual, self._addressOf(property))
-
-  @staticmethod
-  def setEasing(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgAbstractAnimation::setEasing(QSvgEasingInterfacePtr
-    easing)': the compiler refuses its ritual as it would be written here:
-    call to deleted constructor of 'QSvgEasingInterfacePtr' (aka
-    'std::unique_ptr<QSvgEasingInterface>').
-    """
-    raise NotImplementedError(
-        "'QSvgAbstractAnimation.setEasing' has no cute function yet. Qt's "
-        "'void QSvgAbstractAnimation::setEasing(QSvgEasingInterfacePtr "
-        "easing)': the compiler refuses its ritual as it would be written "
-        "here: call to deleted constructor of 'QSvgEasingInterfacePtr' (aka "
-        "'std::unique_ptr<QSvgEasingInterface>').")
 
 
 #  Qt's 'QList<QSvgAbstractAnimation *>': the list of QSvgAbstractAnimation,

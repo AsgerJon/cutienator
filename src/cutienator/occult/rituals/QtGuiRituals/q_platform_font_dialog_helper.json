@@ -34,6 +34,21 @@
     ],
     "ritual_ZN25QPlatformFontDialogHelper12fontSelectedERK5QFont": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QPlatformFontDialogHelper9m_options": [
+      "address", "address"
+    ],
+    "ritual_set_25QPlatformFontDialogHelper9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QPlatformFontDialogHelper__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QPlatformFontDialogHelper__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QPlatformFontDialogHelper__qsp_QFontDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

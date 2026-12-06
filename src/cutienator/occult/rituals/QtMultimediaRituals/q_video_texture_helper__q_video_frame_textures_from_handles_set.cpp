@@ -7,6 +7,55 @@
 #include <QtMultimedia/6.12.0/QtMultimedia/private/qvideoframetexturefromsource_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <cstring>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtMultimedia/private/qvideoframetexturefromsource_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 53, as _ZN19QVideoTextureHelper33QVideoFrameTexturesFromHandlesSetD2Ev
+namespace QVideoTextureHelper {
+inline QVideoFrameTexturesFromHandlesSet::~QVideoFrameTexturesFromHandlesSet() = default;
+}  // namespace QVideoTextureHelper
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 10, as _ZN19QVideoTextureHelper38QVideoFrameTexturesFromRhiTextureArrayC2EOSt5arrayISt10unique_ptrI11QRhiTextureSt14default_deleteIS3_EELm3EE
+namespace QVideoTextureHelper {
+inline QVideoFrameTexturesFromRhiTextureArray::QVideoFrameTexturesFromRhiTextureArray(RhiTextureArray &&rhiTextures)
+    : m_rhiTextures(std::move(rhiTextures))
+{
+}
+}  // namespace QVideoTextureHelper
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 18, as _ZNK19QVideoTextureHelper38QVideoFrameTexturesFromRhiTextureArray7textureEj
+namespace QVideoTextureHelper {
+inline QRhiTexture *QVideoFrameTexturesFromRhiTextureArray::texture(uint plane) const
+{
+    return plane < m_rhiTextures.size() ? m_rhiTextures[plane].get() : nullptr;
+}
+}  // namespace QVideoTextureHelper
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 16, as _ZN19QVideoTextureHelper38QVideoFrameTexturesFromRhiTextureArrayD2Ev
+namespace QVideoTextureHelper {
+inline QVideoFrameTexturesFromRhiTextureArray::~QVideoFrameTexturesFromRhiTextureArray() = default;
+}  // namespace QVideoTextureHelper
+
+//  from ../qtmultimedia/src/multimedia/video/qvideoframetexturefromsource.cpp, line 45, as _ZN19QVideoTextureHelper33QVideoFrameTexturesFromHandlesSetC1EOSt5arrayISt10unique_ptrI11QRhiTextureSt14default_deleteIS3_EELm3EES2_I26QVideoFrameTexturesHandlesS4_IS9_EE
+namespace QVideoTextureHelper {
+inline QVideoFrameTexturesFromHandlesSet::QVideoFrameTexturesFromHandlesSet(
+        RhiTextureArray &&rhiTextures, QVideoFrameTexturesHandlesUPtr handles)
+    : QVideoFrameTexturesFromRhiTextureArray(std::move(rhiTextures)),
+      m_textureHandles(std::move(handles))
+{
+}
+}  // namespace QVideoTextureHelper
+//  -----------------------------------------------------------------------
 
 //  A QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet that Python can take functions over in. Every QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet
 //  Python makes is one. Each function below asks the Python
@@ -87,4 +136,22 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QVideoTextureHelper_QVideoFrameTexturesFromHandlesSet__QVideoFrameTexturesHandlesUPtr(
     QVideoFrameTexturesHandlesUPtr *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMultimedia/6.12.0/QtMultimedia/private/qhwvideobuffer_p.h>
+
+//  QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::QVideoFrameTextur
+//      esFromHandlesSet(RhiTextureArray &&rhiTextures,
+//      QVideoFrameTexturesHandlesUPtr handles)
+extern "C" Q_DECL_EXPORT
+QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet *ritual_ZN19QVideoTextureHelper33QVideoFrameTexturesFromHandlesSetC1EOSt5arrayISt10unique_ptrI11QRhiTextureSt14default_deleteIS3_EELm3EES2_I26QVideoFrameTexturesHandlesS4_IS9_EE(
+    QVideoTextureHelper::RhiTextureArray *rhiTextures,
+    QVideoFrameTexturesHandles *handles) {
+  return new CuteQVideoTextureHelper_QVideoFrameTexturesFromHandlesSet(
+      std::move(*rhiTextures),
+      std::unique_ptr<QVideoFrameTexturesHandles>(handles));
 }

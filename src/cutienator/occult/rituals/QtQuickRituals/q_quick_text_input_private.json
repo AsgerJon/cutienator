@@ -669,6 +669,18 @@
     ],
     "ritual_set_22QQuickTextInputPrivate17selectByTouchDrag": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextInputPrivate15cursorComponent": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate15cursorComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTextInputPrivate11m_validator": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTextInputPrivate11m_validator": [
+      "nothing", "address", "address"
     ]
   }
 }

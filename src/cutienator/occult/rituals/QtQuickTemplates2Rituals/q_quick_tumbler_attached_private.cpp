@@ -226,3 +226,28 @@ void ritual_set_28QQuickTumblerAttachedPrivate12displacement(
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)
+
+//  reads the data member QPointer<QQuickTumbler>
+//      QQuickTumblerAttachedPrivate::tumbler
+extern "C" Q_DECL_EXPORT
+QQuickTumbler *ritual_get_28QQuickTumblerAttachedPrivate7tumbler(
+    QQuickTumblerAttachedPrivate *self) {
+  return (self->tumbler).data();
+}
+
+//  writes the data member QPointer<QQuickTumbler>
+//      QQuickTumblerAttachedPrivate::tumbler
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickTumblerAttachedPrivate7tumbler(
+    QQuickTumblerAttachedPrivate *self,
+    QQuickTumbler *value) {
+  self->tumbler = QPointer<QQuickTumbler>(value);
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)

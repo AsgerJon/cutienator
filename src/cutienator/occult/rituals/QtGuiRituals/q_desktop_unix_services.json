@@ -98,6 +98,10 @@
     ],
     "ritual_ZN20QDesktopUnixServices17openUrlWithPortalERK4QUrlRK7QString": [
       "bool", "address", "address", "text"
+    ],
+    "ritual_get_20QDesktopUnixServices9m_watcher": ["address", "address"],
+    "ritual_set_20QDesktopUnixServices9m_watcher": [
+      "nothing", "address", "address"
     ]
   }
 }

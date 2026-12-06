@@ -48,8 +48,8 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
   that Python can call so far, 8 names in all: 'isRequired', 'run',
   'setPooler', 'setReserved', 'reserved', 'id', 'setId', 'type'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DCore::AspectTaskRunnable that Python can read are attributes, 6 in all:
-  'm_dependers', 'm_dependerCount', 'm_service', 'm_pooler', 'm_id',
+  Qt3DCore::AspectTaskRunnable that Python can read are attributes, 7 in all:
+  'm_job', 'm_dependers', 'm_dependerCount', 'm_service', 'm_pooler', 'm_id',
   'm_reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -57,6 +57,9 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
 
   - Qt's 'Qt3DCore::AspectTaskRunnable::~AspectTaskRunnable()': the
     destructor: Python never removes a C++ Qt3DCore::AspectTaskRunnable.
+  - Qt's 'writes the data member QSharedPointer<QAspectJob>
+    Qt3DCore::AspectTaskRunnable::m_job': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -105,6 +108,7 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_job = Field()
   m_dependers = Field()
   m_dependerCount = Field()
   m_service = Field()
@@ -117,6 +121,22 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_job.GET
+  def _getM_job(self) -> Optional[Qt3DCore.QAspectJob]:
+    """
+    Reads Qt's data member 'QSharedPointer<Qt3DCore::QAspectJob>
+    Qt3DCore::AspectTaskRunnable::m_job'.
+    """
+    #  reads the data member QSharedPointer<QAspectJob>
+    #      Qt3DCore::AspectTaskRunnable::m_job
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore18AspectTaskRunnable5m_job',
+    )
+    return Qt3DCore.QAspectJob._cuteShared(
+        address,
+        'Qt3DCore',
+        'Qt3DCore_AspectTaskRunnable__qsp_Qt3DCore_QAspectJob')
 
   @m_dependers.GET
   def _getM_dependers(self) -> QList[AspectTaskRunnable]:

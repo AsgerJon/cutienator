@@ -94,6 +94,15 @@
     ],
     "ritual_set_36QLowEnergyControllerPrivateBluezDBus4jobs": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QLowEnergyControllerPrivateBluezDBus__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_share_QLowEnergyControllerPrivateBluezDBus__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_drop_QLowEnergyControllerPrivateBluezDBus__qsp_QLowEnergyServicePrivate": [
+      "nothing", "address"
     ]
   }
 }

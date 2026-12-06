@@ -67,14 +67,14 @@ class QQuickAbstractButtonPrivate(QQuickControlPrivate):
   'executeIndicator', 'itemImplicitWidthChanged',
   'itemImplicitHeightChanged', 'itemDestroyed'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
-  QQuickAbstractButtonPrivate that Python can read are attributes, 29 in all:
+  QQuickAbstractButtonPrivate that Python can read are attributes, 30 in all:
   'explicitText', 'down', 'explicitDown', 'pressed', 'keepPressed',
   'checked', 'checkable', 'autoExclusive', 'autoRepeat', 'wasHeld',
   'wasDoubleClick', 'wasEnabledBeforeTrigger', 'holdTimer', 'delayTimer',
   'repeatTimer', 'repeatDelay', 'repeatInterval', 'animateTimer',
   'shortcutId', 'shortcut', 'lastTouchReleaseTimestamp', 'text', 'icon',
   'effectiveIcon', 'pressPoint', 'movePoint', 'pressButtons', 'display',
-  'group'; see the section 'NAMESPACE'.
+  'group', 'action'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +82,9 @@ class QQuickAbstractButtonPrivate(QQuickControlPrivate):
   - Qt's 'const QQuickAbstractButton *QQuickAbstractButtonPrivate::q_func()
     const': takes in Python what 'QQuickAbstractButton
     *QQuickAbstractButtonPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickAction>
+    QQuickAbstractButtonPrivate::action': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -212,6 +215,7 @@ class QQuickAbstractButtonPrivate(QQuickControlPrivate):
   pressButtons = Field()
   display = Field()
   group = Field()
+  action = Field()
 
   #  Virtual Variables
 
@@ -549,6 +553,20 @@ class QQuickAbstractButtonPrivate(QQuickControlPrivate):
     )
     from . import QQuickButtonGroup
     return QQuickButtonGroup._cuteAt(address)
+
+  @action.GET
+  def _getAction(self) -> Optional[QQuickAction]:
+    """
+    Reads Qt's data member 'QPointer<QQuickAction>
+    QQuickAbstractButtonPrivate::action'.
+    """
+    #  reads the data member QPointer<QQuickAction>
+    #      QQuickAbstractButtonPrivate::action
+    address = self.uglySide.call(
+        'ritual_get_27QQuickAbstractButtonPrivate6action',
+    )
+    from . import QQuickAction
+    return QQuickAction._cuteAt(address)
 
   def centerPressPoint(self) -> QPointF:
     """

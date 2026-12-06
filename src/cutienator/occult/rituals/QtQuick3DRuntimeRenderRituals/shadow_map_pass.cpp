@@ -189,3 +189,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_13ShadowMapPass7enabled(ShadowMapPass *self, bool value) {
   self->enabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershadowmap_p.h>
+
+//  reads the data member std::shared_ptr<QSSGRenderShadowMap>
+//      ShadowMapPass::shadowMapManager
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderShadowMap> *ritual_get_13ShadowMapPass16shadowMapManager(
+    ShadowMapPass *self) {
+  return new std::shared_ptr<QSSGRenderShadowMap>(self->shadowMapManager);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderShadowMap>
+//      ShadowMapPass::shadowMapManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ShadowMapPass16shadowMapManager(
+    ShadowMapPass *self,
+    const std::shared_ptr<QSSGRenderShadowMap> *value) {
+  self->shadowMapManager = value ? *value : std::shared_ptr<QSSGRenderShadowMap>();
+}
+
+//  a std::shared_ptr<QSSGRenderShadowMap> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderShadowMap *ritual_get_ShadowMapPass__ssp_QSSGRenderShadowMap(
+    std::shared_ptr<QSSGRenderShadowMap> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderShadowMap> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderShadowMap> *ritual_share_ShadowMapPass__ssp_QSSGRenderShadowMap(
+    QSSGRenderShadowMap *self) {
+  return new std::shared_ptr<QSSGRenderShadowMap>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderShadowMap> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_ShadowMapPass__ssp_QSSGRenderShadowMap(
+    std::shared_ptr<QSSGRenderShadowMap> *self) {
+  delete self;
+}

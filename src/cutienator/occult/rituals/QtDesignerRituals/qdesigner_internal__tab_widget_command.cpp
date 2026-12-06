@@ -334,3 +334,43 @@ void ritual_set_18qdesigner_internal16TabWidgetCommand10m_itemIcon(
     const QIcon *value) {
   self->m_itemIcon = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QTabWidget>
+//      qdesigner_internal::TabWidgetCommand::m_tabWidget
+extern "C" Q_DECL_EXPORT
+QTabWidget *ritual_get_18qdesigner_internal16TabWidgetCommand11m_tabWidget(
+    qdesigner_internal::TabWidgetCommand *self) {
+  return (self->m_tabWidget).data();
+}
+
+//  writes the data member QPointer<QTabWidget>
+//      qdesigner_internal::TabWidgetCommand::m_tabWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16TabWidgetCommand11m_tabWidget(
+    qdesigner_internal::TabWidgetCommand *self,
+    QTabWidget *value) {
+  self->m_tabWidget = QPointer<QTabWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::TabWidgetCommand::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal16TabWidgetCommand8m_widget(
+    qdesigner_internal::TabWidgetCommand *self) {
+  return (self->m_widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::TabWidgetCommand::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16TabWidgetCommand8m_widget(
+    qdesigner_internal::TabWidgetCommand *self,
+    QWidget *value) {
+  self->m_widget = QPointer<QWidget>(value);
+}

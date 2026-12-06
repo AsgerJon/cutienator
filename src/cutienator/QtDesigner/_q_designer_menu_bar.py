@@ -83,10 +83,10 @@ class QDesignerMenuBar(QMenuBar):
   'showMenu', 'hideMenu', 'safeActionAt', 'swapActions',
   'updateCurrentAction', 'movePrevious', 'moveNext'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's QDesignerMenuBar
-  that Python can read are attributes, 7 in all: 'm_addMenu',
+  that Python can read are attributes, 9 in all: 'm_addMenu', 'm_activeMenu',
   'm_startPosition', 'm_currentIndex', 'm_editor', 'm_dragging',
-  'm_lastMenuActionIndex', 'm_promotionTaskMenu'; see the section
-  'NAMESPACE'.
+  'm_lastMenuActionIndex', 'm_lastFocusWidget', 'm_promotionTaskMenu'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +97,12 @@ class QDesignerMenuBar(QMenuBar):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerMenuBar::~QDesignerMenuBar()': the destructor: Python
     never removes a C++ QDesignerMenuBar.
+  - Qt's 'writes the data member QPointer<QMenu>
+    QDesignerMenuBar::m_activeMenu': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QDesignerMenuBar::m_lastFocusWidget': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -218,11 +224,13 @@ class QDesignerMenuBar(QMenuBar):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_addMenu = Field()
+  m_activeMenu = Field()
   m_startPosition = Field()
   m_currentIndex = Field()
   m_editor = Field()
   m_dragging = Field()
   m_lastMenuActionIndex = Field()
+  m_lastFocusWidget = Field()
   m_promotionTaskMenu = Field()
 
   #  Virtual Variables
@@ -240,6 +248,18 @@ class QDesignerMenuBar(QMenuBar):
     address = self.uglySide.call('ritual_get_16QDesignerMenuBar9m_addMenu')
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  @m_activeMenu.GET
+  def _getM_activeMenu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu> QDesignerMenuBar::m_activeMenu'.
+    """
+    #  reads the data member QPointer<QMenu> QDesignerMenuBar::m_activeMenu
+    address = self.uglySide.call(
+        'ritual_get_16QDesignerMenuBar12m_activeMenu',
+    )
+    from ..QtWidgets import QMenu
+    return QMenu._cuteAt(address)
 
   @m_startPosition.GET
   def _getM_startPosition(self) -> QPoint:
@@ -294,6 +314,19 @@ class QDesignerMenuBar(QMenuBar):
     return self.uglySide.call(
         'ritual_get_16QDesignerMenuBar21m_lastMenuActionIndex',
     )
+
+  @m_lastFocusWidget.GET
+  def _getM_lastFocusWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QDesignerMenuBar::m_lastFocusWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QDesignerMenuBar::m_lastFocusWidget
+    address = self.uglySide.call(
+        'ritual_get_16QDesignerMenuBar17m_lastFocusWidget',
+    )
+    return QWidget._cuteAt(address)
 
   @m_promotionTaskMenu.GET
   def _getM_promotionTaskMenu(

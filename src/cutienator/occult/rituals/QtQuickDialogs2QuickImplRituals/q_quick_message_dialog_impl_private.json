@@ -32,6 +32,21 @@
     ],
     "ritual_set_30QQuickMessageDialogImplPrivate18m_showDetailedText": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickMessageDialogImplPrivate7options": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickMessageDialogImplPrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

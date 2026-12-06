@@ -54,3 +54,26 @@ void ritual_set_11QQmlPrivate24SingletonInstanceFunctor8m_engine(
     QQmlEngine *value) {
   self->m_engine = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QObject>
+//      QQmlPrivate::SingletonInstanceFunctor::m_object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_11QQmlPrivate24SingletonInstanceFunctor8m_object(
+    QQmlPrivate::SingletonInstanceFunctor *self) {
+  return (self->m_object).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QQmlPrivate::SingletonInstanceFunctor::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate24SingletonInstanceFunctor8m_object(
+    QQmlPrivate::SingletonInstanceFunctor *self,
+    QObject *value) {
+  self->m_object = QPointer<QObject>(value);
+}

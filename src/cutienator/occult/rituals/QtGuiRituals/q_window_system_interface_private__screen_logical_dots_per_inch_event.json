@@ -25,6 +25,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiY": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent6screen": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent6screen": [
+      "nothing", "address", "address"
     ]
   }
 }

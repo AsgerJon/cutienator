@@ -13,6 +13,7 @@ QQmlPropertyPrivate binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import builtins
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -71,8 +72,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   'write', 'propertyIndex', 'findSignalByName', 'findPropertyByName',
   'connect', 'flushSignal', 'urlSequence'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQmlPropertyPrivate that
-  Python can read are attributes, 3 in all: 'core', 'valueTypeData',
-  'nameCache'; see the section 'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'engine', 'object', 'core',
+  'valueTypeData', 'nameCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +105,12 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     QString &propertyName, const QQmlRefPointer<QQmlContextData> &context,
     QQmlPropertyPrivate::InitFlags flags)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
+  - Qt's 'writes the data member QPointer<QQmlEngine>
+    QQmlPropertyPrivate::engine': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQmlPropertyPrivate::object': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -680,10 +687,10 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     return QQmlPropertyPrivate.ResolvedAlias._cuteOwning(address)
 
   @staticmethod
-  @overload(QObject, QQmlPropertyIndex, object, QQmlPropertyIndex)
-  @overload(QObject, QQmlPropertyIndex, object, NoneType)
-  @overload(NoneType, QQmlPropertyIndex, object, QQmlPropertyIndex)
-  @overload(NoneType, QQmlPropertyIndex, object, NoneType)
+  @overload(QObject, QQmlPropertyIndex, builtins.object, QQmlPropertyIndex)
+  @overload(QObject, QQmlPropertyIndex, builtins.object, NoneType)
+  @overload(NoneType, QQmlPropertyIndex, builtins.object, QQmlPropertyIndex)
+  @overload(NoneType, QQmlPropertyIndex, builtins.object, NoneType)
   def findAliasTarget(
       object: Optional[QObject],
       bindingIndex: QQmlPropertyIndex,
@@ -1423,6 +1430,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  object = Field()
   core = Field()
   valueTypeData = Field()
   nameCache = Field()
@@ -1432,6 +1441,27 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QPointer<QQmlEngine>
+    QQmlPropertyPrivate::engine'.
+    """
+    #  reads the data member QPointer<QQmlEngine> QQmlPropertyPrivate::engine
+    address = self.uglySide.call('ritual_get_19QQmlPropertyPrivate6engine')
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @object.GET
+  def _getObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject> QQmlPropertyPrivate::object'.
+    """
+    #  reads the data member QPointer<QObject> QQmlPropertyPrivate::object
+    address = self.uglySide.call('ritual_get_19QQmlPropertyPrivate6object')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @core.GET
   def _getCore(self) -> QQmlPropertyData:

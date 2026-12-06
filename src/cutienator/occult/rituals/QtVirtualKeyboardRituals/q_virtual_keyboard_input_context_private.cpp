@@ -1173,3 +1173,63 @@ void ritual_set_35QVirtualKeyboardInputContextPrivate10activeKeys(
     const QSet<unsigned int> *value) {
   self->activeKeys = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/qquickitem.h>
+#include <QtVirtualKeyboard/qvirtualkeyboardobserver.h>
+
+//  reads the data member QPointer<QObject>
+//      QVirtualKeyboardInputContextPrivate::inputPanel
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_35QVirtualKeyboardInputContextPrivate10inputPanel(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return (self->inputPanel).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QVirtualKeyboardInputContextPrivate::inputPanel
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate10inputPanel(
+    QVirtualKeyboardInputContextPrivate *self,
+    QObject *value) {
+  self->inputPanel = QPointer<QObject>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QVirtualKeyboardInputContextPrivate::dimmer
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_35QVirtualKeyboardInputContextPrivate6dimmer(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return (self->dimmer).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QVirtualKeyboardInputContextPrivate::dimmer
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate6dimmer(
+    QVirtualKeyboardInputContextPrivate *self,
+    QQuickItem *value) {
+  self->dimmer = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QVirtualKeyboardObserver>
+//      QVirtualKeyboardInputContextPrivate::keyboardObserver
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardObserver *ritual_get_35QVirtualKeyboardInputContextPrivate16keyboardObserver(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return (self->keyboardObserver).data();
+}
+
+//  writes the data member QPointer<QVirtualKeyboardObserver>
+//      QVirtualKeyboardInputContextPrivate::keyboardObserver
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate16keyboardObserver(
+    QVirtualKeyboardInputContextPrivate *self,
+    QVirtualKeyboardObserver *value) {
+  self->keyboardObserver = QPointer<QVirtualKeyboardObserver>(value);
+}

@@ -49,9 +49,10 @@ class Qt3DQuickWindowPrivate(QWindowPrivate):
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
   Qt3DExtras::Quick::Qt3DQuickWindowPrivate that Python can read are
-  attributes, 8 in all: 'm_engine', 'm_renderAspect', 'm_inputAspect',
-  'm_logicAspect', 'm_source', 'm_initialized', 'm_cameraAspectRatioMode',
-  'm_incubationController'; see the section 'NAMESPACE'.
+  attributes, 9 in all: 'm_engine', 'm_renderAspect', 'm_inputAspect',
+  'm_logicAspect', 'm_source', 'm_initialized', 'm_camera',
+  'm_cameraAspectRatioMode', 'm_incubationController'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +61,9 @@ class Qt3DQuickWindowPrivate(QWindowPrivate):
     *Qt3DExtras::Quick::Qt3DQuickWindowPrivate::q_func() const': takes in
     Python what 'Qt3DQuickWindow
     *Qt3DExtras::Quick::Qt3DQuickWindowPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<Qt3DRender::QCamera>
+    Qt3DExtras::Quick::Qt3DQuickWindowPrivate::m_camera': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -108,6 +112,7 @@ class Qt3DQuickWindowPrivate(QWindowPrivate):
   m_logicAspect = Field()
   m_source = Field()
   m_initialized = Field()
+  m_camera = Field()
   m_cameraAspectRatioMode = Field()
   m_incubationController = Field()
 
@@ -201,6 +206,19 @@ class Qt3DQuickWindowPrivate(QWindowPrivate):
         'ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate13m_initializ'
         'ed',
     )
+
+  @m_camera.GET
+  def _getM_camera(self) -> Optional[Qt3DRender.QCamera]:
+    """
+    Reads Qt's data member 'QPointer<Qt3DRender::QCamera>
+    Qt3DExtras::Quick::Qt3DQuickWindowPrivate::m_camera'.
+    """
+    #  reads the data member QPointer<Qt3DRender::QCamera>
+    #      Qt3DExtras::Quick::Qt3DQuickWindowPrivate::m_camera
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras5Quick22Qt3DQuickWindowPrivate8m_camera',
+    )
+    return Qt3DRender.QCamera._cuteAt(address)
 
   @m_cameraAspectRatioMode.GET
   def _getM_cameraAspectRatioMode(

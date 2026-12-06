@@ -158,3 +158,47 @@ void ritual_set_17ReflectionMapPass12m_includeSTO(
     bool value) {
   self->m_includeSTO = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderreflectionmap_p.h>
+
+//  reads the data member std::shared_ptr<QSSGRenderReflectionMap>
+//      ReflectionMapPass::reflectionMapManager
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderReflectionMap> *ritual_get_17ReflectionMapPass20reflectionMapManager(
+    ReflectionMapPass *self) {
+  return new std::shared_ptr<QSSGRenderReflectionMap>(self->reflectionMapManager);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderReflectionMap>
+//      ReflectionMapPass::reflectionMapManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ReflectionMapPass20reflectionMapManager(
+    ReflectionMapPass *self,
+    const std::shared_ptr<QSSGRenderReflectionMap> *value) {
+  self->reflectionMapManager = value ? *value : std::shared_ptr<QSSGRenderReflectionMap>();
+}
+
+//  a std::shared_ptr<QSSGRenderReflectionMap> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderReflectionMap *ritual_get_ReflectionMapPass__ssp_QSSGRenderReflectionMap(
+    std::shared_ptr<QSSGRenderReflectionMap> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderReflectionMap> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderReflectionMap> *ritual_share_ReflectionMapPass__ssp_QSSGRenderReflectionMap(
+    QSSGRenderReflectionMap *self) {
+  return new std::shared_ptr<QSSGRenderReflectionMap>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderReflectionMap> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_ReflectionMapPass__ssp_QSSGRenderReflectionMap(
+    std::shared_ptr<QSSGRenderReflectionMap> *self) {
+  delete self;
+}

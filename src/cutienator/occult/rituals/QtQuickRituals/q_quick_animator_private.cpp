@@ -357,3 +357,24 @@ void ritual_set_21QQuickAnimatorPrivate11toIsDefined(
     uint value) {
   self->toIsDefined = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+//  reads the data member QPointer<QQuickItem> QQuickAnimatorPrivate::target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_21QQuickAnimatorPrivate6target(
+    QQuickAnimatorPrivate *self) {
+  return (self->target).data();
+}
+
+//  writes the data member QPointer<QQuickItem> QQuickAnimatorPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickAnimatorPrivate6target(
+    QQuickAnimatorPrivate *self,
+    QQuickItem *value) {
+  self->target = QPointer<QQuickItem>(value);
+}

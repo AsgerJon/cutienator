@@ -60,9 +60,10 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
   'setSectionOrientation', 'handleEventPoint', 'resetDragData',
   'resetSectionOverlay'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQuickTableViewSectionDragHandler that Python can read are attributes, 5 in
-  all: 'm_source', 'm_destination', 'm_sectionOrientation', 'm_dragPoint',
-  'm_step'; see the section 'NAMESPACE'.
+  QQuickTableViewSectionDragHandler that Python can read are attributes, 8 in
+  all: 'm_grabResult', 'm_drag', 'm_source', 'm_destination', 'm_dropArea',
+  'm_sectionOrientation', 'm_dragPoint', 'm_step'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,6 +77,15 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
     'QQuickTableViewSectionDragHandler::~QQuickTableViewSectionDragHandler(
     )': the destructor: Python never removes a C++
     QQuickTableViewSectionDragHandler.
+  - Qt's 'writes the data member QSharedPointer<QQuickItemGrabResult>
+    QQuickTableViewSectionDragHandler::m_grabResult': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QDrag>
+    QQuickTableViewSectionDragHandler::m_drag': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickDropArea>
+    QQuickTableViewSectionDragHandler::m_dropArea': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -129,8 +139,11 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_grabResult = Field()
+  m_drag = Field()
   m_source = Field()
   m_destination = Field()
+  m_dropArea = Field()
   m_sectionOrientation = Field()
   m_dragPoint = Field()
   m_step = Field()
@@ -140,6 +153,37 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_grabResult.GET
+  def _getM_grabResult(self) -> Optional[QQuickItemGrabResult]:
+    """
+    Reads Qt's data member 'QSharedPointer<QQuickItemGrabResult>
+    QQuickTableViewSectionDragHandler::m_grabResult'.
+    """
+    #  reads the data member QSharedPointer<QQuickItemGrabResult>
+    #      QQuickTableViewSectionDragHandler::m_grabResult
+    address = self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler12m_grabResult',
+    )
+    from . import QQuickItemGrabResult
+    return QQuickItemGrabResult._cuteShared(
+        address,
+        'QtQuick',
+        'QQuickTableViewSectionDragHandler__qsp_QQuickItemGrabResult')
+
+  @m_drag.GET
+  def _getM_drag(self) -> Optional[QDrag]:
+    """
+    Reads Qt's data member 'QPointer<QDrag>
+    QQuickTableViewSectionDragHandler::m_drag'.
+    """
+    #  reads the data member QPointer<QDrag>
+    #      QQuickTableViewSectionDragHandler::m_drag
+    address = self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler6m_drag',
+    )
+    from ..QtGui import QDrag
+    return QDrag._cuteAt(address)
 
   @m_source.GET
   def _getM_source(self) -> int:
@@ -162,6 +206,20 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
     return self.uglySide.call(
         'ritual_get_33QQuickTableViewSectionDragHandler13m_destination',
     )
+
+  @m_dropArea.GET
+  def _getM_dropArea(self) -> Optional[QQuickDropArea]:
+    """
+    Reads Qt's data member 'QPointer<QQuickDropArea>
+    QQuickTableViewSectionDragHandler::m_dropArea'.
+    """
+    #  reads the data member QPointer<QQuickDropArea>
+    #      QQuickTableViewSectionDragHandler::m_dropArea
+    address = self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler10m_dropArea',
+    )
+    from . import QQuickDropArea
+    return QQuickDropArea._cuteAt(address)
 
   @m_sectionOrientation.GET
   def _getM_sectionOrientation(self) -> Qt.Orientation:

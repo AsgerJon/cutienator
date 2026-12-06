@@ -26,6 +26,15 @@
     ],
     "ritual_drop_QGeoTileRequestManager__QSharedPointer_QGeoTileTexture": [
       "nothing", "address"
+    ],
+    "ritual_get_QGeoTileRequestManager__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QGeoTileRequestManager__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QGeoTileRequestManager__qsp_QGeoTileTexture": [
+      "nothing", "address"
     ]
   }
 }

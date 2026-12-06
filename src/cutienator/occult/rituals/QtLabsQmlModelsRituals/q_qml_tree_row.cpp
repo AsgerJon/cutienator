@@ -148,6 +148,13 @@ inline void QQmlTreeRow::unpackVariantMap(const QVariantMap &variantMap)
         }
     }
 }
+
+//  from ../qtdeclarative/src/labs/models/qqmltreerow.cpp, line 38, as _ZN11QQmlTreeRow11insertChildEiSt10unique_ptrIS_St14default_deleteIS_EE
+inline void QQmlTreeRow::insertChild(int index, std::unique_ptr<QQmlTreeRow> child)
+{
+    child->setParent(this);
+    m_children.insert(m_children.begin() + index, std::move(child));
+}
 //  -----------------------------------------------------------------------
 
 //  QQmlTreeRow::QQmlTreeRow(QQmlTreeRow *parentItem)
@@ -350,6 +357,26 @@ void ritual_set_11QQmlTreeRow7dataMap(
     QQmlTreeRow *self,
     const QMap<QString, QVariant> *value) {
   self->dataMap = *value;
+}
+
+#endif  // QT_CONFIG(qml_tree_model)
+#endif  // QT_CONFIG(qml_tree_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_tree_model)
+#if QT_CONFIG(qml_tree_model)
+
+//  void QQmlTreeRow::insertChild(int index, std::unique_ptr<QQmlTreeRow>
+//      child)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlTreeRow11insertChildEiSt10unique_ptrIS_St14default_deleteIS_EE(
+    QQmlTreeRow *self,
+    int index,
+    QQmlTreeRow *child) {
+  self->insertChild(index, std::unique_ptr<QQmlTreeRow>(child));
 }
 
 #endif  // QT_CONFIG(qml_tree_model)

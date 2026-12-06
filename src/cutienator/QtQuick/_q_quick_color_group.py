@@ -76,8 +76,8 @@ class QQuickColorGroup(QObject):
   'windowChanged', 'windowTextChanged', 'placeholderTextChanged',
   'accentChanged', 'changed', 'defaultGroupTag', 'currentColorGroup',
   'color'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QQuickColorGroup that Python can read are attributes, 1 in
-  all: 'm_groupTag'; see the section 'NAMESPACE'.
+  members of Qt's QQuickColorGroup that Python can read are attributes, 2 in
+  all: 'm_groupTag', 'm_colorProvider'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +89,9 @@ class QQuickColorGroup(QObject):
   - Qt's 'QQuickPaletteColorProvider &QQuickColorGroup::colorProvider()':
     takes in Python what 'const QQuickPaletteColorProvider
     &QQuickColorGroup::colorProvider() const' takes.
+  - Qt's 'writes the data member std::shared_ptr<QQuickPaletteColorProvider>
+    QQuickColorGroup::m_colorProvider': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -258,6 +261,7 @@ class QQuickColorGroup(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_groupTag = Field()
+  m_colorProvider = Field()
 
   #  Virtual Variables
 
@@ -276,6 +280,23 @@ class QQuickColorGroup(QObject):
     return QPalette.ColorGroup(self.uglySide.call(
         'ritual_get_16QQuickColorGroup10m_groupTag',
     ))
+
+  @m_colorProvider.GET
+  def _getM_colorProvider(self) -> Optional[QQuickPaletteColorProvider]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QQuickPaletteColorProvider>
+    QQuickColorGroup::m_colorProvider'.
+    """
+    #  reads the data member std::shared_ptr<QQuickPaletteColorProvider>
+    #      QQuickColorGroup::m_colorProvider
+    address = self.uglySide.call(
+        'ritual_get_16QQuickColorGroup15m_colorProvider',
+    )
+    from . import QQuickPaletteColorProvider
+    return QQuickPaletteColorProvider._cuteShared(
+        address,
+        'QtQuick',
+        'QQuickColorGroup__ssp_QQuickPaletteColorProvider')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -411,7 +411,7 @@ class ClassText:
       #  and one that runs just the class's own function for one that
       #  has a ritual already.
       ours = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field',
-              'method list')
+              'method list', 'smart helper')
       declared = [
           plan for plan in written
           if plan['kind'] not in ours and not plan.get('listedFrom')]
@@ -1127,6 +1127,21 @@ class ClassText:
         #  A data member read in place: the cute object stands for the
         #  member itself, and keeps this object alive while it is held.
         lines.append('%s%s._cuteInside(address, self)' % (giving, holder))
+      elif givenKind == 'smart':
+        #  A smart pointer: the object it points at, see
+        #  'SmartPointerExpert'; the texts are the part and the tag of
+        #  the rituals of the copy of the pointer Python holds.
+        made = '%s%s.%s(' % (giving, holder, gives['maker'])
+        texts = ', '.join("'%s'" % text for text in gives['making'])
+        whole = '%saddress%s)' % (made, ', %s' % texts if texts else '')
+        if len(whole) <= _width():
+          lines.append(whole)
+        else:
+          lines.append(made)
+          lines.append('        address,')
+          for text in gives['making']:
+            lines.extend(self._writeQuoted(text, '        ', ','))
+          lines[-1] = '%s)' % lines[-1][:-1]
       else:
         maker = '_cuteAt' if givenKind == 'address' else '_cuteOwning'
         lines.append('%s%s.%s(address)' % (giving, holder, maker))
@@ -1673,6 +1688,21 @@ class ClassText:
     infoSpec = """As '__copy__': C++ copies a %s whole."""
     lines.append('    """%s"""' % (infoSpec % className))
     lines.append('    return %s(self)' % localName)
+    return lines
+
+  @staticmethod
+  def _writeQuoted(text: str, indent: str, end: str) -> List[str]:
+    """Gives the lines of a text of Python as one argument, ended by
+    'end': on one line where it fits, else in pieces Python reads as
+    one text."""
+    line = "%s'%s'%s" % (indent, text, end)
+    if len(line) <= _width():
+      return [line]
+    room = _width() - len(indent) - 8
+    pieces = [text[at:at + room] for at in range(0, len(text), room)]
+    lines = ['%s(' % indent]
+    lines.extend("%s    '%s'" % (indent, piece) for piece in pieces)
+    lines[-1] = '%s)%s' % (lines[-1], end)
     return lines
 
   def _writeIteration(self) -> List[str]:

@@ -339,6 +339,20 @@ inline void QQmlMetaTypeData::clearCompositeMetaTypes()
     }
     compositeMetaTypes.clear();
 }
+
+//  from ../qtdeclarative/src/qml/qml/qqmlmetatypedata.cpp, line 64, as _ZN16QQmlMetaTypeData13addTypeModuleESt10unique_ptrI14QQmlTypeModuleSt14default_deleteIS1_EE
+inline QQmlTypeModule *QQmlMetaTypeData::addTypeModule(std::unique_ptr<QQmlTypeModule> module)
+{
+    QQmlTypeModule *ret = module.get();
+    uriToModule.emplace_back(std::move(module));
+    std::sort(uriToModule.begin(), uriToModule.end(),
+              [](const std::unique_ptr<QQmlTypeModule> &a,
+                 const std::unique_ptr<QQmlTypeModule> &b) {
+        const int diff = a->module().compare(b->module());
+        return diff < 0 || (diff == 0 && a->majorVersion() < b->majorVersion());
+    });
+    return ret;
+}
 //  -----------------------------------------------------------------------
 
 //  QQmlMetaTypeData::QQmlMetaTypeData()
@@ -603,4 +617,20 @@ void ritual_set_16QQmlMetaTypeData31speculativeInlineComponentTypes(
     QQmlMetaTypeData *self,
     const QSet<QUrl> *value) {
   self->speculativeInlineComponentTypes = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/6.12.0/QtQml/private/qqmltypemodule_p.h>
+
+//  QQmlTypeModule
+//      *QQmlMetaTypeData::addTypeModule(std::unique_ptr<QQmlTypeModule>
+//      module)
+extern "C" Q_DECL_EXPORT
+QQmlTypeModule *ritual_ZN16QQmlMetaTypeData13addTypeModuleESt10unique_ptrI14QQmlTypeModuleSt14default_deleteIS1_EE(
+    QQmlMetaTypeData *self,
+    QQmlTypeModule *module) {
+  return self->addTypeModule(std::unique_ptr<QQmlTypeModule>(module));
 }

@@ -26,11 +26,10 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QCompass, QSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,13 +53,12 @@ class QmlCompassReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlCompassReading that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'azimuth',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'azimuth',
   'calibrationLevel', 'azimuthChanged', 'calibrationLevelChanged', 'reading',
   'readingUpdate', '_qt_property_m_azimuth_offset',
-  '_qt_property_m_calibrationLevel_offset', 'bindableAzimuth',
-  'bindableCalibrationLevel'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QmlCompassReading that Python can read
-  are attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
+  '_qt_property_m_calibrationLevel_offset'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QmlCompassReading that Python
+  can read are attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +71,13 @@ class QmlCompassReading(QmlSensorReading):
     own inner workings.
   - Qt's 'QmlCompassReading::~QmlCompassReading()': the destructor: Python
     never removes a C++ QmlCompassReading.
+  - Qt's 'QBindable<qreal> QmlCompassReading::bindableAzimuth() const': gives
+    a binding of Qt's properties, 'QBindable<qreal>', which has no cute
+    class: the property is read and written by its own getter and setter.
+  - Qt's 'QBindable<qreal> QmlCompassReading::bindableCalibrationLevel()
+    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
 
   What has no ritual
   ------------------
@@ -154,7 +159,8 @@ class QmlCompassReading(QmlSensorReading):
     #  QString QmlCompassReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN17QmlCompassReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_azimuth_offset() -> int:
@@ -167,7 +173,8 @@ class QmlCompassReading(QmlSensorReading):
     #  size_t QmlCompassReading::_qt_property_m_azimuth_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN17QmlCompassReading29_qt_property_m_azimuth_offsetEv')
+        'ritual_ZN17QmlCompassReading29_qt_property_m_azimuth_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_calibrationLevel_offset() -> int:
@@ -182,7 +189,8 @@ class QmlCompassReading(QmlSensorReading):
     return Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN17QmlCompassReading38_qt_property_m_calibrationLevel_offs'
-        'etEv')
+        'etEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,7 +349,8 @@ class QmlCompassReading(QmlSensorReading):
     #  QmlCompassReading::QmlCompassReading(QCompass *sensor)
     self._noteCreation(QmlCompassReading, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN17QmlCompassReadingC1EP8QCompass',
-        self._addressOf(sensor)))
+        self._addressOf(sensor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

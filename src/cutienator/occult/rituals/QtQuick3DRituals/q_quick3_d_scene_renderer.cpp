@@ -1496,3 +1496,83 @@ void ritual_set_21QQuick3DSceneRenderer11profilingId(
     int value) {
   self->profilingId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenemanager_p.h>
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3drenderstats_p.h>
+
+//  reads the data member std::shared_ptr<QSSGRenderContextInterface>
+//      QQuick3DSceneRenderer::m_sgContext
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderContextInterface> *ritual_get_21QQuick3DSceneRenderer11m_sgContext(
+    QQuick3DSceneRenderer *self) {
+  return new std::shared_ptr<QSSGRenderContextInterface>(self->m_sgContext);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderContextInterface>
+//      QQuick3DSceneRenderer::m_sgContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer11m_sgContext(
+    QQuick3DSceneRenderer *self,
+    const std::shared_ptr<QSSGRenderContextInterface> *value) {
+  self->m_sgContext = value ? *value : std::shared_ptr<QSSGRenderContextInterface>();
+}
+
+//  reads the data member QPointer<QQuick3DWindowAttachment>
+//      QQuick3DSceneRenderer::winAttacment
+extern "C" Q_DECL_EXPORT
+QQuick3DWindowAttachment *ritual_get_21QQuick3DSceneRenderer12winAttacment(
+    QQuick3DSceneRenderer *self) {
+  return (self->winAttacment).data();
+}
+
+//  writes the data member QPointer<QQuick3DWindowAttachment>
+//      QQuick3DSceneRenderer::winAttacment
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer12winAttacment(
+    QQuick3DSceneRenderer *self,
+    QQuick3DWindowAttachment *value) {
+  self->winAttacment = QPointer<QQuick3DWindowAttachment>(value);
+}
+
+//  reads the data member QPointer<QQuick3DRenderStats>
+//      QQuick3DSceneRenderer::m_renderStats
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderStats *ritual_get_21QQuick3DSceneRenderer13m_renderStats(
+    QQuick3DSceneRenderer *self) {
+  return (self->m_renderStats).data();
+}
+
+//  writes the data member QPointer<QQuick3DRenderStats>
+//      QQuick3DSceneRenderer::m_renderStats
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer13m_renderStats(
+    QQuick3DSceneRenderer *self,
+    QQuick3DRenderStats *value) {
+  self->m_renderStats = QPointer<QQuick3DRenderStats>(value);
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderContextInterface *ritual_get_QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface(
+    std::shared_ptr<QSSGRenderContextInterface> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderContextInterface> *ritual_share_QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface(
+    QSSGRenderContextInterface *self) {
+  return new std::shared_ptr<QSSGRenderContextInterface>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface(
+    std::shared_ptr<QSSGRenderContextInterface> *self) {
+  delete self;
+}

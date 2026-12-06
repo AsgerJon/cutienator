@@ -81,6 +81,19 @@
     ],
     "ritual_own_ZN18QQuickFolderDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickFolderDialog9m_options": ["address", "address"],
+    "ritual_set_18QQuickFolderDialog9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickFolderDialog__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickFolderDialog__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickFolderDialog__qsp_QFileDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +58,16 @@ class RenderWidgetHostViewQtDelegateWidgetAccessible(QAccessibleWidget):
   QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible that has a
   ritual and that Python can call so far, 6 names in all: 'isValid',
   'focusChild', 'childCount', 'child', 'indexOfChild', 'viewAccessible'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible that Python
+  can read are attributes, 1 in all: 'm_view'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QWebEngineView>
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible::m_view':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -91,12 +101,36 @@ class RenderWidgetHostViewQtDelegateWidgetAccessible(QAccessibleWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_view = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QWebEngineView]:
+    """
+    Reads Qt's data member 'QPointer<QWebEngineView>
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible::m_view'.
+    """
+    #  reads the data member QPointer<QWebEngineView>
+    #      QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible::
+    #      m_view
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore46RenderWidgetHostViewQtDelegateWidget'
+        'Accessible6m_view',
+    )
+    from . import QWebEngineView
+    return QWebEngineView._cuteAt(address)
 
   def isValid(self) -> bool:
     """

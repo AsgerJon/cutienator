@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +52,9 @@ class QQuickListViewAttached(QQuickItemViewAttached):
 
   Every function of Qt's QQuickListViewAttached that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'tr', 'view',
-  'setView'. It can be made from Python, in 1 way; see '__init__'.
+  'setView'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickListViewAttached that Python can read are attributes,
+  2 in all: 'm_sectionItem', 'm_view'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +65,12 @@ class QQuickListViewAttached(QQuickItemViewAttached):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickListViewAttached::~QQuickListViewAttached()': the destructor:
     Python never removes a C++ QQuickListViewAttached.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickListViewAttached::m_sectionItem': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickListView>
+    QQuickListViewAttached::m_view': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -156,12 +165,47 @@ class QQuickListViewAttached(QQuickItemViewAttached):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickListViewAttached, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sectionItem = Field()
+  m_view = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sectionItem.GET
+  def _getM_sectionItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickListViewAttached::m_sectionItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickListViewAttached::m_sectionItem
+    address = self.uglySide.call(
+        'ritual_get_22QQuickListViewAttached13m_sectionItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QQuickListView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickListView>
+    QQuickListViewAttached::m_view'.
+    """
+    #  reads the data member QPointer<QQuickListView>
+    #      QQuickListViewAttached::m_view
+    address = self.uglySide.call(
+        'ritual_get_22QQuickListViewAttached6m_view',
+    )
+    from . import QQuickListView
+    return QQuickListView._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

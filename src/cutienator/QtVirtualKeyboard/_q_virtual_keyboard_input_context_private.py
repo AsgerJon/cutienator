@@ -75,15 +75,16 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   'addSelectionAttribute', 'testAttribute', 'findAttribute', 'isEmptyState',
   'updateSelectionControlVisible'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QVirtualKeyboardInputContextPrivate
-  that Python can read are attributes, 26 in all: 'q_ptr',
-  'platformInputContext', 'inputEngine', '_shiftHandler', 'keyboardRect',
-  'previewRect', '_previewVisible', 'animating', '_focus', 'stateFlags',
-  'cursorPosition', 'anchorPosition', 'forceAnchorPosition',
-  '_forceCursorPosition', 'inputMethodHints', 'preeditText',
-  'preeditTextAttributes', 'surroundingText', 'selectedText',
+  that Python can read are attributes, 29 in all: 'q_ptr',
+  'platformInputContext', 'inputEngine', '_shiftHandler', 'inputPanel',
+  'dimmer', 'keyboardRect', 'previewRect', '_previewVisible', 'animating',
+  '_focus', 'stateFlags', 'cursorPosition', 'anchorPosition',
+  'forceAnchorPosition', '_forceCursorPosition', 'inputMethodHints',
+  'preeditText', 'preeditTextAttributes', 'surroundingText', 'selectedText',
   'anchorRectangle', 'cursorRectangle', 'selectionControlVisible',
   'anchorRectIntersectsClipRect', 'cursorRectIntersectsClipRect',
-  'activeNavigationKeys', 'activeKeys'; see the section 'NAMESPACE'.
+  'activeNavigationKeys', 'activeKeys', 'keyboardObserver'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +113,15 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   - Qt's 'bool QVirtualKeyboardInputContextPrivate::testState(const State
     &state) const': names 'QVirtualKeyboardInputContextPrivate::State', which
     has no cute class yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QVirtualKeyboardInputContextPrivate::inputPanel': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QVirtualKeyboardInputContextPrivate::dimmer': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QVirtualKeyboardObserver>
+    QVirtualKeyboardInputContextPrivate::keyboardObserver': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -251,6 +261,8 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   platformInputContext = Field()
   inputEngine = Field()
   _shiftHandler = Field()
+  inputPanel = Field()
+  dimmer = Field()
   keyboardRect = Field()
   previewRect = Field()
   _previewVisible = Field()
@@ -273,6 +285,7 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   cursorRectIntersectsClipRect = Field()
   activeNavigationKeys = Field()
   activeKeys = Field()
+  keyboardObserver = Field()
 
   #  Virtual Variables
 
@@ -336,6 +349,33 @@ class QVirtualKeyboardInputContextPrivate(QObject):
         'ritual_get_35QVirtualKeyboardInputContextPrivate13_shiftHandler',
     )
     return QtVirtualKeyboard.ShiftHandler._cuteAt(address)
+
+  @inputPanel.GET
+  def _getInputPanel(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QVirtualKeyboardInputContextPrivate::inputPanel'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QVirtualKeyboardInputContextPrivate::inputPanel
+    address = self.uglySide.call(
+        'ritual_get_35QVirtualKeyboardInputContextPrivate10inputPanel',
+    )
+    return QObject._cuteAt(address)
+
+  @dimmer.GET
+  def _getDimmer(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QVirtualKeyboardInputContextPrivate::dimmer'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QVirtualKeyboardInputContextPrivate::dimmer
+    address = self.uglySide.call(
+        'ritual_get_35QVirtualKeyboardInputContextPrivate6dimmer',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @keyboardRect.GET
   def _getKeyboardRect(self) -> QRectF:
@@ -638,6 +678,20 @@ class QVirtualKeyboardInputContextPrivate(QObject):
         'ritual_get_35QVirtualKeyboardInputContextPrivate10activeKeys',
     )
     return QSet['quint32']._cuteInside(address, self)
+
+  @keyboardObserver.GET
+  def _getKeyboardObserver(self) -> Optional[QVirtualKeyboardObserver]:
+    """
+    Reads Qt's data member 'QPointer<QVirtualKeyboardObserver>
+    QVirtualKeyboardInputContextPrivate::keyboardObserver'.
+    """
+    #  reads the data member QPointer<QVirtualKeyboardObserver>
+    #      QVirtualKeyboardInputContextPrivate::keyboardObserver
+    address = self.uglySide.call(
+        'ritual_get_35QVirtualKeyboardInputContextPrivate16keyboardObserver',
+    )
+    from . import QVirtualKeyboardObserver
+    return QVirtualKeyboardObserver._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QAudioEnginePrivate
+from . import QAudioEnginePrivate, QSpatialAudioPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,20 +50,12 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   -----------
 
   Every function of Qt's QAudioEngineThreaded that has a ritual and that
-  Python can call so far, 8 names in all: 'stop', 'setPaused', 'isPaused',
+  Python can call so far, 9 names in all: 'stop', 'setPaused', 'isPaused',
   'setOutputDevice', 'outputDevice', 'addSound', 'removeSound',
-  'updateRoomEffects'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QAudioEngineThreaded that Python can read are attributes, 1 in all:
-  'm_device'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    QAudioEngineThreaded::setSoundPlaybackData(QSpatialAudioSoundPrivate *a0,
-    SharedPlaybackState a1)': takes a type Python has no way to hand over
-    yet.
+  'setSoundPlaybackData', 'updateRoomEffects'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QAudioEngineThreaded that Python can read are attributes, 1
+  in all: 'm_device'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -218,6 +210,52 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
     self.uglySide.call(
         'ritual_ZN20QAudioEngineThreaded15setOutputDeviceERK12QAudioDevice',
         self._valueOf(device),
+    )
+
+  @overload(
+      QSpatialAudioSoundPrivate,
+      WAIT['QSpatialAudioPrivate.QSpatialAudioPlaybackState'],
+  )
+  @overload(QSpatialAudioSoundPrivate, NoneType)
+  @overload(
+      NoneType, WAIT['QSpatialAudioPrivate.QSpatialAudioPlaybackState'],
+  )
+  @overload(NoneType, NoneType)
+  def setSoundPlaybackData(
+      self,
+      sound: Optional[QSpatialAudioSoundPrivate],
+      state: Optional[QSpatialAudioPrivate.QSpatialAudioPlaybackState],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAudioEngineThreaded::setSoundPlaybackData(QSpatialAudioSoundPrivate *a0,
+    SharedPlaybackState a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudioenginethreaded.html#setSoundPlaybackData
+
+    Parameters
+    ----------
+
+    sound : Optional[QSpatialAudioSoundPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    state : Optional[QSpatialAudioPrivate.QSpatialAudioPlaybackState]
+      Passed on as a
+      std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> Qt
+      shares the object by: the one the object holds, or, for an object
+      Python owned alone, a first one, which takes the object over. None is
+      passed on as no object.
+    """
+    #  void QAudioEngineThreaded::setSoundPlaybackData(
+    #      QSpatialAudioSoundPrivate *a0, SharedPlaybackState a1)
+    self.uglySide.call(
+        'ritual_ZN20QAudioEngineThreaded20setSoundPlaybackDataEP25QSpatialA'
+        'udioSoundPrivateSt10shared_ptrIN20QSpatialAudioPrivate26QSpatialAu'
+        'dioPlaybackStateEE',
+        self._addressOf(sound), self._sharedOf(state, 'QtSpatialAudio',
+        'QAudioEngineThreaded__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -49,16 +49,16 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractTexturePrivate that has a
-  ritual and that Python can call so far, 4 names in all: 'q_func',
-  'setStatus', 'setHandle', 'setHandleType'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's
-  Qt3DRender::QAbstractTexturePrivate that Python can read are attributes, 20
+  ritual and that Python can call so far, 5 names in all: 'q_func',
+  'dataFunctor', 'setStatus', 'setHandle', 'setHandleType'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QAbstractTexturePrivate that Python can read are attributes, 21
   in all: 'm_target', 'm_format', 'm_width', 'm_height', 'm_depth',
   'm_autoMipMap', 'm_minFilter', 'm_magFilter', 'm_status',
   'm_maximumAnisotropy', 'm_comparisonFunction', 'm_comparisonMode',
   'm_textureImages', 'm_layers', 'm_samples', 'm_mipmapLevels',
-  'm_sharedTextureId', 'm_handleType', 'm_handle', 'm_pendingDataUpdates';
-  see the section 'NAMESPACE'.
+  'm_sharedTextureId', 'm_handleType', 'm_handle', 'm_pendingDataUpdates',
+  'm_dataFunctor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,12 +67,12 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
     *Qt3DRender::QAbstractTexturePrivate::q_func() const': takes in Python
     what 'QAbstractTexture *Qt3DRender::QAbstractTexturePrivate::q_func()'
     takes.
-  - Qt's 'QTextureGeneratorPtr
-    Qt3DRender::QAbstractTexturePrivate::dataFunctor() const': gives a type
-    Python has no way to take yet.
   - Qt's 'void Qt3DRender::QAbstractTexturePrivate::setDataFunctor(const
     QTextureGeneratorPtr &generator)': names
     'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.
+  - Qt's 'writes the data member QTextureGeneratorPtr
+    Qt3DRender::QAbstractTexturePrivate::m_dataFunctor': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,8 +86,8 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
     is as in C++.
   - Python never removes the C++ Qt3DRender::QAbstractTexturePrivate.
   - Each name of Qt's Qt3DRender::QAbstractTexturePrivate that has no cute
-    function yet, 'dataFunctor', 'setDataFunctor', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'setDataFunctor', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +132,7 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
   m_handleType = Field()
   m_handle = Field()
   m_pendingDataUpdates = Field()
+  m_dataFunctor = Field()
 
   #  Virtual Variables
 
@@ -397,6 +398,52 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
         'ates',
     )
     return QList[Qt3DRender.QTextureDataUpdate]._cuteInside(address, self)
+
+  @m_dataFunctor.GET
+  def _getM_dataFunctor(self) -> Optional[Qt3DRender.QTextureGenerator]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTextureGeneratorPtr
+    Qt3DRender::QAbstractTexturePrivate::m_dataFunctor'.
+    """
+    #  reads the data member QTextureGeneratorPtr
+    #      Qt3DRender::QAbstractTexturePrivate::m_dataFunctor
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender23QAbstractTexturePrivate13m_dataFunctor',
+    )
+    return Qt3DRender.QTextureGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QAbstractTexturePrivate__qsp_Qt3DRender_QTextureGe'
+            'nerator'))
+
+  def dataFunctor(self) -> Optional[Qt3DRender.QTextureGenerator]:
+    """
+    Calls Qt's 'QTextureGeneratorPtr
+    Qt3DRender::QAbstractTexturePrivate::dataFunctor() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstracttextureprivate.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureGenerator]
+      The cute object the QSharedPointer<Qt3DRender::QTextureGenerator> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  QTextureGeneratorPtr
+    #      Qt3DRender::QAbstractTexturePrivate::dataFunctor() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender23QAbstractTexturePrivate11dataFunctorEv',
+    )
+    return Qt3DRender.QTextureGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QAbstractTexturePrivate__qsp_Qt3DRender_QTextureGe'
+            'nerator'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -902,19 +949,6 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
         'ritual_ZN10Qt3DRender23QAbstractTexturePrivate6q_funcEv',
     )
     return Qt3DRender.QAbstractTexture._cuteAt(address)
-
-  @staticmethod
-  def dataFunctor(*__, **_) -> Never:
-    """
-    Qt's 'QTextureGeneratorPtr
-    Qt3DRender::QAbstractTexturePrivate::dataFunctor() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QAbstractTexturePrivate.dataFunctor' has no cute "
-        "function yet. Qt's 'QTextureGeneratorPtr "
-        "Qt3DRender::QAbstractTexturePrivate::dataFunctor() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def setDataFunctor(*__, **_) -> Never:

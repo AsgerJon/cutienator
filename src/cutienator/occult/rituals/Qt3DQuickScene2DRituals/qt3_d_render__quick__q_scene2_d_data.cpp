@@ -100,3 +100,50 @@ void ritual_set_10Qt3DRender5Quick12QScene2DData12mouseEnabled(
     bool value) {
   self->mouseEnabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/scene2dsharedobject_p.h>
+
+//  reads the data member Scene2DSharedObjectPtr
+//      Qt3DRender::Quick::QScene2DData::sharedObject
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *ritual_get_10Qt3DRender5Quick12QScene2DData12sharedObject(
+    Qt3DRender::Quick::QScene2DData *self) {
+  return new QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>(self->sharedObject);
+}
+
+//  writes the data member Scene2DSharedObjectPtr
+//      Qt3DRender::Quick::QScene2DData::sharedObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick12QScene2DData12sharedObject(
+    Qt3DRender::Quick::QScene2DData *self,
+    const QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *value) {
+  self->sharedObject = value ? *value : QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>();
+}
+
+//  a QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Quick::Scene2DSharedObject *ritual_get_Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSharedObject(
+    QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *ritual_share_Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSharedObject(
+    Qt3DRender::Quick::Scene2DSharedObject *self) {
+  return new QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSharedObject(
+    QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *self) {
+  delete self;
+}

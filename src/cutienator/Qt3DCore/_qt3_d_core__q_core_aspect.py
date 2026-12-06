@@ -17,7 +17,7 @@ from ..QtCore import QObject, QStringList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
 
@@ -39,9 +39,10 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
   -----------
 
   Every function of Qt's Qt3DCore::QCoreAspect that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
-  'executeCommand', 'onRegistered', 'onUnregistered', 'onEngineStartup',
-  'frameDone'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  'calculateBoundingVolumeJob', 'd_func', 'executeCommand', 'onRegistered',
+  'onUnregistered', 'onEngineStartup', 'frameDone'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +53,6 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QCoreAspect::~QCoreAspect()': the destructor: Python
     never removes a C++ Qt3DCore::QCoreAspect.
-  - Qt's 'QAspectJobPtr Qt3DCore::QCoreAspect::calculateBoundingVolumeJob()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QCoreAspectPrivate *Qt3DCore::QCoreAspect::d_func() const':
     takes in Python what 'QCoreAspectPrivate
     *Qt3DCore::QCoreAspect::d_func()' takes.
@@ -80,9 +79,6 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
   - Qt tells when it has removed the C++ Qt3DCore::QCoreAspect. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QCoreAspect that has no cute function yet,
-    'calculateBoundingVolumeJob', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +174,32 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def calculateBoundingVolumeJob(self) -> Optional[Qt3DCore.QAspectJob]:
+    """
+    Calls Qt's 'QAspectJobPtr
+    Qt3DCore::QCoreAspect::calculateBoundingVolumeJob() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qcoreaspect.html
+
+    Returns
+    -------
+
+    Optional[Qt3DCore.QAspectJob]
+      The cute object the QSharedPointer<Qt3DCore::QAspectJob> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QAspectJobPtr Qt3DCore::QCoreAspect::calculateBoundingVolumeJob()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore11QCoreAspect26calculateBoundingVolumeJobEv',
+    )
+    return Qt3DCore.QAspectJob._cuteShared(
+        address,
+        'Qt3DCore',
+        'Qt3DCore_QCoreAspect__qsp_Qt3DCore_QAspectJob')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,15 +365,3 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8Qt3DCore11QCoreAspect9frameDoneEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def calculateBoundingVolumeJob(*__, **_) -> Never:
-    """
-    Qt's 'QAspectJobPtr Qt3DCore::QCoreAspect::calculateBoundingVolumeJob()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QCoreAspect.calculateBoundingVolumeJob' has no cute "
-        "function yet. Qt's 'QAspectJobPtr "
-        "Qt3DCore::QCoreAspect::calculateBoundingVolumeJob() const': gives "
-        "a type Python has no way to take yet.")

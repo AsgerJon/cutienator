@@ -143,6 +143,36 @@
     ],
     "ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_connections": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_sharedObject": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_sharedObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render5Quick7Scene2D17m_cachedPickEvent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render5Quick7Scene2D17m_cachedPickEvent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2DSharedObject": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2DSharedObject": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2DSharedObject": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent": [
+      "nothing", "address"
     ]
   }
 }

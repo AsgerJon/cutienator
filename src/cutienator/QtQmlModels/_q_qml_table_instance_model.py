@@ -76,9 +76,10 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   'dataChangedCallback', 'modelAboutToBeResetCallback', 'forceSetModel',
   'isDoneIncubating', 'deleteModelItemLater'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QQmlTableInstanceModel that
-  Python can read are attributes, 6 in all: 'm_delegateChooser',
-  'm_delegate', 'm_modelItems', 'm_reusableItemsPool', 'm_releasedItems',
-  'm_finishedIncubationTasks'; see the section 'NAMESPACE'.
+  Python can read are attributes, 7 in all: 'm_delegateChooser',
+  'm_delegate', 'm_qmlContext', 'm_modelItems', 'm_reusableItemsPool',
+  'm_releasedItems', 'm_finishedIncubationTasks'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +90,9 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlTableInstanceModel::~QQmlTableInstanceModel()': the destructor:
     Python never removes a C++ QQmlTableInstanceModel.
+  - Qt's 'writes the data member QPointer<QQmlContext>
+    QQmlTableInstanceModel::m_qmlContext': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -264,6 +268,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   #  changed has no function writing it, and writing it is refused.
   m_delegateChooser = Field()
   m_delegate = Field()
+  m_qmlContext = Field()
   m_modelItems = Field()
   m_reusableItemsPool = Field()
   m_releasedItems = Field()
@@ -302,6 +307,20 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     )
     from ..QtQml import QQmlComponent
     return QQmlComponent._cuteAt(address)
+
+  @m_qmlContext.GET
+  def _getM_qmlContext(self) -> Optional[QQmlContext]:
+    """
+    Reads Qt's data member 'QPointer<QQmlContext>
+    QQmlTableInstanceModel::m_qmlContext'.
+    """
+    #  reads the data member QPointer<QQmlContext>
+    #      QQmlTableInstanceModel::m_qmlContext
+    address = self.uglySide.call(
+        'ritual_get_22QQmlTableInstanceModel12m_qmlContext',
+    )
+    from ..QtQml import QQmlContext
+    return QQmlContext._cuteAt(address)
 
   @m_modelItems.GET
   def _getM_modelItems(self) -> QHash[int, QQmlDelegateModelItem]:

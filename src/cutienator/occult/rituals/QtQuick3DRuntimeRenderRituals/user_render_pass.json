@@ -11,6 +11,15 @@
     "ritual_get_14UserRenderPass10userPasses": ["address", "address"],
     "ritual_set_14UserRenderPass10userPasses": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_UserRenderPass__ssp_QSSGRhiRenderableTextureV2": [
+      "address", "address"
+    ],
+    "ritual_share_UserRenderPass__ssp_QSSGRhiRenderableTextureV2": [
+      "address", "address"
+    ],
+    "ritual_drop_UserRenderPass__ssp_QSSGRhiRenderableTextureV2": [
+      "nothing", "address"
     ]
   }
 }

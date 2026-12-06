@@ -55,6 +55,15 @@
     "ritual_method_list_QGeoTiledMapScene": ["address"],
     "ritual_drop_QGeoTiledMapScene__QSet_QGeoTileSpec": [
       "nothing", "address"
+    ],
+    "ritual_get_QGeoTiledMapScene__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QGeoTiledMapScene__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QGeoTiledMapScene__qsp_QGeoTileTexture": [
+      "nothing", "address"
     ]
   }
 }

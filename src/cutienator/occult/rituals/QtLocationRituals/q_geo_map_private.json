@@ -124,6 +124,8 @@
     ],
     "ritual_set_14QGeoMapPrivate25m_minimumViewportLatitude": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_get_14QGeoMapPrivate8m_engine": ["address", "address"],
+    "ritual_set_14QGeoMapPrivate8m_engine": ["nothing", "address", "address"]
   }
 }

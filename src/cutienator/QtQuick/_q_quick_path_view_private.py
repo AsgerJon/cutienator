@@ -70,7 +70,7 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   'snapToIndex', 'pointNear', 'computeCurrentTime', 'setDragging'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQuickPathViewPrivate that Python
-  can read are attributes, 51 in all: 'path', 'currentIndex',
+  can read are attributes, 53 in all: 'path', 'currentIndex', 'currentItem',
   'currentItemOffset', 'startPc', 'startPoint', 'startPos', 'offset',
   'offsetAdj', 'mappedRange', 'mappedCache', 'stealMouse', 'ownModel',
   'interactive', 'haveHighlightRange', 'autoHighlight', 'highlightUp',
@@ -78,7 +78,7 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   'delegateValidated', 'inRefill', 'timer', 'lastPosTime', 'lastPos',
   'dragMargin', 'deceleration', 'maximumFlickVelocity', 'flickDuration',
   'pathItems', 'requestedIndex', 'cacheSize', 'requestedCacheSize',
-  'requestedZ', 'items', 'itemCache', 'modelVariant', 'moveReason',
+  'requestedZ', 'items', 'itemCache', 'model', 'modelVariant', 'moveReason',
   'movementDirection', 'moveDirection', 'attType', 'highlightComponent',
   'highlightItem', 'highlightPosition', 'highlightRangeStart',
   'highlightRangeEnd', 'highlightRangeMode', 'highlightMoveDuration',
@@ -89,6 +89,12 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
 
   - Qt's 'const QQuickPathView *QQuickPathViewPrivate::q_func() const': takes
     in Python what 'QQuickPathView *QQuickPathViewPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickPathViewPrivate::currentItem': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQmlInstanceModel>
+    QQuickPathViewPrivate::model': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -209,6 +215,7 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   #  changed has no function writing it, and writing it is refused.
   path = Field()
   currentIndex = Field()
+  currentItem = Field()
   currentItemOffset = Field()
   startPc = Field()
   startPoint = Field()
@@ -244,6 +251,7 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   requestedZ = Field()
   items = Field()
   itemCache = Field()
+  model = Field()
   modelVariant = Field()
   moveReason = Field()
   movementDirection = Field()
@@ -284,6 +292,20 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
     return self.uglySide.call(
         'ritual_get_21QQuickPathViewPrivate12currentIndex',
     )
+
+  @currentItem.GET
+  def _getCurrentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickPathViewPrivate::currentItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickPathViewPrivate::currentItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate11currentItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @currentItemOffset.GET
   def _getCurrentItemOffset(self) -> float:
@@ -641,6 +663,18 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
     )
     from . import QQuickItem
     return QList[QQuickItem]._cuteInside(address, self)
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlInstanceModel>
+    QQuickPathViewPrivate::model'.
+    """
+    #  reads the data member QPointer<QQmlInstanceModel>
+    #      QQuickPathViewPrivate::model
+    address = self.uglySide.call('ritual_get_21QQuickPathViewPrivate5model')
+    from ..QtQmlModels import QQmlInstanceModel
+    return QQmlInstanceModel._cuteAt(address)
 
   @modelVariant.GET
   def _getModelVariant(self) -> QVariant:

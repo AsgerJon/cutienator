@@ -18,10 +18,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QTextureGenerator(Qt3DCore.QAbstractFunctor):
@@ -37,16 +39,15 @@ class QTextureGenerator(Qt3DCore.QAbstractFunctor):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureGenerator that has a ritual and
-  that Python can call so far, 1 name in all: '__eq__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 2 names in all: '__call__', '__eq__'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::QTextureGenerator::~QTextureGenerator()': the
     destructor: Python never removes a C++ Qt3DRender::QTextureGenerator.
-  - Qt's 'QTextureDataPtr Qt3DRender::QTextureGenerator::operator()()': gives
-    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -111,6 +112,30 @@ class QTextureGenerator(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __call__(self) -> Optional[Qt3DRender.QTextureData]:
+    """
+    Calls Qt's 'QTextureDataPtr Qt3DRender::QTextureGenerator::operator()()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturegenerator.html#operator()
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureData]
+      The cute object the QSharedPointer<Qt3DRender::QTextureData> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  QTextureDataPtr Qt3DRender::QTextureGenerator::operator()()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender17QTextureGeneratorclEv',
+    )
+    return Qt3DRender.QTextureData._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_QTextureGenerator__qsp_Qt3DRender_QTextureData')
 
   @overload(THIS)
   def __eq__(self, other: QTextureGenerator) -> bool:

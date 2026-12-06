@@ -1666,3 +1666,33 @@ void ritual_ZN24QQmlDelegateModelPrivate15setInitialStateEP18QQDMIncubationTaskP
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtQml/qqmlcontext.h>
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QPointer<QQmlContext>
+//      QQmlDelegateModelPrivate::m_context
+extern "C" Q_DECL_EXPORT
+QQmlContext *ritual_get_24QQmlDelegateModelPrivate9m_context(
+    QQmlDelegateModelPrivate *self) {
+  return (self->m_context).data();
+}
+
+//  writes the data member QPointer<QQmlContext>
+//      QQmlDelegateModelPrivate::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPrivate9m_context(
+    QQmlDelegateModelPrivate *self,
+    QQmlContext *value) {
+  self->m_context = QPointer<QQmlContext>(value);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

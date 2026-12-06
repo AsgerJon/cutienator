@@ -41,6 +41,15 @@
     "ritual_get_20QSSGProgramGenerator15m_enabledStages": ["int", "address"],
     "ritual_set_20QSSGProgramGenerator15m_enabledStages": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_QSSGProgramGenerator__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGProgramGenerator__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGProgramGenerator__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

@@ -25,7 +25,7 @@ from ..QtCore import Qt, QList
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QBrush, QPainter, QPen
   from . import QSvgExtraStates, QSvgNode, QSvgPaintServer
@@ -37,6 +37,7 @@ else:
   QPainter = WAIT['QPainter']
   QSvgExtraStates = WAIT['QSvgExtraStates']
   QSvgNode = WAIT['QSvgNode']
+  QSvgPaintServer = WAIT['QSvgPaintServer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -59,26 +60,28 @@ class QSvgStrokeStyle(QSvgStyleProperty):
   -----------
 
   Every function of Qt's QSvgStrokeStyle that has a ritual and that Python
-  can call so far, 18 names in all: 'apply', 'revert', 'type', 'setStroke',
-  'setDashArray', 'setDashArrayNone', 'setDashOffset', 'setLineCap',
-  'setLineJoin', 'setMiterLimit', 'setOpacity', 'setWidth', 'width',
-  'setVectorEffect', 'paintServer', 'setPaintStyleId', 'paintStyleId',
-  'stroke'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QSvgStrokeStyle that Python can read are attributes, 18 in
-  all: 'm_stroke', 'm_oldStroke', 'm_strokeOpacity', 'm_oldStrokeOpacity',
-  'm_strokeDashOffset', 'm_oldStrokeDashOffset', 'm_paintStyleId',
-  'm_vectorEffect', 'm_oldVectorEffect', 'm_strokeSet',
-  'm_strokeDashArraySet', 'm_strokeDashOffsetSet', 'm_strokeLineCapSet',
-  'm_strokeLineJoinSet', 'm_strokeMiterLimitSet', 'm_strokeOpacitySet',
-  'm_strokeWidthSet', 'm_vectorEffectSet'; see the section 'NAMESPACE'.
+  can call so far, 19 names in all: 'apply', 'revert', 'type', 'setStroke',
+  'setPaintServer', 'setDashArray', 'setDashArrayNone', 'setDashOffset',
+  'setLineCap', 'setLineJoin', 'setMiterLimit', 'setOpacity', 'setWidth',
+  'width', 'setVectorEffect', 'paintServer', 'setPaintStyleId',
+  'paintStyleId', 'stroke'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSvgStrokeStyle that Python can read
+  are attributes, 19 in all: 'm_stroke', 'm_oldStroke', 'm_strokeOpacity',
+  'm_oldStrokeOpacity', 'm_strokeDashOffset', 'm_oldStrokeDashOffset',
+  'm_paintServer', 'm_paintStyleId', 'm_vectorEffect', 'm_oldVectorEffect',
+  'm_strokeSet', 'm_strokeDashArraySet', 'm_strokeDashOffsetSet',
+  'm_strokeLineCapSet', 'm_strokeLineJoinSet', 'm_strokeMiterLimitSet',
+  'm_strokeOpacitySet', 'm_strokeWidthSet', 'm_vectorEffectSet'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgStrokeStyle::~QSvgStrokeStyle()': the destructor: Python
     removes its C++ QSvgStrokeStyle by it, and has no other use for it.
-  - Qt's 'void QSvgStrokeStyle::setPaintServer(QSvgPaintServerSharedPtr
-    paintServer)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QSvgPaintServerSharedPtr
+    QSvgStrokeStyle::m_paintServer': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -92,9 +95,6 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     is as in C++.
   - A function giving a QSvgStrokeStyle back gives a copy the ritual made for
     Python, in a new cute QSvgStrokeStyle.
-  - Each name of Qt's QSvgStrokeStyle that has no cute function yet,
-    'setPaintServer', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +135,7 @@ class QSvgStrokeStyle(QSvgStyleProperty):
   m_oldStrokeOpacity = Field()
   m_strokeDashOffset = Field()
   m_oldStrokeDashOffset = Field()
+  m_paintServer = Field()
   m_paintStyleId = Field()
   m_vectorEffect = Field()
   m_oldVectorEffect = Field()
@@ -218,6 +219,23 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     return self.uglySide.call(
         'ritual_get_15QSvgStrokeStyle21m_oldStrokeDashOffset',
     )
+
+  @m_paintServer.GET
+  def _getM_paintServer(self) -> Optional[QSvgPaintServer]:
+    """
+    Reads Qt's data member 'QSvgPaintServerSharedPtr
+    QSvgStrokeStyle::m_paintServer'.
+    """
+    #  reads the data member QSvgPaintServerSharedPtr
+    #      QSvgStrokeStyle::m_paintServer
+    address = self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle13m_paintServer',
+    )
+    from . import QSvgPaintServer
+    return QSvgPaintServer._cuteShared(
+        address,
+        'QtSvg',
+        'QSvgStrokeStyle__ssp_QSvgPaintServer')
 
   @m_paintStyleId.GET
   def _getM_paintStyleId(self) -> str:
@@ -658,6 +676,33 @@ class QSvgStrokeStyle(QSvgStyleProperty):
         'ritual_ZN15QSvgStrokeStyle9setStrokeE6QBrush', self._valueOf(brush),
     )
 
+  @overload(QSvgPaintServer)
+  @overload(NoneType)
+  def setPaintServer(self, paintServer: Optional[QSvgPaintServer]) -> None:
+    """
+    Calls Qt's 'void QSvgStrokeStyle::setPaintServer(QSvgPaintServerSharedPtr
+    paintServer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstrokestyle.html#setPaintServer
+
+    Parameters
+    ----------
+
+    paintServer : Optional[QSvgPaintServer]
+      Passed on as a std::shared_ptr<QSvgPaintServer> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QSvgStrokeStyle::setPaintServer(QSvgPaintServerSharedPtr
+    #      paintServer)
+    self.uglySide.call(
+        'ritual_ZN15QSvgStrokeStyle14setPaintServerESt10shared_ptrI15QSvgPa'
+        'intServerE',
+        self._sharedOf(paintServer, 'QtSvg',
+        'QSvgStrokeStyle__ssp_QSvgPaintServer'),
+    )
+
   @overload(QList[float])
   def setDashArray(self, dashes: QList[float]) -> None:
     """
@@ -991,14 +1036,3 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     """
     #  qreal QSvgStrokeStyle::width()
     return self.uglySide.call('ritual_ZN15QSvgStrokeStyle5widthEv')
-
-  @staticmethod
-  def setPaintServer(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgStrokeStyle::setPaintServer(QSvgPaintServerSharedPtr
-    paintServer)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgStrokeStyle.setPaintServer' has no cute function yet. Qt's "
-        "'void QSvgStrokeStyle::setPaintServer(QSvgPaintServerSharedPtr "
-        "paintServer)': takes a type Python has no way to hand over yet.")

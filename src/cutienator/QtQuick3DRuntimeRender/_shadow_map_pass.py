@@ -53,9 +53,16 @@ class ShadowMapPass(QSSGRenderPass):
   call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's ShadowMapPass that Python can
-  read are attributes, 6 in all: 'shadowPassObjects', 'camera', 'ps',
-  'castingObjectsBox', 'receivingObjectsBox', 'enabled'; see the section
-  'NAMESPACE'.
+  read are attributes, 7 in all: 'shadowMapManager', 'shadowPassObjects',
+  'camera', 'ps', 'castingObjectsBox', 'receivingObjectsBox', 'enabled'; see
+  the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member std::shared_ptr<QSSGRenderShadowMap>
+    ShadowMapPass::shadowMapManager': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -102,6 +109,7 @@ class ShadowMapPass(QSSGRenderPass):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  shadowMapManager = Field()
   shadowPassObjects = Field()
   camera = Field()
   ps = Field()
@@ -114,6 +122,23 @@ class ShadowMapPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @shadowMapManager.GET
+  def _getShadowMapManager(self) -> Optional[QSSGRenderShadowMap]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGRenderShadowMap>
+    ShadowMapPass::shadowMapManager'.
+    """
+    #  reads the data member std::shared_ptr<QSSGRenderShadowMap>
+    #      ShadowMapPass::shadowMapManager
+    address = self.uglySide.call(
+        'ritual_get_13ShadowMapPass16shadowMapManager',
+    )
+    from . import QSSGRenderShadowMap
+    return QSSGRenderShadowMap._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'ShadowMapPass__ssp_QSSGRenderShadowMap')
 
   @shadowPassObjects.GET
   def _getShadowPassObjects(self) -> QList[QSSGRenderableObjectHandle]:

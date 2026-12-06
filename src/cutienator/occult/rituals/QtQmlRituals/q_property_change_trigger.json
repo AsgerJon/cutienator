@@ -21,6 +21,10 @@
     "ritual_get_22QPropertyChangeTrigger13propertyIndex": ["int", "address"],
     "ritual_set_22QPropertyChangeTrigger13propertyIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_22QPropertyChangeTrigger6target": ["address", "address"],
+    "ritual_set_22QPropertyChangeTrigger6target": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -69,9 +69,9 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   'itemImplicitHeightChanged', 'contentData_append', 'menus_append',
   'menus_count', 'menus_at', 'menus_clear', 'defaultPalette'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickMenuBarPrivate that Python can read are attributes, 4 in all:
-  'closingCurrentMenu', 'altPressed', 'currentMenuOpen', 'delegate'; see the
-  section 'NAMESPACE'.
+  QQuickMenuBarPrivate that Python can read are attributes, 6 in all:
+  'closingCurrentMenu', 'altPressed', 'currentMenuOpen', 'delegate',
+  'currentItem', 'windowContentItem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +82,12 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     a type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QObject> QQuickMenuBarPrivate::contentData()':
     gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QPointer<QQuickMenuBarItem>
+    QQuickMenuBarPrivate::currentItem': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickMenuBarPrivate::windowContentItem': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -332,6 +338,8 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   altPressed = Field()
   currentMenuOpen = Field()
   delegate = Field()
+  currentItem = Field()
+  windowContentItem = Field()
 
   #  Virtual Variables
 
@@ -380,6 +388,34 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
     )
     from ..QtQml import QQmlComponent
     return QQmlComponent._cuteAt(address)
+
+  @currentItem.GET
+  def _getCurrentItem(self) -> Optional[QQuickMenuBarItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickMenuBarItem>
+    QQuickMenuBarPrivate::currentItem'.
+    """
+    #  reads the data member QPointer<QQuickMenuBarItem>
+    #      QQuickMenuBarPrivate::currentItem
+    address = self.uglySide.call(
+        'ritual_get_20QQuickMenuBarPrivate11currentItem',
+    )
+    from . import QQuickMenuBarItem
+    return QQuickMenuBarItem._cuteAt(address)
+
+  @windowContentItem.GET
+  def _getWindowContentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickMenuBarPrivate::windowContentItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickMenuBarPrivate::windowContentItem
+    address = self.uglySide.call(
+        'ritual_get_20QQuickMenuBarPrivate17windowContentItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   def window(self) -> Optional[QWindow]:
     """

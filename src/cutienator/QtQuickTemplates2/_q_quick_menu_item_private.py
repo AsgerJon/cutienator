@@ -57,7 +57,7 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   'setSubMenu', 'updateEnabled', 'cancelArrow', 'executeArrow',
   'acceptKeyClick', 'defaultPalette'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQuickMenuItemPrivate that Python
-  can read are attributes, 3 in all: 'highlighted', 'menu',
+  can read are attributes, 4 in all: 'highlighted', 'menu', 'subMenu',
   'implicitTextPadding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -65,6 +65,9 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
 
   - Qt's 'const QQuickMenuItem *QQuickMenuItemPrivate::q_func() const': takes
     in Python what 'QQuickMenuItem *QQuickMenuItemPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickMenu>
+    QQuickMenuItemPrivate::subMenu': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -141,6 +144,7 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   #  changed has no function writing it, and writing it is refused.
   highlighted = Field()
   menu = Field()
+  subMenu = Field()
   implicitTextPadding = Field()
 
   #  Virtual Variables
@@ -166,6 +170,20 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
     """
     #  reads the data member QQuickMenu * QQuickMenuItemPrivate::menu
     address = self.uglySide.call('ritual_get_21QQuickMenuItemPrivate4menu')
+    from . import QQuickMenu
+    return QQuickMenu._cuteAt(address)
+
+  @subMenu.GET
+  def _getSubMenu(self) -> Optional[QQuickMenu]:
+    """
+    Reads Qt's data member 'QPointer<QQuickMenu>
+    QQuickMenuItemPrivate::subMenu'.
+    """
+    #  reads the data member QPointer<QQuickMenu>
+    #      QQuickMenuItemPrivate::subMenu
+    address = self.uglySide.call(
+        'ritual_get_21QQuickMenuItemPrivate7subMenu',
+    )
     from . import QQuickMenu
     return QQuickMenu._cuteAt(address)
 

@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -40,7 +41,10 @@ class QQuickColorDialogImplAttachedPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickColorDialogImplAttachedPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickColorDialogImplAttachedPrivate that Python can read are attributes, 5
+  in all: 'buttonBox', 'eyeDropperButton', 'colorInputs', 'colorPicker',
+  'alphaSlider'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,6 +53,21 @@ class QQuickColorDialogImplAttachedPrivate(QObjectPrivate):
     *QQuickColorDialogImplAttachedPrivate::q_func() const': takes in Python
     what 'QQuickColorDialogImplAttached
     *QQuickColorDialogImplAttachedPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickDialogButtonBox>
+    QQuickColorDialogImplAttachedPrivate::buttonBox': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickAbstractButton>
+    QQuickColorDialogImplAttachedPrivate::eyeDropperButton': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickColorInputs>
+    QQuickColorDialogImplAttachedPrivate::colorInputs': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickAbstractColorPicker>
+    QQuickColorDialogImplAttachedPrivate::colorPicker': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickSlider>
+    QQuickColorDialogImplAttachedPrivate::alphaSlider': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -85,12 +104,93 @@ class QQuickColorDialogImplAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickColorDialogImplAttachedPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  buttonBox = Field()
+  eyeDropperButton = Field()
+  colorInputs = Field()
+  colorPicker = Field()
+  alphaSlider = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buttonBox.GET
+  def _getButtonBox(self) -> Optional[QQuickDialogButtonBox]:
+    """
+    Reads Qt's data member 'QPointer<QQuickDialogButtonBox>
+    QQuickColorDialogImplAttachedPrivate::buttonBox'.
+    """
+    #  reads the data member QPointer<QQuickDialogButtonBox>
+    #      QQuickColorDialogImplAttachedPrivate::buttonBox
+    address = self.uglySide.call(
+        'ritual_get_36QQuickColorDialogImplAttachedPrivate9buttonBox',
+    )
+    from ..QtQuickTemplates2 import QQuickDialogButtonBox
+    return QQuickDialogButtonBox._cuteAt(address)
+
+  @eyeDropperButton.GET
+  def _getEyeDropperButton(self) -> Optional[QQuickAbstractButton]:
+    """
+    Reads Qt's data member 'QPointer<QQuickAbstractButton>
+    QQuickColorDialogImplAttachedPrivate::eyeDropperButton'.
+    """
+    #  reads the data member QPointer<QQuickAbstractButton>
+    #      QQuickColorDialogImplAttachedPrivate::eyeDropperButton
+    address = self.uglySide.call(
+        'ritual_get_36QQuickColorDialogImplAttachedPrivate16eyeDropperButto'
+        'n',
+    )
+    from ..QtQuickTemplates2 import QQuickAbstractButton
+    return QQuickAbstractButton._cuteAt(address)
+
+  @colorInputs.GET
+  def _getColorInputs(self) -> Optional[QQuickColorInputs]:
+    """
+    Reads Qt's data member 'QPointer<QQuickColorInputs>
+    QQuickColorDialogImplAttachedPrivate::colorInputs'.
+    """
+    #  reads the data member QPointer<QQuickColorInputs>
+    #      QQuickColorDialogImplAttachedPrivate::colorInputs
+    address = self.uglySide.call(
+        'ritual_get_36QQuickColorDialogImplAttachedPrivate11colorInputs',
+    )
+    from . import QQuickColorInputs
+    return QQuickColorInputs._cuteAt(address)
+
+  @colorPicker.GET
+  def _getColorPicker(self) -> Optional[QQuickAbstractColorPicker]:
+    """
+    Reads Qt's data member 'QPointer<QQuickAbstractColorPicker>
+    QQuickColorDialogImplAttachedPrivate::colorPicker'.
+    """
+    #  reads the data member QPointer<QQuickAbstractColorPicker>
+    #      QQuickColorDialogImplAttachedPrivate::colorPicker
+    address = self.uglySide.call(
+        'ritual_get_36QQuickColorDialogImplAttachedPrivate11colorPicker',
+    )
+    from . import QQuickAbstractColorPicker
+    return QQuickAbstractColorPicker._cuteAt(address)
+
+  @alphaSlider.GET
+  def _getAlphaSlider(self) -> Optional[QQuickSlider]:
+    """
+    Reads Qt's data member 'QPointer<QQuickSlider>
+    QQuickColorDialogImplAttachedPrivate::alphaSlider'.
+    """
+    #  reads the data member QPointer<QQuickSlider>
+    #      QQuickColorDialogImplAttachedPrivate::alphaSlider
+    address = self.uglySide.call(
+        'ritual_get_36QQuickColorDialogImplAttachedPrivate11alphaSlider',
+    )
+    from ..QtQuickTemplates2 import QQuickSlider
+    return QQuickSlider._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

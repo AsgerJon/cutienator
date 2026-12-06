@@ -51,8 +51,8 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 4 names in all: 'q_func', 'get',
   'handleAccept', 'handleClick'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickFontDialogImplPrivate that
-  Python can read are attributes, 1 in all: 'currentFont'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 2 in all: 'options', 'currentFont'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +60,9 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QQuickFontDialogImpl *QQuickFontDialogImplPrivate::q_func()
     const': takes in Python what 'QQuickFontDialogImpl
     *QQuickFontDialogImplPrivate::q_func()' takes.
+  - Qt's 'writes the data member QSharedPointer<QFontDialogOptions>
+    QQuickFontDialogImplPrivate::options': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -147,6 +150,7 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  options = Field()
   currentFont = Field()
 
   #  Virtual Variables
@@ -154,6 +158,23 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @options.GET
+  def _getOptions(self) -> Optional[QFontDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFontDialogOptions>
+    QQuickFontDialogImplPrivate::options'.
+    """
+    #  reads the data member QSharedPointer<QFontDialogOptions>
+    #      QQuickFontDialogImplPrivate::options
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFontDialogImplPrivate7options',
+    )
+    from ..QtGui import QFontDialogOptions
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickFontDialogImplPrivate__qsp_QFontDialogOptions')
 
   @currentFont.GET
   def _getCurrentFont(self) -> QFont:

@@ -68,7 +68,7 @@ class QWindowPrivate(QObjectPrivate):
   'maybeSynthesizeContextMenuEvent', 'forwardToPopup', 'isPopup',
   'setAutomaticPositionAndResizeEnabled', 'updateDevicePixelRatio', 'get',
   'effectiveState'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QWindowPrivate that Python can read are attributes, 36
+  data members of Qt's QWindowPrivate that Python can read are attributes, 38
   in all: 'surfaceType', 'windowFlags', 'parentWindow', 'platformWindow',
   'visible', 'visibilityOnDestroy', 'exposed', 'inClose', 'requestedFormat',
   'windowTitle', 'windowFilePath', 'windowIcon', 'geometry',
@@ -76,9 +76,9 @@ class QWindowPrivate(QObjectPrivate):
   'receivedExpose', 'positionPolicy', 'positionAutomatic', 'resizeAutomatic',
   'contentOrientation', 'opacity', 'mask', 'minimumSize', 'maximumSize',
   'baseSize', 'sizeIncrement', 'modality', 'blockedByModalWindow',
-  'updateRequestPending', 'transientParentPropertySet', 'cursor',
-  'hasCursor', 'lastComposeTime', 'vulkanInstance'; see the section
-  'NAMESPACE'.
+  'updateRequestPending', 'transientParentPropertySet', 'transientParent',
+  'topLevelScreen', 'cursor', 'hasCursor', 'lastComposeTime',
+  'vulkanInstance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +94,12 @@ class QWindowPrivate(QObjectPrivate):
   - Qt's 'writes the data member QWindow::SurfaceType
     QWindowPrivate::surfaceType': names the enum 'QWindow::SurfaceType',
     whose class cannot be named here.
+  - Qt's 'writes the data member QPointer<QWindow>
+    QWindowPrivate::transientParent': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QScreen>
+    QWindowPrivate::topLevelScreen': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -339,6 +345,8 @@ class QWindowPrivate(QObjectPrivate):
   blockedByModalWindow = Field()
   updateRequestPending = Field()
   transientParentPropertySet = Field()
+  transientParent = Field()
+  topLevelScreen = Field()
   cursor = Field()
   hasCursor = Field()
   lastComposeTime = Field()
@@ -680,6 +688,32 @@ class QWindowPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_14QWindowPrivate26transientParentPropertySet',
     )
+
+  @transientParent.GET
+  def _getTransientParent(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QPointer<QWindow>
+    QWindowPrivate::transientParent'.
+    """
+    #  reads the data member QPointer<QWindow>
+    #      QWindowPrivate::transientParent
+    address = self.uglySide.call(
+        'ritual_get_14QWindowPrivate15transientParent',
+    )
+    return QWindow._cuteAt(address)
+
+  @topLevelScreen.GET
+  def _getTopLevelScreen(self) -> Optional[QScreen]:
+    """
+    Reads Qt's data member 'QPointer<QScreen>
+    QWindowPrivate::topLevelScreen'.
+    """
+    #  reads the data member QPointer<QScreen> QWindowPrivate::topLevelScreen
+    address = self.uglySide.call(
+        'ritual_get_14QWindowPrivate14topLevelScreen',
+    )
+    from . import QScreen
+    return QScreen._cuteAt(address)
 
   @cursor.GET
   def _getCursor(self) -> QCursor:

@@ -91,3 +91,30 @@ void ritual_drop_QGrpcHttp2Channel__std_shared_ptr_QAbstractProtobufSerializer(
     std::shared_ptr<QAbstractProtobufSerializer> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtProtobuf/qabstractprotobufserializer.h>
+
+//  a std::shared_ptr<QAbstractProtobufSerializer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QAbstractProtobufSerializer *ritual_get_QGrpcHttp2Channel__ssp_QAbstractProtobufSerializer(
+    std::shared_ptr<QAbstractProtobufSerializer> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QAbstractProtobufSerializer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QAbstractProtobufSerializer> *ritual_share_QGrpcHttp2Channel__ssp_QAbstractProtobufSerializer(
+    QAbstractProtobufSerializer *self) {
+  return new std::shared_ptr<QAbstractProtobufSerializer>(self);
+}
+
+//  a std::shared_ptr<QAbstractProtobufSerializer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QGrpcHttp2Channel__ssp_QAbstractProtobufSerializer(
+    std::shared_ptr<QAbstractProtobufSerializer> *self) {
+  delete self;
+}

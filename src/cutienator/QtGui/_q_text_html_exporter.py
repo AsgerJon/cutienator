@@ -23,13 +23,13 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QStringList
-from . import QTextFormat, QTextFrameFormat
+from . import QTextFormat, QTextFrame, QTextFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QTextBlock, QTextCharFormat, QTextDocument, QTextFragment
-  from . import QTextFrame, QTextLength, QTextTable
+  from . import QTextLength, QTextTable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,7 +38,6 @@ else:
   QTextCharFormat = WAIT['QTextCharFormat']
   QTextDocument = WAIT['QTextDocument']
   QTextFragment = WAIT['QTextFragment']
-  QTextFrame = WAIT['QTextFrame']
   QTextLength = WAIT['QTextLength']
   QTextTable = WAIT['QTextTable']
 
@@ -60,10 +59,10 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextHtmlExporter that has a ritual and that Python
-  can call so far, 18 names in all: 'toHtml', 'emitTextFrame', 'emitBlock',
-  'emitTable', 'emitFragment', 'emitBlockAttributes', 'emitCharFormatStyle',
-  'emitTextLength', 'emitAlignment', 'emitFloatStyle', 'emitMargins',
-  'emitAttribute', 'emitFrameStyle', 'emitBorderStyle',
+  can call so far, 19 names in all: 'toHtml', 'emitFrame', 'emitTextFrame',
+  'emitBlock', 'emitTable', 'emitFragment', 'emitBlockAttributes',
+  'emitCharFormatStyle', 'emitTextLength', 'emitAlignment', 'emitFloatStyle',
+  'emitMargins', 'emitAttribute', 'emitFrameStyle', 'emitBorderStyle',
   'emitPageBreakPolicy', 'emitFontFamily', 'emitBackgroundAttribute',
   'findUrlForImage'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QTextHtmlExporter that Python can read are
@@ -73,8 +72,6 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator
-    &frameIt)': names 'QTextFrame::Iterator', which has no cute class yet.
   - Qt's 'QTextHtmlExporter::~QTextHtmlExporter()': the destructor: Python
     removes its C++ QTextHtmlExporter by it, and has no other use for it.
 
@@ -90,9 +87,6 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextHtmlExporter back gives a copy the ritual made
     for Python, in a new cute QTextHtmlExporter.
-  - Each name of Qt's QTextHtmlExporter that has no cute function yet,
-    'emitFrame', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QTextHtmlExporter, each a class in here as in
@@ -420,6 +414,27 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
     #  QString QTextHtmlExporter::toHtml(ExportMode mode)
     return self.uglySide.call(
         'ritual_ZN17QTextHtmlExporter6toHtmlENS_10ExportModeE', mode.value,
+    )
+
+  @overload(QTextFrame.iterator)
+  def emitFrame(self, frameIt: QTextFrame.iterator) -> None:
+    """
+    Calls Qt's 'void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator
+    &frameIt)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexthtmlexporter.html#emitFrame
+
+    Parameters
+    ----------
+
+    frameIt : QTextFrame.iterator
+      Passed on as a value: Qt reads the C++ QTextFrame::iterator, which
+      stays Python's own.
+    """
+    #  void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator &frameIt)
+    self.uglySide.call(
+        'ritual_ZN17QTextHtmlExporter9emitFrameERKN10QTextFrame8iteratorE',
+        self._valueOf(frameIt),
     )
 
   @overload(QTextFrame)
@@ -868,15 +883,3 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QTextHtmlExporter15findUrlForImageEPK13QTextDocumentxb',
         self._addressOf(doc), cacheKey, isPixmap,
     )
-
-  @staticmethod
-  def emitFrame(*__, **_) -> Never:
-    """
-    Qt's 'void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator
-    &frameIt)': names 'QTextFrame::Iterator', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlExporter.emitFrame' has no cute function yet. Qt's 'void "
-        "QTextHtmlExporter::emitFrame(const QTextFrame::Iterator "
-        "&frameIt)': names 'QTextFrame::Iterator', which has no cute class "
-        "yet.")

@@ -738,3 +738,34 @@ void ritual_set_28QtBluezPeripheralApplication13m_descriptors(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergyserviceprivate_p.h>
+
+#if QT_CONFIG(bluez)
+
+//  a QSharedPointer<QLowEnergyServicePrivate> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QLowEnergyServicePrivate *ritual_get_QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate(
+    QSharedPointer<QLowEnergyServicePrivate> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QLowEnergyServicePrivate> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QLowEnergyServicePrivate> *ritual_share_QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate(
+    QLowEnergyServicePrivate *self) {
+  return new QSharedPointer<QLowEnergyServicePrivate>(self);
+}
+
+//  a QSharedPointer<QLowEnergyServicePrivate> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate(
+    QSharedPointer<QLowEnergyServicePrivate> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(bluez)

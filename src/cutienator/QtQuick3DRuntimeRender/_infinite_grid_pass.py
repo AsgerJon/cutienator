@@ -56,14 +56,17 @@ class InfiniteGridPass(QSSGRenderPass):
   can call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's InfiniteGridPass that Python
-  can read are attributes, 2 in all: 'ps', 'layer'; see the section
-  'NAMESPACE'.
+  can read are attributes, 3 in all: 'gridShader', 'ps', 'layer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'InfiniteGridPass::~InfiniteGridPass()': the destructor: Python
     removes its C++ InfiniteGridPass by it, and has no other use for it.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    InfiniteGridPass::gridShader': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -116,6 +119,7 @@ class InfiniteGridPass(QSSGRenderPass):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  gridShader = Field()
   ps = Field()
   layer = Field()
 
@@ -124,6 +128,21 @@ class InfiniteGridPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @gridShader.GET
+  def _getGridShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    InfiniteGridPass::gridShader'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      InfiniteGridPass::gridShader
+    address = self.uglySide.call('ritual_get_16InfiniteGridPass10gridShader')
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'InfiniteGridPass__ssp_QSSGRhiShaderPipeline')
 
   @ps.GET
   def _getPs(self) -> QSSGRhiGraphicsPipelineState:

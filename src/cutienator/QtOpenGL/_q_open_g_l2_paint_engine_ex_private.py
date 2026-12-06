@@ -73,9 +73,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   'regenerateClip', 'systemStateChanged', 'setVertexAttribArrayEnabled',
   'syncGlState', 'shaderManagerForEngine', 'getData', 'cleanupVectorPath'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGL2PaintEngineExPrivate that Python can read are attributes, 35 in
-  all: 'funcs', 'q', 'shaderManager', 'device', 'width', 'height', 'mode',
-  'glyphCacheFormat', 'matrixDirty', 'compositionModeDirty',
+  QOpenGL2PaintEngineExPrivate that Python can read are attributes, 36 in
+  all: 'funcs', 'q', 'shaderManager', 'device', 'width', 'height', 'ctx',
+  'mode', 'glyphCacheFormat', 'matrixDirty', 'compositionModeDirty',
   'brushTextureDirty', 'brushUniformsDirty', 'opacityUniformDirty',
   'matrixUniformDirty', 'stencilClean', 'useSystemClip',
   'dirtyStencilRegion', 'currentScissorBounds', 'maxClip', 'currentBrush',
@@ -95,6 +95,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     destructor: Python never removes a C++ QOpenGL2PaintEngineExPrivate.
   - Qt's 'GLuint QOpenGL2PaintEngineExPrivate::location(const
     QOpenGLEngineShaderManager::Uniform uniform)': takes a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QOpenGLContext>
+    QOpenGL2PaintEngineExPrivate::ctx': a data member of a type Python has no
     way to hand over yet.
 
   What has no ritual
@@ -304,6 +307,7 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   device = Field()
   width = Field()
   height = Field()
+  ctx = Field()
   mode = Field()
   glyphCacheFormat = Field()
   matrixDirty = Field()
@@ -418,6 +422,20 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     return self.uglySide.call(
         'ritual_get_28QOpenGL2PaintEngineExPrivate6height',
     )
+
+  @ctx.GET
+  def _getCtx(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QPointer<QOpenGLContext>
+    QOpenGL2PaintEngineExPrivate::ctx'.
+    """
+    #  reads the data member QPointer<QOpenGLContext>
+    #      QOpenGL2PaintEngineExPrivate::ctx
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate3ctx',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
 
   @mode.GET
   def _getMode(self) -> EngineMode:

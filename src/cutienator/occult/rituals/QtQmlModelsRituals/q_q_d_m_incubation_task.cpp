@@ -527,3 +527,31 @@ void ritual_ZN18QQDMIncubationTask28initializeRequiredPropertiesEP21QQmlDelegate
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QPointer<QObject> QQDMIncubationTask::proxiedObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18QQDMIncubationTask13proxiedObject(
+    QQDMIncubationTask *self) {
+  return (self->proxiedObject).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QQDMIncubationTask::proxiedObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQDMIncubationTask13proxiedObject(
+    QQDMIncubationTask *self,
+    QObject *value) {
+  self->proxiedObject = QPointer<QObject>(value);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

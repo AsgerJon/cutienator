@@ -52,6 +52,21 @@
     ],
     "ritual_set_28QGrpcOperationContextPrivate22serverTrailingMetadata": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate10serializer": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcOperationContextPrivate10serializer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QGrpcOperationContextPrivate__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_share_QGrpcOperationContextPrivate__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_drop_QGrpcOperationContextPrivate__ssp_QAbstractProtobufSerializer": [
+      "nothing", "address"
     ]
   }
 }

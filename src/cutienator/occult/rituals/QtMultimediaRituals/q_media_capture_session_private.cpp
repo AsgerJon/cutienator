@@ -128,3 +128,179 @@ void ritual_set_27QMediaCaptureSessionPrivate11audioOutput(
     QAudioOutput *value) {
   self->audioOutput = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QAudioBufferInput>
+//      QMediaCaptureSessionPrivate::audioBufferInput
+extern "C" Q_DECL_EXPORT
+QAudioBufferInput *ritual_get_27QMediaCaptureSessionPrivate16audioBufferInput(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->audioBufferInput).data();
+}
+
+//  writes the data member QPointer<QAudioBufferInput>
+//      QMediaCaptureSessionPrivate::audioBufferInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate16audioBufferInput(
+    QMediaCaptureSessionPrivate *self,
+    QAudioBufferInput *value) {
+  self->audioBufferInput = QPointer<QAudioBufferInput>(value);
+}
+
+//  reads the data member QPointer<QCamera>
+//      QMediaCaptureSessionPrivate::camera
+extern "C" Q_DECL_EXPORT
+QCamera *ritual_get_27QMediaCaptureSessionPrivate6camera(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->camera).data();
+}
+
+//  writes the data member QPointer<QCamera>
+//      QMediaCaptureSessionPrivate::camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate6camera(
+    QMediaCaptureSessionPrivate *self,
+    QCamera *value) {
+  self->camera = QPointer<QCamera>(value);
+}
+
+//  reads the data member QPointer<QObject>
+//      QMediaCaptureSessionPrivate::nativeVideoSource
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_27QMediaCaptureSessionPrivate17nativeVideoSource(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->nativeVideoSource).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QMediaCaptureSessionPrivate::nativeVideoSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate17nativeVideoSource(
+    QMediaCaptureSessionPrivate *self,
+    QObject *value) {
+  self->nativeVideoSource = QPointer<QObject>(value);
+}
+
+//  reads the data member QPointer<QScreenCapture>
+//      QMediaCaptureSessionPrivate::screenCapture
+extern "C" Q_DECL_EXPORT
+QScreenCapture *ritual_get_27QMediaCaptureSessionPrivate13screenCapture(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->screenCapture).data();
+}
+
+//  writes the data member QPointer<QScreenCapture>
+//      QMediaCaptureSessionPrivate::screenCapture
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate13screenCapture(
+    QMediaCaptureSessionPrivate *self,
+    QScreenCapture *value) {
+  self->screenCapture = QPointer<QScreenCapture>(value);
+}
+
+//  reads the data member QPointer<QWindowCapture>
+//      QMediaCaptureSessionPrivate::windowCapture
+extern "C" Q_DECL_EXPORT
+QWindowCapture *ritual_get_27QMediaCaptureSessionPrivate13windowCapture(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->windowCapture).data();
+}
+
+//  writes the data member QPointer<QWindowCapture>
+//      QMediaCaptureSessionPrivate::windowCapture
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate13windowCapture(
+    QMediaCaptureSessionPrivate *self,
+    QWindowCapture *value) {
+  self->windowCapture = QPointer<QWindowCapture>(value);
+}
+
+//  reads the data member QPointer<QVideoFrameInput>
+//      QMediaCaptureSessionPrivate::videoFrameInput
+extern "C" Q_DECL_EXPORT
+QVideoFrameInput *ritual_get_27QMediaCaptureSessionPrivate15videoFrameInput(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->videoFrameInput).data();
+}
+
+//  writes the data member QPointer<QVideoFrameInput>
+//      QMediaCaptureSessionPrivate::videoFrameInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate15videoFrameInput(
+    QMediaCaptureSessionPrivate *self,
+    QVideoFrameInput *value) {
+  self->videoFrameInput = QPointer<QVideoFrameInput>(value);
+}
+
+//  reads the data member QPointer<QImageCapture>
+//      QMediaCaptureSessionPrivate::imageCapture
+extern "C" Q_DECL_EXPORT
+QImageCapture *ritual_get_27QMediaCaptureSessionPrivate12imageCapture(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->imageCapture).data();
+}
+
+//  writes the data member QPointer<QImageCapture>
+//      QMediaCaptureSessionPrivate::imageCapture
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate12imageCapture(
+    QMediaCaptureSessionPrivate *self,
+    QImageCapture *value) {
+  self->imageCapture = QPointer<QImageCapture>(value);
+}
+
+//  reads the data member QPointer<QMediaRecorder>
+//      QMediaCaptureSessionPrivate::recorder
+extern "C" Q_DECL_EXPORT
+QMediaRecorder *ritual_get_27QMediaCaptureSessionPrivate8recorder(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->recorder).data();
+}
+
+//  writes the data member QPointer<QMediaRecorder>
+//      QMediaCaptureSessionPrivate::recorder
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate8recorder(
+    QMediaCaptureSessionPrivate *self,
+    QMediaRecorder *value) {
+  self->recorder = QPointer<QMediaRecorder>(value);
+}
+
+//  reads the data member QPointer<QVideoSink>
+//      QMediaCaptureSessionPrivate::videoSink
+extern "C" Q_DECL_EXPORT
+QVideoSink *ritual_get_27QMediaCaptureSessionPrivate9videoSink(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->videoSink).data();
+}
+
+//  writes the data member QPointer<QVideoSink>
+//      QMediaCaptureSessionPrivate::videoSink
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate9videoSink(
+    QMediaCaptureSessionPrivate *self,
+    QVideoSink *value) {
+  self->videoSink = QPointer<QVideoSink>(value);
+}
+
+//  reads the data member QPointer<QObject>
+//      QMediaCaptureSessionPrivate::videoOutput
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_27QMediaCaptureSessionPrivate11videoOutput(
+    QMediaCaptureSessionPrivate *self) {
+  return (self->videoOutput).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QMediaCaptureSessionPrivate::videoOutput
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QMediaCaptureSessionPrivate11videoOutput(
+    QMediaCaptureSessionPrivate *self,
+    QObject *value) {
+  self->videoOutput = QPointer<QObject>(value);
+}

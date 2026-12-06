@@ -21,13 +21,16 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtGui import QRhiTextureRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
-  from ..QtGui import QRhi, QRhiTextureRenderTargetDescription
+  from ..QtGui import QRhi, QRhiRenderBuffer, QRhiRenderPassDescriptor
+  from ..QtGui import QRhiTextureRenderTargetDescription
+  from . import QSSGUserRenderPassManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,6 +38,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QRhi = WAIT['QRhi']
   QRhiTextureRenderTargetDescription = WAIT['QRhiTextureRenderTargetDescription']
+  QSSGUserRenderPassManager = WAIT['QSSGUserRenderPassManager']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,37 +54,28 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiRenderableTextureV2 that has a ritual and
-  that Python can call so far, 8 names in all: 'setDescription', 'setName',
-  'getName', 'colorAttachmentCount', 'isValid', 'resetRenderTarget', 'reset',
-  'invalidate'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QSSGRhiRenderableTextureV2 that Python can read are attributes, 2 in all:
-  'rtName', 'dirty'; see the section 'NAMESPACE'.
+  that Python can call so far, 11 names in all: 'setDescription', 'setName',
+  'getName', 'getDepthStencil', 'getRenderPassDescriptor', 'getRenderTarget',
+  'colorAttachmentCount', 'isValid', 'resetRenderTarget', 'reset',
+  'invalidate'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSSGRhiRenderableTextureV2 that Python can read are
+  attributes, 3 in all: 'm_manager', 'rtName', 'dirty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const
-    std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': names
-    'std::shared_ptr<QSSGUserRenderPassManager>', which has no cute class
-    yet.
   - Qt's 'QSSGRhiRenderableTextureV2::~QSSGRhiRenderableTextureV2()': the
     destructor: Python never removes a C++ QSSGRhiRenderableTextureV2.
   - Qt's 'const QSSGManagedRhiTexturePtr
     &QSSGRhiRenderableTextureV2::getDepthTexture() const': gives
     'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class yet.
-  - Qt's 'const std::unique_ptr<QRhiRenderBuffer>
-    &QSSGRhiRenderableTextureV2::getDepthStencil() const': gives
-    'std::unique_ptr<QRhiRenderBuffer>', which has no cute class yet.
-  - Qt's 'const std::unique_ptr<QRhiRenderPassDescriptor>
-    &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': gives
-    'std::unique_ptr<QRhiRenderPassDescriptor>', which has no cute class yet.
-  - Qt's 'const std::unique_ptr<QRhiTextureRenderTarget>
-    &QSSGRhiRenderableTextureV2::getRenderTarget() const': gives
-    'std::unique_ptr<QRhiTextureRenderTarget>', which has no cute class yet.
   - Qt's 'const QSSGManagedRhiTexturePtr
     &QSSGRhiRenderableTextureV2::getColorTexture(int index) const': gives
     'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class yet.
+  - Qt's 'writes the data member std::shared_ptr<QSSGUserRenderPassManager>
+    QSSGRhiRenderableTextureV2::m_manager': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -100,9 +95,8 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRhiRenderableTextureV2.
   - Each name of Qt's QSSGRhiRenderableTextureV2 that has no cute function
-    yet, '__init__', 'finialize', 'getColorTexture', 'getDepthStencil',
-    'getDepthTexture', 'getRenderPassDescriptor', 'getRenderTarget', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'finialize', 'getColorTexture', 'getDepthTexture', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRhiRenderableTextureV2, each a class in
@@ -150,6 +144,7 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_manager = Field()
   rtName = Field()
   dirty = Field()
 
@@ -158,6 +153,23 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[QSSGUserRenderPassManager]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGUserRenderPassManager>
+    QSSGRhiRenderableTextureV2::m_manager'.
+    """
+    #  reads the data member std::shared_ptr<QSSGUserRenderPassManager>
+    #      QSSGRhiRenderableTextureV2::m_manager
+    address = self.uglySide.call(
+        'ritual_get_26QSSGRhiRenderableTextureV29m_manager',
+    )
+    from . import QSSGUserRenderPassManager
+    return QSSGUserRenderPassManager._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRhiRenderableTextureV2__ssp_QSSGUserRenderPassManager')
 
   @rtName.GET
   def _getRtName(self) -> QByteArray:
@@ -205,6 +217,74 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  def getDepthStencil(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Calls Qt's 'const std::unique_ptr<QRhiRenderBuffer>
+    &QSSGRhiRenderableTextureV2::getDepthStencil() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhirenderabletexturev2.html#getDepthStencil
+
+    Returns
+    -------
+
+    Optional[QRhiRenderBuffer]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  const std::unique_ptr<QRhiRenderBuffer>
+    #      &QSSGRhiRenderableTextureV2::getDepthStencil() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QSSGRhiRenderableTextureV215getDepthStencilEv',
+    )
+    from ..QtGui import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  def getRenderPassDescriptor(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Calls Qt's 'const std::unique_ptr<QRhiRenderPassDescriptor>
+    &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhirenderabletexturev2.html
+
+    Returns
+    -------
+
+    Optional[QRhiRenderPassDescriptor]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  const std::unique_ptr<QRhiRenderPassDescriptor>
+    #      &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QSSGRhiRenderableTextureV223getRenderPassDescriptorEv',
+    )
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  def getRenderTarget(self) -> Optional[QRhiTextureRenderTarget]:
+    """
+    Calls Qt's 'const std::unique_ptr<QRhiTextureRenderTarget>
+    &QSSGRhiRenderableTextureV2::getRenderTarget() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhirenderabletexturev2.html#getRenderTarget
+
+    Returns
+    -------
+
+    Optional[QRhiTextureRenderTarget]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  const std::unique_ptr<QRhiTextureRenderTarget>
+    #      &QSSGRhiRenderableTextureV2::getRenderTarget() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QSSGRhiRenderableTextureV215getRenderTargetEv',
+    )
+    return QRhiTextureRenderTarget._cuteAt(address)
 
   def colorAttachmentCount(self) -> int:
     """
@@ -347,20 +427,44 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGUserRenderPassManager, Private)
+  @overload(NoneType, Private)
+  def __init__(
+      self,
+      manager: Optional[QSSGUserRenderPassManager],
+      a1: Private,
+  ) -> None:
     """
-    Qt's 'QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const
-    std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': names
-    'std::shared_ptr<QSSGUserRenderPassManager>', which has no cute class
-    yet.
+    Notes what was given, for Qt's
+    'QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const
+    std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhirenderabletexturev2.html
+
+    Parameters
+    ----------
+
+    manager : Optional[QSSGUserRenderPassManager]
+      Passed on as a std::shared_ptr<QSSGUserRenderPassManager> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    a1 : Private
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QSSGRhiRenderableTextureV2.__init__' has no cute function yet. "
-        "Qt's 'QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const "
-        "std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': "
-        "names 'std::shared_ptr<QSSGUserRenderPassManager>', which has no "
-        "cute class yet.")
+    #  QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const
+    #      std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)
+    self._noteCreation(QSSGRhiRenderableTextureV2, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN26QSSGRhiRenderableTextureV2C1ERKSt10shared_ptrI25QSSGUse'
+        'rRenderPassManagerENS_7PrivateE',
+        self._sharedOf(manager, 'QtQuick3DRuntimeRender',
+        'QSSGRhiRenderableTextureV2__ssp_QSSGUserRenderPassManager'),
+        a1.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,19 +554,6 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
         "class yet.")
 
   @staticmethod
-  def getDepthStencil(*__, **_) -> Never:
-    """
-    Qt's 'const std::unique_ptr<QRhiRenderBuffer>
-    &QSSGRhiRenderableTextureV2::getDepthStencil() const': gives
-    'std::unique_ptr<QRhiRenderBuffer>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiRenderableTextureV2.getDepthStencil' has no cute function "
-        "yet. Qt's 'const std::unique_ptr<QRhiRenderBuffer> "
-        "&QSSGRhiRenderableTextureV2::getDepthStencil() const': gives "
-        "'std::unique_ptr<QRhiRenderBuffer>', which has no cute class yet.")
-
-  @staticmethod
   def getDepthTexture(*__, **_) -> Never:
     """
     Qt's 'const QSSGManagedRhiTexturePtr
@@ -475,32 +566,3 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
         "&QSSGRhiRenderableTextureV2::getDepthTexture() const': gives "
         "'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def getRenderPassDescriptor(*__, **_) -> Never:
-    """
-    Qt's 'const std::unique_ptr<QRhiRenderPassDescriptor>
-    &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': gives
-    'std::unique_ptr<QRhiRenderPassDescriptor>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiRenderableTextureV2.getRenderPassDescriptor' has no cute "
-        "function yet. Qt's 'const "
-        "std::unique_ptr<QRhiRenderPassDescriptor> "
-        "&QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': "
-        "gives 'std::unique_ptr<QRhiRenderPassDescriptor>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def getRenderTarget(*__, **_) -> Never:
-    """
-    Qt's 'const std::unique_ptr<QRhiTextureRenderTarget>
-    &QSSGRhiRenderableTextureV2::getRenderTarget() const': gives
-    'std::unique_ptr<QRhiTextureRenderTarget>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiRenderableTextureV2.getRenderTarget' has no cute function "
-        "yet. Qt's 'const std::unique_ptr<QRhiTextureRenderTarget> "
-        "&QSSGRhiRenderableTextureV2::getRenderTarget() const': gives "
-        "'std::unique_ptr<QRhiTextureRenderTarget>', which has no cute "
-        "class yet.")

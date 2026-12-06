@@ -23,6 +23,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QObjectPickerEvent(CuteMixin, metaclass=MetaCute):
   """
@@ -39,8 +42,8 @@ class QObjectPickerEvent(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's Qt3DRender::QObjectPickerEvent yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  Qt3DRender::QObjectPickerEvent that Python can read are attributes, 1 in
-  all: 'viewportNodeId'; see the section 'NAMESPACE'.
+  Qt3DRender::QObjectPickerEvent that Python can read are attributes, 2 in
+  all: 'event', 'viewportNodeId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,6 +51,9 @@ class QObjectPickerEvent(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::QObjectPickerEvent::~QObjectPickerEvent()': the
     destructor: Python removes its C++ Qt3DRender::QObjectPickerEvent by it,
     and has no other use for it.
+  - Qt's 'writes the data member QPickEventPtr
+    Qt3DRender::QObjectPickerEvent::event': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -90,6 +96,7 @@ class QObjectPickerEvent(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  event = Field()
   viewportNodeId = Field()
 
   #  Virtual Variables
@@ -97,6 +104,22 @@ class QObjectPickerEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @event.GET
+  def _getEvent(self) -> Optional[Qt3DRender.QPickEvent]:
+    """
+    Reads Qt's data member 'Qt3DRender::QPickEventPtr
+    Qt3DRender::QObjectPickerEvent::event'.
+    """
+    #  reads the data member QPickEventPtr
+    #      Qt3DRender::QObjectPickerEvent::event
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QObjectPickerEvent5event',
+    )
+    return Qt3DRender.QPickEvent._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_QObjectPickerEvent__qsp_Qt3DRender_QPickEvent')
 
   @viewportNodeId.GET
   def _getViewportNodeId(self) -> Qt3DCore.QNodeId:

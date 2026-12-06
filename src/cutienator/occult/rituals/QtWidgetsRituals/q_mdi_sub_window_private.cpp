@@ -2386,3 +2386,98 @@ void ritual_ZN20QMdiSubWindowPrivate11setSizeGripEP9QSizeGrip(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  reads the data member QPointer<QWidget> QMdiSubWindowPrivate::baseWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_20QMdiSubWindowPrivate10baseWidget(
+    QMdiSubWindowPrivate *self) {
+  return (self->baseWidget).data();
+}
+
+//  writes the data member QPointer<QWidget> QMdiSubWindowPrivate::baseWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate10baseWidget(
+    QMdiSubWindowPrivate *self,
+    QWidget *value) {
+  self->baseWidget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      QMdiSubWindowPrivate::restoreFocusWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_20QMdiSubWindowPrivate18restoreFocusWidget(
+    QMdiSubWindowPrivate *self) {
+  return (self->restoreFocusWidget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QMdiSubWindowPrivate::restoreFocusWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate18restoreFocusWidget(
+    QMdiSubWindowPrivate *self,
+    QWidget *value) {
+  self->restoreFocusWidget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QMdi::ControlContainer>
+//      QMdiSubWindowPrivate::controlContainer
+extern "C" Q_DECL_EXPORT
+QMdi::ControlContainer *ritual_get_20QMdiSubWindowPrivate16controlContainer(
+    QMdiSubWindowPrivate *self) {
+  return (self->controlContainer).data();
+}
+
+//  writes the data member QPointer<QMdi::ControlContainer>
+//      QMdiSubWindowPrivate::controlContainer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate16controlContainer(
+    QMdiSubWindowPrivate *self,
+    QMdi::ControlContainer *value) {
+  self->controlContainer = QPointer<QMdi::ControlContainer>(value);
+}
+
+#if QT_CONFIG(sizegrip)
+//  reads the data member QPointer<QSizeGrip> QMdiSubWindowPrivate::sizeGrip
+extern "C" Q_DECL_EXPORT
+QSizeGrip *ritual_get_20QMdiSubWindowPrivate8sizeGrip(
+    QMdiSubWindowPrivate *self) {
+  return (self->sizeGrip).data();
+}
+#endif  // QT_CONFIG(sizegrip)
+
+#if QT_CONFIG(sizegrip)
+//  writes the data member QPointer<QSizeGrip> QMdiSubWindowPrivate::sizeGrip
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate8sizeGrip(
+    QMdiSubWindowPrivate *self,
+    QSizeGrip *value) {
+  self->sizeGrip = QPointer<QSizeGrip>(value);
+}
+#endif  // QT_CONFIG(sizegrip)
+
+//  reads the data member QPointer<QMenu> QMdiSubWindowPrivate::systemMenu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_20QMdiSubWindowPrivate10systemMenu(
+    QMdiSubWindowPrivate *self) {
+  return (self->systemMenu).data();
+}
+
+//  writes the data member QPointer<QMenu> QMdiSubWindowPrivate::systemMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate10systemMenu(
+    QMdiSubWindowPrivate *self,
+    QMenu *value) {
+  self->systemMenu = QPointer<QMenu>(value);
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

@@ -238,3 +238,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_7QWExtra18hasWindowContainer(QWExtra *self, uint value) {
   self->hasWindowContainer = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qstyle.h>
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QStyle> QWExtra::style
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_7QWExtra5style(QWExtra *self) {
+  return (self->style).data();
+}
+
+//  writes the data member QPointer<QStyle> QWExtra::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QWExtra5style(QWExtra *self, QStyle *value) {
+  self->style = QPointer<QStyle>(value);
+}
+
+//  reads the data member QPointer<QWidget> QWExtra::focus_proxy
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_7QWExtra11focus_proxy(QWExtra *self) {
+  return (self->focus_proxy).data();
+}
+
+//  writes the data member QPointer<QWidget> QWExtra::focus_proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QWExtra11focus_proxy(QWExtra *self, QWidget *value) {
+  self->focus_proxy = QPointer<QWidget>(value);
+}

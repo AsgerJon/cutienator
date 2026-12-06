@@ -25,19 +25,24 @@ from ..QtCore import QHash
 from . import QtSvg, QSvgNode, QSvgStructureNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
-  from ..QtCore import QIODevice, QRectF, QSize
+  from ..QtCore import QByteArray, QIODevice, QRectF, QSize, QXmlStreamReader
   from ..QtGui import QPainter, QTransform
-  from . import QSvgExtraStates, QSvgFont
+  from . import QSvgAbstractAnimator, QSvgExtraStates, QSvgFont
+  from . import QSvgPaintServer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
   QPainter = WAIT['QPainter']
   QRectF = WAIT['QRectF']
   QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgFont = WAIT['QSvgFont']
+  QSvgPaintServer = WAIT['QSvgPaintServer']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,48 +61,30 @@ class QSvgDocument(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgDocument that has a ritual and that Python can
-  call so far, 32 names in all: 'isLikelySvg', 'type', 'size', 'setWidth',
-  'setHeight', 'width', 'height', 'widthPercent', 'heightPercent',
-  'preserveAspectRatio', 'setPreserveAspectRatio', 'viewBox', 'setViewBox',
-  'isCalculatingImplicitViewBox', 'options', 'drawCommand', 'draw',
-  'transformForElement', 'boundsOnElement', 'elementExists', 'svgFont',
-  'addNamedNode', 'namedNode', 'restartAnimation', 'currentElapsed',
+  call so far, 37 names in all: 'load', 'isLikelySvg', 'type', 'size',
+  'setWidth', 'setHeight', 'width', 'height', 'widthPercent',
+  'heightPercent', 'preserveAspectRatio', 'setPreserveAspectRatio',
+  'viewBox', 'setViewBox', 'isCalculatingImplicitViewBox', 'options',
+  'drawCommand', 'draw', 'transformForElement', 'boundsOnElement',
+  'elementExists', 'addSvgFont', 'svgFont', 'addNamedNode', 'namedNode',
+  'addPaintServer', 'paintServer', 'restartAnimation', 'currentElapsed',
   'animated', 'setAnimated', 'animationDuration', 'currentFrame',
-  'setCurrentFrame', 'setFramesPerSecond', 'mapSourceToTarget'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSvgDocument that Python can read are attributes, 12 in all: 'm_size',
+  'setCurrentFrame', 'setFramesPerSecond', 'animator', 'mapSourceToTarget'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSvgDocument that Python can read are attributes, 13 in all: 'm_size',
   'm_widthPercent', 'm_heightPercent', 'm_calculatingImplicitViewBox',
   'm_implicitViewBox', 'm_viewBox', 'm_preserveAspectRatio', 'm_namedNodes',
-  'm_animated', 'm_fps', 'm_states', 'm_options'; see the section
-  'NAMESPACE'.
+  'm_animated', 'm_fps', 'm_states', 'm_options', 'm_animator'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(const QString
-    &file, QtSvg::Options options, QtSvg::AnimatorType type)': gives a type
-    Python has no way to take yet.
-  - Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(const QByteArray
-    &contents, QtSvg::Options options, QtSvg::AnimatorType type)': gives a
-    type Python has no way to take yet.
-  - Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(QXmlStreamReader
-    *contents, QtSvg::Options options, QtSvg::AnimatorType type)': gives a
-    type Python has no way to take yet.
   - Qt's 'QSvgDocument::~QSvgDocument()': the destructor: Python never
     removes a C++ QSvgDocument.
-  - Qt's 'void QSvgDocument::addPaintServer(QSvgPaintServerSharedPtr
-    paintServer, const QString &id)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QSvgPaintServerSharedPtr QSvgDocument::paintServer(QStringView id)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QSvgAbstractAnimator> QSvgDocument::animator()
-    const': gives a type Python has no way to take yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 43 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  - Qt's 'writes the data member QSharedPointer<QSvgAbstractAnimator>
+    QSvgDocument::m_animator': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -110,14 +97,155 @@ class QSvgDocument(QSvgStructureNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgDocument.
-  - Each name of Qt's QSvgDocument that has no cute function yet,
-    'addPaintServer', 'addSvgFont', 'animator', 'load', 'paintServer', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  @overload(str, QtSvg.Options)
+  @overload(str, QtSvg.Options, QtSvg.AnimatorType)
+  def load(
+      file: str,
+      options: QtSvg.Options = QtSvg.Options(),
+      type: QtSvg.AnimatorType = QtSvg.AnimatorType.Automatic,
+  ) -> Optional[QSvgDocument]:
+    """
+    Calls Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(const
+    QString &file, QtSvg::Options options, QtSvg::AnimatorType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#load
+
+    Parameters
+    ----------
+
+    file : str
+      Passed on as it is: a QString is made of it for the call.
+
+    options : QtSvg.Options
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.Options().
+
+    type : QtSvg.AnimatorType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.AnimatorType.Automatic.
+
+    Returns
+    -------
+
+    Optional[QSvgDocument]
+      The object Qt gave out of its std::unique_ptr<QSvgDocument>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QSvgDocument> QSvgDocument::load(const QString &file,
+    #      QtSvg::Options options, QtSvg::AnimatorType type)
+    address = Rituals.callFrom(
+        'QtSvg',
+        'ritual_ZN12QSvgDocument4loadERK7QString6QFlagsIN5QtSvg6OptionEENS4'
+        '_12AnimatorTypeE',
+        file, options.value, type.value,
+    )
+    return QSvgDocument._cuteTaken(address)
+
+  @staticmethod
+  @overload(QByteArray)
+  @overload(QByteArray, QtSvg.Options)
+  @overload(QByteArray, QtSvg.Options, QtSvg.AnimatorType)
+  def load(
+      contents: QByteArray,
+      options: QtSvg.Options = QtSvg.Options(),
+      type: QtSvg.AnimatorType = QtSvg.AnimatorType.Automatic,
+  ) -> Optional[QSvgDocument]:
+    """
+    Calls Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(const
+    QByteArray &contents, QtSvg::Options options, QtSvg::AnimatorType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#load
+
+    Parameters
+    ----------
+
+    contents : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    options : QtSvg.Options
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.Options().
+
+    type : QtSvg.AnimatorType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.AnimatorType.Automatic.
+
+    Returns
+    -------
+
+    Optional[QSvgDocument]
+      The object Qt gave out of its std::unique_ptr<QSvgDocument>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QSvgDocument> QSvgDocument::load(const QByteArray
+    #      &contents, QtSvg::Options options, QtSvg::AnimatorType type)
+    address = Rituals.callFrom(
+        'QtSvg',
+        'ritual_ZN12QSvgDocument4loadERK10QByteArray6QFlagsIN5QtSvg6OptionE'
+        'ENS4_12AnimatorTypeE',
+        CuteMixin._valueOf(contents), options.value, type.value,
+    )
+    return QSvgDocument._cuteTaken(address)
+
+  @staticmethod
+  @overload(QXmlStreamReader)
+  @overload(NoneType)
+  @overload(QXmlStreamReader, QtSvg.Options)
+  @overload(NoneType, QtSvg.Options)
+  @overload(QXmlStreamReader, QtSvg.Options, QtSvg.AnimatorType)
+  @overload(NoneType, QtSvg.Options, QtSvg.AnimatorType)
+  def load(
+      contents: Optional[QXmlStreamReader],
+      options: QtSvg.Options = QtSvg.Options(),
+      type: QtSvg.AnimatorType = QtSvg.AnimatorType.Automatic,
+  ) -> Optional[QSvgDocument]:
+    """
+    Calls Qt's 'std::unique_ptr<QSvgDocument>
+    QSvgDocument::load(QXmlStreamReader *contents, QtSvg::Options options,
+    QtSvg::AnimatorType type)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#load
+
+    Parameters
+    ----------
+
+    contents : Optional[QXmlStreamReader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    options : QtSvg.Options
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.Options().
+
+    type : QtSvg.AnimatorType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtSvg.AnimatorType.Automatic.
+
+    Returns
+    -------
+
+    Optional[QSvgDocument]
+      The object Qt gave out of its std::unique_ptr<QSvgDocument>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QSvgDocument> QSvgDocument::load(QXmlStreamReader
+    #      *contents, QtSvg::Options options, QtSvg::AnimatorType type)
+    address = Rituals.callFrom(
+        'QtSvg',
+        'ritual_ZN12QSvgDocument4loadEP16QXmlStreamReader6QFlagsIN5QtSvg6Op'
+        'tionEENS3_12AnimatorTypeE',
+        CuteMixin._addressOf(contents), options.value, type.value,
+    )
+    return QSvgDocument._cuteTaken(address)
 
   @staticmethod
   @overload(QIODevice)
@@ -185,6 +313,7 @@ class QSvgDocument(QSvgStructureNode):
   m_fps = Field()
   m_states = Field()
   m_options = Field()
+  m_animator = Field()
 
   #  Virtual Variables
 
@@ -310,6 +439,21 @@ class QSvgDocument(QSvgStructureNode):
     return QtSvg.Options(self.uglySide.call(
         'ritual_get_12QSvgDocument9m_options',
     ))
+
+  @m_animator.GET
+  def _getM_animator(self) -> Optional[QSvgAbstractAnimator]:
+    """
+    Reads Qt's data member 'QSharedPointer<QSvgAbstractAnimator>
+    QSvgDocument::m_animator'.
+    """
+    #  reads the data member QSharedPointer<QSvgAbstractAnimator>
+    #      QSvgDocument::m_animator
+    address = self.uglySide.call('ritual_get_12QSvgDocument10m_animator')
+    from . import QSvgAbstractAnimator
+    return QSvgAbstractAnimator._cuteShared(
+        address,
+        'QtSvg',
+        'QSvgDocument__qsp_QSvgAbstractAnimator')
 
   def type(self) -> QSvgNode.Type:
     """
@@ -569,6 +713,39 @@ class QSvgDocument(QSvgStructureNode):
     )
     return QSvgNode._cuteAt(address)
 
+  @overload(str)
+  def paintServer(self, id: str) -> Optional[QSvgPaintServer]:
+    """
+    Calls Qt's 'QSvgPaintServerSharedPtr
+    QSvgDocument::paintServer(QStringView id) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#paintServer
+
+    Parameters
+    ----------
+
+    id : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QSvgPaintServer]
+      The cute object the std::shared_ptr<QSvgPaintServer> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSvgPaintServerSharedPtr QSvgDocument::paintServer(QStringView id)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSvgDocument11paintServerE11QStringView', id,
+    )
+    from . import QSvgPaintServer
+    return QSvgPaintServer._cuteShared(
+        address,
+        'QtSvg',
+        'QSvgDocument__ssp_QSvgPaintServer')
+
   def currentElapsed(self) -> int:
     """
     Calls Qt's 'qint64 QSvgDocument::currentElapsed() const'.
@@ -607,6 +784,29 @@ class QSvgDocument(QSvgStructureNode):
     """
     #  int QSvgDocument::currentFrame() const
     return self.uglySide.call('ritual_ZNK12QSvgDocument12currentFrameEv')
+
+  def animator(self) -> Optional[QSvgAbstractAnimator]:
+    """
+    Calls Qt's 'QSharedPointer<QSvgAbstractAnimator> QSvgDocument::animator()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#animator
+
+    Returns
+    -------
+
+    Optional[QSvgAbstractAnimator]
+      The cute object the QSharedPointer<QSvgAbstractAnimator> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QSvgAbstractAnimator> QSvgDocument::animator() const
+    address = self.uglySide.call('ritual_ZNK12QSvgDocument8animatorEv')
+    from . import QSvgAbstractAnimator
+    return QSvgAbstractAnimator._cuteShared(
+        address,
+        'QtSvg',
+        'QSvgDocument__qsp_QSvgAbstractAnimator')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1054,6 +1254,33 @@ class QSvgDocument(QSvgStructureNode):
         self._addressOf(p), id, self._valueOf(bounds),
     )
 
+  @overload(str, QSvgFont)
+  @overload(str, NoneType)
+  def addSvgFont(self, name: str, font: Optional[QSvgFont]) -> None:
+    """
+    Calls Qt's 'void QSvgDocument::addSvgFont(const QString &name,
+    QSvgFontPtr font)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#addSvgFont
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    font : Optional[QSvgFont]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QSvgFont> of C++; Python must have owned it alone. None
+      is passed on as no object.
+    """
+    #  void QSvgDocument::addSvgFont(const QString &name, QSvgFontPtr font)
+    self.uglySide.call(
+        'ritual_ZN12QSvgDocument10addSvgFontERK7QStringSt10unique_ptrI8QSvg'
+        'FontSt14default_deleteIS4_EE',
+        name, self._addressOf(font),
+    )
+
   @overload(str, QSvgNode)
   @overload(str, NoneType)
   def addNamedNode(self, id: str, node: Optional[QSvgNode]) -> None:
@@ -1077,6 +1304,39 @@ class QSvgDocument(QSvgStructureNode):
     self.uglySide.call(
         'ritual_ZN12QSvgDocument12addNamedNodeERK7QStringP8QSvgNode',
         id, self._addressOf(node),
+    )
+
+  @overload(QSvgPaintServer, str)
+  @overload(NoneType, str)
+  def addPaintServer(
+      self,
+      paintServer: Optional[QSvgPaintServer],
+      id: str,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgDocument::addPaintServer(QSvgPaintServerSharedPtr
+    paintServer, const QString &id)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#addPaintServer
+
+    Parameters
+    ----------
+
+    paintServer : Optional[QSvgPaintServer]
+      Passed on as a std::shared_ptr<QSvgPaintServer> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+
+    id : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QSvgDocument::addPaintServer(QSvgPaintServerSharedPtr
+    #      paintServer, const QString &id)
+    self.uglySide.call(
+        'ritual_ZN12QSvgDocument14addPaintServerESt10shared_ptrI15QSvgPaint'
+        'ServerERK7QString',
+        self._sharedOf(paintServer, 'QtSvg',
+        'QSvgDocument__ssp_QSvgPaintServer'), id,
     )
 
   def restartAnimation(self) -> None:
@@ -1130,78 +1390,3 @@ class QSvgDocument(QSvgStructureNode):
         self._addressOf(p), self._valueOf(targetRect),
         self._valueOf(sourceRect),
     )
-
-  @staticmethod
-  def addPaintServer(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgDocument::addPaintServer(QSvgPaintServerSharedPtr
-    paintServer, const QString &id)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgDocument.addPaintServer' has no cute function yet. Qt's 'void "
-        "QSvgDocument::addPaintServer(QSvgPaintServerSharedPtr paintServer, "
-        "const QString &id)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def addSvgFont(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgDocument::addSvgFont(const QString &name, QSvgFontPtr
-    font)': the compiler refuses its ritual as it would be written here: call
-    to deleted constructor of 'QSvgFontPtr' (aka
-    'std::unique_ptr<QSvgFont>').
-    """
-    raise NotImplementedError(
-        "'QSvgDocument.addSvgFont' has no cute function yet. Qt's 'void "
-        "QSvgDocument::addSvgFont(const QString &name, QSvgFontPtr font)': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to deleted constructor of 'QSvgFontPtr' (aka "
-        "'std::unique_ptr<QSvgFont>').")
-
-  @staticmethod
-  def animator(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QSvgAbstractAnimator> QSvgDocument::animator()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgDocument.animator' has no cute function yet. Qt's "
-        "'QSharedPointer<QSvgAbstractAnimator> QSvgDocument::animator() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def load(*__, **_) -> Never:
-    """
-    - Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(const QString
-      &file, QtSvg::Options options, QtSvg::AnimatorType type)': gives a type
-      Python has no way to take yet.
-    - Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(const QByteArray
-      &contents, QtSvg::Options options, QtSvg::AnimatorType type)': gives a
-      type Python has no way to take yet.
-    - Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(QXmlStreamReader
-      *contents, QtSvg::Options options, QtSvg::AnimatorType type)': gives a
-      type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgDocument.load' has no cute function yet. Qt's "
-        "'std::unique_ptr<QSvgDocument> QSvgDocument::load(const QString "
-        "&file, QtSvg::Options options, QtSvg::AnimatorType type)': gives a "
-        "type Python has no way to take yet. Qt's "
-        "'std::unique_ptr<QSvgDocument> QSvgDocument::load(const QByteArray "
-        "&contents, QtSvg::Options options, QtSvg::AnimatorType type)': "
-        "gives a type Python has no way to take yet. Qt's "
-        "'std::unique_ptr<QSvgDocument> QSvgDocument::load(QXmlStreamReader "
-        "*contents, QtSvg::Options options, QtSvg::AnimatorType type)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def paintServer(*__, **_) -> Never:
-    """
-    Qt's 'QSvgPaintServerSharedPtr QSvgDocument::paintServer(QStringView id)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgDocument.paintServer' has no cute function yet. Qt's "
-        "'QSvgPaintServerSharedPtr QSvgDocument::paintServer(QStringView "
-        "id) const': gives a type Python has no way to take yet.")

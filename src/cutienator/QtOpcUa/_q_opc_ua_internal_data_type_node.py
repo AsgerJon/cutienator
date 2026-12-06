@@ -43,8 +43,9 @@ class QOpcUaInternalDataTypeNode(QObject):
   'isAbstract', 'name', 'nodeId', 'initializeFinished'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QOpcUaInternalDataTypeNode that Python can read
-  are attributes, 6 in all: 'm_definition', 'm_isAbstract', 'm_name',
-  'm_nodeId', 'm_finishedCount', 'm_hasError'; see the section 'NAMESPACE'.
+  are attributes, 7 in all: 'm_client', 'm_definition', 'm_isAbstract',
+  'm_name', 'm_nodeId', 'm_finishedCount', 'm_hasError'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +58,9 @@ class QOpcUaInternalDataTypeNode(QObject):
     &QOpcUaInternalDataTypeNode::children() const': gives
     'std::vector<std::unique_ptr<QOpcUaInternalDataTypeNode>>', which has no
     cute class yet.
+  - Qt's 'writes the data member QPointer<QOpcUaClient>
+    QOpcUaInternalDataTypeNode::m_client': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -110,6 +114,7 @@ class QOpcUaInternalDataTypeNode(QObject):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_client = Field()
   m_definition = Field()
   m_isAbstract = Field()
   m_name = Field()
@@ -122,6 +127,20 @@ class QOpcUaInternalDataTypeNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_client.GET
+  def _getM_client(self) -> Optional[QOpcUaClient]:
+    """
+    Reads Qt's data member 'QPointer<QOpcUaClient>
+    QOpcUaInternalDataTypeNode::m_client'.
+    """
+    #  reads the data member QPointer<QOpcUaClient>
+    #      QOpcUaInternalDataTypeNode::m_client
+    address = self.uglySide.call(
+        'ritual_get_26QOpcUaInternalDataTypeNode8m_client',
+    )
+    from . import QOpcUaClient
+    return QOpcUaClient._cuteAt(address)
 
   @m_definition.GET
   def _getM_definition(self) -> QVariant:

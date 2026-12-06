@@ -192,3 +192,30 @@ int ritual_own_ZNK15QtWebEngineCore46RenderWidgetHostViewQtDelegateWidgetAccessi
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QPointer<QWebEngineView>
+//      QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible::m_vi
+//      ew
+extern "C" Q_DECL_EXPORT
+QWebEngineView *ritual_get_15QtWebEngineCore46RenderWidgetHostViewQtDelegateWidgetAccessible6m_view(
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible *self) {
+  return (self->m_view).data();
+}
+
+//  writes the data member QPointer<QWebEngineView>
+//      QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible::m_vi
+//      ew
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore46RenderWidgetHostViewQtDelegateWidgetAccessible6m_view(
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateWidgetAccessible *self,
+    QWebEngineView *value) {
+  self->m_view = QPointer<QWebEngineView>(value);
+}
+
+#endif  // QT_CONFIG(accessibility)

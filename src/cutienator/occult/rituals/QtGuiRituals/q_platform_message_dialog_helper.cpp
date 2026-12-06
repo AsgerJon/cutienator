@@ -79,3 +79,45 @@ void ritual_ZN28QPlatformMessageDialogHelper20checkBoxStateChangedEN2Qt10CheckSt
     Qt::CheckState state) {
   self->checkBoxStateChanged(state);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSharedPointer<QMessageDialogOptions>
+//      QPlatformMessageDialogHelper::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_get_28QPlatformMessageDialogHelper9m_options(
+    QPlatformMessageDialogHelper *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QMessageDialogOptions>
+//      QPlatformMessageDialogHelper::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QPlatformMessageDialogHelper9m_options(
+    QPlatformMessageDialogHelper *self,
+    const QSharedPointer<QMessageDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QMessageDialogOptions>();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QMessageDialogOptions *ritual_get_QPlatformMessageDialogHelper__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_share_QPlatformMessageDialogHelper__qsp_QMessageDialogOptions(
+    QMessageDialogOptions *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self);
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QPlatformMessageDialogHelper__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  delete self;
+}

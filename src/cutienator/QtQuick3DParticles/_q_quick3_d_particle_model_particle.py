@@ -64,8 +64,9 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   'regenerate', 'handleMaxAmountChanged', 'handleSortModeChanged',
   'clearInstanceTable', 'addInstance', 'commitInstance', 'updateDepthBias'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuick3DParticleModelParticle that Python can read are attributes, 2
-  in all: 'm_instanceTable', 'm_initialScale'; see the section 'NAMESPACE'.
+  Qt's QQuick3DParticleModelParticle that Python can read are attributes, 4
+  in all: 'm_delegate', 'm_node', 'm_instanceTable', 'm_initialScale'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +75,12 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
     one of Qt's own inner workings.
   - Qt's 'int QQuick3DParticleModelParticle::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQmlComponent>
+    QQuick3DParticleModelParticle::m_delegate': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuick3DNode>
+    QQuick3DParticleModelParticle::m_node': a data member of a type Python
+    has no way to hand over yet.
   - Qt's 'writes the data member QQuick3DParticleInstanceTable *
     QQuick3DParticleModelParticle::m_instanceTable': a data member of a type
     Python has no way to hand over yet.
@@ -177,6 +184,8 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_delegate = Field()
+  m_node = Field()
   m_instanceTable = Field()
   m_initialScale = Field()
 
@@ -185,6 +194,34 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QPointer<QQmlComponent>
+    QQuick3DParticleModelParticle::m_delegate'.
+    """
+    #  reads the data member QPointer<QQmlComponent>
+    #      QQuick3DParticleModelParticle::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DParticleModelParticle10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DNode>
+    QQuick3DParticleModelParticle::m_node'.
+    """
+    #  reads the data member QPointer<QQuick3DNode>
+    #      QQuick3DParticleModelParticle::m_node
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DParticleModelParticle6m_node',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
 
   @m_instanceTable.GET
   def _getM_instanceTable(self) -> Optional[int]:

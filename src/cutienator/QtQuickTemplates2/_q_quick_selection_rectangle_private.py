@@ -62,11 +62,12 @@ class QQuickSelectionRectanglePrivate(QQuickControlPrivate):
   'updateSelectionMode', 'connectToTarget', 'scrollTowardsPos',
   'handleUnderPos', 'createHandle', 'getAttachedObject'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickSelectionRectanglePrivate that Python can read are attributes, 12 in
-  all: 'm_topLeftHandleDelegate', 'm_bottomRightHandleDelegate',
-  'm_selectable', 'm_tapHandler', 'm_dragHandler', 'm_scrollToPoint',
-  'm_scrollSpeed', 'm_selectionMode', 'm_effectiveSelectionMode',
-  'm_enabled', 'm_active', 'm_dragging'; see the section 'NAMESPACE'.
+  QQuickSelectionRectanglePrivate that Python can read are attributes, 14 in
+  all: 'm_target', 'm_topLeftHandleDelegate', 'm_bottomRightHandleDelegate',
+  'm_draggedHandle', 'm_selectable', 'm_tapHandler', 'm_dragHandler',
+  'm_scrollToPoint', 'm_scrollSpeed', 'm_selectionMode',
+  'm_effectiveSelectionMode', 'm_enabled', 'm_active', 'm_dragging'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +76,12 @@ class QQuickSelectionRectanglePrivate(QQuickControlPrivate):
     *QQuickSelectionRectanglePrivate::q_func() const': takes in Python what
     'QQuickSelectionRectangle *QQuickSelectionRectanglePrivate::q_func()'
     takes.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickSelectionRectanglePrivate::m_target': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickSelectionRectanglePrivate::m_draggedHandle': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -116,8 +123,10 @@ class QQuickSelectionRectanglePrivate(QQuickControlPrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_target = Field()
   m_topLeftHandleDelegate = Field()
   m_bottomRightHandleDelegate = Field()
+  m_draggedHandle = Field()
   m_selectable = Field()
   m_tapHandler = Field()
   m_dragHandler = Field()
@@ -134,6 +143,20 @@ class QQuickSelectionRectanglePrivate(QQuickControlPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickSelectionRectanglePrivate::m_target'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickSelectionRectanglePrivate::m_target
+    address = self.uglySide.call(
+        'ritual_get_31QQuickSelectionRectanglePrivate8m_target',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @m_topLeftHandleDelegate.GET
   def _getM_topLeftHandleDelegate(self) -> Optional[QQmlComponent]:
@@ -164,6 +187,20 @@ class QQuickSelectionRectanglePrivate(QQuickControlPrivate):
     )
     from ..QtQml import QQmlComponent
     return QQmlComponent._cuteAt(address)
+
+  @m_draggedHandle.GET
+  def _getM_draggedHandle(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickSelectionRectanglePrivate::m_draggedHandle'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickSelectionRectanglePrivate::m_draggedHandle
+    address = self.uglySide.call(
+        'ritual_get_31QQuickSelectionRectanglePrivate15m_draggedHandle',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @m_selectable.GET
   def _getM_selectable(self) -> Optional[QQuickSelectable]:

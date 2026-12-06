@@ -55,8 +55,15 @@ class QQuickUniformAnimatorJob(QQuickAnimatorJob):
   Python can call so far, 7 names in all: 'setTarget', 'setUniform',
   'uniform', 'updateCurrentTime', 'writeBack', 'postSync', 'invalidate'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickUniformAnimatorJob that Python can read are attributes, 1 in all:
-  'm_uniform'; see the section 'NAMESPACE'.
+  QQuickUniformAnimatorJob that Python can read are attributes, 2 in all:
+  'm_uniform', 'm_effect'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QQuickShaderEffect>
+    QQuickUniformAnimatorJob::m_effect': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -94,6 +101,7 @@ class QQuickUniformAnimatorJob(QQuickAnimatorJob):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_uniform = Field()
+  m_effect = Field()
 
   #  Virtual Variables
 
@@ -115,6 +123,20 @@ class QQuickUniformAnimatorJob(QQuickAnimatorJob):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @m_effect.GET
+  def _getM_effect(self) -> Optional[QQuickShaderEffect]:
+    """
+    Reads Qt's data member 'QPointer<QQuickShaderEffect>
+    QQuickUniformAnimatorJob::m_effect'.
+    """
+    #  reads the data member QPointer<QQuickShaderEffect>
+    #      QQuickUniformAnimatorJob::m_effect
+    address = self.uglySide.call(
+        'ritual_get_24QQuickUniformAnimatorJob8m_effect',
+    )
+    from . import QQuickShaderEffect
+    return QQuickShaderEffect._cuteAt(address)
 
   def uniform(self) -> QByteArray:
     """

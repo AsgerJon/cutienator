@@ -58,6 +58,10 @@
     "ritual_get_7QWExtra18hasWindowContainer": ["unsigned int", "address"],
     "ritual_set_7QWExtra18hasWindowContainer": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_get_7QWExtra5style": ["address", "address"],
+    "ritual_set_7QWExtra5style": ["nothing", "address", "address"],
+    "ritual_get_7QWExtra11focus_proxy": ["address", "address"],
+    "ritual_set_7QWExtra11focus_proxy": ["nothing", "address", "address"]
   }
 }

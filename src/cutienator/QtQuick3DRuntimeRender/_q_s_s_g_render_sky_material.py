@@ -19,13 +19,22 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QSSGRenderContextInterface, QSSGRhiShaderPipeline
+  from . import QSSGShaderFeatures
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
 
 
 class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
@@ -40,29 +49,23 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderSkyMaterial yet. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QSSGRenderSkyMaterial
-  that Python can read are attributes, 17 in all: 'radianceMapSize',
-  'iblSampleCount', 'iblSamplesPerFrame', 'iblRenderFrames', 'skyboxMode',
-  'wantsMoreFrames', 'enableIBL', 'propertyUniforms', 'fragmentShaderSource',
-  'shaderPathKey', 'isDirty', 'isFragmentShaderDirty',
-  'isBackgroundShaderDirty', 'bindings', 'backgroundBindings',
-  'm_backgroundTonemapKey', 'm_backgroundViewCount'; see the section
-  'NAMESPACE'.
+  Every function of Qt's QSSGRenderSkyMaterial that has a ritual and that
+  Python can call so far, 2 names in all: 'ensurePipeline',
+  'ensureBackgroundPipeline'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSSGRenderSkyMaterial that Python can
+  read are attributes, 19 in all: 'radianceMapSize', 'iblSampleCount',
+  'iblSamplesPerFrame', 'iblRenderFrames', 'skyboxMode', 'wantsMoreFrames',
+  'enableIBL', 'propertyUniforms', 'iblPassPipeline', 'backgroundPipeline',
+  'fragmentShaderSource', 'shaderPathKey', 'isDirty',
+  'isFragmentShaderDirty', 'isBackgroundShaderDirty', 'bindings',
+  'backgroundBindings', 'm_backgroundTonemapKey', 'm_backgroundViewCount';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderSkyMaterial::~QSSGRenderSkyMaterial()': the destructor:
     Python never removes a C++ QSSGRenderSkyMaterial.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRenderSkyMaterial::ensurePipeline(const QSSGRenderContextInterface
-    &sgContext)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRenderSkyMaterial::ensureBackgroundPipeline(const
-    QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures
-    &tonemapFeatures, quint32 tonemapKey, int viewCount)': gives a type
-    Python has no way to take yet.
   - Qt's 'quint32 QSSGRenderSkyMaterial::updateUniforms(const
     QSSGRenderContextInterface &sgContext, const QMatrix4x4 &mvp, const
     QVarLengthArray<QMatrix4x4, 6> views)': takes a type Python has no way to
@@ -82,6 +85,12 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     QSSGShaderFeatures &features, int viewCount, const QByteArray
     &cacheKeyTag)': names 'QSSGShaderCustomMaterialAdapter::StringPairList',
     which has no cute class yet.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    QSSGRenderSkyMaterial::iblPassPipeline': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    QSSGRenderSkyMaterial::backgroundPipeline': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -95,9 +104,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     is as in C++.
   - Python never removes the C++ QSSGRenderSkyMaterial.
   - Each name of Qt's QSSGRenderSkyMaterial that has no cute function yet,
-    'buildPipeline', 'ensureBackgroundPipeline', 'ensurePipeline',
-    'updateBackgroundUniforms', 'updateUniforms', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'buildPipeline', 'updateBackgroundUniforms', 'updateUniforms', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderSkyMaterial, each a class in here
@@ -145,6 +153,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
   wantsMoreFrames = Field()
   enableIBL = Field()
   propertyUniforms = Field()
+  iblPassPipeline = Field()
+  backgroundPipeline = Field()
   fragmentShaderSource = Field()
   shaderPathKey = Field()
   isDirty = Field()
@@ -245,6 +255,40 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     )
     from ..QtQuick3DUtils import QSSGBaseTypeProperty
     return QList[QSSGBaseTypeProperty]._cuteInside(address, self)
+
+  @iblPassPipeline.GET
+  def _getIblPassPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    QSSGRenderSkyMaterial::iblPassPipeline'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      QSSGRenderSkyMaterial::iblPassPipeline
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRenderSkyMaterial15iblPassPipeline',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline')
+
+  @backgroundPipeline.GET
+  def _getBackgroundPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    QSSGRenderSkyMaterial::backgroundPipeline'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      QSSGRenderSkyMaterial::backgroundPipeline
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRenderSkyMaterial18backgroundPipeline',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline')
 
   @fragmentShaderSource.GET
   def _getFragmentShaderSource(self) -> QByteArray:
@@ -668,6 +712,105 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderContextInterface)
+  def ensurePipeline(
+      self,
+      sgContext: QSSGRenderContextInterface,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGRenderSkyMaterial::ensurePipeline(const QSSGRenderContextInterface
+    &sgContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderskymaterial.html#ensurePipeline
+
+    Parameters
+    ----------
+
+    sgContext : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr QSSGRenderSkyMaterial::ensurePipeline(const
+    #      QSSGRenderContextInterface &sgContext)
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRenderSkyMaterial14ensurePipelineERK26QSSGRenderCon'
+        'textInterface',
+        self._addressOf(sgContext),
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline')
+
+  @overload(QSSGRenderContextInterface, QSSGShaderFeatures, int, int)
+  def ensureBackgroundPipeline(
+      self,
+      sgContext: QSSGRenderContextInterface,
+      tonemapFeatures: QSSGShaderFeatures,
+      tonemapKey: int,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGRenderSkyMaterial::ensureBackgroundPipeline(const
+    QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures
+    &tonemapFeatures, quint32 tonemapKey, int viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderskymaterial.html
+
+    Parameters
+    ----------
+
+    sgContext : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tonemapFeatures : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    tonemapKey : int
+      Passed on as it is.
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGRenderSkyMaterial::ensureBackgroundPipeline(const
+    #      QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures
+    #      &tonemapFeatures, quint32 tonemapKey, int viewCount)
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRenderSkyMaterial24ensureBackgroundPipelineERK26QSS'
+        'GRenderContextInterfaceRK18QSSGShaderFeaturesji',
+        self._addressOf(sgContext), self._valueOf(tonemapFeatures),
+        tonemapKey, viewCount,
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline')
+
   @staticmethod
   def buildPipeline(*__, **_) -> Never:
     """
@@ -696,37 +839,6 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
         "QByteArray &cacheKeyTag)': names "
         "'QSSGShaderCustomMaterialAdapter::StringPairList', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def ensureBackgroundPipeline(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRenderSkyMaterial::ensureBackgroundPipeline(const
-    QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures
-    &tonemapFeatures, quint32 tonemapKey, int viewCount)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderSkyMaterial.ensureBackgroundPipeline' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGRenderSkyMaterial::ensureBackgroundPipeline(const "
-        "QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures "
-        "&tonemapFeatures, quint32 tonemapKey, int viewCount)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def ensurePipeline(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRenderSkyMaterial::ensurePipeline(const QSSGRenderContextInterface
-    &sgContext)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderSkyMaterial.ensurePipeline' has no cute function yet. "
-        "Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGRenderSkyMaterial::ensurePipeline(const "
-        "QSSGRenderContextInterface &sgContext)': gives a type Python has "
-        "no way to take yet.")
 
   @staticmethod
   def updateBackgroundUniforms(*__, **_) -> Never:

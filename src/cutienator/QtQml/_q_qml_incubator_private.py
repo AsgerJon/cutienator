@@ -56,16 +56,19 @@ class QQmlIncubatorPrivate(QSharedData):
   'incubateCppBasedComponent', 'requiredProperties',
   'hadTopLevelRequiredProperties'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQmlIncubatorPrivate that Python can
-  read are attributes, 12 in all: 'subComponentToCreate', 'q', 'status',
-  'mode', 'isAsynchronous', 'progress', 'errors', 'enginePriv', 'vmeGuard',
-  'nextWaitingFor', 'recursion', 'initialProperties'; see the section
-  'NAMESPACE'.
+  read are attributes, 13 in all: 'subComponentToCreate', 'q', 'status',
+  'mode', 'isAsynchronous', 'progress', 'errors', 'result', 'enginePriv',
+  'vmeGuard', 'nextWaitingFor', 'recursion', 'initialProperties'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlIncubatorPrivate::~QQmlIncubatorPrivate()': the destructor:
     Python never removes a C++ QQmlIncubatorPrivate.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQmlIncubatorPrivate::result': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -173,6 +176,7 @@ class QQmlIncubatorPrivate(QSharedData):
   isAsynchronous = Field()
   progress = Field()
   errors = Field()
+  result = Field()
   enginePriv = Field()
   vmeGuard = Field()
   nextWaitingFor = Field()
@@ -261,6 +265,16 @@ class QQmlIncubatorPrivate(QSharedData):
     address = self.uglySide.call('ritual_get_20QQmlIncubatorPrivate6errors')
     from . import QQmlError
     return QList[QQmlError]._cuteInside(address, self)
+
+  @result.GET
+  def _getResult(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject> QQmlIncubatorPrivate::result'.
+    """
+    #  reads the data member QPointer<QObject> QQmlIncubatorPrivate::result
+    address = self.uglySide.call('ritual_get_20QQmlIncubatorPrivate6result')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @enginePriv.GET
   def _getEnginePriv(self) -> Optional[QQmlEnginePrivate]:

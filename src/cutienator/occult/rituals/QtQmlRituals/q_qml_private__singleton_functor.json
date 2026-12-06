@@ -17,6 +17,12 @@
     ],
     "ritual_set_11QQmlPrivate16SingletonFunctor13alreadyCalled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_11QQmlPrivate16SingletonFunctor8m_object": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate16SingletonFunctor8m_object": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -66,6 +66,10 @@
     ],
     "ritual_set_23QQmlInstantiatorPrivate19delegateModelAccess": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate5model": ["address", "address"],
+    "ritual_set_23QQmlInstantiatorPrivate5model": [
+      "nothing", "address", "address"
     ]
   }
 }

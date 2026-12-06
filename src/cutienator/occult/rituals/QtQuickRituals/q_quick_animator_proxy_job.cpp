@@ -644,3 +644,64 @@ void ritual_set_22QQuickAnimatorProxyJob15m_internalState(
     QQuickAnimatorProxyJob::InternalState value) {
   self->m_internalState = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickanimatorcontroller_p.h>
+
+//  reads the data member QPointer<QQuickAnimatorController>
+//      QQuickAnimatorProxyJob::m_controller
+extern "C" Q_DECL_EXPORT
+QQuickAnimatorController *ritual_get_22QQuickAnimatorProxyJob12m_controller(
+    QQuickAnimatorProxyJob *self) {
+  return (self->m_controller).data();
+}
+
+//  writes the data member QPointer<QQuickAnimatorController>
+//      QQuickAnimatorProxyJob::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickAnimatorProxyJob12m_controller(
+    QQuickAnimatorProxyJob *self,
+    QQuickAnimatorController *value) {
+  self->m_controller = QPointer<QQuickAnimatorController>(value);
+}
+
+//  reads the data member QSharedPointer<QAbstractAnimationJob>
+//      QQuickAnimatorProxyJob::m_job
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QAbstractAnimationJob> *ritual_get_22QQuickAnimatorProxyJob5m_job(
+    QQuickAnimatorProxyJob *self) {
+  return new QSharedPointer<QAbstractAnimationJob>(self->m_job);
+}
+
+//  writes the data member QSharedPointer<QAbstractAnimationJob>
+//      QQuickAnimatorProxyJob::m_job
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickAnimatorProxyJob5m_job(
+    QQuickAnimatorProxyJob *self,
+    const QSharedPointer<QAbstractAnimationJob> *value) {
+  self->m_job = value ? *value : QSharedPointer<QAbstractAnimationJob>();
+}
+
+//  a QSharedPointer<QAbstractAnimationJob> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob *ritual_get_QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob(
+    QSharedPointer<QAbstractAnimationJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QAbstractAnimationJob> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QAbstractAnimationJob> *ritual_share_QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob(
+    QAbstractAnimationJob *self) {
+  return new QSharedPointer<QAbstractAnimationJob>(self);
+}
+
+//  a QSharedPointer<QAbstractAnimationJob> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob(
+    QSharedPointer<QAbstractAnimationJob> *self) {
+  delete self;
+}

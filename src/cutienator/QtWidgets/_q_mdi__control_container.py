@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -45,13 +46,35 @@ class ControlContainer(QObject):
   Every function of Qt's QMdi::ControlContainer that has a ritual and that
   Python can call so far, 4 names in all: 'menuBar', 'updateWindowIcon',
   'controllerWidget', 'systemMenuLabel'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QMdi::ControlContainer that Python can read are attributes,
+  6 in all: 'previousLeft', 'previousRight', 'm_menuBar',
+  'm_controllerWidget', 'm_menuLabel', 'mdiChild'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMdi::ControlContainer::~ControlContainer()': the destructor:
     Python never removes a C++ QMdi::ControlContainer.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMdi::ControlContainer::previousLeft': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMdi::ControlContainer::previousRight': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMenuBar>
+    QMdi::ControlContainer::m_menuBar': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMdi::ControlContainer::m_controllerWidget': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMdi::ControlContainer::m_menuLabel': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMdiSubWindow>
+    QMdi::ControlContainer::mdiChild': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -101,12 +124,107 @@ class ControlContainer(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMdi::ControlContainer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  previousLeft = Field()
+  previousRight = Field()
+  m_menuBar = Field()
+  m_controllerWidget = Field()
+  m_menuLabel = Field()
+  mdiChild = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @previousLeft.GET
+  def _getPreviousLeft(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QMdi::ControlContainer::previousLeft'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QMdi::ControlContainer::previousLeft
+    address = self.uglySide.call(
+        'ritual_get_4QMdi16ControlContainer12previousLeft',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @previousRight.GET
+  def _getPreviousRight(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QMdi::ControlContainer::previousRight'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QMdi::ControlContainer::previousRight
+    address = self.uglySide.call(
+        'ritual_get_4QMdi16ControlContainer13previousRight',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_menuBar.GET
+  def _getM_menuBar(self) -> Optional[QMenuBar]:
+    """
+    Reads Qt's data member 'QPointer<QMenuBar>
+    QMdi::ControlContainer::m_menuBar'.
+    """
+    #  reads the data member QPointer<QMenuBar>
+    #      QMdi::ControlContainer::m_menuBar
+    address = self.uglySide.call(
+        'ritual_get_4QMdi16ControlContainer9m_menuBar',
+    )
+    from . import QMenuBar
+    return QMenuBar._cuteAt(address)
+
+  @m_controllerWidget.GET
+  def _getM_controllerWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QMdi::ControlContainer::m_controllerWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QMdi::ControlContainer::m_controllerWidget
+    address = self.uglySide.call(
+        'ritual_get_4QMdi16ControlContainer18m_controllerWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_menuLabel.GET
+  def _getM_menuLabel(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QMdi::ControlContainer::m_menuLabel'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QMdi::ControlContainer::m_menuLabel
+    address = self.uglySide.call(
+        'ritual_get_4QMdi16ControlContainer11m_menuLabel',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @mdiChild.GET
+  def _getMdiChild(self) -> Optional[QMdiSubWindow]:
+    """
+    Reads Qt's data member 'QPointer<QMdiSubWindow>
+    QMdi::ControlContainer::mdiChild'.
+    """
+    #  reads the data member QPointer<QMdiSubWindow>
+    #      QMdi::ControlContainer::mdiChild
+    address = self.uglySide.call(
+        'ritual_get_4QMdi16ControlContainer8mdiChild',
+    )
+    from . import QMdiSubWindow
+    return QMdiSubWindow._cuteAt(address)
 
   def menuBar(self) -> Optional[QMenuBar]:
     """

@@ -25,6 +25,18 @@
     "ritual_ZN6QQmlSA11PassManagerD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlSA_PassManager__std_unordered_map_quint32_QQmlSA_Binding": [
       "nothing", "address"
+    ],
+    "ritual_ZN6QQmlSA11PassManager19registerElementPassESt10unique_ptrINS_11ElementPassESt14default_deleteIS2_EE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQmlSA_PassManager__ssp_QQmlSA_PropertyPass": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlSA_PassManager__ssp_QQmlSA_PropertyPass": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlSA_PassManager__ssp_QQmlSA_PropertyPass": [
+      "nothing", "address"
     ]
   }
 }

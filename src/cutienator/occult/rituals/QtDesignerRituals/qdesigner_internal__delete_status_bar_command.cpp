@@ -51,3 +51,41 @@ void ritual_own_ZN18qdesigner_internal22DeleteStatusBarCommand4redoEv(
     qdesigner_internal::DeleteStatusBarCommand *self) {
   self->qdesigner_internal::DeleteStatusBarCommand::redo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QMainWindow>
+//      qdesigner_internal::DeleteStatusBarCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+QMainWindow *ritual_get_18qdesigner_internal22DeleteStatusBarCommand12m_mainWindow(
+    qdesigner_internal::DeleteStatusBarCommand *self) {
+  return (self->m_mainWindow).data();
+}
+
+//  writes the data member QPointer<QMainWindow>
+//      qdesigner_internal::DeleteStatusBarCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22DeleteStatusBarCommand12m_mainWindow(
+    qdesigner_internal::DeleteStatusBarCommand *self,
+    QMainWindow *value) {
+  self->m_mainWindow = QPointer<QMainWindow>(value);
+}
+
+//  reads the data member QPointer<QStatusBar>
+//      qdesigner_internal::DeleteStatusBarCommand::m_statusBar
+extern "C" Q_DECL_EXPORT
+QStatusBar *ritual_get_18qdesigner_internal22DeleteStatusBarCommand11m_statusBar(
+    qdesigner_internal::DeleteStatusBarCommand *self) {
+  return (self->m_statusBar).data();
+}
+
+//  writes the data member QPointer<QStatusBar>
+//      qdesigner_internal::DeleteStatusBarCommand::m_statusBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22DeleteStatusBarCommand11m_statusBar(
+    qdesigner_internal::DeleteStatusBarCommand *self,
+    QStatusBar *value) {
+  self->m_statusBar = QPointer<QStatusBar>(value);
+}

@@ -59,8 +59,8 @@ class QQuickFontDialog(QQuickAbstractDialog):
   'selectedFontChanged', 'currentFontChanged', 'optionsChanged',
   'useNativeDialog', 'onCreate', 'onShow'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuickFontDialog that Python
-  can read are attributes, 1 in all: 'm_selectedFont'; see the section
-  'NAMESPACE'.
+  can read are attributes, 2 in all: 'm_options', 'm_selectedFont'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +71,9 @@ class QQuickFontDialog(QQuickAbstractDialog):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickFontDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QFontDialogOptions>
+    QQuickFontDialog::m_options': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -186,6 +189,7 @@ class QQuickFontDialog(QQuickAbstractDialog):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_options = Field()
   m_selectedFont = Field()
 
   #  Virtual Variables
@@ -193,6 +197,20 @@ class QQuickFontDialog(QQuickAbstractDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFontDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFontDialogOptions>
+    QQuickFontDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFontDialogOptions>
+    #      QQuickFontDialog::m_options
+    address = self.uglySide.call('ritual_get_16QQuickFontDialog9m_options')
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2',
+        'QQuickFontDialog__qsp_QFontDialogOptions')
 
   @m_selectedFont.GET
   def _getM_selectedFont(self) -> QFont:

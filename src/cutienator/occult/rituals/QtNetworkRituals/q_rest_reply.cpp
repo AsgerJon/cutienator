@@ -147,3 +147,27 @@ void ritual_set_10QRestReply1d(QRestReply *self, QRestReplyPrivate *value) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtNetwork/qnetworkreply.h>
+
+#if QT_CONFIG(http)
+
+//  reads the data member QPointer<QNetworkReply> QRestReply::wrapped
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_get_10QRestReply7wrapped(QRestReply *self) {
+  return (self->wrapped).data();
+}
+
+//  writes the data member QPointer<QNetworkReply> QRestReply::wrapped
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRestReply7wrapped(
+    QRestReply *self,
+    QNetworkReply *value) {
+  self->wrapped = QPointer<QNetworkReply>(value);
+}
+
+#endif  // QT_CONFIG(http)

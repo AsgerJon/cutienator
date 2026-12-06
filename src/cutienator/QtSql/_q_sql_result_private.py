@@ -59,9 +59,9 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   'positionalToNamedBinding', 'namedToPositionalBinding', 'holderAt',
   'isVariantNull'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QSqlResultPrivate that Python can read are attributes,
-  13 in all: 'q_ptr', 'sql', 'error', 'executedQuery', 'values', 'binds',
-  'precisionPolicy', 'idx', 'bindCount', 'active', 'isSel', 'forwardOnly',
-  'positionalBindingEnabled'; see the section 'NAMESPACE'.
+  14 in all: 'q_ptr', 'sqldriver', 'sql', 'error', 'executedQuery', 'values',
+  'binds', 'precisionPolicy', 'idx', 'bindCount', 'active', 'isSel',
+  'forwardOnly', 'positionalBindingEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +70,9 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     Python what 'QSqlResult *QSqlResultPrivate::q_func()' takes.
   - Qt's 'QSqlResultPrivate::~QSqlResultPrivate()': the destructor: Python
     removes its C++ QSqlResultPrivate by it, and has no other use for it.
+  - Qt's 'writes the data member QPointer<QSqlDriver>
+    QSqlResultPrivate::sqldriver': a data member of a type Python has no way
+    to hand over yet.
   - Qt's 'reads the data member QHolderVector QSqlResultPrivate::holders': a
     list of 'QHolder', whose class has no rituals of that list, so its cute
     class makes no kind of list of it.
@@ -158,6 +161,7 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   q_ptr = Field()
+  sqldriver = Field()
   sql = Field()
   error = Field()
   executedQuery = Field()
@@ -185,6 +189,18 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     #  reads the data member QSqlResult * QSqlResultPrivate::q_ptr
     address = self.uglySide.call('ritual_get_17QSqlResultPrivate5q_ptr')
     return QSqlResult._cuteAt(address)
+
+  @sqldriver.GET
+  def _getSqldriver(self) -> Optional[QSqlDriver]:
+    """
+    Reads Qt's data member 'QPointer<QSqlDriver>
+    QSqlResultPrivate::sqldriver'.
+    """
+    #  reads the data member QPointer<QSqlDriver>
+    #      QSqlResultPrivate::sqldriver
+    address = self.uglySide.call('ritual_get_17QSqlResultPrivate9sqldriver')
+    from . import QSqlDriver
+    return QSqlDriver._cuteAt(address)
 
   @sql.GET
   def _getSql(self) -> str:

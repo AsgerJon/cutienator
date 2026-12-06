@@ -72,17 +72,18 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   'replyPreSharedKeyAuthenticationRequiredSlot', 'resetUploadDataSlot',
   'sentUploadDataSlot', 'q_func'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QNetworkReplyHttpImplPrivate that
-  Python can read are attributes, 28 in all: 'manager', 'managerPrivate',
+  Python can read are attributes, 32 in all: 'manager', 'managerPrivate',
   'httpRequest', 'synchronous', 'state', 'statusCode', 'reasonPhrase',
-  'uploadByteDevicePosition', 'uploadDeviceChoking', 'outgoingData',
-  'bytesUploaded', 'cacheLoadDevice', 'loadingFromCache', 'cacheSaveDevice',
-  'cacheEnabled', 'urlForLastAuthentication', 'lastProxyAuthentication',
-  'resumeOffset', 'bytesDownloaded', 'bytesBuffered',
-  'lastReadyReadEmittedSize', 'transferTimeout',
-  'downloadBufferReadPosition', 'downloadBufferCurrentSize',
-  'downloadZerocopyBuffer', 'pendingIgnoreAllSslErrors',
-  'pendingIgnoreSslErrorsList', 'redirectRequest'; see the section
-  'NAMESPACE'.
+  'uploadByteDevice', 'uploadByteDevicePosition', 'uploadDeviceChoking',
+  'outgoingData', 'outgoingDataBuffer', 'bytesUploaded', 'cacheLoadDevice',
+  'loadingFromCache', 'cacheSaveDevice', 'cacheEnabled',
+  'urlForLastAuthentication', 'lastProxyAuthentication', 'resumeOffset',
+  'bytesDownloaded', 'bytesBuffered', 'lastReadyReadEmittedSize',
+  'transferTimeout', 'downloadBufferReadPosition',
+  'downloadBufferCurrentSize', 'downloadZerocopyBuffer',
+  'pendingDownloadDataEmissions', 'pendingDownloadProgressEmissions',
+  'pendingIgnoreAllSslErrors', 'pendingIgnoreSslErrorsList',
+  'redirectRequest'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,9 +93,21 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   - Qt's 'const QNetworkReplyHttpImpl *QNetworkReplyHttpImplPrivate::q_func()
     const': takes in Python what 'QNetworkReplyHttpImpl
     *QNetworkReplyHttpImplPrivate::q_func()' takes.
+  - Qt's 'writes the data member std::shared_ptr<QNonContiguousByteDevice>
+    QNetworkReplyHttpImplPrivate::uploadByteDevice': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QRingBuffer>
+    QNetworkReplyHttpImplPrivate::outgoingDataBuffer': a data member of a
+    type Python has no way to hand over yet.
   - Qt's 'writes the data member char *
     QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer': a data member of a
     type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QAtomicInt>
+    QNetworkReplyHttpImplPrivate::pendingDownloadDataEmissions': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QAtomicInt>
+    QNetworkReplyHttpImplPrivate::pendingDownloadProgressEmissions': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -198,9 +211,11 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   state = Field()
   statusCode = Field()
   reasonPhrase = Field()
+  uploadByteDevice = Field()
   uploadByteDevicePosition = Field()
   uploadDeviceChoking = Field()
   outgoingData = Field()
+  outgoingDataBuffer = Field()
   bytesUploaded = Field()
   cacheLoadDevice = Field()
   loadingFromCache = Field()
@@ -216,6 +231,8 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   downloadBufferReadPosition = Field()
   downloadBufferCurrentSize = Field()
   downloadZerocopyBuffer = Field()
+  pendingDownloadDataEmissions = Field()
+  pendingDownloadProgressEmissions = Field()
   pendingIgnoreAllSslErrors = Field()
   pendingIgnoreSslErrorsList = Field()
   redirectRequest = Field()
@@ -312,6 +329,23 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
         'ritual_get_28QNetworkReplyHttpImplPrivate12reasonPhrase',
     )
 
+  @uploadByteDevice.GET
+  def _getUploadByteDevice(self) -> Optional[QNonContiguousByteDevice]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QNonContiguousByteDevice>
+    QNetworkReplyHttpImplPrivate::uploadByteDevice'.
+    """
+    #  reads the data member std::shared_ptr<QNonContiguousByteDevice>
+    #      QNetworkReplyHttpImplPrivate::uploadByteDevice
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate16uploadByteDevice',
+    )
+    from ..QtCore import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteShared(
+        address,
+        'QtNetwork',
+        'QNetworkReplyHttpImplPrivate__ssp_QNonContiguousByteDevice')
+
   @uploadByteDevicePosition.GET
   def _getUploadByteDevicePosition(self) -> int:
     """
@@ -350,6 +384,23 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     )
     from ..QtCore import QIODevice
     return QIODevice._cuteAt(address)
+
+  @outgoingDataBuffer.GET
+  def _getOutgoingDataBuffer(self) -> Optional[QRingBuffer]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QRingBuffer>
+    QNetworkReplyHttpImplPrivate::outgoingDataBuffer'.
+    """
+    #  reads the data member std::shared_ptr<QRingBuffer>
+    #      QNetworkReplyHttpImplPrivate::outgoingDataBuffer
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate18outgoingDataBuffer',
+    )
+    from ..QtCore import QRingBuffer
+    return QRingBuffer._cuteShared(
+        address,
+        'QtNetwork',
+        'QNetworkReplyHttpImplPrivate__ssp_QRingBuffer')
 
   @bytesUploaded.GET
   def _getBytesUploaded(self) -> int:
@@ -548,6 +599,42 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     return self.uglySide.call(
         'ritual_get_28QNetworkReplyHttpImplPrivate22downloadZerocopyBuffer',
     )
+
+  @pendingDownloadDataEmissions.GET
+  def _getPendingDownloadDataEmissions(self) -> Optional[QAtomicInt]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QAtomicInt>
+    QNetworkReplyHttpImplPrivate::pendingDownloadDataEmissions'.
+    """
+    #  reads the data member std::shared_ptr<QAtomicInt>
+    #      QNetworkReplyHttpImplPrivate::pendingDownloadDataEmissions
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate28pendingDownloadDataEmis'
+        'sions',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteShared(
+        address,
+        'QtNetwork',
+        'QNetworkReplyHttpImplPrivate__ssp_QAtomicInt')
+
+  @pendingDownloadProgressEmissions.GET
+  def _getPendingDownloadProgressEmissions(self) -> Optional[QAtomicInt]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QAtomicInt>
+    QNetworkReplyHttpImplPrivate::pendingDownloadProgressEmissions'.
+    """
+    #  reads the data member std::shared_ptr<QAtomicInt>
+    #      QNetworkReplyHttpImplPrivate::pendingDownloadProgressEmissions
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate32pendingDownloadProgress'
+        'Emissions',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteShared(
+        address,
+        'QtNetwork',
+        'QNetworkReplyHttpImplPrivate__ssp_QAtomicInt')
 
   @pendingIgnoreAllSslErrors.GET
   def _getPendingIgnoreAllSslErrors(self) -> bool:

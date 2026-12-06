@@ -76,11 +76,12 @@ class QMainWindowLayout(QLayout):
   'tabChanged', 'tabMoved', 'tabifyWhileFloating', 'showTabBars'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QMainWindowLayout that Python can read
-  are attributes, 18 in all: 'layoutState', 'savedState', 'dockOptions',
+  are attributes, 20 in all: 'layoutState', 'savedState', 'dockOptions',
   'statusbar', '_documentMode', 'usedTabBars', 'verticalTabsEnabled',
   'usedSeparatorWidgets', 'sep', '_tabShape', 'szHint', 'minSize',
-  'currentGapPos', 'currentGapRect', 'pluggingWidget', 'isInApplyState',
-  'draggingWidget', 'isInRestoreState'; see the section 'NAMESPACE'.
+  'currentGapPos', 'currentGapRect', 'pluggingWidget', 'gapIndicator',
+  'currentHoveredFloat', 'isInApplyState', 'draggingWidget',
+  'isInRestoreState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +92,12 @@ class QMainWindowLayout(QLayout):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QMainWindowLayout::~QMainWindowLayout()': the destructor: Python
     never removes a C++ QMainWindowLayout.
+  - Qt's 'writes the data member QPointer<QRubberBand>
+    QMainWindowLayout::gapIndicator': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QDockWidgetGroupWindow>
+    QMainWindowLayout::currentHoveredFloat': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -208,6 +215,8 @@ class QMainWindowLayout(QLayout):
   currentGapPos = Field()
   currentGapRect = Field()
   pluggingWidget = Field()
+  gapIndicator = Field()
+  currentHoveredFloat = Field()
   isInApplyState = Field()
   draggingWidget = Field()
   isInRestoreState = Field()
@@ -408,6 +417,34 @@ class QMainWindowLayout(QLayout):
     )
     from . import QWidget
     return QWidget._cuteAt(address)
+
+  @gapIndicator.GET
+  def _getGapIndicator(self) -> Optional[QRubberBand]:
+    """
+    Reads Qt's data member 'QPointer<QRubberBand>
+    QMainWindowLayout::gapIndicator'.
+    """
+    #  reads the data member QPointer<QRubberBand>
+    #      QMainWindowLayout::gapIndicator
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout12gapIndicator',
+    )
+    from . import QRubberBand
+    return QRubberBand._cuteAt(address)
+
+  @currentHoveredFloat.GET
+  def _getCurrentHoveredFloat(self) -> Optional[QDockWidgetGroupWindow]:
+    """
+    Reads Qt's data member 'QPointer<QDockWidgetGroupWindow>
+    QMainWindowLayout::currentHoveredFloat'.
+    """
+    #  reads the data member QPointer<QDockWidgetGroupWindow>
+    #      QMainWindowLayout::currentHoveredFloat
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout19currentHoveredFloat',
+    )
+    from . import QDockWidgetGroupWindow
+    return QDockWidgetGroupWindow._cuteAt(address)
 
   @isInApplyState.GET
   def _getIsInApplyState(self) -> bool:

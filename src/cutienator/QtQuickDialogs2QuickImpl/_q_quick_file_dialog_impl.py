@@ -23,15 +23,17 @@ from ..QtCore import QStringList
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject, QUrl
+  from ..QtGui import QFileDialogOptions
   from . import QQuickFileDialogImplAttached, QQuickFileDialogImplPrivate
   from ..QtQuickDialogs2Utils import QQuickFileNameFilter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QFileDialogOptions = WAIT['QFileDialogOptions']
   QObject = WAIT['QObject']
   QUrl = WAIT['QUrl']
 
@@ -49,11 +51,11 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickFileDialogImpl that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject', 'tr',
+  Python can call so far, 27 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'currentFolder', 'setCurrentFolder',
   'selectedFile', 'setSelectedFile',
-  'setInitialCurrentFolderAndSelectedFile', 'nameFilters',
-  'resetNameFilters', 'selectedNameFilter', 'setAcceptLabel',
+  'setInitialCurrentFolderAndSelectedFile', 'options', 'setOptions',
+  'nameFilters', 'resetNameFilters', 'selectedNameFilter', 'setAcceptLabel',
   'setRejectLabel', 'fileName', 'setFileName', 'currentFolderName',
   'selectNameFilter', 'currentFolderChanged', 'selectedFileChanged',
   'nameFiltersChanged', 'fileSelected', 'filterSelected',
@@ -69,11 +71,6 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickFileDialogImpl::qt_qmlMarker_attached()': one of Qt's
     own inner workings.
-  - Qt's 'QSharedPointer<QFileDialogOptions> QQuickFileDialogImpl::options()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QQuickFileDialogImpl::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
   - Qt's 'const QQuickFileDialogImplPrivate *QQuickFileDialogImpl::d_func()
     const': takes in Python what 'QQuickFileDialogImplPrivate
     *QQuickFileDialogImpl::d_func()' takes.
@@ -97,9 +94,6 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickFileDialogImpl. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickFileDialogImpl that has no cute function yet,
-    'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickFileDialogImpl, each a class in here as
@@ -287,6 +281,32 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
+  def options(self) -> Optional[QFileDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFileDialogOptions>
+    QQuickFileDialogImpl::options() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickfiledialogimpl.html#options
+
+    Returns
+    -------
+
+    Optional[QFileDialogOptions]
+      The cute object the QSharedPointer<QFileDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFileDialogOptions> QQuickFileDialogImpl::options()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QQuickFileDialogImpl7optionsEv',
+    )
+    from ..QtGui import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickFileDialogImpl__qsp_QFileDialogOptions')
+
   def nameFilters(self) -> QStringList:
     """
     Calls Qt's 'QStringList QQuickFileDialogImpl::nameFilters() const'.
@@ -441,6 +461,33 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QQuickFileDialogImpl38setInitialCurrentFolderAndSelecte'
         'dFileERK4QUrl',
         self._valueOf(file),
+    )
+
+  @overload(QFileDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QFileDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QQuickFileDialogImpl::setOptions(const
+    QSharedPointer<QFileDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfiledialogimpl.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QFileDialogOptions]
+      Passed on as a QSharedPointer<QFileDialogOptions> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QQuickFileDialogImpl::setOptions(const
+    #      QSharedPointer<QFileDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN20QQuickFileDialogImpl10setOptionsERK14QSharedPointerI18Q'
+        'FileDialogOptionsE',
+        self._sharedOf(options, 'QtQuickDialogs2QuickImpl',
+        'QQuickFileDialogImpl__qsp_QFileDialogOptions'),
     )
 
   @overload(str)
@@ -752,28 +799,3 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN20QQuickFileDialogImpl6d_funcEv')
     from . import QQuickFileDialogImplPrivate
     return QQuickFileDialogImplPrivate._cuteAt(address)
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFileDialogOptions> QQuickFileDialogImpl::options()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFileDialogImpl.options' has no cute function yet. Qt's "
-        "'QSharedPointer<QFileDialogOptions> "
-        "QQuickFileDialogImpl::options() const': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickFileDialogImpl::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFileDialogImpl.setOptions' has no cute function yet. Qt's "
-        "'void QQuickFileDialogImpl::setOptions(const "
-        "QSharedPointer<QFileDialogOptions> &options)': names "
-        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")

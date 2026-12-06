@@ -25,7 +25,7 @@ from ..QtCore import QList, QObjectPrivate
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 else:
@@ -56,15 +56,16 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractAspectPrivate that has a ritual
-  and that Python can call so far, 14 names in all: 'setRootAndCreateNodes',
+  and that Python can call so far, 15 names in all: 'setRootAndCreateNodes',
   'services', 'jobManager', 'jobsDone', 'frameDone', 'createBackendNode',
   'clearBackendNode', 'syncDirtyFrontEndNodes',
   'syncDirtyEntityComponentNodes', 'syncDirtyFrontEndNode',
-  'onEngineAboutToShutdown', 'unregisterBackendType', 'q_func', 'get'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DCore::QAbstractAspectPrivate that Python can read are attributes, 5 in
-  all: 'm_root', 'm_rootId', 'm_aspectManager', 'm_jobManager', 'm_arbiter';
-  see the section 'NAMESPACE'.
+  'onEngineAboutToShutdown', 'unregisterBackendType', 'q_func',
+  'mapperForNode', 'get'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's Qt3DCore::QAbstractAspectPrivate that
+  Python can read are attributes, 5 in all: 'm_root', 'm_rootId',
+  'm_aspectManager', 'm_jobManager', 'm_arbiter'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,9 +78,6 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
   - Qt's 'const QAbstractAspect *Qt3DCore::QAbstractAspectPrivate::q_func()
     const': takes in Python what 'QAbstractAspect
     *Qt3DCore::QAbstractAspectPrivate::q_func()' takes.
-  - Qt's 'QBackendNodeMapperPtr
-    Qt3DCore::QAbstractAspectPrivate::mapperForNode(const QMetaObject
-    *metaObj) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -97,9 +95,6 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAbstractAspectPrivate.
-  - Each name of Qt's Qt3DCore::QAbstractAspectPrivate that has no cute
-    function yet, 'mapperForNode', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,6 +351,48 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
         self._valueOf(change),
     )
     return Qt3DCore.QBackendNode._cuteAt(address)
+
+  @overload(QMetaObject)
+  @overload(NoneType)
+  def mapperForNode(
+      self,
+      metaObj: Optional[QMetaObject],
+  ) -> Optional[Qt3DCore.QBackendNodeMapper]:
+    """
+    Calls Qt's 'QBackendNodeMapperPtr
+    Qt3DCore::QAbstractAspectPrivate::mapperForNode(const QMetaObject
+    *metaObj) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspectprivate.html#mapperForNode
+
+    Parameters
+    ----------
+
+    metaObj : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[Qt3DCore.QBackendNodeMapper]
+      The cute object the QSharedPointer<Qt3DCore::QBackendNodeMapper> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  QBackendNodeMapperPtr
+    #      Qt3DCore::QAbstractAspectPrivate::mapperForNode(const QMetaObject
+    #      *metaObj) const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore22QAbstractAspectPrivate13mapperForNodeEPK11QMe'
+        'taObject',
+        self._addressOf(metaObj, 'QMetaObject'),
+    )
+    return Qt3DCore.QBackendNodeMapper._cuteShared(
+        address,
+        'Qt3DCore',
+        'Qt3DCore_QAbstractAspectPrivate__qsp_Qt3DCore_QBackendNodeMapper')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -741,16 +778,3 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
         'ritual_ZN8Qt3DCore22QAbstractAspectPrivate6q_funcEv',
     )
     return Qt3DCore.QAbstractAspect._cuteAt(address)
-
-  @staticmethod
-  def mapperForNode(*__, **_) -> Never:
-    """
-    Qt's 'QBackendNodeMapperPtr
-    Qt3DCore::QAbstractAspectPrivate::mapperForNode(const QMetaObject
-    *metaObj) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspectPrivate.mapperForNode' has no cute "
-        "function yet. Qt's 'QBackendNodeMapperPtr "
-        "Qt3DCore::QAbstractAspectPrivate::mapperForNode(const QMetaObject "
-        "*metaObj) const': gives a type Python has no way to take yet.")

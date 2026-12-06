@@ -18,11 +18,23 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QGeoCachedTileDisk, QGeoTileSpec
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGeoCachedTileDisk = WAIT['QGeoCachedTileDisk']
+  QGeoTileSpec = WAIT['QGeoTileSpec']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCache3QTileEvictionPolicy(CuteMixin, metaclass=MetaCute):
@@ -38,18 +50,13 @@ class QCache3QTileEvictionPolicy(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCache3QTileEvictionPolicy yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Every function of Qt's QCache3QTileEvictionPolicy that has a ritual and
+  that Python can call so far, 2 names in all: 'aboutToBeRemoved',
+  'aboutToBeEvicted'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QCache3QTileEvictionPolicy::aboutToBeRemoved(const
-    QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QCache3QTileEvictionPolicy::aboutToBeEvicted(const
-    QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QCache3QTileEvictionPolicy::~QCache3QTileEvictionPolicy()': the
     destructor: Python removes its C++ QCache3QTileEvictionPolicy by it, and
     has no other use for it.
@@ -66,9 +73,6 @@ class QCache3QTileEvictionPolicy(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCache3QTileEvictionPolicy back gives a copy the
     ritual made for Python, in a new cute QCache3QTileEvictionPolicy.
-  - Each name of Qt's QCache3QTileEvictionPolicy that has no cute function
-    yet, 'aboutToBeEvicted', 'aboutToBeRemoved', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,28 +191,72 @@ class QCache3QTileEvictionPolicy(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def aboutToBeEvicted(*__, **_) -> Never:
+  @overload(QGeoTileSpec, QGeoCachedTileDisk)
+  @overload(QGeoTileSpec, NoneType)
+  def aboutToBeRemoved(
+      self,
+      key: QGeoTileSpec,
+      obj: Optional[QGeoCachedTileDisk],
+  ) -> None:
     """
-    Qt's 'void QCache3QTileEvictionPolicy::aboutToBeEvicted(const
-    QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCache3QTileEvictionPolicy.aboutToBeEvicted' has no cute function "
-        "yet. Qt's 'void QCache3QTileEvictionPolicy::aboutToBeEvicted(const "
-        "QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)': takes "
-        "a type Python has no way to hand over yet.")
+    Calls Qt's 'void QCache3QTileEvictionPolicy::aboutToBeRemoved(const
+    QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)'.
 
-  @staticmethod
-  def aboutToBeRemoved(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcache3qtileevictionpolicy.html#aboutToBeRemoved
+
+    Parameters
+    ----------
+
+    key : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    obj : Optional[QGeoCachedTileDisk]
+      Passed on as a QSharedPointer<QGeoCachedTileDisk> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
     """
-    Qt's 'void QCache3QTileEvictionPolicy::aboutToBeRemoved(const
-    QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)': takes a type
-    Python has no way to hand over yet.
+    #  void QCache3QTileEvictionPolicy::aboutToBeRemoved(const QGeoTileSpec
+    #      &key, QSharedPointer<QGeoCachedTileDisk> obj)
+    self.uglySide.call(
+        'ritual_ZN26QCache3QTileEvictionPolicy16aboutToBeRemovedERK12QGeoTi'
+        'leSpec14QSharedPointerI18QGeoCachedTileDiskE',
+        self._valueOf(key), self._sharedOf(obj, 'QtLocation',
+        'QCache3QTileEvictionPolicy__qsp_QGeoCachedTileDisk'),
+    )
+
+  @overload(QGeoTileSpec, QGeoCachedTileDisk)
+  @overload(QGeoTileSpec, NoneType)
+  def aboutToBeEvicted(
+      self,
+      key: QGeoTileSpec,
+      obj: Optional[QGeoCachedTileDisk],
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QCache3QTileEvictionPolicy.aboutToBeRemoved' has no cute function "
-        "yet. Qt's 'void QCache3QTileEvictionPolicy::aboutToBeRemoved(const "
-        "QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)': takes "
-        "a type Python has no way to hand over yet.")
+    Calls Qt's 'void QCache3QTileEvictionPolicy::aboutToBeEvicted(const
+    QGeoTileSpec &key, QSharedPointer<QGeoCachedTileDisk> obj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcache3qtileevictionpolicy.html#aboutToBeEvicted
+
+    Parameters
+    ----------
+
+    key : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    obj : Optional[QGeoCachedTileDisk]
+      Passed on as a QSharedPointer<QGeoCachedTileDisk> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QCache3QTileEvictionPolicy::aboutToBeEvicted(const QGeoTileSpec
+    #      &key, QSharedPointer<QGeoCachedTileDisk> obj)
+    self.uglySide.call(
+        'ritual_ZN26QCache3QTileEvictionPolicy16aboutToBeEvictedERK12QGeoTi'
+        'leSpec14QSharedPointerI18QGeoCachedTileDiskE',
+        self._valueOf(key), self._sharedOf(obj, 'QtLocation',
+        'QCache3QTileEvictionPolicy__qsp_QGeoCachedTileDisk'),
+    )

@@ -250,6 +250,35 @@
     ],
     "ritual_set_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeconds": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate19pendingDownloadData": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate19pendingDownloadData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate23pendingDownloadProgress": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate23pendingDownloadProgress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate21authenticationManager": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate21authenticationManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QHttpThreadDelegate__ssp_QAtomicInt": ["address", "address"],
+    "ritual_share_QHttpThreadDelegate__ssp_QAtomicInt": [
+      "address", "address"
+    ],
+    "ritual_drop_QHttpThreadDelegate__ssp_QAtomicInt": ["nothing", "address"],
+    "ritual_get_QHttpThreadDelegate__ssp_QNetworkAccessAuthenticationManager": [
+      "address", "address"
+    ],
+    "ritual_drop_QHttpThreadDelegate__ssp_QNetworkAccessAuthenticationManager": [
+      "nothing", "address"
     ]
   }
 }

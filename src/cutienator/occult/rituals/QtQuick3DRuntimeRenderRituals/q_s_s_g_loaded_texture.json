@@ -63,6 +63,9 @@
       "nothing", "address", "address"
     ],
     "ritual_get_17QSSGLoadedTexture6isSRGB": ["bool", "address"],
-    "ritual_set_17QSSGLoadedTexture6isSRGB": ["nothing", "address", "bool"]
+    "ritual_set_17QSSGLoadedTexture6isSRGB": ["nothing", "address", "bool"],
+    "ritual_get_QSSGLoadedTexture__qsp_QIODevice": ["address", "address"],
+    "ritual_share_QSSGLoadedTexture__qsp_QIODevice": ["address", "address"],
+    "ritual_drop_QSSGLoadedTexture__qsp_QIODevice": ["nothing", "address"]
   }
 }

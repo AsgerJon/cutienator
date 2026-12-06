@@ -56,8 +56,8 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   'isChangedConnected', 'emitModelUpdated', 'createdPackage', 'initPackage',
   'destroyingPackage'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQmlDelegateModelGroupPrivate that Python can read
-  are attributes, 3 in all: 'changeSet', 'name', 'defaultInclude'; see the
-  section 'NAMESPACE'.
+  are attributes, 4 in all: 'model', 'changeSet', 'name', 'defaultInclude';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +68,9 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   - Qt's 'void QQmlDelegateModelGroupPrivate::setModel(QQmlDelegateModel
     *model, Compositor::Group group)': takes a type Python has no way to hand
     over yet.
+  - Qt's 'writes the data member QPointer<QQmlDelegateModel>
+    QQmlDelegateModelGroupPrivate::model': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -156,6 +159,7 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  model = Field()
   changeSet = Field()
   name = Field()
   defaultInclude = Field()
@@ -165,6 +169,20 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlDelegateModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlDelegateModel>
+    QQmlDelegateModelGroupPrivate::model'.
+    """
+    #  reads the data member QPointer<QQmlDelegateModel>
+    #      QQmlDelegateModelGroupPrivate::model
+    address = self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelGroupPrivate5model',
+    )
+    from . import QQmlDelegateModel
+    return QQmlDelegateModel._cuteAt(address)
 
   @changeSet.GET
   def _getChangeSet(self) -> QQmlChangeSet:

@@ -10,6 +10,12 @@
     ],
     "ritual_ZNK27QtROExternalIoDevicePrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_27QtROExternalIoDevicePrivate8m_device": [
+      "address", "address"
+    ],
+    "ritual_set_27QtROExternalIoDevicePrivate8m_device": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -26,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QUrl
   from . import QQmlGrpcChannelOptions
+  from ..QtGrpc import QAbstractGrpcChannel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,10 +52,10 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
   -----------
 
   Every function of Qt's QQmlGrpcHttp2Channel that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'options',
-  'setOptions', 'hostUri', 'setHostUri', 'optionsChanged', 'channelUpdated',
-  'hostUriChanged', 'updateChannel', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'channel',
+  'options', 'setOptions', 'hostUri', 'setHostUri', 'optionsChanged',
+  'channelUpdated', 'hostUriChanged', 'updateChannel', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +66,6 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlGrpcHttp2Channel::~QQmlGrpcHttp2Channel()': the destructor:
     Python never removes a C++ QQmlGrpcHttp2Channel.
-  - Qt's 'std::shared_ptr<QAbstractGrpcChannel>
-    QQmlGrpcHttp2Channel::channel() const': gives a type Python has no way to
-    take yet.
   - Qt's 'const QQmlGrpcHttp2ChannelPrivate *QQmlGrpcHttp2Channel::d_func()
     const': takes in Python what 'QQmlGrpcHttp2ChannelPrivate
     *QQmlGrpcHttp2Channel::d_func()' takes.
@@ -188,6 +186,32 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def channel(self) -> Optional[QAbstractGrpcChannel]:
+    """
+    Calls Qt's 'std::shared_ptr<QAbstractGrpcChannel>
+    QQmlGrpcHttp2Channel::channel() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlgrpchttp2channel.html#channel
+
+    Returns
+    -------
+
+    Optional[QAbstractGrpcChannel]
+      The cute object the std::shared_ptr<QAbstractGrpcChannel> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QAbstractGrpcChannel> QQmlGrpcHttp2Channel::channel()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QQmlGrpcHttp2Channel7channelEv',
+    )
+    from ..QtGrpc import QAbstractGrpcChannel
+    return QAbstractGrpcChannel._cuteShared(
+        address,
+        'QtGrpcQuick',
+        'QQmlGrpcHttp2Channel__ssp_QAbstractGrpcChannel')
 
   def options(self) -> Optional[QQmlGrpcChannelOptions]:
     """

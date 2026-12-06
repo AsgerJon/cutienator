@@ -14,6 +14,21 @@
     ],
     "ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_25QSSGBuiltInRhiShaderCache13BuiltinShader14shaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGBuiltInRhiShaderCache13BuiltinShader14shaderPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGBuiltInRhiShaderCache_BuiltinShader__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGBuiltInRhiShaderCache_BuiltinShader__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGBuiltInRhiShaderCache_BuiltinShader__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

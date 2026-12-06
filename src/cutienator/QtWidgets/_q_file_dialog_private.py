@@ -84,12 +84,13 @@ class QFileDialogPrivate(QDialogPrivate):
   'selectNameFilter_sys', 'selectedNameFilter_sys', 'initHelper',
   'helperPrepareShow', 'helperDone', 'itemNotFound', 'itemAlreadyExists'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QFileDialogPrivate that Python can read are attributes, 18 in all:
+  QFileDialogPrivate that Python can read are attributes, 20 in all:
   'proxyModel', 'watching', 'model', 'completer', 'setWindowTitle',
   'currentHistory', 'currentHistoryLocation', 'renameAction', 'deleteAction',
   'showHiddenAction', 'newFolderAction', 'useDefaultCaption', 'acceptLabel',
-  'memberToDisconnectOnClose', 'signalToDisconnectOnClose', 'splitterState',
-  'headerData', 'sidebarUrls'; see the section 'NAMESPACE'.
+  'receiverToDisconnectOnClose', 'memberToDisconnectOnClose',
+  'signalToDisconnectOnClose', 'options', 'splitterState', 'headerData',
+  'sidebarUrls'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +99,12 @@ class QFileDialogPrivate(QDialogPrivate):
     Python what 'QFileDialog *QFileDialogPrivate::q_func()' takes.
   - Qt's 'QFileDialogPrivate::~QFileDialogPrivate()': the destructor: Python
     never removes a C++ QFileDialogPrivate.
+  - Qt's 'writes the data member QPointer<QObject>
+    QFileDialogPrivate::receiverToDisconnectOnClose': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QFileDialogPrivate::options': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -476,8 +483,10 @@ class QFileDialogPrivate(QDialogPrivate):
   newFolderAction = Field()
   useDefaultCaption = Field()
   acceptLabel = Field()
+  receiverToDisconnectOnClose = Field()
   memberToDisconnectOnClose = Field()
   signalToDisconnectOnClose = Field()
+  options = Field()
   splitterState = Field()
   headerData = Field()
   sidebarUrls = Field()
@@ -635,6 +644,20 @@ class QFileDialogPrivate(QDialogPrivate):
     #  reads the data member QString QFileDialogPrivate::acceptLabel
     return self.uglySide.call('ritual_get_18QFileDialogPrivate11acceptLabel')
 
+  @receiverToDisconnectOnClose.GET
+  def _getReceiverToDisconnectOnClose(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QFileDialogPrivate::receiverToDisconnectOnClose'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QFileDialogPrivate::receiverToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_18QFileDialogPrivate27receiverToDisconnectOnClose',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
   @memberToDisconnectOnClose.GET
   def _getMemberToDisconnectOnClose(self) -> QByteArray:
     """
@@ -666,6 +689,21 @@ class QFileDialogPrivate(QDialogPrivate):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @options.GET
+  def _getOptions(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QFileDialogPrivate::options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QFileDialogPrivate::options
+    address = self.uglySide.call('ritual_get_18QFileDialogPrivate7options')
+    from ..QtGui import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtWidgets',
+        'QFileDialogPrivate__qsp_QFileDialogOptions')
 
   @splitterState.GET
   def _getSplitterState(self) -> QByteArray:

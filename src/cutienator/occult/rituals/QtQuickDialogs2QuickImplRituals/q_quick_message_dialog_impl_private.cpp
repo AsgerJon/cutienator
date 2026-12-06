@@ -567,3 +567,48 @@ void ritual_set_30QQuickMessageDialogImplPrivate18m_showDetailedText(
     bool value) {
   self->m_showDetailedText = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+//  reads the data member QSharedPointer<QMessageDialogOptions>
+//      QQuickMessageDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_get_30QQuickMessageDialogImplPrivate7options(
+    QQuickMessageDialogImplPrivate *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self->options);
+}
+
+//  writes the data member QSharedPointer<QMessageDialogOptions>
+//      QQuickMessageDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMessageDialogImplPrivate7options(
+    QQuickMessageDialogImplPrivate *self,
+    const QSharedPointer<QMessageDialogOptions> *value) {
+  self->options = value ? *value : QSharedPointer<QMessageDialogOptions>();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QMessageDialogOptions *ritual_get_QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_share_QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions(
+    QMessageDialogOptions *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self);
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  delete self;
+}

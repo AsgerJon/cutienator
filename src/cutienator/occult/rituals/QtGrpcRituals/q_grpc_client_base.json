@@ -62,6 +62,15 @@
     ],
     "ritual_drop_QGrpcClientBase__std_unique_ptr_QGrpcBidiStream": [
       "nothing", "address"
+    ],
+    "ritual_get_QGrpcClientBase__ssp_QAbstractGrpcChannel": [
+      "address", "address"
+    ],
+    "ritual_share_QGrpcClientBase__ssp_QAbstractGrpcChannel": [
+      "address", "address"
+    ],
+    "ritual_drop_QGrpcClientBase__ssp_QAbstractGrpcChannel": [
+      "nothing", "address"
     ]
   }
 }

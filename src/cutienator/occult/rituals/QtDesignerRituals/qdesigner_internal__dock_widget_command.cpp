@@ -225,3 +225,24 @@ bool ritual_take_qdesigner_internal_DockWidgetCommand(
     void *call) {
   return static_cast<Cuteqdesigner_internal_DockWidgetCommand *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QDockWidget>
+//      qdesigner_internal::DockWidgetCommand::m_dockWidget
+extern "C" Q_DECL_EXPORT
+QDockWidget *ritual_get_18qdesigner_internal17DockWidgetCommand12m_dockWidget(
+    qdesigner_internal::DockWidgetCommand *self) {
+  return (self->m_dockWidget).data();
+}
+
+//  writes the data member QPointer<QDockWidget>
+//      qdesigner_internal::DockWidgetCommand::m_dockWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17DockWidgetCommand12m_dockWidget(
+    qdesigner_internal::DockWidgetCommand *self,
+    QDockWidget *value) {
+  self->m_dockWidget = QPointer<QDockWidget>(value);
+}

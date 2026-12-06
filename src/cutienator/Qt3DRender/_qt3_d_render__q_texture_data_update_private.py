@@ -20,9 +20,13 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QSharedData
 from . import Qt3DRender
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QTextureDataUpdatePrivate(QSharedData):
@@ -45,8 +49,8 @@ class QTextureDataUpdatePrivate(QSharedData):
   No function of Qt's Qt3DRender::QTextureDataUpdatePrivate yet. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
   Qt3DRender::QTextureDataUpdatePrivate that Python can read are attributes,
-  6 in all: 'm_x', 'm_y', 'm_z', 'm_layer', 'm_mipLevel', 'm_face'; see the
-  section 'NAMESPACE'.
+  7 in all: 'm_x', 'm_y', 'm_z', 'm_layer', 'm_mipLevel', 'm_face', 'm_data';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +59,9 @@ class QTextureDataUpdatePrivate(QSharedData):
     'Qt3DRender::QTextureDataUpdatePrivate::~QTextureDataUpdatePrivate()':
     the destructor: Python removes its C++
     Qt3DRender::QTextureDataUpdatePrivate by it, and has no other use for it.
+  - Qt's 'writes the data member QTextureImageDataPtr
+    Qt3DRender::QTextureDataUpdatePrivate::m_data': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -105,6 +112,7 @@ class QTextureDataUpdatePrivate(QSharedData):
   m_layer = Field()
   m_mipLevel = Field()
   m_face = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
@@ -177,6 +185,24 @@ class QTextureDataUpdatePrivate(QSharedData):
     return Qt3DRender.QAbstractTexture.CubeMapFace(self.uglySide.call(
         'ritual_get_10Qt3DRender25QTextureDataUpdatePrivate6m_face',
     ))
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[Qt3DRender.QTextureImageData]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTextureImageDataPtr
+    Qt3DRender::QTextureDataUpdatePrivate::m_data'.
+    """
+    #  reads the data member QTextureImageDataPtr
+    #      Qt3DRender::QTextureDataUpdatePrivate::m_data
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender25QTextureDataUpdatePrivate6m_data',
+    )
+    return Qt3DRender.QTextureImageData._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QTextureDataUpdatePrivate__qsp_Qt3DRender_QTexture'
+            'ImageData'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

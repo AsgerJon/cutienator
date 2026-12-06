@@ -174,6 +174,30 @@
     ],
     "ritual_set_17QtVirtualKeyboard20PlatformInputContext21m_desktopModeDisabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext14m_inputContext": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext14m_inputContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext12m_inputPanel": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext12m_inputPanel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext18m_selectionControl": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext18m_selectionControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext13m_focusObject": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext13m_focusObject": [
+      "nothing", "address", "address"
     ]
   }
 }

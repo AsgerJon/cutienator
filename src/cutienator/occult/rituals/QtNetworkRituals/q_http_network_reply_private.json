@@ -211,6 +211,18 @@
     ],
     "ritual_set_24QHttpNetworkReplyPrivate11redirectUrl": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate10connection": [
+      "address", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate10connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate17connectionChannel": [
+      "address", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate17connectionChannel": [
+      "nothing", "address", "address"
     ]
   }
 }

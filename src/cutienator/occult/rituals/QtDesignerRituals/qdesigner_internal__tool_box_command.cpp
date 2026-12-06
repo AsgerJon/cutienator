@@ -332,3 +332,43 @@ void ritual_set_18qdesigner_internal14ToolBoxCommand10m_itemIcon(
     const QIcon *value) {
   self->m_itemIcon = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QToolBox>
+//      qdesigner_internal::ToolBoxCommand::m_toolBox
+extern "C" Q_DECL_EXPORT
+QToolBox *ritual_get_18qdesigner_internal14ToolBoxCommand9m_toolBox(
+    qdesigner_internal::ToolBoxCommand *self) {
+  return (self->m_toolBox).data();
+}
+
+//  writes the data member QPointer<QToolBox>
+//      qdesigner_internal::ToolBoxCommand::m_toolBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ToolBoxCommand9m_toolBox(
+    qdesigner_internal::ToolBoxCommand *self,
+    QToolBox *value) {
+  self->m_toolBox = QPointer<QToolBox>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::ToolBoxCommand::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal14ToolBoxCommand8m_widget(
+    qdesigner_internal::ToolBoxCommand *self) {
+  return (self->m_widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::ToolBoxCommand::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ToolBoxCommand8m_widget(
+    qdesigner_internal::ToolBoxCommand *self,
+    QWidget *value) {
+  self->m_widget = QPointer<QWidget>(value);
+}

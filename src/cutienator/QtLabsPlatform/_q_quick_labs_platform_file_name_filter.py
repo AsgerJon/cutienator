@@ -20,13 +20,23 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QFileDialogOptions
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QFileDialogOptions = WAIT['QFileDialogOptions']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
@@ -38,12 +48,13 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickLabsPlatformFileNameFilter that has a ritual
-  and that Python can call so far, 8 names in all: 'metaObject', 'index',
-  'name', 'extensions', 'nameChanged', 'extensionsChanged', 'nameFilters',
-  'nameFilter'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QQuickLabsPlatformFileNameFilter that Python can read are attributes, 3 in
-  all: 'm_index', 'm_name', 'm_extensions'; see the section 'NAMESPACE'.
+  and that Python can call so far, 10 names in all: 'metaObject', 'index',
+  'name', 'extensions', 'options', 'setOptions', 'nameChanged',
+  'extensionsChanged', 'nameFilters', 'nameFilter'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickLabsPlatformFileNameFilter that Python can
+  read are attributes, 4 in all: 'm_index', 'm_name', 'm_extensions',
+  'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,12 +65,9 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickLabsPlatformFileNameFilter::qt_qmlMarker_anonymous()':
     one of Qt's own inner workings.
-  - Qt's 'QSharedPointer<QFileDialogOptions>
-    QQuickLabsPlatformFileNameFilter::options() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void QQuickLabsPlatformFileNameFilter::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QQuickLabsPlatformFileNameFilter::m_options': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,9 +93,8 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickLabsPlatformFileNameFilter that has no cute
-    function yet, '__init__', 'indexChanged', 'options', 'setIndex',
-    'setOptions', 'update', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'indexChanged', 'setIndex', 'update', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickLabsPlatformFileNameFilter, each a
@@ -131,6 +138,7 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
   m_index = Field()
   m_name = Field()
   m_extensions = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
@@ -174,6 +182,23 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
         'ritual_get_32QQuickLabsPlatformFileNameFilter12m_extensions',
     )
     return QStringList._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QQuickLabsPlatformFileNameFilter::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QQuickLabsPlatformFileNameFilter::m_options
+    address = self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformFileNameFilter9m_options',
+    )
+    from ..QtGui import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtLabsPlatform',
+        'QQuickLabsPlatformFileNameFilter__qsp_QFileDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -247,6 +272,33 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK32QQuickLabsPlatformFileNameFilter10extensionsEv',
     )
     return QStringList._cuteOwning(address)
+
+  def options(self) -> Optional[QFileDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFileDialogOptions>
+    QQuickLabsPlatformFileNameFilter::options() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformfilenamefilter.html#options
+
+    Returns
+    -------
+
+    Optional[QFileDialogOptions]
+      The cute object the QSharedPointer<QFileDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFileDialogOptions>
+    #      QQuickLabsPlatformFileNameFilter::options() const
+    address = self.uglySide.call(
+        'ritual_ZNK32QQuickLabsPlatformFileNameFilter7optionsEv',
+    )
+    from ..QtGui import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtLabsPlatform',
+        'QQuickLabsPlatformFileNameFilter__qsp_QFileDialogOptions')
 
   def nameFilters(self) -> QStringList:
     """
@@ -342,6 +394,33 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_32QQuickLabsPlatformFileNameFilter12m_extensions',
         self._valueOf(value),
+    )
+
+  @overload(QFileDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QFileDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QQuickLabsPlatformFileNameFilter::setOptions(const
+    QSharedPointer<QFileDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformfilenamefilter.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QFileDialogOptions]
+      Passed on as a QSharedPointer<QFileDialogOptions> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QQuickLabsPlatformFileNameFilter::setOptions(const
+    #      QSharedPointer<QFileDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN32QQuickLabsPlatformFileNameFilter10setOptionsERK14QShare'
+        'dPointerI18QFileDialogOptionsE',
+        self._sharedOf(options, 'QtLabsPlatform',
+        'QQuickLabsPlatformFileNameFilter__qsp_QFileDialogOptions'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,19 +536,6 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
         "'int'.")
 
   @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFileDialogOptions>
-    QQuickLabsPlatformFileNameFilter::options() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformFileNameFilter.options' has no cute function "
-        "yet. Qt's 'QSharedPointer<QFileDialogOptions> "
-        "QQuickLabsPlatformFileNameFilter::options() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def setIndex(*__, **_) -> Never:
     """
     Qt's 'void QQuickLabsPlatformFileNameFilter::setIndex(int index)': leans
@@ -484,19 +550,6 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
         "'QQuickLabsPlatformFileNameFilter::indexChanged(int)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickLabsPlatformFileNameFilter::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLabsPlatformFileNameFilter.setOptions' has no cute function "
-        "yet. Qt's 'void QQuickLabsPlatformFileNameFilter::setOptions(const "
-        "QSharedPointer<QFileDialogOptions> &options)': names "
-        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")
 
   @staticmethod
   def update(*__, **_) -> Never:

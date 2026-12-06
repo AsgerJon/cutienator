@@ -24,12 +24,11 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtPositioning import QGeoCoordinate, QGeoLocation, QGeoShape
   from . import QDeclarativeGeoAddress
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -57,16 +56,14 @@ class QDeclarativeGeoLocation(QObject):
   -----------
 
   Every function of Qt's QDeclarativeGeoLocation that has a ritual and that
-  Python can call so far, 21 names in all: 'metaObject', 'tr', 'location',
+  Python can call so far, 17 names in all: 'metaObject', 'tr', 'location',
   'setLocation', 'address', 'setAddress', 'coordinate', 'setCoordinate',
   'boundingShape', 'setBoundingShape', 'extendedAttributes',
   'setExtendedAttributes', 'setLocationInternal',
   '_qt_property_m_address_offset', '_qt_property_m_boundingShape_offset',
   '_qt_property_m_coordinate_offset',
-  '_qt_property_m_extendedAttributes_offset', 'bindableAddress',
-  'bindableBoundingShape', 'bindableCoordinate',
-  'bindableExtendedAttributes'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '_qt_property_m_extendedAttributes_offset'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +74,22 @@ class QDeclarativeGeoLocation(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDeclarativeGeoLocation::~QDeclarativeGeoLocation()': the
     destructor: Python never removes a C++ QDeclarativeGeoLocation.
+  - Qt's 'QBindable<QDeclarativeGeoAddress *>
+    QDeclarativeGeoLocation::bindableAddress()': gives a binding of Qt's
+    properties, 'QBindable<QDeclarativeGeoAddress *>', which has no cute
+    class: the property is read and written by its own getter and setter.
+  - Qt's 'QBindable<QGeoCoordinate>
+    QDeclarativeGeoLocation::bindableCoordinate()': gives a binding of Qt's
+    properties, 'QBindable<QGeoCoordinate>', which has no cute class: the
+    property is read and written by its own getter and setter.
+  - Qt's 'QBindable<QGeoShape>
+    QDeclarativeGeoLocation::bindableBoundingShape()': gives a binding of
+    Qt's properties, 'QBindable<QGeoShape>', which has no cute class: the
+    property is read and written by its own getter and setter.
+  - Qt's 'QBindable<QVariantMap>
+    QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a binding
+    of Qt's properties, 'QBindable<QVariantMap>', which has no cute class:
+    the property is read and written by its own getter and setter.
 
   What has no ritual
   ------------------
@@ -149,7 +162,8 @@ class QDeclarativeGeoLocation(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_address_offset() -> int:
@@ -164,7 +178,8 @@ class QDeclarativeGeoLocation(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation29_qt_property_m_address_offsetE'
-        'v')
+        'v',
+    )
 
   @staticmethod
   def _qt_property_m_boundingShape_offset() -> int:
@@ -179,7 +194,8 @@ class QDeclarativeGeoLocation(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation35_qt_property_m_boundingShape_o'
-        'ffsetEv')
+        'ffsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_coordinate_offset() -> int:
@@ -194,7 +210,8 @@ class QDeclarativeGeoLocation(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation32_qt_property_m_coordinate_offs'
-        'etEv')
+        'etEv',
+    )
 
   @staticmethod
   def _qt_property_m_extendedAttributes_offset() -> int:
@@ -211,7 +228,8 @@ class QDeclarativeGeoLocation(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocation40_qt_property_m_extendedAttribu'
-        'tes_offsetEv')
+        'tes_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -544,7 +562,8 @@ class QDeclarativeGeoLocation(QObject):
     self._noteCreation(QDeclarativeGeoLocation, lambda: Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGeoLocation)
   @overload(QGeoLocation, QObject)
@@ -578,7 +597,8 @@ class QDeclarativeGeoLocation(QObject):
     self._noteCreation(QDeclarativeGeoLocation, lambda: Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN23QDeclarativeGeoLocationC1ERK12QGeoLocationP7QObject',
-        self._valueOf(src), self._addressOf(parent, 'QObject')))
+        self._valueOf(src), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -59,8 +59,8 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
   'fontChanged', 'currentFontChanged', 'optionsChanged', 'useNativeDialog',
   'onCreate', 'onShow', 'accept'. None can be made from Python: one comes out
   of a function of another class that gives one back. The data members of
-  Qt's QQuickLabsPlatformFontDialog that Python can read are attributes, 2 in
-  all: 'm_font', 'm_currentFont'; see the section 'NAMESPACE'.
+  Qt's QQuickLabsPlatformFontDialog that Python can read are attributes, 3 in
+  all: 'm_font', 'm_currentFont', 'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +72,9 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
   - Qt's 'void
     QQuickLabsPlatformFontDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QFontDialogOptions>
+    QQuickLabsPlatformFontDialog::m_options': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -152,6 +155,7 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
   #  be changed has no function writing it, and writing it is refused.
   m_font = Field()
   m_currentFont = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
@@ -190,6 +194,22 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
     )
     from ..QtGui import QFont
     return QFont._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFontDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFontDialogOptions>
+    QQuickLabsPlatformFontDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFontDialogOptions>
+    #      QQuickLabsPlatformFontDialog::m_options
+    address = self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFontDialog9m_options',
+    )
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtLabsPlatform',
+        'QQuickLabsPlatformFontDialog__qsp_QFontDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

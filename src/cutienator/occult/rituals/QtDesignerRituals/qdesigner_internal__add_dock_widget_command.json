@@ -25,6 +25,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal20AddDockWidgetCommand4redoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal20AddDockWidgetCommand12m_mainWindow": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20AddDockWidgetCommand12m_mainWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20AddDockWidgetCommand12m_dockWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20AddDockWidgetCommand12m_dockWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

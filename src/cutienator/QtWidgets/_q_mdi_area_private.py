@@ -63,12 +63,13 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   'startTabToPreviousTimer', 'windowStaysOnTop', 'isExplicitlyDeactivated',
   'showRubberBandFor', 'hideRubberBand'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QMdiAreaPrivate that Python
-  can read are attributes, 29 in all: 'cascader', 'regularTiler',
+  can read are attributes, 31 in all: 'cascader', 'regularTiler',
   'iconTiler', 'placer', 'rubberBand', 'tabBar', 'pendingRearrangements',
-  'indicesToActivatedChildren', 'background', 'activationOrder', 'options',
-  'viewMode', 'documentMode', 'tabsClosable', 'tabsMovable', 'tabShape',
-  'tabPosition', 'ignoreGeometryChange', 'ignoreWindowStateChange',
-  'isActivated', 'isSubWindowsTiled', 'showActiveWindowMaximized',
+  'indicesToActivatedChildren', 'active', 'aboutToBecomeActive',
+  'background', 'activationOrder', 'options', 'viewMode', 'documentMode',
+  'tabsClosable', 'tabsMovable', 'tabShape', 'tabPosition',
+  'ignoreGeometryChange', 'ignoreWindowStateChange', 'isActivated',
+  'isSubWindowsTiled', 'showActiveWindowMaximized',
   'tileCalledFromResizeEvent', 'updatesDisabledByUs', 'inViewModeChange',
   'indexToNextWindow', 'indexToPreviousWindow', 'indexToHighlighted',
   'indexToLastActiveTab'; see the section 'NAMESPACE'.
@@ -80,6 +81,12 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     what 'QMdiArea *QMdiAreaPrivate::q_func()' takes.
   - Qt's 'writes the data member QMdiAreaTabBar * QMdiAreaPrivate::tabBar': a
     data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMdiSubWindow>
+    QMdiAreaPrivate::active': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QMdiSubWindow>
+    QMdiAreaPrivate::aboutToBecomeActive': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -144,6 +151,8 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   tabBar = Field()
   pendingRearrangements = Field()
   indicesToActivatedChildren = Field()
+  active = Field()
+  aboutToBecomeActive = Field()
   background = Field()
   activationOrder = Field()
   options = Field()
@@ -258,6 +267,30 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
         'ritual_get_15QMdiAreaPrivate26indicesToActivatedChildren',
     )
     return QList[int]._cuteInside(address, self)
+
+  @active.GET
+  def _getActive(self) -> Optional[QMdiSubWindow]:
+    """
+    Reads Qt's data member 'QPointer<QMdiSubWindow> QMdiAreaPrivate::active'.
+    """
+    #  reads the data member QPointer<QMdiSubWindow> QMdiAreaPrivate::active
+    address = self.uglySide.call('ritual_get_15QMdiAreaPrivate6active')
+    from . import QMdiSubWindow
+    return QMdiSubWindow._cuteAt(address)
+
+  @aboutToBecomeActive.GET
+  def _getAboutToBecomeActive(self) -> Optional[QMdiSubWindow]:
+    """
+    Reads Qt's data member 'QPointer<QMdiSubWindow>
+    QMdiAreaPrivate::aboutToBecomeActive'.
+    """
+    #  reads the data member QPointer<QMdiSubWindow>
+    #      QMdiAreaPrivate::aboutToBecomeActive
+    address = self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate19aboutToBecomeActive',
+    )
+    from . import QMdiSubWindow
+    return QMdiSubWindow._cuteAt(address)
 
   @background.GET
   def _getBackground(self) -> QBrush:

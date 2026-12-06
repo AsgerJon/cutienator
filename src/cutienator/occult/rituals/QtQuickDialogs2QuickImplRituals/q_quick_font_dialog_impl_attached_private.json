@@ -14,6 +14,72 @@
     "ritual_ZNK35QQuickFontDialogImplAttachedPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN35QQuickFontDialogImplAttachedPrivateC1Ev": ["address"]
+    "ritual_ZN35QQuickFontDialogImplAttachedPrivateC1Ev": ["address"],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate9buttonBox": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate9buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate14familyListView": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate14familyListView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate13styleListView": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate13styleListView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate12sizeListView": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate12sizeListView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate10sampleEdit": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate10sampleEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate21writingSystemComboBox": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate21writingSystemComboBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate17underlineCheckBox": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate17underlineCheckBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate17strikeoutCheckBox": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate17strikeoutCheckBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate10familyEdit": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate10familyEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate9styleEdit": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate9styleEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickFontDialogImplAttachedPrivate8sizeEdit": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickFontDialogImplAttachedPrivate8sizeEdit": [
+      "nothing", "address", "address"
+    ]
   }
 }

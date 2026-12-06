@@ -1791,3 +1791,30 @@ void ritual_set_20QGraphicsViewPrivate13exposedRegion(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QPointer<QGraphicsScene>
+//      QGraphicsViewPrivate::scene
+extern "C" Q_DECL_EXPORT
+QGraphicsScene *ritual_get_20QGraphicsViewPrivate5scene(
+    QGraphicsViewPrivate *self) {
+  return (self->scene).data();
+}
+
+//  writes the data member QPointer<QGraphicsScene>
+//      QGraphicsViewPrivate::scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGraphicsViewPrivate5scene(
+    QGraphicsViewPrivate *self,
+    QGraphicsScene *value) {
+  self->scene = QPointer<QGraphicsScene>(value);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

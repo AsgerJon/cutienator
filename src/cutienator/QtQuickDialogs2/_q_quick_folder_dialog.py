@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +59,9 @@ class QQuickFolderDialog(QQuickAbstractDialog):
   'rejectLabel', 'setRejectLabel', 'resetRejectLabel',
   'currentFolderChanged', 'selectedFolderChanged', 'optionsChanged',
   'acceptLabelChanged', 'rejectLabelChanged', 'useNativeDialog', 'onCreate',
-  'onShow'. It can be made from Python, in 1 way; see '__init__'.
+  'onShow'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickFolderDialog that Python can read are attributes, 1
+  in all: 'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +72,9 @@ class QQuickFolderDialog(QQuickAbstractDialog):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickFolderDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QQuickFolderDialog::m_options': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -181,12 +187,32 @@ class QQuickFolderDialog(QQuickAbstractDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFolderDialog, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QQuickFolderDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QQuickFolderDialog::m_options
+    address = self.uglySide.call('ritual_get_18QQuickFolderDialog9m_options')
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2',
+        'QQuickFolderDialog__qsp_QFileDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

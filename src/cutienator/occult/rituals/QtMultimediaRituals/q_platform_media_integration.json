@@ -173,6 +173,9 @@
     ],
     "ritual_own_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVideoFrameRK17QVideoFrameFormat": [
       "address", "address", "address", "address"
+    ],
+    "ritual_ZN25QPlatformMediaIntegration18createAudioDevicesEv": [
+      "address", "address"
     ]
   }
 }

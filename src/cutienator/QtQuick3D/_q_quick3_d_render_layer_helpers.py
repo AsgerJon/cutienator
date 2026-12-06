@@ -13,16 +13,32 @@ QQuick3DRenderLayerHelpers binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional, Tuple
+
+  from ..QtQuick3DRuntimeRender import QSSGRenderContextInterface
+  from ..QtQuick3DRuntimeRender import QSSGRenderLayer
+  from . import QQuick3DViewport
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuick3DViewport = WAIT['QQuick3DViewport']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderLayer = WAIT['QSSGRenderLayer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
@@ -38,18 +54,13 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuick3DRenderLayerHelpers yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Every function of Qt's QQuick3DRenderLayerHelpers that has a ritual and
+  that Python can call so far, 1 name in all: 'updateLayerNodeHelper'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const
-    QQuick3DViewport &view3D, const
-    std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer
-    &layerNode, bool &aaIsDirty, bool &temporalIsDirty)': names
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
   - Qt's 'QQuick3DRenderLayerHelpers::~QQuick3DRenderLayerHelpers()': the
     destructor: Python removes its C++ QQuick3DRenderLayerHelpers by it, and
     has no other use for it.
@@ -66,14 +77,82 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuick3DRenderLayerHelpers back gives a copy the
     ritual made for Python, in a new cute QQuick3DRenderLayerHelpers.
-  - Each name of Qt's QQuick3DRenderLayerHelpers that has no cute function
-    yet, 'updateLayerNodeHelper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QQuick3DViewport, QSSGRenderContextInterface, QSSGRenderLayer, bool,
+      bool,
+  )
+  @overload(QQuick3DViewport, NoneType, QSSGRenderLayer, bool, bool)
+  def updateLayerNodeHelper(
+      view3D: QQuick3DViewport,
+      rci: Optional[QSSGRenderContextInterface],
+      layerNode: QSSGRenderLayer,
+      aaIsDirty: bool,
+      temporalIsDirty: bool,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'void QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const
+    QQuick3DViewport &view3D, const
+    std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer
+    &layerNode, bool &aaIsDirty, bool &temporalIsDirty)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderlayerhelpers.html
+
+    Parameters
+    ----------
+
+    view3D : QQuick3DViewport
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    rci : Optional[QSSGRenderContextInterface]
+      Passed on as a std::shared_ptr<QSSGRenderContextInterface> Qt shares
+      the object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    layerNode : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    aaIsDirty : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    temporalIsDirty : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt left in 'aaIsDirty' and 'temporalIsDirty', in that order.
+    """
+    #  void QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const
+    #      QQuick3DViewport &view3D, const
+    #      std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer
+    #      &layerNode, bool &aaIsDirty, bool &temporalIsDirty)
+    aaIsDirty = ctypes.c_bool(aaIsDirty)
+    temporalIsDirty = ctypes.c_bool(temporalIsDirty)
+    Rituals.callFrom(
+        'QtQuick3D',
+        'ritual_ZN26QQuick3DRenderLayerHelpers21updateLayerNodeHelperERK16Q'
+        'Quick3DViewportRKSt10shared_ptrI26QSSGRenderContextInterfaceER15QS'
+        'SGRenderLayerRbSA_',
+        CuteMixin._addressOf(view3D), CuteMixin._sharedOf(rci, 'QtQuick3D',
+        'QQuick3DRenderLayerHelpers__ssp_QSSGRenderContextInterface'),
+        CuteMixin._addressOf(layerNode), ctypes.addressof(aaIsDirty),
+        ctypes.addressof(temporalIsDirty),
+    )
+    return aaIsDirty.value, temporalIsDirty.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,23 +265,3 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def updateLayerNodeHelper(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const
-    QQuick3DViewport &view3D, const
-    std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer
-    &layerNode, bool &aaIsDirty, bool &temporalIsDirty)': names
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DRenderLayerHelpers.updateLayerNodeHelper' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const "
-        "QQuick3DViewport &view3D, const "
-        "std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer "
-        "&layerNode, bool &aaIsDirty, bool &temporalIsDirty)': names "
-        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
-        "class yet.")

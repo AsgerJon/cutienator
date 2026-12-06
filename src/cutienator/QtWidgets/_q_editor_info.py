@@ -52,13 +52,16 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QEditorInfo yet. It can be made from Python, in 3 ways;
   see '__init__'. The data members of Qt's QEditorInfo that Python can read
-  are attributes, 1 in all: 'isStatic'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'widget', 'isStatic'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QEditorInfo::~QEditorInfo()': the destructor: Python removes its
     C++ QEditorInfo by it, and has no other use for it.
+  - Qt's 'writes the data member QPointer<QWidget> QEditorInfo::widget': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -100,6 +103,7 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  widget = Field()
   isStatic = Field()
 
   #  Virtual Variables
@@ -107,6 +111,16 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QEditorInfo::widget'.
+    """
+    #  reads the data member QPointer<QWidget> QEditorInfo::widget
+    address = self.uglySide.call('ritual_get_11QEditorInfo6widget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @isStatic.GET
   def _getIsStatic(self) -> bool:

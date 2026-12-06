@@ -112,6 +112,10 @@
     "ritual_get_12QSSGRenderer20m_materialClearDirty": ["address", "address"],
     "ritual_set_12QSSGRenderer20m_materialClearDirty": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12QSSGRenderer18m_qsgRenderContext": ["address", "address"],
+    "ritual_set_12QSSGRenderer18m_qsgRenderContext": [
+      "nothing", "address", "address"
     ]
   }
 }

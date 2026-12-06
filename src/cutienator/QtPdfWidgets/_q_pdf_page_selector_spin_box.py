@@ -56,8 +56,9 @@ class QPdfPageSelectorSpinBox(QSpinBox):
   '_q_documentChanged', 'valueFromText', 'textFromValue', 'validate',
   'documentStatusChanged'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QPdfPageSelectorSpinBox that Python can read are attributes, 1 in all:
-  'm_documentStatusChangedConnection'; see the section 'NAMESPACE'.
+  QPdfPageSelectorSpinBox that Python can read are attributes, 2 in all:
+  'm_document', 'm_documentStatusChangedConnection'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +69,9 @@ class QPdfPageSelectorSpinBox(QSpinBox):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfPageSelectorSpinBox::~QPdfPageSelectorSpinBox()': the
     destructor: Python never removes a C++ QPdfPageSelectorSpinBox.
+  - Qt's 'writes the data member QPointer<QPdfDocument>
+    QPdfPageSelectorSpinBox::m_document': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -124,6 +128,7 @@ class QPdfPageSelectorSpinBox(QSpinBox):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_document = Field()
   m_documentStatusChangedConnection = Field()
 
   #  Virtual Variables
@@ -131,6 +136,20 @@ class QPdfPageSelectorSpinBox(QSpinBox):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_document.GET
+  def _getM_document(self) -> Optional[QPdfDocument]:
+    """
+    Reads Qt's data member 'QPointer<QPdfDocument>
+    QPdfPageSelectorSpinBox::m_document'.
+    """
+    #  reads the data member QPointer<QPdfDocument>
+    #      QPdfPageSelectorSpinBox::m_document
+    address = self.uglySide.call(
+        'ritual_get_23QPdfPageSelectorSpinBox10m_document',
+    )
+    from ..QtPdf import QPdfDocument
+    return QPdfDocument._cuteAt(address)
 
   @m_documentStatusChangedConnection.GET
   def _getM_documentStatusChangedConnection(self) -> QMetaObject.Connection:

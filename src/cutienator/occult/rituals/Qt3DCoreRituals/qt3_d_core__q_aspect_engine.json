@@ -70,6 +70,15 @@
     ],
     "ritual_drop_Qt3DCore_QAspectEngine__QList_Qt3DCore_QNode": [
       "nothing", "address"
+    ],
+    "ritual_get_Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity": [
+      "nothing", "address"
     ]
   }
 }

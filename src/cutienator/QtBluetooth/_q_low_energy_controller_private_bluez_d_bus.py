@@ -126,7 +126,10 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
 
     No function of Qt's
     QLowEnergyControllerPrivateBluezDBus::GattCharacteristic yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic that Python can
+    read are attributes, 2 in all: 'characteristic', 'charMonitor'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -135,6 +138,15 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       ~GattCharacteristic()': the destructor: Python removes its C++
       QLowEnergyControllerPrivateBluezDBus::GattCharacteristic by it, and has
       no other use for it.
+    - Qt's 'writes the data member QSharedPointer<QtBluetoothPrivate::
+      OrgBluezGattCharacteristic1Interface>
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      characteristic': a data member of a type Python has no way to hand over
+      yet.
+    - Qt's 'writes the data member QSharedPointer<QtBluetoothPrivate::
+      OrgFreedesktopDBusPropertiesInterface>
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::charMonitor':
+      a data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -177,12 +189,69 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QLowEnergyControllerPrivateBluezDBus::GattCharacteristic, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    characteristic = Field()
+    charMonitor = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @characteristic.GET
+    def _getCharacteristic(
+        self,
+    ) -> Optional[QtBluetoothPrivate.OrgBluezGattCharacteristic1Interface]:
+      """
+      Reads Qt's data member
+      'QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface>
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::characteristic'.
+      """
+      #  reads the data member QSharedPointer<QtBluetoothPrivate::
+      #      OrgBluezGattCharacteristic1Interface>
+      #      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      #      characteristic
+      address = self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus18GattCharacter'
+          'istic14characteristic',
+      )
+      return QtBluetoothPrivate.OrgBluezGattCharacteristic1Interface._cuteShared(
+          address,
+          'QtBluetooth',
+          (
+              'QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qs'
+              'p_QtBluetoothPrivate_OrgBluezGattCharacteristic1Interface'))
+
+    @charMonitor.GET
+    def _getCharMonitor(
+        self,
+    ) -> Optional[QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface]:
+      """
+      Reads Qt's data member
+      'QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface>
+      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::charMonitor'.
+      """
+      #  reads the data member QSharedPointer<QtBluetoothPrivate::
+      #      OrgFreedesktopDBusPropertiesInterface>
+      #      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::
+      #      charMonitor
+      address = self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus18GattCharacter'
+          'istic11charMonitor',
+      )
+      return QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface._cuteShared(
+          address,
+          'QtBluetooth',
+          (
+              'QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qs'
+              'p_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,8 +388,8 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
     No function of Qt's QLowEnergyControllerPrivateBluezDBus::GattJob yet. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QLowEnergyControllerPrivateBluezDBus::GattJob that Python can read
-    are attributes, 4 in all: 'flags', 'handle', 'value', 'writeMode'; see
-    the section 'NAMESPACE'.
+    are attributes, 5 in all: 'flags', 'handle', 'value', 'writeMode',
+    'service'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -329,6 +398,9 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       destructor: Python removes its C++
       QLowEnergyControllerPrivateBluezDBus::GattJob by it, and has no other
       use for it.
+    - Qt's 'writes the data member QSharedPointer<QLowEnergyServicePrivate>
+      QLowEnergyControllerPrivateBluezDBus::GattJob::service': a data member
+      of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -400,6 +472,7 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
     handle = Field()
     value = Field()
     writeMode = Field()
+    service = Field()
 
     #  Virtual Variables
 
@@ -463,6 +536,26 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           'ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeM'
           'ode',
       ))
+
+    @service.GET
+    def _getService(self) -> Optional[QLowEnergyServicePrivate]:
+      """
+      Reads Qt's data member 'QSharedPointer<QLowEnergyServicePrivate>
+      QLowEnergyControllerPrivateBluezDBus::GattJob::service'.
+      """
+      #  reads the data member QSharedPointer<QLowEnergyServicePrivate>
+      #      QLowEnergyControllerPrivateBluezDBus::GattJob::service
+      address = self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob7servic'
+          'e',
+      )
+      from . import QLowEnergyServicePrivate
+      return QLowEnergyServicePrivate._cuteShared(
+          address,
+          'QtBluetooth',
+          (
+              'QLowEnergyControllerPrivateBluezDBus_GattJob__qsp_QLowEnerg'
+              'yServicePrivate'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,8 +754,8 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
     No function of Qt's QLowEnergyControllerPrivateBluezDBus::GattService
     yet. It can be made from Python, in 2 ways; see '__init__'. The data
     members of Qt's QLowEnergyControllerPrivateBluezDBus::GattService that
-    Python can read are attributes, 2 in all: 'servicePath',
-    'hasBatteryService'; see the section 'NAMESPACE'.
+    Python can read are attributes, 3 in all: 'servicePath',
+    'hasBatteryService', 'batteryInterface'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -678,6 +771,10 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
       names 'QLowEnergyControllerPrivateBluezDBus::GattCharacteristic', which
       stands beside this class inside 'QLowEnergyControllerPrivateBluezDBus'
       and cannot be named from here.
+    - Qt's 'writes the data member
+      QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>
+      QLowEnergyControllerPrivateBluezDBus::GattService::batteryInterface': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -728,6 +825,7 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
     #  refused.
     servicePath = Field()
     hasBatteryService = Field()
+    batteryInterface = Field()
 
     #  Virtual Variables
 
@@ -761,6 +859,30 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           'ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService17'
           'hasBatteryService',
       )
+
+    @batteryInterface.GET
+    def _getBatteryInterface(
+        self,
+    ) -> Optional[QtBluetoothPrivate.OrgBluezBattery1Interface]:
+      """
+      Reads Qt's data member
+      'QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>
+      QLowEnergyControllerPrivateBluezDBus::GattService::batteryInterface'.
+      """
+      #  reads the data member
+      #      QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>
+      #      QLowEnergyControllerPrivateBluezDBus::GattService::
+      #      batteryInterface
+      address = self.uglySide.call(
+          'ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService16'
+          'batteryInterface',
+      )
+      return QtBluetoothPrivate.OrgBluezBattery1Interface._cuteShared(
+          address,
+          'QtBluetooth',
+          (
+              'QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBlu'
+              'etoothPrivate_OrgBluezBattery1Interface'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

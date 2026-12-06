@@ -143,6 +143,12 @@
     ],
     "ritual_set_28QSGSoftwareInternalImageNode29m_cachedMirroredPixmapIsDirty": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode9m_texture": [
+      "nothing", "address", "address"
     ]
   }
 }

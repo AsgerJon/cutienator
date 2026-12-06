@@ -255,6 +255,12 @@
     "ritual_get_21QQuick3DObjectPrivate11profilingId": ["int", "address"],
     "ritual_set_21QQuick3DObjectPrivate11profilingId": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuick3DObjectPrivate12sceneManager": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DObjectPrivate12sceneManager": [
+      "nothing", "address", "address"
     ]
   }
 }

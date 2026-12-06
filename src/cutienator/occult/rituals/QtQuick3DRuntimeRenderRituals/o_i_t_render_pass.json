@@ -70,6 +70,19 @@
     "ritual_set_13OITRenderPass3rub": ["nothing", "address", "address"],
     "ritual_ZN13OITRenderPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass13clearPipeline": ["address", "address"],
+    "ritual_set_13OITRenderPass13clearPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_OITRenderPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_OITRenderPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_OITRenderPass__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

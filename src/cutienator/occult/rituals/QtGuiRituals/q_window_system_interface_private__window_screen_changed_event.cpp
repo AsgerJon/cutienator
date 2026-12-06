@@ -36,3 +36,44 @@ QWindowSystemInterfacePrivate::WindowScreenChangedEvent *ritual_ZN29QWindowSyste
     const QWindowSystemInterfacePrivate::WindowScreenChangedEvent *other) {
   return new QWindowSystemInterfacePrivate::WindowScreenChangedEvent(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+#include <QtGui/qscreen.h>
+
+//  reads the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6window(
+    QWindowSystemInterfacePrivate::WindowScreenChangedEvent *self) {
+  return (self->window).data();
+}
+
+//  writes the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6window(
+    QWindowSystemInterfacePrivate::WindowScreenChangedEvent *self,
+    QWindow *value) {
+  self->window = QPointer<QWindow>(value);
+}
+
+//  reads the data member QPointer<QScreen>
+//      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::screen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6screen(
+    QWindowSystemInterfacePrivate::WindowScreenChangedEvent *self) {
+  return (self->screen).data();
+}
+
+//  writes the data member QPointer<QScreen>
+//      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::screen
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6screen(
+    QWindowSystemInterfacePrivate::WindowScreenChangedEvent *self,
+    QScreen *value) {
+  self->screen = QPointer<QScreen>(value);
+}

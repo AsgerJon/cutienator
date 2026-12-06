@@ -33,22 +33,18 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorDialogOptions that has a ritual and that
-  Python can call so far, 11 names in all: 'windowTitle', 'setWindowTitle',
-  'setOption', 'testOption', 'setOptions', 'options', 'customColorCount',
-  'customColor', 'setCustomColor', 'standardColor', 'setStandardColor'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QColorDialogOptions that Python can read are attributes, 1 in all: 'd'; see
-  the section 'NAMESPACE'.
+  Python can call so far, 13 names in all: 'create', 'clone', 'windowTitle',
+  'setWindowTitle', 'setOption', 'testOption', 'setOptions', 'options',
+  'customColorCount', 'customColor', 'setCustomColor', 'standardColor',
+  'setStandardColor'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QColorDialogOptions that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QColorDialogOptions::~QColorDialogOptions()': the destructor:
     Python never removes a C++ QColorDialogOptions.
-  - Qt's 'QSharedPointer<QColorDialogOptions> QColorDialogOptions::create()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QColorDialogOptions> QColorDialogOptions::clone()
-    const': gives a type Python has no way to take yet.
   - Qt's 'writes the data member QColorDialogOptionsPrivate *
     QColorDialogOptions::d': a data member of a type Python has no way to
     hand over yet.
@@ -71,8 +67,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QColorDialogOptions.
   - Each name of Qt's QColorDialogOptions that has no cute function yet,
-    'clone', 'create', 'customColors', 'standardColors', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'customColors', 'standardColors', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QColorDialogOptions, each a class in here as
@@ -95,6 +91,31 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def create() -> Optional[QColorDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QColorDialogOptions>
+    QColorDialogOptions::create()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolordialogoptions.html#create
+
+    Returns
+    -------
+
+    Optional[QColorDialogOptions]
+      The cute object the QSharedPointer<QColorDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QColorDialogOptions> QColorDialogOptions::create()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions6createEv',
+    )
+    return QColorDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QColorDialogOptions__qsp_QColorDialogOptions')
 
   @staticmethod
   def customColorCount() -> int:
@@ -234,6 +255,28 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     #  reads the data member QColorDialogOptionsPrivate *
     #      QColorDialogOptions::d
     return self.uglySide.call('ritual_get_19QColorDialogOptions1d')
+
+  def clone(self) -> Optional[QColorDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QColorDialogOptions>
+    QColorDialogOptions::clone() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolordialogoptions.html#clone
+
+    Returns
+    -------
+
+    Optional[QColorDialogOptions]
+      The cute object the QSharedPointer<QColorDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QColorDialogOptions> QColorDialogOptions::clone() const
+    address = self.uglySide.call('ritual_ZNK19QColorDialogOptions5cloneEv')
+    return QColorDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QColorDialogOptions__qsp_QColorDialogOptions')
 
   def windowTitle(self) -> str:
     """
@@ -419,29 +462,6 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def clone(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QColorDialogOptions> QColorDialogOptions::clone()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QColorDialogOptions.clone' has no cute function yet. Qt's "
-        "'QSharedPointer<QColorDialogOptions> QColorDialogOptions::clone() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QColorDialogOptions> QColorDialogOptions::create()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QColorDialogOptions.create' has no cute function yet. Qt's "
-        "'QSharedPointer<QColorDialogOptions> "
-        "QColorDialogOptions::create()': gives a type Python has no way to "
-        "take yet.")
 
   @staticmethod
   def customColors(*__, **_) -> Never:

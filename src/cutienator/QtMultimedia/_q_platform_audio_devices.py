@@ -51,13 +51,13 @@ class QPlatformAudioDevices(QObject):
   -----------
 
   Every function of Qt's QPlatformAudioDevices that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr', 'audioInputs',
-  'audioOutputs', 'createAudioSource', 'createAudioSink', 'audioInputDevice',
-  'audioOutputDevice', 'backendName', 'hasCallbackApi', 'findAudioInputs',
-  'findAudioOutputs', 'onAudioInputsChanged', 'onAudioOutputsChanged',
-  'updateAudioInputsCache', 'updateAudioOutputsCache', 'audioInputsChanged',
-  'audioOutputsChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 19 names in all: 'metaObject', 'tr', 'create',
+  'audioInputs', 'audioOutputs', 'createAudioSource', 'createAudioSink',
+  'audioInputDevice', 'audioOutputDevice', 'backendName', 'hasCallbackApi',
+  'findAudioInputs', 'findAudioOutputs', 'onAudioInputsChanged',
+  'onAudioOutputsChanged', 'updateAudioInputsCache',
+  'updateAudioOutputsCache', 'audioInputsChanged', 'audioOutputsChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +68,6 @@ class QPlatformAudioDevices(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPlatformAudioDevices::~QPlatformAudioDevices()': the destructor:
     Python never removes a C++ QPlatformAudioDevices.
-  - Qt's 'std::unique_ptr<QPlatformAudioDevices>
-    QPlatformAudioDevices::create()': gives a type Python has no way to take
-    yet.
 
   What has no ritual
   ------------------
@@ -93,7 +90,7 @@ class QPlatformAudioDevices(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformAudioDevices that has no cute function yet,
-    'create', 'initVideoDevicesConnection', holds a function that raises
+    'initVideoDevicesConnection', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -305,6 +302,27 @@ class QPlatformAudioDevices(QObject):
         'QtMultimedia', 'ritual_ZN21QPlatformAudioDevices2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  def create() -> Optional[QPlatformAudioDevices]:
+    """
+    Calls Qt's 'std::unique_ptr<QPlatformAudioDevices>
+    QPlatformAudioDevices::create()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformaudiodevices.html#create
+
+    Returns
+    -------
+
+    Optional[QPlatformAudioDevices]
+      The object Qt gave out of its std::unique_ptr<QPlatformAudioDevices>,
+      which Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QPlatformAudioDevices> QPlatformAudioDevices::create()
+    address = Rituals.callFrom(
+        'QtMultimedia', 'ritual_ZN21QPlatformAudioDevices6createEv',
+    )
+    return QPlatformAudioDevices._cuteTaken(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -877,19 +895,6 @@ class QPlatformAudioDevices(QObject):
         'TagE',
         self._valueOf(a0),
     )
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QPlatformAudioDevices>
-    QPlatformAudioDevices::create()': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformAudioDevices.create' has no cute function yet. Qt's "
-        "'std::unique_ptr<QPlatformAudioDevices> "
-        "QPlatformAudioDevices::create()': gives a type Python has no way "
-        "to take yet.")
 
   @staticmethod
   def initVideoDevicesConnection(*__, **_) -> Never:

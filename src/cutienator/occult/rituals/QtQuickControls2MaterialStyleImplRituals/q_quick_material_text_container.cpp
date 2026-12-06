@@ -931,3 +931,24 @@ void ritual_set_27QQuickMaterialTextContainer23m_placeholderTextHAlign(
     QQuickMaterialTextContainer::PlaceHolderHAlignment value) {
   self->m_placeholderTextHAlign = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QPropertyAnimation>
+//      QQuickMaterialTextContainer::m_focusAnimation
+extern "C" Q_DECL_EXPORT
+QPropertyAnimation *ritual_get_27QQuickMaterialTextContainer16m_focusAnimation(
+    QQuickMaterialTextContainer *self) {
+  return (self->m_focusAnimation).data();
+}
+
+//  writes the data member QPointer<QPropertyAnimation>
+//      QQuickMaterialTextContainer::m_focusAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer16m_focusAnimation(
+    QQuickMaterialTextContainer *self,
+    QPropertyAnimation *value) {
+  self->m_focusAnimation = QPointer<QPropertyAnimation>(value);
+}

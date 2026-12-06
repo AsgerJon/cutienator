@@ -392,3 +392,75 @@ void ritual_ZN19QMediaPlayerPrivate8setMediaE4QUrlP9QIODevice(
     QIODevice *stream) {
   self->setMedia(*media, stream);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMultimedia/qaudiobufferoutput.h>
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QAudioBufferOutput>
+//      QMediaPlayerPrivate::audioBufferOutput
+extern "C" Q_DECL_EXPORT
+QAudioBufferOutput *ritual_get_19QMediaPlayerPrivate17audioBufferOutput(
+    QMediaPlayerPrivate *self) {
+  return (self->audioBufferOutput).data();
+}
+
+//  writes the data member QPointer<QAudioBufferOutput>
+//      QMediaPlayerPrivate::audioBufferOutput
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate17audioBufferOutput(
+    QMediaPlayerPrivate *self,
+    QAudioBufferOutput *value) {
+  self->audioBufferOutput = QPointer<QAudioBufferOutput>(value);
+}
+
+//  reads the data member QPointer<QAudioOutput>
+//      QMediaPlayerPrivate::audioOutput
+extern "C" Q_DECL_EXPORT
+QAudioOutput *ritual_get_19QMediaPlayerPrivate11audioOutput(
+    QMediaPlayerPrivate *self) {
+  return (self->audioOutput).data();
+}
+
+//  writes the data member QPointer<QAudioOutput>
+//      QMediaPlayerPrivate::audioOutput
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate11audioOutput(
+    QMediaPlayerPrivate *self,
+    QAudioOutput *value) {
+  self->audioOutput = QPointer<QAudioOutput>(value);
+}
+
+//  reads the data member QPointer<QVideoSink> QMediaPlayerPrivate::videoSink
+extern "C" Q_DECL_EXPORT
+QVideoSink *ritual_get_19QMediaPlayerPrivate9videoSink(
+    QMediaPlayerPrivate *self) {
+  return (self->videoSink).data();
+}
+
+//  writes the data member QPointer<QVideoSink>
+//      QMediaPlayerPrivate::videoSink
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate9videoSink(
+    QMediaPlayerPrivate *self,
+    QVideoSink *value) {
+  self->videoSink = QPointer<QVideoSink>(value);
+}
+
+//  reads the data member QPointer<QObject> QMediaPlayerPrivate::videoOutput
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_19QMediaPlayerPrivate11videoOutput(
+    QMediaPlayerPrivate *self) {
+  return (self->videoOutput).data();
+}
+
+//  writes the data member QPointer<QObject> QMediaPlayerPrivate::videoOutput
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate11videoOutput(
+    QMediaPlayerPrivate *self,
+    QObject *value) {
+  self->videoOutput = QPointer<QObject>(value);
+}

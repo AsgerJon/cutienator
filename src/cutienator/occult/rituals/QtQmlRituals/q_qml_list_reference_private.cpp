@@ -173,3 +173,24 @@ void ritual_set_24QQmlListReferencePrivate13m_elementType(
     const QMetaObject *value) {
   self->m_elementType = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QObject> QQmlListReferencePrivate::object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_24QQmlListReferencePrivate6object(
+    QQmlListReferencePrivate *self) {
+  return (self->object).data();
+}
+
+//  writes the data member QPointer<QObject> QQmlListReferencePrivate::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlListReferencePrivate6object(
+    QQmlListReferencePrivate *self,
+    QObject *value) {
+  self->object = QPointer<QObject>(value);
+}

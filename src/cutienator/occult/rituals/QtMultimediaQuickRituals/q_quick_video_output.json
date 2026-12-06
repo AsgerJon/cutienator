@@ -169,6 +169,25 @@
     "ritual_get_17QQuickVideoOutput19m_endOfStreamPolicy": ["int", "address"],
     "ritual_set_17QQuickVideoOutput19m_endOfStreamPolicy": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickVideoOutput8m_window": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput17m_destructorGuard": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickVideoOutput17m_destructorGuard": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickVideoOutput__ssp_QQuickVideoOutput_DestructorGuard": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickVideoOutput__ssp_QQuickVideoOutput_DestructorGuard": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickVideoOutput__ssp_QQuickVideoOutput_DestructorGuard": [
+      "nothing", "address"
     ]
   }
 }

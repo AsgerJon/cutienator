@@ -167,3 +167,48 @@ void ritual_set_10Qt3DRender22TextureDownloadRequest11m_texNodeId(
     const Qt3DCore::QNodeId *value) {
   self->m_texNodeId = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QTextureFromSourceGeneratorPtr
+//      Qt3DRender::TextureDownloadRequest::m_functor
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> *ritual_get_10Qt3DRender22TextureDownloadRequest9m_functor(
+    Qt3DRender::TextureDownloadRequest *self) {
+  return new QSharedPointer<Qt3DRender::QTextureFromSourceGenerator>(self->m_functor);
+}
+
+//  writes the data member QTextureFromSourceGeneratorPtr
+//      Qt3DRender::TextureDownloadRequest::m_functor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22TextureDownloadRequest9m_functor(
+    Qt3DRender::TextureDownloadRequest *self,
+    const QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> *value) {
+  self->m_functor = value ? *value : QSharedPointer<Qt3DRender::QTextureFromSourceGenerator>();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureFromSourceGenerator *ritual_get_Qt3DRender_TextureDownloadRequest__qsp_Qt3DRender_QTextureFromSourceGenerator(
+    QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> *ritual_share_Qt3DRender_TextureDownloadRequest__qsp_Qt3DRender_QTextureFromSourceGenerator(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return new QSharedPointer<Qt3DRender::QTextureFromSourceGenerator>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_TextureDownloadRequest__qsp_Qt3DRender_QTextureFromSourceGenerator(
+    QSharedPointer<Qt3DRender::QTextureFromSourceGenerator> *self) {
+  delete self;
+}

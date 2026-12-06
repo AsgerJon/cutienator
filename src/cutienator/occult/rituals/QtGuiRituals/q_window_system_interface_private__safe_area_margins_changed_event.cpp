@@ -36,3 +36,26 @@ QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent *ritual_ZN29QWindowSy
   return new QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent(
       *other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+
+//  reads the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_29QWindowSystemInterfacePrivate27SafeAreaMarginsChangedEvent6window(
+    QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent *self) {
+  return (self->window).data();
+}
+
+//  writes the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate27SafeAreaMarginsChangedEvent6window(
+    QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent *self,
+    QWindow *value) {
+  self->window = QPointer<QWindow>(value);
+}

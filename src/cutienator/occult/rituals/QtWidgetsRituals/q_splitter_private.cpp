@@ -1327,3 +1327,32 @@ void ritual_set_16QSplitterPrivate15opaqueResizeSet(
 
 #endif  // QT_CONFIG(splitter)
 #endif  // QT_CONFIG(splitter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(splitter)
+#if QT_CONFIG(splitter)
+
+#if QT_CONFIG(rubberband)
+//  reads the data member QPointer<QRubberBand> QSplitterPrivate::rubberBand
+extern "C" Q_DECL_EXPORT
+QRubberBand *ritual_get_16QSplitterPrivate10rubberBand(
+    QSplitterPrivate *self) {
+  return (self->rubberBand).data();
+}
+#endif  // QT_CONFIG(rubberband)
+
+#if QT_CONFIG(rubberband)
+//  writes the data member QPointer<QRubberBand> QSplitterPrivate::rubberBand
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate10rubberBand(
+    QSplitterPrivate *self,
+    QRubberBand *value) {
+  self->rubberBand = QPointer<QRubberBand>(value);
+}
+#endif  // QT_CONFIG(rubberband)
+
+#endif  // QT_CONFIG(splitter)
+#endif  // QT_CONFIG(splitter)

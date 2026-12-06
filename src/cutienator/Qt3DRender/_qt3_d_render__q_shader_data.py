@@ -18,7 +18,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
 else:
@@ -45,8 +45,9 @@ class QShaderData(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QShaderData that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'tr', 'event',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'propertyReader', 'event', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +58,6 @@ class QShaderData(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QShaderData::~QShaderData()': the destructor: Python
     never removes a C++ Qt3DRender::QShaderData.
-  - Qt's 'PropertyReaderInterfacePtr
-    Qt3DRender::QShaderData::propertyReader() const': gives a type Python has
-    no way to take yet.
   - Qt's 'const QShaderDataPrivate *Qt3DRender::QShaderData::d_func() const':
     takes in Python what 'QShaderDataPrivate
     *Qt3DRender::QShaderData::d_func()' takes.
@@ -83,9 +81,6 @@ class QShaderData(Qt3DCore.QComponent):
   - Qt tells when it has removed the C++ Qt3DRender::QShaderData. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QShaderData that has no cute function yet,
-    'propertyReader', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +177,32 @@ class QShaderData(Qt3DCore.QComponent):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def propertyReader(self) -> Optional[Qt3DRender.PropertyReaderInterface]:
+    """
+    Calls Qt's 'PropertyReaderInterfacePtr
+    Qt3DRender::QShaderData::propertyReader() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshaderdata.html#propertyReader
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.PropertyReaderInterface]
+      The cute object the QSharedPointer<Qt3DRender::PropertyReaderInterface>
+      Qt gave back points at, which holds a copy of it, so the object lives
+      as long as Python holds it; None when it points at none.
+    """
+    #  PropertyReaderInterfacePtr Qt3DRender::QShaderData::propertyReader()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QShaderData14propertyReaderEv',
+    )
+    return Qt3DRender.PropertyReaderInterface._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_QShaderData__qsp_Qt3DRender_PropertyReaderInterface')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,19 +341,6 @@ class QShaderData(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender11QShaderData6d_funcEv',
     )
     return Qt3DRender.QShaderDataPrivate._cuteAt(address)
-
-  @staticmethod
-  def propertyReader(*__, **_) -> Never:
-    """
-    Qt's 'PropertyReaderInterfacePtr
-    Qt3DRender::QShaderData::propertyReader() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QShaderData.propertyReader' has no cute function yet. "
-        "Qt's 'PropertyReaderInterfacePtr "
-        "Qt3DRender::QShaderData::propertyReader() const': gives a type "
-        "Python has no way to take yet.")
 
 
 #  Qt's 'QList<Qt3DRender::QShaderData *>': the list of

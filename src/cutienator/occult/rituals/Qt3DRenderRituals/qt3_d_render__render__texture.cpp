@@ -291,3 +291,47 @@ void ritual_set_10Qt3DRender6Render7Texture17m_textureImageIds(
     const QList<Qt3DCore::QNodeId> *value) {
   self->m_textureImageIds = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qtexturegenerator_p.h>
+
+//  reads the data member QTextureGeneratorPtr
+//      Qt3DRender::Render::Texture::m_dataFunctor
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureGenerator> *ritual_get_10Qt3DRender6Render7Texture13m_dataFunctor(
+    Qt3DRender::Render::Texture *self) {
+  return new QSharedPointer<Qt3DRender::QTextureGenerator>(self->m_dataFunctor);
+}
+
+//  writes the data member QTextureGeneratorPtr
+//      Qt3DRender::Render::Texture::m_dataFunctor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture13m_dataFunctor(
+    Qt3DRender::Render::Texture *self,
+    const QSharedPointer<Qt3DRender::QTextureGenerator> *value) {
+  self->m_dataFunctor = value ? *value : QSharedPointer<Qt3DRender::QTextureGenerator>();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureGenerator> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureGenerator *ritual_get_Qt3DRender_Render_Texture__qsp_Qt3DRender_QTextureGenerator(
+    QSharedPointer<Qt3DRender::QTextureGenerator> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureGenerator> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureGenerator> *ritual_share_Qt3DRender_Render_Texture__qsp_Qt3DRender_QTextureGenerator(
+    Qt3DRender::QTextureGenerator *self) {
+  return new QSharedPointer<Qt3DRender::QTextureGenerator>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureGenerator> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_Texture__qsp_Qt3DRender_QTextureGenerator(
+    QSharedPointer<Qt3DRender::QTextureGenerator> *self) {
+  delete self;
+}

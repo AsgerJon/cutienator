@@ -106,3 +106,51 @@ QNonContiguousByteDeviceFactory *ritual_ZN31QNonContiguousByteDeviceFactoryC1ERK
     const QNonContiguousByteDeviceFactory *other) {
   return new QNonContiguousByteDeviceFactory(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/6.12.0/QtCore/private/qringbuffer_p.h>
+
+//  a std::shared_ptr<QNonContiguousByteDevice> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QNonContiguousByteDevice *ritual_get_QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice(
+    std::shared_ptr<QNonContiguousByteDevice> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QNonContiguousByteDevice> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QNonContiguousByteDevice> *ritual_share_QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice(
+    QNonContiguousByteDevice *self) {
+  return new std::shared_ptr<QNonContiguousByteDevice>(self);
+}
+
+//  a std::shared_ptr<QNonContiguousByteDevice> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice(
+    std::shared_ptr<QNonContiguousByteDevice> *self) {
+  delete self;
+}
+
+//  a std::shared_ptr<QRingBuffer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QRingBuffer *ritual_get_QNonContiguousByteDeviceFactory__ssp_QRingBuffer(
+    std::shared_ptr<QRingBuffer> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QRingBuffer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QRingBuffer> *ritual_share_QNonContiguousByteDeviceFactory__ssp_QRingBuffer(
+    QRingBuffer *self) {
+  return new std::shared_ptr<QRingBuffer>(self);
+}
+
+//  a std::shared_ptr<QRingBuffer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QNonContiguousByteDeviceFactory__ssp_QRingBuffer(
+    std::shared_ptr<QRingBuffer> *self) {
+  delete self;
+}

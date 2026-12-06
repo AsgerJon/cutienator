@@ -1466,3 +1466,47 @@ void ritual_set_22QGuiApplicationPrivate21ownGlobalShareContext(
   self->ownGlobalShareContext = value;
 }
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/private/qcolortrclut_p.h>
+
+//  reads the data member std::shared_ptr<QColorTrcLut>
+//      QGuiApplicationPrivate::m_a32ColorProfile
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QColorTrcLut> *ritual_get_22QGuiApplicationPrivate17m_a32ColorProfile(
+    QGuiApplicationPrivate *self) {
+  return new std::shared_ptr<QColorTrcLut>(self->m_a32ColorProfile);
+}
+
+//  writes the data member std::shared_ptr<QColorTrcLut>
+//      QGuiApplicationPrivate::m_a32ColorProfile
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate17m_a32ColorProfile(
+    QGuiApplicationPrivate *self,
+    const std::shared_ptr<QColorTrcLut> *value) {
+  self->m_a32ColorProfile = value ? *value : std::shared_ptr<QColorTrcLut>();
+}
+
+//  a std::shared_ptr<QColorTrcLut> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QColorTrcLut *ritual_get_QGuiApplicationPrivate__ssp_QColorTrcLut(
+    std::shared_ptr<QColorTrcLut> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QColorTrcLut> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QColorTrcLut> *ritual_share_QGuiApplicationPrivate__ssp_QColorTrcLut(
+    QColorTrcLut *self) {
+  return new std::shared_ptr<QColorTrcLut>(self);
+}
+
+//  a std::shared_ptr<QColorTrcLut> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QGuiApplicationPrivate__ssp_QColorTrcLut(
+    std::shared_ptr<QColorTrcLut> *self) {
+  delete self;
+}

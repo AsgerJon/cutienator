@@ -1306,3 +1306,47 @@ void ritual_set_24QHttpNetworkReplyPrivate11redirectUrl(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  reads the data member QPointer<QHttpNetworkConnection>
+//      QHttpNetworkReplyPrivate::connection
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnection *ritual_get_24QHttpNetworkReplyPrivate10connection(
+    QHttpNetworkReplyPrivate *self) {
+  return (self->connection).data();
+}
+
+//  writes the data member QPointer<QHttpNetworkConnection>
+//      QHttpNetworkReplyPrivate::connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QHttpNetworkReplyPrivate10connection(
+    QHttpNetworkReplyPrivate *self,
+    QHttpNetworkConnection *value) {
+  self->connection = QPointer<QHttpNetworkConnection>(value);
+}
+
+//  reads the data member QPointer<QHttpNetworkConnectionChannel>
+//      QHttpNetworkReplyPrivate::connectionChannel
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionChannel *ritual_get_24QHttpNetworkReplyPrivate17connectionChannel(
+    QHttpNetworkReplyPrivate *self) {
+  return (self->connectionChannel).data();
+}
+
+//  writes the data member QPointer<QHttpNetworkConnectionChannel>
+//      QHttpNetworkReplyPrivate::connectionChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QHttpNetworkReplyPrivate17connectionChannel(
+    QHttpNetworkReplyPrivate *self,
+    QHttpNetworkConnectionChannel *value) {
+  self->connectionChannel = QPointer<QHttpNetworkConnectionChannel>(value);
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

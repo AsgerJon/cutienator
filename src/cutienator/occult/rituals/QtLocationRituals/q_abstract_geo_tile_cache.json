@@ -102,6 +102,15 @@
     ],
     "ritual_drop_QAbstractGeoTileCache__QSharedPointer_QGeoTileTexture": [
       "nothing", "address"
+    ],
+    "ritual_get_QAbstractGeoTileCache__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QAbstractGeoTileCache__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QAbstractGeoTileCache__qsp_QGeoTileTexture": [
+      "nothing", "address"
     ]
   }
 }

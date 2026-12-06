@@ -366,3 +366,43 @@ void ritual_set_21QQuick3DRuntimeLoader19m_instancingChanged(
     bool value) {
   self->m_instancingChanged = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dnode_p.h>
+
+//  reads the data member QPointer<QQuick3DNode>
+//      QQuick3DRuntimeLoader::m_root
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_21QQuick3DRuntimeLoader6m_root(
+    QQuick3DRuntimeLoader *self) {
+  return (self->m_root).data();
+}
+
+//  writes the data member QPointer<QQuick3DNode>
+//      QQuick3DRuntimeLoader::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader6m_root(
+    QQuick3DRuntimeLoader *self,
+    QQuick3DNode *value) {
+  self->m_root = QPointer<QQuick3DNode>(value);
+}
+
+//  reads the data member QPointer<QQuick3DNode>
+//      QQuick3DRuntimeLoader::m_imported
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_21QQuick3DRuntimeLoader10m_imported(
+    QQuick3DRuntimeLoader *self) {
+  return (self->m_imported).data();
+}
+
+//  writes the data member QPointer<QQuick3DNode>
+//      QQuick3DRuntimeLoader::m_imported
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader10m_imported(
+    QQuick3DRuntimeLoader *self,
+    QQuick3DNode *value) {
+  self->m_imported = QPointer<QQuick3DNode>(value);
+}

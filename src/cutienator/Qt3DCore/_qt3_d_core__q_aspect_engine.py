@@ -18,7 +18,7 @@ from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
 
@@ -39,10 +39,11 @@ class QAspectEngine(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QAspectEngine that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'setRunMode',
-  'runMode', 'registerAspect', 'unregisterAspect', 'aspects', 'aspect',
-  'executeCommand', 'processFrame', 'lookupNode', 'lookupNodes', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 15 names in all: 'metaObject', 'tr',
+  'setRootEntity', 'rootEntity', 'setRunMode', 'runMode', 'registerAspect',
+  'unregisterAspect', 'aspects', 'aspect', 'executeCommand', 'processFrame',
+  'lookupNode', 'lookupNodes', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +54,6 @@ class QAspectEngine(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QAspectEngine::~QAspectEngine()': the destructor: Python
     never removes a C++ Qt3DCore::QAspectEngine.
-  - Qt's 'void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr root)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func()
     const': takes in Python what 'QAspectEnginePrivate
     *Qt3DCore::QAspectEngine::d_func()' takes.
@@ -80,9 +77,6 @@ class QAspectEngine(QObject):
   - Qt tells when it has removed the C++ Qt3DCore::QAspectEngine. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QAspectEngine that has no cute function yet,
-    'rootEntity', 'setRootEntity', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DCore::QAspectEngine, each a class in here
@@ -191,6 +185,30 @@ class QAspectEngine(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def rootEntity(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Calls Qt's 'QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectengine.html#rootEntity
+
+    Returns
+    -------
+
+    Optional[Qt3DCore.QEntity]
+      The cute object the QSharedPointer<Qt3DCore::QEntity> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore13QAspectEngine10rootEntityEv',
+    )
+    return Qt3DCore.QEntity._cuteShared(
+        address,
+        'Qt3DCore',
+        'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity')
 
   def runMode(self) -> RunMode:
     """
@@ -327,6 +345,32 @@ class QAspectEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['Qt3DCore.QEntity'])
+  @overload(NoneType)
+  def setRootEntity(self, root: Optional[Qt3DCore.QEntity]) -> None:
+    """
+    Calls Qt's 'void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr
+    root)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectengine.html#setRootEntity
+
+    Parameters
+    ----------
+
+    root : Optional[Qt3DCore.QEntity]
+      Passed on as a QSharedPointer<Qt3DCore::QEntity> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr root)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore13QAspectEngine13setRootEntityE14QSharedPointerI'
+        'NS_7QEntityEE',
+        self._sharedOf(root, 'Qt3DCore',
+        'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity'),
+    )
 
   @overload(RunMode)
   def setRunMode(self, mode: RunMode) -> None:
@@ -559,25 +603,3 @@ class QAspectEngine(QObject):
         'ritual_ZN8Qt3DCore13QAspectEngine6d_funcEv',
     )
     return Qt3DCore.QAspectEnginePrivate._cuteAt(address)
-
-  @staticmethod
-  def rootEntity(*__, **_) -> Never:
-    """
-    Qt's 'QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAspectEngine.rootEntity' has no cute function yet. Qt's "
-        "'QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setRootEntity(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr root)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAspectEngine.setRootEntity' has no cute function yet. "
-        "Qt's 'void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr "
-        "root)': takes a type Python has no way to hand over yet.")

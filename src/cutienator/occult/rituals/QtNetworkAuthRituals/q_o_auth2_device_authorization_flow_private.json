@@ -97,6 +97,18 @@
     ],
     "ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate5resetEv": [
       "nothing", "address"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate25currentAuthorizationReply": [
+      "address", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate25currentAuthorizationReply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate17currentTokenReply": [
+      "address", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17currentTokenReply": [
+      "nothing", "address", "address"
     ]
   }
 }

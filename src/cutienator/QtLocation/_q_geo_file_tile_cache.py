@@ -24,10 +24,11 @@ from ..QtCore import QObject
 from . import QAbstractGeoTileCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QGeoCachedTileDisk, QGeoTileSpec
+  from ..QtGui import QImage
+  from . import QGeoCachedTileDisk, QGeoTileSpec, QGeoTileTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,6 +36,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QGeoCachedTileDisk = WAIT['QGeoCachedTileDisk']
   QGeoTileSpec = WAIT['QGeoTileSpec']
+  QImage = WAIT['QImage']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,22 +55,23 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
   -----------
 
   Every function of Qt's QGeoFileTileCache that has a ritual and that Python
-  can call so far, 35 names in all: 'metaObject', 'tr', 'setMaxDiskUsage',
+  can call so far, 39 names in all: 'metaObject', 'tr', 'setMaxDiskUsage',
   'maxDiskUsage', 'diskUsage', 'setMaxMemoryUsage', 'maxMemoryUsage',
   'memoryUsage', 'setMinTextureUsage', 'setExtraTextureUsage',
   'maxTextureUsage', 'minTextureUsage', 'textureUsage', 'clearAll',
   'clearMapId', 'setCostStrategyDisk', 'costStrategyDisk',
   'setCostStrategyMemory', 'costStrategyMemory', 'setCostStrategyTexture',
-  'costStrategyTexture', 'evictFromDiskCache', 'evictFromMemoryCache',
+  'costStrategyTexture', 'get', 'evictFromDiskCache', 'evictFromMemoryCache',
   'insert', 'tileSpecToFilenameDefault', 'filenameToTileSpecDefault', 'init',
   'printStats', 'loadTiles', 'directory', 'addToDiskCache',
-  'addToMemoryCache', 'isTileBogus', 'tileSpecToFilename',
-  'filenameToTileSpec'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QGeoFileTileCache that Python can read are
-  attributes, 9 in all: 'directory_', 'minTextureUsage_',
-  'extraTextureUsage_', 'costStrategyDisk_', 'costStrategyMemory_',
-  'costStrategyTexture_', 'isDiskCostSet_', 'isMemoryCostSet_',
-  'isTextureCostSet_'; see the section 'NAMESPACE'.
+  'addToMemoryCache', 'addToTextureCache', 'getFromMemory', 'getFromDisk',
+  'isTileBogus', 'tileSpecToFilename', 'filenameToTileSpec'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoFileTileCache that Python can read are attributes, 9 in all:
+  'directory_', 'minTextureUsage_', 'extraTextureUsage_',
+  'costStrategyDisk_', 'costStrategyMemory_', 'costStrategyTexture_',
+  'isDiskCostSet_', 'isMemoryCostSet_', 'isTextureCostSet_'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,20 +82,6 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoFileTileCache::~QGeoFileTileCache()': the destructor: Python
     never removes a C++ QGeoFileTileCache.
-  - Qt's 'QSharedPointer<QGeoTileTexture> QGeoFileTileCache::get(const
-    QGeoTileSpec &spec)': gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QGeoCachedTileDisk>
-    QGeoFileTileCache::addToDiskCache(const QGeoTileSpec &spec, const QString
-    &filename)': gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoFileTileCache::addToTextureCache(const QGeoTileSpec &spec, const
-    QImage &image)': gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoFileTileCache::getFromMemory(const QGeoTileSpec &spec)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoFileTileCache::getFromDisk(const QGeoTileSpec &spec)': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -113,9 +102,6 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
   - Qt tells when it has removed the C++ QGeoFileTileCache. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGeoFileTileCache that has no cute function yet,
-    'addToTextureCache', 'getFromDisk', 'getFromMemory', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1148,6 +1134,41 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     #  void QGeoFileTileCache::clearMapId(int mapId)
     self.uglySide.call('ritual_ZN17QGeoFileTileCache10clearMapIdEi', mapId)
 
+  @overload(QGeoTileSpec)
+  def get(self, spec: QGeoTileSpec) -> Optional[QGeoTileTexture]:
+    """
+    Calls Qt's 'QSharedPointer<QGeoTileTexture> QGeoFileTileCache::get(const
+    QGeoTileSpec &spec)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeofiletilecache.html#get
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGeoTileTexture]
+      The cute object the QSharedPointer<QGeoTileTexture> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  QSharedPointer<QGeoTileTexture> QGeoFileTileCache::get(const
+    #      QGeoTileSpec &spec)
+    address = self.uglySide.call(
+        'ritual_ZN17QGeoFileTileCache3getERK12QGeoTileSpec',
+        self._valueOf(spec),
+    )
+    from . import QGeoTileTexture
+    return QGeoTileTexture._cuteShared(
+        address,
+        'QtLocation',
+        'QGeoFileTileCache__qsp_QGeoTileTexture')
+
   @overload(QGeoTileSpec, QByteArray, str)
   @overload(QGeoTileSpec, QByteArray, str, QAbstractGeoTileCache.CacheAreas)
   def insert(
@@ -1231,6 +1252,52 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     #  void QGeoFileTileCache::loadTiles()
     self.uglySide.call('ritual_ZN17QGeoFileTileCache9loadTilesEv')
 
+  @overload(QGeoTileSpec, str)
+  def addToDiskCache(
+      self,
+      spec: QGeoTileSpec,
+      filename: str,
+  ) -> Optional[QGeoCachedTileDisk]:
+    """
+    Calls Qt's 'QSharedPointer<QGeoCachedTileDisk>
+    QGeoFileTileCache::addToDiskCache(const QGeoTileSpec &spec, const QString
+    &filename)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeofiletilecache.html#addToDiskCache
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    filename : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QGeoCachedTileDisk]
+      The cute object the QSharedPointer<QGeoCachedTileDisk> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QGeoCachedTileDisk>
+    #      QGeoFileTileCache::addToDiskCache(const QGeoTileSpec &spec, const
+    #      QString &filename)
+    address = self.uglySide.call(
+        'ritual_ZN17QGeoFileTileCache14addToDiskCacheERK12QGeoTileSpecRK7QS'
+        'tring',
+        self._valueOf(spec), filename,
+    )
+    from . import QGeoCachedTileDisk
+    return QGeoCachedTileDisk._cuteShared(
+        address,
+        'QtLocation',
+        'QGeoFileTileCache__qsp_QGeoCachedTileDisk')
+
   @overload(QGeoTileSpec, str, QByteArray)
   def addToDiskCache(
       self,
@@ -1303,41 +1370,120 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
         self._valueOf(spec), self._valueOf(bytes), format,
     )
 
-  @staticmethod
-  def addToTextureCache(*__, **_) -> Never:
+  @overload(QGeoTileSpec, QImage)
+  def addToTextureCache(
+      self,
+      spec: QGeoTileSpec,
+      image: QImage,
+  ) -> Optional[QGeoTileTexture]:
     """
-    Qt's 'QSharedPointer<QGeoTileTexture>
+    Calls Qt's 'QSharedPointer<QGeoTileTexture>
     QGeoFileTileCache::addToTextureCache(const QGeoTileSpec &spec, const
-    QImage &image)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGeoFileTileCache.addToTextureCache' has no cute function yet. "
-        "Qt's 'QSharedPointer<QGeoTileTexture> "
-        "QGeoFileTileCache::addToTextureCache(const QGeoTileSpec &spec, "
-        "const QImage &image)': gives a type Python has no way to take yet.")
+    QImage &image)'.
 
-  @staticmethod
-  def getFromDisk(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoFileTileCache::getFromDisk(const QGeoTileSpec &spec)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGeoFileTileCache.getFromDisk' has no cute function yet. Qt's "
-        "'QSharedPointer<QGeoTileTexture> "
-        "QGeoFileTileCache::getFromDisk(const QGeoTileSpec &spec)': gives a "
-        "type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeofiletilecache.html#addToTextureCache
 
-  @staticmethod
-  def getFromMemory(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    image : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QGeoTileTexture]
+      The cute object the QSharedPointer<QGeoTileTexture> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
     """
-    Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoFileTileCache::getFromMemory(const QGeoTileSpec &spec)': gives a type
-    Python has no way to take yet.
+    #  QSharedPointer<QGeoTileTexture>
+    #      QGeoFileTileCache::addToTextureCache(const QGeoTileSpec &spec,
+    #      const QImage &image)
+    address = self.uglySide.call(
+        'ritual_ZN17QGeoFileTileCache17addToTextureCacheERK12QGeoTileSpecRK'
+        '6QImage',
+        self._valueOf(spec), self._valueOf(image),
+    )
+    from . import QGeoTileTexture
+    return QGeoTileTexture._cuteShared(
+        address,
+        'QtLocation',
+        'QGeoFileTileCache__qsp_QGeoTileTexture')
+
+  @overload(QGeoTileSpec)
+  def getFromMemory(self, spec: QGeoTileSpec) -> Optional[QGeoTileTexture]:
     """
-    raise NotImplementedError(
-        "'QGeoFileTileCache.getFromMemory' has no cute function yet. Qt's "
-        "'QSharedPointer<QGeoTileTexture> "
-        "QGeoFileTileCache::getFromMemory(const QGeoTileSpec &spec)': gives "
-        "a type Python has no way to take yet.")
+    Calls Qt's 'QSharedPointer<QGeoTileTexture>
+    QGeoFileTileCache::getFromMemory(const QGeoTileSpec &spec)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeofiletilecache.html#getFromMemory
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGeoTileTexture]
+      The cute object the QSharedPointer<QGeoTileTexture> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  QSharedPointer<QGeoTileTexture> QGeoFileTileCache::getFromMemory(const
+    #      QGeoTileSpec &spec)
+    address = self.uglySide.call(
+        'ritual_ZN17QGeoFileTileCache13getFromMemoryERK12QGeoTileSpec',
+        self._valueOf(spec),
+    )
+    from . import QGeoTileTexture
+    return QGeoTileTexture._cuteShared(
+        address,
+        'QtLocation',
+        'QGeoFileTileCache__qsp_QGeoTileTexture')
+
+  @overload(QGeoTileSpec)
+  def getFromDisk(self, spec: QGeoTileSpec) -> Optional[QGeoTileTexture]:
+    """
+    Calls Qt's 'QSharedPointer<QGeoTileTexture>
+    QGeoFileTileCache::getFromDisk(const QGeoTileSpec &spec)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeofiletilecache.html#getFromDisk
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGeoTileTexture]
+      The cute object the QSharedPointer<QGeoTileTexture> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  QSharedPointer<QGeoTileTexture> QGeoFileTileCache::getFromDisk(const
+    #      QGeoTileSpec &spec)
+    address = self.uglySide.call(
+        'ritual_ZN17QGeoFileTileCache11getFromDiskERK12QGeoTileSpec',
+        self._valueOf(spec),
+    )
+    from . import QGeoTileTexture
+    return QGeoTileTexture._cuteShared(
+        address,
+        'QtLocation',
+        'QGeoFileTileCache__qsp_QGeoTileTexture')

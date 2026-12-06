@@ -134,7 +134,8 @@ class RitualFileExpert(RitualExpert):
     calls.
     """
     from . import (ConditionExpert, CopyExpert, CuteClassExpert,
-                   HeldValueExpert, ListExpert, MapExpert)
+                   HeldValueExpert, ListExpert, MapExpert,
+                   SmartPointerExpert)
     generator = self.getGenerator()
     #  The plan first: settling it finds what has to be pulled in first.
     generator.getWritten()
@@ -225,7 +226,9 @@ class RitualFileExpert(RitualExpert):
       includeLines.append('#include <cstring>')
     #  What the held values of the rituals name, defined in full.
     heldExpert = generator.getExpert(HeldValueExpert)
-    for line in heldExpert.getIncludeLines():
+    smartExpert = generator.getExpert(SmartPointerExpert)
+    for line in (*heldExpert.getIncludeLines(),
+                 *smartExpert.getIncludeLines()):
       if line not in includeLines:
         includeLines.append(line)
     #  A header file Qt keeps apart, as 'qabstractspinbox_p.h', stays

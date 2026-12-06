@@ -112,3 +112,48 @@ bool ritual_take_Qt3DRender_QShaderDataPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QShaderDataPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/qshaderdata.h>
+
+//  reads the data member PropertyReaderInterfacePtr
+//      Qt3DRender::QShaderDataPrivate::m_propertyReader
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::PropertyReaderInterface> *ritual_get_10Qt3DRender18QShaderDataPrivate16m_propertyReader(
+    Qt3DRender::QShaderDataPrivate *self) {
+  return new QSharedPointer<Qt3DRender::PropertyReaderInterface>(self->m_propertyReader);
+}
+
+//  writes the data member PropertyReaderInterfacePtr
+//      Qt3DRender::QShaderDataPrivate::m_propertyReader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QShaderDataPrivate16m_propertyReader(
+    Qt3DRender::QShaderDataPrivate *self,
+    const QSharedPointer<Qt3DRender::PropertyReaderInterface> *value) {
+  self->m_propertyReader = value ? *value : QSharedPointer<Qt3DRender::PropertyReaderInterface>();
+}
+
+//  a QSharedPointer<Qt3DRender::PropertyReaderInterface> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::PropertyReaderInterface *ritual_get_Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderInterface(
+    QSharedPointer<Qt3DRender::PropertyReaderInterface> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::PropertyReaderInterface> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::PropertyReaderInterface> *ritual_share_Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderInterface(
+    Qt3DRender::PropertyReaderInterface *self) {
+  return new QSharedPointer<Qt3DRender::PropertyReaderInterface>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::PropertyReaderInterface> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderInterface(
+    QSharedPointer<Qt3DRender::PropertyReaderInterface> *self) {
+  delete self;
+}

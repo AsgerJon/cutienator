@@ -1356,3 +1356,66 @@ void ritual_set_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QPointer<QWidget>
+//      QGraphicsProxyWidgetPrivate::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_27QGraphicsProxyWidgetPrivate6widget(
+    QGraphicsProxyWidgetPrivate *self) {
+  return (self->widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QGraphicsProxyWidgetPrivate::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate6widget(
+    QGraphicsProxyWidgetPrivate *self,
+    QWidget *value) {
+  self->widget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      QGraphicsProxyWidgetPrivate::lastWidgetUnderMouse
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_27QGraphicsProxyWidgetPrivate20lastWidgetUnderMouse(
+    QGraphicsProxyWidgetPrivate *self) {
+  return (self->lastWidgetUnderMouse).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QGraphicsProxyWidgetPrivate::lastWidgetUnderMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate20lastWidgetUnderMouse(
+    QGraphicsProxyWidgetPrivate *self,
+    QWidget *value) {
+  self->lastWidgetUnderMouse = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      QGraphicsProxyWidgetPrivate::embeddedMouseGrabber
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_27QGraphicsProxyWidgetPrivate20embeddedMouseGrabber(
+    QGraphicsProxyWidgetPrivate *self) {
+  return (self->embeddedMouseGrabber).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QGraphicsProxyWidgetPrivate::embeddedMouseGrabber
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate20embeddedMouseGrabber(
+    QGraphicsProxyWidgetPrivate *self,
+    QWidget *value) {
+  self->embeddedMouseGrabber = QPointer<QWidget>(value);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -53,7 +54,9 @@ class QRemoteObjectReplica(QObject):
   'setNode', 'initialized', 'notified', 'stateChanged', 'initialize', 'send',
   'sendWithReply', 'setChild', 'propAsVariant', 'persistProperties',
   'retrieveProperties', 'initializeNode'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QRemoteObjectReplica that
+  Python can read are attributes, 1 in all: 'd_impl'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +69,10 @@ class QRemoteObjectReplica(QObject):
     Python never removes a C++ QRemoteObjectReplica.
   - Qt's 'void QRemoteObjectReplica::setProperties(QVariantList &&a0)': takes
     a type Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    QSharedPointer<QReplicaImplementationInterface>
+    QRemoteObjectReplica::d_impl': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -202,12 +209,33 @@ class QRemoteObjectReplica(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectReplica, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_impl.GET
+  def _getD_impl(self) -> Optional[QReplicaImplementationInterface]:
+    """
+    Reads Qt's data member 'QSharedPointer<QReplicaImplementationInterface>
+    QRemoteObjectReplica::d_impl'.
+    """
+    #  reads the data member QSharedPointer<QReplicaImplementationInterface>
+    #      QRemoteObjectReplica::d_impl
+    address = self.uglySide.call('ritual_get_20QRemoteObjectReplica6d_impl')
+    from . import QReplicaImplementationInterface
+    return QReplicaImplementationInterface._cuteShared(
+        address,
+        'QtRemoteObjects',
+        'QRemoteObjectReplica__qsp_QReplicaImplementationInterface')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

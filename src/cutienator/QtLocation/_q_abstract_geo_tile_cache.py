@@ -25,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QGeoTileSpec
+  from . import QGeoTileSpec, QGeoTileTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,13 +50,13 @@ class QAbstractGeoTileCache(QObject):
   -----------
 
   Every function of Qt's QAbstractGeoTileCache that has a ritual and that
-  Python can call so far, 26 names in all: 'metaObject', 'tr',
+  Python can call so far, 27 names in all: 'metaObject', 'tr',
   'setMaxDiskUsage', 'maxDiskUsage', 'diskUsage', 'setMaxMemoryUsage',
   'maxMemoryUsage', 'memoryUsage', 'setMinTextureUsage',
   'setExtraTextureUsage', 'maxTextureUsage', 'minTextureUsage',
   'textureUsage', 'clearAll', 'setCostStrategyDisk', 'costStrategyDisk',
   'setCostStrategyMemory', 'costStrategyMemory', 'setCostStrategyTexture',
-  'costStrategyTexture', 'insert', 'handleError', 'init',
+  'costStrategyTexture', 'get', 'insert', 'handleError', 'init',
   'baseCacheDirectory', 'baseLocationCacheDirectory', 'printStats'. None can
   be made from Python: one comes out of a function of another class that
   gives one back.
@@ -70,8 +70,6 @@ class QAbstractGeoTileCache(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractGeoTileCache::~QAbstractGeoTileCache()': the destructor:
     Python never removes a C++ QAbstractGeoTileCache.
-  - Qt's 'QSharedPointer<QGeoTileTexture> QAbstractGeoTileCache::get(const
-    QGeoTileSpec &spec)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -95,8 +93,8 @@ class QAbstractGeoTileCache(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractGeoTileCache that has no cute function yet,
-    '__init__', 'get', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractGeoTileCache, each a class in here
@@ -762,6 +760,41 @@ class QAbstractGeoTileCache(QObject):
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#clearAll
     """
 
+  @overload(QGeoTileSpec)
+  def get(self, spec: QGeoTileSpec) -> Optional[QGeoTileTexture]:
+    """
+    Calls Qt's 'QSharedPointer<QGeoTileTexture>
+    QAbstractGeoTileCache::get(const QGeoTileSpec &spec)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractgeotilecache.html#get
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGeoTileTexture]
+      The cute object the QSharedPointer<QGeoTileTexture> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  QSharedPointer<QGeoTileTexture> QAbstractGeoTileCache::get(const
+    #      QGeoTileSpec &spec)
+    address = self.uglySide.call(
+        'ritual_ZN21QAbstractGeoTileCache3getERK12QGeoTileSpec',
+        self._valueOf(spec),
+    )
+    from . import QGeoTileTexture
+    return QGeoTileTexture._cuteShared(
+        address,
+        'QtLocation',
+        'QAbstractGeoTileCache__qsp_QGeoTileTexture')
+
   @overload(QGeoTileSpec, QByteArray, str, CacheAreas)
   @abstract
   def insert(
@@ -851,14 +884,3 @@ class QAbstractGeoTileCache(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractgeotilecache.html#printStats
     """
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QGeoTileTexture> QAbstractGeoTileCache::get(const
-    QGeoTileSpec &spec)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractGeoTileCache.get' has no cute function yet. Qt's "
-        "'QSharedPointer<QGeoTileTexture> QAbstractGeoTileCache::get(const "
-        "QGeoTileSpec &spec)': gives a type Python has no way to take yet.")

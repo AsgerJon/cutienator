@@ -37,6 +37,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9modifiers": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent6window": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent6window": [
+      "nothing", "address", "address"
     ]
   }
 }

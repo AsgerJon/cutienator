@@ -107,3 +107,111 @@ void ritual_set_34QQuickKeyNavigationAttachedPrivate10backtabSet(
     bool value) {
   self->backtabSet = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::left
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_34QQuickKeyNavigationAttachedPrivate4left(
+    QQuickKeyNavigationAttachedPrivate *self) {
+  return (self->left).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickKeyNavigationAttachedPrivate4left(
+    QQuickKeyNavigationAttachedPrivate *self,
+    QQuickItem *value) {
+  self->left = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::right
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_34QQuickKeyNavigationAttachedPrivate5right(
+    QQuickKeyNavigationAttachedPrivate *self) {
+  return (self->right).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickKeyNavigationAttachedPrivate5right(
+    QQuickKeyNavigationAttachedPrivate *self,
+    QQuickItem *value) {
+  self->right = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::up
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_34QQuickKeyNavigationAttachedPrivate2up(
+    QQuickKeyNavigationAttachedPrivate *self) {
+  return (self->up).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::up
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickKeyNavigationAttachedPrivate2up(
+    QQuickKeyNavigationAttachedPrivate *self,
+    QQuickItem *value) {
+  self->up = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::down
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_34QQuickKeyNavigationAttachedPrivate4down(
+    QQuickKeyNavigationAttachedPrivate *self) {
+  return (self->down).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::down
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickKeyNavigationAttachedPrivate4down(
+    QQuickKeyNavigationAttachedPrivate *self,
+    QQuickItem *value) {
+  self->down = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::tab
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_34QQuickKeyNavigationAttachedPrivate3tab(
+    QQuickKeyNavigationAttachedPrivate *self) {
+  return (self->tab).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::tab
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickKeyNavigationAttachedPrivate3tab(
+    QQuickKeyNavigationAttachedPrivate *self,
+    QQuickItem *value) {
+  self->tab = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::backtab
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_34QQuickKeyNavigationAttachedPrivate7backtab(
+    QQuickKeyNavigationAttachedPrivate *self) {
+  return (self->backtab).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickKeyNavigationAttachedPrivate::backtab
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickKeyNavigationAttachedPrivate7backtab(
+    QQuickKeyNavigationAttachedPrivate *self,
+    QQuickItem *value) {
+  self->backtab = QPointer<QQuickItem>(value);
+}

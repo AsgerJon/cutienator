@@ -61,8 +61,8 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
   'rejectLabelChanged', 'useNativeDialog', 'onCreate', 'onShow', 'accept'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's
-  QQuickLabsPlatformFolderDialog that Python can read are attributes, 1 in
-  all: 'm_folder'; see the section 'NAMESPACE'.
+  QQuickLabsPlatformFolderDialog that Python can read are attributes, 2 in
+  all: 'm_folder', 'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +74,9 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
   - Qt's 'void
     QQuickLabsPlatformFolderDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QQuickLabsPlatformFolderDialog::m_options': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -158,6 +161,7 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_folder = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
@@ -179,6 +183,22 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
     )
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QQuickLabsPlatformFolderDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QQuickLabsPlatformFolderDialog::m_options
+    address = self.uglySide.call(
+        'ritual_get_30QQuickLabsPlatformFolderDialog9m_options',
+    )
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtLabsPlatform',
+        'QQuickLabsPlatformFolderDialog__qsp_QFileDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

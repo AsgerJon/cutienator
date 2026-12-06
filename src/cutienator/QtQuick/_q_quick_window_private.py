@@ -85,7 +85,7 @@ class QQuickWindowPrivate(QWindowPrivate):
   'emitBeforeRenderPassRecording', 'emitAfterRenderPassRecording',
   'runAndClearJobs', 'openglContext'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQuickWindowPrivate that Python
-  can read are attributes, 42 in all: 'contentItem', 'parentlessItems',
+  can read are attributes, 43 in all: 'contentItem', 'parentlessItems',
   'deliveryAgent', 'cursorItem', 'cursorHandler', 'updatePaintNodeData',
   'dirtyItemList', 'cleanupNodeList', 'itemsToPolish',
   'lastReportedItemDevicePixelRatio', 'physicalDpiChangedConnection',
@@ -99,7 +99,8 @@ class QQuickWindowPrivate(QWindowPrivate):
   'depthStencilForSwapchain', 'rpDescForSwapchain', 'hasActiveSwapchain',
   'hasRenderableSwapchain', 'swapchainJustBecameRenderable',
   'updatesEnabled', 'pendingFontUpdate', 'windowEventDispatch',
-  'rmbContextMenuEventEnabled'; see the section 'NAMESPACE'.
+  'rmbContextMenuEventEnabled', 'windowPaletteRef'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,6 +121,9 @@ class QQuickWindowPrivate(QWindowPrivate):
   - Qt's 'writes the data member QQuickWindowIncubationController *
     QQuickWindowPrivate::incubationController': a data member of a type
     Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickPalette>
+    QQuickWindowPrivate::windowPaletteRef': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -810,6 +814,7 @@ class QQuickWindowPrivate(QWindowPrivate):
   pendingFontUpdate = Field()
   windowEventDispatch = Field()
   rmbContextMenuEventEnabled = Field()
+  windowPaletteRef = Field()
 
   #  Virtual Variables
 
@@ -1370,6 +1375,20 @@ class QQuickWindowPrivate(QWindowPrivate):
     return self.uglySide.call(
         'ritual_get_19QQuickWindowPrivate26rmbContextMenuEventEnabled',
     )
+
+  @windowPaletteRef.GET
+  def _getWindowPaletteRef(self) -> Optional[QQuickPalette]:
+    """
+    Reads Qt's data member 'QPointer<QQuickPalette>
+    QQuickWindowPrivate::windowPaletteRef'.
+    """
+    #  reads the data member QPointer<QQuickPalette>
+    #      QQuickWindowPrivate::windowPaletteRef
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate16windowPaletteRef',
+    )
+    from . import QQuickPalette
+    return QQuickPalette._cuteAt(address)
 
   def deliveryAgentPrivate(self) -> Optional[QQuickDeliveryAgentPrivate]:
     """

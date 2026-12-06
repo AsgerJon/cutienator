@@ -47,9 +47,9 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
   Every function of Qt's Qt3DInput::QMouseHandlerPrivate that has a ritual
   and that Python can call so far, 2 names in all: 'init', 'q_func'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DInput::QMouseHandlerPrivate that Python can read are attributes, 3 in
-  all: 'm_mouseDevice', 'm_containsMouse', 'm_pressAndHoldTimer'; see the
-  section 'NAMESPACE'.
+  Qt3DInput::QMouseHandlerPrivate that Python can read are attributes, 4 in
+  all: 'm_mouseDevice', 'm_containsMouse', 'm_pressAndHoldTimer',
+  'm_lastPressedEvent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +62,9 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
   - Qt's 'const QMouseHandler *Qt3DInput::QMouseHandlerPrivate::q_func()
     const': takes in Python what 'QMouseHandler
     *Qt3DInput::QMouseHandlerPrivate::q_func()' takes.
+  - Qt's 'writes the data member QMouseEventPtr
+    Qt3DInput::QMouseHandlerPrivate::m_lastPressedEvent': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,6 +112,7 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
   m_mouseDevice = Field()
   m_containsMouse = Field()
   m_pressAndHoldTimer = Field()
+  m_lastPressedEvent = Field()
 
   #  Virtual Variables
 
@@ -154,6 +158,22 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
     )
     from ..QtCore import QTimer
     return QTimer._cuteAt(address)
+
+  @m_lastPressedEvent.GET
+  def _getM_lastPressedEvent(self) -> Optional[Qt3DInput.QMouseEvent]:
+    """
+    Reads Qt's data member 'Qt3DInput::QMouseEventPtr
+    Qt3DInput::QMouseHandlerPrivate::m_lastPressedEvent'.
+    """
+    #  reads the data member QMouseEventPtr
+    #      Qt3DInput::QMouseHandlerPrivate::m_lastPressedEvent
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput20QMouseHandlerPrivate18m_lastPressedEvent',
+    )
+    return Qt3DInput.QMouseEvent._cuteShared(
+        address,
+        'Qt3DInput',
+        'Qt3DInput_QMouseHandlerPrivate__qsp_Qt3DInput_QMouseEvent')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

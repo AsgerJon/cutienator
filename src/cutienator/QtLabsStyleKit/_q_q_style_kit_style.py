@@ -68,10 +68,11 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
   'reapplyStyle', 'executeFallbackStyle', 'syncFromQPalette',
   'effectivePalette'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQStyleKitStyle that Python can read are
-  attributes, 9 in all: 'm_completed', 'm_isUpdatingPalette',
-  'm_hasVariations', 'm_paletteProxy', 'm_effectivePalette', 'm_themeName',
-  'm_effectiveThemeName', 'm_availableThemeNames', 'm_customThemeNames'; see
-  the section 'NAMESPACE'.
+  attributes, 14 in all: 'm_completed', 'm_isUpdatingPalette',
+  'm_hasVariations', 'm_light', 'm_dark', 'm_theme',
+  'm_currentThemeComponent', 'm_paletteProxy', 'm_effectivePalette',
+  'm_palette', 'm_themeName', 'm_effectiveThemeName',
+  'm_availableThemeNames', 'm_customThemeNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +83,21 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQStyleKitStyle::~QQStyleKitStyle()': the destructor: Python never
     removes a C++ QQStyleKitStyle.
+  - Qt's 'writes the data member QPointer<QQmlComponent>
+    QQStyleKitStyle::m_light': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QQmlComponent>
+    QQStyleKitStyle::m_dark': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QQStyleKitTheme>
+    QQStyleKitStyle::m_theme': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QQmlComponent>
+    QQStyleKitStyle::m_currentThemeComponent': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickPalette>
+    QQStyleKitStyle::m_palette': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -210,8 +226,13 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
   m_completed = Field()
   m_isUpdatingPalette = Field()
   m_hasVariations = Field()
+  m_light = Field()
+  m_dark = Field()
+  m_theme = Field()
+  m_currentThemeComponent = Field()
   m_paletteProxy = Field()
   m_effectivePalette = Field()
+  m_palette = Field()
   m_themeName = Field()
   m_effectiveThemeName = Field()
   m_availableThemeNames = Field()
@@ -251,6 +272,53 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
         'ritual_get_15QQStyleKitStyle15m_hasVariations',
     )
 
+  @m_light.GET
+  def _getM_light(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QPointer<QQmlComponent>
+    QQStyleKitStyle::m_light'.
+    """
+    #  reads the data member QPointer<QQmlComponent> QQStyleKitStyle::m_light
+    address = self.uglySide.call('ritual_get_15QQStyleKitStyle7m_light')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_dark.GET
+  def _getM_dark(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QPointer<QQmlComponent> QQStyleKitStyle::m_dark'.
+    """
+    #  reads the data member QPointer<QQmlComponent> QQStyleKitStyle::m_dark
+    address = self.uglySide.call('ritual_get_15QQStyleKitStyle6m_dark')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_theme.GET
+  def _getM_theme(self) -> Optional[QQStyleKitTheme]:
+    """
+    Reads Qt's data member 'QPointer<QQStyleKitTheme>
+    QQStyleKitStyle::m_theme'.
+    """
+    #  reads the data member QPointer<QQStyleKitTheme>
+    #      QQStyleKitStyle::m_theme
+    address = self.uglySide.call('ritual_get_15QQStyleKitStyle7m_theme')
+    from . import QQStyleKitTheme
+    return QQStyleKitTheme._cuteAt(address)
+
+  @m_currentThemeComponent.GET
+  def _getM_currentThemeComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QPointer<QQmlComponent>
+    QQStyleKitStyle::m_currentThemeComponent'.
+    """
+    #  reads the data member QPointer<QQmlComponent>
+    #      QQStyleKitStyle::m_currentThemeComponent
+    address = self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle23m_currentThemeComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
   @m_paletteProxy.GET
   def _getM_paletteProxy(self) -> Optional[QQuickPalette]:
     """
@@ -277,6 +345,18 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
     )
     from ..QtGui import QPalette
     return QPalette._cuteInside(address, self)
+
+  @m_palette.GET
+  def _getM_palette(self) -> Optional[QQuickPalette]:
+    """
+    Reads Qt's data member 'QPointer<QQuickPalette>
+    QQStyleKitStyle::m_palette'.
+    """
+    #  reads the data member QPointer<QQuickPalette>
+    #      QQStyleKitStyle::m_palette
+    address = self.uglySide.call('ritual_get_15QQStyleKitStyle9m_palette')
+    from ..QtQuick import QQuickPalette
+    return QQuickPalette._cuteAt(address)
 
   @m_themeName.GET
   def _getM_themeName(self) -> str:

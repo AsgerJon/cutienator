@@ -768,3 +768,27 @@ void ritual_set_18QPushButtonPrivate15lastAutoDefault(
 
 #endif  // QT_CONFIG(pushbutton)
 #endif  // QT_CONFIG(pushbutton)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(pushbutton)
+#if QT_CONFIG(pushbutton)
+
+//  reads the data member QPointer<QMenu> QPushButtonPrivate::menu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_18QPushButtonPrivate4menu(QPushButtonPrivate *self) {
+  return (self->menu).data();
+}
+
+//  writes the data member QPointer<QMenu> QPushButtonPrivate::menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPushButtonPrivate4menu(
+    QPushButtonPrivate *self,
+    QMenu *value) {
+  self->menu = QPointer<QMenu>(value);
+}
+
+#endif  // QT_CONFIG(pushbutton)
+#endif  // QT_CONFIG(pushbutton)

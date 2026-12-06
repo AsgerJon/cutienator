@@ -52,8 +52,9 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
   Every function of Qt's Qt3DRender::TextureDownloadRequest that has a ritual
   and that Python can call so far, 1 name in all: 'onCompleted'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DRender::TextureDownloadRequest that Python can read are attributes, 2
-  in all: 'm_engine', 'm_texNodeId'; see the section 'NAMESPACE'.
+  Qt3DRender::TextureDownloadRequest that Python can read are attributes, 3
+  in all: 'm_functor', 'm_engine', 'm_texNodeId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +67,9 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
   - Qt's 'Qt3DRender::TextureDownloadRequest::~TextureDownloadRequest()': the
     destructor: Python removes its C++ Qt3DRender::TextureDownloadRequest by
     it, and has no other use for it.
+  - Qt's 'writes the data member QTextureFromSourceGeneratorPtr
+    Qt3DRender::TextureDownloadRequest::m_functor': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,6 +113,7 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_functor = Field()
   m_engine = Field()
   m_texNodeId = Field()
 
@@ -117,6 +122,26 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_functor.GET
+  def _getM_functor(
+      self,
+  ) -> Optional[Qt3DRender.QTextureFromSourceGenerator]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTextureFromSourceGeneratorPtr
+    Qt3DRender::TextureDownloadRequest::m_functor'.
+    """
+    #  reads the data member QTextureFromSourceGeneratorPtr
+    #      Qt3DRender::TextureDownloadRequest::m_functor
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender22TextureDownloadRequest9m_functor',
+    )
+    return Qt3DRender.QTextureFromSourceGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_TextureDownloadRequest__qsp_Qt3DRender_QTextureFro'
+            'mSourceGenerator'))
 
   @m_engine.GET
   def _getM_engine(self) -> Optional[Qt3DCore.QAspectEngine]:

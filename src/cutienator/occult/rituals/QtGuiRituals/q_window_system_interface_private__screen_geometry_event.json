@@ -25,6 +25,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate19ScreenGeometryEvent17availableGeometry": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate19ScreenGeometryEvent6screen": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate19ScreenGeometryEvent6screen": [
+      "nothing", "address", "address"
     ]
   }
 }

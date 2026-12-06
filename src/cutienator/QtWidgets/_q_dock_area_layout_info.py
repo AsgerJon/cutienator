@@ -57,11 +57,11 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDockAreaLayoutInfo that has a ritual and that
-  Python can call so far, 28 names in all: 'size', 'plug', 'unplug',
+  Python can call so far, 29 names in all: 'size', 'plug', 'unplug',
   'remove', 'unnest', 'split', 'item', 'info', 'expansive', 'separatorRect',
   'clear', 'isEmpty', 'hasGapItem', 'onlyHasPlaceholders', 'next', 'prev',
-  'indexOf', 'indexOfPlaceHolder', 'separatorRegion', 'itemAt',
-  'deleteAllLayoutItems', 'usedSeparatorWidgets', 'currentTabId',
+  'indexOf', 'indexOfPlaceHolder', 'takeWidgetItem', 'separatorRegion',
+  'itemAt', 'deleteAllLayoutItems', 'usedSeparatorWidgets', 'currentTabId',
   'setCurrentTab', 'setCurrentTabId', 'setTabBarShape',
   'tabIndexToListIndex', 'moveTab'. It can be made from Python, in 3 ways;
   see '__init__'. The data members of Qt's QDockAreaLayoutInfo that Python
@@ -72,9 +72,6 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::unique_ptr<QLayoutItem>
-    QDockAreaLayoutInfo::takeWidgetItem(QWidget *widget)': gives a type
-    Python has no way to take yet.
   - Qt's 'QDockAreaLayoutInfo::~QDockAreaLayoutInfo()': the destructor:
     Python removes its C++ QDockAreaLayoutInfo by it, and has no other use
     for it.
@@ -109,9 +106,8 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     'maximumSize', 'minimumSize', 'paintSeparators', 'reparentWidgets',
     'restoreState', 'saveState', 'separatorMove', 'sizeHint', 'tab',
     'tabBarMinimumSize', 'tabBarSizeHint', 'tabContentRect', 'takeAt',
-    'takeWidgetItem', 'updateSeparatorWidgets', 'updateTabBar',
-    'usedTabBars', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'updateSeparatorWidgets', 'updateTabBar', 'usedTabBars', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDockAreaLayoutInfo, each a class in here as
@@ -1204,6 +1200,42 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     #  void QDockAreaLayoutInfo::clear()
     self.uglySide.call('ritual_ZN19QDockAreaLayoutInfo5clearEv')
 
+  @overload(QWidget)
+  @overload(NoneType)
+  def takeWidgetItem(
+      self,
+      widget: Optional[QWidget],
+  ) -> Optional[QLayoutItem]:
+    """
+    Calls Qt's 'std::unique_ptr<QLayoutItem>
+    QDockAreaLayoutInfo::takeWidgetItem(QWidget *widget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdockarealayoutinfo.html#takeWidgetItem
+
+    Parameters
+    ----------
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QLayoutItem]
+      The object Qt gave out of its std::unique_ptr<QLayoutItem>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QLayoutItem>
+    #      QDockAreaLayoutInfo::takeWidgetItem(QWidget *widget)
+    address = self.uglySide.call(
+        'ritual_ZN19QDockAreaLayoutInfo14takeWidgetItemEP7QWidget',
+        self._addressOf(widget),
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteTaken(address)
+
   def deleteAllLayoutItems(self) -> None:
     """
     Calls Qt's 'void QDockAreaLayoutInfo::deleteAllLayoutItems()'.
@@ -1598,19 +1630,6 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
         "'QLayoutItem *QDockAreaLayoutInfo::takeAt(int *x, int index)': "
         "leans on 'lcQpaDockWidgets()', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def takeWidgetItem(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QLayoutItem>
-    QDockAreaLayoutInfo::takeWidgetItem(QWidget *widget)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayoutInfo.takeWidgetItem' has no cute function yet. "
-        "Qt's 'std::unique_ptr<QLayoutItem> "
-        "QDockAreaLayoutInfo::takeWidgetItem(QWidget *widget)': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def updateSeparatorWidgets(*__, **_) -> Never:

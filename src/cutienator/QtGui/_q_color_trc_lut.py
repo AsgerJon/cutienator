@@ -24,7 +24,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QColorTransferFunction, QColorTransferGenericFunction
   from . import QColorTransferTable, QColorTrc, QRgba64
@@ -48,23 +48,14 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorTrcLut that has a ritual and that Python can
-  call so far, 14 names in all: 'setFromGamma', 'setFromTransferFunction',
-  'setFromTransferTable', 'setFromTransferGenericFunction', 'setFromTrc',
-  'toLinear64', 'toLinear', 'u8ToLinearF32', 'u16ToLinearF32',
-  'fromLinear64', 'fromLinear', 'u8FromLinearF32', 'u16FromLinearF32',
-  'convertWithTable'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QColorTrcLut that Python can read are attributes,
-  1 in all: 'm_unclampedToLinear'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromGamma(float gamma,
-    Direction dir)': gives a type Python has no way to take yet.
-  - Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromTrc(const QColorTrc
-    &trc, Direction dir)': gives a type Python has no way to take yet.
-  - Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::create()': gives a type
-    Python has no way to take yet.
+  call so far, 17 names in all: 'fromGamma', 'fromTrc', 'setFromGamma',
+  'setFromTransferFunction', 'setFromTransferTable',
+  'setFromTransferGenericFunction', 'setFromTrc', 'toLinear64', 'toLinear',
+  'u8ToLinearF32', 'u16ToLinearF32', 'fromLinear64', 'fromLinear',
+  'u8FromLinearF32', 'u16FromLinearF32', 'create', 'convertWithTable'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QColorTrcLut that Python can read are attributes, 1 in all:
+  'm_unclampedToLinear'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -82,9 +73,6 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QColorTrcLut.
-  - Each name of Qt's QColorTrcLut that has no cute function yet, 'create',
-    'fromGamma', 'fromTrc', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QColorTrcLut, each a class in here as in C++,
@@ -103,6 +91,114 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(float)
+  @overload(float, Direction)
+  def fromGamma(
+      gamma: float,
+      dir: Direction = Direction.BiLinear,
+  ) -> Optional[QColorTrcLut]:
+    """
+    Calls Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromGamma(float
+    gamma, Direction dir)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortrclut.html#fromGamma
+
+    Parameters
+    ----------
+
+    gamma : float
+      Passed on as it is.
+
+    dir : Direction
+      Passed on as its number. May be left out, as in Qt: it is then
+      Direction.BiLinear.
+
+    Returns
+    -------
+
+    Optional[QColorTrcLut]
+      The cute object the std::shared_ptr<QColorTrcLut> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QColorTrcLut> QColorTrcLut::fromGamma(float gamma,
+    #      Direction dir)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QColorTrcLut9fromGammaEfNS_9DirectionE',
+        gamma, dir.value,
+    )
+    return QColorTrcLut._cuteShared(
+        address,
+        'QtGui',
+        'QColorTrcLut__ssp_QColorTrcLut')
+
+  @staticmethod
+  @overload(QColorTrc)
+  @overload(QColorTrc, Direction)
+  def fromTrc(
+      trc: QColorTrc,
+      dir: Direction = Direction.BiLinear,
+  ) -> Optional[QColorTrcLut]:
+    """
+    Calls Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromTrc(const
+    QColorTrc &trc, Direction dir)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortrclut.html#fromTrc
+
+    Parameters
+    ----------
+
+    trc : QColorTrc
+      Passed on as a value: Qt reads the C++ QColorTrc, which stays Python's
+      own.
+
+    dir : Direction
+      Passed on as its number. May be left out, as in Qt: it is then
+      Direction.BiLinear.
+
+    Returns
+    -------
+
+    Optional[QColorTrcLut]
+      The cute object the std::shared_ptr<QColorTrcLut> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QColorTrcLut> QColorTrcLut::fromTrc(const QColorTrc
+    #      &trc, Direction dir)
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN12QColorTrcLut7fromTrcERK9QColorTrcNS_9DirectionE',
+        CuteMixin._valueOf(trc), dir.value,
+    )
+    return QColorTrcLut._cuteShared(
+        address,
+        'QtGui',
+        'QColorTrcLut__ssp_QColorTrcLut')
+
+  @staticmethod
+  def create() -> Optional[QColorTrcLut]:
+    """
+    Calls Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::create()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortrclut.html#create
+
+    Returns
+    -------
+
+    Optional[QColorTrcLut]
+      The cute object the std::shared_ptr<QColorTrcLut> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QColorTrcLut> QColorTrcLut::create()
+    address = Rituals.callFrom('QtGui', 'ritual_ZN12QColorTrcLut6createEv')
+    return QColorTrcLut._cuteShared(
+        address,
+        'QtGui',
+        'QColorTrcLut__ssp_QColorTrcLut')
 
   @staticmethod
   @overload(int, object)
@@ -655,38 +751,3 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::create()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QColorTrcLut.create' has no cute function yet. Qt's "
-        "'std::shared_ptr<QColorTrcLut> QColorTrcLut::create()': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def fromGamma(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromGamma(float gamma,
-    Direction dir)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QColorTrcLut.fromGamma' has no cute function yet. Qt's "
-        "'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromGamma(float "
-        "gamma, Direction dir)': gives a type Python has no way to take yet."
-    )
-
-  @staticmethod
-  def fromTrc(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromTrc(const QColorTrc
-    &trc, Direction dir)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QColorTrcLut.fromTrc' has no cute function yet. Qt's "
-        "'std::shared_ptr<QColorTrcLut> QColorTrcLut::fromTrc(const "
-        "QColorTrc &trc, Direction dir)': gives a type Python has no way to "
-        "take yet.")

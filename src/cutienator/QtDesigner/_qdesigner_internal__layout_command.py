@@ -58,13 +58,23 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   and that Python can call so far, 4 names in all: 'widgets', 'init', 'redo',
   'undo'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's qdesigner_internal::LayoutCommand that Python can read are
-  attributes, 2 in all: 'm_widgets', 'm_setup'; see the section 'NAMESPACE'.
+  attributes, 5 in all: 'm_parentWidget', 'm_widgets', 'm_layoutBase',
+  'm_layout', 'm_setup'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'qdesigner_internal::LayoutCommand::~LayoutCommand()': the
     destructor: Python never removes a C++ qdesigner_internal::LayoutCommand.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::LayoutCommand::m_parentWidget': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::LayoutCommand::m_layoutBase': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<Layout>
+    qdesigner_internal::LayoutCommand::m_layout': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -106,7 +116,10 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_parentWidget = Field()
   m_widgets = Field()
+  m_layoutBase = Field()
+  m_layout = Field()
   m_setup = Field()
 
   #  Virtual Variables
@@ -114,6 +127,20 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentWidget.GET
+  def _getM_parentWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::LayoutCommand::m_parentWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::LayoutCommand::m_parentWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13LayoutCommand14m_parentWidget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_widgets.GET
   def _getM_widgets(self) -> QList[QWidget]:
@@ -131,6 +158,33 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     )
     from ..QtWidgets import QWidget
     return QList[QWidget]._cuteInside(address, self)
+
+  @m_layoutBase.GET
+  def _getM_layoutBase(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::LayoutCommand::m_layoutBase'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::LayoutCommand::m_layoutBase
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13LayoutCommand12m_layoutBase',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[qdesigner_internal.Layout]:
+    """
+    Reads Qt's data member 'QPointer<qdesigner_internal::Layout>
+    qdesigner_internal::LayoutCommand::m_layout'.
+    """
+    #  reads the data member QPointer<Layout>
+    #      qdesigner_internal::LayoutCommand::m_layout
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13LayoutCommand8m_layout',
+    )
+    return qdesigner_internal.Layout._cuteAt(address)
 
   @m_setup.GET
   def _getM_setup(self) -> bool:

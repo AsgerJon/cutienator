@@ -1431,3 +1431,63 @@ void ritual_set_17QQuickVideoOutput19m_endOfStreamPolicy(
     QQuickVideoOutput::EndOfStreamPolicy value) {
   self->m_endOfStreamPolicy = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickwindow.h>
+
+//  reads the data member QPointer<QQuickWindow> QQuickVideoOutput::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_17QQuickVideoOutput8m_window(
+    QQuickVideoOutput *self) {
+  return (self->m_window).data();
+}
+
+//  writes the data member QPointer<QQuickWindow> QQuickVideoOutput::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput8m_window(
+    QQuickVideoOutput *self,
+    QQuickWindow *value) {
+  self->m_window = QPointer<QQuickWindow>(value);
+}
+
+//  reads the data member std::shared_ptr<DestructorGuard>
+//      QQuickVideoOutput::m_destructorGuard
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QQuickVideoOutput::DestructorGuard> *ritual_get_17QQuickVideoOutput17m_destructorGuard(
+    QQuickVideoOutput *self) {
+  return new std::shared_ptr<QQuickVideoOutput::DestructorGuard>(self->m_destructorGuard);
+}
+
+//  writes the data member std::shared_ptr<DestructorGuard>
+//      QQuickVideoOutput::m_destructorGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput17m_destructorGuard(
+    QQuickVideoOutput *self,
+    const std::shared_ptr<QQuickVideoOutput::DestructorGuard> *value) {
+  self->m_destructorGuard = value ? *value : std::shared_ptr<QQuickVideoOutput::DestructorGuard>();
+}
+
+//  a std::shared_ptr<QQuickVideoOutput::DestructorGuard> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QQuickVideoOutput::DestructorGuard *ritual_get_QQuickVideoOutput__ssp_QQuickVideoOutput_DestructorGuard(
+    std::shared_ptr<QQuickVideoOutput::DestructorGuard> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QQuickVideoOutput::DestructorGuard> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QQuickVideoOutput::DestructorGuard> *ritual_share_QQuickVideoOutput__ssp_QQuickVideoOutput_DestructorGuard(
+    QQuickVideoOutput::DestructorGuard *self) {
+  return new std::shared_ptr<QQuickVideoOutput::DestructorGuard>(self);
+}
+
+//  a std::shared_ptr<QQuickVideoOutput::DestructorGuard> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickVideoOutput__ssp_QQuickVideoOutput_DestructorGuard(
+    std::shared_ptr<QQuickVideoOutput::DestructorGuard> *self) {
+  delete self;
+}

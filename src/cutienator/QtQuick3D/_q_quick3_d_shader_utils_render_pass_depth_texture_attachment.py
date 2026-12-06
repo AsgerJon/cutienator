@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -48,7 +49,9 @@ class QQuick3DShaderUtilsRenderPassDepthTextureAttachment(QQuick3DShaderUtilsRen
   Every function of Qt's QQuick3DShaderUtilsRenderPassDepthTextureAttachment
   that has a ritual and that Python can call so far, 3 names in all:
   'metaObject', 'tr', 'cloneCommand'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  QQuick3DShaderUtilsRenderPassDepthTextureAttachment that Python can read
+  are attributes, 1 in all: 'target'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +67,10 @@ class QQuick3DShaderUtilsRenderPassDepthTextureAttachment(QQuick3DShaderUtilsRen
     ~QQuick3DShaderUtilsRenderPassDepthTextureAttachment()': the destructor:
     Python never removes a C++
     QQuick3DShaderUtilsRenderPassDepthTextureAttachment.
+  - Qt's 'writes the data member
+    QPointer<QQuick3DShaderUtilsRenderPassTexture>
+    QQuick3DShaderUtilsRenderPassDepthTextureAttachment::target': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -159,12 +166,34 @@ class QQuick3DShaderUtilsRenderPassDepthTextureAttachment(QQuick3DShaderUtilsRen
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QQuick3DShaderUtilsRenderPassDepthTextureAttachment, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  target = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.GET
+  def _getTarget(self) -> Optional[QQuick3DShaderUtilsRenderPassTexture]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DShaderUtilsRenderPassTexture>
+    QQuick3DShaderUtilsRenderPassDepthTextureAttachment::target'.
+    """
+    #  reads the data member QPointer<QQuick3DShaderUtilsRenderPassTexture>
+    #      QQuick3DShaderUtilsRenderPassDepthTextureAttachment::target
+    address = self.uglySide.call(
+        'ritual_get_51QQuick3DShaderUtilsRenderPassDepthTextureAttachment6t'
+        'arget',
+    )
+    from . import QQuick3DShaderUtilsRenderPassTexture
+    return QQuick3DShaderUtilsRenderPassTexture._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

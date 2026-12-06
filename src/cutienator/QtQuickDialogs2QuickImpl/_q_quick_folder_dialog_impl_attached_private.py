@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -41,7 +42,10 @@ class QQuickFolderDialogImplAttachedPrivate(QObjectPrivate):
   Every function of Qt's QQuickFolderDialogImplAttachedPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'q_func',
   'folderDialogListViewCurrentIndexChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  QQuickFolderDialogImplAttachedPrivate that Python can read are attributes,
+  2 in all: 'folderDialogListView', 'breadcrumbBar'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,6 +54,12 @@ class QQuickFolderDialogImplAttachedPrivate(QObjectPrivate):
     *QQuickFolderDialogImplAttachedPrivate::q_func() const': takes in Python
     what 'QQuickFolderDialogImplAttached
     *QQuickFolderDialogImplAttachedPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickListView>
+    QQuickFolderDialogImplAttachedPrivate::folderDialogListView': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickFolderBreadcrumbBar>
+    QQuickFolderDialogImplAttachedPrivate::breadcrumbBar': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,12 +96,49 @@ class QQuickFolderDialogImplAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFolderDialogImplAttachedPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  folderDialogListView = Field()
+  breadcrumbBar = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @folderDialogListView.GET
+  def _getFolderDialogListView(self) -> Optional[QQuickListView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickListView>
+    QQuickFolderDialogImplAttachedPrivate::folderDialogListView'.
+    """
+    #  reads the data member QPointer<QQuickListView>
+    #      QQuickFolderDialogImplAttachedPrivate::folderDialogListView
+    address = self.uglySide.call(
+        'ritual_get_37QQuickFolderDialogImplAttachedPrivate20folderDialogLi'
+        'stView',
+    )
+    from ..QtQuick import QQuickListView
+    return QQuickListView._cuteAt(address)
+
+  @breadcrumbBar.GET
+  def _getBreadcrumbBar(self) -> Optional[QQuickFolderBreadcrumbBar]:
+    """
+    Reads Qt's data member 'QPointer<QQuickFolderBreadcrumbBar>
+    QQuickFolderDialogImplAttachedPrivate::breadcrumbBar'.
+    """
+    #  reads the data member QPointer<QQuickFolderBreadcrumbBar>
+    #      QQuickFolderDialogImplAttachedPrivate::breadcrumbBar
+    address = self.uglySide.call(
+        'ritual_get_37QQuickFolderDialogImplAttachedPrivate13breadcrumbBar',
+    )
+    from . import QQuickFolderBreadcrumbBar
+    return QQuickFolderBreadcrumbBar._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

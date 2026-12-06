@@ -25,6 +25,9 @@ from ..occult import Rituals
 from ..QtCore import QList
 from . import Qt3DRender
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QScene2DData(CuteMixin, metaclass=MetaCute):
   """
@@ -41,9 +44,9 @@ class QScene2DData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's Qt3DRender::Quick::QScene2DData yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  Qt3DRender::Quick::QScene2DData that Python can read are attributes, 4 in
-  all: 'renderPolicy', 'output', 'entityIds', 'mouseEnabled'; see the section
-  'NAMESPACE'.
+  Qt3DRender::Quick::QScene2DData that Python can read are attributes, 5 in
+  all: 'renderPolicy', 'sharedObject', 'output', 'entityIds', 'mouseEnabled';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,6 +54,9 @@ class QScene2DData(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::Quick::QScene2DData::~QScene2DData()': the destructor:
     Python removes its C++ Qt3DRender::Quick::QScene2DData by it, and has no
     other use for it.
+  - Qt's 'writes the data member Scene2DSharedObjectPtr
+    Qt3DRender::Quick::QScene2DData::sharedObject': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -94,6 +100,7 @@ class QScene2DData(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   renderPolicy = Field()
+  sharedObject = Field()
   output = Field()
   entityIds = Field()
   mouseEnabled = Field()
@@ -115,6 +122,26 @@ class QScene2DData(CuteMixin, metaclass=MetaCute):
     return Qt3DRender.Quick.QScene2D.RenderPolicy(self.uglySide.call(
         'ritual_get_10Qt3DRender5Quick12QScene2DData12renderPolicy',
     ))
+
+  @sharedObject.GET
+  def _getSharedObject(
+      self,
+  ) -> Optional[Qt3DRender.Quick.Scene2DSharedObject]:
+    """
+    Reads Qt's data member 'Qt3DRender::Quick::Scene2DSharedObjectPtr
+    Qt3DRender::Quick::QScene2DData::sharedObject'.
+    """
+    #  reads the data member Scene2DSharedObjectPtr
+    #      Qt3DRender::Quick::QScene2DData::sharedObject
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick12QScene2DData12sharedObject',
+    )
+    return Qt3DRender.Quick.Scene2DSharedObject._cuteShared(
+        address,
+        'Qt3DQuickScene2D',
+        (
+            'Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSh'
+            'aredObject'))
 
   @output.GET
   def _getOutput(self) -> Qt3DCore.QNodeId:

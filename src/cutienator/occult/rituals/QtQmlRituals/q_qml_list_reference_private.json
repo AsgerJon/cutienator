@@ -34,6 +34,10 @@
     ],
     "ritual_set_24QQmlListReferencePrivate13m_elementType": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlListReferencePrivate6object": ["address", "address"],
+    "ritual_set_24QQmlListReferencePrivate6object": [
+      "nothing", "address", "address"
     ]
   }
 }

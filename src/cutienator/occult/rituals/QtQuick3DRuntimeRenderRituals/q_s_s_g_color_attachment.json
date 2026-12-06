@@ -20,6 +20,19 @@
     "ritual_get_19QSSGColorAttachment6m_name": ["address", "address"],
     "ritual_set_19QSSGColorAttachment6m_name": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGColorAttachment12m_textureCmd": ["address", "address"],
+    "ritual_set_19QSSGColorAttachment12m_textureCmd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGColorAttachment__ssp_QSSGAllocateTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGColorAttachment__ssp_QSSGAllocateTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGColorAttachment__ssp_QSSGAllocateTexture": [
+      "nothing", "address"
     ]
   }
 }

@@ -113,7 +113,8 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     No function of Qt's QPointingDevicePrivate::EventPointData yet. It can be
     made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QPointingDevicePrivate::EventPointData that Python can read are
-    attributes, 1 in all: 'eventPoint'; see the section 'NAMESPACE'.
+    attributes, 3 in all: 'eventPoint', 'exclusiveGrabber',
+    'exclusiveGrabberContext'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -122,6 +123,12 @@ class QPointingDevicePrivate(QInputDevicePrivate):
       destructor: Python removes its C++
       QPointingDevicePrivate::EventPointData by it, and has no other use for
       it.
+    - Qt's 'writes the data member QPointer<QObject>
+      QPointingDevicePrivate::EventPointData::exclusiveGrabber': a data
+      member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member QPointer<QObject>
+      QPointingDevicePrivate::EventPointData::exclusiveGrabberContext': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -169,6 +176,8 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
     eventPoint = Field()
+    exclusiveGrabber = Field()
+    exclusiveGrabberContext = Field()
 
     #  Virtual Variables
 
@@ -192,6 +201,36 @@ class QPointingDevicePrivate(QInputDevicePrivate):
       )
       from . import QEventPoint
       return QEventPoint._cuteInside(address, self)
+
+    @exclusiveGrabber.GET
+    def _getExclusiveGrabber(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QPointer<QObject>
+      QPointingDevicePrivate::EventPointData::exclusiveGrabber'.
+      """
+      #  reads the data member QPointer<QObject>
+      #      QPointingDevicePrivate::EventPointData::exclusiveGrabber
+      address = self.uglySide.call(
+          'ritual_get_22QPointingDevicePrivate14EventPointData16exclusiveGr'
+          'abber',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @exclusiveGrabberContext.GET
+    def _getExclusiveGrabberContext(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QPointer<QObject>
+      QPointingDevicePrivate::EventPointData::exclusiveGrabberContext'.
+      """
+      #  reads the data member QPointer<QObject>
+      #      QPointingDevicePrivate::EventPointData::exclusiveGrabberContext
+      address = self.uglySide.call(
+          'ritual_get_22QPointingDevicePrivate14EventPointData23exclusiveGr'
+          'abberContext',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

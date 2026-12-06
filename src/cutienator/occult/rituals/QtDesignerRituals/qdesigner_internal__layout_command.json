@@ -43,6 +43,24 @@
     ],
     "ritual_set_18qdesigner_internal13LayoutCommand7m_setup": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal13LayoutCommand14m_parentWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13LayoutCommand14m_parentWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal13LayoutCommand12m_layoutBase": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13LayoutCommand12m_layoutBase": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal13LayoutCommand8m_layout": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal13LayoutCommand8m_layout": [
+      "nothing", "address", "address"
     ]
   }
 }

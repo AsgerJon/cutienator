@@ -49,6 +49,21 @@
     ],
     "ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus7GattJob7service": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob7service": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QLowEnergyControllerPrivateBluezDBus_GattJob__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_share_QLowEnergyControllerPrivateBluezDBus_GattJob__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattJob__qsp_QLowEnergyServicePrivate": [
+      "nothing", "address"
     ]
   }
 }

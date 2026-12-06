@@ -58,9 +58,9 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
   '_q_createdItem', '_q_modelUpdated', 'modelObject', 'get', 'connectModel',
   'disconnectModel'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQmlInstantiatorPrivate that Python can read are
-  attributes, 7 in all: 'delegate', 'requestedIndex', 'componentComplete',
-  'active', 'async_', 'ownModel', 'delegateModelAccess'; see the section
-  'NAMESPACE'.
+  attributes, 8 in all: 'model', 'delegate', 'requestedIndex',
+  'componentComplete', 'active', 'async_', 'ownModel', 'delegateModelAccess';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +72,9 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
     QQmlInstantiator *instantiator)': takes in Python what
     'QQmlInstantiatorPrivate *QQmlInstantiatorPrivate::get(QQmlInstantiator
     *instantiator)' takes.
+  - Qt's 'writes the data member QPointer<QQmlInstanceModel>
+    QQmlInstantiatorPrivate::model': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -148,6 +151,7 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  model = Field()
   delegate = Field()
   requestedIndex = Field()
   componentComplete = Field()
@@ -161,6 +165,20 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlInstanceModel>
+    QQmlInstantiatorPrivate::model'.
+    """
+    #  reads the data member QPointer<QQmlInstanceModel>
+    #      QQmlInstantiatorPrivate::model
+    address = self.uglySide.call(
+        'ritual_get_23QQmlInstantiatorPrivate5model',
+    )
+    from . import QQmlInstanceModel
+    return QQmlInstanceModel._cuteAt(address)
 
   @delegate.GET
   def _getDelegate(self) -> Optional[QQmlComponent]:

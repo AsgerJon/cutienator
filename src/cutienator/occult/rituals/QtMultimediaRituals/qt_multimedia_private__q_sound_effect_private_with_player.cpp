@@ -471,3 +471,112 @@ void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m_defaultA
     const QAudioDevice *value) {
   self->m_defaultAudioDevice = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMultimedia/6.12.0/QtMultimedia/private/qrtaudioengine_p.h>
+#include <QtMultimedia/6.12.0/QtMultimedia/private/qsamplecache_p.h>
+
+//  reads the data member std::shared_ptr<QRtAudioEngine>
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_player
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> *ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_player(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return new std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine>(self->m_player);
+}
+
+//  writes the data member std::shared_ptr<QRtAudioEngine>
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_player
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_player(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    const std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> *value) {
+  self->m_player = value ? *value : std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine>();
+}
+
+//  reads the data member SharedSamplePtr
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_sample
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSample> *ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_sample(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return new std::shared_ptr<QSample>(self->m_sample);
+}
+
+//  writes the data member SharedSamplePtr
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_sample
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_sample(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    const std::shared_ptr<QSample> *value) {
+  self->m_sample = value ? *value : std::shared_ptr<QSample>();
+}
+
+//  a std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QRtAudioEngine *ritual_get_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine(
+    std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> *ritual_share_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine(
+    QtMultimediaPrivate::QRtAudioEngine *self) {
+  return new std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine>(self);
+}
+
+//  a std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine(
+    std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine> *self) {
+  delete self;
+}
+
+//  a std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QSoundEffectVoice *ritual_get_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QSoundEffectVoice(
+    std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> *ritual_share_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QSoundEffectVoice(
+    QtMultimediaPrivate::QSoundEffectVoice *self) {
+  return new std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice>(self);
+}
+
+//  a std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QSoundEffectVoice(
+    std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> *self) {
+  delete self;
+}
+
+//  a std::shared_ptr<QSample> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSample *ritual_get_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QSample(
+    std::shared_ptr<QSample> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSample> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSample> *ritual_share_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QSample(
+    QSample *self) {
+  return new std::shared_ptr<QSample>(self);
+}
+
+//  a std::shared_ptr<QSample> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QSample(
+    std::shared_ptr<QSample> *self) {
+  delete self;
+}

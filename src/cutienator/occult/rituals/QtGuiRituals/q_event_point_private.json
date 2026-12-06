@@ -85,6 +85,14 @@
       "nothing", "address", "unsigned char"
     ],
     "ritual_get_18QEventPointPrivate6accept": ["bool", "address"],
-    "ritual_set_18QEventPointPrivate6accept": ["nothing", "address", "bool"]
+    "ritual_set_18QEventPointPrivate6accept": ["nothing", "address", "bool"],
+    "ritual_get_18QEventPointPrivate6window": ["address", "address"],
+    "ritual_set_18QEventPointPrivate6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate6target": ["address", "address"],
+    "ritual_set_18QEventPointPrivate6target": [
+      "nothing", "address", "address"
+    ]
   }
 }

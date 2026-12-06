@@ -590,3 +590,26 @@ void ritual_set_28QSGSoftwareInternalImageNode29m_cachedMirroredPixmapIsDirty(
     bool value) {
   self->m_cachedMirroredPixmapIsDirty = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qsgtexture.h>
+
+//  reads the data member QPointer<QSGTexture>
+//      QSGSoftwareInternalImageNode::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_28QSGSoftwareInternalImageNode9m_texture(
+    QSGSoftwareInternalImageNode *self) {
+  return (self->m_texture).data();
+}
+
+//  writes the data member QPointer<QSGTexture>
+//      QSGSoftwareInternalImageNode::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode9m_texture(
+    QSGSoftwareInternalImageNode *self,
+    QSGTexture *value) {
+  self->m_texture = QPointer<QSGTexture>(value);
+}

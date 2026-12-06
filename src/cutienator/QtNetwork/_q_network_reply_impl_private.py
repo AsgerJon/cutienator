@@ -62,12 +62,12 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
   'finished', 'error', 'metaDataChanged', 'redirectionRequested',
   'encrypted', 'sslErrors', 'readFromBackend', 'networkCache', 'q_func'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QNetworkReplyImplPrivate that Python can read are attributes, 18 in all:
-  'backend', 'outgoingData', 'copyDevice', 'cacheEnabled', 'cacheSaveDevice',
-  'notificationHandlingPaused', 'urlForLastAuthentication',
-  'lastProxyAuthentication', 'proxyList', 'bytesDownloaded', 'bytesUploaded',
-  'httpReasonPhrase', 'httpStatusCode', 'state',
-  'downloadBufferReadPosition', 'downloadBufferCurrentSize',
+  QNetworkReplyImplPrivate that Python can read are attributes, 19 in all:
+  'backend', 'outgoingData', 'outgoingDataBuffer', 'copyDevice',
+  'cacheEnabled', 'cacheSaveDevice', 'notificationHandlingPaused',
+  'urlForLastAuthentication', 'lastProxyAuthentication', 'proxyList',
+  'bytesDownloaded', 'bytesUploaded', 'httpReasonPhrase', 'httpStatusCode',
+  'state', 'downloadBufferReadPosition', 'downloadBufferCurrentSize',
   'downloadBufferMaximumSize', 'downloadBuffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -79,6 +79,9 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
   - Qt's 'const QNetworkReplyImpl *QNetworkReplyImplPrivate::q_func() const':
     takes in Python what 'QNetworkReplyImpl
     *QNetworkReplyImplPrivate::q_func()' takes.
+  - Qt's 'writes the data member std::shared_ptr<QRingBuffer>
+    QNetworkReplyImplPrivate::outgoingDataBuffer': a data member of a type
+    Python has no way to hand over yet.
   - Qt's 'writes the data member char *
     QNetworkReplyImplPrivate::downloadBuffer': a data member of a type Python
     has no way to hand over yet.
@@ -150,6 +153,7 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
   #  changed has no function writing it, and writing it is refused.
   backend = Field()
   outgoingData = Field()
+  outgoingDataBuffer = Field()
   copyDevice = Field()
   cacheEnabled = Field()
   cacheSaveDevice = Field()
@@ -200,6 +204,23 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
     )
     from ..QtCore import QIODevice
     return QIODevice._cuteAt(address)
+
+  @outgoingDataBuffer.GET
+  def _getOutgoingDataBuffer(self) -> Optional[QRingBuffer]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QRingBuffer>
+    QNetworkReplyImplPrivate::outgoingDataBuffer'.
+    """
+    #  reads the data member std::shared_ptr<QRingBuffer>
+    #      QNetworkReplyImplPrivate::outgoingDataBuffer
+    address = self.uglySide.call(
+        'ritual_get_24QNetworkReplyImplPrivate18outgoingDataBuffer',
+    )
+    from ..QtCore import QRingBuffer
+    return QRingBuffer._cuteShared(
+        address,
+        'QtNetwork',
+        'QNetworkReplyImplPrivate__ssp_QRingBuffer')
 
   @copyDevice.GET
   def _getCopyDevice(self) -> Optional[QIODevice]:

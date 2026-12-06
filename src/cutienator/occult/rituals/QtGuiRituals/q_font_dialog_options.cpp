@@ -109,3 +109,28 @@ void ritual_set_18QFontDialogOptions1d(
     QFontDialogOptionsPrivate *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFontDialogOptions *ritual_get_QFontDialogOptions__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_share_QFontDialogOptions__qsp_QFontDialogOptions(
+    QFontDialogOptions *self) {
+  return new QSharedPointer<QFontDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QFontDialogOptions__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  delete self;
+}

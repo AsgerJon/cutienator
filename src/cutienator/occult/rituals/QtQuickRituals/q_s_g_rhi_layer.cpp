@@ -12,6 +12,39 @@
 #include <QtGui/qimage.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick/private/qsgdefaultrendercontext_p.h>
+#include <QtQuick/private/qsgcurveglyphatlas_p.h>
+#include <QtGui/QGuiApplication>
+#include <QtQuick/private/qsgbatchrenderer_p.h>
+#include <QtQuick/private/qsgrenderer_p.h>
+#include <QtQuick/private/qsgrhiatlastexture_p.h>
+#include <QtQuick/private/qsgrhidistancefieldglyphcache_p.h>
+#include <QtQuick/private/qsgmaterialshader_p.h>
+#include <QtQuick/private/qsgcompressedtexture_p.h>
+#include <QtQuick/qsgrendererinterface.h>
+#include <QtQuick/qquickgraphicsconfiguration.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgdefaultrendercontext.cpp, line 404, as _ZN21QSGDepthStencilBufferD1Ev
+inline QSGDepthStencilBuffer::~QSGDepthStencilBuffer()
+{
+    if (rc && ds) {
+        const auto key = std::pair(ds->pixelSize(), ds->sampleCount());
+        rc->m_depthStencilBuffers.remove(key);
+    }
+    delete ds;
+}
+//  -----------------------------------------------------------------------
 
 //  A QSGRhiLayer that Python can take functions over in. Every QSGRhiLayer
 //  Python makes is one. Each function below asks the Python
@@ -1354,4 +1387,48 @@ void ritual_set_11QSGRhiLayer16m_mirrorVertical(
     QSGRhiLayer *self,
     uint value) {
   self->m_mirrorVertical = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/6.12.0/QtQuick/private/qsgdefaultrendercontext_p.h>
+
+//  reads the data member QSharedPointer<QSGDepthStencilBuffer>
+//      QSGRhiLayer::m_ds
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QSGDepthStencilBuffer> *ritual_get_11QSGRhiLayer4m_ds(
+    QSGRhiLayer *self) {
+  return new QSharedPointer<QSGDepthStencilBuffer>(self->m_ds);
+}
+
+//  writes the data member QSharedPointer<QSGDepthStencilBuffer>
+//      QSGRhiLayer::m_ds
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer4m_ds(
+    QSGRhiLayer *self,
+    const QSharedPointer<QSGDepthStencilBuffer> *value) {
+  self->m_ds = value ? *value : QSharedPointer<QSGDepthStencilBuffer>();
+}
+
+//  a QSharedPointer<QSGDepthStencilBuffer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSGDepthStencilBuffer *ritual_get_QSGRhiLayer__qsp_QSGDepthStencilBuffer(
+    QSharedPointer<QSGDepthStencilBuffer> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QSGDepthStencilBuffer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QSGDepthStencilBuffer> *ritual_share_QSGRhiLayer__qsp_QSGDepthStencilBuffer(
+    QSGDepthStencilBuffer *self) {
+  return new QSharedPointer<QSGDepthStencilBuffer>(self);
+}
+
+//  a QSharedPointer<QSGDepthStencilBuffer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSGRhiLayer__qsp_QSGDepthStencilBuffer(
+    QSharedPointer<QSGDepthStencilBuffer> *self) {
+  delete self;
 }

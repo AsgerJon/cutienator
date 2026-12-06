@@ -483,3 +483,39 @@ void ritual_set_17QQuickViewPrivate17initialProperties(
     const QMap<QString, QVariant> *value) {
   self->initialProperties = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+#include <QtQml/QtQml>
+#include <QtQml/qqmlengine.h>
+
+//  reads the data member QPointer<QQuickItem> QQuickViewPrivate::root
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QQuickViewPrivate4root(QQuickViewPrivate *self) {
+  return (self->root).data();
+}
+
+//  writes the data member QPointer<QQuickItem> QQuickViewPrivate::root
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate4root(
+    QQuickViewPrivate *self,
+    QQuickItem *value) {
+  self->root = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQmlEngine> QQuickViewPrivate::engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_17QQuickViewPrivate6engine(QQuickViewPrivate *self) {
+  return (self->engine).data();
+}
+
+//  writes the data member QPointer<QQmlEngine> QQuickViewPrivate::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate6engine(
+    QQuickViewPrivate *self,
+    QQmlEngine *value) {
+  self->engine = QPointer<QQmlEngine>(value);
+}

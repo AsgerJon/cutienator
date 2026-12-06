@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -33,9 +33,9 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontDialogOptions that has a ritual and that Python
-  can call so far, 6 names in all: 'windowTitle', 'setWindowTitle',
-  'setOption', 'testOption', 'setOptions', 'options'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  can call so far, 8 names in all: 'create', 'clone', 'windowTitle',
+  'setWindowTitle', 'setOption', 'testOption', 'setOptions', 'options'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QFontDialogOptions that Python can read are attributes, 1 in all: 'd'; see
   the section 'NAMESPACE'.
 
@@ -44,10 +44,6 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QFontDialogOptions::~QFontDialogOptions()': the destructor: Python
     never removes a C++ QFontDialogOptions.
-  - Qt's 'QSharedPointer<QFontDialogOptions> QFontDialogOptions::create()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QFontDialogOptions> QFontDialogOptions::clone()
-    const': gives a type Python has no way to take yet.
   - Qt's 'writes the data member QFontDialogOptionsPrivate *
     QFontDialogOptions::d': a data member of a type Python has no way to hand
     over yet.
@@ -68,9 +64,6 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFontDialogOptions.
-  - Each name of Qt's QFontDialogOptions that has no cute function yet,
-    'clone', 'create', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontDialogOptions, each a class in here as
@@ -95,6 +88,31 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def create() -> Optional[QFontDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFontDialogOptions>
+    QFontDialogOptions::create()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdialogoptions.html#create
+
+    Returns
+    -------
+
+    Optional[QFontDialogOptions]
+      The cute object the QSharedPointer<QFontDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFontDialogOptions> QFontDialogOptions::create()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QFontDialogOptions6createEv',
+    )
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QFontDialogOptions__qsp_QFontDialogOptions')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +149,28 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
     #  reads the data member QFontDialogOptionsPrivate *
     #      QFontDialogOptions::d
     return self.uglySide.call('ritual_get_18QFontDialogOptions1d')
+
+  def clone(self) -> Optional[QFontDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFontDialogOptions>
+    QFontDialogOptions::clone() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdialogoptions.html#clone
+
+    Returns
+    -------
+
+    Optional[QFontDialogOptions]
+      The cute object the QSharedPointer<QFontDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFontDialogOptions> QFontDialogOptions::clone() const
+    address = self.uglySide.call('ritual_ZNK18QFontDialogOptions5cloneEv')
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QFontDialogOptions__qsp_QFontDialogOptions')
 
   def windowTitle(self) -> str:
     """
@@ -312,25 +352,3 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def clone(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFontDialogOptions> QFontDialogOptions::clone()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFontDialogOptions.clone' has no cute function yet. Qt's "
-        "'QSharedPointer<QFontDialogOptions> QFontDialogOptions::clone() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFontDialogOptions> QFontDialogOptions::create()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFontDialogOptions.create' has no cute function yet. Qt's "
-        "'QSharedPointer<QFontDialogOptions> QFontDialogOptions::create()': "
-        "gives a type Python has no way to take yet.")

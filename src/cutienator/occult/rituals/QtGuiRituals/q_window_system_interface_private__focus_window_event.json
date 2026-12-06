@@ -19,6 +19,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate16FocusWindowEvent6reason": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate16FocusWindowEvent7focused": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate16FocusWindowEvent7focused": [
+      "nothing", "address", "address"
     ]
   }
 }

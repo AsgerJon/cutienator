@@ -25,7 +25,7 @@ from ..QtCore import Qt
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QBrush, QPainter
   from . import QSvgExtraStates, QSvgNode, QSvgPaintServer
@@ -37,6 +37,7 @@ else:
   QPainter = WAIT['QPainter']
   QSvgExtraStates = WAIT['QSvgExtraStates']
   QSvgNode = WAIT['QSvgNode']
+  QSvgPaintServer = WAIT['QSvgPaintServer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -59,22 +60,23 @@ class QSvgFillStyle(QSvgStyleProperty):
   -----------
 
   Every function of Qt's QSvgFillStyle that has a ritual and that Python can
-  call so far, 12 names in all: 'apply', 'revert', 'type', 'setFillRule',
-  'setFillOpacity', 'setBrush', 'qbrush', 'fillOpacity', 'fillRule',
-  'paintServer', 'setPaintStyleId', 'paintStyleId'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QSvgFillStyle
-  that Python can read are attributes, 10 in all: 'm_fill', 'm_oldFill',
-  'm_fillRule', 'm_oldFillRule', 'm_fillOpacity', 'm_oldFillOpacity',
-  'm_paintStyleId', 'm_fillRuleSet', 'm_fillOpacitySet', 'm_fillSet'; see the
-  section 'NAMESPACE'.
+  call so far, 13 names in all: 'apply', 'revert', 'type', 'setFillRule',
+  'setFillOpacity', 'setPaintServer', 'setBrush', 'qbrush', 'fillOpacity',
+  'fillRule', 'paintServer', 'setPaintStyleId', 'paintStyleId'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSvgFillStyle that Python can read are attributes, 11 in all: 'm_fill',
+  'm_oldFill', 'm_paintServer', 'm_fillRule', 'm_oldFillRule',
+  'm_fillOpacity', 'm_oldFillOpacity', 'm_paintStyleId', 'm_fillRuleSet',
+  'm_fillOpacitySet', 'm_fillSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgFillStyle::~QSvgFillStyle()': the destructor: Python removes
     its C++ QSvgFillStyle by it, and has no other use for it.
-  - Qt's 'void QSvgFillStyle::setPaintServer(QSvgPaintServerSharedPtr
-    paintServer)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QSvgPaintServerSharedPtr
+    QSvgFillStyle::m_paintServer': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -88,9 +90,6 @@ class QSvgFillStyle(QSvgStyleProperty):
     is as in C++.
   - A function giving a QSvgFillStyle back gives a copy the ritual made for
     Python, in a new cute QSvgFillStyle.
-  - Each name of Qt's QSvgFillStyle that has no cute function yet,
-    'setPaintServer', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +126,7 @@ class QSvgFillStyle(QSvgStyleProperty):
   #  function writing it, and writing it is refused.
   m_fill = Field()
   m_oldFill = Field()
+  m_paintServer = Field()
   m_fillRule = Field()
   m_oldFillRule = Field()
   m_fillOpacity = Field()
@@ -165,6 +165,21 @@ class QSvgFillStyle(QSvgStyleProperty):
     address = self.uglySide.call('ritual_get_13QSvgFillStyle9m_oldFill')
     from ..QtGui import QBrush
     return QBrush._cuteInside(address, self)
+
+  @m_paintServer.GET
+  def _getM_paintServer(self) -> Optional[QSvgPaintServer]:
+    """
+    Reads Qt's data member 'QSvgPaintServerSharedPtr
+    QSvgFillStyle::m_paintServer'.
+    """
+    #  reads the data member QSvgPaintServerSharedPtr
+    #      QSvgFillStyle::m_paintServer
+    address = self.uglySide.call('ritual_get_13QSvgFillStyle13m_paintServer')
+    from . import QSvgPaintServer
+    return QSvgPaintServer._cuteShared(
+        address,
+        'QtSvg',
+        'QSvgFillStyle__ssp_QSvgPaintServer')
 
   @m_fillRule.GET
   def _getM_fillRule(self) -> Qt.FillRule:
@@ -488,6 +503,32 @@ class QSvgFillStyle(QSvgStyleProperty):
     #  void QSvgFillStyle::setFillOpacity(qreal opacity)
     self.uglySide.call('ritual_ZN13QSvgFillStyle14setFillOpacityEd', opacity)
 
+  @overload(QSvgPaintServer)
+  @overload(NoneType)
+  def setPaintServer(self, paintServer: Optional[QSvgPaintServer]) -> None:
+    """
+    Calls Qt's 'void QSvgFillStyle::setPaintServer(QSvgPaintServerSharedPtr
+    paintServer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgfillstyle.html#setPaintServer
+
+    Parameters
+    ----------
+
+    paintServer : Optional[QSvgPaintServer]
+      Passed on as a std::shared_ptr<QSvgPaintServer> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QSvgFillStyle::setPaintServer(QSvgPaintServerSharedPtr
+    #      paintServer)
+    self.uglySide.call(
+        'ritual_ZN13QSvgFillStyle14setPaintServerESt10shared_ptrI15QSvgPain'
+        'tServerE',
+        self._sharedOf(paintServer, 'QtSvg',
+        'QSvgFillStyle__ssp_QSvgPaintServer'),
+    )
+
   @overload(QBrush)
   def setBrush(self, brush: QBrush) -> None:
     """
@@ -672,14 +713,3 @@ class QSvgFillStyle(QSvgStyleProperty):
       ritual = (
           'ritual_own_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates')
     self.uglySide.call(ritual, self._addressOf(p), self._addressOf(states))
-
-  @staticmethod
-  def setPaintServer(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgFillStyle::setPaintServer(QSvgPaintServerSharedPtr
-    paintServer)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgFillStyle.setPaintServer' has no cute function yet. Qt's "
-        "'void QSvgFillStyle::setPaintServer(QSvgPaintServerSharedPtr "
-        "paintServer)': takes a type Python has no way to hand over yet.")

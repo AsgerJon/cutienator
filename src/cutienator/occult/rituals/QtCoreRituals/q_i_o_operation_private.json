@@ -40,6 +40,10 @@
     "ritual_get_19QIOOperationPrivate5state": ["unsigned char", "address"],
     "ritual_set_19QIOOperationPrivate5state": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QIOOperationPrivate4file": ["address", "address"],
+    "ritual_set_19QIOOperationPrivate4file": [
+      "nothing", "address", "address"
     ]
   }
 }

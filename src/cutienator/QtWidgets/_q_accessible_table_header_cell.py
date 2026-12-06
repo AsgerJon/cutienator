@@ -57,8 +57,15 @@ class QAccessibleTableHeaderCell(QAccessibleInterface):
   'rect', 'isValid', 'childAt', 'childCount', 'indexOfChild', 'text',
   'setText', 'parent', 'child', 'headerView'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QAccessibleTableHeaderCell
-  that Python can read are attributes, 2 in all: 'index', 'orientation'; see
-  the section 'NAMESPACE'.
+  that Python can read are attributes, 3 in all: 'view', 'index',
+  'orientation'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QAbstractItemView>
+    QAccessibleTableHeaderCell::view': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -95,6 +102,7 @@ class QAccessibleTableHeaderCell(QAccessibleInterface):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  view = Field()
   index = Field()
   orientation = Field()
 
@@ -103,6 +111,20 @@ class QAccessibleTableHeaderCell(QAccessibleInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @view.GET
+  def _getView(self) -> Optional[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractItemView>
+    QAccessibleTableHeaderCell::view'.
+    """
+    #  reads the data member QPointer<QAbstractItemView>
+    #      QAccessibleTableHeaderCell::view
+    address = self.uglySide.call(
+        'ritual_get_26QAccessibleTableHeaderCell4view',
+    )
+    from . import QAbstractItemView
+    return QAbstractItemView._cuteAt(address)
 
   @index.GET
   def _getIndex(self) -> int:

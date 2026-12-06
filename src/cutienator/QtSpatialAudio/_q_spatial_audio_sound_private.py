@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QObjectPrivate
+from . import QSpatialAudioPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -31,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QUrl = WAIT['QUrl']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSpatialAudioSoundPrivate(QObjectPrivate):
@@ -45,23 +50,28 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QSpatialAudioSoundPrivate that has a ritual and that
-  Python can call so far, 14 names in all: 'url', 'loadUrl', 'setVolume',
+  Python can call so far, 15 names in all: 'url', 'loadUrl', 'setVolume',
   'volume', 'loops', 'setLoops', 'autoPlay', 'setAutoPlay',
-  'updateRoomEffects', 'play', 'pause', 'stop', 'state', 'applyVolume'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QSpatialAudioSoundPrivate that
-  Python can read are attributes, 9 in all: 'nchannels', 'engine',
-  'sourceId', 'm_state', 'm_autoPlay', 'm_volume', 'm_loops', 'm_buffer',
-  'm_url'; see the section 'NAMESPACE'.
+  'updateRoomEffects', 'play', 'pause', 'stop', 'state', 'applyVolume',
+  'setState'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  QSpatialAudioSoundPrivate that Python can read are attributes, 11 in all:
+  'nchannels', 'engine', 'sourceId', 'm_state', 'm_autoPlay', 'm_volume',
+  'm_loops', 'm_sample', 'm_buffer', 'm_url', 'm_playbackState'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSpatialAudioSoundPrivate::setState(SharedPlaybackState a0)':
-    takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SharedSamplePtr
+    QSpatialAudioSoundPrivate::m_sample': a data member of a type Python has
+    no way to hand over yet.
   - Qt's 'writes the data member std::optional<QAudioBuffer>
     QSpatialAudioSoundPrivate::m_buffer': a data member of a type Python has
     no way to hand over yet.
+  - Qt's 'writes the data member SharedPlaybackState
+    QSpatialAudioSoundPrivate::m_playbackState': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -82,8 +92,8 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QSpatialAudioSoundPrivate.
   - Each name of Qt's QSpatialAudioSoundPrivate that has no cute function
-    yet, '__init__', 'getAPI', 'setState', 'withResonanceApi', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'getAPI', 'withResonanceApi', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSpatialAudioSoundPrivate, each a class in
@@ -152,8 +162,10 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
   m_autoPlay = Field()
   m_volume = Field()
   m_loops = Field()
+  m_sample = Field()
   m_buffer = Field()
   m_url = Field()
+  m_playbackState = Field()
 
   #  Virtual Variables
 
@@ -236,6 +248,23 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
         'ritual_get_25QSpatialAudioSoundPrivate7m_loops',
     )
 
+  @m_sample.GET
+  def _getM_sample(self) -> Optional[QSample]:
+    """
+    Reads Qt's data member 'SharedSamplePtr
+    QSpatialAudioSoundPrivate::m_sample'.
+    """
+    #  reads the data member SharedSamplePtr
+    #      QSpatialAudioSoundPrivate::m_sample
+    address = self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate8m_sample',
+    )
+    from ..QtMultimedia import QSample
+    return QSample._cuteShared(
+        address,
+        'QtSpatialAudio',
+        'QSpatialAudioSoundPrivate__ssp_QSample')
+
   @m_buffer.GET
   def _getM_buffer(self) -> Optional[QAudioBuffer]:
     """
@@ -266,6 +295,26 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
     )
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @m_playbackState.GET
+  def _getM_playbackState(
+      self,
+  ) -> Optional[QSpatialAudioPrivate.QSpatialAudioPlaybackState]:
+    """
+    Reads Qt's data member 'QSpatialAudioSoundPrivate::SharedPlaybackState
+    QSpatialAudioSoundPrivate::m_playbackState'.
+    """
+    #  reads the data member SharedPlaybackState
+    #      QSpatialAudioSoundPrivate::m_playbackState
+    address = self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate15m_playbackState',
+    )
+    return QSpatialAudioPrivate.QSpatialAudioPlaybackState._cuteShared(
+        address,
+        'QtSpatialAudio',
+        (
+            'QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialA'
+            'udioPlaybackState'))
 
   def url(self) -> QUrl:
     """
@@ -469,6 +518,37 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
         'ritual_ZN25QSpatialAudioSoundPrivate11setAutoPlayEb', enabled,
     )
 
+  @overload(WAIT['QSpatialAudioPrivate.QSpatialAudioPlaybackState'])
+  @overload(NoneType)
+  def setState(
+      self,
+      state: Optional[QSpatialAudioPrivate.QSpatialAudioPlaybackState],
+  ) -> None:
+    """
+    Calls Qt's 'void QSpatialAudioSoundPrivate::setState(SharedPlaybackState
+    a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspatialaudiosoundprivate.html#setState
+
+    Parameters
+    ----------
+
+    state : Optional[QSpatialAudioPrivate.QSpatialAudioPlaybackState]
+      Passed on as a
+      std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> Qt
+      shares the object by: the one the object holds, or, for an object
+      Python owned alone, a first one, which takes the object over. None is
+      passed on as no object.
+    """
+    #  void QSpatialAudioSoundPrivate::setState(SharedPlaybackState a0)
+    self.uglySide.call(
+        'ritual_ZN25QSpatialAudioSoundPrivate8setStateESt10shared_ptrIN20QS'
+        'patialAudioPrivate26QSpatialAudioPlaybackStateEE',
+        self._sharedOf(state, 'QtSpatialAudio',
+        'QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,17 +686,6 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: member access into incomplete "
         "type 'element_type' (aka 'vraudio::ResonanceAudio').")
-
-  @staticmethod
-  def setState(*__, **_) -> Never:
-    """
-    Qt's 'void QSpatialAudioSoundPrivate::setState(SharedPlaybackState a0)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSpatialAudioSoundPrivate.setState' has no cute function yet. "
-        "Qt's 'void QSpatialAudioSoundPrivate::setState(SharedPlaybackState "
-        "a0)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def withResonanceApi(*__, **_) -> Never:

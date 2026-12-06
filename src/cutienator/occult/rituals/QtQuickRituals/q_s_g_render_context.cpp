@@ -1054,3 +1054,21 @@ void ritual_set_16QSGRenderContext20m_fontEnginesToClean(
     const QHash<QFontEngine *, int> *value) {
   self->m_fontEnginesToClean = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QSGContext> QSGRenderContext::m_sg
+extern "C" Q_DECL_EXPORT
+QSGContext *ritual_get_16QSGRenderContext4m_sg(QSGRenderContext *self) {
+  return (self->m_sg).data();
+}
+
+//  writes the data member QPointer<QSGContext> QSGRenderContext::m_sg
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGRenderContext4m_sg(
+    QSGRenderContext *self,
+    QSGContext *value) {
+  self->m_sg = QPointer<QSGContext>(value);
+}

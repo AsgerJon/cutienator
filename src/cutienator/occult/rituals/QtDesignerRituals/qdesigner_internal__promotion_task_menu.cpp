@@ -363,3 +363,26 @@ void ritual_set_18qdesigner_internal17PromotionTaskMenu13m_demoteLabel(
     const QString *value) {
   self->m_demoteLabel = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::PromotionTaskMenu::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal17PromotionTaskMenu8m_widget(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return (self->m_widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::PromotionTaskMenu::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu8m_widget(
+    qdesigner_internal::PromotionTaskMenu *self,
+    QWidget *value) {
+  self->m_widget = QPointer<QWidget>(value);
+}

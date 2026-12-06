@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +58,9 @@ class QSSGRhiQuadRenderer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGRhiQuadRenderer that has a ritual and that
   Python can call so far, 4 names in all: 'prepareQuad', 'recordRenderQuad',
   'recordRenderQuadPass', 'ensureBuffers'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QSSGRhiQuadRenderer that
+  Python can read are attributes, 2 in all: 'm_vbuf', 'm_ibuf'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +68,12 @@ class QSSGRhiQuadRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRhiQuadRenderer::~QSSGRhiQuadRenderer()': the destructor:
     Python removes its C++ QSSGRhiQuadRenderer by it, and has no other use
     for it.
+  - Qt's 'writes the data member QSSGRhiBufferPtr
+    QSSGRhiQuadRenderer::m_vbuf': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QSSGRhiBufferPtr
+    QSSGRhiQuadRenderer::m_ibuf': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -120,12 +129,45 @@ class QSSGRhiQuadRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiQuadRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_vbuf = Field()
+  m_ibuf = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vbuf.GET
+  def _getM_vbuf(self) -> Optional[QSSGRhiBuffer]:
+    """
+    Reads Qt's data member 'QSSGRhiBufferPtr QSSGRhiQuadRenderer::m_vbuf'.
+    """
+    #  reads the data member QSSGRhiBufferPtr QSSGRhiQuadRenderer::m_vbuf
+    address = self.uglySide.call('ritual_get_19QSSGRhiQuadRenderer6m_vbuf')
+    from . import QSSGRhiBuffer
+    return QSSGRhiBuffer._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRhiQuadRenderer__ssp_QSSGRhiBuffer')
+
+  @m_ibuf.GET
+  def _getM_ibuf(self) -> Optional[QSSGRhiBuffer]:
+    """
+    Reads Qt's data member 'QSSGRhiBufferPtr QSSGRhiQuadRenderer::m_ibuf'.
+    """
+    #  reads the data member QSSGRhiBufferPtr QSSGRhiQuadRenderer::m_ibuf
+    address = self.uglySide.call('ritual_get_19QSSGRhiQuadRenderer6m_ibuf')
+    from . import QSSGRhiBuffer
+    return QSSGRhiBuffer._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRhiQuadRenderer__ssp_QSSGRhiBuffer')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

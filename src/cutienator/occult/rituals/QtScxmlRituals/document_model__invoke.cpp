@@ -448,3 +448,45 @@ void ritual_list_drop_DocumentModel__Invoke_ptr(
     QList<DocumentModel::Invoke *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSharedPointer<ScxmlDocument>
+//      DocumentModel::Invoke::content
+extern "C" Q_DECL_EXPORT
+QSharedPointer<DocumentModel::ScxmlDocument> *ritual_get_13DocumentModel6Invoke7content(
+    DocumentModel::Invoke *self) {
+  return new QSharedPointer<DocumentModel::ScxmlDocument>(self->content);
+}
+
+//  writes the data member QSharedPointer<ScxmlDocument>
+//      DocumentModel::Invoke::content
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Invoke7content(
+    DocumentModel::Invoke *self,
+    const QSharedPointer<DocumentModel::ScxmlDocument> *value) {
+  self->content = value ? *value : QSharedPointer<DocumentModel::ScxmlDocument>();
+}
+
+//  a QSharedPointer<DocumentModel::ScxmlDocument> Python holds (get)
+extern "C" Q_DECL_EXPORT
+DocumentModel::ScxmlDocument *ritual_get_DocumentModel_Invoke__qsp_DocumentModel_ScxmlDocument(
+    QSharedPointer<DocumentModel::ScxmlDocument> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<DocumentModel::ScxmlDocument> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<DocumentModel::ScxmlDocument> *ritual_share_DocumentModel_Invoke__qsp_DocumentModel_ScxmlDocument(
+    DocumentModel::ScxmlDocument *self) {
+  return new QSharedPointer<DocumentModel::ScxmlDocument>(self);
+}
+
+//  a QSharedPointer<DocumentModel::ScxmlDocument> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_DocumentModel_Invoke__qsp_DocumentModel_ScxmlDocument(
+    QSharedPointer<DocumentModel::ScxmlDocument> *self) {
+  delete self;
+}

@@ -335,6 +335,24 @@
     ],
     "ritual_set_35QVirtualKeyboardInputContextPrivate10activeKeys": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate10inputPanel": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate10inputPanel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate6dimmer": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate6dimmer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate16keyboardObserver": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate16keyboardObserver": [
+      "nothing", "address", "address"
     ]
   }
 }

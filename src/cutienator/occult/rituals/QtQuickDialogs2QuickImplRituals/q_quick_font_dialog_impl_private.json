@@ -35,6 +35,21 @@
     ],
     "ritual_set_27QQuickFontDialogImplPrivate11currentFont": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFontDialogImplPrivate7options": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFontDialogImplPrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickFontDialogImplPrivate__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickFontDialogImplPrivate__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickFontDialogImplPrivate__qsp_QFontDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

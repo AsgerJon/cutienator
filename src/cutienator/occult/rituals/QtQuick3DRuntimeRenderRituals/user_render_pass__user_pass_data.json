@@ -39,6 +39,21 @@
     ],
     "ritual_set_14UserRenderPass12UserPassData5index": [
       "nothing", "address", "long long"
+    ],
+    "ritual_get_14UserRenderPass12UserPassData17renderableTexture": [
+      "address", "address"
+    ],
+    "ritual_set_14UserRenderPass12UserPassData17renderableTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_UserRenderPass_UserPassData__ssp_QSSGRhiRenderableTextureV2": [
+      "address", "address"
+    ],
+    "ritual_share_UserRenderPass_UserPassData__ssp_QSSGRhiRenderableTextureV2": [
+      "address", "address"
+    ],
+    "ritual_drop_UserRenderPass_UserPassData__ssp_QSSGRhiRenderableTextureV2": [
+      "nothing", "address"
     ]
   }
 }

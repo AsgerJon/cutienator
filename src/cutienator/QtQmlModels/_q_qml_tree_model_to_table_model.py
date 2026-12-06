@@ -74,10 +74,10 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   'disableSignalAggregation', 'isAggregatingSignals', 'emitQueuedSignals',
   'connectToModel'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQmlTreeModelToTableModel that Python can read are
-  attributes, 9 in all: 'm_rootIndex', 'm_items', 'm_expandedItems',
-  'm_itemsToExpand', 'm_lastItemIndex', 'm_visibleRowsMoved',
-  'm_modelLayoutChanged', 'm_signalAggregatorStack', 'm_queuedDataChanged';
-  see the section 'NAMESPACE'.
+  attributes, 10 in all: 'm_model', 'm_rootIndex', 'm_items',
+  'm_expandedItems', 'm_itemsToExpand', 'm_lastItemIndex',
+  'm_visibleRowsMoved', 'm_modelLayoutChanged', 'm_signalAggregatorStack',
+  'm_queuedDataChanged'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +89,9 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   - Qt's 'void QQmlTreeModelToTableModel::queueDataChanged(int top, int
     bottom, std::initializer_list<int> roles)': takes a type Python has no
     way to hand over yet.
+  - Qt's 'writes the data member QPointer<QAbstractItemModel>
+    QQmlTreeModelToTableModel::m_model': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1003,6 +1006,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_model = Field()
   m_rootIndex = Field()
   m_items = Field()
   m_expandedItems = Field()
@@ -1018,6 +1022,19 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractItemModel>
+    QQmlTreeModelToTableModel::m_model'.
+    """
+    #  reads the data member QPointer<QAbstractItemModel>
+    #      QQmlTreeModelToTableModel::m_model
+    address = self.uglySide.call(
+        'ritual_get_25QQmlTreeModelToTableModel7m_model',
+    )
+    return QAbstractItemModel._cuteAt(address)
 
   @m_rootIndex.GET
   def _getM_rootIndex(self) -> QPersistentModelIndex:

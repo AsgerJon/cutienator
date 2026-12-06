@@ -56,14 +56,17 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   can call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's SkyboxCubeMapPass that Python
-  can read are attributes, 4 in all: 'layer', 'rpDesc', 'ps',
-  'skipTonemapping'; see the section 'NAMESPACE'.
+  can read are attributes, 5 in all: 'skyBoxCubeShader', 'layer', 'rpDesc',
+  'ps', 'skipTonemapping'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'SkyboxCubeMapPass::~SkyboxCubeMapPass()': the destructor: Python
     removes its C++ SkyboxCubeMapPass by it, and has no other use for it.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    SkyboxCubeMapPass::skyBoxCubeShader': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -116,6 +119,7 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  skyBoxCubeShader = Field()
   layer = Field()
   rpDesc = Field()
   ps = Field()
@@ -126,6 +130,23 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @skyBoxCubeShader.GET
+  def _getSkyBoxCubeShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    SkyboxCubeMapPass::skyBoxCubeShader'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      SkyboxCubeMapPass::skyBoxCubeShader
+    address = self.uglySide.call(
+        'ritual_get_17SkyboxCubeMapPass16skyBoxCubeShader',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'SkyboxCubeMapPass__ssp_QSSGRhiShaderPipeline')
 
   @layer.GET
   def _getLayer(self) -> Optional[QSSGRenderLayer]:

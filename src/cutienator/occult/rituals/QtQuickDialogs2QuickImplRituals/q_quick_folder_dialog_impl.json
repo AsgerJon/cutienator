@@ -71,6 +71,15 @@
     ],
     "ritual_drop_QQuickFolderDialogImpl__QSharedPointer_QFileDialogOptions": [
       "nothing", "address"
+    ],
+    "ritual_get_QQuickFolderDialogImpl__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickFolderDialogImpl__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickFolderDialogImpl__qsp_QFileDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

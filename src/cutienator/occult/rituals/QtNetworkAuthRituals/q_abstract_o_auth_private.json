@@ -59,6 +59,18 @@
     "ritual_get_21QAbstractOAuthPrivate11contentType": ["int", "address"],
     "ritual_set_21QAbstractOAuthPrivate11contentType": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractOAuthPrivate12replyHandler": [
+      "address", "address"
+    ],
+    "ritual_set_21QAbstractOAuthPrivate12replyHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAbstractOAuthPrivate27networkAccessManagerPointer": [
+      "address", "address"
+    ],
+    "ritual_set_21QAbstractOAuthPrivate27networkAccessManagerPointer": [
+      "nothing", "address", "address"
     ]
   }
 }

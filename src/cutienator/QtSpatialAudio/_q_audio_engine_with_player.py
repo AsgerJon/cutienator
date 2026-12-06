@@ -17,10 +17,11 @@ from typing import TYPE_CHECKING
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from . import QAudioEnginePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtMultimedia import QAudioFormat
 
@@ -41,8 +42,18 @@ class QAudioEngineWithPlayer(QAudioEnginePrivate):
   Python can call so far, 1 name in all: 'audioFormat'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QAudioEngineWithPlayer that Python can read are
-  attributes, 3 in all: 'm_device', 'm_format', 'm_paused'; see the section
-  'NAMESPACE'.
+  attributes, 5 in all: 'm_device', 'm_format', 'm_playbackEngine',
+  'm_engineVoice', 'm_paused'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member std::shared_ptr<QRtAudioEngine>
+    QAudioEngineWithPlayer::m_playbackEngine': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QRtAudioEngineVoice>
+    QAudioEngineWithPlayer::m_engineVoice': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -90,6 +101,8 @@ class QAudioEngineWithPlayer(QAudioEnginePrivate):
   #  changed has no function writing it, and writing it is refused.
   m_device = Field()
   m_format = Field()
+  m_playbackEngine = Field()
+  m_engineVoice = Field()
   m_paused = Field()
 
   #  Virtual Variables
@@ -127,6 +140,46 @@ class QAudioEngineWithPlayer(QAudioEnginePrivate):
     )
     from ..QtMultimedia import QAudioFormat
     return QAudioFormat._cuteInside(address, self)
+
+  @m_playbackEngine.GET
+  def _getM_playbackEngine(
+      self,
+  ) -> Optional[QtMultimediaPrivate.QRtAudioEngine]:
+    """
+    Reads Qt's data member
+    'std::shared_ptr<QAudioEngineWithPlayer::QRtAudioEngine>
+    QAudioEngineWithPlayer::m_playbackEngine'.
+    """
+    #  reads the data member std::shared_ptr<QRtAudioEngine>
+    #      QAudioEngineWithPlayer::m_playbackEngine
+    address = self.uglySide.call(
+        'ritual_get_22QAudioEngineWithPlayer16m_playbackEngine',
+    )
+    return QtMultimediaPrivate.QRtAudioEngine._cuteShared(
+        address,
+        'QtSpatialAudio',
+        'QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine')
+
+  @m_engineVoice.GET
+  def _getM_engineVoice(
+      self,
+  ) -> Optional[QtMultimediaPrivate.QRtAudioEngineVoice]:
+    """
+    Reads Qt's data member
+    'std::shared_ptr<QAudioEngineWithPlayer::QRtAudioEngineVoice>
+    QAudioEngineWithPlayer::m_engineVoice'.
+    """
+    #  reads the data member std::shared_ptr<QRtAudioEngineVoice>
+    #      QAudioEngineWithPlayer::m_engineVoice
+    address = self.uglySide.call(
+        'ritual_get_22QAudioEngineWithPlayer13m_engineVoice',
+    )
+    return QtMultimediaPrivate.QRtAudioEngineVoice._cuteShared(
+        address,
+        'QtSpatialAudio',
+        (
+            'QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngin'
+            'eVoice'))
 
   @m_paused.GET
   def _getM_paused(self) -> bool:

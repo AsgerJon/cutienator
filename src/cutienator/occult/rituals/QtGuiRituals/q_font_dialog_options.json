@@ -29,6 +29,15 @@
       "nothing", "address"
     ],
     "ritual_get_18QFontDialogOptions1d": ["address", "address"],
-    "ritual_set_18QFontDialogOptions1d": ["nothing", "address", "address"]
+    "ritual_set_18QFontDialogOptions1d": ["nothing", "address", "address"],
+    "ritual_get_QFontDialogOptions__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QFontDialogOptions__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QFontDialogOptions__qsp_QFontDialogOptions": [
+      "nothing", "address"
+    ]
   }
 }

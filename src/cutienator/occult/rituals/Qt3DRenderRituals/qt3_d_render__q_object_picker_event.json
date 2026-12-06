@@ -15,6 +15,21 @@
     ],
     "ritual_set_10Qt3DRender18QObjectPickerEvent14viewportNodeId": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender18QObjectPickerEvent5event": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender18QObjectPickerEvent5event": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_QObjectPickerEvent__qsp_Qt3DRender_QPickEvent": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QObjectPickerEvent__qsp_Qt3DRender_QPickEvent": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QObjectPickerEvent__qsp_Qt3DRender_QPickEvent": [
+      "nothing", "address"
     ]
   }
 }

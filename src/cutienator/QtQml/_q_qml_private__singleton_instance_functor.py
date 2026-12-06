@@ -51,7 +51,7 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 1 name in all: '__call__'. It can
   be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QQmlPrivate::SingletonInstanceFunctor that Python can read are attributes,
-  1 in all: 'm_engine'; see the section 'NAMESPACE'.
+  2 in all: 'm_object', 'm_engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +60,9 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
     'QQmlPrivate::SingletonInstanceFunctor::~SingletonInstanceFunctor()': the
     destructor: Python removes its C++ QQmlPrivate::SingletonInstanceFunctor
     by it, and has no other use for it.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQmlPrivate::SingletonInstanceFunctor::m_object': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -104,6 +107,7 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_object = Field()
   m_engine = Field()
 
   #  Virtual Variables
@@ -111,6 +115,20 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QQmlPrivate::SingletonInstanceFunctor::m_object'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QQmlPrivate::SingletonInstanceFunctor::m_object
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate24SingletonInstanceFunctor8m_object',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @m_engine.GET
   def _getM_engine(self) -> Optional[QQmlEngine]:

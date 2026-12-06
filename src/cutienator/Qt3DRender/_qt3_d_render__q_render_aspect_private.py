@@ -63,11 +63,15 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   'loadRendererPlugin', 'processMouseEvent', 'processKeyEvent',
   'configurePlugin'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's Qt3DRender::QRenderAspectPrivate that Python can
-  read are attributes, 11 in all: 'm_nodeManagers', 'm_renderer',
+  read are attributes, 21 in all: 'm_nodeManagers', 'm_renderer',
   'm_initialized', 'm_renderAfterJobs', 'm_sceneImportersLoaded',
   'm_sceneImporters', 'm_loadedPlugins', 'm_renderPlugins',
-  'm_offscreenHelper', 'm_screen', 'm_submissionType'; see the section
-  'NAMESPACE'.
+  'm_offscreenHelper', 'm_screen', 'm_updateTreeEnabledJob',
+  'm_worldTransformJob', 'm_expandBoundingVolumeJob',
+  'm_calculateBoundingVolumeJob', 'm_updateWorldBoundingVolumeJob',
+  'm_updateSkinningPaletteJob', 'm_updateLevelOfDetailJob',
+  'm_updateEntityLayersJob', 'm_pickBoundingVolumeJob', 'm_rayCastingJob',
+  'm_submissionType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +90,36 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DRender::QRenderAspectPrivate::createPreRendererJobs() const': gives a
     type Python has no way to take yet.
+  - Qt's 'writes the data member Render::UpdateTreeEnabledJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateTreeEnabledJob': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::UpdateWorldTransformJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_worldTransformJob': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::ExpandBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_expandBoundingVolumeJob': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::CalculateBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_calculateBoundingVolumeJob': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::UpdateWorldBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateWorldBoundingVolumeJob': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::UpdateSkinningPaletteJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateSkinningPaletteJob': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::UpdateLevelOfDetailJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateLevelOfDetailJob': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::UpdateEntityLayersJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateEntityLayersJob': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::PickBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_pickBoundingVolumeJob': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member Render::RayCastingJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_rayCastingJob': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -255,6 +289,16 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   m_renderPlugins = Field()
   m_offscreenHelper = Field()
   m_screen = Field()
+  m_updateTreeEnabledJob = Field()
+  m_worldTransformJob = Field()
+  m_expandBoundingVolumeJob = Field()
+  m_calculateBoundingVolumeJob = Field()
+  m_updateWorldBoundingVolumeJob = Field()
+  m_updateSkinningPaletteJob = Field()
+  m_updateLevelOfDetailJob = Field()
+  m_updateEntityLayersJob = Field()
+  m_pickBoundingVolumeJob = Field()
+  m_rayCastingJob = Field()
   m_submissionType = Field()
 
   #  Virtual Variables
@@ -402,6 +446,213 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     )
     from ..QtGui import QScreen
     return QScreen._cuteAt(address)
+
+  @m_updateTreeEnabledJob.GET
+  def _getM_updateTreeEnabledJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.UpdateTreeEnabledJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UpdateTreeEnabledJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateTreeEnabledJob'.
+    """
+    #  reads the data member Render::UpdateTreeEnabledJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_updateTreeEnabledJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate22m_updateTreeEnabled'
+        'Job',
+    )
+    return Qt3DRender.Render.UpdateTreeEnabledJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Update'
+            'TreeEnabledJob'))
+
+  @m_worldTransformJob.GET
+  def _getM_worldTransformJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.UpdateWorldTransformJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UpdateWorldTransformJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_worldTransformJob'.
+    """
+    #  reads the data member Render::UpdateWorldTransformJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_worldTransformJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate19m_worldTransformJob',
+    )
+    return Qt3DRender.Render.UpdateWorldTransformJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Update'
+            'WorldTransformJob'))
+
+  @m_expandBoundingVolumeJob.GET
+  def _getM_expandBoundingVolumeJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.ExpandBoundingVolumeJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::ExpandBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_expandBoundingVolumeJob'.
+    """
+    #  reads the data member Render::ExpandBoundingVolumeJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_expandBoundingVolumeJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate25m_expandBoundingVol'
+        'umeJob',
+    )
+    return Qt3DRender.Render.ExpandBoundingVolumeJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Expand'
+            'BoundingVolumeJob'))
+
+  @m_calculateBoundingVolumeJob.GET
+  def _getM_calculateBoundingVolumeJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.CalculateBoundingVolumeJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::CalculateBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_calculateBoundingVolumeJob'.
+    """
+    #  reads the data member Render::CalculateBoundingVolumeJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_calculateBoundingVolumeJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate28m_calculateBounding'
+        'VolumeJob',
+    )
+    return Qt3DRender.Render.CalculateBoundingVolumeJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Calcul'
+            'ateBoundingVolumeJob'))
+
+  @m_updateWorldBoundingVolumeJob.GET
+  def _getM_updateWorldBoundingVolumeJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.UpdateWorldBoundingVolumeJob]:
+    """
+    Reads Qt's data member
+    'Qt3DRender::Render::UpdateWorldBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateWorldBoundingVolumeJob'.
+    """
+    #  reads the data member Render::UpdateWorldBoundingVolumeJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_updateWorldBoundingVolumeJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate30m_updateWorldBoundi'
+        'ngVolumeJob',
+    )
+    return Qt3DRender.Render.UpdateWorldBoundingVolumeJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Update'
+            'WorldBoundingVolumeJob'))
+
+  @m_updateSkinningPaletteJob.GET
+  def _getM_updateSkinningPaletteJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.UpdateSkinningPaletteJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UpdateSkinningPaletteJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateSkinningPaletteJob'.
+    """
+    #  reads the data member Render::UpdateSkinningPaletteJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_updateSkinningPaletteJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate26m_updateSkinningPal'
+        'etteJob',
+    )
+    return Qt3DRender.Render.UpdateSkinningPaletteJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Update'
+            'SkinningPaletteJob'))
+
+  @m_updateLevelOfDetailJob.GET
+  def _getM_updateLevelOfDetailJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.UpdateLevelOfDetailJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UpdateLevelOfDetailJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateLevelOfDetailJob'.
+    """
+    #  reads the data member Render::UpdateLevelOfDetailJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_updateLevelOfDetailJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate24m_updateLevelOfDeta'
+        'ilJob',
+    )
+    return Qt3DRender.Render.UpdateLevelOfDetailJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Update'
+            'LevelOfDetailJob'))
+
+  @m_updateEntityLayersJob.GET
+  def _getM_updateEntityLayersJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.UpdateEntityLayersJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UpdateEntityLayersJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_updateEntityLayersJob'.
+    """
+    #  reads the data member Render::UpdateEntityLayersJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_updateEntityLayersJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate23m_updateEntityLayer'
+        'sJob',
+    )
+    return Qt3DRender.Render.UpdateEntityLayersJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_Update'
+            'EntityLayersJob'))
+
+  @m_pickBoundingVolumeJob.GET
+  def _getM_pickBoundingVolumeJob(
+      self,
+  ) -> Optional[Qt3DRender.Render.PickBoundingVolumeJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::PickBoundingVolumeJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_pickBoundingVolumeJob'.
+    """
+    #  reads the data member Render::PickBoundingVolumeJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_pickBoundingVolumeJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate23m_pickBoundingVolum'
+        'eJob',
+    )
+    return Qt3DRender.Render.PickBoundingVolumeJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_PickBo'
+            'undingVolumeJob'))
+
+  @m_rayCastingJob.GET
+  def _getM_rayCastingJob(self) -> Optional[Qt3DRender.Render.RayCastingJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::RayCastingJobPtr
+    Qt3DRender::QRenderAspectPrivate::m_rayCastingJob'.
+    """
+    #  reads the data member Render::RayCastingJobPtr
+    #      Qt3DRender::QRenderAspectPrivate::m_rayCastingJob
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate15m_rayCastingJob',
+    )
+    return Qt3DRender.Render.RayCastingJob._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_RayCas'
+            'tingJob'))
 
   @m_submissionType.GET
   def _getM_submissionType(self) -> Qt3DRender.QRenderAspect.SubmissionType:

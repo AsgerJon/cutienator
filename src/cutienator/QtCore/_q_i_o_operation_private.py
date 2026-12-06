@@ -46,7 +46,7 @@ class QIOOperationPrivate(QObjectPrivate):
   Python can call so far, 5 names in all: 'q_func', 'get',
   'appendBytesProcessed', 'operationComplete', 'setError'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QIOOperationPrivate that Python can read are attributes, 5 in all:
+  QIOOperationPrivate that Python can read are attributes, 6 in all: 'file',
   'offset', 'processed', 'error', 'type', 'state'; see the section
   'NAMESPACE'.
 
@@ -57,6 +57,9 @@ class QIOOperationPrivate(QObjectPrivate):
     Python what 'QIOOperation *QIOOperationPrivate::q_func()' takes.
   - Qt's 'QIOOperationPrivate::~QIOOperationPrivate()': the destructor:
     Python never removes a C++ QIOOperationPrivate.
+  - Qt's 'writes the data member QPointer<QRandomAccessAsyncFile>
+    QIOOperationPrivate::file': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -142,6 +145,7 @@ class QIOOperationPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  file = Field()
   offset = Field()
   processed = Field()
   error = Field()
@@ -153,6 +157,18 @@ class QIOOperationPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @file.GET
+  def _getFile(self) -> Optional[QRandomAccessAsyncFile]:
+    """
+    Reads Qt's data member 'QPointer<QRandomAccessAsyncFile>
+    QIOOperationPrivate::file'.
+    """
+    #  reads the data member QPointer<QRandomAccessAsyncFile>
+    #      QIOOperationPrivate::file
+    address = self.uglySide.call('ritual_get_19QIOOperationPrivate4file')
+    from . import QRandomAccessAsyncFile
+    return QRandomAccessAsyncFile._cuteAt(address)
 
   @offset.GET
   def _getOffset(self) -> int:

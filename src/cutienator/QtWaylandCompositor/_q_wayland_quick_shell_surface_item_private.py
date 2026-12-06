@@ -55,9 +55,10 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
   ritual and that Python can call so far, 6 names in all: 'q_func',
   'setShellSurface', 'maybeCreateAutoPopup', 'get', 'raise_', 'lower'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWaylandQuickShellSurfaceItemPrivate that Python can read are attributes, 5
-  in all: 'm_shellIntegration', 'm_moveItem', 'm_autoCreatePopupItems',
-  'staysOnTop', 'staysOnBottom'; see the section 'NAMESPACE'.
+  QWaylandQuickShellSurfaceItemPrivate that Python can read are attributes, 6
+  in all: 'm_shellIntegration', 'm_shellSurface', 'm_moveItem',
+  'm_autoCreatePopupItems', 'staysOnTop', 'staysOnBottom'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +67,9 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
     *QWaylandQuickShellSurfaceItemPrivate::q_func() const': takes in Python
     what 'QWaylandQuickShellSurfaceItem
     *QWaylandQuickShellSurfaceItemPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QWaylandShellSurface>
+    QWaylandQuickShellSurfaceItemPrivate::m_shellSurface': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -147,6 +151,7 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_shellIntegration = Field()
+  m_shellSurface = Field()
   m_moveItem = Field()
   m_autoCreatePopupItems = Field()
   staysOnTop = Field()
@@ -174,6 +179,20 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
     )
     from . import QWaylandQuickShellIntegration
     return QWaylandQuickShellIntegration._cuteAt(address)
+
+  @m_shellSurface.GET
+  def _getM_shellSurface(self) -> Optional[QWaylandShellSurface]:
+    """
+    Reads Qt's data member 'QPointer<QWaylandShellSurface>
+    QWaylandQuickShellSurfaceItemPrivate::m_shellSurface'.
+    """
+    #  reads the data member QPointer<QWaylandShellSurface>
+    #      QWaylandQuickShellSurfaceItemPrivate::m_shellSurface
+    address = self.uglySide.call(
+        'ritual_get_36QWaylandQuickShellSurfaceItemPrivate14m_shellSurface',
+    )
+    from . import QWaylandShellSurface
+    return QWaylandShellSurface._cuteAt(address)
 
   @m_moveItem.GET
   def _getM_moveItem(self) -> Optional[QQuickItem]:

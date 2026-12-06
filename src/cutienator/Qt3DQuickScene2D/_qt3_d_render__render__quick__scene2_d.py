@@ -27,7 +27,7 @@ from ..Qt3DRender import Qt3DRender
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,27 +47,31 @@ class Scene2D(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Quick::Scene2D that has a ritual
-  and that Python can call so far, 11 names in all: 'render',
-  'initializeRender', 'invalidate', 'cleanup', 'setOutput',
-  'initializeSharedObject', 'syncFromFrontEnd', 'syncRenderControl',
-  'registerObjectPickerEvents', 'unregisterObjectPickerEvents',
-  'handlePickEvent'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's Qt3DRender::Render::Quick::Scene2D that Python can
-  read are attributes, 15 in all: 'm_surface', 'm_context', 'm_shareContext',
-  'm_rhi', 'm_renderThread', 'm_outputId', 'm_peerId', 'm_attachmentData',
-  'm_textureSize', 'm_initialized', 'm_renderInitialized', 'm_mouseEnabled',
-  'm_renderPolicy', 'm_entities', 'm_connections'; see the section
-  'NAMESPACE'.
+  and that Python can call so far, 12 names in all: 'render',
+  'initializeRender', 'setSharedObject', 'invalidate', 'cleanup',
+  'setOutput', 'initializeSharedObject', 'syncFromFrontEnd',
+  'syncRenderControl', 'registerObjectPickerEvents',
+  'unregisterObjectPickerEvents', 'handlePickEvent'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::Quick::Scene2D that Python can read are attributes, 17
+  in all: 'm_surface', 'm_context', 'm_shareContext', 'm_rhi',
+  'm_renderThread', 'm_outputId', 'm_sharedObject', 'm_peerId',
+  'm_attachmentData', 'm_textureSize', 'm_initialized',
+  'm_renderInitialized', 'm_mouseEnabled', 'm_renderPolicy', 'm_entities',
+  'm_cachedPickEvent', 'm_connections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::Quick::Scene2D::~Scene2D()': the destructor:
     Python never removes a C++ Qt3DRender::Render::Quick::Scene2D.
-  - Qt's 'void
-    Qt3DRender::Render::Quick::Scene2D::setSharedObject(Qt3DRender::Quick::
-    Scene2DSharedObjectPtr sharedObject)': takes a type Python has no way to
-    hand over yet.
+  - Qt's 'writes the data member
+    QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>
+    Qt3DRender::Render::Quick::Scene2D::m_sharedObject': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member Qt3DRender::QPickEventPtr
+    Qt3DRender::Render::Quick::Scene2D::m_cachedPickEvent': a data member of
+    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -80,9 +84,6 @@ class Scene2D(Qt3DRender.Render.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::Quick::Scene2D.
-  - Each name of Qt's Qt3DRender::Render::Quick::Scene2D that has no cute
-    function yet, 'setSharedObject', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +119,7 @@ class Scene2D(Qt3DRender.Render.BackendNode):
   m_rhi = Field()
   m_renderThread = Field()
   m_outputId = Field()
+  m_sharedObject = Field()
   m_peerId = Field()
   m_attachmentData = Field()
   m_textureSize = Field()
@@ -126,6 +128,7 @@ class Scene2D(Qt3DRender.Render.BackendNode):
   m_mouseEnabled = Field()
   m_renderPolicy = Field()
   m_entities = Field()
+  m_cachedPickEvent = Field()
   m_connections = Field()
 
   #  Virtual Variables
@@ -218,6 +221,28 @@ class Scene2D(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render5Quick7Scene2D10m_outputId',
     )
     return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_sharedObject.GET
+  def _getM_sharedObject(
+      self,
+  ) -> Optional[Qt3DRender.Quick.Scene2DSharedObject]:
+    """
+    Reads Qt's data member
+    'QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>
+    Qt3DRender::Render::Quick::Scene2D::m_sharedObject'.
+    """
+    #  reads the data member
+    #      QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>
+    #      Qt3DRender::Render::Quick::Scene2D::m_sharedObject
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_sharedObject',
+    )
+    return Qt3DRender.Quick.Scene2DSharedObject._cuteShared(
+        address,
+        'Qt3DQuickScene2D',
+        (
+            'Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2D'
+            'SharedObject'))
 
   @m_peerId.GET
   def _getM_peerId(self) -> Qt3DCore.QNodeId:
@@ -331,6 +356,22 @@ class Scene2D(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render5Quick7Scene2D10m_entities',
     )
     return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_cachedPickEvent.GET
+  def _getM_cachedPickEvent(self) -> Optional[Qt3DRender.QPickEvent]:
+    """
+    Reads Qt's data member 'Qt3DRender::QPickEventPtr
+    Qt3DRender::Render::Quick::Scene2D::m_cachedPickEvent'.
+    """
+    #  reads the data member Qt3DRender::QPickEventPtr
+    #      Qt3DRender::Render::Quick::Scene2D::m_cachedPickEvent
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick7Scene2D17m_cachedPickEvent',
+    )
+    return Qt3DRender.QPickEvent._cuteShared(
+        address,
+        'Qt3DQuickScene2D',
+        'Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent')
 
   @m_connections.GET
   def _getM_connections(self) -> QList[QMetaObject.Connection]:
@@ -610,6 +651,38 @@ class Scene2D(Qt3DRender.Render.BackendNode):
         self._valueOf(value),
     )
 
+  @overload(WAIT['Qt3DRender.Quick.Scene2DSharedObject'])
+  @overload(NoneType)
+  def setSharedObject(
+      self,
+      sharedObject: Optional[Qt3DRender.Quick.Scene2DSharedObject],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::Render::Quick::Scene2D::setSharedObject(Qt3DRender::Quick::
+    Scene2DSharedObjectPtr sharedObject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-quick-scene2d.html
+
+    Parameters
+    ----------
+
+    sharedObject : Optional[Qt3DRender.Quick.Scene2DSharedObject]
+      Passed on as a QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>
+      Qt shares the object by: the one the object holds, or, for an object
+      Python owned alone, a first one, which takes the object over. None is
+      passed on as no object.
+    """
+    #  void Qt3DRender::Render::Quick::Scene2D::setSharedObject(Qt3DRender::
+    #      Quick::Scene2DSharedObjectPtr sharedObject)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render5Quick7Scene2D15setSharedObjectE14QSha'
+        'redPointerINS_5Quick19Scene2DSharedObjectEE',
+        self._sharedOf(sharedObject, 'Qt3DQuickScene2D',
+        'Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2DSharedObject'),
+    )
+
   @overload(WAIT['Qt3DCore.QNodeId'])
   def setOutput(self, outputId: Qt3DCore.QNodeId) -> None:
     """
@@ -876,18 +949,3 @@ class Scene2D(Qt3DRender.Render.BackendNode):
         '10QPickEventE',
         type, self._addressOf(ev),
     )
-
-  @staticmethod
-  def setSharedObject(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DRender::Render::Quick::Scene2D::setSharedObject(Qt3DRender::Quick::
-    Scene2DSharedObjectPtr sharedObject)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Quick.Scene2D.setSharedObject' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Render::Quick::Scene2D::setSharedObject(Qt3DRender::Qui"
-        "ck::Scene2DSharedObjectPtr sharedObject)': takes a type Python has "
-        "no way to hand over yet.")

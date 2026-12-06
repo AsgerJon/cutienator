@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QDrag
@@ -50,11 +50,12 @@ class QDragManager(QObject):
   -----------
 
   Every function of Qt's QDragManager that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'self', 'drag',
-  'setCurrentTarget', 'currentTarget', 'source'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QDragManager that Python
-  can read are attributes, 2 in all: 'm_currentDropTarget', 'm_platformDrag';
-  see the section 'NAMESPACE'.
+  call so far, 8 names in all: 'metaObject', 'tr', 'self', 'drag',
+  'setCurrentTarget', 'currentTarget', 'object', 'source'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDragManager that Python can read are attributes, 3 in all:
+  'm_currentDropTarget', 'm_platformDrag', 'm_object'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,8 @@ class QDragManager(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDragManager::~QDragManager()': the destructor: Python never
     removes a C++ QDragManager.
-  - Qt's 'QPointer<QDrag> QDragManager::object() const': gives a type Python
-    has no way to take yet.
+  - Qt's 'writes the data member QPointer<QDrag> QDragManager::m_object': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +88,6 @@ class QDragManager(QObject):
   - Qt tells when it has removed the C++ QDragManager. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QDragManager that has no cute function yet, 'object',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +180,7 @@ class QDragManager(QObject):
   #  function writing it, and writing it is refused.
   m_currentDropTarget = Field()
   m_platformDrag = Field()
+  m_object = Field()
 
   #  Virtual Variables
 
@@ -209,6 +208,16 @@ class QDragManager(QObject):
     address = self.uglySide.call('ritual_get_12QDragManager14m_platformDrag')
     from . import QPlatformDrag
     return QPlatformDrag._cuteAt(address)
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QDrag]:
+    """
+    Reads Qt's data member 'QPointer<QDrag> QDragManager::m_object'.
+    """
+    #  reads the data member QPointer<QDrag> QDragManager::m_object
+    address = self.uglySide.call('ritual_get_12QDragManager8m_object')
+    from . import QDrag
+    return QDrag._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -244,6 +253,24 @@ class QDragManager(QObject):
     #  QObject *QDragManager::currentTarget() const
     address = self.uglySide.call('ritual_ZNK12QDragManager13currentTargetEv')
     return QObject._cuteAt(address)
+
+  def object(self) -> Optional[QDrag]:
+    """
+    Calls Qt's 'QPointer<QDrag> QDragManager::object() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdragmanager.html#object
+
+    Returns
+    -------
+
+    Optional[QDrag]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  QPointer<QDrag> QDragManager::object() const
+    address = self.uglySide.call('ritual_ZNK12QDragManager6objectEv')
+    from . import QDrag
+    return QDrag._cuteAt(address)
 
   def source(self) -> Optional[QObject]:
     """
@@ -397,14 +424,3 @@ class QDragManager(QObject):
     return Qt.DropAction(self.uglySide.call(
         'ritual_ZN12QDragManager4dragEP5QDrag', self._addressOf(o),
     ))
-
-  @staticmethod
-  def object(*__, **_) -> Never:
-    """
-    Qt's 'QPointer<QDrag> QDragManager::object() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDragManager.object' has no cute function yet. Qt's "
-        "'QPointer<QDrag> QDragManager::object() const': gives a type "
-        "Python has no way to take yet.")

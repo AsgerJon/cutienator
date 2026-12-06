@@ -13,10 +13,12 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
@@ -33,9 +35,9 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureImageDataGenerator that has a
-  ritual and that Python can call so far, 1 name in all: '__eq__'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 2 names in all: '__call__',
+  '__eq__'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,9 +46,6 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
     'Qt3DRender::QTextureImageDataGenerator::~QTextureImageDataGenerator()':
     the destructor: Python never removes a C++
     Qt3DRender::QTextureImageDataGenerator.
-  - Qt's 'QTextureImageDataPtr
-    Qt3DRender::QTextureImageDataGenerator::operator()()': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -111,6 +110,34 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __call__(self) -> Optional[Qt3DRender.QTextureImageData]:
+    """
+    Calls Qt's 'QTextureImageDataPtr
+    Qt3DRender::QTextureImageDataGenerator::operator()()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtextureimagedatagenerator.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageData]
+      The cute object the QSharedPointer<Qt3DRender::QTextureImageData> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataPtr
+    #      Qt3DRender::QTextureImageDataGenerator::operator()()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender26QTextureImageDataGeneratorclEv',
+    )
+    return Qt3DRender.QTextureImageData._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QTextureImageDataGenerator__qsp_Qt3DRender_QTextur'
+            'eImageData'))
 
   @overload(THIS)
   def __eq__(self, other: QTextureImageDataGenerator) -> bool:

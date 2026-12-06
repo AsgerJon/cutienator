@@ -63,17 +63,22 @@ class QBasicDrag(QPlatformDrag, QObject):
   'setScreen', 'executedDropAction', 'setExecutedDropAction',
   'enableEventFilter', 'disableEventFilter', 'restoreCursor',
   'exitDndEventLoop'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QBasicDrag that Python can read are attributes, 10
-  in all: 'm_sourceWindow', 'm_dndHasSetOverrideCursor', 'm_eventLoop',
-  'm_executed_drop_action', 'm_can_drop', 'm_dragEndRequested',
-  'm_drag_icon_window', 'm_useCompositing', 'm_screen', 'm_lastPos'; see the
-  section 'NAMESPACE'.
+  The data members of Qt's QBasicDrag that Python can read are attributes, 12
+  in all: 'm_sourceWindow', 'm_windowUnderCursor',
+  'm_dndHasSetOverrideCursor', 'm_eventLoop', 'm_executed_drop_action',
+  'm_can_drop', 'm_dragEndRequested', 'm_drag', 'm_drag_icon_window',
+  'm_useCompositing', 'm_screen', 'm_lastPos'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QBasicDrag::~QBasicDrag()': the destructor: Python never removes a
     C++ QBasicDrag.
+  - Qt's 'writes the data member QPointer<QWindow>
+    QBasicDrag::m_windowUnderCursor': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QDrag> QBasicDrag::m_drag': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -168,11 +173,13 @@ class QBasicDrag(QPlatformDrag, QObject):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_sourceWindow = Field()
+  m_windowUnderCursor = Field()
   m_dndHasSetOverrideCursor = Field()
   m_eventLoop = Field()
   m_executed_drop_action = Field()
   m_can_drop = Field()
   m_dragEndRequested = Field()
+  m_drag = Field()
   m_drag_icon_window = Field()
   m_useCompositing = Field()
   m_screen = Field()
@@ -191,6 +198,20 @@ class QBasicDrag(QPlatformDrag, QObject):
     """
     #  reads the data member QWindow * QBasicDrag::m_sourceWindow
     address = self.uglySide.call('ritual_get_10QBasicDrag14m_sourceWindow')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_windowUnderCursor.GET
+  def _getM_windowUnderCursor(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QPointer<QWindow>
+    QBasicDrag::m_windowUnderCursor'.
+    """
+    #  reads the data member QPointer<QWindow>
+    #      QBasicDrag::m_windowUnderCursor
+    address = self.uglySide.call(
+        'ritual_get_10QBasicDrag19m_windowUnderCursor',
+    )
     from . import QWindow
     return QWindow._cuteAt(address)
 
@@ -241,6 +262,16 @@ class QBasicDrag(QPlatformDrag, QObject):
     """
     #  reads the data member bool QBasicDrag::m_dragEndRequested
     return self.uglySide.call('ritual_get_10QBasicDrag18m_dragEndRequested')
+
+  @m_drag.GET
+  def _getM_drag(self) -> Optional[QDrag]:
+    """
+    Reads Qt's data member 'QPointer<QDrag> QBasicDrag::m_drag'.
+    """
+    #  reads the data member QPointer<QDrag> QBasicDrag::m_drag
+    address = self.uglySide.call('ritual_get_10QBasicDrag6m_drag')
+    from . import QDrag
+    return QDrag._cuteAt(address)
 
   @m_drag_icon_window.GET
   def _getM_drag_icon_window(self) -> Optional[QShapedPixmapWindow]:

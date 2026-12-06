@@ -46,9 +46,9 @@ class Invoke(DocumentModel.Instruction):
   Every function of Qt's DocumentModel::Invoke that has a ritual and that
   Python can call so far, 2 names in all: 'asInvoke', 'accept'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  DocumentModel::Invoke that Python can read are attributes, 9 in all:
+  DocumentModel::Invoke that Python can read are attributes, 10 in all:
   'type', 'typeexpr', 'src', 'srcexpr', 'id', 'idLocation', 'namelist',
-  'autoforward', 'params'; see the section 'NAMESPACE'.
+  'autoforward', 'params', 'content'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +57,9 @@ class Invoke(DocumentModel.Instruction):
     DocumentModel::Invoke::finalize': a list of 'DocumentModel::Instruction',
     whose class has no rituals of that list, so its cute class makes no kind
     of list of it.
+  - Qt's 'writes the data member QSharedPointer<ScxmlDocument>
+    DocumentModel::Invoke::content': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -113,6 +116,7 @@ class Invoke(DocumentModel.Instruction):
   namelist = Field()
   autoforward = Field()
   params = Field()
+  content = Field()
 
   #  Virtual Variables
 
@@ -205,6 +209,20 @@ class Invoke(DocumentModel.Instruction):
     #  reads the data member QList<Param *> DocumentModel::Invoke::params
     address = self.uglySide.call('ritual_get_13DocumentModel6Invoke6params')
     return QList[DocumentModel.Param]._cuteInside(address, self)
+
+  @content.GET
+  def _getContent(self) -> Optional[DocumentModel.ScxmlDocument]:
+    """
+    Reads Qt's data member 'QSharedPointer<DocumentModel::ScxmlDocument>
+    DocumentModel::Invoke::content'.
+    """
+    #  reads the data member QSharedPointer<ScxmlDocument>
+    #      DocumentModel::Invoke::content
+    address = self.uglySide.call('ritual_get_13DocumentModel6Invoke7content')
+    return DocumentModel.ScxmlDocument._cuteShared(
+        address,
+        'QtScxml',
+        'DocumentModel_Invoke__qsp_DocumentModel_ScxmlDocument')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

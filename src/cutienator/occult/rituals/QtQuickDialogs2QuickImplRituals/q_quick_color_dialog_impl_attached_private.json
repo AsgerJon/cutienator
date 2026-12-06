@@ -11,6 +11,36 @@
     "ritual_ZNK36QQuickColorDialogImplAttachedPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN36QQuickColorDialogImplAttachedPrivateC1Ev": ["address"]
+    "ritual_ZN36QQuickColorDialogImplAttachedPrivateC1Ev": ["address"],
+    "ritual_get_36QQuickColorDialogImplAttachedPrivate9buttonBox": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuickColorDialogImplAttachedPrivate9buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QQuickColorDialogImplAttachedPrivate16eyeDropperButton": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuickColorDialogImplAttachedPrivate16eyeDropperButton": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QQuickColorDialogImplAttachedPrivate11colorInputs": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuickColorDialogImplAttachedPrivate11colorInputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QQuickColorDialogImplAttachedPrivate11colorPicker": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuickColorDialogImplAttachedPrivate11colorPicker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QQuickColorDialogImplAttachedPrivate11alphaSlider": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuickColorDialogImplAttachedPrivate11alphaSlider": [
+      "nothing", "address", "address"
+    ]
   }
 }

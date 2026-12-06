@@ -242,3 +242,30 @@ void ritual_set_24QSSGCustomMaterialSystem7context(
     QSSGRenderContextInterface *value) {
   self->context = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderPipeline *ritual_get_QSSGCustomMaterialSystem__ssp_QSSGRhiShaderPipeline(
+    std::shared_ptr<QSSGRhiShaderPipeline> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiShaderPipeline> *ritual_share_QSSGCustomMaterialSystem__ssp_QSSGRhiShaderPipeline(
+    QSSGRhiShaderPipeline *self) {
+  return new std::shared_ptr<QSSGRhiShaderPipeline>(self);
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGCustomMaterialSystem__ssp_QSSGRhiShaderPipeline(
+    std::shared_ptr<QSSGRhiShaderPipeline> *self) {
+  delete self;
+}

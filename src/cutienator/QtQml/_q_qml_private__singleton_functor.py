@@ -50,8 +50,8 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlPrivate::SingletonFunctor that has a ritual and
   that Python can call so far, 1 name in all: '__call__'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlPrivate::SingletonFunctor that Python can read are attributes, 1 in
-  all: 'alreadyCalled'; see the section 'NAMESPACE'.
+  QQmlPrivate::SingletonFunctor that Python can read are attributes, 2 in
+  all: 'm_object', 'alreadyCalled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +59,9 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::SingletonFunctor::~SingletonFunctor()': the
     destructor: Python removes its C++ QQmlPrivate::SingletonFunctor by it,
     and has no other use for it.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQmlPrivate::SingletonFunctor::m_object': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -101,6 +104,7 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_object = Field()
   alreadyCalled = Field()
 
   #  Virtual Variables
@@ -108,6 +112,20 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QQmlPrivate::SingletonFunctor::m_object'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QQmlPrivate::SingletonFunctor::m_object
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate16SingletonFunctor8m_object',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @alreadyCalled.GET
   def _getAlreadyCalled(self) -> bool:

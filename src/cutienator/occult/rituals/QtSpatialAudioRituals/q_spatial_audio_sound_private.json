@@ -70,6 +70,34 @@
     "ritual_get_25QSpatialAudioSoundPrivate8m_buffer": ["address", "address"],
     "ritual_set_25QSpatialAudioSoundPrivate8m_buffer": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate8m_sample": ["address", "address"],
+    "ritual_set_25QSpatialAudioSoundPrivate8m_sample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate15m_playbackState": [
+      "address", "address"
+    ],
+    "ritual_set_25QSpatialAudioSoundPrivate15m_playbackState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "address", "address"
+    ],
+    "ritual_share_QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "address", "address"
+    ],
+    "ritual_drop_QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "nothing", "address"
+    ],
+    "ritual_get_QSpatialAudioSoundPrivate__ssp_QSample": [
+      "address", "address"
+    ],
+    "ritual_share_QSpatialAudioSoundPrivate__ssp_QSample": [
+      "address", "address"
+    ],
+    "ritual_drop_QSpatialAudioSoundPrivate__ssp_QSample": [
+      "nothing", "address"
     ]
   }
 }

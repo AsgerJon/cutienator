@@ -55,8 +55,8 @@ class QCompleterPrivate(QObjectPrivate):
   can call so far, 7 names in all: 'q_func', 'showPopup', '_q_complete',
   '_q_completionSelected', '_q_autoResizePopup', 'setCurrentIndex', 'get'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QCompleterPrivate that Python can read are attributes, 14 in all: 'proxy',
-  'popup', 'mode', 'filterMode', 'prefix', 'cs', 'role', 'column',
+  QCompleterPrivate that Python can read are attributes, 15 in all: 'widget',
+  'proxy', 'popup', 'mode', 'filterMode', 'prefix', 'cs', 'role', 'column',
   'maxVisibleItems', 'sorting', 'wrap', 'eatFocusOut', 'popupRect',
   'hiddenBecauseNoMatch'; see the section 'NAMESPACE'.
 
@@ -70,6 +70,9 @@ class QCompleterPrivate(QObjectPrivate):
   - Qt's 'const QCompleterPrivate *QCompleterPrivate::get(const QCompleter
     *o)': takes in Python what 'QCompleterPrivate
     *QCompleterPrivate::get(QCompleter *o)' takes.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QCompleterPrivate::widget': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -152,6 +155,7 @@ class QCompleterPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  widget = Field()
   proxy = Field()
   popup = Field()
   mode = Field()
@@ -172,6 +176,16 @@ class QCompleterPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QCompleterPrivate::widget'.
+    """
+    #  reads the data member QPointer<QWidget> QCompleterPrivate::widget
+    address = self.uglySide.call('ritual_get_17QCompleterPrivate6widget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @proxy.GET
   def _getProxy(self) -> Optional[QCompletionModel]:

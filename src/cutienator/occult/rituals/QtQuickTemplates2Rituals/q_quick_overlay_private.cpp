@@ -1085,3 +1085,60 @@ bool ritual_ZN20QQuickOverlayPrivate13handleReleaseEP10QQuickItemP6QEventP11QQui
     QQuickPopup *target) {
   return self->handleRelease(source, event, target);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+//  reads the data member QPointer<QQuickPopup>
+//      QQuickOverlayPrivate::mouseGrabberPopup
+extern "C" Q_DECL_EXPORT
+QQuickPopup *ritual_get_20QQuickOverlayPrivate17mouseGrabberPopup(
+    QQuickOverlayPrivate *self) {
+  return (self->mouseGrabberPopup).data();
+}
+
+//  writes the data member QPointer<QQuickPopup>
+//      QQuickOverlayPrivate::mouseGrabberPopup
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate17mouseGrabberPopup(
+    QQuickOverlayPrivate *self,
+    QQuickPopup *value) {
+  self->mouseGrabberPopup = QPointer<QQuickPopup>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickOverlayPrivate::lastActiveFocusItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickOverlayPrivate19lastActiveFocusItem(
+    QQuickOverlayPrivate *self) {
+  return (self->lastActiveFocusItem).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickOverlayPrivate::lastActiveFocusItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate19lastActiveFocusItem(
+    QQuickOverlayPrivate *self,
+    QQuickItem *value) {
+  self->lastActiveFocusItem = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickPopup>
+//      QQuickOverlayPrivate::lastActiveFocusItemPopup
+extern "C" Q_DECL_EXPORT
+QQuickPopup *ritual_get_20QQuickOverlayPrivate24lastActiveFocusItemPopup(
+    QQuickOverlayPrivate *self) {
+  return (self->lastActiveFocusItemPopup).data();
+}
+
+//  writes the data member QPointer<QQuickPopup>
+//      QQuickOverlayPrivate::lastActiveFocusItemPopup
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate24lastActiveFocusItemPopup(
+    QQuickOverlayPrivate *self,
+    QQuickPopup *value) {
+  self->lastActiveFocusItemPopup = QPointer<QQuickPopup>(value);
+}

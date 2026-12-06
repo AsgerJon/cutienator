@@ -59,7 +59,7 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
   'prepareSourceDevice', 'emitUpdated', 'timerEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QNmeaSatelliteInfoSourcePrivate that Python can
-  read are attributes, 12 in all: 'm_source', 'm_satelliteError',
+  read are attributes, 13 in all: 'm_source', 'm_satelliteError', 'm_device',
   'm_pendingUpdate', 'm_lastUpdate', 'm_invokedStart',
   'm_noUpdateLastInterval', 'm_updateTimeoutSent', 'm_connectedReadyRead',
   'm_updateTimer', 'm_requestTimer', 'm_updateMode',
@@ -76,6 +76,9 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
     'QNmeaSatelliteInfoSourcePrivate::~QNmeaSatelliteInfoSourcePrivate()':
     the destructor: Python never removes a C++
     QNmeaSatelliteInfoSourcePrivate.
+  - Qt's 'writes the data member QPointer<QIODevice>
+    QNmeaSatelliteInfoSourcePrivate::m_device': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -131,6 +134,7 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
   #  be changed has no function writing it, and writing it is refused.
   m_source = Field()
   m_satelliteError = Field()
+  m_device = Field()
   m_pendingUpdate = Field()
   m_lastUpdate = Field()
   m_invokedStart = Field()
@@ -172,6 +176,20 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
     return QGeoSatelliteInfoSource.Error(self.uglySide.call(
         'ritual_get_31QNmeaSatelliteInfoSourcePrivate16m_satelliteError',
     ))
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QPointer<QIODevice>
+    QNmeaSatelliteInfoSourcePrivate::m_device'.
+    """
+    #  reads the data member QPointer<QIODevice>
+    #      QNmeaSatelliteInfoSourcePrivate::m_device
+    address = self.uglySide.call(
+        'ritual_get_31QNmeaSatelliteInfoSourcePrivate8m_device',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   @m_pendingUpdate.GET
   def _getM_pendingUpdate(self) -> QNmeaSatelliteInfoUpdate:

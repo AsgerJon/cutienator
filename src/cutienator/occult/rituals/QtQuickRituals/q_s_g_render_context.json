@@ -146,6 +146,8 @@
     ],
     "ritual_set_16QSGRenderContext20m_fontEnginesToClean": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_16QSGRenderContext4m_sg": ["address", "address"],
+    "ritual_set_16QSGRenderContext4m_sg": ["nothing", "address", "address"]
   }
 }

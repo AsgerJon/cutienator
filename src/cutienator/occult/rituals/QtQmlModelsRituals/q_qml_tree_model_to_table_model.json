@@ -286,6 +286,10 @@
     ],
     "ritual_set_25QQmlTreeModelToTableModel19m_queuedDataChanged": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel7m_model": ["address", "address"],
+    "ritual_set_25QQmlTreeModelToTableModel7m_model": [
+      "nothing", "address", "address"
     ]
   }
 }

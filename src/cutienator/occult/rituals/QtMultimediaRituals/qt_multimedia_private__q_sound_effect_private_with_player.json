@@ -160,6 +160,45 @@
     ],
     "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m_defaultAudioDevice": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_player": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_player": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_sample": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_sample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine": [
+      "address", "address"
+    ],
+    "ritual_share_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine": [
+      "address", "address"
+    ],
+    "ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine": [
+      "nothing", "address"
+    ],
+    "ritual_get_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QSoundEffectVoice": [
+      "address", "address"
+    ],
+    "ritual_share_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QSoundEffectVoice": [
+      "address", "address"
+    ],
+    "ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QtMultimediaPrivate_QSoundEffectVoice": [
+      "nothing", "address"
+    ],
+    "ritual_get_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QSample": [
+      "address", "address"
+    ],
+    "ritual_share_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QSample": [
+      "address", "address"
+    ],
+    "ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__ssp_QSample": [
+      "nothing", "address"
     ]
   }
 }

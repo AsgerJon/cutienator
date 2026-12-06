@@ -60,8 +60,8 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
   'undo'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's qdesigner_internal::MoveTabPageCommand that Python can read
-  are attributes, 4 in all: 'm_newIndex', 'm_oldIndex', 'm_label', 'm_icon';
-  see the section 'NAMESPACE'.
+  are attributes, 5 in all: 'm_newIndex', 'm_oldIndex', 'm_page', 'm_label',
+  'm_icon'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +69,9 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
   - Qt's 'qdesigner_internal::MoveTabPageCommand::~MoveTabPageCommand()': the
     destructor: Python never removes a C++
     qdesigner_internal::MoveTabPageCommand.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::MoveTabPageCommand::m_page': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -113,6 +116,7 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
   #  refused.
   m_newIndex = Field()
   m_oldIndex = Field()
+  m_page = Field()
   m_label = Field()
   m_icon = Field()
 
@@ -145,6 +149,20 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
     return self.uglySide.call(
         'ritual_get_18qdesigner_internal18MoveTabPageCommand10m_oldIndex',
     )
+
+  @m_page.GET
+  def _getM_page(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::MoveTabPageCommand::m_page'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::MoveTabPageCommand::m_page
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MoveTabPageCommand6m_page',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_label.GET
   def _getM_label(self) -> str:

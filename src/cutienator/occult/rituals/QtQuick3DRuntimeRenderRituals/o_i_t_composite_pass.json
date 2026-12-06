@@ -30,6 +30,21 @@
     ],
     "ritual_ZN16OITCompositePass10renderPassER12QSSGRenderer": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16OITCompositePass23compositeShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_16OITCompositePass23compositeShaderPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_OITCompositePass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_OITCompositePass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_OITCompositePass__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

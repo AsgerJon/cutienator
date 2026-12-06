@@ -139,6 +139,14 @@
     "ritual_get_19QQmlPropertyPrivate9nameCache": ["text", "address"],
     "ritual_set_19QQmlPropertyPrivate9nameCache": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_19QQmlPropertyPrivate6engine": ["address", "address"],
+    "ritual_set_19QQmlPropertyPrivate6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyPrivate6object": ["address", "address"],
+    "ritual_set_19QQmlPropertyPrivate6object": [
+      "nothing", "address", "address"
     ]
   }
 }

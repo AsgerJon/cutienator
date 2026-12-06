@@ -2100,3 +2100,43 @@ void ritual_own_ZN18qdesigner_internal14ConnectionEdit17createContextMenuER5QMen
   static_cast<Ownqdesigner_internal_ConnectionEdit *>(self)->Ownqdesigner_internal_ConnectionEdit::createContextMenu(
       *menu);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::ConnectionEdit::m_bg_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal14ConnectionEdit11m_bg_widget(
+    qdesigner_internal::ConnectionEdit *self) {
+  return (self->m_bg_widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::ConnectionEdit::m_bg_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit11m_bg_widget(
+    qdesigner_internal::ConnectionEdit *self,
+    QWidget *value) {
+  self->m_bg_widget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::ConnectionEdit::m_widget_under_mouse
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal14ConnectionEdit20m_widget_under_mouse(
+    qdesigner_internal::ConnectionEdit *self) {
+  return (self->m_widget_under_mouse).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::ConnectionEdit::m_widget_under_mouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit20m_widget_under_mouse(
+    qdesigner_internal::ConnectionEdit *self,
+    QWidget *value) {
+  self->m_widget_under_mouse = QPointer<QWidget>(value);
+}

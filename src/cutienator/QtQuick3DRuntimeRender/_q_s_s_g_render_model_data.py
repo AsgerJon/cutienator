@@ -45,7 +45,7 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   Python can call so far, 3 names in all: 'getMesh', 'getMaterials',
   'getThreadPoolThreshold'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QSSGRenderModelData that Python can read are attributes, 2 in all:
+  QSSGRenderModelData that Python can read are attributes, 3 in all: 'm_gnd',
   'm_version', 'm_threadPoolThreshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -77,6 +77,9 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
     cute class yet.
   - Qt's 'void QSSGRenderModelData::prepareMaterials(const QSSGModelsView
     &models)': names 'QSSGModelsView', which has no cute class yet.
+  - Qt's 'writes the data member QSSGGlobalRenderNodeDataPtr
+    QSSGRenderModelData::m_gnd': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -137,6 +140,7 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_gnd = Field()
   m_version = Field()
   m_threadPoolThreshold = Field()
 
@@ -145,6 +149,21 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gnd.GET
+  def _getM_gnd(self) -> Optional[QSSGGlobalRenderNodeData]:
+    """
+    Reads Qt's data member 'QSSGGlobalRenderNodeDataPtr
+    QSSGRenderModelData::m_gnd'.
+    """
+    #  reads the data member QSSGGlobalRenderNodeDataPtr
+    #      QSSGRenderModelData::m_gnd
+    address = self.uglySide.call('ritual_get_19QSSGRenderModelData5m_gnd')
+    from . import QSSGGlobalRenderNodeData
+    return QSSGGlobalRenderNodeData._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData')
 
   @m_version.GET
   def _getM_version(self) -> int:

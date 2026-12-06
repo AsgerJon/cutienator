@@ -927,3 +927,47 @@ void ritual_set_14QDialogPrivate23m_platformHelperCreated(
 
 #endif  // QT_CONFIG(dialog)
 #endif  // QT_CONFIG(dialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qeventloop.h>
+
+#if QT_CONFIG(dialog)
+#if QT_CONFIG(dialog)
+
+#if QT_CONFIG(pushbutton)
+//  reads the data member QPointer<QPushButton> QDialogPrivate::mainDef
+extern "C" Q_DECL_EXPORT
+QPushButton *ritual_get_14QDialogPrivate7mainDef(QDialogPrivate *self) {
+  return (self->mainDef).data();
+}
+#endif  // QT_CONFIG(pushbutton)
+
+#if QT_CONFIG(pushbutton)
+//  writes the data member QPointer<QPushButton> QDialogPrivate::mainDef
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate7mainDef(
+    QDialogPrivate *self,
+    QPushButton *value) {
+  self->mainDef = QPointer<QPushButton>(value);
+}
+#endif  // QT_CONFIG(pushbutton)
+
+//  reads the data member QPointer<QEventLoop> QDialogPrivate::eventLoop
+extern "C" Q_DECL_EXPORT
+QEventLoop *ritual_get_14QDialogPrivate9eventLoop(QDialogPrivate *self) {
+  return (self->eventLoop).data();
+}
+
+//  writes the data member QPointer<QEventLoop> QDialogPrivate::eventLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDialogPrivate9eventLoop(
+    QDialogPrivate *self,
+    QEventLoop *value) {
+  self->eventLoop = QPointer<QEventLoop>(value);
+}
+
+#endif  // QT_CONFIG(dialog)
+#endif  // QT_CONFIG(dialog)

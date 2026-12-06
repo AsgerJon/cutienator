@@ -61,13 +61,13 @@ class QLabelPrivate(QFramePrivate):
   'linkHovered', 'layoutRect', 'documentRect', 'layoutPoint',
   'textDirection', 'createStandardContextMenu'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QLabelPrivate that
-  Python can read are attributes, 26 in all: 'sh', 'msh', 'text', 'icon',
-  'pixmapSize', 'picture', 'control', 'shortcutCursor', 'cursor',
-  'shortcutId', 'textformat', 'effectiveTextFormat', 'textInteractionFlags',
-  'sizePolicy', 'margin', 'align', 'indent', 'valid_hints', 'scaledcontents',
-  'textLayoutDirty', 'textDirty', 'isTextLabel', 'hasShortcut',
-  'validCursor', 'onAnchor', 'openExternalLinks'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 28 in all: 'sh', 'msh', 'text', 'icon',
+  'pixmapSize', 'picture', 'movie', 'control', 'shortcutCursor', 'cursor',
+  'buddy', 'shortcutId', 'textformat', 'effectiveTextFormat',
+  'textInteractionFlags', 'sizePolicy', 'margin', 'align', 'indent',
+  'valid_hints', 'scaledcontents', 'textLayoutDirty', 'textDirty',
+  'isTextLabel', 'hasShortcut', 'validCursor', 'onAnchor',
+  'openExternalLinks'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +81,10 @@ class QLabelPrivate(QFramePrivate):
   - Qt's 'writes the data member std::optional<QPicture>
     QLabelPrivate::picture': a data member of a type Python has no way to
     hand over yet.
+  - Qt's 'writes the data member QPointer<QMovie> QLabelPrivate::movie': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget> QLabelPrivate::buddy': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -128,9 +132,11 @@ class QLabelPrivate(QFramePrivate):
   icon = Field()
   pixmapSize = Field()
   picture = Field()
+  movie = Field()
   control = Field()
   shortcutCursor = Field()
   cursor = Field()
+  buddy = Field()
   shortcutId = Field()
   textformat = Field()
   effectiveTextFormat = Field()
@@ -223,6 +229,16 @@ class QLabelPrivate(QFramePrivate):
     from ..QtGui import QPicture
     return QPicture._cuteOwning(address)
 
+  @movie.GET
+  def _getMovie(self) -> Optional[QMovie]:
+    """
+    Reads Qt's data member 'QPointer<QMovie> QLabelPrivate::movie'.
+    """
+    #  reads the data member QPointer<QMovie> QLabelPrivate::movie
+    address = self.uglySide.call('ritual_get_13QLabelPrivate5movie')
+    from ..QtGui import QMovie
+    return QMovie._cuteAt(address)
+
   @control.GET
   def _getControl(self) -> Optional[QWidgetTextControl]:
     """
@@ -259,6 +275,16 @@ class QLabelPrivate(QFramePrivate):
     address = self.uglySide.call('ritual_get_13QLabelPrivate6cursor')
     from ..QtGui import QCursor
     return QCursor._cuteInside(address, self)
+
+  @buddy.GET
+  def _getBuddy(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QLabelPrivate::buddy'.
+    """
+    #  reads the data member QPointer<QWidget> QLabelPrivate::buddy
+    address = self.uglySide.call('ritual_get_13QLabelPrivate5buddy')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @shortcutId.GET
   def _getShortcutId(self) -> int:

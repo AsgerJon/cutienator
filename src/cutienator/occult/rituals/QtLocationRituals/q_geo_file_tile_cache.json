@@ -210,6 +210,24 @@
     "ritual_get_17QGeoFileTileCache17isTextureCostSet_": ["bool", "address"],
     "ritual_set_17QGeoFileTileCache17isTextureCostSet_": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_QGeoFileTileCache__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QGeoFileTileCache__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QGeoFileTileCache__qsp_QGeoTileTexture": [
+      "nothing", "address"
+    ],
+    "ritual_get_QGeoFileTileCache__qsp_QGeoCachedTileDisk": [
+      "address", "address"
+    ],
+    "ritual_share_QGeoFileTileCache__qsp_QGeoCachedTileDisk": [
+      "address", "address"
+    ],
+    "ritual_drop_QGeoFileTileCache__qsp_QGeoCachedTileDisk": [
+      "nothing", "address"
     ]
   }
 }

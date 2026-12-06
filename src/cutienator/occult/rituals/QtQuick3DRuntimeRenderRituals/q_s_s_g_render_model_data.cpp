@@ -419,3 +419,45 @@ void ritual_ZN19QSSGRenderModelData15updateModelDataER12QSSGDataViewIP15QSSGRend
   self->updateModelData(*models, renderer, *renderCameraData);
 }
 #endif  // defined(Q_OS_LINUX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSSGGlobalRenderNodeDataPtr
+//      QSSGRenderModelData::m_gnd
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGGlobalRenderNodeData> *ritual_get_19QSSGRenderModelData5m_gnd(
+    QSSGRenderModelData *self) {
+  return new std::shared_ptr<QSSGGlobalRenderNodeData>(self->m_gnd);
+}
+
+//  writes the data member QSSGGlobalRenderNodeDataPtr
+//      QSSGRenderModelData::m_gnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderModelData5m_gnd(
+    QSSGRenderModelData *self,
+    const std::shared_ptr<QSSGGlobalRenderNodeData> *value) {
+  self->m_gnd = value ? *value : std::shared_ptr<QSSGGlobalRenderNodeData>();
+}
+
+//  a std::shared_ptr<QSSGGlobalRenderNodeData> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGGlobalRenderNodeData *ritual_get_QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData(
+    std::shared_ptr<QSSGGlobalRenderNodeData> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGGlobalRenderNodeData> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGGlobalRenderNodeData> *ritual_share_QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData(
+    QSSGGlobalRenderNodeData *self) {
+  return new std::shared_ptr<QSSGGlobalRenderNodeData>(self);
+}
+
+//  a std::shared_ptr<QSSGGlobalRenderNodeData> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData(
+    std::shared_ptr<QSSGGlobalRenderNodeData> *self) {
+  delete self;
+}

@@ -56,14 +56,17 @@ class SSAOMapPass(QSSGRenderPass):
   call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's SSAOMapPass that Python can
-  read are attributes, 5 in all: 'rhiDepthTexture', 'camera', 'aoSettings',
-  'ps', 'rhiAoTexture'; see the section 'NAMESPACE'.
+  read are attributes, 6 in all: 'rhiDepthTexture', 'camera', 'aoSettings',
+  'ps', 'rhiAoTexture', 'ssaoShaderPipeline'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'SSAOMapPass::~SSAOMapPass()': the destructor: Python removes its
     C++ SSAOMapPass by it, and has no other use for it.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    SSAOMapPass::ssaoShaderPipeline': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -120,6 +123,7 @@ class SSAOMapPass(QSSGRenderPass):
   aoSettings = Field()
   ps = Field()
   rhiAoTexture = Field()
+  ssaoShaderPipeline = Field()
 
   #  Virtual Variables
 
@@ -187,6 +191,23 @@ class SSAOMapPass(QSSGRenderPass):
     address = self.uglySide.call('ritual_get_11SSAOMapPass12rhiAoTexture')
     from . import QSSGRhiRenderableTexture
     return QSSGRhiRenderableTexture._cuteAt(address)
+
+  @ssaoShaderPipeline.GET
+  def _getSsaoShaderPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    SSAOMapPass::ssaoShaderPipeline'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      SSAOMapPass::ssaoShaderPipeline
+    address = self.uglySide.call(
+        'ritual_get_11SSAOMapPass18ssaoShaderPipeline',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'SSAOMapPass__ssp_QSSGRhiShaderPipeline')
 
   def passType(self) -> QSSGRenderPass.Type:
     """

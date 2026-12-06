@@ -31,3 +31,26 @@ Qt3DInput::QInputSettingsData *ritual_ZN9Qt3DInput18QInputSettingsDataC1ERKS0_(
     const Qt3DInput::QInputSettingsData *other) {
   return new Qt3DInput::QInputSettingsData(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QObject>
+//      Qt3DInput::QInputSettingsData::eventSource
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_9Qt3DInput18QInputSettingsData11eventSource(
+    Qt3DInput::QInputSettingsData *self) {
+  return (self->eventSource).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      Qt3DInput::QInputSettingsData::eventSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput18QInputSettingsData11eventSource(
+    Qt3DInput::QInputSettingsData *self,
+    QObject *value) {
+  self->eventSource = QPointer<QObject>(value);
+}

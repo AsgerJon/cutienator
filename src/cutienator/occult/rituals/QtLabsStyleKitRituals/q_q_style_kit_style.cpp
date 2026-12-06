@@ -698,3 +698,88 @@ void ritual_set_15QQStyleKitStyle18m_customThemeNames(
     const QList<QString> *value) {
   self->m_customThemeNames = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtQml/qqmlcomponent.h>
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekittheme_p.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qquickpalette_p.h>
+
+//  reads the data member QPointer<QQmlComponent> QQStyleKitStyle::m_light
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QQStyleKitStyle7m_light(QQStyleKitStyle *self) {
+  return (self->m_light).data();
+}
+
+//  writes the data member QPointer<QQmlComponent> QQStyleKitStyle::m_light
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle7m_light(
+    QQStyleKitStyle *self,
+    QQmlComponent *value) {
+  self->m_light = QPointer<QQmlComponent>(value);
+}
+
+//  reads the data member QPointer<QQmlComponent> QQStyleKitStyle::m_dark
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QQStyleKitStyle6m_dark(QQStyleKitStyle *self) {
+  return (self->m_dark).data();
+}
+
+//  writes the data member QPointer<QQmlComponent> QQStyleKitStyle::m_dark
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle6m_dark(
+    QQStyleKitStyle *self,
+    QQmlComponent *value) {
+  self->m_dark = QPointer<QQmlComponent>(value);
+}
+
+//  reads the data member QPointer<QQStyleKitTheme> QQStyleKitStyle::m_theme
+extern "C" Q_DECL_EXPORT
+QQStyleKitTheme *ritual_get_15QQStyleKitStyle7m_theme(
+    QQStyleKitStyle *self) {
+  return (self->m_theme).data();
+}
+
+//  writes the data member QPointer<QQStyleKitTheme> QQStyleKitStyle::m_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle7m_theme(
+    QQStyleKitStyle *self,
+    QQStyleKitTheme *value) {
+  self->m_theme = QPointer<QQStyleKitTheme>(value);
+}
+
+//  reads the data member QPointer<QQmlComponent>
+//      QQStyleKitStyle::m_currentThemeComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QQStyleKitStyle23m_currentThemeComponent(
+    QQStyleKitStyle *self) {
+  return (self->m_currentThemeComponent).data();
+}
+
+//  writes the data member QPointer<QQmlComponent>
+//      QQStyleKitStyle::m_currentThemeComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle23m_currentThemeComponent(
+    QQStyleKitStyle *self,
+    QQmlComponent *value) {
+  self->m_currentThemeComponent = QPointer<QQmlComponent>(value);
+}
+
+//  reads the data member QPointer<QQuickPalette> QQStyleKitStyle::m_palette
+extern "C" Q_DECL_EXPORT
+QQuickPalette *ritual_get_15QQStyleKitStyle9m_palette(
+    QQStyleKitStyle *self) {
+  return (self->m_palette).data();
+}
+
+//  writes the data member QPointer<QQuickPalette> QQStyleKitStyle::m_palette
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle9m_palette(
+    QQStyleKitStyle *self,
+    QQuickPalette *value) {
+  self->m_palette = QPointer<QQuickPalette>(value);
+}

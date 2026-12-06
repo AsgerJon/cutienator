@@ -500,3 +500,47 @@ void ritual_list_drop_Qt3DCore__AspectTaskRunnable_ptr(
     QList<Qt3DCore::AspectTaskRunnable *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DCore/qaspectjob.h>
+
+//  reads the data member QSharedPointer<QAspectJob>
+//      Qt3DCore::AspectTaskRunnable::m_job
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QAspectJob> *ritual_get_8Qt3DCore18AspectTaskRunnable5m_job(
+    Qt3DCore::AspectTaskRunnable *self) {
+  return new QSharedPointer<Qt3DCore::QAspectJob>(self->m_job);
+}
+
+//  writes the data member QSharedPointer<QAspectJob>
+//      Qt3DCore::AspectTaskRunnable::m_job
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18AspectTaskRunnable5m_job(
+    Qt3DCore::AspectTaskRunnable *self,
+    const QSharedPointer<Qt3DCore::QAspectJob> *value) {
+  self->m_job = value ? *value : QSharedPointer<Qt3DCore::QAspectJob>();
+}
+
+//  a QSharedPointer<Qt3DCore::QAspectJob> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectJob *ritual_get_Qt3DCore_AspectTaskRunnable__qsp_Qt3DCore_QAspectJob(
+    QSharedPointer<Qt3DCore::QAspectJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DCore::QAspectJob> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QAspectJob> *ritual_share_Qt3DCore_AspectTaskRunnable__qsp_Qt3DCore_QAspectJob(
+    Qt3DCore::QAspectJob *self) {
+  return new QSharedPointer<Qt3DCore::QAspectJob>(self);
+}
+
+//  a QSharedPointer<Qt3DCore::QAspectJob> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DCore_AspectTaskRunnable__qsp_Qt3DCore_QAspectJob(
+    QSharedPointer<Qt3DCore::QAspectJob> *self) {
+  delete self;
+}

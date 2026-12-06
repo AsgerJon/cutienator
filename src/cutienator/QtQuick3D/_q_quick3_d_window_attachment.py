@@ -24,10 +24,11 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
   from ..QtQuick import QQuickWindow
+  from ..QtQuick3DRuntimeRender import QSSGRenderContextInterface
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject, QSSGRenderLayer
   from ..QtQuick3DRuntimeRender import QSSGRenderRoot
   from . import QQuick3DSceneManager
@@ -37,6 +38,7 @@ else:
   #  see 'WAIT'.
   QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
   QQuickWindow = WAIT['QQuickWindow']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QSSGRenderLayer = WAIT['QSSGRenderLayer']
 
@@ -57,14 +59,14 @@ class QQuick3DWindowAttachment(QObject):
   -----------
 
   Every function of Qt's QQuick3DWindowAttachment that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr', 'preSync',
+  Python can call so far, 18 names in all: 'metaObject', 'tr', 'preSync',
   'cleanupResources', 'synchronize', 'requestUpdate', 'evaluateEol',
-  'window', 'rootNode', 'registerSceneManager', 'unregisterSceneManager',
-  'queueForCleanup', 'releaseCachedResources',
+  'window', 'rootNode', 'rci', 'setRci', 'registerSceneManager',
+  'unregisterSceneManager', 'queueForCleanup', 'releaseCachedResources',
   'renderContextInterfaceChanged', 'onReleaseCachedResources',
   'onInvalidated'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQuick3DWindowAttachment that Python can read are
-  attributes, 6 in all: 'm_rootNode', 'sceneManagers',
+  attributes, 8 in all: 'm_window', 'm_rootNode', 'm_rci', 'sceneManagers',
   'sceneManagerCleanupQueue', 'pendingResourceCleanupQueue',
   'resourceCleanupQueue', 'pendingLayerCleanupQueue'; see the section
   'NAMESPACE'.
@@ -78,14 +80,12 @@ class QQuick3DWindowAttachment(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DWindowAttachment::~QQuick3DWindowAttachment()': the
     destructor: Python never removes a C++ QQuick3DWindowAttachment.
-  - Qt's 'const std::shared_ptr<QSSGRenderContextInterface>
-    &QQuick3DWindowAttachment::rci() const': gives
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DWindowAttachment::setRci(const
-    std::shared_ptr<QSSGRenderContextInterface> &rciptr)': names
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
+  - Qt's 'writes the data member QPointer<QQuickWindow>
+    QQuick3DWindowAttachment::m_window': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QSSGRenderContextInterface>
+    QQuick3DWindowAttachment::m_rci': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -106,9 +106,6 @@ class QQuick3DWindowAttachment(QObject):
   - Qt tells when it has removed the C++ QQuick3DWindowAttachment. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DWindowAttachment that has no cute function yet,
-    'rci', 'setRci', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DWindowAttachment, each a class in
@@ -201,7 +198,9 @@ class QQuick3DWindowAttachment(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_window = Field()
   m_rootNode = Field()
+  m_rci = Field()
   sceneManagers = Field()
   sceneManagerCleanupQueue = Field()
   pendingResourceCleanupQueue = Field()
@@ -213,6 +212,20 @@ class QQuick3DWindowAttachment(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindow>
+    QQuick3DWindowAttachment::m_window'.
+    """
+    #  reads the data member QPointer<QQuickWindow>
+    #      QQuick3DWindowAttachment::m_window
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment8m_window',
+    )
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   @m_rootNode.GET
   def _getM_rootNode(self) -> Optional[QSSGRenderRoot]:
@@ -227,6 +240,23 @@ class QQuick3DWindowAttachment(QObject):
     )
     from ..QtQuick3DRuntimeRender import QSSGRenderRoot
     return QSSGRenderRoot._cuteAt(address)
+
+  @m_rci.GET
+  def _getM_rci(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGRenderContextInterface>
+    QQuick3DWindowAttachment::m_rci'.
+    """
+    #  reads the data member std::shared_ptr<QSSGRenderContextInterface>
+    #      QQuick3DWindowAttachment::m_rci
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment5m_rci',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteShared(
+        address,
+        'QtQuick3D',
+        'QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface')
 
   @sceneManagers.GET
   def _getSceneManagers(self) -> QList[QQuick3DSceneManager]:
@@ -375,6 +405,32 @@ class QQuick3DWindowAttachment(QObject):
     from ..QtQuick3DRuntimeRender import QSSGRenderRoot
     return QSSGRenderRoot._cuteAt(address)
 
+  def rci(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Calls Qt's 'const std::shared_ptr<QSSGRenderContextInterface>
+    &QQuick3DWindowAttachment::rci() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dwindowattachment.html#rci
+
+    Returns
+    -------
+
+    Optional[QSSGRenderContextInterface]
+      The cute object the std::shared_ptr<QSSGRenderContextInterface> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  const std::shared_ptr<QSSGRenderContextInterface>
+    #      &QQuick3DWindowAttachment::rci() const
+    address = self.uglySide.call(
+        'ritual_ZNK24QQuick3DWindowAttachment3rciEv',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteShared(
+        address,
+        'QtQuick3D',
+        'QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,6 +562,34 @@ class QQuick3DWindowAttachment(QObject):
     self.uglySide.call(
         'ritual_set_24QQuick3DWindowAttachment24pendingLayerCleanupQueue',
         self._valueOf(value),
+    )
+
+  @overload(QSSGRenderContextInterface)
+  @overload(NoneType)
+  def setRci(self, rciptr: Optional[QSSGRenderContextInterface]) -> None:
+    """
+    Calls Qt's 'void QQuick3DWindowAttachment::setRci(const
+    std::shared_ptr<QSSGRenderContextInterface> &rciptr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dwindowattachment.html#setRci
+
+    Parameters
+    ----------
+
+    rciptr : Optional[QSSGRenderContextInterface]
+      Passed on as a std::shared_ptr<QSSGRenderContextInterface> Qt shares
+      the object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QQuick3DWindowAttachment::setRci(const
+    #      std::shared_ptr<QSSGRenderContextInterface> &rciptr)
+    self.uglySide.call(
+        'ritual_ZN24QQuick3DWindowAttachment6setRciERKSt10shared_ptrI26QSSG'
+        'RenderContextInterfaceE',
+        self._sharedOf(rciptr, 'QtQuick3D',
+        'QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -817,33 +901,3 @@ class QQuick3DWindowAttachment(QObject):
     self.uglySide.call(
         'ritual_ZN24QQuick3DWindowAttachment13onInvalidatedEv',
     )
-
-  @staticmethod
-  def rci(*__, **_) -> Never:
-    """
-    Qt's 'const std::shared_ptr<QSSGRenderContextInterface>
-    &QQuick3DWindowAttachment::rci() const': gives
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DWindowAttachment.rci' has no cute function yet. Qt's "
-        "'const std::shared_ptr<QSSGRenderContextInterface> "
-        "&QQuick3DWindowAttachment::rci() const': gives "
-        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setRci(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DWindowAttachment::setRci(const
-    std::shared_ptr<QSSGRenderContextInterface> &rciptr)': names
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DWindowAttachment.setRci' has no cute function yet. Qt's "
-        "'void QQuick3DWindowAttachment::setRci(const "
-        "std::shared_ptr<QSSGRenderContextInterface> &rciptr)': names "
-        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
-        "class yet.")

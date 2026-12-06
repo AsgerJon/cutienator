@@ -54,8 +54,9 @@ class QWaylandQuickShellEventFilter(QObject):
   that Python can call so far, 6 names in all: 'metaObject', 'tr',
   'cancelFilter', 'timerEvent', 'stopFilter', 'eventFilter'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWaylandQuickShellEventFilter that Python can read are attributes, 2 in
-  all: 'eventFilterInstalled', 'waitForRelease'; see the section 'NAMESPACE'.
+  QWaylandQuickShellEventFilter that Python can read are attributes, 3 in
+  all: 'eventFilterInstalled', 'waitForRelease', 'client'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +68,9 @@ class QWaylandQuickShellEventFilter(QObject):
   - Qt's 'void QWaylandQuickShellEventFilter::startFilter(QWaylandClient
     *client, CallbackFunction closePopupCallback)': takes a type Python has
     no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWaylandClient>
+    QWaylandQuickShellEventFilter::client': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -183,6 +187,7 @@ class QWaylandQuickShellEventFilter(QObject):
   #  be changed has no function writing it, and writing it is refused.
   eventFilterInstalled = Field()
   waitForRelease = Field()
+  client = Field()
 
   #  Virtual Variables
 
@@ -213,6 +218,20 @@ class QWaylandQuickShellEventFilter(QObject):
     return self.uglySide.call(
         'ritual_get_29QWaylandQuickShellEventFilter14waitForRelease',
     )
+
+  @client.GET
+  def _getClient(self) -> Optional[QWaylandClient]:
+    """
+    Reads Qt's data member 'QPointer<QWaylandClient>
+    QWaylandQuickShellEventFilter::client'.
+    """
+    #  reads the data member QPointer<QWaylandClient>
+    #      QWaylandQuickShellEventFilter::client
+    address = self.uglySide.call(
+        'ritual_get_29QWaylandQuickShellEventFilter6client',
+    )
+    from . import QWaylandClient
+    return QWaylandClient._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

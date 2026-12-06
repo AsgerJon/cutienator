@@ -56,9 +56,10 @@ class SkyMaterialBackgroundPass(QSSGRenderPass):
   Python can call so far, 3 names in all: 'renderPrep', 'passType',
   'resetForFrame'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  SkyMaterialBackgroundPass that Python can read are attributes, 8 in all:
+  SkyMaterialBackgroundPass that Python can read are attributes, 9 in all:
   'layer', 'rpDesc', 'ps', 'skipTonemapping', 'ready', 'scaleDivisor',
-  'backgroundSrb', 'offscreenTexture'; see the section 'NAMESPACE'.
+  'pipeline', 'backgroundSrb', 'offscreenTexture'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +67,9 @@ class SkyMaterialBackgroundPass(QSSGRenderPass):
   - Qt's 'SkyMaterialBackgroundPass::~SkyMaterialBackgroundPass()': the
     destructor: Python removes its C++ SkyMaterialBackgroundPass by it, and
     has no other use for it.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    SkyMaterialBackgroundPass::pipeline': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -124,6 +128,7 @@ class SkyMaterialBackgroundPass(QSSGRenderPass):
   skipTonemapping = Field()
   ready = Field()
   scaleDivisor = Field()
+  pipeline = Field()
   backgroundSrb = Field()
   offscreenTexture = Field()
 
@@ -202,6 +207,23 @@ class SkyMaterialBackgroundPass(QSSGRenderPass):
     return self.uglySide.call(
         'ritual_get_25SkyMaterialBackgroundPass12scaleDivisor',
     )
+
+  @pipeline.GET
+  def _getPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    SkyMaterialBackgroundPass::pipeline'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      SkyMaterialBackgroundPass::pipeline
+    address = self.uglySide.call(
+        'ritual_get_25SkyMaterialBackgroundPass8pipeline',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'SkyMaterialBackgroundPass__ssp_QSSGRhiShaderPipeline')
 
   @backgroundSrb.GET
   def _getBackgroundSrb(self) -> Optional[QRhiShaderResourceBindings]:

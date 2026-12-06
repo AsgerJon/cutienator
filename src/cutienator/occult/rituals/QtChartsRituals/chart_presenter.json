@@ -227,6 +227,10 @@
     "ritual_get_14ChartPresenter11m_fixedRect": ["address", "address"],
     "ritual_set_14ChartPresenter11m_fixedRect": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14ChartPresenter10m_glWidget": ["address", "address"],
+    "ritual_set_14ChartPresenter10m_glWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

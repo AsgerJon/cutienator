@@ -143,6 +143,14 @@ inline QTextureAtlasGenerator::QTextureAtlasGenerator(const QTextureAtlasPrivate
 {
 }
 }  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 22, as _ZN10Qt3DExtras17QTextureAtlasDataD1Ev
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QTextureAtlasData::~QTextureAtlasData()
+{
+}
+}  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------
 
 //  A Qt3DExtras::QTextureAtlasGenerator that Python can take functions over in. Every Qt3DExtras::QTextureAtlasGenerator
@@ -314,4 +322,67 @@ extern "C" Q_DECL_EXPORT
 Qt3DExtras::QTextureAtlasGenerator *ritual_ZN10Qt3DExtras22QTextureAtlasGeneratorC1EPKNS_20QTextureAtlasPrivateE(
     const Qt3DExtras::QTextureAtlasPrivate *texAtlas) {
   return new CuteQt3DExtras_QTextureAtlasGenerator(texAtlas);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QTextureAtlasDataPtr
+//      Qt3DExtras::QTextureAtlasGenerator::m_data
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DExtras::QTextureAtlasData> *ritual_get_10Qt3DExtras22QTextureAtlasGenerator6m_data(
+    Qt3DExtras::QTextureAtlasGenerator *self) {
+  return new QSharedPointer<Qt3DExtras::QTextureAtlasData>(self->m_data);
+}
+
+//  writes the data member QTextureAtlasDataPtr
+//      Qt3DExtras::QTextureAtlasGenerator::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras22QTextureAtlasGenerator6m_data(
+    Qt3DExtras::QTextureAtlasGenerator *self,
+    const QSharedPointer<Qt3DExtras::QTextureAtlasData> *value) {
+  self->m_data = value ? *value : QSharedPointer<Qt3DExtras::QTextureAtlasData>();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureData> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureData *ritual_get_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DRender_QTextureData(
+    QSharedPointer<Qt3DRender::QTextureData> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureData> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureData> *ritual_share_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DRender_QTextureData(
+    Qt3DRender::QTextureData *self) {
+  return new QSharedPointer<Qt3DRender::QTextureData>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureData> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DRender_QTextureData(
+    QSharedPointer<Qt3DRender::QTextureData> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DExtras::QTextureAtlasData> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QTextureAtlasData *ritual_get_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DExtras_QTextureAtlasData(
+    QSharedPointer<Qt3DExtras::QTextureAtlasData> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DExtras::QTextureAtlasData> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DExtras::QTextureAtlasData> *ritual_share_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DExtras_QTextureAtlasData(
+    Qt3DExtras::QTextureAtlasData *self) {
+  return new QSharedPointer<Qt3DExtras::QTextureAtlasData>(self);
+}
+
+//  a QSharedPointer<Qt3DExtras::QTextureAtlasData> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DExtras_QTextureAtlasData(
+    QSharedPointer<Qt3DExtras::QTextureAtlasData> *self) {
+  delete self;
 }

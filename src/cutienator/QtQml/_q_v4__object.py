@@ -25,7 +25,7 @@ from ..QtCore import QList, QMetaObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,7 +44,7 @@ class Object(QV4.Managed):
   -----------
 
   Every function of Qt's QV4::Object that has a ritual and that Python can
-  call so far, 84 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
+  call so far, 85 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
   'd', 'defaultInternalClass', 'defaultPrototype', 'setInternalClass',
   'propertyData', 'arrayData', 'setArrayData', 'getProperty', 'setProperty',
   'vtable', 'getOwnProperty', 'getValueOrSetter', 'hasProperty',
@@ -54,7 +54,7 @@ class Object(QV4.Managed):
   'addSymbolSpecies', 'insertMember', 'isExtensible', 'preventExtensions',
   'getPrototypeOf', 'setPrototypeOf', 'setPrototypeUnchecked',
   'copyArrayData', 'setArrayLength', 'setArrayLengthUnchecked', 'arraySet',
-  'arrayPut', 'setArrayAttributes', 'push_back', 'setArrayType',
+  'arrayPut', 'setArrayAttributes', 'push_back', 'arrayType', 'setArrayType',
   'arrayReserve', 'arrayCreate', 'initSparseArray', 'sparseBegin',
   'sparseEnd', 'protoHasArray', 'get', 'getIndexed', 'put', 'putIndexed',
   'setIndexed', 'set', 'deleteProperty', 'ownPropertyKeys', 'getLength',
@@ -69,12 +69,6 @@ class Object(QV4.Managed):
   'internalDefineOwnProperty', 'internalGet', 'internalPut',
   'internalDeleteProperty'. None can be made from Python: one comes out of a
   function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'ArrayData::Type QV4::Object::arrayType() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -92,9 +86,6 @@ class Object(QV4.Managed):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Object.
-  - Each name of Qt's QV4::Object that has no cute function yet, 'arrayType',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QV4::Object, each a class in here as in C++,
@@ -1189,6 +1180,25 @@ class Object(QV4.Managed):
     #  Heap::Object *QV4::Object::getPrototypeOf() const
     address = self.uglySide.call('ritual_ZNK3QV46Object14getPrototypeOfEv')
     return QV4.Heap.Object._cuteAt(address)
+
+  def arrayType(self) -> QV4.Heap.ArrayData.Type:
+    """
+    Calls Qt's 'ArrayData::Type QV4::Object::arrayType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#arrayType
+
+    Returns
+    -------
+
+    QV4.Heap.ArrayData.Type
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QV4.Heap.ArrayData.Type(number)' gives.
+    """
+    #  ArrayData::Type QV4::Object::arrayType() const
+    return QV4.Heap.ArrayData.Type(self.uglySide.call(
+        'ritual_ZNK3QV46Object9arrayTypeEv',
+    ))
 
   def sparseBegin(self) -> Optional[QV4.SparseArrayNode]:
     """
@@ -3221,14 +3231,3 @@ class Object(QV4.Managed):
         'ritual_ZN3QV46Object22internalDeletePropertyENS_11PropertyKeyE',
         self._valueOf(id),
     )
-
-  @staticmethod
-  def arrayType(*__, **_) -> Never:
-    """
-    Qt's 'ArrayData::Type QV4::Object::arrayType() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.arrayType' has no cute function yet. Qt's "
-        "'ArrayData::Type QV4::Object::arrayType() const': gives a type "
-        "Python has no way to take yet.")

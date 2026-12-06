@@ -71,6 +71,51 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation7Handler16m_simulationTime": [
       "nothing", "address", "long long"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation7Handler22m_loadAnimationClipJob": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation7Handler22m_loadAnimationClipJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation7Handler29m_findRunningClipAnimatorsJob": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation7Handler29m_findRunningClipAnimatorsJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation7Handler20m_buildBlendTreesJob": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation7Handler20m_buildBlendTreesJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_LoadAnimationClipJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_LoadAnimationClipJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_LoadAnimationClipJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_FindRunningClipAnimatorsJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_FindRunningClipAnimatorsJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_FindRunningClipAnimatorsJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_BuildBlendTreesJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_BuildBlendTreesJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_BuildBlendTreesJob": [
+      "nothing", "address"
     ]
   }
 }

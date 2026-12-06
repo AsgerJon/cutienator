@@ -136,3 +136,27 @@ void ritual_map_drop_QHash_QPersistentModelIndex_QEditorInfo(
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  reads the data member QPointer<QWidget> QEditorInfo::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_11QEditorInfo6widget(QEditorInfo *self) {
+  return (self->widget).data();
+}
+
+//  writes the data member QPointer<QWidget> QEditorInfo::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QEditorInfo6widget(QEditorInfo *self, QWidget *value) {
+  self->widget = QPointer<QWidget>(value);
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

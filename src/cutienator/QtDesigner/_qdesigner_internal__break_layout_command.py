@@ -60,8 +60,8 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   'redo', 'undo', 'layoutProperties', 'propertyMask'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   qdesigner_internal::BreakLayoutCommand that Python can read are attributes,
-  4 in all: 'm_widgets', 'm_layoutHelper', 'm_properties', 'm_propertyMask';
-  see the section 'NAMESPACE'.
+  6 in all: 'm_widgets', 'm_layoutBase', 'm_layout', 'm_layoutHelper',
+  'm_properties', 'm_propertyMask'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +69,12 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   - Qt's 'qdesigner_internal::BreakLayoutCommand::~BreakLayoutCommand()': the
     destructor: Python never removes a C++
     qdesigner_internal::BreakLayoutCommand.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::BreakLayoutCommand::m_layoutBase': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<Layout>
+    qdesigner_internal::BreakLayoutCommand::m_layout': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -112,6 +118,8 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   m_widgets = Field()
+  m_layoutBase = Field()
+  m_layout = Field()
   m_layoutHelper = Field()
   m_properties = Field()
   m_propertyMask = Field()
@@ -138,6 +146,33 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     )
     from ..QtWidgets import QWidget
     return QList[QWidget]._cuteInside(address, self)
+
+  @m_layoutBase.GET
+  def _getM_layoutBase(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::BreakLayoutCommand::m_layoutBase'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::BreakLayoutCommand::m_layoutBase
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18BreakLayoutCommand12m_layoutBase',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[qdesigner_internal.Layout]:
+    """
+    Reads Qt's data member 'QPointer<qdesigner_internal::Layout>
+    qdesigner_internal::BreakLayoutCommand::m_layout'.
+    """
+    #  reads the data member QPointer<Layout>
+    #      qdesigner_internal::BreakLayoutCommand::m_layout
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18BreakLayoutCommand8m_layout',
+    )
+    return qdesigner_internal.Layout._cuteAt(address)
 
   @m_layoutHelper.GET
   def _getM_layoutHelper(self) -> Optional[qdesigner_internal.LayoutHelper]:

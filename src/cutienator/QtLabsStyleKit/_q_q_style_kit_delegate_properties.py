@@ -84,8 +84,8 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   'opacityChanged', 'dataChanged', 'delegateChanged', 'fillWidthChanged',
   'fillHeightChanged'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQStyleKitDelegateProperties that Python can read
-  are attributes, 3 in all: 'm_border', 'm_shadow', 'm_image'; see the
-  section 'NAMESPACE'.
+  are attributes, 4 in all: 'm_gradient', 'm_border', 'm_shadow', 'm_image';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +96,9 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQStyleKitDelegateProperties::qt_qmlMarker_uncreatable()': one
     of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuickGradient>
+    QQStyleKitDelegateProperties::m_gradient': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -223,6 +226,7 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_gradient = Field()
   m_border = Field()
   m_shadow = Field()
   m_image = Field()
@@ -232,6 +236,20 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gradient.GET
+  def _getM_gradient(self) -> Optional[QQuickGradient]:
+    """
+    Reads Qt's data member 'QPointer<QQuickGradient>
+    QQStyleKitDelegateProperties::m_gradient'.
+    """
+    #  reads the data member QPointer<QQuickGradient>
+    #      QQStyleKitDelegateProperties::m_gradient
+    address = self.uglySide.call(
+        'ritual_get_28QQStyleKitDelegateProperties10m_gradient',
+    )
+    from ..QtQuick import QQuickGradient
+    return QQuickGradient._cuteAt(address)
 
   @m_border.GET
   def _getM_border(self) -> Optional[QQStyleKitBorderProperties]:

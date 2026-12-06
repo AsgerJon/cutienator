@@ -48,9 +48,9 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
   'triggerChanged', 'conditionChanged', 'start', 'stop'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QQuick3DXrHapticFeedback that Python can
-  read are attributes, 6 in all: 'm_triggerConnection', 'm_controller',
-  'm_condition', 'm_trigger', 'm_componentComplete', 'm_pending'; see the
-  section 'NAMESPACE'.
+  read are attributes, 7 in all: 'm_triggerConnection', 'm_controller',
+  'm_condition', 'm_hapticEffect', 'm_trigger', 'm_componentComplete',
+  'm_pending'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +63,9 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
     destructor: Python never removes a C++ QQuick3DXrHapticFeedback.
   - Qt's 'enum Condition QQuick3DXrHapticFeedback::condition() const': gives
     a type Python has no way to take yet.
+  - Qt's 'writes the data member QPointer<QQuick3DXrAbstractHapticEffect>
+    QQuick3DXrHapticFeedback::m_hapticEffect': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -165,6 +168,7 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
   m_triggerConnection = Field()
   m_controller = Field()
   m_condition = Field()
+  m_hapticEffect = Field()
   m_trigger = Field()
   m_componentComplete = Field()
   m_pending = Field()
@@ -212,6 +216,20 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
     return QQuick3DXrHapticFeedback.Condition(self.uglySide.call(
         'ritual_get_24QQuick3DXrHapticFeedback11m_condition',
     ))
+
+  @m_hapticEffect.GET
+  def _getM_hapticEffect(self) -> Optional[QQuick3DXrAbstractHapticEffect]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DXrAbstractHapticEffect>
+    QQuick3DXrHapticFeedback::m_hapticEffect'.
+    """
+    #  reads the data member QPointer<QQuick3DXrAbstractHapticEffect>
+    #      QQuick3DXrHapticFeedback::m_hapticEffect
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DXrHapticFeedback14m_hapticEffect',
+    )
+    from . import QQuick3DXrAbstractHapticEffect
+    return QQuick3DXrAbstractHapticEffect._cuteAt(address)
 
   @m_trigger.GET
   def _getM_trigger(self) -> bool:

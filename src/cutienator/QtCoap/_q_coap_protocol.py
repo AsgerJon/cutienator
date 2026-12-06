@@ -25,11 +25,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtNetwork import QHostAddress
-  from . import QCoapMessage, QCoapProtocolPrivate, QCoapReply
+  from . import QCoapConnection, QCoapMessage, QCoapProtocolPrivate
+  from . import QCoapReply
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCoapConnection = WAIT['QCoapConnection']
   QCoapMessage = WAIT['QCoapMessage']
   QCoapReply = WAIT['QCoapReply']
   QHostAddress = WAIT['QHostAddress']
@@ -51,16 +53,16 @@ class QCoapProtocol(QObject):
   -----------
 
   Every function of Qt's QCoapProtocol that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'ackTimeout',
+  call so far, 23 names in all: 'metaObject', 'ackTimeout',
   'ackRandomFactor', 'maximumRetransmitCount', 'blockSize',
   'maximumTransmitSpan', 'maximumTransmitWait', 'maximumLatency',
   'minimumTimeout', 'maximumTimeout', 'nonConfirmLifetime',
   'maximumServerResponseDelay', 'finished', 'responseToMulticastReceived',
   'error', 'setAckTimeout', 'setAckRandomFactor',
   'setMaximumRetransmitCount', 'setBlockSize',
-  'setMaximumServerResponseDelay', 'setMinimumTokenSize', 'd_func'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setMaximumServerResponseDelay', 'setMinimumTokenSize', 'sendRequest',
+  'd_func'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +73,6 @@ class QCoapProtocol(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCoapProtocol::~QCoapProtocol()': the destructor: Python never
     removes a C++ QCoapProtocol.
-  - Qt's 'void QCoapProtocol::sendRequest(QPointer<QCoapReply> reply,
-    QCoapConnection *connection)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QCoapProtocolPrivate *QCoapProtocol::d_func() const': takes
     in Python what 'QCoapProtocolPrivate *QCoapProtocol::d_func()' takes.
 
@@ -98,7 +97,7 @@ class QCoapProtocol(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QCoapProtocol that has no cute function yet,
-    '__init__', 'cancelObserve', 'sendRequest', holds a function that raises
+    '__init__', 'cancelObserve', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -518,6 +517,40 @@ class QCoapProtocol(QObject):
         self._addressOf(reply), error.value,
     )
 
+  @overload(QCoapReply, QCoapConnection)
+  @overload(QCoapReply, NoneType)
+  @overload(NoneType, QCoapConnection)
+  @overload(NoneType, NoneType)
+  def sendRequest(
+      self,
+      reply: Optional[QCoapReply],
+      connection: Optional[QCoapConnection],
+  ) -> None:
+    """
+    Calls Qt's 'void QCoapProtocol::sendRequest(QPointer<QCoapReply> reply,
+    QCoapConnection *connection)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapprotocol.html#sendRequest
+
+    Parameters
+    ----------
+
+    reply : Optional[QCoapReply]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    connection : Optional[QCoapConnection]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QCoapProtocol::sendRequest(QPointer<QCoapReply> reply,
+    #      QCoapConnection *connection)
+    self.uglySide.call(
+        'ritual_ZN13QCoapProtocol11sendRequestE8QPointerI10QCoapReplyEP15QC'
+        'oapConnection',
+        self._addressOf(reply), self._addressOf(connection),
+    )
+
   def d_func(self) -> Optional[QCoapProtocolPrivate]:
     """
     Calls Qt's 'QCoapProtocolPrivate *QCoapProtocol::d_func()'.
@@ -558,16 +591,3 @@ class QCoapProtocol(QObject):
         "refuses its ritual as it would be written here: static_cast from "
         "'const QCoapProtocol *' to 'QObject *', which are not related by "
         "inheritance, is not allowed.")
-
-  @staticmethod
-  def sendRequest(*__, **_) -> Never:
-    """
-    Qt's 'void QCoapProtocol::sendRequest(QPointer<QCoapReply> reply,
-    QCoapConnection *connection)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QCoapProtocol.sendRequest' has no cute function yet. Qt's 'void "
-        "QCoapProtocol::sendRequest(QPointer<QCoapReply> reply, "
-        "QCoapConnection *connection)': takes a type Python has no way to "
-        "hand over yet.")

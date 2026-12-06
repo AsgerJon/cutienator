@@ -42,8 +42,9 @@ class QQStyleKitAttached(QObject):
   'debug', 'styleLoaded', 'styleChanged', 'styleUrlChanged',
   'transitionsEnabledChanged'. None can be made from Python: one comes out of
   a function of another class that gives one back. The data members of Qt's
-  QQStyleKitAttached that Python can read are attributes, 2 in all:
-  'm_ownsStyle', 'm_styleUrl'; see the section 'NAMESPACE'.
+  QQStyleKitAttached that Python can read are attributes, 4 in all:
+  'm_ownsStyle', 'm_styleUrl', 'm_engine', 'm_style'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +55,12 @@ class QQStyleKitAttached(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQStyleKitAttached::~QQStyleKitAttached()': the destructor: Python
     never removes a C++ QQStyleKitAttached.
+  - Qt's 'writes the data member QPointer<QQmlEngine>
+    QQStyleKitAttached::m_engine': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QQStyleKitStyle>
+    QQStyleKitAttached::m_style': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -115,6 +122,8 @@ class QQStyleKitAttached(QObject):
   #  changed has no function writing it, and writing it is refused.
   m_ownsStyle = Field()
   m_styleUrl = Field()
+  m_engine = Field()
+  m_style = Field()
 
   #  Virtual Variables
 
@@ -144,6 +153,30 @@ class QQStyleKitAttached(QObject):
     )
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QPointer<QQmlEngine>
+    QQStyleKitAttached::m_engine'.
+    """
+    #  reads the data member QPointer<QQmlEngine>
+    #      QQStyleKitAttached::m_engine
+    address = self.uglySide.call('ritual_get_18QQStyleKitAttached8m_engine')
+    from ..QtQml import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @m_style.GET
+  def _getM_style(self) -> Optional[QQStyleKitStyle]:
+    """
+    Reads Qt's data member 'QPointer<QQStyleKitStyle>
+    QQStyleKitAttached::m_style'.
+    """
+    #  reads the data member QPointer<QQStyleKitStyle>
+    #      QQStyleKitAttached::m_style
+    address = self.uglySide.call('ritual_get_18QQStyleKitAttached7m_style')
+    from . import QQStyleKitStyle
+    return QQStyleKitStyle._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -113,6 +113,12 @@
     ],
     "ritual_own_ZN24AbstractItemModelHandler19handleLayoutChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_get_24AbstractItemModelHandler11m_itemModel": [
+      "address", "address"
+    ],
+    "ritual_set_24AbstractItemModelHandler11m_itemModel": [
+      "nothing", "address", "address"
     ]
   }
 }

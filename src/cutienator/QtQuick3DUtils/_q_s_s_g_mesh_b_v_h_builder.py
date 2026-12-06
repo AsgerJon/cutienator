@@ -51,7 +51,7 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMeshBVHBuilder that has a ritual and that Python
-  can call so far, 6 names in all: 'splitNode', 'getBounds',
+  can call so far, 7 names in all: 'buildTree', 'splitNode', 'getBounds',
   'getOptimalSplit', 'getLongestDimension', 'getAverageValue', 'partition'.
   It can be made from Python, in 3 ways; see '__init__'. The data members of
   Qt's QSSGMeshBVHBuilder that Python can read are attributes, 10 in all:
@@ -63,8 +63,6 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGMeshBVHBuilder::buildTree()':
-    gives a type Python has no way to take yet.
   - Qt's 'QSSGMeshBVHTriangles
     QSSGMeshBVHBuilder::calculateTriangleBounds(quint32 indexOffset, quint32
     indexCount) const': gives a type Python has no way to take yet.
@@ -84,7 +82,7 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGMeshBVHBuilder back gives a copy the ritual made
     for Python, in a new cute QSSGMeshBVHBuilder.
   - Each name of Qt's QSSGMeshBVHBuilder that has no cute function yet,
-    'buildTree', 'calculateTriangleBounds', holds a function that raises
+    'calculateTriangleBounds', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -1022,16 +1020,24 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def buildTree(*__, **_) -> Never:
+  def buildTree(self) -> Optional[QSSGMeshBVH]:
     """
-    Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGMeshBVHBuilder::buildTree()':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'std::unique_ptr<QSSGMeshBVH>
+    QSSGMeshBVHBuilder::buildTree()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmeshbvhbuilder.html#buildTree
+
+    Returns
+    -------
+
+    Optional[QSSGMeshBVH]
+      The object Qt gave out of its std::unique_ptr<QSSGMeshBVH>, which
+      Python owns from here on; None when there was none.
     """
-    raise NotImplementedError(
-        "'QSSGMeshBVHBuilder.buildTree' has no cute function yet. Qt's "
-        "'std::unique_ptr<QSSGMeshBVH> QSSGMeshBVHBuilder::buildTree()': "
-        "gives a type Python has no way to take yet.")
+    #  std::unique_ptr<QSSGMeshBVH> QSSGMeshBVHBuilder::buildTree()
+    address = self.uglySide.call('ritual_ZN18QSSGMeshBVHBuilder9buildTreeEv')
+    from . import QSSGMeshBVH
+    return QSSGMeshBVH._cuteTaken(address)
 
   @staticmethod
   def calculateTriangleBounds(*__, **_) -> Never:

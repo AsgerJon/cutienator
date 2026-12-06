@@ -120,6 +120,21 @@
     ],
     "ritual_set_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate7options": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickFileDialogImplPrivate__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickFileDialogImplPrivate__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickFileDialogImplPrivate__qsp_QFileDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

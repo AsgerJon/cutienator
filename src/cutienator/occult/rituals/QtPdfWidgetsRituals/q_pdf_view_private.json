@@ -114,6 +114,14 @@
     "ritual_get_15QPdfViewPrivate18m_screenResolution": ["double", "address"],
     "ritual_set_15QPdfViewPrivate18m_screenResolution": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_15QPdfViewPrivate10m_document": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate10m_document": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate13m_searchModel": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate13m_searchModel": [
+      "nothing", "address", "address"
     ]
   }
 }

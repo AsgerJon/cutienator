@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from . import QtROIoDeviceBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,6 +40,8 @@ class QtROExternalIoDevicePrivate(QtROIoDeviceBasePrivate):
   Every function of Qt's QtROExternalIoDevicePrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtROExternalIoDevicePrivate that Python can read
+  are attributes, 1 in all: 'm_device'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,6 +49,9 @@ class QtROExternalIoDevicePrivate(QtROIoDeviceBasePrivate):
   - Qt's 'const QtROExternalIoDevice *QtROExternalIoDevicePrivate::q_func()
     const': takes in Python what 'QtROExternalIoDevice
     *QtROExternalIoDevicePrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QIODevice>
+    QtROExternalIoDevicePrivate::m_device': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -89,12 +96,32 @@ class QtROExternalIoDevicePrivate(QtROIoDeviceBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtROExternalIoDevicePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_device = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QPointer<QIODevice>
+    QtROExternalIoDevicePrivate::m_device'.
+    """
+    #  reads the data member QPointer<QIODevice>
+    #      QtROExternalIoDevicePrivate::m_device
+    address = self.uglySide.call(
+        'ritual_get_27QtROExternalIoDevicePrivate8m_device',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

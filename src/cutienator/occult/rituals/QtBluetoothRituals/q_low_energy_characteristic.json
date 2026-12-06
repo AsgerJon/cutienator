@@ -55,6 +55,19 @@
     "ritual_get_24QLowEnergyCharacteristic4data": ["address", "address"],
     "ritual_set_24QLowEnergyCharacteristic4data": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QLowEnergyCharacteristic5d_ptr": ["address", "address"],
+    "ritual_set_24QLowEnergyCharacteristic5d_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_share_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_drop_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate": [
+      "nothing", "address"
     ]
   }
 }

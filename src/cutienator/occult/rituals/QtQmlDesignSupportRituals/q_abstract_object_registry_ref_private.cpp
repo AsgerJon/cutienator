@@ -157,3 +157,26 @@ void ritual_set_33QAbstractObjectRegistryRefPrivate6m_data(
     const QList<QObject *> *value) {
   self->m_data = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistrysingleton_p.h>
+
+//  reads the data member QPointer<QObjectRegistrySingleton>
+//      QAbstractObjectRegistryRefPrivate::m_registry
+extern "C" Q_DECL_EXPORT
+QObjectRegistrySingleton *ritual_get_33QAbstractObjectRegistryRefPrivate10m_registry(
+    QAbstractObjectRegistryRefPrivate *self) {
+  return (self->m_registry).data();
+}
+
+//  writes the data member QPointer<QObjectRegistrySingleton>
+//      QAbstractObjectRegistryRefPrivate::m_registry
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QAbstractObjectRegistryRefPrivate10m_registry(
+    QAbstractObjectRegistryRefPrivate *self,
+    QObjectRegistrySingleton *value) {
+  self->m_registry = QPointer<QObjectRegistrySingleton>(value);
+}

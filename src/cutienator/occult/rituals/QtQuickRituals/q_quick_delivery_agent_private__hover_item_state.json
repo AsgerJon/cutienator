@@ -17,6 +17,12 @@
     ],
     "ritual_set_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate14HoverItemState4item": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate14HoverItemState4item": [
+      "nothing", "address", "address"
     ]
   }
 }

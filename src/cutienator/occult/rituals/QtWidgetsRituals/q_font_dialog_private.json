@@ -190,6 +190,25 @@
     "ritual_ZN18QFontDialogPrivate15sizeHighlightedEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN18QFontDialogPrivate12updateSampleEv": ["nothing", "address"]
+    "ritual_ZN18QFontDialogPrivate12updateSampleEv": ["nothing", "address"],
+    "ritual_get_18QFontDialogPrivate7options": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate27receiverToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_18QFontDialogPrivate27receiverToDisconnectOnClose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QFontDialogPrivate__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QFontDialogPrivate__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QFontDialogPrivate__qsp_QFontDialogOptions": [
+      "nothing", "address"
+    ]
   }
 }

@@ -1097,3 +1097,25 @@ void ritual_set_14ChartPresenter11m_fixedRect(
     const QRectF *value) {
   self->m_fixedRect = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_OPENGL)
+//  reads the data member QPointer<GLWidget> ChartPresenter::m_glWidget
+extern "C" Q_DECL_EXPORT
+GLWidget *ritual_get_14ChartPresenter10m_glWidget(ChartPresenter *self) {
+  return (self->m_glWidget).data();
+}
+#endif  // !defined(QT_NO_OPENGL)
+
+#if !defined(QT_NO_OPENGL)
+//  writes the data member QPointer<GLWidget> ChartPresenter::m_glWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter10m_glWidget(
+    ChartPresenter *self,
+    GLWidget *value) {
+  self->m_glWidget = QPointer<GLWidget>(value);
+}
+#endif  // !defined(QT_NO_OPENGL)

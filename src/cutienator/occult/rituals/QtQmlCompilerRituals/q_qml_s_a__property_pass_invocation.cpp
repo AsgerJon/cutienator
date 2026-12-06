@@ -65,3 +65,47 @@ void ritual_set_6QQmlSA22PropertyPassInvocation16allowInheritance(
     bool value) {
   self->allowInheritance = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQmlCompiler/qqmlsa.h>
+
+//  reads the data member std::shared_ptr<QQmlSA::PropertyPass>
+//      QQmlSA::PropertyPassInvocation::pass
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QQmlSA::PropertyPass> *ritual_get_6QQmlSA22PropertyPassInvocation4pass(
+    QQmlSA::PropertyPassInvocation *self) {
+  return new std::shared_ptr<QQmlSA::PropertyPass>(self->pass);
+}
+
+//  writes the data member std::shared_ptr<QQmlSA::PropertyPass>
+//      QQmlSA::PropertyPassInvocation::pass
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA22PropertyPassInvocation4pass(
+    QQmlSA::PropertyPassInvocation *self,
+    const std::shared_ptr<QQmlSA::PropertyPass> *value) {
+  self->pass = value ? *value : std::shared_ptr<QQmlSA::PropertyPass>();
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QQmlSA::PropertyPass *ritual_get_QQmlSA_PropertyPassInvocation__ssp_QQmlSA_PropertyPass(
+    std::shared_ptr<QQmlSA::PropertyPass> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QQmlSA::PropertyPass> *ritual_share_QQmlSA_PropertyPassInvocation__ssp_QQmlSA_PropertyPass(
+    QQmlSA::PropertyPass *self) {
+  return new std::shared_ptr<QQmlSA::PropertyPass>(self);
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlSA_PropertyPassInvocation__ssp_QQmlSA_PropertyPass(
+    std::shared_ptr<QQmlSA::PropertyPass> *self) {
+  delete self;
+}

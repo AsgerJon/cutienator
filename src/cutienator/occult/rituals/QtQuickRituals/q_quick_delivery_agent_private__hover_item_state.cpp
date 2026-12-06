@@ -48,3 +48,26 @@ void ritual_set_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId(
     uint value) {
   self->hoverId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickDeliveryAgentPrivate::HoverItemState::item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickDeliveryAgentPrivate14HoverItemState4item(
+    QQuickDeliveryAgentPrivate::HoverItemState *self) {
+  return (self->item).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickDeliveryAgentPrivate::HoverItemState::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate14HoverItemState4item(
+    QQuickDeliveryAgentPrivate::HoverItemState *self,
+    QQuickItem *value) {
+  self->item = QPointer<QQuickItem>(value);
+}

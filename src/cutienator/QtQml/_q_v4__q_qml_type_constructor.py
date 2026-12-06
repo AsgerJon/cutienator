@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -80,7 +81,7 @@ class QQmlTypeConstructor(QV4.QQmlTypeWrapper):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d_unchecked(self) -> Optional[int]:
+  def d_unchecked(self) -> Optional[QV4.Heap.QQmlTypeWrapper]:
     """
     Calls Qt's 'QV4::Heap::QQmlTypeConstructor
     *QV4::QQmlTypeConstructor::d_unchecked() const'.
@@ -91,17 +92,18 @@ class QQmlTypeConstructor(QV4.QQmlTypeWrapper):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'QV4::Heap::QQmlTypeConstructor *', as a
-      number; None when Qt gave back no address.
+    Optional[QV4.Heap.QQmlTypeWrapper]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
     """
     #  QV4::Heap::QQmlTypeConstructor
     #      *QV4::QQmlTypeConstructor::d_unchecked() const
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZNK3QV419QQmlTypeConstructor11d_uncheckedEv',
     )
+    return QV4.Heap.QQmlTypeWrapper._cuteAt(address)
 
-  def d(self) -> Optional[int]:
+  def d(self) -> Optional[QV4.Heap.QQmlTypeWrapper]:
     """
     Calls Qt's 'QV4::Heap::QQmlTypeConstructor *QV4::QQmlTypeConstructor::d()
     const'.
@@ -111,12 +113,13 @@ class QQmlTypeConstructor(QV4.QQmlTypeWrapper):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'QV4::Heap::QQmlTypeConstructor *', as a
-      number; None when Qt gave back no address.
+    Optional[QV4.Heap.QQmlTypeWrapper]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
     """
     #  QV4::Heap::QQmlTypeConstructor *QV4::QQmlTypeConstructor::d() const
-    return self.uglySide.call('ritual_ZNK3QV419QQmlTypeConstructor1dEv')
+    address = self.uglySide.call('ritual_ZNK3QV419QQmlTypeConstructor1dEv')
+    return QV4.Heap.QQmlTypeWrapper._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

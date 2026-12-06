@@ -23,7 +23,8 @@ from .ritual_experts import (AddressExpert, CallExpert, CharsExpert,
                              OptionalExpert, PathExpert,
                              ProbeExpert, RawAddressExpert, ReachExpert,
                              ReferenceExpert, RetakeExpert, RitualExpert,
-                             RitualFileExpert, SpellingExpert,
+                             RitualFileExpert, SmartPointerExpert,
+                             SpellingExpert,
                              TextsAddressExpert, TypeExpert, ValueExpert)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -291,7 +292,8 @@ class RitualGenerator:
   __type_experts__ = (
       NothingExpert, NumberExpert, CharsExpert, TextsAddressExpert,
       NumberAddressExpert, NullExpert, EnumExpert, FlagsExpert,
-      DurationExpert, OptionalExpert, PathExpert, AddressExpert,
+      DurationExpert, OptionalExpert, SmartPointerExpert, PathExpert,
+      AddressExpert,
       FunctionAddressExpert,
       RawAddressExpert, ListExpert, MapExpert, ValueExpert, MovedExpert,
       ReferenceExpert, HeldValueExpert,

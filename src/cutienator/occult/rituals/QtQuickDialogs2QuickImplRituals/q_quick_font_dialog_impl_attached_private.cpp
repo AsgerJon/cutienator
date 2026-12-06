@@ -88,3 +88,204 @@ QQuickFontDialogImplAttachedPrivate *ritual_ZN35QQuickFontDialogImplAttachedPriv
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qquicktextedit_p.h>
+#include <QtQuickTemplates2/QtQuickTemplates2>
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickcheckbox_p.h>
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquicktextfield_p.h>
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QPointer<QQuickDialogButtonBox>
+//      QQuickFontDialogImplAttachedPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+QQuickDialogButtonBox *ritual_get_35QQuickFontDialogImplAttachedPrivate9buttonBox(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->buttonBox).data();
+}
+
+//  writes the data member QPointer<QQuickDialogButtonBox>
+//      QQuickFontDialogImplAttachedPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate9buttonBox(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickDialogButtonBox *value) {
+  self->buttonBox = QPointer<QQuickDialogButtonBox>(value);
+}
+
+//  reads the data member QPointer<QQuickListView>
+//      QQuickFontDialogImplAttachedPrivate::familyListView
+extern "C" Q_DECL_EXPORT
+QQuickListView *ritual_get_35QQuickFontDialogImplAttachedPrivate14familyListView(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->familyListView).data();
+}
+
+//  writes the data member QPointer<QQuickListView>
+//      QQuickFontDialogImplAttachedPrivate::familyListView
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate14familyListView(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickListView *value) {
+  self->familyListView = QPointer<QQuickListView>(value);
+}
+
+//  reads the data member QPointer<QQuickListView>
+//      QQuickFontDialogImplAttachedPrivate::styleListView
+extern "C" Q_DECL_EXPORT
+QQuickListView *ritual_get_35QQuickFontDialogImplAttachedPrivate13styleListView(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->styleListView).data();
+}
+
+//  writes the data member QPointer<QQuickListView>
+//      QQuickFontDialogImplAttachedPrivate::styleListView
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate13styleListView(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickListView *value) {
+  self->styleListView = QPointer<QQuickListView>(value);
+}
+
+//  reads the data member QPointer<QQuickListView>
+//      QQuickFontDialogImplAttachedPrivate::sizeListView
+extern "C" Q_DECL_EXPORT
+QQuickListView *ritual_get_35QQuickFontDialogImplAttachedPrivate12sizeListView(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->sizeListView).data();
+}
+
+//  writes the data member QPointer<QQuickListView>
+//      QQuickFontDialogImplAttachedPrivate::sizeListView
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate12sizeListView(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickListView *value) {
+  self->sizeListView = QPointer<QQuickListView>(value);
+}
+
+//  reads the data member QPointer<QQuickTextEdit>
+//      QQuickFontDialogImplAttachedPrivate::sampleEdit
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit *ritual_get_35QQuickFontDialogImplAttachedPrivate10sampleEdit(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->sampleEdit).data();
+}
+
+//  writes the data member QPointer<QQuickTextEdit>
+//      QQuickFontDialogImplAttachedPrivate::sampleEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate10sampleEdit(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickTextEdit *value) {
+  self->sampleEdit = QPointer<QQuickTextEdit>(value);
+}
+
+//  reads the data member QPointer<QQuickComboBox>
+//      QQuickFontDialogImplAttachedPrivate::writingSystemComboBox
+extern "C" Q_DECL_EXPORT
+QQuickComboBox *ritual_get_35QQuickFontDialogImplAttachedPrivate21writingSystemComboBox(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->writingSystemComboBox).data();
+}
+
+//  writes the data member QPointer<QQuickComboBox>
+//      QQuickFontDialogImplAttachedPrivate::writingSystemComboBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate21writingSystemComboBox(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickComboBox *value) {
+  self->writingSystemComboBox = QPointer<QQuickComboBox>(value);
+}
+
+//  reads the data member QPointer<QQuickCheckBox>
+//      QQuickFontDialogImplAttachedPrivate::underlineCheckBox
+extern "C" Q_DECL_EXPORT
+QQuickCheckBox *ritual_get_35QQuickFontDialogImplAttachedPrivate17underlineCheckBox(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->underlineCheckBox).data();
+}
+
+//  writes the data member QPointer<QQuickCheckBox>
+//      QQuickFontDialogImplAttachedPrivate::underlineCheckBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate17underlineCheckBox(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickCheckBox *value) {
+  self->underlineCheckBox = QPointer<QQuickCheckBox>(value);
+}
+
+//  reads the data member QPointer<QQuickCheckBox>
+//      QQuickFontDialogImplAttachedPrivate::strikeoutCheckBox
+extern "C" Q_DECL_EXPORT
+QQuickCheckBox *ritual_get_35QQuickFontDialogImplAttachedPrivate17strikeoutCheckBox(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->strikeoutCheckBox).data();
+}
+
+//  writes the data member QPointer<QQuickCheckBox>
+//      QQuickFontDialogImplAttachedPrivate::strikeoutCheckBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate17strikeoutCheckBox(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickCheckBox *value) {
+  self->strikeoutCheckBox = QPointer<QQuickCheckBox>(value);
+}
+
+//  reads the data member QPointer<QQuickTextField>
+//      QQuickFontDialogImplAttachedPrivate::familyEdit
+extern "C" Q_DECL_EXPORT
+QQuickTextField *ritual_get_35QQuickFontDialogImplAttachedPrivate10familyEdit(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->familyEdit).data();
+}
+
+//  writes the data member QPointer<QQuickTextField>
+//      QQuickFontDialogImplAttachedPrivate::familyEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate10familyEdit(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickTextField *value) {
+  self->familyEdit = QPointer<QQuickTextField>(value);
+}
+
+//  reads the data member QPointer<QQuickTextField>
+//      QQuickFontDialogImplAttachedPrivate::styleEdit
+extern "C" Q_DECL_EXPORT
+QQuickTextField *ritual_get_35QQuickFontDialogImplAttachedPrivate9styleEdit(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->styleEdit).data();
+}
+
+//  writes the data member QPointer<QQuickTextField>
+//      QQuickFontDialogImplAttachedPrivate::styleEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate9styleEdit(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickTextField *value) {
+  self->styleEdit = QPointer<QQuickTextField>(value);
+}
+
+//  reads the data member QPointer<QQuickTextField>
+//      QQuickFontDialogImplAttachedPrivate::sizeEdit
+extern "C" Q_DECL_EXPORT
+QQuickTextField *ritual_get_35QQuickFontDialogImplAttachedPrivate8sizeEdit(
+    QQuickFontDialogImplAttachedPrivate *self) {
+  return (self->sizeEdit).data();
+}
+
+//  writes the data member QPointer<QQuickTextField>
+//      QQuickFontDialogImplAttachedPrivate::sizeEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QQuickFontDialogImplAttachedPrivate8sizeEdit(
+    QQuickFontDialogImplAttachedPrivate *self,
+    QQuickTextField *value) {
+  self->sizeEdit = QPointer<QQuickTextField>(value);
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

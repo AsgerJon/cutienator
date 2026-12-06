@@ -98,8 +98,8 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QQmlQmldirData::PrioritizedImport yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QQmlQmldirData::PrioritizedImport that Python can read are attributes, 1
-    in all: 'priority'; see the section 'NAMESPACE'.
+    QQmlQmldirData::PrioritizedImport that Python can read are attributes, 2
+    in all: 'import_', 'priority'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -107,6 +107,9 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QQmlQmldirData::PrioritizedImport::~PrioritizedImport()': the
       destructor: Python removes its C++ QQmlQmldirData::PrioritizedImport by
       it, and has no other use for it.
+    - Qt's 'writes the data member PendingImportPtr
+      QQmlQmldirData::PrioritizedImport::import': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -151,6 +154,7 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    import_ = Field()
     priority = Field()
 
     #  Virtual Variables
@@ -158,6 +162,24 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @import_.GET
+    def _getImport_(self) -> Optional[QQmlTypeLoader.Blob.PendingImport]:
+      """
+      Reads Qt's data member 'PendingImportPtr
+      QQmlQmldirData::PrioritizedImport::import'.
+      """
+      #  reads the data member PendingImportPtr
+      #      QQmlQmldirData::PrioritizedImport::import
+      address = self.uglySide.call(
+          'ritual_get_14QQmlQmldirData17PrioritizedImport6import',
+      )
+      return QQmlTypeLoader.Blob.PendingImport._cuteShared(
+          address,
+          'QtQml',
+          (
+              'QQmlQmldirData_PrioritizedImport__ssp_QQmlTypeLoader_Blob_P'
+              'endingImport'))
 
     @priority.GET
     def _getPriority(self) -> int:

@@ -22,6 +22,17 @@
     "ritual_ZNK12QSGTransform12invertedDataEv": ["address", "address"],
     "ritual_ZN12QSGTransformD1Ev": ["nothing", "address"],
     "ritual_ZN12QSGTransformC1Ev": ["address"],
-    "ritual_ZN12QSGTransformC1ERKS_": ["address", "address"]
+    "ritual_ZN12QSGTransformC1ERKS_": ["address", "address"],
+    "ritual_get_12QSGTransform11m_matrixPtr": ["address", "address"],
+    "ritual_set_12QSGTransform11m_matrixPtr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSGTransform13m_invertedPtr": ["address", "address"],
+    "ritual_set_12QSGTransform13m_invertedPtr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSGTransform__qsp_QMatrix4x4": ["address", "address"],
+    "ritual_share_QSGTransform__qsp_QMatrix4x4": ["address", "address"],
+    "ritual_drop_QSGTransform__qsp_QMatrix4x4": ["nothing", "address"]
   }
 }

@@ -179,3 +179,41 @@ void ritual_own_ZN18qdesigner_internal17AddToolBarCommand4redoEv(
     qdesigner_internal::AddToolBarCommand *self) {
   self->qdesigner_internal::AddToolBarCommand::redo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QMainWindow>
+//      qdesigner_internal::AddToolBarCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+QMainWindow *ritual_get_18qdesigner_internal17AddToolBarCommand12m_mainWindow(
+    qdesigner_internal::AddToolBarCommand *self) {
+  return (self->m_mainWindow).data();
+}
+
+//  writes the data member QPointer<QMainWindow>
+//      qdesigner_internal::AddToolBarCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17AddToolBarCommand12m_mainWindow(
+    qdesigner_internal::AddToolBarCommand *self,
+    QMainWindow *value) {
+  self->m_mainWindow = QPointer<QMainWindow>(value);
+}
+
+//  reads the data member QPointer<QToolBar>
+//      qdesigner_internal::AddToolBarCommand::m_toolBar
+extern "C" Q_DECL_EXPORT
+QToolBar *ritual_get_18qdesigner_internal17AddToolBarCommand9m_toolBar(
+    qdesigner_internal::AddToolBarCommand *self) {
+  return (self->m_toolBar).data();
+}
+
+//  writes the data member QPointer<QToolBar>
+//      qdesigner_internal::AddToolBarCommand::m_toolBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17AddToolBarCommand9m_toolBar(
+    qdesigner_internal::AddToolBarCommand *self,
+    QToolBar *value) {
+  self->m_toolBar = QPointer<QToolBar>(value);
+}

@@ -94,7 +94,7 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   'recalculateCustomItemScalingAndPos', 'getVisibleItemBounds'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's Abstract3DRenderer that Python can read
-  are attributes, 76 in all: 'm_hasNegativeValues', 'm_cachedTheme',
+  are attributes, 77 in all: 'm_hasNegativeValues', 'm_cachedTheme',
   'm_drawer', 'm_viewport', 'm_cachedShadowQuality', 'm_autoScaleAdjustment',
   'm_cachedSelectionMode', 'm_cachedOptimizationHint', 'm_textureHelper',
   'm_depthTexture', 'm_cachedScene', 'm_selectionDirty', 'm_selectionState',
@@ -119,8 +119,8 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   'm_zFlipRotation', 'm_requestedMargin', 'm_vBackgroundMargin',
   'm_hBackgroundMargin', 'm_scaleXWithBackground', 'm_scaleYWithBackground',
   'm_scaleZWithBackground', 'm_oldCameraTarget', 'm_reflectionEnabled',
-  'm_reflectivity', 'm_locale', 'm_funcs_2_1', 'm_isOpenGLES'; see the
-  section 'NAMESPACE'.
+  'm_reflectivity', 'm_locale', 'm_funcs_2_1', 'm_context', 'm_isOpenGLES';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,6 +131,9 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Abstract3DRenderer::~Abstract3DRenderer()': the destructor: Python
     never removes a C++ Abstract3DRenderer.
+  - Qt's 'writes the data member QPointer<QOpenGLContext>
+    Abstract3DRenderer::m_context': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -748,6 +751,7 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   m_reflectivity = Field()
   m_locale = Field()
   m_funcs_2_1 = Field()
+  m_context = Field()
   m_isOpenGLES = Field()
 
   #  Virtual Variables
@@ -1694,6 +1698,18 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     )
     from ..QtOpenGL import QOpenGLFunctions_2_1
     return QOpenGLFunctions_2_1._cuteAt(address)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QPointer<QOpenGLContext>
+    Abstract3DRenderer::m_context'.
+    """
+    #  reads the data member QPointer<QOpenGLContext>
+    #      Abstract3DRenderer::m_context
+    address = self.uglySide.call('ritual_get_18Abstract3DRenderer9m_context')
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
 
   @m_isOpenGLES.GET
   def _getM_isOpenGLES(self) -> bool:

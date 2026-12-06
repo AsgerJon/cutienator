@@ -504,3 +504,24 @@ void ritual_set_44QQuick3DShaderUtilsRenderPassColorAttachment6m_name(
     const QByteArray *value) {
   self->m_name = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QQuick3DShaderUtilsRenderPassTexture>
+//      QQuick3DShaderUtilsRenderPassColorAttachment::target
+extern "C" Q_DECL_EXPORT
+QQuick3DShaderUtilsRenderPassTexture *ritual_get_44QQuick3DShaderUtilsRenderPassColorAttachment6target(
+    QQuick3DShaderUtilsRenderPassColorAttachment *self) {
+  return (self->target).data();
+}
+
+//  writes the data member QPointer<QQuick3DShaderUtilsRenderPassTexture>
+//      QQuick3DShaderUtilsRenderPassColorAttachment::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_44QQuick3DShaderUtilsRenderPassColorAttachment6target(
+    QQuick3DShaderUtilsRenderPassColorAttachment *self,
+    QQuick3DShaderUtilsRenderPassTexture *value) {
+  self->target = QPointer<QQuick3DShaderUtilsRenderPassTexture>(value);
+}

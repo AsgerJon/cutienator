@@ -32,6 +32,9 @@
     ],
     "ritual_own_ZNK17QSvgStructureNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates": [
       "address", "address", "address", "address"
+    ],
+    "ritual_ZN17QSvgStructureNode8addChildEP12QSvgDocumentSt10unique_ptrI8QSvgNodeSt14default_deleteIS3_EERK7QString": [
+      "nothing", "address", "address", "address", "text"
     ]
   }
 }

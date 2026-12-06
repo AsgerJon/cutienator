@@ -57,7 +57,7 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   'tr', 'name', 'setName', 'cloneCommand'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's
   QQuick3DShaderUtilsRenderPassColorAttachment that Python can read are
-  attributes, 1 in all: 'm_name'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'target', 'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +71,10 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   - Qt's 'QQuick3DShaderUtilsRenderPassColorAttachment::
     ~QQuick3DShaderUtilsRenderPassColorAttachment()': the destructor: Python
     never removes a C++ QQuick3DShaderUtilsRenderPassColorAttachment.
+  - Qt's 'writes the data member
+    QPointer<QQuick3DShaderUtilsRenderPassTexture>
+    QQuick3DShaderUtilsRenderPassColorAttachment::target': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -170,6 +174,7 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  target = Field()
   m_name = Field()
 
   #  Virtual Variables
@@ -177,6 +182,20 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.GET
+  def _getTarget(self) -> Optional[QQuick3DShaderUtilsRenderPassTexture]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DShaderUtilsRenderPassTexture>
+    QQuick3DShaderUtilsRenderPassColorAttachment::target'.
+    """
+    #  reads the data member QPointer<QQuick3DShaderUtilsRenderPassTexture>
+    #      QQuick3DShaderUtilsRenderPassColorAttachment::target
+    address = self.uglySide.call(
+        'ritual_get_44QQuick3DShaderUtilsRenderPassColorAttachment6target',
+    )
+    from . import QQuick3DShaderUtilsRenderPassTexture
+    return QQuick3DShaderUtilsRenderPassTexture._cuteAt(address)
 
   @m_name.GET
   def _getM_name(self) -> QByteArray:

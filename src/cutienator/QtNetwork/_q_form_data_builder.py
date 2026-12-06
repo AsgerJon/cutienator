@@ -17,9 +17,9 @@ from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QFormDataPartBuilder
+  from . import QFormDataPartBuilder, QHttpMultiPart
 
 
 class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
@@ -31,10 +31,10 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFormDataBuilder that has a ritual and that Python
-  can call so far, 3 names in all: 'swap', 'part', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QFormDataBuilder that Python can read are attributes, 1 in all: 'd_ptr';
-  see the section 'NAMESPACE'.
+  can call so far, 4 names in all: 'swap', 'part', 'buildMultiPart',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QFormDataBuilder that Python can read are attributes, 1 in
+  all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,9 +45,6 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QFormDataBuilder::~QFormDataBuilder()': the destructor: Python
     never removes a C++ QFormDataBuilder.
-  - Qt's 'std::unique_ptr<QHttpMultiPart>
-    QFormDataBuilder::buildMultiPart(Options options)': gives a type Python
-    has no way to take yet.
   - Qt's 'const QFormDataBuilderPrivate *QFormDataBuilder::d_func() const':
     takes in Python what 'QFormDataBuilderPrivate
     *QFormDataBuilder::d_func()' takes.
@@ -71,9 +68,6 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFormDataBuilder.
-  - Each name of Qt's QFormDataBuilder that has no cute function yet,
-    'buildMultiPart', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QFormDataBuilder, each a class in here as in
@@ -232,6 +226,42 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     from . import QFormDataPartBuilder
     return QFormDataPartBuilder._cuteOwning(address)
 
+  @overload()
+  @overload(Options)
+  def buildMultiPart(
+      self,
+      options: Options = Options(),
+  ) -> Optional[QHttpMultiPart]:
+    """
+    Calls Qt's 'std::unique_ptr<QHttpMultiPart>
+    QFormDataBuilder::buildMultiPart(Options options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qformdatabuilder.html#buildMultiPart
+
+    Parameters
+    ----------
+
+    options : Options
+      Passed on as its number. May be left out, as in Qt: it is then
+      Options().
+
+    Returns
+    -------
+
+    Optional[QHttpMultiPart]
+      The object Qt gave out of its std::unique_ptr<QHttpMultiPart>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QHttpMultiPart>
+    #      QFormDataBuilder::buildMultiPart(Options options)
+    address = self.uglySide.call(
+        'ritual_ZN16QFormDataBuilder14buildMultiPartE6QFlagsINS_6OptionEE',
+        options.value,
+    )
+    from . import QHttpMultiPart
+    return QHttpMultiPart._cuteTaken(address)
+
   def d_func(self) -> Optional[int]:
     """
     Calls Qt's 'QFormDataBuilderPrivate *QFormDataBuilder::d_func()'.
@@ -247,16 +277,3 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QFormDataBuilderPrivate *QFormDataBuilder::d_func()
     return self.uglySide.call('ritual_ZN16QFormDataBuilder6d_funcEv')
-
-  @staticmethod
-  def buildMultiPart(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QHttpMultiPart>
-    QFormDataBuilder::buildMultiPart(Options options)': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFormDataBuilder.buildMultiPart' has no cute function yet. Qt's "
-        "'std::unique_ptr<QHttpMultiPart> "
-        "QFormDataBuilder::buildMultiPart(Options options)': gives a type "
-        "Python has no way to take yet.")

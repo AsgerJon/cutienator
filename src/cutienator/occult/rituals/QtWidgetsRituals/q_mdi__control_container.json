@@ -19,6 +19,36 @@
     "ritual_take_QMdi_ControlContainer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QMdi_ControlContainer": ["address"]
+    "ritual_method_list_QMdi_ControlContainer": ["address"],
+    "ritual_get_4QMdi16ControlContainer12previousLeft": [
+      "address", "address"
+    ],
+    "ritual_set_4QMdi16ControlContainer12previousLeft": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QMdi16ControlContainer13previousRight": [
+      "address", "address"
+    ],
+    "ritual_set_4QMdi16ControlContainer13previousRight": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QMdi16ControlContainer9m_menuBar": ["address", "address"],
+    "ritual_set_4QMdi16ControlContainer9m_menuBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QMdi16ControlContainer18m_controllerWidget": [
+      "address", "address"
+    ],
+    "ritual_set_4QMdi16ControlContainer18m_controllerWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QMdi16ControlContainer11m_menuLabel": ["address", "address"],
+    "ritual_set_4QMdi16ControlContainer11m_menuLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QMdi16ControlContainer8mdiChild": ["address", "address"],
+    "ritual_set_4QMdi16ControlContainer8mdiChild": [
+      "nothing", "address", "address"
+    ]
   }
 }

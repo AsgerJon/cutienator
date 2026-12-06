@@ -122,3 +122,30 @@ void ritual_ZN23QQuickTableViewAttached6commitEv(
 
 #endif  // QT_CONFIG(quick_tableview)
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_tableview)
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member QPointer<QQuickTableView>
+//      QQuickTableViewAttached::m_view
+extern "C" Q_DECL_EXPORT
+QQuickTableView *ritual_get_23QQuickTableViewAttached6m_view(
+    QQuickTableViewAttached *self) {
+  return (self->m_view).data();
+}
+
+//  writes the data member QPointer<QQuickTableView>
+//      QQuickTableViewAttached::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickTableViewAttached6m_view(
+    QQuickTableViewAttached *self,
+    QQuickTableView *value) {
+  self->m_view = QPointer<QQuickTableView>(value);
+}
+
+#endif  // QT_CONFIG(quick_tableview)
+#endif  // QT_CONFIG(quick_tableview)

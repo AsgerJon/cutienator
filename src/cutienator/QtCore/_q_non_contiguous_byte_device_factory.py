@@ -22,9 +22,9 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QByteArray, QIODevice, QNonContiguousByteDevice
+  from . import QByteArray, QIODevice, QNonContiguousByteDevice, QRingBuffer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,6 +32,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
   QNonContiguousByteDevice = WAIT['QNonContiguousByteDevice']
+  QRingBuffer = WAIT['QRingBuffer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,25 +53,12 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNonContiguousByteDeviceFactory that has a ritual
-  and that Python can call so far, 2 names in all: 'create', 'wrap'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  and that Python can call so far, 3 names in all: 'create', 'createShared',
+  'wrap'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::shared_ptr<QNonContiguousByteDevice>
-    QNonContiguousByteDeviceFactory::createShared(QIODevice *device)': gives
-    a type Python has no way to take yet.
-  - Qt's 'std::shared_ptr<QNonContiguousByteDevice>
-    QNonContiguousByteDeviceFactory::createShared(const QByteArray
-    &byteArray)': gives a type Python has no way to take yet.
-  - Qt's 'QNonContiguousByteDevice
-    *QNonContiguousByteDeviceFactory::create(std::shared_ptr<QRingBuffer>
-    ringBuffer)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::shared_ptr<QNonContiguousByteDevice>
-    QNonContiguousByteDeviceFactory::createShared(std::
-    shared_ptr<QRingBuffer> ringBuffer)': takes a type Python has no way to
-    hand over yet.
   - Qt's
     'QNonContiguousByteDeviceFactory::~QNonContiguousByteDeviceFactory()':
     the destructor: Python removes its C++ QNonContiguousByteDeviceFactory by
@@ -88,9 +76,6 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNonContiguousByteDeviceFactory back gives a copy the
     ritual made for Python, in a new cute QNonContiguousByteDeviceFactory.
-  - Each name of Qt's QNonContiguousByteDeviceFactory that has no cute
-    function yet, 'createShared', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +153,177 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
     )
     from . import QNonContiguousByteDevice
     return QNonContiguousByteDevice._cuteAt(address)
+
+  @staticmethod
+  @overload(QRingBuffer)
+  def create(
+      ringBuffer: Optional[QRingBuffer],
+  ) -> Optional[QNonContiguousByteDevice]:
+    """
+    Calls Qt's 'QNonContiguousByteDevice
+    *QNonContiguousByteDeviceFactory::create(std::shared_ptr<QRingBuffer>
+    ringBuffer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicefactory.html#create
+
+    Parameters
+    ----------
+
+    ringBuffer : Optional[QRingBuffer]
+      Passed on as a std::shared_ptr<QRingBuffer> Qt shares the object by:
+      the one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    Returns
+    -------
+
+    Optional[QNonContiguousByteDevice]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNonContiguousByteDevice
+    #      *QNonContiguousByteDeviceFactory::create(std::
+    #      shared_ptr<QRingBuffer> ringBuffer)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN31QNonContiguousByteDeviceFactory6createESt10shared_ptrI1'
+        '1QRingBufferE',
+        CuteMixin._sharedOf(ringBuffer, 'QtCore',
+        'QNonContiguousByteDeviceFactory__ssp_QRingBuffer'),
+    )
+    from . import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteAt(address)
+
+  @staticmethod
+  @overload(QIODevice)
+  @overload(NoneType)
+  def createShared(
+      device: Optional[QIODevice],
+  ) -> Optional[QNonContiguousByteDevice]:
+    """
+    Calls Qt's 'std::shared_ptr<QNonContiguousByteDevice>
+    QNonContiguousByteDeviceFactory::createShared(QIODevice *device)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicefactory.html#createShared
+
+    Parameters
+    ----------
+
+    device : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QNonContiguousByteDevice]
+      The cute object the std::shared_ptr<QNonContiguousByteDevice> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QNonContiguousByteDevice>
+    #      QNonContiguousByteDeviceFactory::createShared(QIODevice *device)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN31QNonContiguousByteDeviceFactory12createSharedEP9QIODevi'
+        'ce',
+        CuteMixin._addressOf(device),
+    )
+    from . import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteShared(
+        address,
+        'QtCore',
+        'QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice')
+
+  @staticmethod
+  @overload(QByteArray)
+  def createShared(
+      byteArray: QByteArray,
+  ) -> Optional[QNonContiguousByteDevice]:
+    """
+    Calls Qt's 'std::shared_ptr<QNonContiguousByteDevice>
+    QNonContiguousByteDeviceFactory::createShared(const QByteArray
+    &byteArray)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicefactory.html#createShared
+
+    Parameters
+    ----------
+
+    byteArray : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QNonContiguousByteDevice]
+      The cute object the std::shared_ptr<QNonContiguousByteDevice> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QNonContiguousByteDevice>
+    #      QNonContiguousByteDeviceFactory::createShared(const QByteArray
+    #      &byteArray)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN31QNonContiguousByteDeviceFactory12createSharedERK10QByte'
+        'Array',
+        CuteMixin._valueOf(byteArray),
+    )
+    from . import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteShared(
+        address,
+        'QtCore',
+        'QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice')
+
+  @staticmethod
+  @overload(QRingBuffer)
+  def createShared(
+      ringBuffer: Optional[QRingBuffer],
+  ) -> Optional[QNonContiguousByteDevice]:
+    """
+    Calls Qt's 'std::shared_ptr<QNonContiguousByteDevice>
+    QNonContiguousByteDeviceFactory::createShared(std::
+    shared_ptr<QRingBuffer> ringBuffer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicefactory.html#createShared
+
+    Parameters
+    ----------
+
+    ringBuffer : Optional[QRingBuffer]
+      Passed on as a std::shared_ptr<QRingBuffer> Qt shares the object by:
+      the one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    Returns
+    -------
+
+    Optional[QNonContiguousByteDevice]
+      The cute object the std::shared_ptr<QNonContiguousByteDevice> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QNonContiguousByteDevice>
+    #      QNonContiguousByteDeviceFactory::createShared(std::
+    #      shared_ptr<QRingBuffer> ringBuffer)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN31QNonContiguousByteDeviceFactory12createSharedESt10share'
+        'd_ptrI11QRingBufferE',
+        CuteMixin._sharedOf(ringBuffer, 'QtCore',
+        'QNonContiguousByteDeviceFactory__ssp_QRingBuffer'),
+    )
+    from . import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteShared(
+        address,
+        'QtCore',
+        'QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice')
 
   @staticmethod
   @overload(QNonContiguousByteDevice)
@@ -323,30 +479,3 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def createShared(*__, **_) -> Never:
-    """
-    - Qt's 'std::shared_ptr<QNonContiguousByteDevice>
-      QNonContiguousByteDeviceFactory::createShared(QIODevice *device)':
-      gives a type Python has no way to take yet.
-    - Qt's 'std::shared_ptr<QNonContiguousByteDevice>
-      QNonContiguousByteDeviceFactory::createShared(const QByteArray
-      &byteArray)': gives a type Python has no way to take yet.
-    - Qt's 'std::shared_ptr<QNonContiguousByteDevice>
-      QNonContiguousByteDeviceFactory::createShared(std::
-      shared_ptr<QRingBuffer> ringBuffer)': takes a type Python has no way to
-      hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNonContiguousByteDeviceFactory.createShared' has no cute "
-        "function yet. Qt's 'std::shared_ptr<QNonContiguousByteDevice> "
-        "QNonContiguousByteDeviceFactory::createShared(QIODevice *device)': "
-        "gives a type Python has no way to take yet. Qt's "
-        "'std::shared_ptr<QNonContiguousByteDevice> "
-        "QNonContiguousByteDeviceFactory::createShared(const QByteArray "
-        "&byteArray)': gives a type Python has no way to take yet. Qt's "
-        "'std::shared_ptr<QNonContiguousByteDevice> "
-        "QNonContiguousByteDeviceFactory::createShared(std::shared_ptr<QRing"
-        "Buffer> ringBuffer)': takes a type Python has no way to hand over "
-        "yet.")

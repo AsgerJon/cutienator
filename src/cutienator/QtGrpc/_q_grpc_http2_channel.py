@@ -16,7 +16,10 @@ from ..occult import Rituals
 from . import QAbstractGrpcChannel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QUrl
+  from ..QtProtobuf import QAbstractProtobufSerializer
   from . import QGrpcChannelOptions
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -38,8 +41,8 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
   -----------
 
   Every function of Qt's QGrpcHttp2Channel that has a ritual and that Python
-  can call so far, 1 name in all: 'hostUri'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 2 names in all: 'hostUri', 'serializer'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +61,6 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
   - Qt's 'void QGrpcHttp2Channel::bidiStream(QGrpcOperationContext
     *operationContext, QByteArray &&messageData)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
-    QGrpcHttp2Channel::serializer() const': gives a type Python has no way to
-    take yet.
 
   What has no ritual
   ------------------
@@ -121,6 +121,32 @@ class QGrpcHttp2Channel(QAbstractGrpcChannel):
     address = self.uglySide.call('ritual_ZNK17QGrpcHttp2Channel7hostUriEv')
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
+
+  def serializer(self) -> Optional[QAbstractProtobufSerializer]:
+    """
+    Calls Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
+    QGrpcHttp2Channel::serializer() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpchttp2channel.html#serializer
+
+    Returns
+    -------
+
+    Optional[QAbstractProtobufSerializer]
+      The cute object the std::shared_ptr<QAbstractProtobufSerializer> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QAbstractProtobufSerializer>
+    #      QGrpcHttp2Channel::serializer() const
+    address = self.uglySide.call(
+        'ritual_ZNK17QGrpcHttp2Channel10serializerEv',
+    )
+    from ..QtProtobuf import QAbstractProtobufSerializer
+    return QAbstractProtobufSerializer._cuteShared(
+        address,
+        'QtGrpc',
+        'QGrpcHttp2Channel__ssp_QAbstractProtobufSerializer')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -53,28 +53,23 @@ class QCoapProtocolPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QCoapProtocolPrivate that has a ritual and that
-  Python can call so far, 13 names in all: 'generateUniqueMessageId',
+  Python can call so far, 15 names in all: 'generateUniqueMessageId',
   'generateUniqueToken', 'onRequestAborted', 'isMessageIdRegistered',
   'isTokenRegistered', 'isRequestRegistered', 'requestForToken',
-  'lastReplyForToken', 'findRequestByMessageId', 'findRequestByUserReply',
-  'forgetExchange', 'forgetExchangeReplies', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QCoapProtocolPrivate that Python can read are attributes, 7 in all:
-  'exchangeMap', 'blockSize', 'maximumRetransmitCount', 'ackTimeout',
-  'maximumServerResponseDelay', 'minimumTokenSize', 'ackRandomFactor'; see
-  the section 'NAMESPACE'.
+  'userReplyForToken', 'lastReplyForToken', 'findRequestByMessageId',
+  'findRequestByUserReply', 'registerExchange', 'forgetExchange',
+  'forgetExchangeReplies', 'q_func'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QCoapProtocolPrivate that Python
+  can read are attributes, 7 in all: 'exchangeMap', 'blockSize',
+  'maximumRetransmitCount', 'ackTimeout', 'maximumServerResponseDelay',
+  'minimumTokenSize', 'ackRandomFactor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPointer<QCoapReply> QCoapProtocolPrivate::userReplyForToken(const
-    QCoapToken &token) const': gives a type Python has no way to take yet.
   - Qt's 'QList<QSharedPointer<QCoapInternalReply>>
     QCoapProtocolPrivate::repliesForToken(const QCoapToken &token) const':
     gives a type Python has no way to take yet.
-  - Qt's 'void QCoapProtocolPrivate::registerExchange(const QCoapToken
-    &token, QCoapReply *reply, QSharedPointer<QCoapInternalRequest>
-    request)': takes a type Python has no way to hand over yet.
   - Qt's 'const QCoapProtocol *QCoapProtocolPrivate::q_func() const': takes
     in Python what 'QCoapProtocol *QCoapProtocolPrivate::q_func()' takes.
 
@@ -102,9 +97,9 @@ class QCoapProtocolPrivate(QObjectPrivate):
     'addReply', 'decode', 'onConnectionError', 'onFrameReceived',
     'onLastMessageReceived', 'onMulticastRequestExpired', 'onRequestError',
     'onRequestMaxTransmissionSpanReached', 'onRequestTimeout',
-    'registerExchange', 'repliesForToken', 'sendAcknowledgment',
-    'sendRequest', 'sendReset', 'userReplyForToken', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'repliesForToken', 'sendAcknowledgment', 'sendRequest', 'sendReset',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,6 +360,38 @@ class QCoapProtocolPrivate(QObjectPrivate):
     )
     from . import QCoapInternalRequest
     return QCoapInternalRequest._cuteAt(address)
+
+  @overload(QByteArray)
+  def userReplyForToken(self, token: QByteArray) -> Optional[QCoapReply]:
+    """
+    Calls Qt's 'QPointer<QCoapReply>
+    QCoapProtocolPrivate::userReplyForToken(const QCoapToken &token) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoapprotocolprivate.html#userReplyForToken
+
+    Parameters
+    ----------
+
+    token : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QCoapReply]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  QPointer<QCoapReply> QCoapProtocolPrivate::userReplyForToken(const
+    #      QCoapToken &token) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QCoapProtocolPrivate17userReplyForTokenERK10QByteArray',
+        self._valueOf(token),
+    )
+    from . import QCoapReply
+    return QCoapReply._cuteAt(address)
 
   @overload(QByteArray)
   def lastReplyForToken(
@@ -652,6 +679,50 @@ class QCoapProtocolPrivate(QObjectPrivate):
         self._valueOf(token),
     )
 
+  @overload(QByteArray, QCoapReply, QCoapInternalRequest)
+  @overload(QByteArray, QCoapReply, NoneType)
+  @overload(QByteArray, NoneType, QCoapInternalRequest)
+  @overload(QByteArray, NoneType, NoneType)
+  def registerExchange(
+      self,
+      token: QByteArray,
+      reply: Optional[QCoapReply],
+      request: Optional[QCoapInternalRequest],
+  ) -> None:
+    """
+    Calls Qt's 'void QCoapProtocolPrivate::registerExchange(const QCoapToken
+    &token, QCoapReply *reply, QSharedPointer<QCoapInternalRequest>
+    request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoapprotocolprivate.html#registerExchange
+
+    Parameters
+    ----------
+
+    token : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    reply : Optional[QCoapReply]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    request : Optional[QCoapInternalRequest]
+      Passed on as a QSharedPointer<QCoapInternalRequest> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QCoapProtocolPrivate::registerExchange(const QCoapToken &token,
+    #      QCoapReply *reply, QSharedPointer<QCoapInternalRequest> request)
+    self.uglySide.call(
+        'ritual_ZN20QCoapProtocolPrivate16registerExchangeERK10QByteArrayP1'
+        '0QCoapReply14QSharedPointerI20QCoapInternalRequestE',
+        self._valueOf(token), self._addressOf(reply), self._sharedOf(request,
+        'QtCoap', 'QCoapProtocolPrivate__qsp_QCoapInternalRequest'),
+    )
+
   @overload(QByteArray)
   def forgetExchange(self, token: QByteArray) -> bool:
     """
@@ -905,19 +976,6 @@ class QCoapProtocolPrivate(QObjectPrivate):
         "outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def registerExchange(*__, **_) -> Never:
-    """
-    Qt's 'void QCoapProtocolPrivate::registerExchange(const QCoapToken
-    &token, QCoapReply *reply, QSharedPointer<QCoapInternalRequest>
-    request)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCoapProtocolPrivate.registerExchange' has no cute function yet. "
-        "Qt's 'void QCoapProtocolPrivate::registerExchange(const QCoapToken "
-        "&token, QCoapReply *reply, QSharedPointer<QCoapInternalRequest> "
-        "request)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def repliesForToken(*__, **_) -> Never:
     """
     Qt's 'QList<QSharedPointer<QCoapInternalReply>>
@@ -980,15 +1038,3 @@ class QCoapProtocolPrivate(QObjectPrivate):
         "'QCoapInternalRequest::multicastRequestExpired(QCoapInternalRequest"
         "*)', which Qt's source does not mark for use from outside Qt and "
         "has no code for that could be taken.")
-
-  @staticmethod
-  def userReplyForToken(*__, **_) -> Never:
-    """
-    Qt's 'QPointer<QCoapReply> QCoapProtocolPrivate::userReplyForToken(const
-    QCoapToken &token) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCoapProtocolPrivate.userReplyForToken' has no cute function yet. "
-        "Qt's 'QPointer<QCoapReply> "
-        "QCoapProtocolPrivate::userReplyForToken(const QCoapToken &token) "
-        "const': gives a type Python has no way to take yet.")

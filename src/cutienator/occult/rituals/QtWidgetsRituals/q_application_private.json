@@ -207,6 +207,10 @@
     "ritual_get_19QApplicationPrivate13gestureWidget": ["address", "address"],
     "ritual_set_19QApplicationPrivate13gestureWidget": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QApplicationPrivate13toolTipWidget": ["address", "address"],
+    "ritual_set_19QApplicationPrivate13toolTipWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

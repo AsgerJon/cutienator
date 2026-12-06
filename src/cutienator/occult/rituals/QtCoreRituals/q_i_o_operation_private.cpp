@@ -215,3 +215,28 @@ void ritual_set_19QIOOperationPrivate5state(
 }
 
 #endif  // QT_CONFIG(async_io)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(async_io)
+
+//  reads the data member QPointer<QRandomAccessAsyncFile>
+//      QIOOperationPrivate::file
+extern "C" Q_DECL_EXPORT
+QRandomAccessAsyncFile *ritual_get_19QIOOperationPrivate4file(
+    QIOOperationPrivate *self) {
+  return (self->file).data();
+}
+
+//  writes the data member QPointer<QRandomAccessAsyncFile>
+//      QIOOperationPrivate::file
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QIOOperationPrivate4file(
+    QIOOperationPrivate *self,
+    QRandomAccessAsyncFile *value) {
+  self->file = QPointer<QRandomAccessAsyncFile>(value);
+}
+
+#endif  // QT_CONFIG(async_io)

@@ -1659,7 +1659,7 @@ class ClassGenerator:
     #  function, where the ordinary ritual lets C++ look the function
     #  up in the object: it belongs to the function of that name.
     apart = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field',
-             'method list')
+             'method list', 'smart helper')
     written = self.getRitualGenerator().getWritten()
     start = len('ritual_own')
     owned = {
@@ -2018,7 +2018,8 @@ class ClassGenerator:
       if default is not None and 'made' in default:
         self._note('typing', 'Optional')
       if static and parameter['kind'] in (
-          'address', 'value', 'chars', 'memory', 'optional', 'filled'):
+          'address', 'value', 'chars', 'memory', 'optional', 'filled',
+          'smart'):
         self._note('top', 'CuteMixin')
       if parameter.get('late'):
         #  A list waits for the class it holds.

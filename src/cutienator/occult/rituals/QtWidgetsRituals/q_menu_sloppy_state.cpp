@@ -1709,3 +1709,27 @@ void ritual_ZN16QMenuSloppyState7timeoutEv(QMenuSloppyState *self) {
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  reads the data member QPointer<QMenu> QMenuSloppyState::m_sub_menu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_16QMenuSloppyState10m_sub_menu(QMenuSloppyState *self) {
+  return (self->m_sub_menu).data();
+}
+
+//  writes the data member QPointer<QMenu> QMenuSloppyState::m_sub_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState10m_sub_menu(
+    QMenuSloppyState *self,
+    QMenu *value) {
+  self->m_sub_menu = QPointer<QMenu>(value);
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

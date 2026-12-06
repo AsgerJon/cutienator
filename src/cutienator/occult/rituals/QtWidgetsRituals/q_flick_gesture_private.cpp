@@ -124,3 +124,30 @@ void ritual_set_20QFlickGesturePrivate14macIgnoreWheel(
 
 #endif  // !defined(QT_NO_GESTURES)
 #endif  // QT_CONFIG(scroller)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+#if QT_CONFIG(scroller)
+#if !defined(QT_NO_GESTURES)
+
+//  reads the data member QPointer<QObject> QFlickGesturePrivate::receiver
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_20QFlickGesturePrivate8receiver(
+    QFlickGesturePrivate *self) {
+  return (self->receiver).data();
+}
+
+//  writes the data member QPointer<QObject> QFlickGesturePrivate::receiver
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFlickGesturePrivate8receiver(
+    QFlickGesturePrivate *self,
+    QObject *value) {
+  self->receiver = QPointer<QObject>(value);
+}
+
+#endif  // !defined(QT_NO_GESTURES)
+#endif  // QT_CONFIG(scroller)

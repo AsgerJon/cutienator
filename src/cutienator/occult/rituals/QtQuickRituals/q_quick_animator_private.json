@@ -40,6 +40,10 @@
     ],
     "ritual_set_21QQuickAnimatorPrivate11toIsDefined": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QQuickAnimatorPrivate6target": ["address", "address"],
+    "ritual_set_21QQuickAnimatorPrivate6target": [
+      "nothing", "address", "address"
     ]
   }
 }

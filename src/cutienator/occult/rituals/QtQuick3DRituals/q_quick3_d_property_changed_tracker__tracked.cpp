@@ -55,3 +55,26 @@ void ritual_ZN30QQuick3DPropertyChangedTracker7TrackedD1Ev(
     QQuick3DPropertyChangedTracker::Tracked *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3D/qquick3dobject.h>
+
+//  reads the data member QPointer<QQuick3DObject>
+//      QQuick3DPropertyChangedTracker::Tracked::object
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_get_30QQuick3DPropertyChangedTracker7Tracked6object(
+    QQuick3DPropertyChangedTracker::Tracked *self) {
+  return (self->object).data();
+}
+
+//  writes the data member QPointer<QQuick3DObject>
+//      QQuick3DPropertyChangedTracker::Tracked::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DPropertyChangedTracker7Tracked6object(
+    QQuick3DPropertyChangedTracker::Tracked *self,
+    QQuick3DObject *value) {
+  self->object = QPointer<QQuick3DObject>(value);
+}

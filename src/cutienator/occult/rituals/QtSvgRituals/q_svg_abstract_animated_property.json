@@ -77,6 +77,9 @@
     "ritual_get_28QSvgAbstractAnimatedProperty6m_type": ["int", "address"],
     "ritual_set_28QSvgAbstractAnimatedProperty6m_type": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN28QSvgAbstractAnimatedProperty12appendEasingESt10unique_ptrI19QSvgEasingInterfaceSt14default_deleteIS1_EE": [
+      "nothing", "address", "address"
     ]
   }
 }

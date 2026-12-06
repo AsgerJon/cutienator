@@ -51,6 +51,19 @@
     ],
     "ritual_ZN19QSSGRenderModelData15updateModelDataER12QSSGDataViewIP15QSSGRenderModelEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_19QSSGRenderModelData5m_gnd": ["address", "address"],
+    "ritual_set_19QSSGRenderModelData5m_gnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData": [
+      "nothing", "address"
     ]
   }
 }

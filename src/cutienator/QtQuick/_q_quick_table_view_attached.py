@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +54,9 @@ class QQuickTableViewAttached(QObject):
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'view',
   'setView', 'editDelegate', 'setEditDelegate', 'viewChanged', 'pooled',
   'reused', 'editDelegateChanged', 'commit'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickTableViewAttached that
+  Python can read are attributes, 1 in all: 'm_view'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +65,9 @@ class QQuickTableViewAttached(QObject):
     Qt's own inner workings.
   - Qt's 'int QQuickTableViewAttached::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuickTableView>
+    QQuickTableViewAttached::m_view': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -156,12 +162,32 @@ class QQuickTableViewAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTableViewAttached, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_view = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QQuickTableView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickTableView>
+    QQuickTableViewAttached::m_view'.
+    """
+    #  reads the data member QPointer<QQuickTableView>
+    #      QQuickTableViewAttached::m_view
+    address = self.uglySide.call(
+        'ritual_get_23QQuickTableViewAttached6m_view',
+    )
+    from . import QQuickTableView
+    return QQuickTableView._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -2213,3 +2213,44 @@ void ritual_ZN15QMdiAreaPrivate17showRubberBandForEP13QMdiSubWindow(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  reads the data member QPointer<QMdiSubWindow> QMdiAreaPrivate::active
+extern "C" Q_DECL_EXPORT
+QMdiSubWindow *ritual_get_15QMdiAreaPrivate6active(QMdiAreaPrivate *self) {
+  return (self->active).data();
+}
+
+//  writes the data member QPointer<QMdiSubWindow> QMdiAreaPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate6active(
+    QMdiAreaPrivate *self,
+    QMdiSubWindow *value) {
+  self->active = QPointer<QMdiSubWindow>(value);
+}
+
+//  reads the data member QPointer<QMdiSubWindow>
+//      QMdiAreaPrivate::aboutToBecomeActive
+extern "C" Q_DECL_EXPORT
+QMdiSubWindow *ritual_get_15QMdiAreaPrivate19aboutToBecomeActive(
+    QMdiAreaPrivate *self) {
+  return (self->aboutToBecomeActive).data();
+}
+
+//  writes the data member QPointer<QMdiSubWindow>
+//      QMdiAreaPrivate::aboutToBecomeActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMdiAreaPrivate19aboutToBecomeActive(
+    QMdiAreaPrivate *self,
+    QMdiSubWindow *value) {
+  self->aboutToBecomeActive = QPointer<QMdiSubWindow>(value);
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

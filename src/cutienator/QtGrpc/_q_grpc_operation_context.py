@@ -22,14 +22,18 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QEvent, QLatin1String, QMetaObject
   from ..QtCore import QMetaType
+  from ..QtProtobuf import QAbstractProtobufSerializer
   from . import QGrpcCallOptions, QGrpcOperation
   from . import QGrpcOperationContextPrivate, QGrpcStatus
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractProtobufSerializer = WAIT['QAbstractProtobufSerializer']
   QByteArray = WAIT['QByteArray']
   QEvent = WAIT['QEvent']
+  QGrpcCallOptions = WAIT['QGrpcCallOptions']
+  QGrpcOperation = WAIT['QGrpcOperation']
   QGrpcStatus = WAIT['QGrpcStatus']
   QMetaType = WAIT['QMetaType']
 
@@ -56,8 +60,7 @@ class QGrpcOperationContext(QObject):
   'responseMetaType', 'setResponseMetaType', 'operationId', 'finished',
   'messageReceived', 'cancelRequested', 'writeMessageRequested',
   'writesDoneRequested', 'serverInitialMetadataReceived', 'd_func',
-  'operation', 'event'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'operation', 'event'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,11 +69,6 @@ class QGrpcOperationContext(QObject):
     Qt's own inner workings.
   - Qt's 'int QGrpcOperationContext::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QGrpcOperationContext::QGrpcOperationContext(QtGrpc::RpcDescriptor
-    description, const QGrpcCallOptions &options,
-    std::shared_ptr<QAbstractProtobufSerializer> serializer, QGrpcOperation
-    *parent, PrivateConstructor a4)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QGrpcOperationContext::~QGrpcOperationContext()': the destructor:
     Python never removes a C++ QGrpcOperationContext.
   - Qt's 'void QGrpcOperationContext::setServerMetadata(QHash<QByteArray,
@@ -114,9 +112,9 @@ class QGrpcOperationContext(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGrpcOperationContext that has no cute function yet,
-    '__init__', 'serializer', 'setServerInitialMetadata',
-    'setServerTrailingMetadata', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'serializer', 'setServerInitialMetadata', 'setServerTrailingMetadata',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QGrpcOperationContext, each a class in here
@@ -652,22 +650,79 @@ class QGrpcOperationContext(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      WAIT['QtGrpc.RpcDescriptor'], QGrpcCallOptions,
+      QAbstractProtobufSerializer, QGrpcOperation, PrivateConstructor,
+  )
+  @overload(
+      WAIT['QtGrpc.RpcDescriptor'], QGrpcCallOptions,
+      QAbstractProtobufSerializer, NoneType, PrivateConstructor,
+  )
+  @overload(
+      WAIT['QtGrpc.RpcDescriptor'], QGrpcCallOptions, NoneType,
+      QGrpcOperation, PrivateConstructor,
+  )
+  @overload(
+      WAIT['QtGrpc.RpcDescriptor'], QGrpcCallOptions, NoneType, NoneType,
+      PrivateConstructor,
+  )
+  def __init__(
+      self,
+      description: QtGrpc.RpcDescriptor,
+      options: QGrpcCallOptions,
+      serializer: Optional[QAbstractProtobufSerializer],
+      parent: Optional[QGrpcOperation],
+      a4: PrivateConstructor,
+  ) -> None:
     """
-    Qt's 'QGrpcOperationContext::QGrpcOperationContext(QtGrpc::RpcDescriptor
+    Notes what was given, for Qt's
+    'QGrpcOperationContext::QGrpcOperationContext(QtGrpc::RpcDescriptor
     description, const QGrpcCallOptions &options,
     std::shared_ptr<QAbstractProtobufSerializer> serializer, QGrpcOperation
-    *parent, PrivateConstructor a4)': takes a type Python has no way to hand
-    over yet.
+    *parent, PrivateConstructor a4)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperationcontext.html#QGrpcOperationContext
+
+    Parameters
+    ----------
+
+    description : QtGrpc.RpcDescriptor
+      Passed on as a value: Qt reads the C++ QtGrpc::RpcDescriptor, which
+      stays Python's own.
+
+    options : QGrpcCallOptions
+      Passed on as a value: Qt reads the C++ QGrpcCallOptions, which stays
+      Python's own.
+
+    serializer : Optional[QAbstractProtobufSerializer]
+      Passed on as a std::shared_ptr<QAbstractProtobufSerializer> Qt shares
+      the object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    parent : Optional[QGrpcOperation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a4 : PrivateConstructor
+      Passed on as a value: Qt reads the C++
+      QGrpcOperationContext::PrivateConstructor, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QGrpcOperationContext.__init__' has no cute function yet. Qt's "
-        "'QGrpcOperationContext::QGrpcOperationContext(QtGrpc::RpcDescriptor"
-        " description, const QGrpcCallOptions &options, "
-        "std::shared_ptr<QAbstractProtobufSerializer> serializer, "
-        "QGrpcOperation *parent, PrivateConstructor a4)': takes a type "
-        "Python has no way to hand over yet.")
+    #  QGrpcOperationContext::QGrpcOperationContext(QtGrpc::RpcDescriptor
+    #      description, const QGrpcCallOptions &options,
+    #      std::shared_ptr<QAbstractProtobufSerializer> serializer,
+    #      QGrpcOperation *parent, PrivateConstructor a4)
+    self._noteCreation(QGrpcOperationContext, lambda: Rituals.callFrom(
+        'QtGrpc',
+        'ritual_ZN21QGrpcOperationContextC1EN6QtGrpc13RpcDescriptorERK16QGr'
+        'pcCallOptionsSt10shared_ptrI27QAbstractProtobufSerializerEP14QGrpc'
+        'OperationNS_18PrivateConstructorE',
+        self._valueOf(description), self._valueOf(options),
+        self._sharedOf(serializer, 'QtGrpc',
+        'QGrpcOperationContext__ssp_QAbstractProtobufSerializer'),
+        self._addressOf(parent), self._valueOf(a4),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

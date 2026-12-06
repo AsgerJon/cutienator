@@ -74,3 +74,22 @@ bool ritual_ZNK17QHttpServerRouter13handleRequestERK18QHttpServerRequestR20QHttp
     QHttpServerResponder *responder) {
   return self->handleRequest(*request, *responder);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtHttpServer/qhttpserverrouterrule.h>
+
+//  QHttpServerRouterRule
+//      *QHttpServerRouter::addRuleImpl(std::unique_ptr<QHttpServerRouterRule
+//      > rule, std::initializer_list<QMetaType> metaTypes)
+extern "C" Q_DECL_EXPORT
+QHttpServerRouterRule *ritual_ZN17QHttpServerRouter11addRuleImplESt10unique_ptrI21QHttpServerRouterRuleSt14default_deleteIS1_EESt16initializer_listI9QMetaTypeE(
+    QHttpServerRouter *self,
+    QHttpServerRouterRule *rule,
+    const std::initializer_list<QMetaType> *metaTypes) {
+  return self->addRuleImpl(
+      std::unique_ptr<QHttpServerRouterRule>(rule),
+      *metaTypes);
+}

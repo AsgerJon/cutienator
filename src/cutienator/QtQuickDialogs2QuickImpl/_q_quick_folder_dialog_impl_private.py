@@ -52,8 +52,8 @@ class QQuickFolderDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   'attachedOrWarn', 'updateEnabled', 'updateSelectedFolder', 'handleAccept',
   'handleClick'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQuickFolderDialogImplPrivate that Python can read are
-  attributes, 4 in all: 'currentFolder', 'selectedFolder', 'acceptLabel',
-  'rejectLabel'; see the section 'NAMESPACE'.
+  attributes, 5 in all: 'options', 'currentFolder', 'selectedFolder',
+  'acceptLabel', 'rejectLabel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +61,9 @@ class QQuickFolderDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QQuickFolderDialogImpl
     *QQuickFolderDialogImplPrivate::q_func() const': takes in Python what
     'QQuickFolderDialogImpl *QQuickFolderDialogImplPrivate::q_func()' takes.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QQuickFolderDialogImplPrivate::options': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -140,6 +143,7 @@ class QQuickFolderDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  options = Field()
   currentFolder = Field()
   selectedFolder = Field()
   acceptLabel = Field()
@@ -150,6 +154,23 @@ class QQuickFolderDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @options.GET
+  def _getOptions(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QQuickFolderDialogImplPrivate::options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QQuickFolderDialogImplPrivate::options
+    address = self.uglySide.call(
+        'ritual_get_29QQuickFolderDialogImplPrivate7options',
+    )
+    from ..QtGui import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickFolderDialogImplPrivate__qsp_QFileDialogOptions')
 
   @currentFolder.GET
   def _getCurrentFolder(self) -> QUrl:

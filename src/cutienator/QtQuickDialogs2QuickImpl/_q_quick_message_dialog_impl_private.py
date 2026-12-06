@@ -51,8 +51,8 @@ class QQuickMessageDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 4 names in all: 'q_func', 'get',
   'attachedOrWarn', 'handleClick'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickMessageDialogImplPrivate that
-  Python can read are attributes, 1 in all: 'm_showDetailedText'; see the
-  section 'NAMESPACE'.
+  Python can read are attributes, 2 in all: 'options', 'm_showDetailedText';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +61,9 @@ class QQuickMessageDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     *QQuickMessageDialogImplPrivate::q_func() const': takes in Python what
     'QQuickMessageDialogImpl *QQuickMessageDialogImplPrivate::q_func()'
     takes.
+  - Qt's 'writes the data member QSharedPointer<QMessageDialogOptions>
+    QQuickMessageDialogImplPrivate::options': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -140,6 +143,7 @@ class QQuickMessageDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  options = Field()
   m_showDetailedText = Field()
 
   #  Virtual Variables
@@ -147,6 +151,23 @@ class QQuickMessageDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @options.GET
+  def _getOptions(self) -> Optional[QMessageDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QMessageDialogOptions>
+    QQuickMessageDialogImplPrivate::options'.
+    """
+    #  reads the data member QSharedPointer<QMessageDialogOptions>
+    #      QQuickMessageDialogImplPrivate::options
+    address = self.uglySide.call(
+        'ritual_get_30QQuickMessageDialogImplPrivate7options',
+    )
+    from ..QtGui import QMessageDialogOptions
+    return QMessageDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions')
 
   @m_showDetailedText.GET
   def _getM_showDetailedText(self) -> bool:

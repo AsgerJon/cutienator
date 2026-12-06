@@ -41,6 +41,10 @@
     ],
     "ritual_set_22QSystemTrayIconPrivate11trayWatcher": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QSystemTrayIconPrivate4menu": ["address", "address"],
+    "ritual_set_22QSystemTrayIconPrivate4menu": [
+      "nothing", "address", "address"
     ]
   }
 }

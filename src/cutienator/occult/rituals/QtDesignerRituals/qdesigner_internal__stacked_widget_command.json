@@ -28,6 +28,18 @@
     ],
     "ritual_set_18qdesigner_internal20StackedWidgetCommand7m_index": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal20StackedWidgetCommand15m_stackedWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20StackedWidgetCommand15m_stackedWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20StackedWidgetCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20StackedWidgetCommand8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

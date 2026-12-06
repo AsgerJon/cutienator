@@ -49,6 +49,12 @@
     ],
     "ritual_set_18qdesigner_internal19InsertWidgetCommand18m_widgetWasManaged": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal19InsertWidgetCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19InsertWidgetCommand8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

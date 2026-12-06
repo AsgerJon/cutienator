@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from . import QCommonStylePrivate
@@ -38,13 +39,18 @@ class QProxyStylePrivate(QCommonStylePrivate):
 
   Every function of Qt's QProxyStylePrivate that has a ritual and that Python
   can call so far, 2 names in all: 'q_func', 'ensureBaseStyle'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QProxyStylePrivate that Python can read are attributes, 1 in all:
+  'baseStyle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QProxyStyle *QProxyStylePrivate::q_func() const': takes in
     Python what 'QProxyStyle *QProxyStylePrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QStyle>
+    QProxyStylePrivate::baseStyle': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -76,12 +82,28 @@ class QProxyStylePrivate(QCommonStylePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProxyStylePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  baseStyle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @baseStyle.GET
+  def _getBaseStyle(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QPointer<QStyle> QProxyStylePrivate::baseStyle'.
+    """
+    #  reads the data member QPointer<QStyle> QProxyStylePrivate::baseStyle
+    address = self.uglySide.call('ritual_get_18QProxyStylePrivate9baseStyle')
+    from . import QStyle
+    return QStyle._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

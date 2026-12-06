@@ -78,6 +78,13 @@
     ],
     "ritual_own_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_13QSvgFillStyle13m_paintServer": ["address", "address"],
+    "ritual_set_13QSvgFillStyle13m_paintServer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSvgFillStyle__ssp_QSvgPaintServer": ["address", "address"],
+    "ritual_share_QSvgFillStyle__ssp_QSvgPaintServer": ["address", "address"],
+    "ritual_drop_QSvgFillStyle__ssp_QSvgPaintServer": ["nothing", "address"]
   }
 }

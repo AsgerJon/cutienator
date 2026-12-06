@@ -29,6 +29,12 @@
     ],
     "ritual_set_23QPageSetupDialogPrivate25memberToDisconnectOnClose": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QPageSetupDialogPrivate27receiverToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_23QPageSetupDialogPrivate27receiverToDisconnectOnClose": [
+      "nothing", "address", "address"
     ]
   }
 }

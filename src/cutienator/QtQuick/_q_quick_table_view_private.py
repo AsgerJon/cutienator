@@ -136,20 +136,21 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'logicalRowIndex', 'logicalColumnIndex', 'visualRowIndex',
   'visualColumnIndex', 'setContainsDragOnDelegateItem', 'getEditCellIndex'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuickTableViewPrivate that Python can read are attributes, 70 in all:
-  'loadedItems', 'model', 'assignedModel', 'loadedTableOuterRect',
-  'loadedTableInnerRect', 'origin', 'endExtent', 'viewportRect', 'tableSize',
-  'rebuildState', 'rebuildOptions', 'scheduledRebuildOptions', 'loadRequest',
-  'cellSpacing', 'reusableFlag', 'blockItemCreatedCallback',
-  'layoutWarningIssued', 'polishing', 'syncVertically', 'syncHorizontally',
-  'inSetLocalViewportPos', 'inSyncViewportPosRecursive',
-  'inUpdateContentSize', 'animate', 'keyNavigationEnabled',
-  'pointerNavigationEnabled', 'alternatingRows', 'resizableColumns',
-  'resizableRows', 'm_cursorSet', 'isTransposed', 'warnNoSelectionModel',
-  'assignedDelegateModelAccess', 'rowHeightProvider', 'columnWidthProvider',
-  'cachedColumnWidth', 'cachedRowHeight', 'averageEdgeSize',
-  'assignedSyncDirection', 'selectionBehavior', 'selectionMode',
-  'selectionFlag', 'inSelectionModelUpdate', 'needsModelSynchronization',
+  Qt's QQuickTableViewPrivate that Python can read are attributes, 74 in all:
+  'loadedItems', 'model', 'tableModel', 'assignedModel',
+  'loadedTableOuterRect', 'loadedTableInnerRect', 'origin', 'endExtent',
+  'viewportRect', 'tableSize', 'rebuildState', 'rebuildOptions',
+  'scheduledRebuildOptions', 'loadRequest', 'cellSpacing', 'reusableFlag',
+  'blockItemCreatedCallback', 'layoutWarningIssued', 'polishing',
+  'syncVertically', 'syncHorizontally', 'inSetLocalViewportPos',
+  'inSyncViewportPosRecursive', 'inUpdateContentSize', 'animate',
+  'keyNavigationEnabled', 'pointerNavigationEnabled', 'alternatingRows',
+  'resizableColumns', 'resizableRows', 'm_cursorSet', 'isTransposed',
+  'warnNoSelectionModel', 'assignedDelegateModelAccess', 'rowHeightProvider',
+  'columnWidthProvider', 'cachedColumnWidth', 'cachedRowHeight',
+  'averageEdgeSize', 'assignedSyncView', 'syncView', 'assignedSyncDirection',
+  'selectionModel', 'selectionBehavior', 'selectionMode', 'selectionFlag',
+  'inSelectionModelUpdate', 'needsModelSynchronization',
   'assignedPositionViewAtRowAfterRebuild',
   'assignedPositionViewAtColumnAfterRebuild',
   'positionViewAtRowAfterRebuild', 'positionViewAtColumnAfterRebuild',
@@ -180,9 +181,21 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     which has no cute class yet.
   - Qt's 'void QQuickTableViewPrivate::setCallback(std::function<void
     (CallBackFlag)> func)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQmlTableInstanceModel>
+    QQuickTableViewPrivate::tableModel': a data member of a type Python has
+    no way to hand over yet.
   - Qt's 'writes the data member QQmlTableInstanceModel::ReusableFlag
     QQuickTableViewPrivate::reusableFlag': names the enum
     'QQmlTableInstanceModel::ReusableFlag', whose class cannot be named here.
+  - Qt's 'writes the data member QPointer<QQuickTableView>
+    QQuickTableViewPrivate::assignedSyncView': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickTableView>
+    QQuickTableViewPrivate::syncView': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QItemSelectionModel>
+    QQuickTableViewPrivate::selectionModel': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1703,6 +1716,7 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   #  changed has no function writing it, and writing it is refused.
   loadedItems = Field()
   model = Field()
+  tableModel = Field()
   assignedModel = Field()
   loadedTableOuterRect = Field()
   loadedTableInnerRect = Field()
@@ -1739,7 +1753,10 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   cachedColumnWidth = Field()
   cachedRowHeight = Field()
   averageEdgeSize = Field()
+  assignedSyncView = Field()
+  syncView = Field()
   assignedSyncDirection = Field()
+  selectionModel = Field()
   selectionBehavior = Field()
   selectionMode = Field()
   selectionFlag = Field()
@@ -1804,6 +1821,20 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #      QQuickTableViewPrivate::model
     address = self.uglySide.call('ritual_get_22QQuickTableViewPrivate5model')
     return QQmlInstanceModel._cuteAt(address)
+
+  @tableModel.GET
+  def _getTableModel(self) -> Optional[QQmlTableInstanceModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlTableInstanceModel>
+    QQuickTableViewPrivate::tableModel'.
+    """
+    #  reads the data member QPointer<QQmlTableInstanceModel>
+    #      QQuickTableViewPrivate::tableModel
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate10tableModel',
+    )
+    from ..QtQmlModels import QQmlTableInstanceModel
+    return QQmlTableInstanceModel._cuteAt(address)
 
   @assignedModel.GET
   def _getAssignedModel(self) -> QVariant:
@@ -2263,6 +2294,32 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     from ..QtCore import QSizeF
     return QSizeF._cuteInside(address, self)
 
+  @assignedSyncView.GET
+  def _getAssignedSyncView(self) -> Optional[QQuickTableView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickTableView>
+    QQuickTableViewPrivate::assignedSyncView'.
+    """
+    #  reads the data member QPointer<QQuickTableView>
+    #      QQuickTableViewPrivate::assignedSyncView
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate16assignedSyncView',
+    )
+    return QQuickTableView._cuteAt(address)
+
+  @syncView.GET
+  def _getSyncView(self) -> Optional[QQuickTableView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickTableView>
+    QQuickTableViewPrivate::syncView'.
+    """
+    #  reads the data member QPointer<QQuickTableView>
+    #      QQuickTableViewPrivate::syncView
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate8syncView',
+    )
+    return QQuickTableView._cuteAt(address)
+
   @assignedSyncDirection.GET
   def _getAssignedSyncDirection(self) -> Qt.Orientations:
     """
@@ -2274,6 +2331,19 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     return Qt.Orientations(self.uglySide.call(
         'ritual_get_22QQuickTableViewPrivate21assignedSyncDirection',
     ))
+
+  @selectionModel.GET
+  def _getSelectionModel(self) -> Optional[QItemSelectionModel]:
+    """
+    Reads Qt's data member 'QPointer<QItemSelectionModel>
+    QQuickTableViewPrivate::selectionModel'.
+    """
+    #  reads the data member QPointer<QItemSelectionModel>
+    #      QQuickTableViewPrivate::selectionModel
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate14selectionModel',
+    )
+    return QItemSelectionModel._cuteAt(address)
 
   @selectionBehavior.GET
   def _getSelectionBehavior(self) -> QQuickTableView.SelectionBehavior:

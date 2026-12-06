@@ -26,12 +26,14 @@ from ..QtGui import QRhiTexture
 from ..QtQuick3DUtils import QSSGRenderTextureFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QSize
   from . import QSSGAllocateBuffer, QSSGApplyInstanceValue, QSSGApplyValue
-  from . import QSSGBindShader, QSSGRenderEffect, QSSGRenderLayer
-  from . import QSSGRhiSamplerDescription
+  from . import QSSGBindShader, QSSGProgramGenerator
+  from . import QSSGRenderContextInterface, QSSGRenderEffect, QSSGRenderLayer
+  from . import QSSGRhiSamplerDescription, QSSGRhiShaderPipeline
+  from . import QSSGShaderCache, QSSGShaderLibraryManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -41,9 +43,13 @@ else:
   QSSGApplyInstanceValue = WAIT['QSSGApplyInstanceValue']
   QSSGApplyValue = WAIT['QSSGApplyValue']
   QSSGBindShader = WAIT['QSSGBindShader']
+  QSSGProgramGenerator = WAIT['QSSGProgramGenerator']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderEffect = WAIT['QSSGRenderEffect']
   QSSGRenderLayer = WAIT['QSSGRenderLayer']
   QSSGRhiSamplerDescription = WAIT['QSSGRhiSamplerDescription']
+  QSSGShaderCache = WAIT['QSSGShaderCache']
+  QSSGShaderLibraryManager = WAIT['QSSGShaderLibraryManager']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -64,33 +70,28 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiEffectSystem that has a ritual and that
-  Python can call so far, 16 names in all: 'setup', 'process',
-  'overriddenOutputFormat', 'releaseResources', 'doRenderEffect',
-  'allocateBufferCmd', 'applyInstanceValueCmd', 'applyValueCmd',
-  'bindShaderCmd', 'renderCmd', 'addCommonEffectUniforms',
+  Python can call so far, 17 names in all: 'setup', 'process',
+  'overriddenOutputFormat', 'buildShaderForEffect', 'releaseResources',
+  'doRenderEffect', 'allocateBufferCmd', 'applyInstanceValueCmd',
+  'applyValueCmd', 'bindShaderCmd', 'renderCmd', 'addCommonEffectUniforms',
   'addTextureToShaderPipeline', 'findTexture', 'getTexture',
-  'releaseTexture', 'releaseTextures'. It can be made from Python, in 1 way;
+  'releaseTexture', 'releaseTextures'. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QSSGRhiEffectSystem that Python
-  can read are attributes, 10 in all: 'm_outSize', 'm_depthTexture',
-  'm_normalTexture', 'm_motionVectorTexture', 'm_cameraClipRange',
-  'm_currentUbufIndex', 'm_currentShaderPipeline', 'm_currentUBufData',
-  'm_currentTextures', 'm_pendingClears'; see the section 'NAMESPACE'.
+  can read are attributes, 11 in all: 'm_outSize', 'm_sgContext',
+  'm_depthTexture', 'm_normalTexture', 'm_motionVectorTexture',
+  'm_cameraClipRange', 'm_currentUbufIndex', 'm_currentShaderPipeline',
+  'm_currentUBufData', 'm_currentTextures', 'm_pendingClears'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const
-    std::shared_ptr<QSSGRenderContextInterface> &sgContext)': names
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
   - Qt's 'QSSGRhiEffectSystem::~QSSGRhiEffectSystem()': the destructor:
     Python removes its C++ QSSGRhiEffectSystem by it, and has no other use
     for it.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader &inCmd,
-    QSSGProgramGenerator &generator, QSSGShaderLibraryManager &shaderLib,
-    QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, int viewCount)':
-    gives a type Python has no way to take yet.
+  - Qt's 'writes the data member std::shared_ptr<QSSGRenderContextInterface>
+    QSSGRhiEffectSystem::m_sgContext': a data member of a type Python has no
+    way to hand over yet.
   - Qt's 'writes the data member char *
     QSSGRhiEffectSystem::m_currentUBufData': a data member of a type Python
     has no way to hand over yet.
@@ -107,9 +108,6 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGRhiEffectSystem back gives a copy the ritual made
     for Python, in a new cute QSSGRhiEffectSystem.
-  - Each name of Qt's QSSGRhiEffectSystem that has no cute function yet,
-    'buildShaderForEffect', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +153,81 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(inEffect),
     ))
 
+  @staticmethod
+  @overload(
+      QSSGBindShader, QSSGProgramGenerator, QSSGShaderLibraryManager,
+      QSSGShaderCache, bool, int,
+  )
+  def buildShaderForEffect(
+      inCmd: QSSGBindShader,
+      generator: QSSGProgramGenerator,
+      shaderLib: QSSGShaderLibraryManager,
+      shaderCache: QSSGShaderCache,
+      isYUpInFramebuffer: bool,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader &inCmd,
+    QSSGProgramGenerator &generator, QSSGShaderLibraryManager &shaderLib,
+    QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, int viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#buildShaderForEffect
+
+    Parameters
+    ----------
+
+    inCmd : QSSGBindShader
+      Passed on as a value: Qt reads the C++ QSSGBindShader, which stays
+      Python's own.
+
+    generator : QSSGProgramGenerator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderLib : QSSGShaderLibraryManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderCache : QSSGShaderCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    isYUpInFramebuffer : bool
+      Passed on as it is.
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader
+    #      &inCmd, QSSGProgramGenerator &generator, QSSGShaderLibraryManager
+    #      &shaderLib, QSSGShaderCache &shaderCache, bool isYUpInFramebuffer,
+    #      int viewCount)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN19QSSGRhiEffectSystem20buildShaderForEffectERK14QSSGBindS'
+        'haderR20QSSGProgramGeneratorR24QSSGShaderLibraryManagerR15QSSGShad'
+        'erCachebi',
+        CuteMixin._valueOf(inCmd), CuteMixin._addressOf(generator),
+        CuteMixin._addressOf(shaderLib), CuteMixin._addressOf(shaderCache),
+        isYUpInFramebuffer, viewCount,
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRhiEffectSystem__ssp_QSSGRhiShaderPipeline')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +252,7 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_outSize = Field()
+  m_sgContext = Field()
   m_depthTexture = Field()
   m_normalTexture = Field()
   m_motionVectorTexture = Field()
@@ -209,6 +283,23 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QSize
     return QSize._cuteInside(address, self)
+
+  @m_sgContext.GET
+  def _getM_sgContext(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGRenderContextInterface>
+    QSSGRhiEffectSystem::m_sgContext'.
+    """
+    #  reads the data member std::shared_ptr<QSSGRenderContextInterface>
+    #      QSSGRhiEffectSystem::m_sgContext
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem11m_sgContext',
+    )
+    from . import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface')
 
   @m_depthTexture.GET
   def _getM_depthTexture(self) -> Optional[QRhiTexture]:
@@ -517,6 +608,40 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderContextInterface)
+  @overload(NoneType)
+  def __init__(
+      self,
+      sgContext: Optional[QSSGRenderContextInterface],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const
+    std::shared_ptr<QSSGRenderContextInterface> &sgContext)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#QSSGRhiEffectSystem
+
+    Parameters
+    ----------
+
+    sgContext : Optional[QSSGRenderContextInterface]
+      Passed on as a std::shared_ptr<QSSGRenderContextInterface> Qt shares
+      the object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  QSSGRhiEffectSystem::QSSGRhiEffectSystem(const
+    #      std::shared_ptr<QSSGRenderContextInterface> &sgContext)
+    self._noteCreation(QSSGRhiEffectSystem, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN19QSSGRhiEffectSystemC1ERKSt10shared_ptrI26QSSGRenderCont'
+        'extInterfaceE',
+        self._sharedOf(sgContext, 'QtQuick3DRuntimeRender',
+        'QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiEffectSystem) -> None:
@@ -1138,20 +1263,3 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGRhiEffectSystem::releaseTextures()
     self.uglySide.call('ritual_ZN19QSSGRhiEffectSystem15releaseTexturesEv')
-
-  @staticmethod
-  def buildShaderForEffect(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader &inCmd,
-    QSSGProgramGenerator &generator, QSSGShaderLibraryManager &shaderLib,
-    QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, int viewCount)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.buildShaderForEffect' has no cute function "
-        "yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader "
-        "&inCmd, QSSGProgramGenerator &generator, QSSGShaderLibraryManager "
-        "&shaderLib, QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, "
-        "int viewCount)': gives a type Python has no way to take yet.")

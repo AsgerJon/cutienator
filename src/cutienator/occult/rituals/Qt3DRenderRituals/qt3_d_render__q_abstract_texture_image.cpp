@@ -437,3 +437,33 @@ void ritual_list_drop_Qt3DRender__QAbstractTextureImage_ptr(
     QList<Qt3DRender::QAbstractTextureImage *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/qtextureimagedatagenerator.h>
+
+//  a QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImageDataGenerator *ritual_get_Qt3DRender_QAbstractTextureImage__qsp_Qt3DRender_QTextureImageDataGenerator(
+    QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *ritual_share_Qt3DRender_QAbstractTextureImage__qsp_Qt3DRender_QTextureImageDataGenerator(
+    Qt3DRender::QTextureImageDataGenerator *self) {
+  return new QSharedPointer<Qt3DRender::QTextureImageDataGenerator>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QAbstractTextureImage__qsp_Qt3DRender_QTextureImageDataGenerator(
+    QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *self) {
+  delete self;
+}

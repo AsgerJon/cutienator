@@ -188,3 +188,28 @@ void ritual_set_8Qt3DCore10QAspectJob5d_ptr(
     Qt3DCore::QAspectJobPrivate *value) {
   self->d_ptr = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  a QSharedPointer<Qt3DCore::QAspectJob> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectJob *ritual_get_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob(
+    QSharedPointer<Qt3DCore::QAspectJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DCore::QAspectJob> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QAspectJob> *ritual_share_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob(
+    Qt3DCore::QAspectJob *self) {
+  return new QSharedPointer<Qt3DCore::QAspectJob>(self);
+}
+
+//  a QSharedPointer<Qt3DCore::QAspectJob> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob(
+    QSharedPointer<Qt3DCore::QAspectJob> *self) {
+  delete self;
+}

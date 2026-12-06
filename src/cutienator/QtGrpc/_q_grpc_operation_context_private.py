@@ -43,8 +43,8 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
   that Python can call so far, 1 name in all: 'q_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QGrpcOperationContextPrivate that Python can read
-  are attributes, 7 in all: 'descriptor', 'options', 'responseMetaType',
-  'serverInitialMetadata', 'deprServerInitialMetadata',
+  are attributes, 8 in all: 'descriptor', 'options', 'serializer',
+  'responseMetaType', 'serverInitialMetadata', 'deprServerInitialMetadata',
   'serverTrailingMetadata', 'operationId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -57,6 +57,9 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
     RpcDescriptor &&descriptor_, QGrpcCallOptions options_,
     std::shared_ptr<QAbstractProtobufSerializer> &&serializer_, quint64
     operationId_)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QAbstractProtobufSerializer>
+    QGrpcOperationContextPrivate::serializer': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -103,6 +106,7 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
   #  be changed has no function writing it, and writing it is refused.
   descriptor = Field()
   options = Field()
+  serializer = Field()
   responseMetaType = Field()
   serverInitialMetadata = Field()
   deprServerInitialMetadata = Field()
@@ -147,6 +151,23 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
     )
     from . import QGrpcCallOptions
     return QGrpcCallOptions._cuteInside(address, self)
+
+  @serializer.GET
+  def _getSerializer(self) -> Optional[QAbstractProtobufSerializer]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QAbstractProtobufSerializer>
+    QGrpcOperationContextPrivate::serializer'.
+    """
+    #  reads the data member std::shared_ptr<QAbstractProtobufSerializer>
+    #      QGrpcOperationContextPrivate::serializer
+    address = self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate10serializer',
+    )
+    from ..QtProtobuf import QAbstractProtobufSerializer
+    return QAbstractProtobufSerializer._cuteShared(
+        address,
+        'QtGrpc',
+        'QGrpcOperationContextPrivate__ssp_QAbstractProtobufSerializer')
 
   @responseMetaType.GET
   def _getResponseMetaType(self) -> QMetaType:

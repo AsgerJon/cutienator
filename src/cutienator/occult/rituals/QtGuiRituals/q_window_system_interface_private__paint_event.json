@@ -19,6 +19,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate10PaintEvent6region": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10PaintEvent6window": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10PaintEvent6window": [
+      "nothing", "address", "address"
     ]
   }
 }

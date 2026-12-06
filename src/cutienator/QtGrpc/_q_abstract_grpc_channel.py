@@ -16,6 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtProtobuf import QAbstractProtobufSerializer
   from . import QAbstractGrpcChannelPrivate, QGrpcChannelOptions
   from . import QGrpcInterceptorChain
 else:
@@ -34,7 +35,7 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractGrpcChannel that has a ritual and that
-  Python can call so far, 4 names in all: 'channelOptions',
+  Python can call so far, 5 names in all: 'serializer', 'channelOptions',
   'setChannelOptions', 'interceptorChain', 'd_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
@@ -43,9 +44,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QAbstractGrpcChannel::~QAbstractGrpcChannel()': the destructor:
     Python never removes a C++ QAbstractGrpcChannel.
-  - Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
-    QAbstractGrpcChannel::serializer() const': gives a type Python has no way
-    to take yet.
   - Qt's 'void QAbstractGrpcChannel::setChannelOptions(QGrpcChannelOptions
     &&options)': takes a type Python has no way to hand over yet.
   - Qt's 'void QAbstractGrpcChannel::call(QGrpcOperationContext
@@ -83,9 +81,8 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractGrpcChannel.
   - Each name of Qt's QAbstractGrpcChannel that has no cute function yet,
-    '__init__', 'bidiStream', 'call', 'clientStream', 'serializer',
-    'serverStream', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'bidiStream', 'call', 'clientStream', 'serverStream', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +135,33 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def serializer(self) -> Optional[QAbstractProtobufSerializer]:
+    """
+    Calls Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
+    QAbstractGrpcChannel::serializer() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractgrpcchannel.html#serializer
+
+    Returns
+    -------
+
+    Optional[QAbstractProtobufSerializer]
+      The cute object the std::shared_ptr<QAbstractProtobufSerializer> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QAbstractProtobufSerializer>
+    #      QAbstractGrpcChannel::serializer() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAbstractGrpcChannel10serializerEv',
+    )
+    from ..QtProtobuf import QAbstractProtobufSerializer
+    return QAbstractProtobufSerializer._cuteShared(
+        address,
+        'QtGrpc',
+        'QAbstractGrpcChannel__ssp_QAbstractProtobufSerializer')
 
   def channelOptions(self) -> QGrpcChannelOptions:
     """
@@ -344,19 +368,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
         "'void QAbstractGrpcChannel::clientStream(QGrpcOperationContext "
         "*operationContext, QByteArray &&messageData)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def serializer(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
-    QAbstractGrpcChannel::serializer() const': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractGrpcChannel.serializer' has no cute function yet. Qt's "
-        "'std::shared_ptr<QAbstractProtobufSerializer> "
-        "QAbstractGrpcChannel::serializer() const': gives a type Python has "
-        "no way to take yet.")
 
   @staticmethod
   def serverStream(*__, **_) -> Never:

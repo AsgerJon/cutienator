@@ -65,9 +65,10 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   'resetCurrentAuthorizationReply', 'network'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's
   QOAuth2DeviceAuthorizationFlowPrivate that Python can read are attributes,
-  7 in all: 'useAutoTestDurations', 'userCode', 'deviceCode',
+  9 in all: 'useAutoTestDurations', 'userCode', 'deviceCode',
   'userCodeExpirationUtc', 'verificationUrl', 'completeVerificationUrl',
-  'restAccessManager'; see the section 'NAMESPACE'.
+  'restAccessManager', 'currentAuthorizationReply', 'currentTokenReply'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +80,12 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   - Qt's 'QOAuth2DeviceAuthorizationFlowPrivate::
     ~QOAuth2DeviceAuthorizationFlowPrivate()': the destructor: Python never
     removes a C++ QOAuth2DeviceAuthorizationFlowPrivate.
+  - Qt's 'writes the data member QPointer<QNetworkReply>
+    QOAuth2DeviceAuthorizationFlowPrivate::currentAuthorizationReply': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QNetworkReply>
+    QOAuth2DeviceAuthorizationFlowPrivate::currentTokenReply': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -147,6 +154,8 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   verificationUrl = Field()
   completeVerificationUrl = Field()
   restAccessManager = Field()
+  currentAuthorizationReply = Field()
+  currentTokenReply = Field()
 
   #  Virtual Variables
 
@@ -259,6 +268,36 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
     )
     from ..QtNetwork import QRestAccessManager
     return QRestAccessManager._cuteAt(address)
+
+  @currentAuthorizationReply.GET
+  def _getCurrentAuthorizationReply(self) -> Optional[QNetworkReply]:
+    """
+    Reads Qt's data member 'QPointer<QNetworkReply>
+    QOAuth2DeviceAuthorizationFlowPrivate::currentAuthorizationReply'.
+    """
+    #  reads the data member QPointer<QNetworkReply>
+    #      QOAuth2DeviceAuthorizationFlowPrivate::currentAuthorizationReply
+    address = self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate25currentAuthori'
+        'zationReply',
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @currentTokenReply.GET
+  def _getCurrentTokenReply(self) -> Optional[QNetworkReply]:
+    """
+    Reads Qt's data member 'QPointer<QNetworkReply>
+    QOAuth2DeviceAuthorizationFlowPrivate::currentTokenReply'.
+    """
+    #  reads the data member QPointer<QNetworkReply>
+    #      QOAuth2DeviceAuthorizationFlowPrivate::currentTokenReply
+    address = self.uglySide.call(
+        'ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate17currentTokenRe'
+        'ply',
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
 
   def isNextPollAfterExpiration(self) -> bool:
     """

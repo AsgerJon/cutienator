@@ -58,9 +58,10 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   'setStatus', 'generateRandomBase64String', 'setExtraTokens',
   'convertParameters', 'addContentTypeHeaders', 'createQuery'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QAbstractOAuthPrivate that Python can read are attributes, 6 in all:
+  QAbstractOAuthPrivate that Python can read are attributes, 8 in all:
   'clientIdentifier', 'token', 'authorizationUrl', 'extraTokens', 'status',
-  'contentType'; see the section 'NAMESPACE'.
+  'replyHandler', 'networkAccessManagerPointer', 'contentType'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +70,12 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     in Python what 'QAbstractOAuth *QAbstractOAuthPrivate::q_func()' takes.
   - Qt's 'QAbstractOAuthPrivate::~QAbstractOAuthPrivate()': the destructor:
     Python never removes a C++ QAbstractOAuthPrivate.
+  - Qt's 'writes the data member QPointer<QAbstractOAuthReplyHandler>
+    QAbstractOAuthPrivate::replyHandler': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QNetworkAccessManager>
+    QAbstractOAuthPrivate::networkAccessManagerPointer': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -182,6 +189,8 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   authorizationUrl = Field()
   extraTokens = Field()
   status = Field()
+  replyHandler = Field()
+  networkAccessManagerPointer = Field()
   contentType = Field()
 
   #  Virtual Variables
@@ -249,6 +258,36 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     return QAbstractOAuth.Status(self.uglySide.call(
         'ritual_get_21QAbstractOAuthPrivate6status',
     ))
+
+  @replyHandler.GET
+  def _getReplyHandler(self) -> Optional[QAbstractOAuthReplyHandler]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractOAuthReplyHandler>
+    QAbstractOAuthPrivate::replyHandler'.
+    """
+    #  reads the data member QPointer<QAbstractOAuthReplyHandler>
+    #      QAbstractOAuthPrivate::replyHandler
+    address = self.uglySide.call(
+        'ritual_get_21QAbstractOAuthPrivate12replyHandler',
+    )
+    from . import QAbstractOAuthReplyHandler
+    return QAbstractOAuthReplyHandler._cuteAt(address)
+
+  @networkAccessManagerPointer.GET
+  def _getNetworkAccessManagerPointer(
+      self,
+  ) -> Optional[QNetworkAccessManager]:
+    """
+    Reads Qt's data member 'QPointer<QNetworkAccessManager>
+    QAbstractOAuthPrivate::networkAccessManagerPointer'.
+    """
+    #  reads the data member QPointer<QNetworkAccessManager>
+    #      QAbstractOAuthPrivate::networkAccessManagerPointer
+    address = self.uglySide.call(
+        'ritual_get_21QAbstractOAuthPrivate27networkAccessManagerPointer',
+    )
+    from ..QtNetwork import QNetworkAccessManager
+    return QNetworkAccessManager._cuteAt(address)
 
   @contentType.GET
   def _getContentType(self) -> QAbstractOAuth.ContentType:

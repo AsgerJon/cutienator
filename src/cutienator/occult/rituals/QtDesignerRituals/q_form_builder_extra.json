@@ -217,6 +217,10 @@
     "ritual_get_17QFormBuilderExtra9m_buddies": ["address", "address"],
     "ritual_set_17QFormBuilderExtra9m_buddies": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra14m_parentWidget": ["address", "address"],
+    "ritual_set_17QFormBuilderExtra14m_parentWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -25,6 +25,21 @@
     "ritual_get_19MotionVectorMapPass7enabled": ["bool", "address"],
     "ritual_set_19MotionVectorMapPass7enabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19MotionVectorMapPass22motionVectorMapManager": [
+      "address", "address"
+    ],
+    "ritual_set_19MotionVectorMapPass22motionVectorMapManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_MotionVectorMapPass__ssp_QSSGRenderMotionVectorMap": [
+      "address", "address"
+    ],
+    "ritual_share_MotionVectorMapPass__ssp_QSSGRenderMotionVectorMap": [
+      "address", "address"
+    ],
+    "ritual_drop_MotionVectorMapPass__ssp_QSSGRenderMotionVectorMap": [
+      "nothing", "address"
     ]
   }
 }

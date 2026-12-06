@@ -40,8 +40,8 @@ class QSSGCleanupObject(QObject):
   can call so far, 2 names in all: 'metaObject', 'cleanupResources'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QSSGCleanupObject that Python can
-  read are attributes, 1 in all: 'm_resourceCleanupQueue'; see the section
-  'NAMESPACE'.
+  read are attributes, 3 in all: 'm_rci', 'm_window',
+  'm_resourceCleanupQueue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,6 +52,12 @@ class QSSGCleanupObject(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QSSGCleanupObject::~QSSGCleanupObject()': the destructor: Python
     never removes a C++ QSSGCleanupObject.
+  - Qt's 'writes the data member std::shared_ptr<QSSGRenderContextInterface>
+    QSSGCleanupObject::m_rci': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickWindow>
+    QSSGCleanupObject::m_window': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -105,6 +111,8 @@ class QSSGCleanupObject(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_rci = Field()
+  m_window = Field()
   m_resourceCleanupQueue = Field()
 
   #  Virtual Variables
@@ -112,6 +120,33 @@ class QSSGCleanupObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rci.GET
+  def _getM_rci(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGRenderContextInterface>
+    QSSGCleanupObject::m_rci'.
+    """
+    #  reads the data member std::shared_ptr<QSSGRenderContextInterface>
+    #      QSSGCleanupObject::m_rci
+    address = self.uglySide.call('ritual_get_17QSSGCleanupObject5m_rci')
+    from ..QtQuick3DRuntimeRender import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteShared(
+        address,
+        'QtQuick3D',
+        'QSSGCleanupObject__ssp_QSSGRenderContextInterface')
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindow>
+    QSSGCleanupObject::m_window'.
+    """
+    #  reads the data member QPointer<QQuickWindow>
+    #      QSSGCleanupObject::m_window
+    address = self.uglySide.call('ritual_get_17QSSGCleanupObject8m_window')
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   @m_resourceCleanupQueue.GET
   def _getM_resourceCleanupQueue(self) -> QList[QSSGRenderGraphObject]:

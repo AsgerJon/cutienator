@@ -57,8 +57,8 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
   and that Python can call so far, 3 names in all: 'init', 'removePage',
   'addPage'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's qdesigner_internal::ToolBoxCommand that Python can read are
-  attributes, 3 in all: 'm_index', 'm_itemText', 'm_itemIcon'; see the
-  section 'NAMESPACE'.
+  attributes, 5 in all: 'm_toolBox', 'm_widget', 'm_index', 'm_itemText',
+  'm_itemIcon'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +66,12 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
   - Qt's 'qdesigner_internal::ToolBoxCommand::~ToolBoxCommand()': the
     destructor: Python never removes a C++
     qdesigner_internal::ToolBoxCommand.
+  - Qt's 'writes the data member QPointer<QToolBox>
+    qdesigner_internal::ToolBoxCommand::m_toolBox': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ToolBoxCommand::m_widget': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -107,6 +113,8 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_toolBox = Field()
+  m_widget = Field()
   m_index = Field()
   m_itemText = Field()
   m_itemIcon = Field()
@@ -116,6 +124,34 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toolBox.GET
+  def _getM_toolBox(self) -> Optional[QToolBox]:
+    """
+    Reads Qt's data member 'QPointer<QToolBox>
+    qdesigner_internal::ToolBoxCommand::m_toolBox'.
+    """
+    #  reads the data member QPointer<QToolBox>
+    #      qdesigner_internal::ToolBoxCommand::m_toolBox
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ToolBoxCommand9m_toolBox',
+    )
+    from ..QtWidgets import QToolBox
+    return QToolBox._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ToolBoxCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ToolBoxCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ToolBoxCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_index.GET
   def _getM_index(self) -> int:

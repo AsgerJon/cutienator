@@ -104,6 +104,8 @@
     "ritual_get_12PieChartItem12m_sliceItems": ["address", "address"],
     "ritual_set_12PieChartItem12m_sliceItems": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_12PieChartItem8m_series": ["address", "address"],
+    "ritual_set_12PieChartItem8m_series": ["nothing", "address", "address"]
   }
 }

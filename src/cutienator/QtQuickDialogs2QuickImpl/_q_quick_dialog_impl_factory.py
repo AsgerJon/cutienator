@@ -17,12 +17,24 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtQuickDialogs2Utils import QQuickDialogType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QObject
+  from ..QtGui import QPlatformDialogHelper
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QObject = WAIT['QObject']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
@@ -37,15 +49,13 @@ class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickDialogImplFactory yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Every function of Qt's QQuickDialogImplFactory that has a ritual and that
+  Python can call so far, 1 name in all: 'createPlatformDialogHelper'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::unique_ptr<QPlatformDialogHelper>
-    QQuickDialogImplFactory::createPlatformDialogHelper(QQuickDialogType
-    type, QObject *parent)': gives a type Python has no way to take yet.
   - Qt's 'QQuickDialogImplFactory::~QQuickDialogImplFactory()': the
     destructor: Python removes its C++ QQuickDialogImplFactory by it, and has
     no other use for it.
@@ -62,14 +72,55 @@ class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickDialogImplFactory back gives a copy the ritual
     made for Python, in a new cute QQuickDialogImplFactory.
-  - Each name of Qt's QQuickDialogImplFactory that has no cute function yet,
-    'createPlatformDialogHelper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QQuickDialogType, QObject)
+  @overload(QQuickDialogType, NoneType)
+  def createPlatformDialogHelper(
+      type: QQuickDialogType,
+      parent: Optional[QObject],
+  ) -> Optional[QPlatformDialogHelper]:
+    """
+    Calls Qt's 'std::unique_ptr<QPlatformDialogHelper>
+    QQuickDialogImplFactory::createPlatformDialogHelper(QQuickDialogType
+    type, QObject *parent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdialogimplfactory.html
+
+    Parameters
+    ----------
+
+    type : QQuickDialogType
+      Passed on as its number.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QPlatformDialogHelper]
+      The object Qt gave out of its std::unique_ptr<QPlatformDialogHelper>,
+      which Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QPlatformDialogHelper>
+    #      QQuickDialogImplFactory::createPlatformDialogHelper(
+    #      QQuickDialogType type, QObject *parent)
+    address = Rituals.callFrom(
+        'QtQuickDialogs2QuickImpl',
+        'ritual_ZN23QQuickDialogImplFactory26createPlatformDialogHelperE16Q'
+        'QuickDialogTypeP7QObject',
+        type.value, CuteMixin._addressOf(parent, 'QObject'),
+    )
+    from ..QtGui import QPlatformDialogHelper
+    return QPlatformDialogHelper._cuteTaken(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,17 +234,3 @@ class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def createPlatformDialogHelper(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QPlatformDialogHelper>
-    QQuickDialogImplFactory::createPlatformDialogHelper(QQuickDialogType
-    type, QObject *parent)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickDialogImplFactory.createPlatformDialogHelper' has no cute "
-        "function yet. Qt's 'std::unique_ptr<QPlatformDialogHelper> "
-        "QQuickDialogImplFactory::createPlatformDialogHelper(QQuickDialogTyp"
-        "e type, QObject *parent)': gives a type Python has no way to take "
-        "yet.")

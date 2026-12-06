@@ -5,9 +5,9 @@ QDirListing binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qdirlisting.h, Qt 6.12.0. Changes made here are lost, save
-#  'begin', 'cbegin', 'constBegin' and
-#  'const_iterator.__delete_ritual__', written by hand on 2026-12-05 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'begin', 'cbegin' and 'constBegin', written by hand on 2026-12-05 and
+#  kept by hand, and the '__delete_ritual__' of 'const_iterator', also
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

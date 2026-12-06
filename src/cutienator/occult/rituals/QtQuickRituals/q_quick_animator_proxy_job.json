@@ -82,6 +82,25 @@
     ],
     "ritual_set_22QQuickAnimatorProxyJob15m_internalState": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickAnimatorProxyJob12m_controller": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickAnimatorProxyJob12m_controller": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickAnimatorProxyJob5m_job": ["address", "address"],
+    "ritual_set_22QQuickAnimatorProxyJob5m_job": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob": [
+      "nothing", "address"
     ]
   }
 }

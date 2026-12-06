@@ -850,3 +850,26 @@ void ritual_set_21QQuick3DObjectPrivate11profilingId(
     int value) {
   self->profilingId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dscenemanager_p.h>
+
+//  reads the data member QPointer<QQuick3DSceneManager>
+//      QQuick3DObjectPrivate::sceneManager
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneManager *ritual_get_21QQuick3DObjectPrivate12sceneManager(
+    QQuick3DObjectPrivate *self) {
+  return (self->sceneManager).data();
+}
+
+//  writes the data member QPointer<QQuick3DSceneManager>
+//      QQuick3DObjectPrivate::sceneManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate12sceneManager(
+    QQuick3DObjectPrivate *self,
+    QQuick3DSceneManager *value) {
+  self->sceneManager = QPointer<QQuick3DSceneManager>(value);
+}

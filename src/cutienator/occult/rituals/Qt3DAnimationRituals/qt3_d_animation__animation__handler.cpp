@@ -1535,3 +1535,134 @@ void ritual_set_13Qt3DAnimation9Animation7Handler16m_simulationTime(
     qint64 value) {
   self->m_simulationTime = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/loadanimationclipjob_p.h>
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/findrunningclipanimatorsjob_p.h>
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/buildblendtreesjob_p.h>
+
+//  reads the data member QSharedPointer<LoadAnimationClipJob>
+//      Qt3DAnimation::Animation::Handler::m_loadAnimationClipJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> *ritual_get_13Qt3DAnimation9Animation7Handler22m_loadAnimationClipJob(
+    Qt3DAnimation::Animation::Handler *self) {
+  return new QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob>(self->m_loadAnimationClipJob);
+}
+
+//  writes the data member QSharedPointer<LoadAnimationClipJob>
+//      Qt3DAnimation::Animation::Handler::m_loadAnimationClipJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation7Handler22m_loadAnimationClipJob(
+    Qt3DAnimation::Animation::Handler *self,
+    const QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> *value) {
+  self->m_loadAnimationClipJob = value ? *value : QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob>();
+}
+
+//  reads the data member QSharedPointer<FindRunningClipAnimatorsJob>
+//      Qt3DAnimation::Animation::Handler::m_findRunningClipAnimatorsJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob> *ritual_get_13Qt3DAnimation9Animation7Handler29m_findRunningClipAnimatorsJob(
+    Qt3DAnimation::Animation::Handler *self) {
+  return new QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob>(self->m_findRunningClipAnimatorsJob);
+}
+
+//  writes the data member QSharedPointer<FindRunningClipAnimatorsJob>
+//      Qt3DAnimation::Animation::Handler::m_findRunningClipAnimatorsJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation7Handler29m_findRunningClipAnimatorsJob(
+    Qt3DAnimation::Animation::Handler *self,
+    const QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob> *value) {
+  self->m_findRunningClipAnimatorsJob = value ? *value : QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob>();
+}
+
+//  reads the data member BuildBlendTreesJobPtr
+//      Qt3DAnimation::Animation::Handler::m_buildBlendTreesJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> *ritual_get_13Qt3DAnimation9Animation7Handler20m_buildBlendTreesJob(
+    Qt3DAnimation::Animation::Handler *self) {
+  return new QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob>(self->m_buildBlendTreesJob);
+}
+
+//  writes the data member BuildBlendTreesJobPtr
+//      Qt3DAnimation::Animation::Handler::m_buildBlendTreesJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation7Handler20m_buildBlendTreesJob(
+    Qt3DAnimation::Animation::Handler *self,
+    const QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> *value) {
+  self->m_buildBlendTreesJob = value ? *value : QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob>();
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::LoadAnimationClipJob *ritual_get_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_LoadAnimationClipJob(
+    QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> *ritual_share_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_LoadAnimationClipJob(
+    Qt3DAnimation::Animation::LoadAnimationClipJob *self) {
+  return new QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob>(self);
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_LoadAnimationClipJob(
+    QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob>
+//      Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::FindRunningClipAnimatorsJob *ritual_get_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_FindRunningClipAnimatorsJob(
+    QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob>
+//      Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob> *ritual_share_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_FindRunningClipAnimatorsJob(
+    Qt3DAnimation::Animation::FindRunningClipAnimatorsJob *self) {
+  return new QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob>(self);
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob>
+//      Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_FindRunningClipAnimatorsJob(
+    QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::BuildBlendTreesJob *ritual_get_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_BuildBlendTreesJob(
+    QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> *ritual_share_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_BuildBlendTreesJob(
+    Qt3DAnimation::Animation::BuildBlendTreesJob *self) {
+  return new QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob>(self);
+}
+
+//  a QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_BuildBlendTreesJob(
+    QSharedPointer<Qt3DAnimation::Animation::BuildBlendTreesJob> *self) {
+  delete self;
+}

@@ -84,7 +84,7 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
   'updateRect', 'updateRegion', 'findItems', 'mapToScene',
   'translateTouchEvent', 'updateInputMethodSensitivity'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QGraphicsViewPrivate that Python can read are attributes, 58 in all:
+  QGraphicsViewPrivate that Python can read are attributes, 59 in all:
   'renderHints', 'dragMode', 'sceneInteractionAllowed', 'hasSceneRect',
   'connectedToScene', 'useLastMouseEvent', 'identityMatrix', 'dirtyScroll',
   'accelerateScrolling', 'keepLastCenterPoint', 'transforming',
@@ -96,8 +96,8 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
   'dirtyScrollOffset', 'mousePressButton', 'matrix', 'scrollX', 'scrollY',
   'leftIndent', 'topIndent', 'lastCenterPoint', 'alignment',
   'transformationAnchor', 'resizeAnchor', 'viewportUpdateMode',
-  'optimizationFlags', 'stereoEnabled', 'rubberBandRect', 'rubberBanding',
-  'rubberBandSelectionMode', 'rubberBandSelectionOperation',
+  'optimizationFlags', 'stereoEnabled', 'scene', 'rubberBandRect',
+  'rubberBanding', 'rubberBandSelectionMode', 'rubberBandSelectionOperation',
   'handScrollMotions', 'cacheMode', 'styleOptions', 'backgroundBrush',
   'foregroundBrush', 'backgroundPixmap', 'backgroundPixmapExposed',
   'originalCursor', 'hasStoredOriginalCursor', 'lastDragDropEvent',
@@ -111,6 +111,9 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     in Python what 'QGraphicsView *QGraphicsViewPrivate::q_func()' takes.
   - Qt's 'QGraphicsViewPrivate::~QGraphicsViewPrivate()': the destructor:
     Python never removes a C++ QGraphicsViewPrivate.
+  - Qt's 'writes the data member QPointer<QGraphicsScene>
+    QGraphicsViewPrivate::scene': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -229,6 +232,7 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
   viewportUpdateMode = Field()
   optimizationFlags = Field()
   stereoEnabled = Field()
+  scene = Field()
   rubberBandRect = Field()
   rubberBanding = Field()
   rubberBandSelectionMode = Field()
@@ -733,6 +737,18 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     return self.uglySide.call(
         'ritual_get_20QGraphicsViewPrivate13stereoEnabled',
     )
+
+  @scene.GET
+  def _getScene(self) -> Optional[QGraphicsScene]:
+    """
+    Reads Qt's data member 'QPointer<QGraphicsScene>
+    QGraphicsViewPrivate::scene'.
+    """
+    #  reads the data member QPointer<QGraphicsScene>
+    #      QGraphicsViewPrivate::scene
+    address = self.uglySide.call('ritual_get_20QGraphicsViewPrivate5scene')
+    from . import QGraphicsScene
+    return QGraphicsScene._cuteAt(address)
 
   @rubberBandRect.GET
   def _getRubberBandRect(self) -> QRect:

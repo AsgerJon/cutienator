@@ -16,10 +16,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QMap
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class CoapExchangeData(CuteMixin, metaclass=MetaCute):
@@ -35,13 +39,21 @@ class CoapExchangeData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's CoapExchangeData yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's CoapExchangeData that Python
+  can read are attributes, 2 in all: 'userReply', 'request'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'CoapExchangeData::~CoapExchangeData()': the destructor: Python
     removes its C++ CoapExchangeData by it, and has no other use for it.
+  - Qt's 'writes the data member QPointer<QCoapReply>
+    CoapExchangeData::userReply': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<QCoapInternalRequest>
+    CoapExchangeData::request': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -79,12 +91,45 @@ class CoapExchangeData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CoapExchangeData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  userReply = Field()
+  request = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @userReply.GET
+  def _getUserReply(self) -> Optional[QCoapReply]:
+    """
+    Reads Qt's data member 'QPointer<QCoapReply>
+    CoapExchangeData::userReply'.
+    """
+    #  reads the data member QPointer<QCoapReply> CoapExchangeData::userReply
+    address = self.uglySide.call('ritual_get_16CoapExchangeData9userReply')
+    from . import QCoapReply
+    return QCoapReply._cuteAt(address)
+
+  @request.GET
+  def _getRequest(self) -> Optional[QCoapInternalRequest]:
+    """
+    Reads Qt's data member 'QSharedPointer<QCoapInternalRequest>
+    CoapExchangeData::request'.
+    """
+    #  reads the data member QSharedPointer<QCoapInternalRequest>
+    #      CoapExchangeData::request
+    address = self.uglySide.call('ritual_get_16CoapExchangeData7request')
+    from . import QCoapInternalRequest
+    return QCoapInternalRequest._cuteShared(
+        address,
+        'QtCoap',
+        'CoapExchangeData__qsp_QCoapInternalRequest')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -170,6 +170,12 @@
     ],
     "ritual_own_ZNK18qdesigner_internal14QLayoutSupport7widgetsEP7QLayout": [
       "address", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14QLayoutSupport8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14QLayoutSupport8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

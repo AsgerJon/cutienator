@@ -60,9 +60,16 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
   'postSync', 'commit', 'isTransform', 'isUniform', 'value', 'controller',
   'debugAnimation', 'progress', 'boundValue'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QQuickAnimatorJob that
-  Python can read are attributes, 8 in all: 'm_controller', 'm_from', 'm_to',
-  'm_value', 'm_easing', 'm_duration', 'm_isTransform', 'm_isUniform'; see
-  the section 'NAMESPACE'.
+  Python can read are attributes, 9 in all: 'm_target', 'm_controller',
+  'm_from', 'm_to', 'm_value', 'm_easing', 'm_duration', 'm_isTransform',
+  'm_isUniform'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickAnimatorJob::m_target': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -150,6 +157,7 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_target = Field()
   m_controller = Field()
   m_from = Field()
   m_to = Field()
@@ -164,6 +172,17 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickAnimatorJob::m_target'.
+    """
+    #  reads the data member QPointer<QQuickItem> QQuickAnimatorJob::m_target
+    address = self.uglySide.call('ritual_get_17QQuickAnimatorJob8m_target')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @m_controller.GET
   def _getM_controller(self) -> Optional[QQuickAnimatorController]:

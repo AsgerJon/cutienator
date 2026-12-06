@@ -25,10 +25,10 @@ from ..QtCore import QObject, QSet
 from . import QAbstractGeoTileCache, QGeoMappingManagerEngine, QGeoTiledMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QSize
-  from . import QGeoMap, QGeoTileFetcher, QGeoTileSpec
+  from . import QGeoMap, QGeoTileFetcher, QGeoTileSpec, QGeoTileTexture
   from . import QGeoTiledMappingManagerEnginePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -57,14 +57,15 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
   -----------
 
   Every function of Qt's QGeoTiledMappingManagerEngine that has a ritual and
-  that Python can call so far, 20 names in all: 'metaObject', 'tr',
+  that Python can call so far, 21 names in all: 'metaObject', 'tr',
   'tileFetcher', 'createMap', 'releaseMap', 'tileSize', 'tileVersion',
-  'updateTileRequests', 'tileCache', 'cacheHint', 'engineTileFinished',
-  'engineTileError', 'tileError', 'tileVersionChanged', 'setTileFetcher',
-  'setTileSize', 'setTileVersion', 'setCacheHint', 'setTileCache', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QGeoTiledMappingManagerEngine that Python can read are attributes, 2
-  in all: 'm_prefetchStyle', 'd_ptr'; see the section 'NAMESPACE'.
+  'updateTileRequests', 'tileCache', 'getTileTexture', 'cacheHint',
+  'engineTileFinished', 'engineTileError', 'tileError', 'tileVersionChanged',
+  'setTileFetcher', 'setTileSize', 'setTileVersion', 'setCacheHint',
+  'setTileCache', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QGeoTiledMappingManagerEngine that
+  Python can read are attributes, 2 in all: 'm_prefetchStyle', 'd_ptr'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +76,6 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoTiledMappingManagerEngine::~QGeoTiledMappingManagerEngine()':
     the destructor: Python never removes a C++ QGeoTiledMappingManagerEngine.
-  - Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec &spec)':
-    gives a type Python has no way to take yet.
   - Qt's 'const QGeoTiledMappingManagerEnginePrivate
     *QGeoTiledMappingManagerEngine::d_func() const': takes in Python what
     'QGeoTiledMappingManagerEnginePrivate
@@ -102,9 +100,6 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
   - Qt tells when it has removed the C++ QGeoTiledMappingManagerEngine. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGeoTiledMappingManagerEngine that has no cute function
-    yet, 'getTileTexture', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -698,6 +693,44 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     )
     return QAbstractGeoTileCache._cuteAt(address)
 
+  @overload(QGeoTileSpec)
+  def getTileTexture(self, spec: QGeoTileSpec) -> Optional[QGeoTileTexture]:
+    """
+    Calls Qt's 'QSharedPointer<QGeoTileTexture>
+    QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec &spec)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmappingmanagerengine.html#getTileTexture
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGeoTileTexture]
+      The cute object the QSharedPointer<QGeoTileTexture> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  QSharedPointer<QGeoTileTexture>
+    #      QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec
+    #      &spec)
+    address = self.uglySide.call(
+        'ritual_ZN29QGeoTiledMappingManagerEngine14getTileTextureERK12QGeoT'
+        'ileSpec',
+        self._valueOf(spec),
+    )
+    from . import QGeoTileTexture
+    return QGeoTileTexture._cuteShared(
+        address,
+        'QtLocation',
+        'QGeoTiledMappingManagerEngine__qsp_QGeoTileTexture')
+
   @overload(QGeoTileSpec, QByteArray, str)
   def engineTileFinished(
       self,
@@ -831,16 +864,3 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     )
     from . import QGeoTiledMappingManagerEnginePrivate
     return QGeoTiledMappingManagerEnginePrivate._cuteAt(address)
-
-  @staticmethod
-  def getTileTexture(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec &spec)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMappingManagerEngine.getTileTexture' has no cute "
-        "function yet. Qt's 'QSharedPointer<QGeoTileTexture> "
-        "QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec "
-        "&spec)': gives a type Python has no way to take yet.")

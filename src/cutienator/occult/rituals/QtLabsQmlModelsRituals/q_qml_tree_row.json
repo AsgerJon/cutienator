@@ -50,6 +50,9 @@
     "ritual_get_11QQmlTreeRow8m_parent": ["address", "address"],
     "ritual_set_11QQmlTreeRow8m_parent": ["nothing", "address", "address"],
     "ritual_get_11QQmlTreeRow7dataMap": ["address", "address"],
-    "ritual_set_11QQmlTreeRow7dataMap": ["nothing", "address", "address"]
+    "ritual_set_11QQmlTreeRow7dataMap": ["nothing", "address", "address"],
+    "ritual_ZN11QQmlTreeRow11insertChildEiSt10unique_ptrIS_St14default_deleteIS_EE": [
+      "nothing", "address", "int", "address"
+    ]
   }
 }

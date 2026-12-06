@@ -119,6 +119,12 @@
     ],
     "ritual_ZN22QPlatformMediaRecorderC1EP14QMediaRecorder": [
       "address", "address"
+    ],
+    "ritual_get_22QPlatformMediaRecorder14m_outputDevice": [
+      "address", "address"
+    ],
+    "ritual_set_22QPlatformMediaRecorder14m_outputDevice": [
+      "nothing", "address", "address"
     ]
   }
 }

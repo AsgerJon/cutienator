@@ -43,6 +43,15 @@
     "ritual_ZNK24QGrpcSerializationFormat6d_funcEv": ["address", "address"],
     "ritual_drop_QGrpcSerializationFormat__std_shared_ptr_QAbstractProtobufSerializer": [
       "nothing", "address"
+    ],
+    "ritual_get_QGrpcSerializationFormat__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_share_QGrpcSerializationFormat__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_drop_QGrpcSerializationFormat__ssp_QAbstractProtobufSerializer": [
+      "nothing", "address"
     ]
   }
 }

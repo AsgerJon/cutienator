@@ -26,7 +26,7 @@ from ..QtGui import QGuiSvg
 from . import QtSvg
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QXmlStreamAttributes
   from ..QtCore import QXmlStreamReader
@@ -57,16 +57,17 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgHandler that has a ritual and that Python can
-  call so far, 30 names in all: 'device', 'document', 'ok', 'errorString',
-  'lineNumber', 'setDefaultCoordinateSystem', 'defaultCoordinateSystem',
-  'pushColor', 'pushColorCopy', 'popColor', 'currentColor',
-  'pushUnresolvedStyle', 'setCurrentSvgFontFamily', 'setInStyle', 'inStyle',
-  'cssHandler', 'setAnimPeriod', 'animationDuration', 'defaultPen',
-  'options', 'animatorType', 'trustedSourceMode', 'startElement',
-  'endElement', 'characters', 'processingInstruction', 'init', 'parse',
-  'resolvePaintServers', 'resolveNodes'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QSvgHandler that Python can
-  read are attributes, 11 in all: 'm_toBeResolved', 'm_unresolvedStyles',
+  call so far, 31 names in all: 'device', 'document', 'takeDocument', 'ok',
+  'errorString', 'lineNumber', 'setDefaultCoordinateSystem',
+  'defaultCoordinateSystem', 'pushColor', 'pushColorCopy', 'popColor',
+  'currentColor', 'pushUnresolvedStyle', 'setCurrentSvgFontFamily',
+  'setInStyle', 'inStyle', 'cssHandler', 'setAnimPeriod',
+  'animationDuration', 'defaultPen', 'options', 'animatorType',
+  'trustedSourceMode', 'startElement', 'endElement', 'characters',
+  'processingInstruction', 'init', 'parse', 'resolvePaintServers',
+  'resolveNodes'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's QSvgHandler that Python can read are attributes, 12 in
+  all: 'm_toBeResolved', 'm_unresolvedStyles', 'm_paintServer',
   'm_defaultCoords', 'm_animEnd', 'xml', 'm_inStyle', 'm_cssHandler',
   'm_defaultPen', 'm_ownsReader', 'm_options', 'm_animatorType'; see the
   section 'NAMESPACE'.
@@ -76,12 +77,9 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSvgHandler::~QSvgHandler()': the destructor: Python never removes
     a C++ QSvgHandler.
-
-  What has no ritual
-  ------------------
-
-  1 of the 35 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  - Qt's 'writes the data member QSvgPaintServerSharedPtr
+    QSvgHandler::m_paintServer': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -94,9 +92,6 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgHandler.
-  - Each name of Qt's QSvgHandler that has no cute function yet,
-    'takeDocument', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QSvgHandler, each a class in here as in C++,
@@ -300,6 +295,7 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   m_toBeResolved = Field()
   m_unresolvedStyles = Field()
+  m_paintServer = Field()
   m_defaultCoords = Field()
   m_animEnd = Field()
   xml = Field()
@@ -344,6 +340,21 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     )
     from . import QSvgStyleProperty
     return QList[QSvgStyleProperty]._cuteInside(address, self)
+
+  @m_paintServer.GET
+  def _getM_paintServer(self) -> Optional[QSvgPaintServer]:
+    """
+    Reads Qt's data member 'QSvgPaintServerSharedPtr
+    QSvgHandler::m_paintServer'.
+    """
+    #  reads the data member QSvgPaintServerSharedPtr
+    #      QSvgHandler::m_paintServer
+    address = self.uglySide.call('ritual_get_11QSvgHandler13m_paintServer')
+    from . import QSvgPaintServer
+    return QSvgPaintServer._cuteShared(
+        address,
+        'QtSvg',
+        'QSvgHandler__ssp_QSvgPaintServer')
 
   @m_defaultCoords.GET
   def _getM_defaultCoords(self) -> QGuiSvg.LengthType:
@@ -962,6 +973,24 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def takeDocument(self) -> Optional[QSvgDocument]:
+    """
+    Calls Qt's 'std::unique_ptr<QSvgDocument> QSvgHandler::takeDocument()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvghandler.html#takeDocument
+
+    Returns
+    -------
+
+    Optional[QSvgDocument]
+      The object Qt gave out of its std::unique_ptr<QSvgDocument>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QSvgDocument> QSvgHandler::takeDocument()
+    address = self.uglySide.call('ritual_ZN11QSvgHandler12takeDocumentEv')
+    from . import QSvgDocument
+    return QSvgDocument._cuteTaken(address)
+
   @overload(QColor)
   def pushColor(self, color: QColor) -> None:
     """
@@ -1167,16 +1196,3 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     """
     #  void QSvgHandler::resolveNodes()
     self.uglySide.call('ritual_ZN11QSvgHandler12resolveNodesEv')
-
-  @staticmethod
-  def takeDocument(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QSvgDocument> QSvgHandler::takeDocument()': the
-    compiler refuses its ritual as it would be written here: invalid
-    application of 'sizeof' to an incomplete type 'QSvgDocument'.
-    """
-    raise NotImplementedError(
-        "'QSvgHandler.takeDocument' has no cute function yet. Qt's "
-        "'std::unique_ptr<QSvgDocument> QSvgHandler::takeDocument()': the "
-        "compiler refuses its ritual as it would be written here: invalid "
-        "application of 'sizeof' to an incomplete type 'QSvgDocument'.")

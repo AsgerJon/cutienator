@@ -28,6 +28,21 @@
     ],
     "ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService15characteristics": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService16batteryInterface": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService16batteryInterface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBluetoothPrivate_OrgBluezBattery1Interface": [
+      "address", "address"
+    ],
+    "ritual_share_QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBluetoothPrivate_OrgBluezBattery1Interface": [
+      "address", "address"
+    ],
+    "ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBluetoothPrivate_OrgBluezBattery1Interface": [
+      "nothing", "address"
     ]
   }
 }

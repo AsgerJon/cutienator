@@ -48,6 +48,48 @@
     ],
     "ritual_set_27QQStyleKitDelegateContainer18m_inGeometryChange": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZNK27QQStyleKitDelegateContainer13delegateStyleEv": [
+      "address", "address"
+    ],
+    "ritual_ZN27QQStyleKitDelegateContainer18updateImplicitSizeEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_27QQStyleKitDelegateContainer20m_delegateProperties": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitDelegateContainer20m_delegateProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQStyleKitDelegateContainer9m_control": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitDelegateContainer9m_control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQStyleKitDelegateContainer18m_delegateInstance": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitDelegateContainer18m_delegateInstance": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQStyleKitDelegateContainer16m_shadowInstance": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitDelegateContainer16m_shadowInstance": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQStyleKitDelegateContainer19m_delegateComponent": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitDelegateContainer19m_delegateComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQStyleKitDelegateContainer17m_shadowComponent": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitDelegateContainer17m_shadowComponent": [
+      "nothing", "address", "address"
     ]
   }
 }

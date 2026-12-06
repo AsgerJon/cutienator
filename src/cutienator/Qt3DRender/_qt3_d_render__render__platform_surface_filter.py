@@ -58,8 +58,8 @@ class PlatformSurfaceFilter(QObject):
   'eventFilter', 'lockSurface', 'releaseSurface', 'isSurfaceValid',
   'markSurfaceAsValid'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's Qt3DRender::Render::PlatformSurfaceFilter that
-  Python can read are attributes, 1 in all: 'm_surface'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 2 in all: 'm_obj', 'm_surface'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +73,9 @@ class PlatformSurfaceFilter(QObject):
     'Qt3DRender::Render::PlatformSurfaceFilter::~PlatformSurfaceFilter()':
     the destructor: Python never removes a C++
     Qt3DRender::Render::PlatformSurfaceFilter.
+  - Qt's 'writes the data member QPointer<QObject>
+    Qt3DRender::Render::PlatformSurfaceFilter::m_obj': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -233,6 +236,7 @@ class PlatformSurfaceFilter(QObject):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_obj = Field()
   m_surface = Field()
 
   #  Virtual Variables
@@ -240,6 +244,19 @@ class PlatformSurfaceFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_obj.GET
+  def _getM_obj(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    Qt3DRender::Render::PlatformSurfaceFilter::m_obj'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      Qt3DRender::Render::PlatformSurfaceFilter::m_obj
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21PlatformSurfaceFilter5m_obj',
+    )
+    return QObject._cuteAt(address)
 
   @m_surface.GET
   def _getM_surface(self) -> Optional[QSurface]:

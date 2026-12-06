@@ -40,6 +40,15 @@
       "nothing", "address"
     ],
     "ritual_ZN20QSSGParticleRendererC1Ev": ["address"],
-    "ritual_ZN20QSSGParticleRendererC1ERKS_": ["address", "address"]
+    "ritual_ZN20QSSGParticleRendererC1ERKS_": ["address", "address"],
+    "ritual_get_QSSGParticleRenderer__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGParticleRenderer__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGParticleRenderer__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
+    ]
   }
 }

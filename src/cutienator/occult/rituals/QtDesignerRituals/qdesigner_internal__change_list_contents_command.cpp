@@ -119,3 +119,41 @@ void ritual_set_18qdesigner_internal25ChangeListContentsCommand11m_iconCache(
     qdesigner_internal::DesignerIconCache *value) {
   self->m_iconCache = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QListWidget>
+//      qdesigner_internal::ChangeListContentsCommand::m_listWidget
+extern "C" Q_DECL_EXPORT
+QListWidget *ritual_get_18qdesigner_internal25ChangeListContentsCommand12m_listWidget(
+    qdesigner_internal::ChangeListContentsCommand *self) {
+  return (self->m_listWidget).data();
+}
+
+//  writes the data member QPointer<QListWidget>
+//      qdesigner_internal::ChangeListContentsCommand::m_listWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeListContentsCommand12m_listWidget(
+    qdesigner_internal::ChangeListContentsCommand *self,
+    QListWidget *value) {
+  self->m_listWidget = QPointer<QListWidget>(value);
+}
+
+//  reads the data member QPointer<QComboBox>
+//      qdesigner_internal::ChangeListContentsCommand::m_comboBox
+extern "C" Q_DECL_EXPORT
+QComboBox *ritual_get_18qdesigner_internal25ChangeListContentsCommand10m_comboBox(
+    qdesigner_internal::ChangeListContentsCommand *self) {
+  return (self->m_comboBox).data();
+}
+
+//  writes the data member QPointer<QComboBox>
+//      qdesigner_internal::ChangeListContentsCommand::m_comboBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeListContentsCommand10m_comboBox(
+    qdesigner_internal::ChangeListContentsCommand *self,
+    QComboBox *value) {
+  self->m_comboBox = QPointer<QComboBox>(value);
+}

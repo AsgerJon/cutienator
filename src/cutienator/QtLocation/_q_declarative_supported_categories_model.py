@@ -154,8 +154,8 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     QDeclarativeSupportedCategoriesModel::PlaceCategoryNode yet. It can be
     made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QDeclarativeSupportedCategoriesModel::PlaceCategoryNode that Python can
-    read are attributes, 2 in all: 'parentId', 'childIds'; see the section
-    'NAMESPACE'.
+    read are attributes, 3 in all: 'parentId', 'childIds', 'declCategory';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -164,6 +164,9 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
       ~PlaceCategoryNode()': the destructor: Python removes its C++
       QDeclarativeSupportedCategoriesModel::PlaceCategoryNode by it, and has
       no other use for it.
+    - Qt's 'writes the data member QSharedPointer<QDeclarativeCategory>
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::declCategory':
+      a data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -215,6 +218,7 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     #  refused.
     parentId = Field()
     childIds = Field()
+    declCategory = Field()
 
     #  Virtual Variables
 
@@ -254,6 +258,27 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
           'Node8childIds',
       )
       return QStringList._cuteInside(address, self)
+
+    @declCategory.GET
+    def _getDeclCategory(self) -> Optional[QDeclarativeCategory]:
+      """
+      Reads Qt's data member 'QSharedPointer<QDeclarativeCategory>
+      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::declCategory'.
+      """
+      #  reads the data member QSharedPointer<QDeclarativeCategory>
+      #      QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::
+      #      declCategory
+      address = self.uglySide.call(
+          'ritual_get_36QDeclarativeSupportedCategoriesModel17PlaceCategory'
+          'Node12declCategory',
+      )
+      from . import QDeclarativeCategory
+      return QDeclarativeCategory._cuteShared(
+          address,
+          'QtLocation',
+          (
+              'QDeclarativeSupportedCategoriesModel_PlaceCategoryNode__qsp'
+              '_QDeclarativeCategory'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

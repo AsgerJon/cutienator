@@ -23,7 +23,8 @@ from ..QtCore import QSet
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QGeoTileSpec, QGeoTiledMap, QGeoTiledMappingManagerEngine
+  from . import QGeoTileSpec, QGeoTileTexture, QGeoTiledMap
+  from . import QGeoTiledMappingManagerEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,8 +47,8 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoTileRequestManager that has a ritual and that
-  Python can call so far, 2 names in all: 'tileError', 'tileFetched'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 3 names in all: 'tileError', 'tileFetched',
+  'tileTexture'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +58,6 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMap<QGeoTileSpec, QSharedPointer<QGeoTileTexture>>
     QGeoTileRequestManager::requestTiles(const QSet<QGeoTileSpec> &tiles)':
     gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoTileRequestManager::tileTexture(const QGeoTileSpec &spec)': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -78,8 +76,8 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGeoTileRequestManager.
   - Each name of Qt's QGeoTileRequestManager that has no cute function yet,
-    'requestTiles', 'tileTexture', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'requestTiles', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,6 +227,42 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(spec),
     )
 
+  @overload(QGeoTileSpec)
+  def tileTexture(self, spec: QGeoTileSpec) -> Optional[QGeoTileTexture]:
+    """
+    Calls Qt's 'QSharedPointer<QGeoTileTexture>
+    QGeoTileRequestManager::tileTexture(const QGeoTileSpec &spec)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotilerequestmanager.html#tileTexture
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGeoTileTexture]
+      The cute object the QSharedPointer<QGeoTileTexture> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  QSharedPointer<QGeoTileTexture>
+    #      QGeoTileRequestManager::tileTexture(const QGeoTileSpec &spec)
+    address = self.uglySide.call(
+        'ritual_ZN22QGeoTileRequestManager11tileTextureERK12QGeoTileSpec',
+        self._valueOf(spec),
+    )
+    from . import QGeoTileTexture
+    return QGeoTileTexture._cuteShared(
+        address,
+        'QtLocation',
+        'QGeoTileRequestManager__qsp_QGeoTileTexture')
+
   @staticmethod
   def requestTiles(*__, **_) -> Never:
     """
@@ -241,16 +275,3 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
         "Qt's 'QMap<QGeoTileSpec, QSharedPointer<QGeoTileTexture>> "
         "QGeoTileRequestManager::requestTiles(const QSet<QGeoTileSpec> "
         "&tiles)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def tileTexture(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QGeoTileTexture>
-    QGeoTileRequestManager::tileTexture(const QGeoTileSpec &spec)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTileRequestManager.tileTexture' has no cute function yet. "
-        "Qt's 'QSharedPointer<QGeoTileTexture> "
-        "QGeoTileRequestManager::tileTexture(const QGeoTileSpec &spec)': "
-        "gives a type Python has no way to take yet.")

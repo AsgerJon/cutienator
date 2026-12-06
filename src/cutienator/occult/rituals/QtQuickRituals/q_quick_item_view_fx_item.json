@@ -90,6 +90,10 @@
     "ritual_get_20QQuickItemViewFxItem9trackGeom": ["bool", "address"],
     "ritual_set_20QQuickItemViewFxItem9trackGeom": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickItemViewFxItem4item": ["address", "address"],
+    "ritual_set_20QQuickItemViewFxItem4item": [
+      "nothing", "address", "address"
     ]
   }
 }

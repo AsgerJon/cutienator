@@ -25,7 +25,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QAbstractTextureImagePrivate(Qt3DCore.QNodePrivate):
@@ -42,11 +42,11 @@ class QAbstractTextureImagePrivate(Qt3DCore.QNodePrivate):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractTextureImagePrivate that has a
-  ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DRender::QAbstractTextureImagePrivate that Python can read are
-  attributes, 3 in all: 'm_mipLevel', 'm_layer', 'm_face'; see the section
-  'NAMESPACE'.
+  ritual and that Python can call so far, 2 names in all: 'q_func',
+  'dataGenerator'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's Qt3DRender::QAbstractTextureImagePrivate that Python
+  can read are attributes, 3 in all: 'm_mipLevel', 'm_layer', 'm_face'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class QAbstractTextureImagePrivate(Qt3DCore.QNodePrivate):
     *Qt3DRender::QAbstractTextureImagePrivate::q_func() const': takes in
     Python what 'QAbstractTextureImage
     *Qt3DRender::QAbstractTextureImagePrivate::q_func()' takes.
-  - Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::QAbstractTextureImagePrivate::dataGenerator() const': gives a
-    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -74,9 +71,6 @@ class QAbstractTextureImagePrivate(Qt3DCore.QNodePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::QAbstractTextureImagePrivate.
-  - Each name of Qt's Qt3DRender::QAbstractTextureImagePrivate that has no
-    cute function yet, 'dataGenerator', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +146,36 @@ class QAbstractTextureImagePrivate(Qt3DCore.QNodePrivate):
     return Qt3DRender.QAbstractTexture.CubeMapFace(self.uglySide.call(
         'ritual_get_10Qt3DRender28QAbstractTextureImagePrivate6m_face',
     ))
+
+  def dataGenerator(self) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
+    """
+    Calls Qt's 'QTextureImageDataGeneratorPtr
+    Qt3DRender::QAbstractTextureImagePrivate::dataGenerator() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstracttextureimageprivate.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageDataGenerator]
+      The cute object the
+      QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataGeneratorPtr
+    #      Qt3DRender::QAbstractTextureImagePrivate::dataGenerator() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender28QAbstractTextureImagePrivate13dataGenerato'
+        'rEv',
+    )
+    return Qt3DRender.QTextureImageDataGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QAbstractTextureImagePrivate__qsp_Qt3DRender_QText'
+            'ureImageDataGenerator'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,16 +304,3 @@ class QAbstractTextureImagePrivate(Qt3DCore.QNodePrivate):
         'ritual_ZN10Qt3DRender28QAbstractTextureImagePrivate6q_funcEv',
     )
     return Qt3DRender.QAbstractTextureImage._cuteAt(address)
-
-  @staticmethod
-  def dataGenerator(*__, **_) -> Never:
-    """
-    Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::QAbstractTextureImagePrivate::dataGenerator() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QAbstractTextureImagePrivate.dataGenerator' has no "
-        "cute function yet. Qt's 'QTextureImageDataGeneratorPtr "
-        "Qt3DRender::QAbstractTextureImagePrivate::dataGenerator() const': "
-        "gives a type Python has no way to take yet.")

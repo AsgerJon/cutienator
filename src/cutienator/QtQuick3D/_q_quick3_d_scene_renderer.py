@@ -29,6 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPointF, QRect, QSize
   from ..QtGui import QVector3D
+  from ..QtQuick3DRuntimeRender import QSSGRenderContextInterface
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject, QSSGRenderNode
   from ..QtQuick3DRuntimeRender import QSSGRenderPickResult, QSSGRenderRay
   from . import QQuick3DRenderStats, QQuick3DSceneEnvironment
@@ -41,6 +42,7 @@ else:
   QQuick3DSceneEnvironment = WAIT['QQuick3DSceneEnvironment']
   QQuick3DViewport = WAIT['QQuick3DViewport']
   QRect = WAIT['QRect']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QSSGRenderNode = WAIT['QSSGRenderNode']
   QVector3D = WAIT['QVector3D']
@@ -69,11 +71,12 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   'syncPickClosestPoint', 'setGlobalPickingEnabled', 'renderStats',
   'releaseAaDependentRhiResources', 'updateLayerNode', 'addNodeToLayer',
   'removeNodeFromLayer', 'maybeSetupLightmapBaking'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DSceneRenderer that Python can read are attributes, 38 in all:
-  'm_layer', 'm_surfaceSize', 'fboNode', 'm_aaIsDirty', 'm_temporalIsDirty',
-  'm_timeBasedAA', 'm_texture', 'm_textureRenderTarget',
-  'm_textureRenderPassDescriptor', 'm_ssaaTextureToTextureRenderTarget',
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuick3DSceneRenderer that Python can read are attributes, 41 in all:
+  'm_sgContext', 'm_layer', 'winAttacment', 'm_surfaceSize', 'fboNode',
+  'm_aaIsDirty', 'm_temporalIsDirty', 'm_timeBasedAA', 'm_texture',
+  'm_textureRenderTarget', 'm_textureRenderPassDescriptor',
+  'm_ssaaTextureToTextureRenderTarget',
   'm_ssaaTextureToTextureRenderPassDescriptor', 'm_msaaRenderBufferLegacy',
   'm_msaaRenderTexture', 'm_msaaMultiViewRenderBuffer', 'm_ssaaTexture',
   'm_temporalAATexture', 'm_prevTempAATexture', 'm_temporalAARenderTarget',
@@ -81,18 +84,15 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   'm_multiViewDepthStencilBuffer', 'm_textureNeedsFlip', 'm_backgroundMode',
   'm_userBackgroundColor', 'm_linearBackgroundColor',
   'm_tonemappedBackgroundColor', 'm_samples', 'm_effectSystem',
-  'm_sceneRootNode', 'm_importSceneRootNode', 'm_prepared', 'lmOptions',
-  'm_lightmapBakingFromCmdRequested', 'm_lightmapDenoisingFromCmdRequested',
-  'm_requestedFramesCount', 'm_postProcessingStack', 'm_useFBO',
-  'profilingId'; see the section 'NAMESPACE'.
+  'm_renderStats', 'm_sceneRootNode', 'm_importSceneRootNode', 'm_prepared',
+  'lmOptions', 'm_lightmapBakingFromCmdRequested',
+  'm_lightmapDenoisingFromCmdRequested', 'm_requestedFramesCount',
+  'm_postProcessingStack', 'm_useFBO', 'profilingId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQuick3DSceneRenderer::QQuick3DSceneRenderer(const
-    std::shared_ptr<QSSGRenderContextInterface> &rci)': names
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
   - Qt's 'QQuick3DSceneRenderer::~QQuick3DSceneRenderer()': the destructor:
     Python removes its C++ QQuick3DSceneRenderer by it, and has no other use
     for it.
@@ -109,6 +109,15 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<const QSSGRenderNode *>
     QQuick3DSceneRenderer::syncPickInFrustum(const QSSGFrustum &frustum)':
     gives a type Python has no way to take yet.
+  - Qt's 'writes the data member std::shared_ptr<QSSGRenderContextInterface>
+    QQuick3DSceneRenderer::m_sgContext': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuick3DWindowAttachment>
+    QQuick3DSceneRenderer::winAttacment': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuick3DRenderStats>
+    QQuick3DSceneRenderer::m_renderStats': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -199,7 +208,9 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_sgContext = Field()
   m_layer = Field()
+  winAttacment = Field()
   m_surfaceSize = Field()
   fboNode = Field()
   m_aaIsDirty = Field()
@@ -227,6 +238,7 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   m_tonemappedBackgroundColor = Field()
   m_samples = Field()
   m_effectSystem = Field()
+  m_renderStats = Field()
   m_sceneRootNode = Field()
   m_importSceneRootNode = Field()
   m_prepared = Field()
@@ -244,6 +256,23 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sgContext.GET
+  def _getM_sgContext(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGRenderContextInterface>
+    QQuick3DSceneRenderer::m_sgContext'.
+    """
+    #  reads the data member std::shared_ptr<QSSGRenderContextInterface>
+    #      QQuick3DSceneRenderer::m_sgContext
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DSceneRenderer11m_sgContext',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteShared(
+        address,
+        'QtQuick3D',
+        'QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface')
+
   @m_layer.GET
   def _getM_layer(self) -> Optional[QSSGRenderLayer]:
     """
@@ -255,6 +284,20 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
         'ritual_get_21QQuick3DSceneRenderer7m_layer',
     )
     return QSSGRenderLayer._cuteAt(address)
+
+  @winAttacment.GET
+  def _getWinAttacment(self) -> Optional[QQuick3DWindowAttachment]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DWindowAttachment>
+    QQuick3DSceneRenderer::winAttacment'.
+    """
+    #  reads the data member QPointer<QQuick3DWindowAttachment>
+    #      QQuick3DSceneRenderer::winAttacment
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DSceneRenderer12winAttacment',
+    )
+    from . import QQuick3DWindowAttachment
+    return QQuick3DWindowAttachment._cuteAt(address)
 
   @m_surfaceSize.GET
   def _getM_surfaceSize(self) -> QSize:
@@ -627,6 +670,20 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
     )
     from ..QtQuick3DRuntimeRender import QSSGRhiEffectSystem
     return QSSGRhiEffectSystem._cuteAt(address)
+
+  @m_renderStats.GET
+  def _getM_renderStats(self) -> Optional[QQuick3DRenderStats]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DRenderStats>
+    QQuick3DSceneRenderer::m_renderStats'.
+    """
+    #  reads the data member QPointer<QQuick3DRenderStats>
+    #      QQuick3DSceneRenderer::m_renderStats
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DSceneRenderer13m_renderStats',
+    )
+    from . import QQuick3DRenderStats
+    return QQuick3DRenderStats._cuteAt(address)
 
   @m_sceneRootNode.GET
   def _getM_sceneRootNode(self) -> Optional[QSSGRenderNode]:
@@ -1452,6 +1509,37 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderContextInterface)
+  @overload(NoneType)
+  def __init__(self, rci: Optional[QSSGRenderContextInterface]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DSceneRenderer::QQuick3DSceneRenderer(const
+    std::shared_ptr<QSSGRenderContextInterface> &rci)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenerenderer.html#QQuick3DSceneRenderer
+
+    Parameters
+    ----------
+
+    rci : Optional[QSSGRenderContextInterface]
+      Passed on as a std::shared_ptr<QSSGRenderContextInterface> Qt shares
+      the object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  QQuick3DSceneRenderer::QQuick3DSceneRenderer(const
+    #      std::shared_ptr<QSSGRenderContextInterface> &rci)
+    self._noteCreation(QQuick3DSceneRenderer, lambda: Rituals.callFrom(
+        'QtQuick3D',
+        'ritual_ZN21QQuick3DSceneRendererC1ERKSt10shared_ptrI26QSSGRenderCo'
+        'ntextInterfaceE',
+        self._sharedOf(rci, 'QtQuick3D',
+        'QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DSceneRenderer) -> None:

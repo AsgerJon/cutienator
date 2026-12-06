@@ -862,3 +862,52 @@ void ritual_own_ZN31QQuickLabsPlatformMessageDialog6onShowEP21QPlatformDialogHel
 #endif  // QT_DEPRECATED_SINCE(6, 9)
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member QSharedPointer<QMessageDialogOptions>
+//      QQuickLabsPlatformMessageDialog::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_get_31QQuickLabsPlatformMessageDialog9m_options(
+    QQuickLabsPlatformMessageDialog *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QMessageDialogOptions>
+//      QQuickLabsPlatformMessageDialog::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickLabsPlatformMessageDialog9m_options(
+    QQuickLabsPlatformMessageDialog *self,
+    const QSharedPointer<QMessageDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QMessageDialogOptions>();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QMessageDialogOptions *ritual_get_QQuickLabsPlatformMessageDialog__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_share_QQuickLabsPlatformMessageDialog__qsp_QMessageDialogOptions(
+    QMessageDialogOptions *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self);
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickLabsPlatformMessageDialog__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  delete self;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

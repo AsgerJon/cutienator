@@ -56,9 +56,9 @@ class AbstractItemModelHandler(QObject):
   'handleRowsRemoved', 'handleMappingChanged', 'handlePendingResolve',
   'itemModelChanged', 'resolveModel'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's AbstractItemModelHandler that Python can read are attributes, 3 in
-  all: 'resolvePending', 'm_fullReset', 'noRoleIndex'; see the section
-  'NAMESPACE'.
+  Qt's AbstractItemModelHandler that Python can read are attributes, 4 in
+  all: 'm_itemModel', 'resolvePending', 'm_fullReset', 'noRoleIndex'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +69,9 @@ class AbstractItemModelHandler(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'AbstractItemModelHandler::~AbstractItemModelHandler()': the
     destructor: Python never removes a C++ AbstractItemModelHandler.
+  - Qt's 'writes the data member QPointer<QAbstractItemModel>
+    AbstractItemModelHandler::m_itemModel': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -250,6 +253,7 @@ class AbstractItemModelHandler(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_itemModel = Field()
   resolvePending = Field()
   m_fullReset = Field()
   noRoleIndex = Field()
@@ -259,6 +263,19 @@ class AbstractItemModelHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemModel.GET
+  def _getM_itemModel(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractItemModel>
+    AbstractItemModelHandler::m_itemModel'.
+    """
+    #  reads the data member QPointer<QAbstractItemModel>
+    #      AbstractItemModelHandler::m_itemModel
+    address = self.uglySide.call(
+        'ritual_get_24AbstractItemModelHandler11m_itemModel',
+    )
+    return QAbstractItemModel._cuteAt(address)
 
   @resolvePending.GET
   def _getResolvePending(self) -> bool:

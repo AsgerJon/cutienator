@@ -61,6 +61,15 @@
     ],
     "ritual_drop_QQuickFontDialogImpl__QSharedPointer_QFontDialogOptions": [
       "nothing", "address"
+    ],
+    "ritual_get_QQuickFontDialogImpl__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickFontDialogImpl__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickFontDialogImpl__qsp_QFontDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

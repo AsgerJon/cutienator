@@ -66,9 +66,9 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
   'paint', 'mousePressEvent', 'mouseReleaseEvent', 'rasterizeHtmlAndUpdate',
   'connectMap', 'createCopyright', 'd_func'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's
-  QDeclarativeGeoMapCopyrightNotice that Python can read are attributes, 8 in
+  QDeclarativeGeoMapCopyrightNotice that Python can read are attributes, 9 in
   all: 'm_copyrightsHtml', 'm_html', 'm_copyrightsImage', 'm_activeAnchor',
-  'm_copyrightsVisible', 'm_backgroundColor', 'm_styleSheet',
+  'm_copyrightsVisible', 'm_mapSource', 'm_backgroundColor', 'm_styleSheet',
   'm_userDefinedStyleSheet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -87,6 +87,9 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
     *QDeclarativeGeoMapCopyrightNotice::d_func() const': takes in Python what
     'QDeclarativeGeoMapCopyrightNoticePrivate
     *QDeclarativeGeoMapCopyrightNotice::d_func()' takes.
+  - Qt's 'writes the data member QPointer<QDeclarativeGeoMap>
+    QDeclarativeGeoMapCopyrightNotice::m_mapSource': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -200,6 +203,7 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
   m_copyrightsImage = Field()
   m_activeAnchor = Field()
   m_copyrightsVisible = Field()
+  m_mapSource = Field()
   m_backgroundColor = Field()
   m_styleSheet = Field()
   m_userDefinedStyleSheet = Field()
@@ -277,6 +281,20 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
         'ritual_get_33QDeclarativeGeoMapCopyrightNotice19m_copyrightsVisibl'
         'e',
     )
+
+  @m_mapSource.GET
+  def _getM_mapSource(self) -> Optional[QDeclarativeGeoMap]:
+    """
+    Reads Qt's data member 'QPointer<QDeclarativeGeoMap>
+    QDeclarativeGeoMapCopyrightNotice::m_mapSource'.
+    """
+    #  reads the data member QPointer<QDeclarativeGeoMap>
+    #      QDeclarativeGeoMapCopyrightNotice::m_mapSource
+    address = self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice11m_mapSource',
+    )
+    from . import QDeclarativeGeoMap
+    return QDeclarativeGeoMap._cuteAt(address)
 
   @m_backgroundColor.GET
   def _getM_backgroundColor(self) -> QColor:

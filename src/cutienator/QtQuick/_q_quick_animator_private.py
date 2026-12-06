@@ -58,15 +58,18 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
   Every function of Qt's QQuickAnimatorPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'apply'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickAnimatorPrivate that Python can read are attributes, 6 in all:
-  'duration', 'easing', 'from_', 'to', 'fromIsDefined', 'toIsDefined'; see
-  the section 'NAMESPACE'.
+  QQuickAnimatorPrivate that Python can read are attributes, 7 in all:
+  'target', 'duration', 'easing', 'from_', 'to', 'fromIsDefined',
+  'toIsDefined'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickAnimator *QQuickAnimatorPrivate::q_func() const': takes
     in Python what 'QQuickAnimator *QQuickAnimatorPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickAnimatorPrivate::target': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -108,6 +111,7 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  target = Field()
   duration = Field()
   easing = Field()
   from_ = Field()
@@ -120,6 +124,18 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.GET
+  def _getTarget(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickAnimatorPrivate::target'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickAnimatorPrivate::target
+    address = self.uglySide.call('ritual_get_21QQuickAnimatorPrivate6target')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @duration.GET
   def _getDuration(self) -> int:

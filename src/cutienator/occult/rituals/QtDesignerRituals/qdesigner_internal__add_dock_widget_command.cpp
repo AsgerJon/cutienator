@@ -61,3 +61,41 @@ void ritual_own_ZN18qdesigner_internal20AddDockWidgetCommand4redoEv(
     qdesigner_internal::AddDockWidgetCommand *self) {
   self->qdesigner_internal::AddDockWidgetCommand::redo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QMainWindow>
+//      qdesigner_internal::AddDockWidgetCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+QMainWindow *ritual_get_18qdesigner_internal20AddDockWidgetCommand12m_mainWindow(
+    qdesigner_internal::AddDockWidgetCommand *self) {
+  return (self->m_mainWindow).data();
+}
+
+//  writes the data member QPointer<QMainWindow>
+//      qdesigner_internal::AddDockWidgetCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20AddDockWidgetCommand12m_mainWindow(
+    qdesigner_internal::AddDockWidgetCommand *self,
+    QMainWindow *value) {
+  self->m_mainWindow = QPointer<QMainWindow>(value);
+}
+
+//  reads the data member QPointer<QDockWidget>
+//      qdesigner_internal::AddDockWidgetCommand::m_dockWidget
+extern "C" Q_DECL_EXPORT
+QDockWidget *ritual_get_18qdesigner_internal20AddDockWidgetCommand12m_dockWidget(
+    qdesigner_internal::AddDockWidgetCommand *self) {
+  return (self->m_dockWidget).data();
+}
+
+//  writes the data member QPointer<QDockWidget>
+//      qdesigner_internal::AddDockWidgetCommand::m_dockWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20AddDockWidgetCommand12m_dockWidget(
+    qdesigner_internal::AddDockWidgetCommand *self,
+    QDockWidget *value) {
+  self->m_dockWidget = QPointer<QDockWidget>(value);
+}

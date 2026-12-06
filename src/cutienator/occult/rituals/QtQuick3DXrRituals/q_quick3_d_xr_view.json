@@ -151,6 +151,12 @@
     "ritual_get_14QQuick3DXrView10m_xrOrigin": ["address", "address"],
     "ritual_set_14QQuick3DXrView10m_xrOrigin": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DXrView25m_pendingSceneEnvironment": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DXrView25m_pendingSceneEnvironment": [
+      "nothing", "address", "address"
     ]
   }
 }

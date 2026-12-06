@@ -92,3 +92,45 @@ void ritual_ZN26QPlatformColorDialogHelper13colorSelectedERK6QColor(
     const QColor *color) {
   self->colorSelected(*color);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSharedPointer<QColorDialogOptions>
+//      QPlatformColorDialogHelper::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QColorDialogOptions> *ritual_get_26QPlatformColorDialogHelper9m_options(
+    QPlatformColorDialogHelper *self) {
+  return new QSharedPointer<QColorDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QColorDialogOptions>
+//      QPlatformColorDialogHelper::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPlatformColorDialogHelper9m_options(
+    QPlatformColorDialogHelper *self,
+    const QSharedPointer<QColorDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QColorDialogOptions>();
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QColorDialogOptions *ritual_get_QPlatformColorDialogHelper__qsp_QColorDialogOptions(
+    QSharedPointer<QColorDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QColorDialogOptions> *ritual_share_QPlatformColorDialogHelper__qsp_QColorDialogOptions(
+    QColorDialogOptions *self) {
+  return new QSharedPointer<QColorDialogOptions>(self);
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QPlatformColorDialogHelper__qsp_QColorDialogOptions(
+    QSharedPointer<QColorDialogOptions> *self) {
+  delete self;
+}

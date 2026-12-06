@@ -825,3 +825,34 @@ bool ritual_ZN20QDesktopUnixServices17openUrlWithPortalERK4QUrlRK7QString(
 #endif  // QT_CONFIG(multiprocess)
 
 #endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtDBus/qdbuspendingcall.h>
+
+#if defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+#if QT_CONFIG(dbus)
+//  reads the data member QPointer<QDBusPendingCallWatcher>
+//      QDesktopUnixServices::m_watcher
+extern "C" Q_DECL_EXPORT
+QDBusPendingCallWatcher *ritual_get_20QDesktopUnixServices9m_watcher(
+    QDesktopUnixServices *self) {
+  return (self->m_watcher).data();
+}
+#endif  // QT_CONFIG(dbus)
+
+#if QT_CONFIG(dbus)
+//  writes the data member QPointer<QDBusPendingCallWatcher>
+//      QDesktopUnixServices::m_watcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDesktopUnixServices9m_watcher(
+    QDesktopUnixServices *self,
+    QDBusPendingCallWatcher *value) {
+  self->m_watcher = QPointer<QDBusPendingCallWatcher>(value);
+}
+#endif  // QT_CONFIG(dbus)
+
+#endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

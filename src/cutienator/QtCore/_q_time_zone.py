@@ -47,18 +47,18 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTimeZone that has a ritual and that Python can call
-  so far, 34 names in all: 'swap', 'isValid', 'fromDurationAheadOfUtc',
+  so far, 35 names in all: 'swap', 'isValid', 'fromDurationAheadOfUtc',
   'fromSecondsAheadOfUtc', 'timeSpec', 'fixedSecondsAheadOfUtc',
   'isUtcOrFixedOffset', 'asBackendZone', 'hasAlternativeName', 'id',
-  'country', 'comment', 'displayName', 'abbreviation', 'offsetFromUtc',
-  'standardTimeOffset', 'daylightTimeOffset', 'hasDaylightTime',
-  'isDaylightTime', 'offsetData', 'hasTransitions', 'nextTransition',
-  'previousTransition', 'systemTimeZoneId', 'systemTimeZone', 'utc',
-  'isTimeZoneIdAvailable', 'availableTimeZoneIds', 'ianaIdToWindowsId',
-  'windowsIdToDefaultIanaId', 'windowsIdToIanaIds', '__eq__', '__ne__',
-  '__rlshift__'. It can be made from Python, in 6 ways; see '__init__'. The
-  data members of Qt's QTimeZone that Python can read are attributes, 1 in
-  all: 'd'; see the section 'NAMESPACE'.
+  'territory', 'country', 'comment', 'displayName', 'abbreviation',
+  'offsetFromUtc', 'standardTimeOffset', 'daylightTimeOffset',
+  'hasDaylightTime', 'isDaylightTime', 'offsetData', 'hasTransitions',
+  'nextTransition', 'previousTransition', 'systemTimeZoneId',
+  'systemTimeZone', 'utc', 'isTimeZoneIdAvailable', 'availableTimeZoneIds',
+  'ianaIdToWindowsId', 'windowsIdToDefaultIanaId', 'windowsIdToIanaIds',
+  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 6 ways;
+  see '__init__'. The data members of Qt's QTimeZone that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,8 +75,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTimeZone &QTimeZone::operator=(QTimeZone &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QLocale::Territory QTimeZone::territory() const': gives a type
-    Python has no way to take yet.
   - Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
     &fromDateTime, const QDateTime &toDateTime) const': gives a list of
     'QTimeZone::OffsetData', whose class has no rituals of that list, so its
@@ -109,9 +107,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTimeZone back gives a copy the ritual made for
     Python, in a new cute QTimeZone.
-  - Each name of Qt's QTimeZone that has no cute function yet, 'territory',
-    'transitions', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Each name of Qt's QTimeZone that has no cute function yet, 'transitions',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QTimeZone, each a class in here as in C++,
@@ -1337,6 +1335,25 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
+  def territory(self) -> QLocale.Country:
+    """
+    Calls Qt's 'QLocale::Territory QTimeZone::territory() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#territory
+
+    Returns
+    -------
+
+    QLocale.Country
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QLocale.Country(number)'
+      gives.
+    """
+    #  QLocale::Territory QTimeZone::territory() const
+    return QLocale.Country(self.uglySide.call(
+        'ritual_ZNK9QTimeZone9territoryEv',
+    ))
+
   def country(self) -> QLocale.Country:
     """
     Calls Qt's 'QLocale::Country QTimeZone::country() const'.
@@ -1982,17 +1999,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QTimeZone4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def territory(*__, **_) -> Never:
-    """
-    Qt's 'QLocale::Territory QTimeZone::territory() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTimeZone.territory' has no cute function yet. Qt's "
-        "'QLocale::Territory QTimeZone::territory() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def transitions(*__, **_) -> Never:

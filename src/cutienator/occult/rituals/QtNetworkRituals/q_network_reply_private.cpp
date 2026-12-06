@@ -335,3 +335,26 @@ void ritual_set_20QNetworkReplyPrivate10isFinished(
     bool value) {
   self->isFinished = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtNetwork/qnetworkaccessmanager.h>
+
+//  reads the data member QPointer<QNetworkAccessManager>
+//      QNetworkReplyPrivate::manager
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManager *ritual_get_20QNetworkReplyPrivate7manager(
+    QNetworkReplyPrivate *self) {
+  return (self->manager).data();
+}
+
+//  writes the data member QPointer<QNetworkAccessManager>
+//      QNetworkReplyPrivate::manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate7manager(
+    QNetworkReplyPrivate *self,
+    QNetworkAccessManager *value) {
+  self->manager = QPointer<QNetworkAccessManager>(value);
+}

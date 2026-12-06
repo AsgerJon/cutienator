@@ -54,15 +54,18 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
   'initializeAttachedMetaObject', 'initializePrototype', 'parseGroups',
   'delegateModel', 'groupCount', 'emitModelChanged'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlDelegateModelItemMetaType that Python can read are attributes, 4 in
-  all: 'v4Engine', 'groupNames', 'modelItemProto', 'modelKind'; see the
-  section 'NAMESPACE'.
+  QQmlDelegateModelItemMetaType that Python can read are attributes, 5 in
+  all: 'model', 'v4Engine', 'groupNames', 'modelItemProto', 'modelKind'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlDelegateModelItemMetaType::~QQmlDelegateModelItemMetaType()':
     the destructor: Python never removes a C++ QQmlDelegateModelItemMetaType.
+  - Qt's 'writes the data member QPointer<QQmlInstanceModel>
+    QQmlDelegateModelItemMetaType::model': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -114,6 +117,7 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  model = Field()
   v4Engine = Field()
   groupNames = Field()
   modelItemProto = Field()
@@ -124,6 +128,20 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlInstanceModel>
+    QQmlDelegateModelItemMetaType::model'.
+    """
+    #  reads the data member QPointer<QQmlInstanceModel>
+    #      QQmlDelegateModelItemMetaType::model
+    address = self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelItemMetaType5model',
+    )
+    from . import QQmlInstanceModel
+    return QQmlInstanceModel._cuteAt(address)
 
   @v4Engine.GET
   def _getV4Engine(self) -> Optional[QV4.ExecutionEngine]:

@@ -73,6 +73,15 @@
     "ritual_list_at_Qt3DRender__QTextureDataUpdate": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_Qt3DRender__QTextureDataUpdate": ["nothing", "address"]
+    "ritual_list_drop_Qt3DRender__QTextureDataUpdate": ["nothing", "address"],
+    "ritual_get_Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData": [
+      "nothing", "address"
+    ]
   }
 }

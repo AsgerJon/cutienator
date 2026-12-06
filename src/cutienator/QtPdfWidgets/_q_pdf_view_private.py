@@ -61,9 +61,10 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
   'pagePosition', 'screenScaleTransform', 'calculateDocumentLayout',
   'updateDocumentLayout'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QPdfViewPrivate that Python can read
-  are attributes, 17 in all: 'q_ptr', 'm_pageNavigator', 'm_pageRenderer',
-  'm_pageMode', 'm_zoomMode', 'm_zoomFactor', 'm_currentSearchResultIndex',
-  'm_pageSpacing', 'm_documentMargins', 'm_blockPageScrolling',
+  are attributes, 19 in all: 'q_ptr', 'm_document', 'm_searchModel',
+  'm_pageNavigator', 'm_pageRenderer', 'm_pageMode', 'm_zoomMode',
+  'm_zoomFactor', 'm_currentSearchResultIndex', 'm_pageSpacing',
+  'm_documentMargins', 'm_blockPageScrolling',
   'm_documentStatusChangedConnection', 'm_viewport', 'm_pageCache',
   'm_cachedPagesLRU', 'm_pageCacheLimit', 'm_documentLayout',
   'm_screenResolution'; see the section 'NAMESPACE'.
@@ -73,6 +74,12 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'const QPdfView *QPdfViewPrivate::q_func() const': takes in Python
     what 'QPdfView *QPdfViewPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QPdfDocument>
+    QPdfViewPrivate::m_document': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QPdfSearchModel>
+    QPdfViewPrivate::m_searchModel': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -330,6 +337,8 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   q_ptr = Field()
+  m_document = Field()
+  m_searchModel = Field()
   m_pageNavigator = Field()
   m_pageRenderer = Field()
   m_pageMode = Field()
@@ -361,6 +370,31 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
     #  reads the data member QPdfView * QPdfViewPrivate::q_ptr
     address = self.uglySide.call('ritual_get_15QPdfViewPrivate5q_ptr')
     return QPdfView._cuteAt(address)
+
+  @m_document.GET
+  def _getM_document(self) -> Optional[QPdfDocument]:
+    """
+    Reads Qt's data member 'QPointer<QPdfDocument>
+    QPdfViewPrivate::m_document'.
+    """
+    #  reads the data member QPointer<QPdfDocument>
+    #      QPdfViewPrivate::m_document
+    address = self.uglySide.call('ritual_get_15QPdfViewPrivate10m_document')
+    return QPdfDocument._cuteAt(address)
+
+  @m_searchModel.GET
+  def _getM_searchModel(self) -> Optional[QPdfSearchModel]:
+    """
+    Reads Qt's data member 'QPointer<QPdfSearchModel>
+    QPdfViewPrivate::m_searchModel'.
+    """
+    #  reads the data member QPointer<QPdfSearchModel>
+    #      QPdfViewPrivate::m_searchModel
+    address = self.uglySide.call(
+        'ritual_get_15QPdfViewPrivate13m_searchModel',
+    )
+    from ..QtPdf import QPdfSearchModel
+    return QPdfSearchModel._cuteAt(address)
 
   @m_pageNavigator.GET
   def _getM_pageNavigator(self) -> Optional[QPdfPageNavigator]:

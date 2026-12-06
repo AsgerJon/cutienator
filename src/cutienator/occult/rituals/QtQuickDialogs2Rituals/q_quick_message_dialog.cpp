@@ -253,3 +253,48 @@ void ritual_set_19QQuickMessageDialog25m_roleOfLastButtonPressed(
     QPlatformDialogHelper::ButtonRole value) {
   self->m_roleOfLastButtonPressed = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+//  reads the data member QSharedPointer<QMessageDialogOptions>
+//      QQuickMessageDialog::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_get_19QQuickMessageDialog9m_options(
+    QQuickMessageDialog *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QMessageDialogOptions>
+//      QQuickMessageDialog::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMessageDialog9m_options(
+    QQuickMessageDialog *self,
+    const QSharedPointer<QMessageDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QMessageDialogOptions>();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QMessageDialogOptions *ritual_get_QQuickMessageDialog__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_share_QQuickMessageDialog__qsp_QMessageDialogOptions(
+    QMessageDialogOptions *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self);
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickMessageDialog__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  delete self;
+}

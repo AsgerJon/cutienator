@@ -1100,3 +1100,37 @@ void ritual_set_14QWindowPrivate11surfaceType(
     QWindow::SurfaceType value) {
   self->surfaceType = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qscreen.h>
+
+//  reads the data member QPointer<QWindow> QWindowPrivate::transientParent
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_14QWindowPrivate15transientParent(QWindowPrivate *self) {
+  return (self->transientParent).data();
+}
+
+//  writes the data member QPointer<QWindow> QWindowPrivate::transientParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate15transientParent(
+    QWindowPrivate *self,
+    QWindow *value) {
+  self->transientParent = QPointer<QWindow>(value);
+}
+
+//  reads the data member QPointer<QScreen> QWindowPrivate::topLevelScreen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_14QWindowPrivate14topLevelScreen(QWindowPrivate *self) {
+  return (self->topLevelScreen).data();
+}
+
+//  writes the data member QPointer<QScreen> QWindowPrivate::topLevelScreen
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate14topLevelScreen(
+    QWindowPrivate *self,
+    QScreen *value) {
+  self->topLevelScreen = QPointer<QScreen>(value);
+}

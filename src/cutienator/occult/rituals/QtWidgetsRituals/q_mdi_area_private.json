@@ -179,6 +179,14 @@
     ],
     "ritual_ZN15QMdiAreaPrivate17showRubberBandForEP13QMdiSubWindow": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate6active": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate6active": ["nothing", "address", "address"],
+    "ritual_get_15QMdiAreaPrivate19aboutToBecomeActive": [
+      "address", "address"
+    ],
+    "ritual_set_15QMdiAreaPrivate19aboutToBecomeActive": [
+      "nothing", "address", "address"
     ]
   }
 }

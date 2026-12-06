@@ -129,6 +129,8 @@
     "ritual_get_14QActionPrivate8menuRole": ["int", "address"],
     "ritual_set_14QActionPrivate8menuRole": ["nothing", "address", "int"],
     "ritual_get_14QActionPrivate8priority": ["int", "address"],
-    "ritual_set_14QActionPrivate8priority": ["nothing", "address", "int"]
+    "ritual_set_14QActionPrivate8priority": ["nothing", "address", "int"],
+    "ritual_get_14QActionPrivate5group": ["address", "address"],
+    "ritual_set_14QActionPrivate5group": ["nothing", "address", "address"]
   }
 }

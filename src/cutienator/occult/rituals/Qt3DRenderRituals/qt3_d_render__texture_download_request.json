@@ -31,6 +31,21 @@
     ],
     "ritual_set_10Qt3DRender22TextureDownloadRequest11m_texNodeId": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender22TextureDownloadRequest9m_functor": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender22TextureDownloadRequest9m_functor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_TextureDownloadRequest__qsp_Qt3DRender_QTextureFromSourceGenerator": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_TextureDownloadRequest__qsp_Qt3DRender_QTextureFromSourceGenerator": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_TextureDownloadRequest__qsp_Qt3DRender_QTextureFromSourceGenerator": [
+      "nothing", "address"
     ]
   }
 }

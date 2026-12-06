@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +53,9 @@ class QCoapQUdpConnectionPrivate(QCoapConnectionPrivate):
   that Python can call so far, 7 names in all: 'bind', 'writeToSocket',
   'socket', 'setSecurityConfiguration', 'datagramMatchesNetworkInterface',
   'receiveDatagramDecrypted', 'q_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QCoapQUdpConnectionPrivate that
+  Python can read are attributes, 2 in all: 'dtls', 'udpSocket'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +65,12 @@ class QCoapQUdpConnectionPrivate(QCoapConnectionPrivate):
   - Qt's 'const QCoapQUdpConnection *QCoapQUdpConnectionPrivate::q_func()
     const': takes in Python what 'QCoapQUdpConnection
     *QCoapQUdpConnectionPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QDtls>
+    QCoapQUdpConnectionPrivate::dtls': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QUdpSocket>
+    QCoapQUdpConnectionPrivate::udpSocket': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -125,12 +134,46 @@ class QCoapQUdpConnectionPrivate(QCoapConnectionPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapQUdpConnectionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  dtls = Field()
+  udpSocket = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dtls.GET
+  def _getDtls(self) -> Optional[QDtls]:
+    """
+    Reads Qt's data member 'QPointer<QDtls>
+    QCoapQUdpConnectionPrivate::dtls'.
+    """
+    #  reads the data member QPointer<QDtls> QCoapQUdpConnectionPrivate::dtls
+    address = self.uglySide.call(
+        'ritual_get_26QCoapQUdpConnectionPrivate4dtls',
+    )
+    from ..QtNetwork import QDtls
+    return QDtls._cuteAt(address)
+
+  @udpSocket.GET
+  def _getUdpSocket(self) -> Optional[QUdpSocket]:
+    """
+    Reads Qt's data member 'QPointer<QUdpSocket>
+    QCoapQUdpConnectionPrivate::udpSocket'.
+    """
+    #  reads the data member QPointer<QUdpSocket>
+    #      QCoapQUdpConnectionPrivate::udpSocket
+    address = self.uglySide.call(
+        'ritual_get_26QCoapQUdpConnectionPrivate9udpSocket',
+    )
+    from ..QtNetwork import QUdpSocket
+    return QUdpSocket._cuteAt(address)
 
   def socket(self) -> Optional[QUdpSocket]:
     """

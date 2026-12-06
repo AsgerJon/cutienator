@@ -436,7 +436,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::CloseEvent yet. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::CloseEvent that Python can read are
+    attributes, 1 in all: 'window'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -445,6 +447,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QWindowSystemInterfacePrivate::CloseEvent by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::CloseEvent::window': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -491,12 +496,33 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::CloseEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    window = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::CloseEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::CloseEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10CloseEvent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -620,8 +646,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::ContextMenuEvent yet.
     It can be made from Python, in 2 ways; see '__init__'. The data members
     of Qt's QWindowSystemInterfacePrivate::ContextMenuEvent that Python can
-    read are attributes, 4 in all: 'mouseTriggered', 'pos', 'globalPos',
-    'modifiers'; see the section 'NAMESPACE'.
+    read are attributes, 5 in all: 'window', 'mouseTriggered', 'pos',
+    'globalPos', 'modifiers'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -631,6 +657,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::ContextMenuEvent by it, and has no other
       use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::ContextMenuEvent::window': a data member
+      of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -685,6 +714,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  place: what reading it gives stands for the member itself, so a change
     #  made through it changes this object, as in C++. One that cannot be
     #  changed has no function writing it, and writing it is refused.
+    window = Field()
     mouseTriggered = Field()
     pos = Field()
     globalPos = Field()
@@ -695,6 +725,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::ContextMenuEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::ContextMenuEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent6win'
+          'dow',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @mouseTriggered.GET
     def _getMouseTriggered(self) -> bool:
@@ -980,7 +1025,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::EnterEvent yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QWindowSystemInterfacePrivate::EnterEvent that Python can read are
-    attributes, 2 in all: 'localPos', 'globalPos'; see the section
+    attributes, 3 in all: 'enter', 'localPos', 'globalPos'; see the section
     'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -990,6 +1035,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QWindowSystemInterfacePrivate::EnterEvent by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::EnterEvent::enter': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -1043,6 +1091,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    enter = Field()
     localPos = Field()
     globalPos = Field()
 
@@ -1051,6 +1100,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @enter.GET
+    def _getEnter(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::EnterEvent::enter'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::EnterEvent::enter
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10EnterEvent5enter',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @localPos.GET
     def _getLocalPos(self) -> QPointF:
@@ -1218,7 +1281,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::ExposeEvent yet. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QWindowSystemInterfacePrivate::ExposeEvent that Python can read are
-    attributes, 2 in all: 'isExposed', 'region'; see the section 'NAMESPACE'.
+    attributes, 3 in all: 'window', 'isExposed', 'region'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1227,6 +1291,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QWindowSystemInterfacePrivate::ExposeEvent by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::ExposeEvent::window': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -1280,6 +1347,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    window = Field()
     isExposed = Field()
     region = Field()
 
@@ -1288,6 +1356,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::ExposeEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::ExposeEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @isExposed.GET
     def _getIsExposed(self) -> bool:
@@ -1983,7 +2065,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::FocusWindowEvent yet.
     It can be made from Python, in 2 ways; see '__init__'. The data members
     of Qt's QWindowSystemInterfacePrivate::FocusWindowEvent that Python can
-    read are attributes, 1 in all: 'reason'; see the section 'NAMESPACE'.
+    read are attributes, 2 in all: 'focused', 'reason'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1993,6 +2076,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::FocusWindowEvent by it, and has no other
       use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::FocusWindowEvent::focused': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -2046,6 +2132,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  place: what reading it gives stands for the member itself, so a change
     #  made through it changes this object, as in C++. One that cannot be
     #  changed has no function writing it, and writing it is refused.
+    focused = Field()
     reason = Field()
 
     #  Virtual Variables
@@ -2053,6 +2140,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @focused.GET
+    def _getFocused(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::FocusWindowEvent::focused'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::FocusWindowEvent::focused
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate16FocusWindowEvent7foc'
+          'used',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @reason.GET
     def _getReason(self) -> Qt.FocusReason:
@@ -2221,7 +2323,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::GeometryChangeEvent
     yet. It can be made from Python, in 2 ways; see '__init__'. The data
     members of Qt's QWindowSystemInterfacePrivate::GeometryChangeEvent that
-    Python can read are attributes, 2 in all: 'requestedGeometry',
+    Python can read are attributes, 3 in all: 'window', 'requestedGeometry',
     'newGeometry'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -2231,6 +2333,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~GeometryChangeEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::GeometryChangeEvent by it, and has no
       other use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::GeometryChangeEvent::window': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -2286,6 +2391,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    window = Field()
     requestedGeometry = Field()
     newGeometry = Field()
 
@@ -2294,6 +2400,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::GeometryChangeEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::GeometryChangeEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate19GeometryChangeEvent6'
+          'window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @requestedGeometry.GET
     def _getRequestedGeometry(self) -> QRect:
@@ -3930,7 +4051,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::LeaveEvent yet. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::LeaveEvent that Python can read are
+    attributes, 1 in all: 'leave'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -3939,6 +4062,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QWindowSystemInterfacePrivate::LeaveEvent by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::LeaveEvent::leave': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -3985,12 +4111,33 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterfacePrivate::LeaveEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    leave = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @leave.GET
+    def _getLeave(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::LeaveEvent::leave'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::LeaveEvent::leave
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10LeaveEvent5leave',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4694,7 +4841,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::PaintEvent yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QWindowSystemInterfacePrivate::PaintEvent that Python can read are
-    attributes, 1 in all: 'region'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'window', 'region'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4703,6 +4850,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QWindowSystemInterfacePrivate::PaintEvent by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::PaintEvent::window': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -4756,6 +4906,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    window = Field()
     region = Field()
 
     #  Virtual Variables
@@ -4763,6 +4914,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::PaintEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::PaintEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate10PaintEvent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @region.GET
     def _getRegion(self) -> QRegion:
@@ -4923,7 +5088,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterfacePrivate::PlatformPanelEvent
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QWindowSystemInterfacePrivate::PlatformPanelEvent that
+    Python can read are attributes, 1 in all: 'window'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -4932,6 +5100,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~PlatformPanelEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::PlatformPanelEvent by it, and has no
       other use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::PlatformPanelEvent::window': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -4979,12 +5150,35 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::PlatformPanelEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    window = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::PlatformPanelEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::PlatformPanelEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate18PlatformPanelEvent6w'
+          'indow',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5273,7 +5467,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent that Python
+    can read are attributes, 1 in all: 'window'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5282,6 +5478,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~SafeAreaMarginsChangedEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent by it, and
       has no other use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::window': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -5340,12 +5539,36 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    window = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent::
+      #      window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate27SafeAreaMarginsChang'
+          'edEvent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5479,7 +5702,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::ScreenGeometryEvent
     yet. It can be made from Python, in 2 ways; see '__init__'. The data
     members of Qt's QWindowSystemInterfacePrivate::ScreenGeometryEvent that
-    Python can read are attributes, 2 in all: 'geometry',
+    Python can read are attributes, 3 in all: 'screen', 'geometry',
     'availableGeometry'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -5489,6 +5712,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~ScreenGeometryEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::ScreenGeometryEvent by it, and has no
       other use for it.
+    - Qt's 'writes the data member QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent::screen': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -5544,6 +5770,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    screen = Field()
     geometry = Field()
     availableGeometry = Field()
 
@@ -5552,6 +5779,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @screen.GET
+    def _getScreen(self) -> Optional[QScreen]:
+      """
+      Reads Qt's data member 'QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenGeometryEvent::screen'.
+      """
+      #  reads the data member QPointer<QScreen>
+      #      QWindowSystemInterfacePrivate::ScreenGeometryEvent::screen
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate19ScreenGeometryEvent6'
+          'screen',
+      )
+      from . import QScreen
+      return QScreen._cuteAt(address)
 
     @geometry.GET
     def _getGeometry(self) -> QRect:
@@ -5770,8 +6012,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent that Python
-    can read are attributes, 2 in all: 'dpiX', 'dpiY'; see the section
-    'NAMESPACE'.
+    can read are attributes, 3 in all: 'screen', 'dpiX', 'dpiY'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -5780,6 +6022,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~ScreenLogicalDotsPerInchEvent()': the destructor: Python removes its
       C++ QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent by it,
       and has no other use for it.
+    - Qt's 'writes the data member QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::screen':
+      a data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -5836,6 +6081,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  itself, so a change made through it changes this object, as in C++.
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
+    screen = Field()
     dpiX = Field()
     dpiY = Field()
 
@@ -5844,6 +6090,22 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @screen.GET
+    def _getScreen(self) -> Optional[QScreen]:
+      """
+      Reads Qt's data member 'QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::screen'.
+      """
+      #  reads the data member QPointer<QScreen>
+      #      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::
+      #      screen
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPer'
+          'InchEvent6screen',
+      )
+      from . import QScreen
+      return QScreen._cuteAt(address)
 
     @dpiX.GET
     def _getDpiX(self) -> float:
@@ -6050,8 +6312,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::ScreenOrientationEvent
     yet. It can be made from Python, in 2 ways; see '__init__'. The data
     members of Qt's QWindowSystemInterfacePrivate::ScreenOrientationEvent
-    that Python can read are attributes, 1 in all: 'orientation'; see the
-    section 'NAMESPACE'.
+    that Python can read are attributes, 2 in all: 'screen', 'orientation';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6060,6 +6322,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~ScreenOrientationEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::ScreenOrientationEvent by it, and has no
       other use for it.
+    - Qt's 'writes the data member QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenOrientationEvent::screen': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -6115,6 +6380,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    screen = Field()
     orientation = Field()
 
     #  Virtual Variables
@@ -6122,6 +6388,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @screen.GET
+    def _getScreen(self) -> Optional[QScreen]:
+      """
+      Reads Qt's data member 'QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenOrientationEvent::screen'.
+      """
+      #  reads the data member QPointer<QScreen>
+      #      QWindowSystemInterfacePrivate::ScreenOrientationEvent::screen
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate22ScreenOrientationEve'
+          'nt6screen',
+      )
+      from . import QScreen
+      return QScreen._cuteAt(address)
 
     @orientation.GET
     def _getOrientation(self) -> Qt.ScreenOrientation:
@@ -6295,8 +6576,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::ScreenRefreshRateEvent
     yet. It can be made from Python, in 2 ways; see '__init__'. The data
     members of Qt's QWindowSystemInterfacePrivate::ScreenRefreshRateEvent
-    that Python can read are attributes, 1 in all: 'rate'; see the section
-    'NAMESPACE'.
+    that Python can read are attributes, 2 in all: 'screen', 'rate'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -6305,6 +6586,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~ScreenRefreshRateEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::ScreenRefreshRateEvent by it, and has no
       other use for it.
+    - Qt's 'writes the data member QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::screen': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -6360,6 +6644,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    screen = Field()
     rate = Field()
 
     #  Virtual Variables
@@ -6367,6 +6652,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @screen.GET
+    def _getScreen(self) -> Optional[QScreen]:
+      """
+      Reads Qt's data member 'QPointer<QScreen>
+      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::screen'.
+      """
+      #  reads the data member QPointer<QScreen>
+      #      QWindowSystemInterfacePrivate::ScreenRefreshRateEvent::screen
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate22ScreenRefreshRateEve'
+          'nt6screen',
+      )
+      from . import QScreen
+      return QScreen._cuteAt(address)
 
     @rate.GET
     def _getRate(self) -> float:
@@ -8168,7 +8468,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     No function of Qt's QWindowSystemInterfacePrivate::UserEvent yet. It can
     be made from Python, in 1 way; see '__init__'. The data members of Qt's
     QWindowSystemInterfacePrivate::UserEvent that Python can read are
-    attributes, 1 in all: 'timestamp'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'window', 'timestamp'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8181,6 +8481,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QWindowSystemInterfacePrivate::UserEvent by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::UserEvent::window': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -8227,6 +8530,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    window = Field()
     timestamp = Field()
 
     #  Virtual Variables
@@ -8234,6 +8538,20 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::UserEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::UserEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate9UserEvent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @timestamp.GET
     def _getTimestamp(self) -> int:
@@ -8972,7 +9290,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent
+    that Python can read are attributes, 1 in all: 'window'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -8983,6 +9304,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       its C++
       QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent by
       it, and has no other use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent::
+      window': a data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -9044,12 +9368,36 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    window = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::
+      #      WindowDevicePixelRatioChangedEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate34WindowDevicePixelRat'
+          'ioChangedEvent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9185,7 +9533,10 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's
     QWindowSystemInterfacePrivate::WindowScreenChangedEvent yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterfacePrivate::WindowScreenChangedEvent that Python can
+    read are attributes, 2 in all: 'window', 'screen'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9194,6 +9545,12 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~WindowScreenChangedEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::WindowScreenChangedEvent by it, and has
       no other use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::window': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member QPointer<QScreen>
+      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::screen': a
+      data member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -9243,12 +9600,51 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWindowSystemInterfacePrivate::WindowScreenChangedEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    window = Field()
+    screen = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate24WindowScreenChangedE'
+          'vent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
+
+    @screen.GET
+    def _getScreen(self) -> Optional[QScreen]:
+      """
+      Reads Qt's data member 'QPointer<QScreen>
+      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::screen'.
+      """
+      #  reads the data member QPointer<QScreen>
+      #      QWindowSystemInterfacePrivate::WindowScreenChangedEvent::screen
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate24WindowScreenChangedE'
+          'vent6screen',
+      )
+      from . import QScreen
+      return QScreen._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9390,8 +9786,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     QWindowSystemInterfacePrivate::WindowStateChangedEvent yet. It can be
     made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QWindowSystemInterfacePrivate::WindowStateChangedEvent that Python can
-    read are attributes, 2 in all: 'newState', 'oldState'; see the section
-    'NAMESPACE'.
+    read are attributes, 3 in all: 'window', 'newState', 'oldState'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -9400,6 +9796,9 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
       ~WindowStateChangedEvent()': the destructor: Python removes its C++
       QWindowSystemInterfacePrivate::WindowStateChangedEvent by it, and has
       no other use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent::window': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -9455,6 +9854,7 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    window = Field()
     newState = Field()
     oldState = Field()
 
@@ -9463,6 +9863,21 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QWindowSystemInterfacePrivate::WindowStateChangedEvent::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QWindowSystemInterfacePrivate::WindowStateChangedEvent::window
+      address = self.uglySide.call(
+          'ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEv'
+          'ent6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     @newState.GET
     def _getNewState(self) -> Qt.WindowStates:

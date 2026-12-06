@@ -55,13 +55,16 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
   'doAction', 'keyBindingsForAction', 'owner', 'action'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QAccessibleMenuItem that Python can read are
-  attributes, 1 in all: 'm_action'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'm_action', 'm_owner'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleMenuItem::~QAccessibleMenuItem()': the destructor:
     Python never removes a C++ QAccessibleMenuItem.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QAccessibleMenuItem::m_owner': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -122,6 +125,7 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_action = Field()
+  m_owner = Field()
 
   #  Virtual Variables
 
@@ -138,6 +142,16 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
     address = self.uglySide.call('ritual_get_19QAccessibleMenuItem8m_action')
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  @m_owner.GET
+  def _getM_owner(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QAccessibleMenuItem::m_owner'.
+    """
+    #  reads the data member QPointer<QWidget> QAccessibleMenuItem::m_owner
+    address = self.uglySide.call('ritual_get_19QAccessibleMenuItem7m_owner')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   def childCount(self) -> int:
     """

@@ -90,3 +90,51 @@ void ritual_set_17QSslServerPrivate10SocketData19destroyedConnection(
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qtimer.h>
+
+#if QT_CONFIG(ssl)
+
+//  reads the data member std::shared_ptr<QTimer>
+//      QSslServerPrivate::SocketData::timeoutTimer
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QTimer> *ritual_get_17QSslServerPrivate10SocketData12timeoutTimer(
+    QSslServerPrivate::SocketData *self) {
+  return new std::shared_ptr<QTimer>(self->timeoutTimer);
+}
+
+//  writes the data member std::shared_ptr<QTimer>
+//      QSslServerPrivate::SocketData::timeoutTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslServerPrivate10SocketData12timeoutTimer(
+    QSslServerPrivate::SocketData *self,
+    const std::shared_ptr<QTimer> *value) {
+  self->timeoutTimer = value ? *value : std::shared_ptr<QTimer>();
+}
+
+//  a std::shared_ptr<QTimer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_QSslServerPrivate_SocketData__ssp_QTimer(
+    std::shared_ptr<QTimer> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QTimer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QTimer> *ritual_share_QSslServerPrivate_SocketData__ssp_QTimer(
+    QTimer *self) {
+  return new std::shared_ptr<QTimer>(self);
+}
+
+//  a std::shared_ptr<QTimer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSslServerPrivate_SocketData__ssp_QTimer(
+    std::shared_ptr<QTimer> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(ssl)

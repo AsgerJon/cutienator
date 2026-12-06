@@ -22,6 +22,21 @@
     ],
     "ritual_ZN17SkyboxCubeMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_17SkyboxCubeMapPass16skyBoxCubeShader": [
+      "address", "address"
+    ],
+    "ritual_set_17SkyboxCubeMapPass16skyBoxCubeShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_SkyboxCubeMapPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_SkyboxCubeMapPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_SkyboxCubeMapPass__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

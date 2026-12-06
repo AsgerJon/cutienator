@@ -57,19 +57,22 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
   'setSubMenuPopup', 'hasParentActiveDelayTimer', 'timeout',
   'timeForTimeout', 'isTimerId', 'subMenu'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QMenuSloppyState that Python
-  can read are attributes, 17 in all: 'm_menu', 'm_reset_action',
-  'm_origin_action', 'm_action_rect', 'm_previous_point', 'm_parent',
-  'm_uni_dir_discarded_count', 'm_uni_dir_fail_at_count', 'm_timeout',
-  'm_init_guard', 'm_first_mouse', 'm_enabled', 'm_uni_directional',
-  'm_select_other_actions', 'm_discard_state_when_entering_parent',
-  'm_dont_start_time_on_leave', 'm_use_reset_action'; see the section
-  'NAMESPACE'.
+  can read are attributes, 18 in all: 'm_menu', 'm_reset_action',
+  'm_origin_action', 'm_action_rect', 'm_previous_point', 'm_sub_menu',
+  'm_parent', 'm_uni_dir_discarded_count', 'm_uni_dir_fail_at_count',
+  'm_timeout', 'm_init_guard', 'm_first_mouse', 'm_enabled',
+  'm_uni_directional', 'm_select_other_actions',
+  'm_discard_state_when_entering_parent', 'm_dont_start_time_on_leave',
+  'm_use_reset_action'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMenuSloppyState::~QMenuSloppyState()': the destructor: Python
     never removes a C++ QMenuSloppyState.
+  - Qt's 'writes the data member QPointer<QMenu>
+    QMenuSloppyState::m_sub_menu': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -155,6 +158,7 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
   m_origin_action = Field()
   m_action_rect = Field()
   m_previous_point = Field()
+  m_sub_menu = Field()
   m_parent = Field()
   m_uni_dir_discarded_count = Field()
   m_uni_dir_fail_at_count = Field()
@@ -237,6 +241,16 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QPointF
     return QPointF._cuteInside(address, self)
+
+  @m_sub_menu.GET
+  def _getM_sub_menu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu> QMenuSloppyState::m_sub_menu'.
+    """
+    #  reads the data member QPointer<QMenu> QMenuSloppyState::m_sub_menu
+    address = self.uglySide.call('ritual_get_16QMenuSloppyState10m_sub_menu')
+    from . import QMenu
+    return QMenu._cuteAt(address)
 
   @m_parent.GET
   def _getM_parent(self) -> Optional[QMenuSloppyState]:

@@ -71,16 +71,19 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   'transitionNextReposition', 'prepareTransition', 'startTransition',
   'completeTransition', 'itemDestroyed'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
-  members of Qt's QQuickStackElement that Python can read are attributes, 12
+  members of Qt's QQuickStackElement that Python can read are attributes, 13
   in all: 'index', 'init', 'removal', 'ownItem', 'ownComponent',
-  'widthValid', 'heightValid', 'component', 'view', 'status', 'properties',
-  'qmlCallingContext'; see the section 'NAMESPACE'.
+  'widthValid', 'heightValid', 'component', 'view', 'originalParent',
+  'status', 'properties', 'qmlCallingContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuickStackElement::~QQuickStackElement()': the destructor: Python
     removes its C++ QQuickStackElement by it, and has no other use for it.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickStackElement::originalParent': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -155,6 +158,7 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   heightValid = Field()
   component = Field()
   view = Field()
+  originalParent = Field()
   status = Field()
   properties = Field()
   qmlCallingContext = Field()
@@ -241,6 +245,20 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
     #  reads the data member QQuickStackView * QQuickStackElement::view
     address = self.uglySide.call('ritual_get_18QQuickStackElement4view')
     return QQuickStackView._cuteAt(address)
+
+  @originalParent.GET
+  def _getOriginalParent(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickStackElement::originalParent'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickStackElement::originalParent
+    address = self.uglySide.call(
+        'ritual_get_18QQuickStackElement14originalParent',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @status.GET
   def _getStatus(self) -> QQuickStackView.Status:

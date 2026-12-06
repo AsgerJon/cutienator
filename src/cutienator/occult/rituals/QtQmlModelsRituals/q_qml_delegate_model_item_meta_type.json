@@ -50,6 +50,12 @@
     ],
     "ritual_set_29QQmlDelegateModelItemMetaType9modelKind": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_29QQmlDelegateModelItemMetaType5model": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlDelegateModelItemMetaType5model": [
+      "nothing", "address", "address"
     ]
   }
 }

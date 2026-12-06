@@ -52,6 +52,19 @@
     ],
     "ritual_set_25SkyMaterialBackgroundPass16offscreenTexture": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass8pipeline": ["address", "address"],
+    "ritual_set_25SkyMaterialBackgroundPass8pipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_SkyMaterialBackgroundPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_SkyMaterialBackgroundPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_SkyMaterialBackgroundPass__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

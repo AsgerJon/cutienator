@@ -11,6 +11,18 @@
     "ritual_ZNK38QQuickMessageDialogImplAttachedPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev": ["address"]
+    "ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev": ["address"],
+    "ritual_get_38QQuickMessageDialogImplAttachedPrivate9buttonBox": [
+      "address", "address"
+    ],
+    "ritual_set_38QQuickMessageDialogImplAttachedPrivate9buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QQuickMessageDialogImplAttachedPrivate18detailedTextButton": [
+      "address", "address"
+    ],
+    "ritual_set_38QQuickMessageDialogImplAttachedPrivate18detailedTextButton": [
+      "nothing", "address", "address"
+    ]
   }
 }

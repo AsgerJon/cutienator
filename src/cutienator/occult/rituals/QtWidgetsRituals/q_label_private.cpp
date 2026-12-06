@@ -1432,3 +1432,45 @@ void ritual_set_13QLabelPrivate7picture(
 #endif  // !defined(QT_NO_PICTURE)
 
 #endif  // QT_CONFIG(label)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+#if QT_CONFIG(label)
+
+#if QT_CONFIG(movie)
+//  reads the data member QPointer<QMovie> QLabelPrivate::movie
+extern "C" Q_DECL_EXPORT
+QMovie *ritual_get_13QLabelPrivate5movie(QLabelPrivate *self) {
+  return (self->movie).data();
+}
+#endif  // QT_CONFIG(movie)
+
+#if QT_CONFIG(movie)
+//  writes the data member QPointer<QMovie> QLabelPrivate::movie
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate5movie(QLabelPrivate *self, QMovie *value) {
+  self->movie = QPointer<QMovie>(value);
+}
+#endif  // QT_CONFIG(movie)
+
+#if !defined(QT_NO_SHORTCUT)
+//  reads the data member QPointer<QWidget> QLabelPrivate::buddy
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_13QLabelPrivate5buddy(QLabelPrivate *self) {
+  return (self->buddy).data();
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+#if !defined(QT_NO_SHORTCUT)
+//  writes the data member QPointer<QWidget> QLabelPrivate::buddy
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate5buddy(QLabelPrivate *self, QWidget *value) {
+  self->buddy = QPointer<QWidget>(value);
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+#endif  // QT_CONFIG(label)

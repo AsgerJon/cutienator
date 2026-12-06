@@ -903,3 +903,28 @@ void ritual_drop_QAbstractGeoTileCache__QSharedPointer_QGeoTileTexture(
     QSharedPointer<QGeoTileTexture> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QGeoTileTexture *ritual_get_QAbstractGeoTileCache__qsp_QGeoTileTexture(
+    QSharedPointer<QGeoTileTexture> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QGeoTileTexture> *ritual_share_QAbstractGeoTileCache__qsp_QGeoTileTexture(
+    QGeoTileTexture *self) {
+  return new QSharedPointer<QGeoTileTexture>(self);
+}
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QAbstractGeoTileCache__qsp_QGeoTileTexture(
+    QSharedPointer<QGeoTileTexture> *self) {
+  delete self;
+}

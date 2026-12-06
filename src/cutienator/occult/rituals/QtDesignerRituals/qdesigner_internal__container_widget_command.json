@@ -31,6 +31,18 @@
     ],
     "ritual_set_18qdesigner_internal22ContainerWidgetCommand7m_index": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal22ContainerWidgetCommand17m_containerWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22ContainerWidgetCommand17m_containerWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22ContainerWidgetCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22ContainerWidgetCommand8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

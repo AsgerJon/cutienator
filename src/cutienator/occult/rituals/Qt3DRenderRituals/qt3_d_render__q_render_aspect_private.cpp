@@ -514,3 +514,425 @@ void ritual_set_10Qt3DRender20QRenderAspectPrivate16m_submissionType(
     Qt3DRender::QRenderAspect::SubmissionType value) {
   self->m_submissionType = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/updatetreeenabledjob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/updateworldtransformjob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/expandboundingvolumejob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/calcboundingvolumejob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/updateworldboundingvolumejob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/updateskinningpalettejob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/updatelevelofdetailjob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/updateentitylayersjob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumejob_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/raycastingjob_p.h>
+
+//  reads the data member Render::UpdateTreeEnabledJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateTreeEnabledJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate22m_updateTreeEnabledJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob>(self->m_updateTreeEnabledJob);
+}
+
+//  writes the data member Render::UpdateTreeEnabledJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateTreeEnabledJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate22m_updateTreeEnabledJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> *value) {
+  self->m_updateTreeEnabledJob = value ? *value : QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob>();
+}
+
+//  reads the data member Render::UpdateWorldTransformJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_worldTransformJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate19m_worldTransformJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob>(self->m_worldTransformJob);
+}
+
+//  writes the data member Render::UpdateWorldTransformJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_worldTransformJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate19m_worldTransformJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> *value) {
+  self->m_worldTransformJob = value ? *value : QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob>();
+}
+
+//  reads the data member Render::ExpandBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_expandBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate25m_expandBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob>(self->m_expandBoundingVolumeJob);
+}
+
+//  writes the data member Render::ExpandBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_expandBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate25m_expandBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> *value) {
+  self->m_expandBoundingVolumeJob = value ? *value : QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob>();
+}
+
+//  reads the data member Render::CalculateBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_calculateBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate28m_calculateBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob>(self->m_calculateBoundingVolumeJob);
+}
+
+//  writes the data member Render::CalculateBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_calculateBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate28m_calculateBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> *value) {
+  self->m_calculateBoundingVolumeJob = value ? *value : QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob>();
+}
+
+//  reads the data member Render::UpdateWorldBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateWorldBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate30m_updateWorldBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob>(self->m_updateWorldBoundingVolumeJob);
+}
+
+//  writes the data member Render::UpdateWorldBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateWorldBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate30m_updateWorldBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> *value) {
+  self->m_updateWorldBoundingVolumeJob = value ? *value : QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob>();
+}
+
+//  reads the data member Render::UpdateSkinningPaletteJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateSkinningPaletteJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate26m_updateSkinningPaletteJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob>(self->m_updateSkinningPaletteJob);
+}
+
+//  writes the data member Render::UpdateSkinningPaletteJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateSkinningPaletteJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate26m_updateSkinningPaletteJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> *value) {
+  self->m_updateSkinningPaletteJob = value ? *value : QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob>();
+}
+
+//  reads the data member Render::UpdateLevelOfDetailJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateLevelOfDetailJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate24m_updateLevelOfDetailJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob>(self->m_updateLevelOfDetailJob);
+}
+
+//  writes the data member Render::UpdateLevelOfDetailJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateLevelOfDetailJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate24m_updateLevelOfDetailJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> *value) {
+  self->m_updateLevelOfDetailJob = value ? *value : QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob>();
+}
+
+//  reads the data member Render::UpdateEntityLayersJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateEntityLayersJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate23m_updateEntityLayersJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob>(self->m_updateEntityLayersJob);
+}
+
+//  writes the data member Render::UpdateEntityLayersJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_updateEntityLayersJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate23m_updateEntityLayersJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> *value) {
+  self->m_updateEntityLayersJob = value ? *value : QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob>();
+}
+
+//  reads the data member Render::PickBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_pickBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate23m_pickBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob>(self->m_pickBoundingVolumeJob);
+}
+
+//  writes the data member Render::PickBoundingVolumeJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_pickBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate23m_pickBoundingVolumeJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> *value) {
+  self->m_pickBoundingVolumeJob = value ? *value : QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob>();
+}
+
+//  reads the data member Render::RayCastingJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_rayCastingJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::RayCastingJob> *ritual_get_10Qt3DRender20QRenderAspectPrivate15m_rayCastingJob(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return new QSharedPointer<Qt3DRender::Render::RayCastingJob>(self->m_rayCastingJob);
+}
+
+//  writes the data member Render::RayCastingJobPtr
+//      Qt3DRender::QRenderAspectPrivate::m_rayCastingJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate15m_rayCastingJob(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QSharedPointer<Qt3DRender::Render::RayCastingJob> *value) {
+  self->m_rayCastingJob = value ? *value : QSharedPointer<Qt3DRender::Render::RayCastingJob>();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UpdateTreeEnabledJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateTreeEnabledJob(
+    QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateTreeEnabledJob(
+    Qt3DRender::Render::UpdateTreeEnabledJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateTreeEnabledJob(
+    QSharedPointer<Qt3DRender::Render::UpdateTreeEnabledJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UpdateWorldTransformJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldTransformJob(
+    QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldTransformJob(
+    Qt3DRender::Render::UpdateWorldTransformJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldTransformJob(
+    QSharedPointer<Qt3DRender::Render::UpdateWorldTransformJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ExpandBoundingVolumeJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_ExpandBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_ExpandBoundingVolumeJob(
+    Qt3DRender::Render::ExpandBoundingVolumeJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_ExpandBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::ExpandBoundingVolumeJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::CalculateBoundingVolumeJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_CalculateBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_CalculateBoundingVolumeJob(
+    Qt3DRender::Render::CalculateBoundingVolumeJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_CalculateBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::CalculateBoundingVolumeJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UpdateWorldBoundingVolumeJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldBoundingVolumeJob(
+    Qt3DRender::Render::UpdateWorldBoundingVolumeJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::UpdateWorldBoundingVolumeJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UpdateSkinningPaletteJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateSkinningPaletteJob(
+    QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateSkinningPaletteJob(
+    Qt3DRender::Render::UpdateSkinningPaletteJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateSkinningPaletteJob(
+    QSharedPointer<Qt3DRender::Render::UpdateSkinningPaletteJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UpdateLevelOfDetailJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateLevelOfDetailJob(
+    QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateLevelOfDetailJob(
+    Qt3DRender::Render::UpdateLevelOfDetailJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateLevelOfDetailJob(
+    QSharedPointer<Qt3DRender::Render::UpdateLevelOfDetailJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UpdateEntityLayersJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateEntityLayersJob(
+    QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateEntityLayersJob(
+    Qt3DRender::Render::UpdateEntityLayersJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateEntityLayersJob(
+    QSharedPointer<Qt3DRender::Render::UpdateEntityLayersJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickBoundingVolumeJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_PickBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_PickBoundingVolumeJob(
+    Qt3DRender::Render::PickBoundingVolumeJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_PickBoundingVolumeJob(
+    QSharedPointer<Qt3DRender::Render::PickBoundingVolumeJob> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::Render::RayCastingJob> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RayCastingJob *ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_RayCastingJob(
+    QSharedPointer<Qt3DRender::Render::RayCastingJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::RayCastingJob> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::RayCastingJob> *ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_RayCastingJob(
+    Qt3DRender::Render::RayCastingJob *self) {
+  return new QSharedPointer<Qt3DRender::Render::RayCastingJob>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::RayCastingJob> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_RayCastingJob(
+    QSharedPointer<Qt3DRender::Render::RayCastingJob> *self) {
+  delete self;
+}

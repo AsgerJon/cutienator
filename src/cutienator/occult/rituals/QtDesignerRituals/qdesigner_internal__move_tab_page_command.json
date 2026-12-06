@@ -53,6 +53,12 @@
     ],
     "ritual_set_18qdesigner_internal18MoveTabPageCommand6m_icon": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18MoveTabPageCommand6m_page": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18MoveTabPageCommand6m_page": [
+      "nothing", "address", "address"
     ]
   }
 }

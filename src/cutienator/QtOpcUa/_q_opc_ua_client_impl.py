@@ -25,7 +25,7 @@ from . import QOpcUa, QOpcUaClient, QOpcUaMonitoringParameters
 from . import QOpcUaUserTokenPolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QString, QUrl, QVariant
   from . import QOpcUaAddNodeItem, QOpcUaAddReferenceItem
@@ -34,8 +34,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QOpcUaDeleteReferenceItem, QOpcUaEndpointDescription
   from . import QOpcUaErrorState, QOpcUaExpandedNodeId
   from . import QOpcUaHistoryReadEventRequest, QOpcUaHistoryReadRawRequest
-  from . import QOpcUaHistoryReadResponse, QOpcUaNode, QOpcUaReadItem
-  from . import QOpcUaReadResult, QOpcUaReferenceDescription
+  from . import QOpcUaHistoryReadResponse, QOpcUaNode, QOpcUaNodeImpl
+  from . import QOpcUaReadItem, QOpcUaReadResult, QOpcUaReferenceDescription
   from . import QOpcUaRelativePathElement, QOpcUaWriteItem, QOpcUaWriteResult
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -53,6 +53,7 @@ else:
   QOpcUaExpandedNodeId = WAIT['QOpcUaExpandedNodeId']
   QOpcUaHistoryReadEventRequest = WAIT['QOpcUaHistoryReadEventRequest']
   QOpcUaHistoryReadRawRequest = WAIT['QOpcUaHistoryReadRawRequest']
+  QOpcUaNodeImpl = WAIT['QOpcUaNodeImpl']
   QOpcUaReadItem = WAIT['QOpcUaReadItem']
   QOpcUaReadResult = WAIT['QOpcUaReadResult']
   QOpcUaReferenceDescription = WAIT['QOpcUaReferenceDescription']
@@ -80,13 +81,14 @@ class QOpcUaClientImpl(QObject):
   -----------
 
   Every function of Qt's QOpcUaClientImpl that has a ritual and that Python
-  can call so far, 46 names in all: 'metaObject', 'tr', 'connectToEndpoint',
+  can call so far, 48 names in all: 'metaObject', 'tr', 'connectToEndpoint',
   'disconnectFromEndpoint', 'node', 'backend', 'requestEndpoints',
   'findServers', 'readNodeAttributes', 'writeNodeAttributes',
-  'readHistoryData', 'readHistoryEvents', 'addNode', 'deleteNode',
-  'addReference', 'deleteReference', 'connectBackendWithClient',
-  'supportedSecurityPolicies', 'supportedUserTokenTypes', 'registerNodes',
-  'unregisterNodes', 'handleAttributesRead', 'handleAttributeWritten',
+  'readHistoryData', 'readHistoryEvents', 'registerNode', 'unregisterNode',
+  'addNode', 'deleteNode', 'addReference', 'deleteReference',
+  'connectBackendWithClient', 'supportedSecurityPolicies',
+  'supportedUserTokenTypes', 'registerNodes', 'unregisterNodes',
+  'handleAttributesRead', 'handleAttributeWritten',
   'handleDataChangeOccurred', 'handleMonitoringEnableDisable',
   'handleMonitoringStatusChanged', 'handleMethodCallFinished',
   'handleBrowseFinished', 'handleResolveBrowsePathFinished',
@@ -110,10 +112,6 @@ class QOpcUaClientImpl(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpcUaClientImpl::~QOpcUaClientImpl()': the destructor: Python
     never removes a C++ QOpcUaClientImpl.
-  - Qt's 'bool QOpcUaClientImpl::registerNode(QPointer<QOpcUaNodeImpl> obj)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QOpcUaClientImpl::unregisterNode(QPointer<QOpcUaNodeImpl>
-    obj)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -134,9 +132,6 @@ class QOpcUaClientImpl(QObject):
   - Qt tells when it has removed the C++ QOpcUaClientImpl. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOpcUaClientImpl that has no cute function yet,
-    'registerNode', 'unregisterNode', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -767,6 +762,53 @@ class QOpcUaClientImpl(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+
+  @overload(QOpcUaNodeImpl)
+  @overload(NoneType)
+  def registerNode(self, obj: Optional[QOpcUaNodeImpl]) -> bool:
+    """
+    Calls Qt's 'bool QOpcUaClientImpl::registerNode(QPointer<QOpcUaNodeImpl>
+    obj)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuaclientimpl.html#registerNode
+
+    Parameters
+    ----------
+
+    obj : Optional[QOpcUaNodeImpl]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QOpcUaClientImpl::registerNode(QPointer<QOpcUaNodeImpl> obj)
+    return self.uglySide.call(
+        'ritual_ZN16QOpcUaClientImpl12registerNodeE8QPointerI14QOpcUaNodeIm'
+        'plE',
+        self._addressOf(obj),
+    )
+
+  @overload(QOpcUaNodeImpl)
+  @overload(NoneType)
+  def unregisterNode(self, obj: Optional[QOpcUaNodeImpl]) -> None:
+    """
+    Calls Qt's 'void
+    QOpcUaClientImpl::unregisterNode(QPointer<QOpcUaNodeImpl> obj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaclientimpl.html#unregisterNode
+
+    Parameters
+    ----------
+
+    obj : Optional[QOpcUaNodeImpl]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QOpcUaClientImpl::unregisterNode(QPointer<QOpcUaNodeImpl> obj)
+    self.uglySide.call(
+        'ritual_ZN16QOpcUaClientImpl14unregisterNodeE8QPointerI14QOpcUaNode'
+        'ImplE',
+        self._addressOf(obj),
+    )
 
   @overload(QOpcUaAddNodeItem)
   @abstract
@@ -1788,25 +1830,3 @@ class QOpcUaClientImpl(QObject):
         'nectionSettings',
         self._valueOf(settings),
     )
-
-  @staticmethod
-  def registerNode(*__, **_) -> Never:
-    """
-    Qt's 'bool QOpcUaClientImpl::registerNode(QPointer<QOpcUaNodeImpl> obj)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaClientImpl.registerNode' has no cute function yet. Qt's "
-        "'bool QOpcUaClientImpl::registerNode(QPointer<QOpcUaNodeImpl> "
-        "obj)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def unregisterNode(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaClientImpl::unregisterNode(QPointer<QOpcUaNodeImpl>
-    obj)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaClientImpl.unregisterNode' has no cute function yet. Qt's "
-        "'void QOpcUaClientImpl::unregisterNode(QPointer<QOpcUaNodeImpl> "
-        "obj)': takes a type Python has no way to hand over yet.")

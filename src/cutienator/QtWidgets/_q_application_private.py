@@ -87,9 +87,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   'tryCloseAllWidgetWindows', 'giveFocusAccordingToFocusPolicy',
   'shouldSetFocus', 'isAlien'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QApplicationPrivate that Python can
-  read are attributes, 5 in all: 'scene_list', 'toolTipPos',
-  'toolTipGlobalPos', 'gestureManager', 'gestureWidget'; see the section
-  'NAMESPACE'.
+  read are attributes, 6 in all: 'scene_list', 'toolTipPos',
+  'toolTipGlobalPos', 'toolTipWidget', 'gestureManager', 'gestureWidget'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,6 +103,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     **buttonDown, QPointer<QWidget> &lastMouseReceiver, bool spontaneous,
     bool onlyDispatchEnterLeave)': names 'QPointer<QWidget>', which has no
     cute class yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QApplicationPrivate::toolTipWidget': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -890,6 +893,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   scene_list = Field()
   toolTipPos = Field()
   toolTipGlobalPos = Field()
+  toolTipWidget = Field()
   gestureManager = Field()
   gestureWidget = Field()
 
@@ -944,6 +948,20 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     )
     from ..QtCore import QPoint
     return QPoint._cuteInside(address, self)
+
+  @toolTipWidget.GET
+  def _getToolTipWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QApplicationPrivate::toolTipWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QApplicationPrivate::toolTipWidget
+    address = self.uglySide.call(
+        'ritual_get_19QApplicationPrivate13toolTipWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @gestureManager.GET
   def _getGestureManager(self) -> Optional[QGestureManager]:

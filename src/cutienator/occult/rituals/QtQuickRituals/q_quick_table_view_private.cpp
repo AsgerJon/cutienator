@@ -3966,3 +3966,79 @@ void ritual_set_22QQuickTableViewPrivate12reusableFlag(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member QPointer<QQmlTableInstanceModel>
+//      QQuickTableViewPrivate::tableModel
+extern "C" Q_DECL_EXPORT
+QQmlTableInstanceModel *ritual_get_22QQuickTableViewPrivate10tableModel(
+    QQuickTableViewPrivate *self) {
+  return (self->tableModel).data();
+}
+
+//  writes the data member QPointer<QQmlTableInstanceModel>
+//      QQuickTableViewPrivate::tableModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate10tableModel(
+    QQuickTableViewPrivate *self,
+    QQmlTableInstanceModel *value) {
+  self->tableModel = QPointer<QQmlTableInstanceModel>(value);
+}
+
+//  reads the data member QPointer<QQuickTableView>
+//      QQuickTableViewPrivate::assignedSyncView
+extern "C" Q_DECL_EXPORT
+QQuickTableView *ritual_get_22QQuickTableViewPrivate16assignedSyncView(
+    QQuickTableViewPrivate *self) {
+  return (self->assignedSyncView).data();
+}
+
+//  writes the data member QPointer<QQuickTableView>
+//      QQuickTableViewPrivate::assignedSyncView
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate16assignedSyncView(
+    QQuickTableViewPrivate *self,
+    QQuickTableView *value) {
+  self->assignedSyncView = QPointer<QQuickTableView>(value);
+}
+
+//  reads the data member QPointer<QQuickTableView>
+//      QQuickTableViewPrivate::syncView
+extern "C" Q_DECL_EXPORT
+QQuickTableView *ritual_get_22QQuickTableViewPrivate8syncView(
+    QQuickTableViewPrivate *self) {
+  return (self->syncView).data();
+}
+
+//  writes the data member QPointer<QQuickTableView>
+//      QQuickTableViewPrivate::syncView
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate8syncView(
+    QQuickTableViewPrivate *self,
+    QQuickTableView *value) {
+  self->syncView = QPointer<QQuickTableView>(value);
+}
+
+//  reads the data member QPointer<QItemSelectionModel>
+//      QQuickTableViewPrivate::selectionModel
+extern "C" Q_DECL_EXPORT
+QItemSelectionModel *ritual_get_22QQuickTableViewPrivate14selectionModel(
+    QQuickTableViewPrivate *self) {
+  return (self->selectionModel).data();
+}
+
+//  writes the data member QPointer<QItemSelectionModel>
+//      QQuickTableViewPrivate::selectionModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate14selectionModel(
+    QQuickTableViewPrivate *self,
+    QItemSelectionModel *value) {
+  self->selectionModel = QPointer<QItemSelectionModel>(value);
+}
+
+#endif  // QT_CONFIG(quick_tableview)

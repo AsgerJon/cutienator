@@ -95,3 +95,38 @@ void ritual_drop_QQmlSA_PassManager__std_unordered_map_quint32_QQmlSA_Binding(
     std::unordered_map<quint32, QQmlSA::Binding> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void
+//      QQmlSA::PassManager::registerElementPass(std::unique_ptr<ElementPass>
+//      pass)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN6QQmlSA11PassManager19registerElementPassESt10unique_ptrINS_11ElementPassESt14default_deleteIS2_EE(
+    QQmlSA::PassManager *self,
+    QQmlSA::ElementPass *pass) {
+  self->registerElementPass(std::unique_ptr<QQmlSA::ElementPass>(pass));
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QQmlSA::PropertyPass *ritual_get_QQmlSA_PassManager__ssp_QQmlSA_PropertyPass(
+    std::shared_ptr<QQmlSA::PropertyPass> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QQmlSA::PropertyPass> *ritual_share_QQmlSA_PassManager__ssp_QQmlSA_PropertyPass(
+    QQmlSA::PropertyPass *self) {
+  return new std::shared_ptr<QQmlSA::PropertyPass>(self);
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlSA_PassManager__ssp_QQmlSA_PropertyPass(
+    std::shared_ptr<QQmlSA::PropertyPass> *self) {
+  delete self;
+}

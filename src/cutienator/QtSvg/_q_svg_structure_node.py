@@ -27,12 +27,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF
   from ..QtGui import QPainter
-  from . import QSvgExtraStates
+  from . import QSvgDocument, QSvgExtraStates
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPainter = WAIT['QPainter']
+  QSvgDocument = WAIT['QSvgDocument']
   QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,7 +53,7 @@ class QSvgStructureNode(QSvgNode):
   -----------
 
   Every function of Qt's QSvgStructureNode that has a ritual and that Python
-  can call so far, 4 names in all: 'internalBounds',
+  can call so far, 5 names in all: 'addChild', 'internalBounds',
   'decoratedInternalBounds', 'previousSiblingNode', 'releaseDescendants'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QSvgStructureNode that Python can read are attributes, 1 in all:
@@ -67,12 +68,6 @@ class QSvgStructureNode(QSvgNode):
     &QSvgStructureNode::renderers() const': gives
     'std::list<std::unique_ptr<QSvgNode>>', which has no cute class yet.
 
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
-
   What to expect
   --------------
 
@@ -85,8 +80,8 @@ class QSvgStructureNode(QSvgNode):
     is as in C++.
   - Python never removes the C++ QSvgStructureNode.
   - Each name of Qt's QSvgStructureNode that has no cute function yet,
-    'addChild', 'renderers', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'renderers', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,6 +327,45 @@ class QSvgStructureNode(QSvgNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSvgDocument, QSvgNode, str)
+  @overload(QSvgDocument, NoneType, str)
+  @overload(NoneType, QSvgNode, str)
+  @overload(NoneType, NoneType, str)
+  def addChild(
+      self,
+      doc: Optional[QSvgDocument],
+      child: Optional[QSvgNode],
+      id: str,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgStructureNode::addChild(QSvgDocument *doc,
+    std::unique_ptr<QSvgNode> child, const QString &id)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgstructurenode.html#addChild
+
+    Parameters
+    ----------
+
+    doc : Optional[QSvgDocument]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    child : Optional[QSvgNode]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QSvgNode> of C++; Python must have owned it alone. None
+      is passed on as no object.
+
+    id : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QSvgStructureNode::addChild(QSvgDocument *doc,
+    #      std::unique_ptr<QSvgNode> child, const QString &id)
+    self.uglySide.call(
+        'ritual_ZN17QSvgStructureNode8addChildEP12QSvgDocumentSt10unique_pt'
+        'rI8QSvgNodeSt14default_deleteIS3_EERK7QString',
+        self._addressOf(doc), self._addressOf(child), id,
+    )
+
   def releaseDescendants(self) -> None:
     """
     Calls Qt's 'void QSvgStructureNode::releaseDescendants()'.
@@ -341,21 +375,6 @@ class QSvgStructureNode(QSvgNode):
     """
     #  void QSvgStructureNode::releaseDescendants()
     self.uglySide.call('ritual_ZN17QSvgStructureNode18releaseDescendantsEv')
-
-  @staticmethod
-  def addChild(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgStructureNode::addChild(QSvgDocument *doc,
-    std::unique_ptr<QSvgNode> child, const QString &id)': the compiler
-    refuses its ritual as it would be written here: call to deleted
-    constructor of 'std::unique_ptr<QSvgNode>'.
-    """
-    raise NotImplementedError(
-        "'QSvgStructureNode.addChild' has no cute function yet. Qt's 'void "
-        "QSvgStructureNode::addChild(QSvgDocument *doc, "
-        "std::unique_ptr<QSvgNode> child, const QString &id)': the compiler "
-        "refuses its ritual as it would be written here: call to deleted "
-        "constructor of 'std::unique_ptr<QSvgNode>'.")
 
   @staticmethod
   def renderers(*__, **_) -> Never:

@@ -43,7 +43,8 @@ class QLogicAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   'onEngineAboutToShutdown', 'registerBackendTypes'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's Qt3DLogic::QLogicAspectPrivate that Python can
-  read are attributes, 1 in all: 'm_time'; see the section 'NAMESPACE'.
+  read are attributes, 2 in all: 'm_time', 'm_callbackJob'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,6 +52,9 @@ class QLogicAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   - Qt's 'const QLogicAspect *Qt3DLogic::QLogicAspectPrivate::q_func()
     const': takes in Python what 'QLogicAspect
     *Qt3DLogic::QLogicAspectPrivate::q_func()' takes.
+  - Qt's 'writes the data member QSharedPointer<Logic::CallbackJob>
+    Qt3DLogic::QLogicAspectPrivate::m_callbackJob': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,6 +100,7 @@ class QLogicAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_time = Field()
+  m_callbackJob = Field()
 
   #  Virtual Variables
 
@@ -112,6 +117,22 @@ class QLogicAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     return self.uglySide.call(
         'ritual_get_9Qt3DLogic19QLogicAspectPrivate6m_time',
     )
+
+  @m_callbackJob.GET
+  def _getM_callbackJob(self) -> Optional[Qt3DLogic.Logic.CallbackJob]:
+    """
+    Reads Qt's data member 'QSharedPointer<Qt3DLogic::Logic::CallbackJob>
+    Qt3DLogic::QLogicAspectPrivate::m_callbackJob'.
+    """
+    #  reads the data member QSharedPointer<Logic::CallbackJob>
+    #      Qt3DLogic::QLogicAspectPrivate::m_callbackJob
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DLogic19QLogicAspectPrivate13m_callbackJob',
+    )
+    return Qt3DLogic.Logic.CallbackJob._cuteShared(
+        address,
+        'Qt3DLogic',
+        'Qt3DLogic_QLogicAspectPrivate__qsp_Qt3DLogic_Logic_CallbackJob')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

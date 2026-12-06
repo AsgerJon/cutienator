@@ -375,3 +375,32 @@ void ritual_drop_QQnxNativeServer__QSharedPointer_QIOQnxSource(
 }
 
 #endif  // defined(Q_OS_QNX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_QNX)
+
+//  a QSharedPointer<QIOQnxSource> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QIOQnxSource *ritual_get_QQnxNativeServer__qsp_QIOQnxSource(
+    QSharedPointer<QIOQnxSource> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QIOQnxSource> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QIOQnxSource> *ritual_share_QQnxNativeServer__qsp_QIOQnxSource(
+    QIOQnxSource *self) {
+  return new QSharedPointer<QIOQnxSource>(self);
+}
+
+//  a QSharedPointer<QIOQnxSource> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQnxNativeServer__qsp_QIOQnxSource(
+    QSharedPointer<QIOQnxSource> *self) {
+  delete self;
+}
+
+#endif  // defined(Q_OS_QNX)

@@ -564,6 +564,9 @@ class CuteMixin(BaseObject):
   #  long as this object lives: Qt may keep their address, as a
   #  QLatin1String does. See 'Rituals.keepBytesIn'.
   __kept_bytes__: Optional[Tuple[Any, ...]] = None
+  #  The copies of smart pointers of C++ to the C++ object that Python
+  #  holds, by the tag of their rituals; see '_cuteShared'.
+  __smart_holds__: Optional[Dict[str, int]] = None
   #  For an object that lives inside another, as a data member of a
   #  struct read in place: the object it lives inside, held so that the
   #  C++ object holding the member lives as long as this one. See
@@ -1287,6 +1290,133 @@ class CuteMixin(BaseObject):
     cuteSide.__ugly_side__ = ugly
     cuteSide._notePartAddresses(ugly)
     return cuteSide
+
+  def _holdShared(self, partName: str, tag: str, held: int) -> int:
+    """
+    Keeps a copy of a shared pointer of C++ to the C++ object, so that
+    the object lives as long as this cute object, and gives the address
+    of the copy to pass on. One copy for each kind of pointer, by the
+    tag of its rituals, is enough: a second is removed at once, and the
+    one kept goes when this cute object goes, by 'ritual_drop_<tag>'.
+    """
+    holds = self.__smart_holds__
+    if holds is None:
+      holds = self.__smart_holds__ = dict()
+    dropRitual = 'ritual_drop_%s' % tag
+    if tag in holds:
+      Rituals.callFrom(partName, dropRitual, held)
+      return holds[tag]
+    holds[tag] = held
+    dropping = weakref.finalize(
+        self, Rituals.callFrom, partName, dropRitual, held)
+    dropping.atexit = False
+    return held
+
+  @staticmethod
+  def _sharedOf(
+      cuteSide: Optional[Any],
+      partName: str,
+      tag: str,
+  ) -> Optional[int]:
+    """
+    Gives what a ritual takes in the place of a cute object that Qt
+    takes as a shared pointer, as 'QSharedPointer<QFileDialogOptions>':
+    the address of the copy of such a pointer the object holds, or None
+    for None, a pointer to no object. See 'SmartPointerExpert'.
+
+    An object that holds none gets a first one, made by the ritual
+    'ritual_share_<tag>' of 'partName'; the tag names the class whose
+    ritual file has it and the pointer, as
+    'QPlatformFileDialogHelper__qsp_QFileDialogOptions'. The pointer
+    takes the C++ object over, and removes it when its last copy goes,
+    the one this object holds among them. So Python must own the object
+    alone until then: a value Python made, or a QObject with no parent.
+
+    Raises
+    ------
+
+    TypeError
+      The object is not Python's alone: Qt or another object holds it,
+      and a shared pointer would remove it a second time.
+    """
+    if cuteSide is None:
+      return None
+    holds = cuteSide.__smart_holds__ or dict()
+    if tag in holds:
+      return holds[tag]
+    ugly = cuteSide.uglySide
+    alone = ugly.isOwned() or (ugly.isWatched() and not ugly.hasParent())
+    if not alone:
+      infoSpec = """A shared pointer cannot be made to this %s: Python
+      does not own it alone, and the pointer would remove it a second
+      time. Pass one Qt gave as a shared pointer, or one Python made."""
+      info = infoSpec % type(cuteSide).__name__
+      raise TypeError(' '.join(info.split()))
+    address = ugly.getAddress()
+    ugly.disown()
+    held = Rituals.callFrom(partName, 'ritual_share_%s' % tag, address)
+    return cuteSide._holdShared(partName, tag, held)
+
+  @classmethod
+  def _cuteShared(
+      cls,
+      held: Optional[int],
+      partName: str,
+      tag: str,
+  ) -> Optional[Any]:
+    """
+    Gives the cute object standing for the C++ object a shared pointer
+    points at, of which a ritual just gave a copy made for Python, as a
+    cute function giving a 'QSharedPointer<QFileDialogOptions>' ends:
+
+      address = Rituals.callFrom('QtGui', 'ritual_...create...')
+      return QFileDialogOptions._cuteShared(
+          address, 'QtGui', 'QFileDialogOptions__qsp_QFileDialogOptions')
+
+    The object is read through the copy by 'ritual_get_<tag>', and holds
+    the copy, so the C++ object lives as long as the cute object; see
+    '_holdShared'. Python does not own the object
+    itself: the pointer removes it when its last copy goes.
+
+    Returns
+    -------
+
+    Optional[Any]
+      The cute object, or None where the pointer points at none.
+    """
+    if held is None:
+      return None
+    address = Rituals.callFrom(partName, 'ritual_get_%s' % tag, held)
+    if not address:
+      Rituals.callFrom(partName, 'ritual_drop_%s' % tag, held)
+      return None
+    cuteSide = cls._cuteAt(address)
+    cuteSide._holdShared(partName, tag, held)
+    return cuteSide
+
+  @classmethod
+  def _cuteTaken(cls, address: Optional[int]) -> Optional[Any]:
+    """
+    Gives the cute object standing for a C++ object that a ritual took
+    out of a 'std::unique_ptr' Qt gave back, which Python owns from here
+    on: a value is removed when the cute object goes, by the class's
+    '__delete_ritual__'; a QObject with no parent is removed by Qt's
+    'deleteLater' when the program lets go of it, as one Python made;
+    see 'Ugly.letGo'. A class naming no '__delete_ritual__' cannot be
+    removed, and its object stays. None for no object.
+    """
+    if address is None:
+      return None
+    if cls.__watched_by_qt__:
+      cuteSide = cls._cuteAt(address)
+      ugly = cuteSide.uglySide
+      if not ugly.hasParent():
+        letting = weakref.finalize(cuteSide, ugly.letGo)
+        letting.atexit = False
+      return cuteSide
+    if cls.__delete_ritual__ is None:
+      return cls._cuteAt(address)
+    return cls._cuteOwning(address)
 
   @classmethod
   def _cuteInside(cls, address: int, holder: Any) -> Any:

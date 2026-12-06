@@ -61,9 +61,9 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
   ritual and that Python can call so far, 4 names in all: 'q_func',
   '_q_handleCallback', '_q_authenticate', 'createPKCEChallenge'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QOAuth2AuthorizationCodeFlowPrivate that Python can read are attributes, 3
-  in all: 'pkceMethod', 'pkceVerifierLength', 'pkceCodeVerifier'; see the
-  section 'NAMESPACE'.
+  QOAuth2AuthorizationCodeFlowPrivate that Python can read are attributes, 4
+  in all: 'pkceMethod', 'pkceVerifierLength', 'pkceCodeVerifier',
+  'currentReply'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +72,9 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
     *QOAuth2AuthorizationCodeFlowPrivate::q_func() const': takes in Python
     what 'QOAuth2AuthorizationCodeFlow
     *QOAuth2AuthorizationCodeFlowPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QNetworkReply>
+    QOAuth2AuthorizationCodeFlowPrivate::currentReply': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -116,6 +119,7 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
   pkceMethod = Field()
   pkceVerifierLength = Field()
   pkceCodeVerifier = Field()
+  currentReply = Field()
 
   #  Virtual Variables
 
@@ -164,6 +168,20 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @currentReply.GET
+  def _getCurrentReply(self) -> Optional[QNetworkReply]:
+    """
+    Reads Qt's data member 'QPointer<QNetworkReply>
+    QOAuth2AuthorizationCodeFlowPrivate::currentReply'.
+    """
+    #  reads the data member QPointer<QNetworkReply>
+    #      QOAuth2AuthorizationCodeFlowPrivate::currentReply
+    address = self.uglySide.call(
+        'ritual_get_35QOAuth2AuthorizationCodeFlowPrivate12currentReply',
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

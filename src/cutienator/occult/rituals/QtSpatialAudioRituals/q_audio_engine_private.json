@@ -87,6 +87,15 @@
     "ritual_get_19QAudioEnginePrivate10m_position": ["address", "address"],
     "ritual_set_19QAudioEnginePrivate10m_position": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "address", "address"
+    ],
+    "ritual_share_QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "address", "address"
+    ],
+    "ritual_drop_QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "nothing", "address"
     ]
   }
 }

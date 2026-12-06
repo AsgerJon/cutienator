@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
@@ -34,21 +35,17 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QAspectJob that has a ritual and that
-  Python can call so far, 4 names in all: 'run', 'postFrame', 'isRequired',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's Qt3DCore::QAspectJob that Python can read are attributes, 1
-  in all: 'd_ptr'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'addDependency',
+  'removeDependency', 'run', 'postFrame', 'isRequired', 'd_func'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QAspectJob that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QAspectJob::~QAspectJob()': the destructor: Python never
     removes a C++ Qt3DCore::QAspectJob.
-  - Qt's 'void Qt3DCore::QAspectJob::addDependency(QWeakPointer<QAspectJob>
-    dependency)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob>
-    dependency)': takes a type Python has no way to hand over yet.
   - Qt's 'const std::vector<QWeakPointer<QAspectJob>>
     &Qt3DCore::QAspectJob::dependencies() const': gives
     'std::vector<QWeakPointer<Qt3DCore::QAspectJob>>', which has no cute
@@ -74,8 +71,8 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAspectJob.
   - Each name of Qt's Qt3DCore::QAspectJob that has no cute function yet,
-    'addDependency', 'dependencies', 'removeDependency', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'dependencies', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,6 +233,63 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  @overload(NoneType)
+  def addDependency(self, dependency: Optional[QAspectJob]) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::QAspectJob::addDependency(QWeakPointer<QAspectJob>
+    dependency)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectjob.html#addDependency
+
+    Parameters
+    ----------
+
+    dependency : Optional[QAspectJob]
+      Passed on as a QSharedPointer<Qt3DCore::QAspectJob> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void Qt3DCore::QAspectJob::addDependency(QWeakPointer<QAspectJob>
+    #      dependency)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore10QAspectJob13addDependencyE12QWeakPointerIS0_E',
+        self._sharedOf(dependency, 'Qt3DCore',
+        'Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob'),
+    )
+
+  @overload(THIS)
+  @overload(NoneType)
+  def removeDependency(self, dependency: Optional[QAspectJob]) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob>
+    dependency)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectjob.html#removeDependency
+
+    Parameters
+    ----------
+
+    dependency : Optional[QAspectJob]
+      Passed on as a QSharedPointer<Qt3DCore::QAspectJob> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob>
+    #      dependency)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore10QAspectJob16removeDependencyE12QWeakPointerIS0'
+        '_E',
+        self._sharedOf(dependency, 'Qt3DCore',
+        'Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob'),
+    )
+
   @abstract
   def run(self) -> None:
     """
@@ -304,17 +358,6 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     return Qt3DCore.QAspectJobPrivate._cuteAt(address)
 
   @staticmethod
-  def addDependency(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DCore::QAspectJob::addDependency(QWeakPointer<QAspectJob>
-    dependency)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAspectJob.addDependency' has no cute function yet. Qt's "
-        "'void Qt3DCore::QAspectJob::addDependency(QWeakPointer<QAspectJob> "
-        "dependency)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def dependencies(*__, **_) -> Never:
     """
     Qt's 'const std::vector<QWeakPointer<QAspectJob>>
@@ -328,16 +371,3 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
         "&Qt3DCore::QAspectJob::dependencies() const': gives "
         "'std::vector<QWeakPointer<Qt3DCore::QAspectJob>>', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def removeDependency(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob>
-    dependency)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAspectJob.removeDependency' has no cute function yet. "
-        "Qt's 'void "
-        "Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob> "
-        "dependency)': takes a type Python has no way to hand over yet.")

@@ -226,3 +226,60 @@ void ritual_set_18qdesigner_internal13LayoutCommand7m_setup(
     bool value) {
   self->m_setup = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtDesigner/6.12.0/QtDesigner/private/layout_p.h>
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::LayoutCommand::m_parentWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal13LayoutCommand14m_parentWidget(
+    qdesigner_internal::LayoutCommand *self) {
+  return (self->m_parentWidget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::LayoutCommand::m_parentWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13LayoutCommand14m_parentWidget(
+    qdesigner_internal::LayoutCommand *self,
+    QWidget *value) {
+  self->m_parentWidget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::LayoutCommand::m_layoutBase
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal13LayoutCommand12m_layoutBase(
+    qdesigner_internal::LayoutCommand *self) {
+  return (self->m_layoutBase).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::LayoutCommand::m_layoutBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13LayoutCommand12m_layoutBase(
+    qdesigner_internal::LayoutCommand *self,
+    QWidget *value) {
+  self->m_layoutBase = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<Layout>
+//      qdesigner_internal::LayoutCommand::m_layout
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::Layout *ritual_get_18qdesigner_internal13LayoutCommand8m_layout(
+    qdesigner_internal::LayoutCommand *self) {
+  return (self->m_layout).data();
+}
+
+//  writes the data member QPointer<Layout>
+//      qdesigner_internal::LayoutCommand::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13LayoutCommand8m_layout(
+    qdesigner_internal::LayoutCommand *self,
+    qdesigner_internal::Layout *value) {
+  self->m_layout = QPointer<qdesigner_internal::Layout>(value);
+}

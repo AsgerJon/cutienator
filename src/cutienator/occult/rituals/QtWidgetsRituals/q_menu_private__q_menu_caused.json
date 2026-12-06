@@ -7,6 +7,14 @@
   "sigils": {
     "ritual_ZN12QMenuPrivate11QMenuCausedD1Ev": ["nothing", "address"],
     "ritual_ZN12QMenuPrivate11QMenuCausedC1Ev": ["address"],
-    "ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_": ["address", "address"]
+    "ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_": ["address", "address"],
+    "ritual_get_12QMenuPrivate11QMenuCaused6widget": ["address", "address"],
+    "ritual_set_12QMenuPrivate11QMenuCaused6widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate11QMenuCaused6action": ["address", "address"],
+    "ritual_set_12QMenuPrivate11QMenuCaused6action": [
+      "nothing", "address", "address"
+    ]
   }
 }

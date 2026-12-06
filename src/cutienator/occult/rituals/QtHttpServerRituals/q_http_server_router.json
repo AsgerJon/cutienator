@@ -23,6 +23,9 @@
     "ritual_ZNKR17QHttpServerRouter10convertersEv": ["address", "address"],
     "ritual_ZNK17QHttpServerRouter13handleRequestERK18QHttpServerRequestR20QHttpServerResponder": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_ZN17QHttpServerRouter11addRuleImplESt10unique_ptrI21QHttpServerRouterRuleSt14default_deleteIS1_EESt16initializer_listI9QMetaTypeE": [
+      "address", "address", "address", "address"
     ]
   }
 }

@@ -47,8 +47,8 @@ class QNetworkReplyFileImplPrivate(QNetworkReplyPrivate):
   Every function of Qt's QNetworkReplyFileImplPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QNetworkReplyFileImplPrivate that Python can read are attributes, 1 in all:
-  'managerPrivate'; see the section 'NAMESPACE'.
+  QNetworkReplyFileImplPrivate that Python can read are attributes, 2 in all:
+  'managerPrivate', 'realFile'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,6 +56,9 @@ class QNetworkReplyFileImplPrivate(QNetworkReplyPrivate):
   - Qt's 'const QNetworkReplyFileImpl *QNetworkReplyFileImplPrivate::q_func()
     const': takes in Python what 'QNetworkReplyFileImpl
     *QNetworkReplyFileImplPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QFile>
+    QNetworkReplyFileImplPrivate::realFile': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -98,6 +101,7 @@ class QNetworkReplyFileImplPrivate(QNetworkReplyPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   managerPrivate = Field()
+  realFile = Field()
 
   #  Virtual Variables
 
@@ -118,6 +122,20 @@ class QNetworkReplyFileImplPrivate(QNetworkReplyPrivate):
     )
     from . import QNetworkAccessManagerPrivate
     return QNetworkAccessManagerPrivate._cuteAt(address)
+
+  @realFile.GET
+  def _getRealFile(self) -> Optional[QFile]:
+    """
+    Reads Qt's data member 'QPointer<QFile>
+    QNetworkReplyFileImplPrivate::realFile'.
+    """
+    #  reads the data member QPointer<QFile>
+    #      QNetworkReplyFileImplPrivate::realFile
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyFileImplPrivate8realFile',
+    )
+    from ..QtCore import QFile
+    return QFile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

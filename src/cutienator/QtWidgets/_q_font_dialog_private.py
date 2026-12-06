@@ -61,14 +61,14 @@ class QFontDialogPrivate(QDialogPrivate):
   'retranslateStrings', 'canBeNativeDialog', 'setVisible', 'initHelper',
   'helperPrepareShow'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QFontDialogPrivate that Python can read are
-  attributes, 30 in all: 'familyAccel', 'familyEdit', 'familyList',
+  attributes, 32 in all: 'familyAccel', 'familyEdit', 'familyList',
   'styleAccel', 'styleEdit', 'styleList', 'sizeAccel', 'sizeEdit',
   'sizeList', 'effects', 'strikeout', 'underline', 'color', 'sample',
   'sampleEdit', 'writingSystemAccel', 'writingSystemCombo', 'buttonLayout',
   'effectsLayout', 'sampleLayout', 'sampleEditLayout', 'buttonBox', 'family',
   'writingSystem', 'style', 'size', 'smoothScalable', 'selectedFont',
-  'memberToDisconnectOnClose', 'optionsExplicitlySet'; see the section
-  'NAMESPACE'.
+  'options', 'receiverToDisconnectOnClose', 'memberToDisconnectOnClose',
+  'optionsExplicitlySet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +86,12 @@ class QFontDialogPrivate(QDialogPrivate):
   - Qt's 'writes the data member QFontListView *
     QFontDialogPrivate::sizeList': a data member of a type Python has no way
     to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<QFontDialogOptions>
+    QFontDialogPrivate::options': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QFontDialogPrivate::receiverToDisconnectOnClose': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -218,6 +224,8 @@ class QFontDialogPrivate(QDialogPrivate):
   size = Field()
   smoothScalable = Field()
   selectedFont = Field()
+  options = Field()
+  receiverToDisconnectOnClose = Field()
   memberToDisconnectOnClose = Field()
   optionsExplicitlySet = Field()
 
@@ -526,6 +534,35 @@ class QFontDialogPrivate(QDialogPrivate):
     )
     from ..QtGui import QFont
     return QFont._cuteInside(address, self)
+
+  @options.GET
+  def _getOptions(self) -> Optional[QFontDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFontDialogOptions>
+    QFontDialogPrivate::options'.
+    """
+    #  reads the data member QSharedPointer<QFontDialogOptions>
+    #      QFontDialogPrivate::options
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate7options')
+    from ..QtGui import QFontDialogOptions
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtWidgets',
+        'QFontDialogPrivate__qsp_QFontDialogOptions')
+
+  @receiverToDisconnectOnClose.GET
+  def _getReceiverToDisconnectOnClose(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QFontDialogPrivate::receiverToDisconnectOnClose'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QFontDialogPrivate::receiverToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate27receiverToDisconnectOnClose',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @memberToDisconnectOnClose.GET
   def _getMemberToDisconnectOnClose(self) -> QByteArray:

@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QV4
 
 
@@ -31,13 +34,8 @@ class TypedArrayCtor(QV4.Heap.FunctionObject):
 
   No function of Qt's QV4::Heap::TypedArrayCtor yet. None can be made from
   Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'reads the data member TypedArray::Type
-    QV4::Heap::TypedArrayCtor::type': gives the enum
-    'QV4::Heap::TypedArray::Type', whose class cannot be named here.
+  The data members of Qt's QV4::Heap::TypedArrayCtor that Python can read are
+  attributes, 1 in all: 'type'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -75,6 +73,12 @@ class TypedArrayCtor(QV4.Heap.FunctionObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::TypedArrayCtor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
 
   #  Virtual Variables
 
@@ -82,9 +86,35 @@ class TypedArrayCtor(QV4.Heap.FunctionObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> QV4.TypedArrayType:
+    """
+    Reads Qt's data member 'QV4::Heap::TypedArray::Type
+    QV4::Heap::TypedArrayCtor::type'.
+    """
+    #  reads the data member TypedArray::Type QV4::Heap::TypedArrayCtor::type
+    return QV4.TypedArrayType(self.uglySide.call(
+        'ritual_get_3QV44Heap14TypedArrayCtor4type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QV4.TypedArrayType) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::TypedArray::Type
+    QV4::Heap::TypedArrayCtor::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.TypedArrayType):
+      raise TypeException('type', value, QV4.TypedArrayType)
+    #  writes the data member TypedArray::Type
+    #      QV4::Heap::TypedArrayCtor::type
+    self.uglySide.call(
+        'ritual_set_3QV44Heap14TypedArrayCtor4type', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

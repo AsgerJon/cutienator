@@ -1053,3 +1053,130 @@ void ritual_set_27QQStyleKitDelegateContainer18m_inGeometryChange(
     bool value) {
   self->m_inGeometryChange = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLabsStyleKit/QtLabsStyleKit>
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrolproperties_p.h>
+#include <QtCore/qobject.h>
+#include <QtQml/QtQml>
+#include <QtQml/qqmlcomponent.h>
+
+//  QQStyleKitDelegateProperties
+//      *QQStyleKitDelegateContainer::delegateStyle() const
+extern "C" Q_DECL_EXPORT
+QQStyleKitDelegateProperties *ritual_ZNK27QQStyleKitDelegateContainer13delegateStyleEv(
+    const QQStyleKitDelegateContainer *self) {
+  return self->delegateStyle();
+}
+
+//  void QQStyleKitDelegateContainer::updateImplicitSize()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QQStyleKitDelegateContainer18updateImplicitSizeEv(
+    QQStyleKitDelegateContainer *self) {
+  self->updateImplicitSize();
+}
+
+//  reads the data member QPointer<QQStyleKitDelegateProperties>
+//      QQStyleKitDelegateContainer::m_delegateProperties
+extern "C" Q_DECL_EXPORT
+QQStyleKitDelegateProperties *ritual_get_27QQStyleKitDelegateContainer20m_delegateProperties(
+    QQStyleKitDelegateContainer *self) {
+  return (self->m_delegateProperties).data();
+}
+
+//  writes the data member QPointer<QQStyleKitDelegateProperties>
+//      QQStyleKitDelegateContainer::m_delegateProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitDelegateContainer20m_delegateProperties(
+    QQStyleKitDelegateContainer *self,
+    QQStyleKitDelegateProperties *value) {
+  self->m_delegateProperties = QPointer<QQStyleKitDelegateProperties>(value);
+}
+
+//  reads the data member QPointer<QObject>
+//      QQStyleKitDelegateContainer::m_control
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_27QQStyleKitDelegateContainer9m_control(
+    QQStyleKitDelegateContainer *self) {
+  return (self->m_control).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QQStyleKitDelegateContainer::m_control
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitDelegateContainer9m_control(
+    QQStyleKitDelegateContainer *self,
+    QObject *value) {
+  self->m_control = QPointer<QObject>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQStyleKitDelegateContainer::m_delegateInstance
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_27QQStyleKitDelegateContainer18m_delegateInstance(
+    QQStyleKitDelegateContainer *self) {
+  return (self->m_delegateInstance).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQStyleKitDelegateContainer::m_delegateInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitDelegateContainer18m_delegateInstance(
+    QQStyleKitDelegateContainer *self,
+    QQuickItem *value) {
+  self->m_delegateInstance = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQStyleKitDelegateContainer::m_shadowInstance
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_27QQStyleKitDelegateContainer16m_shadowInstance(
+    QQStyleKitDelegateContainer *self) {
+  return (self->m_shadowInstance).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQStyleKitDelegateContainer::m_shadowInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitDelegateContainer16m_shadowInstance(
+    QQStyleKitDelegateContainer *self,
+    QQuickItem *value) {
+  self->m_shadowInstance = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQmlComponent>
+//      QQStyleKitDelegateContainer::m_delegateComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_27QQStyleKitDelegateContainer19m_delegateComponent(
+    QQStyleKitDelegateContainer *self) {
+  return (self->m_delegateComponent).data();
+}
+
+//  writes the data member QPointer<QQmlComponent>
+//      QQStyleKitDelegateContainer::m_delegateComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitDelegateContainer19m_delegateComponent(
+    QQStyleKitDelegateContainer *self,
+    QQmlComponent *value) {
+  self->m_delegateComponent = QPointer<QQmlComponent>(value);
+}
+
+//  reads the data member QPointer<QQmlComponent>
+//      QQStyleKitDelegateContainer::m_shadowComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_27QQStyleKitDelegateContainer17m_shadowComponent(
+    QQStyleKitDelegateContainer *self) {
+  return (self->m_shadowComponent).data();
+}
+
+//  writes the data member QPointer<QQmlComponent>
+//      QQStyleKitDelegateContainer::m_shadowComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitDelegateContainer17m_shadowComponent(
+    QQStyleKitDelegateContainer *self,
+    QQmlComponent *value) {
+  self->m_shadowComponent = QPointer<QQmlComponent>(value);
+}

@@ -17,8 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QAudio, QtMultimediaPrivate
@@ -47,9 +48,9 @@ class QRtAudioEngine(QObject):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::QRtAudioEngine that has a
-  ritual and that Python can call so far, 9 names in all: 'metaObject', 'tr',
-  'audioSink', 'audioState', 'stateChanged', 'runNonRtNotifications',
-  'runNonRtNotification', 'sendPendingRtCommands',
+  ritual and that Python can call so far, 10 names in all: 'metaObject',
+  'tr', 'play', 'audioSink', 'audioState', 'stateChanged',
+  'runNonRtNotifications', 'runNonRtNotification', 'sendPendingRtCommands',
   'sendPendingAppNotifications'. None can be made from Python: one comes out
   of a function of another class that gives one back.
 
@@ -70,8 +71,6 @@ class QRtAudioEngine(QObject):
   - Qt's 'QtMultimediaPrivate::QRtAudioEngine::~QRtAudioEngine()': the
     destructor: Python never removes a C++
     QtMultimediaPrivate::QRtAudioEngine.
-  - Qt's 'void QtMultimediaPrivate::QRtAudioEngine::play(SharedVoice a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QtMultimediaPrivate::QRtAudioEngine::stop(const SharedVoice
     &a0)': names 'QtMultimediaPrivate::QRtAudioEngine::SharedVoice', which
     has no cute class yet.
@@ -114,7 +113,7 @@ class QRtAudioEngine(QObject):
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QtMultimediaPrivate::QRtAudioEngine that has no cute
     function yet, '__init__', 'allocateVoiceId', 'audioCallback',
-    'cleanupRetiredVoices', 'play', 'rtMemoryResource', 'runRtCommand',
+    'cleanupRetiredVoices', 'rtMemoryResource', 'runRtCommand',
     'runRtCommands', 'sendAppToRtCommand', 'sendRtToAppNotification', 'stop',
     'visitVoiceRt', 'voiceFinished', 'voices', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -138,7 +137,9 @@ class QRtAudioEngine(QObject):
     -----------
 
     No function of Qt's QtMultimediaPrivate::QRtAudioEngine::PlayCommand yet.
-    It can be made from Python, in 2 ways; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QtMultimediaPrivate::QRtAudioEngine::PlayCommand that Python can
+    read are attributes, 1 in all: 'voice'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -148,6 +149,9 @@ class QRtAudioEngine(QObject):
       destructor: Python removes its C++
       QtMultimediaPrivate::QRtAudioEngine::PlayCommand by it, and has no
       other use for it.
+    - Qt's 'writes the data member SharedVoice
+      QtMultimediaPrivate::QRtAudioEngine::PlayCommand::voice': a data member
+      of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -189,12 +193,40 @@ class QRtAudioEngine(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QtMultimediaPrivate::QRtAudioEngine::PlayCommand, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    voice = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @voice.GET
+    def _getVoice(self) -> Optional[QtMultimediaPrivate.QRtAudioEngineVoice]:
+      """
+      Reads Qt's data member
+      'QtMultimediaPrivate::QRtAudioEngine::SharedVoice
+      QtMultimediaPrivate::QRtAudioEngine::PlayCommand::voice'.
+      """
+      #  reads the data member SharedVoice
+      #      QtMultimediaPrivate::QRtAudioEngine::PlayCommand::voice
+      address = self.uglySide.call(
+          'ritual_get_19QtMultimediaPrivate14QRtAudioEngine11PlayCommand5vo'
+          'ice',
+      )
+      return QtMultimediaPrivate.QRtAudioEngineVoice._cuteShared(
+          address,
+          'QtMultimedia',
+          (
+              'QtMultimediaPrivate_QRtAudioEngine_PlayCommand__ssp_QtMulti'
+              'mediaPrivate_QRtAudioEngineVoice'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,7 +497,10 @@ class QRtAudioEngine(QObject):
     -----------
 
     No function of Qt's QtMultimediaPrivate::QRtAudioEngine::StopNotification
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QtMultimediaPrivate::QRtAudioEngine::StopNotification
+    that Python can read are attributes, 1 in all: 'voice'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -474,6 +509,9 @@ class QRtAudioEngine(QObject):
       ~StopNotification()': the destructor: Python removes its C++
       QtMultimediaPrivate::QRtAudioEngine::StopNotification by it, and has no
       other use for it.
+    - Qt's 'writes the data member SharedVoice
+      QtMultimediaPrivate::QRtAudioEngine::StopNotification::voice': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -516,12 +554,40 @@ class QRtAudioEngine(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QtMultimediaPrivate::QRtAudioEngine::StopNotification, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    voice = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @voice.GET
+    def _getVoice(self) -> Optional[QtMultimediaPrivate.QRtAudioEngineVoice]:
+      """
+      Reads Qt's data member
+      'QtMultimediaPrivate::QRtAudioEngine::SharedVoice
+      QtMultimediaPrivate::QRtAudioEngine::StopNotification::voice'.
+      """
+      #  reads the data member SharedVoice
+      #      QtMultimediaPrivate::QRtAudioEngine::StopNotification::voice
+      address = self.uglySide.call(
+          'ritual_get_19QtMultimediaPrivate14QRtAudioEngine16StopNotificati'
+          'on5voice',
+      )
+      return QtMultimediaPrivate.QRtAudioEngineVoice._cuteShared(
+          address,
+          'QtMultimedia',
+          (
+              'QtMultimediaPrivate_QRtAudioEngine_StopNotification__ssp_Qt'
+              'MultimediaPrivate_QRtAudioEngineVoice'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1277,6 +1343,37 @@ class QRtAudioEngine(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['QtMultimediaPrivate.QRtAudioEngineVoice'])
+  @overload(NoneType)
+  def play(
+      self,
+      voice: Optional[QtMultimediaPrivate.QRtAudioEngineVoice],
+  ) -> None:
+    """
+    Calls Qt's 'void QtMultimediaPrivate::QRtAudioEngine::play(SharedVoice
+    a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qrtaudioengine.html#play
+
+    Parameters
+    ----------
+
+    voice : Optional[QtMultimediaPrivate.QRtAudioEngineVoice]
+      Passed on as a
+      std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QtMultimediaPrivate::QRtAudioEngine::play(SharedVoice a0)
+    self.uglySide.call(
+        'ritual_ZN19QtMultimediaPrivate14QRtAudioEngine4playESt10shared_ptr'
+        'INS_19QRtAudioEngineVoiceEE',
+        self._sharedOf(voice, 'QtMultimedia',
+        'QtMultimediaPrivate_QRtAudioEngine__ssp_QtMultimediaPrivate_QRtAudioEngineVoice'),
+    )
+
   def audioSink(self) -> Optional[QAudioSink]:
     """
     Calls Qt's 'QAudioSink
@@ -1460,18 +1557,6 @@ class QRtAudioEngine(QObject):
         "QtMultimediaPrivate::QRtAudioEngine::cleanupRetiredVoices()': the "
         "compiler refuses its ritual as it would be written here: expected "
         "unqualified-id.")
-
-  @staticmethod
-  def play(*__, **_) -> Never:
-    """
-    Qt's 'void QtMultimediaPrivate::QRtAudioEngine::play(SharedVoice a0)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.QRtAudioEngine.play' has no cute function "
-        "yet. Qt's 'void "
-        "QtMultimediaPrivate::QRtAudioEngine::play(SharedVoice a0)': takes "
-        "a type Python has no way to hand over yet.")
 
   @staticmethod
   def rtMemoryResource(*__, **_) -> Never:

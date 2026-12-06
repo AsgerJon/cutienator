@@ -82,6 +82,10 @@
     ],
     "ritual_set_26QAccessibleTableHeaderCell11orientation": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_26QAccessibleTableHeaderCell4view": ["address", "address"],
+    "ritual_set_26QAccessibleTableHeaderCell4view": [
+      "nothing", "address", "address"
     ]
   }
 }

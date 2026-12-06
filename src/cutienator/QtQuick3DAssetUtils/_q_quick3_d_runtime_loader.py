@@ -60,10 +60,10 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
   'errorStringChanged', 'boundsChanged', 'instancingChanged',
   'updateSpatialNode', 'calculateBounds', 'loadSource', 'updateModels'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DRuntimeLoader that Python can read are attributes, 8 in all:
-  'm_assetId', 'm_source', 'm_status', 'm_errorString', 'm_boundsDirty',
-  'm_bounds', 'm_instancing', 'm_instancingChanged'; see the section
-  'NAMESPACE'.
+  QQuick3DRuntimeLoader that Python can read are attributes, 10 in all:
+  'm_root', 'm_imported', 'm_assetId', 'm_source', 'm_status',
+  'm_errorString', 'm_boundsDirty', 'm_bounds', 'm_instancing',
+  'm_instancingChanged'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +72,12 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'int QQuick3DRuntimeLoader::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuick3DNode>
+    QQuick3DRuntimeLoader::m_root': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuick3DNode>
+    QQuick3DRuntimeLoader::m_imported': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -237,6 +243,8 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_root = Field()
+  m_imported = Field()
   m_assetId = Field()
   m_source = Field()
   m_status = Field()
@@ -251,6 +259,32 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DNode>
+    QQuick3DRuntimeLoader::m_root'.
+    """
+    #  reads the data member QPointer<QQuick3DNode>
+    #      QQuick3DRuntimeLoader::m_root
+    address = self.uglySide.call('ritual_get_21QQuick3DRuntimeLoader6m_root')
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_imported.GET
+  def _getM_imported(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DNode>
+    QQuick3DRuntimeLoader::m_imported'.
+    """
+    #  reads the data member QPointer<QQuick3DNode>
+    #      QQuick3DRuntimeLoader::m_imported
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DRuntimeLoader10m_imported',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
 
   @m_assetId.GET
   def _getM_assetId(self) -> str:

@@ -450,3 +450,47 @@ void ritual_set_19MotionVectorMapPass7enabled(
     bool value) {
   self->enabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermotionvectormap_p.h>
+
+//  reads the data member QSSGRenderMotionVectorMapPtr
+//      MotionVectorMapPass::motionVectorMapManager
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderMotionVectorMap> *ritual_get_19MotionVectorMapPass22motionVectorMapManager(
+    MotionVectorMapPass *self) {
+  return new std::shared_ptr<QSSGRenderMotionVectorMap>(self->motionVectorMapManager);
+}
+
+//  writes the data member QSSGRenderMotionVectorMapPtr
+//      MotionVectorMapPass::motionVectorMapManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_19MotionVectorMapPass22motionVectorMapManager(
+    MotionVectorMapPass *self,
+    const std::shared_ptr<QSSGRenderMotionVectorMap> *value) {
+  self->motionVectorMapManager = value ? *value : std::shared_ptr<QSSGRenderMotionVectorMap>();
+}
+
+//  a std::shared_ptr<QSSGRenderMotionVectorMap> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderMotionVectorMap *ritual_get_MotionVectorMapPass__ssp_QSSGRenderMotionVectorMap(
+    std::shared_ptr<QSSGRenderMotionVectorMap> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderMotionVectorMap> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderMotionVectorMap> *ritual_share_MotionVectorMapPass__ssp_QSSGRenderMotionVectorMap(
+    QSSGRenderMotionVectorMap *self) {
+  return new std::shared_ptr<QSSGRenderMotionVectorMap>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderMotionVectorMap> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_MotionVectorMapPass__ssp_QSSGRenderMotionVectorMap(
+    std::shared_ptr<QSSGRenderMotionVectorMap> *self) {
+  delete self;
+}

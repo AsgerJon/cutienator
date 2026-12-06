@@ -67,11 +67,12 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
   'updateProxyGeometryFromWidget',
   'updateProxyInputMethodAcceptanceFromWidget', 'mapToReceiver'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGraphicsProxyWidgetPrivate that Python can read are attributes, 11 in all:
-  'dragDropWidget', 'lastDropAction', 'posChangeMode', 'sizeChangeMode',
-  'visibleChangeMode', 'enabledChangeMode', 'styleChangeMode',
-  'paletteChangeMode', 'tooltipChangeMode', 'focusFromWidgetToProxy',
-  'proxyIsGivingFocus'; see the section 'NAMESPACE'.
+  QGraphicsProxyWidgetPrivate that Python can read are attributes, 14 in all:
+  'widget', 'lastWidgetUnderMouse', 'embeddedMouseGrabber', 'dragDropWidget',
+  'lastDropAction', 'posChangeMode', 'sizeChangeMode', 'visibleChangeMode',
+  'enabledChangeMode', 'styleChangeMode', 'paletteChangeMode',
+  'tooltipChangeMode', 'focusFromWidgetToProxy', 'proxyIsGivingFocus'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +82,15 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
     *QGraphicsProxyWidgetPrivate::q_func()' takes.
   - Qt's 'QGraphicsProxyWidgetPrivate::~QGraphicsProxyWidgetPrivate()': the
     destructor: Python never removes a C++ QGraphicsProxyWidgetPrivate.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QGraphicsProxyWidgetPrivate::widget': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QGraphicsProxyWidgetPrivate::lastWidgetUnderMouse': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QGraphicsProxyWidgetPrivate::embeddedMouseGrabber': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -145,6 +155,9 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  widget = Field()
+  lastWidgetUnderMouse = Field()
+  embeddedMouseGrabber = Field()
   dragDropWidget = Field()
   lastDropAction = Field()
   posChangeMode = Field()
@@ -162,6 +175,48 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QGraphicsProxyWidgetPrivate::widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QGraphicsProxyWidgetPrivate::widget
+    address = self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate6widget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @lastWidgetUnderMouse.GET
+  def _getLastWidgetUnderMouse(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QGraphicsProxyWidgetPrivate::lastWidgetUnderMouse'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QGraphicsProxyWidgetPrivate::lastWidgetUnderMouse
+    address = self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate20lastWidgetUnderMouse',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @embeddedMouseGrabber.GET
+  def _getEmbeddedMouseGrabber(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QGraphicsProxyWidgetPrivate::embeddedMouseGrabber'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QGraphicsProxyWidgetPrivate::embeddedMouseGrabber
+    address = self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate20embeddedMouseGrabber',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @dragDropWidget.GET
   def _getDragDropWidget(self) -> Optional[QWidget]:

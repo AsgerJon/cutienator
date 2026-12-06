@@ -33,33 +33,33 @@ first, then, for a reason that only names a type, by the kind of that
 type. The detail of
 every stub (which class, which function, its reason) is in the `.tsv`.
 
-## The ledger (2026-12-05, stubs_detail_20261205.tsv; baseline 2026-12-02)
+## The ledger (2026-12-06, stubs_detail_20261206.tsv; baseline 2026-12-02)
 
 | #  | Missing                                            | Public | Private | Total | Public 12-02 | Total 12-02 | State |
 |----|----------------------------------------------------|-------:|--------:|------:|-------------:|------------:|-------|
-| 1  | Leans on something Qt's library does not export    |     19 |   2,798 | 2,817 |           19 |       2,818 | open  |
+| 1  | Leans on something Qt's library does not export    |     19 |   2,801 | 2,820 |           19 |       2,818 | open  |
 |    | and that has no code to copy                       |        |         |       |              |             |       |
-| 2  | Qt's code does not compile copied out of its .cpp  |     80 |   1,141 | 1,221 |           80 |       1,215 | open  |
+| 2  | Qt's code does not compile copied out of its .cpp  |     80 |   1,134 | 1,214 |           80 |       1,215 | open  |
 |    | file                                               |        |         |       |              |             |       |
 | 3  | Lists, maps, sets of types not made yet            |     92 |     284 |   376 |          319 |         941 | part  |
-| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     83 |     529 |   612 |           84 |         615 | open  |
+| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     36 |     359 |   395 |           84 |         615 | part  |
 |    | ...Ptr)                                            |        |         |       |              |             |       |
 | 5  | Not exported by Qt's library, and no code of it    |     66 |     524 |   590 |           66 |         593 | open  |
 |    | can be copied                                      |        |         |       |              |             |       |
 | 6  | Function Templates: a pattern, no single function  |    218 |     294 |   512 |          221 |         516 | open  |
-| 7  | Other classes with no cute class yet               |     72 |     243 |   315 |           70 |         333 | open  |
+| 7  | Other classes with no cute class yet               |     70 |     238 |   308 |           70 |         333 | open  |
 | 8  | Other templates with no cute class (QMatrix3x3,    |     11 |     248 |   259 |           13 |         261 | open  |
 |    | ...)                                               |        |         |       |              |             |       |
 | 9  | Abstract classes whose abstract methods cannot all |     67 |      78 |   145 |          100 |         223 | open  |
 |    | be handed over: no constructor                     |        |         |       |              |             |       |
-| 10 | The compiler refuses the ritual as written         |     36 |     177 |   213 |           36 |         213 | open  |
-| 11 | Enums with no class to name them, or of a class    |     25 |      42 |    67 |           61 |         206 | part  |
+| 10 | The compiler refuses the ritual as written         |     34 |     162 |   196 |           36 |         213 | open  |
+| 11 | Enums with no class to name them, or of a class    |     24 |      44 |    68 |           61 |         206 | part  |
 |    | the generator fails to name                        |        |         |       |              |             |       |
-| 12 | C++ iterators (stubs that stay say Python's way;   |     74 |      46 |   120 |          150 |         198 | part  |
+| 12 | C++ iterators (stubs that stay say Python's way;   |     74 |      45 |   119 |          150 |         198 | part  |
 |    | 25 of them sort as unsorted)                       |        |         |       |              |             |       |
 | 13 | QQmlListProperty                                   |     16 |     161 |   177 |           16 |         177 | open  |
 | 14 | QBindable (bindable properties)                    |      0 |       0 |     0 |           91 |         169 | done  |
-| 15 | Standard-library types (std::string, vector,       |     35 |      89 |   124 |           38 |         131 | open  |
+| 15 | Standard-library types (std::string, vector,       |     35 |      86 |   121 |           38 |         131 | open  |
 |    | optional)                                          |        |         |       |              |             |       |
 | 16 | Methods Qt calls that Python cannot take over:     |     27 |      45 |    72 |           27 |          81 | open  |
 |    | cause not recorded                                 |        |         |       |              |             |       |
@@ -70,7 +70,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 | 21 | QSpan (a view of memory)                           |     19 |      36 |    55 |           19 |          55 | open  |
 | 22 | Vulkan handles and lists                           |     45 |       8 |    53 |           45 |          53 | open  |
 | 23 | Pointers to pointers, references to pointers       |     15 |      29 |    44 |           15 |          44 | open  |
-| 24 | Values moved in (&&)                               |     23 |      60 |    83 |            2 |          36 | open  |
+| 24 | Values moved in (&&)                               |     23 |      61 |    84 |            2 |          36 | open  |
 | 25 | Native handles of the system (EGL, GLX, Wayland,   |     21 |      10 |    31 |           20 |          30 | open  |
 |    | X11, Windows, macOS, Android)                      |        |         |       |              |             |       |
 | 26 | Whole classes with no cute class (stand-ins, in    |      6 |      19 |    25 |            6 |          25 | open  |
@@ -78,7 +78,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 | 27 | Single odd cases                                   |      7 |       8 |    15 |            8 |          17 | open  |
 | 28 | Futures (QFuture, QPromise)                        |      3 |      13 |    16 |            4 |          16 | open  |
 | 29 | QDBusReply<T>                                      |      0 |       2 |     2 |           10 |          12 | done  |
-|    | Total                                              |  1,191 |   7,007 | 8,198 |        1,658 |       9,241 |       |
+|    | Total                                              |  1,139 |   6,812 | 7,951 |        1,658 |       9,241 |       |
 
 Row 14 (QBindable) is done by hand; its count above is what the
 sorter still finds by its words (none). Row 24 did not grow: the
@@ -246,6 +246,33 @@ here and the gcloud step run again from where it failed.
 
 ## Triage
 
+- Gap category 4, smart pointers (his go 2026-12-06; 575 items by
+  the sorter of today, 79 public). In Python every name already is
+  what a smart pointer is in C++ (his own words: "in Python we have
+  only pointers"), so a smart pointer to an object of a cute class is
+  the cute object itself. Real causes, in groups:
+  (a) QSharedPointer / std::shared_ptr / QWeakPointer / std::unique_ptr
+      / QPointer to a class with a cute class, also under a second name
+      (Qt3D's QAspectJobPtr, QTextureImageDataPtr): HeldValueExpert held
+      them whole, and FunctionPlan had nothing for a held value. Fix:
+      RITUALGENERATOR (new SmartPointerExpert, 2026-12-06) with
+      CLASSGENERATOR (FunctionPlan._planSmart/_planGivenSmart, ClassText)
+      and the runtime (CuteMixin._cuteShared, _sharedOf, _cuteTaken):
+      a shared pointer given is the object, which holds a copy of the
+      pointer as long as it lives; taken, the copy it holds is passed,
+      or for an object Python owns alone a first one is made, which
+      takes it over; a unique pointer given by value hands its object
+      to Python, taken hands it to Qt. Most of the 575 (QQmlJSScope's
+      ConstPtr, QQmlDataBlob::Ptr: QDeferredSharedPointer,
+      QQmlRefPointer) are other smart pointers of Qt's own and private:
+      not yet.
+  (b) Qt's pointers to its own data ('data_ptr()', 'd()':
+      QArrayDataPointer, QSharedDataPointer,
+      QExplicitlySharedDataPointer, about 15 public): NONE, the
+      inside of a class, nothing for Python.
+  (c) A pointer to an object it may not change
+      ('QSharedPointer<const QQmlJSScope>'), lists and maps of smart
+      pointers, a unique pointer with its own deleter: not yet.
 - Gap category 12, C++ iterators (his pick 2026-12-05; 194 items in
   stubs_detail_20261204c.tsv, 150 public, 21 public classes). Real
   causes, in three groups:
@@ -355,6 +382,28 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-06, gap category 4 (smart pointers) and the tooling fix
+  RitualGenerator._findInScope, by the finishing class run on gcheap
+  (85 min, 20 workers, tmp/keep/finish/gen/run_fin.sh): 8,813 classes,
+  33 stand-ins (16 raised, all known: QDirListing for a heading of
+  mine, fixed in the repository; the 8 QT_FT_*; 7 of
+  kept_from_before.txt); RetakeExpert changed 1,017 ritual files, none
+  raised. New: SmartPointerExpert, FunctionPlan._planSmart and
+  _planGivenSmart, ClassText, CuteMixin _cuteShared, _sharedOf,
+  _cuteTaken (3 tests). 171 ritual files got the rituals of the copies
+  Python holds, 201 class files use them. The 98 class files kept by
+  hand and the 16 of kept_from_before.txt were kept as the repository
+  had them, and QtCore's package too (its hand exports). Samples
+  checked on gcheap first: QFileDialogOptions.create/clone,
+  QPlatformFileDialogHelper.options/setOptions, QGrpcClientBase
+  call/streams/channel/attachChannel, Qt3D's texture data and aspect
+  jobs, QFormDataBuilder.buildMultiPart. Every module imports (8,972;
+  2 of QtDataVisualization raise as before the run). Suite here 753, 1
+  failure (test_cute_d_bus_receiver, as before). Count
+  (stubs_detail_20261206.tsv): 7,951 items, 1,139 public (was 8,198 /
+  1,191); smart pointers 612 -> 395 (83 -> 36 public). Not built here:
+  the four horsemen are the check of the ritual files.
 
 - 2026-12-06: (1) Text Qt keeps the address of, not a copy: a cute
   object now keeps the bytes the rituals making its C++ object were

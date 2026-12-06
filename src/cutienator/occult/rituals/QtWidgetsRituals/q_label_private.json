@@ -130,6 +130,10 @@
     "ritual_get_13QLabelPrivate4icon": ["address", "address"],
     "ritual_set_13QLabelPrivate4icon": ["nothing", "address", "address"],
     "ritual_get_13QLabelPrivate7picture": ["address", "address"],
-    "ritual_set_13QLabelPrivate7picture": ["nothing", "address", "address"]
+    "ritual_set_13QLabelPrivate7picture": ["nothing", "address", "address"],
+    "ritual_get_13QLabelPrivate5movie": ["address", "address"],
+    "ritual_set_13QLabelPrivate5movie": ["nothing", "address", "address"],
+    "ritual_get_13QLabelPrivate5buddy": ["address", "address"],
+    "ritual_set_13QLabelPrivate5buddy": ["nothing", "address", "address"]
   }
 }

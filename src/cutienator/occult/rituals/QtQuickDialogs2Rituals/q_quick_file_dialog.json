@@ -152,6 +152,19 @@
     ],
     "ritual_set_16QQuickFileDialog20m_selectedNameFilter": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickFileDialog9m_options": ["address", "address"],
+    "ritual_set_16QQuickFileDialog9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickFileDialog__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickFileDialog__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickFileDialog__qsp_QFileDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

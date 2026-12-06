@@ -77,8 +77,8 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   'afterViewportChanged', 'polishAndUpdate', 'zoomLevelOpacity',
   'isPolishScheduled', 'baseCameraDataChanged', 'visibleAreaChanged'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QDeclarativeGeoMapItemBase that Python can read are attributes, 8 in all:
-  'm_itemType', 'quickMap_', 'lastMapSize_', 'lastCameraData_',
+  QDeclarativeGeoMapItemBase that Python can read are attributes, 9 in all:
+  'm_itemType', 'map_', 'quickMap_', 'lastMapSize_', 'lastCameraData_',
   'parentGroup_', 'm_autoFadeIn', 'm_referenceSurface', 'm_lodThreshold'; see
   the section 'NAMESPACE'.
 
@@ -93,6 +93,9 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     of Qt's own inner workings.
   - Qt's 'QDeclarativeGeoMapItemBase::~QDeclarativeGeoMapItemBase()': the
     destructor: Python never removes a C++ QDeclarativeGeoMapItemBase.
+  - Qt's 'writes the data member QPointer<QGeoMap>
+    QDeclarativeGeoMapItemBase::map_': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -270,6 +273,7 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_itemType = Field()
+  map_ = Field()
   quickMap_ = Field()
   lastMapSize_ = Field()
   lastCameraData_ = Field()
@@ -295,6 +299,19 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     return QGeoMap.ItemType(self.uglySide.call(
         'ritual_get_26QDeclarativeGeoMapItemBase10m_itemType',
     ))
+
+  @map_.GET
+  def _getMap_(self) -> Optional[QGeoMap]:
+    """
+    Reads Qt's data member 'QPointer<QGeoMap>
+    QDeclarativeGeoMapItemBase::map_'.
+    """
+    #  reads the data member QPointer<QGeoMap>
+    #      QDeclarativeGeoMapItemBase::map_
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase4map_',
+    )
+    return QGeoMap._cuteAt(address)
 
   @quickMap_.GET
   def _getQuickMap_(self) -> Optional[QDeclarativeGeoMap]:

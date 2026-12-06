@@ -178,6 +178,12 @@ class FieldExpert(RitualExpert):
       infoSpec = """a data member of a type no cute class stands for:
       %s"""
       return shown, ' '.join((infoSpec % written).split())
+    if passing['kind'] == 'smart' and passing['how'] == 'unique':
+      #  Read, its object would be taken out of it; see
+      #  'SmartPointerExpert.writeGiven'.
+      infoSpec = """a data member that owns its object alone, a
+      std::unique_ptr: %s"""
+      return shown, ' '.join((infoSpec % written).split())
     expert = generator.getTypeExpertOf(passing['kind'])
     constant = self.isConstant(cppType)
     reference = written.endswith('&')

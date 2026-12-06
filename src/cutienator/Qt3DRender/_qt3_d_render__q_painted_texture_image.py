@@ -47,10 +47,10 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
   -----------
 
   Every function of Qt's Qt3DRender::QPaintedTextureImage that has a ritual
-  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 15 names in all: 'metaObject', 'tr',
   'width', 'height', 'size', 'update', 'setWidth', 'setHeight', 'setSize',
-  'widthChanged', 'heightChanged', 'sizeChanged', 'paint', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'widthChanged', 'heightChanged', 'sizeChanged', 'paint', 'd_func',
+  'dataGenerator'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +65,6 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
     *Qt3DRender::QPaintedTextureImage::d_func() const': takes in Python what
     'QPaintedTextureImagePrivate *Qt3DRender::QPaintedTextureImage::d_func()'
     takes.
-  - Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::QPaintedTextureImage::dataGenerator() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -248,6 +245,35 @@ class QPaintedTextureImage(Qt3DRender.QAbstractTextureImage):
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
+
+  def dataGenerator(self) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
+    """
+    Calls Qt's 'QTextureImageDataGeneratorPtr
+    Qt3DRender::QPaintedTextureImage::dataGenerator() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qpaintedtextureimage.html#dataGenerator
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageDataGenerator]
+      The cute object the
+      QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataGeneratorPtr
+    #      Qt3DRender::QPaintedTextureImage::dataGenerator() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender20QPaintedTextureImage13dataGeneratorEv',
+    )
+    return Qt3DRender.QTextureImageDataGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QPaintedTextureImage__qsp_Qt3DRender_QTextureImage'
+            'DataGenerator'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

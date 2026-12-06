@@ -33,6 +33,14 @@
     "ritual_get_18QQStyleKitAttached10m_styleUrl": ["address", "address"],
     "ritual_set_18QQStyleKitAttached10m_styleUrl": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQStyleKitAttached8m_engine": ["address", "address"],
+    "ritual_set_18QQStyleKitAttached8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQStyleKitAttached7m_style": ["address", "address"],
+    "ritual_set_18QQStyleKitAttached7m_style": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -59,17 +59,20 @@ class OITRenderPass(QSSGRenderPass):
   call so far, 5 names in all: 'renderPrep', 'passType', 'resetForFrame',
   'setMethod', 'linkedListRequiresResize'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
-  members of Qt's OITRenderPass that Python can read are attributes, 14 in
-  all: 'method', 'clearSrb', 'sortedTransparentObjects', 'ps',
-  'shaderFeatures', 'rhiCounterImage', 'rhiCounterBuffer', 'readbackImage',
-  'rhiDepthTexture', 'renderTarget', 'reportedNodeCount', 'currentNodeCount',
-  'results', 'rub'; see the section 'NAMESPACE'.
+  members of Qt's OITRenderPass that Python can read are attributes, 15 in
+  all: 'method', 'clearPipeline', 'clearSrb', 'sortedTransparentObjects',
+  'ps', 'shaderFeatures', 'rhiCounterImage', 'rhiCounterBuffer',
+  'readbackImage', 'rhiDepthTexture', 'renderTarget', 'reportedNodeCount',
+  'currentNodeCount', 'results', 'rub'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'OITRenderPass::~OITRenderPass()': the destructor: Python removes
     its C++ OITRenderPass by it, and has no other use for it.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    OITRenderPass::clearPipeline': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -123,6 +126,7 @@ class OITRenderPass(QSSGRenderPass):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   method = Field()
+  clearPipeline = Field()
   clearSrb = Field()
   sortedTransparentObjects = Field()
   ps = Field()
@@ -153,6 +157,21 @@ class OITRenderPass(QSSGRenderPass):
     return QSSGRenderLayer.OITMethod(self.uglySide.call(
         'ritual_get_13OITRenderPass6method',
     ))
+
+  @clearPipeline.GET
+  def _getClearPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    OITRenderPass::clearPipeline'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      OITRenderPass::clearPipeline
+    address = self.uglySide.call('ritual_get_13OITRenderPass13clearPipeline')
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'OITRenderPass__ssp_QSSGRhiShaderPipeline')
 
   @clearSrb.GET
   def _getClearSrb(self) -> Optional[QRhiShaderResourceBindings]:

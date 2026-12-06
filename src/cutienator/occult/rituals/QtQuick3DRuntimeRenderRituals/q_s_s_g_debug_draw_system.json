@@ -88,6 +88,33 @@
     "ritual_get_19QSSGDebugDrawSystem8m_points": ["address", "address"],
     "ritual_set_19QSSGDebugDrawSystem8m_points": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem18m_lineVertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem18m_lineVertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem17m_lineIndexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem17m_lineIndexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem19m_pointVertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem19m_pointVertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGDebugDrawSystem__ssp_QSSGRhiBuffer": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGDebugDrawSystem__ssp_QSSGRhiBuffer": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGDebugDrawSystem__ssp_QSSGRhiBuffer": [
+      "nothing", "address"
     ]
   }
 }

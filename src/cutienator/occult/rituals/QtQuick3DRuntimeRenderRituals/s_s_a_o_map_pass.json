@@ -24,6 +24,19 @@
     ],
     "ritual_ZN11SSAOMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_11SSAOMapPass18ssaoShaderPipeline": ["address", "address"],
+    "ritual_set_11SSAOMapPass18ssaoShaderPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_SSAOMapPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_SSAOMapPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_SSAOMapPass__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

@@ -22,6 +22,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal17AddToolBarCommand4redoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal17AddToolBarCommand12m_mainWindow": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17AddToolBarCommand12m_mainWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17AddToolBarCommand9m_toolBar": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17AddToolBarCommand9m_toolBar": [
+      "nothing", "address", "address"
     ]
   }
 }

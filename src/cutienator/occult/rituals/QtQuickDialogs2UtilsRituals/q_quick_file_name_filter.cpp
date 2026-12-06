@@ -230,3 +230,48 @@ void ritual_set_20QQuickFileNameFilter7m_globs(
     const QList<QString> *value) {
   self->m_globs = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+//  reads the data member QSharedPointer<QFileDialogOptions>
+//      QQuickFileNameFilter::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_get_20QQuickFileNameFilter9m_options(
+    QQuickFileNameFilter *self) {
+  return new QSharedPointer<QFileDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QFileDialogOptions>
+//      QQuickFileNameFilter::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickFileNameFilter9m_options(
+    QQuickFileNameFilter *self,
+    const QSharedPointer<QFileDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QFileDialogOptions>();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFileDialogOptions *ritual_get_QQuickFileNameFilter__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_share_QQuickFileNameFilter__qsp_QFileDialogOptions(
+    QFileDialogOptions *self) {
+  return new QSharedPointer<QFileDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickFileNameFilter__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  delete self;
+}

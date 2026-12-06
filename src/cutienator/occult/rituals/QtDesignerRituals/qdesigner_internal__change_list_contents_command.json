@@ -43,6 +43,18 @@
     ],
     "ritual_set_18qdesigner_internal25ChangeListContentsCommand11m_iconCache": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeListContentsCommand12m_listWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeListContentsCommand12m_listWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeListContentsCommand10m_comboBox": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeListContentsCommand10m_comboBox": [
+      "nothing", "address", "address"
     ]
   }
 }

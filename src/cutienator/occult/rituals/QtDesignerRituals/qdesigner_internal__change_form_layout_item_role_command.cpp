@@ -113,3 +113,26 @@ void ritual_set_18qdesigner_internal31ChangeFormLayoutItemRoleCommand11m_operati
     qdesigner_internal::ChangeFormLayoutItemRoleCommand::Operation value) {
   self->m_operation = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::ChangeFormLayoutItemRoleCommand::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal31ChangeFormLayoutItemRoleCommand8m_widget(
+    qdesigner_internal::ChangeFormLayoutItemRoleCommand *self) {
+  return (self->m_widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::ChangeFormLayoutItemRoleCommand::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal31ChangeFormLayoutItemRoleCommand8m_widget(
+    qdesigner_internal::ChangeFormLayoutItemRoleCommand *self,
+    QWidget *value) {
+  self->m_widget = QPointer<QWidget>(value);
+}

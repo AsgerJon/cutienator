@@ -14,6 +14,21 @@
     ],
     "ritual_ZN14QQmlQmldirData17PrioritizedImportD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_14QQmlQmldirData17PrioritizedImport6import": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlQmldirData17PrioritizedImport6import": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQmlQmldirData_PrioritizedImport__ssp_QQmlTypeLoader_Blob_PendingImport": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlQmldirData_PrioritizedImport__ssp_QQmlTypeLoader_Blob_PendingImport": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlQmldirData_PrioritizedImport__ssp_QQmlTypeLoader_Blob_PendingImport": [
+      "nothing", "address"
     ]
   }
 }

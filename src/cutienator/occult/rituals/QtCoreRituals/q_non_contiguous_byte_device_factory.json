@@ -33,6 +33,24 @@
     "ritual_ZN31QNonContiguousByteDeviceFactoryC1Ev": ["address"],
     "ritual_ZN31QNonContiguousByteDeviceFactoryC1ERKS_": [
       "address", "address"
+    ],
+    "ritual_get_QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice": [
+      "address", "address"
+    ],
+    "ritual_share_QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice": [
+      "address", "address"
+    ],
+    "ritual_drop_QNonContiguousByteDeviceFactory__ssp_QNonContiguousByteDevice": [
+      "nothing", "address"
+    ],
+    "ritual_get_QNonContiguousByteDeviceFactory__ssp_QRingBuffer": [
+      "address", "address"
+    ],
+    "ritual_share_QNonContiguousByteDeviceFactory__ssp_QRingBuffer": [
+      "address", "address"
+    ],
+    "ritual_drop_QNonContiguousByteDeviceFactory__ssp_QRingBuffer": [
+      "nothing", "address"
     ]
   }
 }

@@ -68,6 +68,39 @@
     ],
     "ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData19prevBoneTextureData": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData19prevBoneTextureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData23prevInstanceTextureData": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData23prevInstanceTextureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData29currentMorphWeightTextureData": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData29currentMorphWeightTextureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData26prevMorphWeightTextureData": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData26prevMorphWeightTextureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTextureData": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTextureData": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTextureData": [
+      "nothing", "address"
     ]
   }
 }

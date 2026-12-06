@@ -25,7 +25,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,9 +45,9 @@ class BackendNode(Qt3DCore.QBackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::BackendNode that has a ritual
-  and that Python can call so far, 4 names in all: 'syncFromFrontEnd',
-  'setRenderer', 'renderer', 'markDirty'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's
+  and that Python can call so far, 5 names in all: 'syncFromFrontEnd',
+  'setRenderer', 'renderer', 'resourceAccessor', 'markDirty'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
   Qt3DRender::Render::BackendNode that Python can read are attributes, 1 in
   all: 'm_renderer'; see the section 'NAMESPACE'.
 
@@ -56,9 +56,6 @@ class BackendNode(Qt3DCore.QBackendNode):
 
   - Qt's 'Qt3DRender::Render::BackendNode::~BackendNode()': the destructor:
     Python never removes a C++ Qt3DRender::Render::BackendNode.
-  - Qt's 'QSharedPointer<RenderBackendResourceAccessor>
-    Qt3DRender::Render::BackendNode::resourceAccessor() const': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -71,9 +68,6 @@ class BackendNode(Qt3DCore.QBackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::BackendNode.
-  - Each name of Qt's Qt3DRender::Render::BackendNode that has no cute
-    function yet, 'resourceAccessor', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +145,37 @@ class BackendNode(Qt3DCore.QBackendNode):
         'ritual_ZNK10Qt3DRender6Render11BackendNode8rendererEv',
     )
     return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
+
+  def resourceAccessor(
+      self,
+  ) -> Optional[Qt3DRender.Render.RenderBackendResourceAccessor]:
+    """
+    Calls Qt's 'QSharedPointer<RenderBackendResourceAccessor>
+    Qt3DRender::Render::BackendNode::resourceAccessor() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-backendnode.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.Render.RenderBackendResourceAccessor]
+      The cute object the
+      QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<RenderBackendResourceAccessor>
+    #      Qt3DRender::Render::BackendNode::resourceAccessor() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render11BackendNode16resourceAccessorEv',
+    )
+    return Qt3DRender.Render.RenderBackendResourceAccessor._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_Render_BackendNode__qsp_Qt3DRender_Render_RenderBa'
+            'ckendResourceAccessor'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,16 +379,3 @@ class BackendNode(Qt3DCore.QBackendNode):
         'AbstractRenderer20BackendNodeDirtyFlagEE',
         changes.value,
     )
-
-  @staticmethod
-  def resourceAccessor(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<RenderBackendResourceAccessor>
-    Qt3DRender::Render::BackendNode::resourceAccessor() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.BackendNode.resourceAccessor' has no cute "
-        "function yet. Qt's 'QSharedPointer<RenderBackendResourceAccessor> "
-        "Qt3DRender::Render::BackendNode::resourceAccessor() const': gives "
-        "a type Python has no way to take yet.")

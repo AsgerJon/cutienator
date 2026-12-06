@@ -40,6 +40,10 @@
     "ritual_get_15QObjectRegistry8m_target": ["address", "address"],
     "ritual_set_15QObjectRegistry8m_target": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QObjectRegistry10m_registry": ["address", "address"],
+    "ritual_set_15QObjectRegistry10m_registry": [
+      "nothing", "address", "address"
     ]
   }
 }

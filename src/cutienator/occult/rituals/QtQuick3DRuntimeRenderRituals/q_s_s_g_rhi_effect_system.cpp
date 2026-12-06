@@ -427,3 +427,68 @@ void ritual_set_19QSSGRhiEffectSystem15m_pendingClears(
     const QSet<QRhiTextureRenderTarget *> *value) {
   self->m_pendingClears = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
+
+//  reads the data member std::shared_ptr<QSSGRenderContextInterface>
+//      QSSGRhiEffectSystem::m_sgContext
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderContextInterface> *ritual_get_19QSSGRhiEffectSystem11m_sgContext(
+    QSSGRhiEffectSystem *self) {
+  return new std::shared_ptr<QSSGRenderContextInterface>(self->m_sgContext);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderContextInterface>
+//      QSSGRhiEffectSystem::m_sgContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem11m_sgContext(
+    QSSGRhiEffectSystem *self,
+    const std::shared_ptr<QSSGRenderContextInterface> *value) {
+  self->m_sgContext = value ? *value : std::shared_ptr<QSSGRenderContextInterface>();
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderContextInterface *ritual_get_QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface(
+    std::shared_ptr<QSSGRenderContextInterface> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderContextInterface> *ritual_share_QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface(
+    QSSGRenderContextInterface *self) {
+  return new std::shared_ptr<QSSGRenderContextInterface>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface(
+    std::shared_ptr<QSSGRenderContextInterface> *self) {
+  delete self;
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderPipeline *ritual_get_QSSGRhiEffectSystem__ssp_QSSGRhiShaderPipeline(
+    std::shared_ptr<QSSGRhiShaderPipeline> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiShaderPipeline> *ritual_share_QSSGRhiEffectSystem__ssp_QSSGRhiShaderPipeline(
+    QSSGRhiShaderPipeline *self) {
+  return new std::shared_ptr<QSSGRhiShaderPipeline>(self);
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRhiEffectSystem__ssp_QSSGRhiShaderPipeline(
+    std::shared_ptr<QSSGRhiShaderPipeline> *self) {
+  delete self;
+}

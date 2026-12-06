@@ -243,6 +243,12 @@
     ],
     "ritual_set_25QQuickMultiPointTouchArea13_mouseEnabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea16_mouseTouchPoint": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea16_mouseTouchPoint": [
+      "nothing", "address", "address"
     ]
   }
 }

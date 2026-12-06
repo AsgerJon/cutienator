@@ -203,3 +203,40 @@ QAccessible::Role ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegat
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWebEngineQuick/6.12.0/QtWebEngineQuick/private/qquickwebengineview_p.h>
+
+#if QT_CONFIG(accessibility)
+
+//  QQuickWebEngineViewAccessible *QtWebEngineCore::RenderWidgetHostViewQtDel
+//      egateQuickAccessible::viewAccessible() const
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineViewAccessible *ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAccessible14viewAccessibleEv(
+    const QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible *self) {
+  return self->viewAccessible();
+}
+
+//  reads the data member QPointer<QQuickWebEngineView>
+//      QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::m_vie
+//      w
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineView *ritual_get_15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAccessible6m_view(
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible *self) {
+  return (self->m_view).data();
+}
+
+//  writes the data member QPointer<QQuickWebEngineView>
+//      QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::m_vie
+//      w
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAccessible6m_view(
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible *self,
+    QQuickWebEngineView *value) {
+  self->m_view = QPointer<QQuickWebEngineView>(value);
+}
+
+#endif  // QT_CONFIG(accessibility)

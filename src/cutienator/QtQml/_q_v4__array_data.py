@@ -40,18 +40,12 @@ class ArrayData(QV4.Managed):
   -----------
 
   Every function of Qt's QV4::ArrayData that has a ritual and that Python can
-  call so far, 23 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
-  'd', 'alloc', 'setAlloc', 'setType', 'attrs', 'setAttrs', 'arrayData',
-  'setArrayData', 'vtable', 'isSparse', 'length', 'hasAttributes',
-  'attributes', 'isEmpty', 'get', 'ensureAttributes', 'realloc', 'sort',
-  'append', 'insert'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'Type QV4::ArrayData::type() const': gives a type Python has no way
-    to take yet.
+  call so far, 24 names in all: 'staticVTable', '__dataTest', 'd_unchecked',
+  'd', 'alloc', 'setAlloc', 'type', 'setType', 'attrs', 'setAttrs',
+  'arrayData', 'setArrayData', 'vtable', 'isSparse', 'length',
+  'hasAttributes', 'attributes', 'isEmpty', 'get', 'ensureAttributes',
+  'realloc', 'sort', 'append', 'insert'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -349,6 +343,25 @@ class ArrayData(QV4.Managed):
     """
     #  uint QV4::ArrayData::alloc() const
     return self.uglySide.call('ritual_ZNK3QV49ArrayData5allocEv')
+
+  def type(self) -> QV4.Heap.ArrayData.Type:
+    """
+    Calls Qt's 'Type QV4::ArrayData::type() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-arraydata.html#type
+
+    Returns
+    -------
+
+    QV4.Heap.ArrayData.Type
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QV4.Heap.ArrayData.Type(number)' gives.
+    """
+    #  Type QV4::ArrayData::type() const
+    return QV4.Heap.ArrayData.Type(self.uglySide.call(
+        'ritual_ZNK3QV49ArrayData4typeEv',
+    ))
 
   def attrs(self) -> Optional[QV4.PropertyAttributes]:
     """

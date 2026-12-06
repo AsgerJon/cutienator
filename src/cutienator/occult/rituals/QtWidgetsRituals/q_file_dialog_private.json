@@ -320,6 +320,25 @@
     "ritual_get_18QFileDialogPrivate11sidebarUrls": ["address", "address"],
     "ritual_set_18QFileDialogPrivate11sidebarUrls": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate27receiverToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_18QFileDialogPrivate27receiverToDisconnectOnClose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate7options": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QFileDialogPrivate__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QFileDialogPrivate__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QFileDialogPrivate__qsp_QFileDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

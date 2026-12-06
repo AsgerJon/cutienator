@@ -30,6 +30,15 @@
     ],
     "ritual_get_25QSSGRenderMotionVectorMap9m_context": [
       "address", "address"
+    ],
+    "ritual_get_QSSGRenderMotionVectorMap__ssp_QSSGRenderTextureData": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRenderMotionVectorMap__ssp_QSSGRenderTextureData": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRenderMotionVectorMap__ssp_QSSGRenderTextureData": [
+      "nothing", "address"
     ]
   }
 }

@@ -99,16 +99,16 @@ class QWidgetLineControl(QInputControl):
   'updateMicroFocus', 'accepted', 'editingFinished', 'updateNeeded',
   'inputRejected', 'timerEvent', '_q_deleteSelected'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QWidgetLineControl that Python can read are attributes, 33 in all:
+  QWidgetLineControl that Python can read are attributes, 35 in all:
   'm_text', 'm_palette', 'm_cursor', 'm_preeditCursor', 'm_cursorWidth',
   'm_layoutDirection', 'm_hideCursor', 'm_separator', 'm_readOnly',
   'm_dragEnabled', 'm_echoMode', 'm_textDirty', 'm_selDirty', 'm_validInput',
   'm_blinkStatus', 'm_blinkEnabled', 'm_ascent', 'm_maxLength',
   'm_lastCursorPos', 'm_transactions', 'm_tripleClick', 'm_cancelText',
-  'm_inputMask', 'm_blank', 'm_modifiedState', 'm_undoState', 'm_selstart',
-  'm_selend', 'm_passwordEchoEditing', 'm_passwordCharacter',
-  'm_passwordMaskDelay', 'm_keyboardScheme', 'm_accessibleObject'; see the
-  section 'NAMESPACE'.
+  'm_validator', 'm_completer', 'm_inputMask', 'm_blank', 'm_modifiedState',
+  'm_undoState', 'm_selstart', 'm_selend', 'm_passwordEchoEditing',
+  'm_passwordCharacter', 'm_passwordMaskDelay', 'm_keyboardScheme',
+  'm_accessibleObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,6 +119,12 @@ class QWidgetLineControl(QInputControl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QWidgetLineControl::~QWidgetLineControl()': the destructor: Python
     never removes a C++ QWidgetLineControl.
+  - Qt's 'writes the data member QPointer<QValidator>
+    QWidgetLineControl::m_validator': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QCompleter>
+    QWidgetLineControl::m_completer': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -828,6 +834,8 @@ class QWidgetLineControl(QInputControl):
   m_transactions = Field()
   m_tripleClick = Field()
   m_cancelText = Field()
+  m_validator = Field()
+  m_completer = Field()
   m_inputMask = Field()
   m_blank = Field()
   m_modifiedState = Field()
@@ -1061,6 +1069,34 @@ class QWidgetLineControl(QInputControl):
     return self.uglySide.call(
         'ritual_get_18QWidgetLineControl12m_cancelText',
     )
+
+  @m_validator.GET
+  def _getM_validator(self) -> Optional[QValidator]:
+    """
+    Reads Qt's data member 'QPointer<QValidator>
+    QWidgetLineControl::m_validator'.
+    """
+    #  reads the data member QPointer<QValidator>
+    #      QWidgetLineControl::m_validator
+    address = self.uglySide.call(
+        'ritual_get_18QWidgetLineControl11m_validator',
+    )
+    from ..QtGui import QValidator
+    return QValidator._cuteAt(address)
+
+  @m_completer.GET
+  def _getM_completer(self) -> Optional[QCompleter]:
+    """
+    Reads Qt's data member 'QPointer<QCompleter>
+    QWidgetLineControl::m_completer'.
+    """
+    #  reads the data member QPointer<QCompleter>
+    #      QWidgetLineControl::m_completer
+    address = self.uglySide.call(
+        'ritual_get_18QWidgetLineControl11m_completer',
+    )
+    from . import QCompleter
+    return QCompleter._cuteAt(address)
 
   @m_inputMask.GET
   def _getM_inputMask(self) -> str:

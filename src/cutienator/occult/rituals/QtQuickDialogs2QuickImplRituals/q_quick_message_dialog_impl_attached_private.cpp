@@ -34,3 +34,44 @@ extern "C" Q_DECL_EXPORT
 QQuickMessageDialogImplAttachedPrivate *ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev() {
   return new QQuickMessageDialogImplAttachedPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuickTemplates2/QtQuickTemplates2>
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickbutton_p.h>
+
+//  reads the data member QPointer<QQuickDialogButtonBox>
+//      QQuickMessageDialogImplAttachedPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+QQuickDialogButtonBox *ritual_get_38QQuickMessageDialogImplAttachedPrivate9buttonBox(
+    QQuickMessageDialogImplAttachedPrivate *self) {
+  return (self->buttonBox).data();
+}
+
+//  writes the data member QPointer<QQuickDialogButtonBox>
+//      QQuickMessageDialogImplAttachedPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickMessageDialogImplAttachedPrivate9buttonBox(
+    QQuickMessageDialogImplAttachedPrivate *self,
+    QQuickDialogButtonBox *value) {
+  self->buttonBox = QPointer<QQuickDialogButtonBox>(value);
+}
+
+//  reads the data member QPointer<QQuickButton>
+//      QQuickMessageDialogImplAttachedPrivate::detailedTextButton
+extern "C" Q_DECL_EXPORT
+QQuickButton *ritual_get_38QQuickMessageDialogImplAttachedPrivate18detailedTextButton(
+    QQuickMessageDialogImplAttachedPrivate *self) {
+  return (self->detailedTextButton).data();
+}
+
+//  writes the data member QPointer<QQuickButton>
+//      QQuickMessageDialogImplAttachedPrivate::detailedTextButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickMessageDialogImplAttachedPrivate18detailedTextButton(
+    QQuickMessageDialogImplAttachedPrivate *self,
+    QQuickButton *value) {
+  self->detailedTextButton = QPointer<QQuickButton>(value);
+}

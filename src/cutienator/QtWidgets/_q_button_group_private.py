@@ -41,14 +41,18 @@ class QButtonGroupPrivate(QObjectPrivate):
   Every function of Qt's QButtonGroupPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'detectCheckedButton'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QButtonGroupPrivate that Python can read are attributes, 3 in all:
-  'buttonList', 'exclusive', 'mapping'; see the section 'NAMESPACE'.
+  QButtonGroupPrivate that Python can read are attributes, 4 in all:
+  'buttonList', 'checkedButton', 'exclusive', 'mapping'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QButtonGroup *QButtonGroupPrivate::q_func() const': takes in
     Python what 'QButtonGroup *QButtonGroupPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QAbstractButton>
+    QButtonGroupPrivate::checkedButton': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -91,6 +95,7 @@ class QButtonGroupPrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   buttonList = Field()
+  checkedButton = Field()
   exclusive = Field()
   mapping = Field()
 
@@ -115,6 +120,20 @@ class QButtonGroupPrivate(QObjectPrivate):
     )
     from . import QAbstractButton
     return QList[QAbstractButton]._cuteInside(address, self)
+
+  @checkedButton.GET
+  def _getCheckedButton(self) -> Optional[QAbstractButton]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractButton>
+    QButtonGroupPrivate::checkedButton'.
+    """
+    #  reads the data member QPointer<QAbstractButton>
+    #      QButtonGroupPrivate::checkedButton
+    address = self.uglySide.call(
+        'ritual_get_19QButtonGroupPrivate13checkedButton',
+    )
+    from . import QAbstractButton
+    return QAbstractButton._cuteAt(address)
 
   @exclusive.GET
   def _getExclusive(self) -> bool:

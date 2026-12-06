@@ -218,3 +218,30 @@ void ritual_set_10Qt3DRender33QPaintedTextureImageDataGenerator23m_paintedTextur
     const Qt3DCore::QNodeId *value) {
   self->m_paintedTextureImageId = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/qtextureimagedata.h>
+
+//  a QSharedPointer<Qt3DRender::QTextureImageData> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImageData *ritual_get_Qt3DRender_QPaintedTextureImageDataGenerator__qsp_Qt3DRender_QTextureImageData(
+    QSharedPointer<Qt3DRender::QTextureImageData> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureImageData> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureImageData> *ritual_share_Qt3DRender_QPaintedTextureImageDataGenerator__qsp_Qt3DRender_QTextureImageData(
+    Qt3DRender::QTextureImageData *self) {
+  return new QSharedPointer<Qt3DRender::QTextureImageData>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureImageData> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QPaintedTextureImageDataGenerator__qsp_Qt3DRender_QTextureImageData(
+    QSharedPointer<Qt3DRender::QTextureImageData> *self) {
+  delete self;
+}

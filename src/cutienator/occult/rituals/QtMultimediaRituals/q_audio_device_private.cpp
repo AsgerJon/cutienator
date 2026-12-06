@@ -210,3 +210,17 @@ void ritual_set_19QAudioDevicePrivate9isDefault(
     bool value) {
   self->isDefault = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QAudioDevice QAudioDevicePrivate::createQAudioDevice(std::unique_ptr<QAud
+//      ioDevicePrivate> devicePrivate)
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_ZN19QAudioDevicePrivate18createQAudioDeviceESt10unique_ptrIS_St14default_deleteIS_EE(
+    QAudioDevicePrivate *devicePrivate) {
+  return new QAudioDevice(
+      QAudioDevicePrivate::createQAudioDevice(
+          std::unique_ptr<QAudioDevicePrivate>(devicePrivate)));
+}

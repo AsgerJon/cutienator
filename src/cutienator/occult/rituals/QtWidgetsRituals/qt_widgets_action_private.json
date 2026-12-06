@@ -26,6 +26,10 @@
     "ritual_own_ZNK22QtWidgetsActionPrivate4menuEv": ["address", "address"],
     "ritual_own_ZN22QtWidgetsActionPrivate7setMenuEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QtWidgetsActionPrivate6m_menu": ["address", "address"],
+    "ritual_set_22QtWidgetsActionPrivate6m_menu": [
+      "nothing", "address", "address"
     ]
   }
 }

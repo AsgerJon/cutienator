@@ -245,3 +245,14 @@ QBrush *ritual_own_ZN17QSvgGradientPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExtra
     QSvgExtraStates *a2) {
   return new QBrush(self->QSvgGradientPaint::brush(a0, a1, *a2));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSvgGradientPaint::QSvgGradientPaint(std::unique_ptr<QGradient> grad)
+extern "C" Q_DECL_EXPORT
+QSvgGradientPaint *ritual_ZN17QSvgGradientPaintC1ESt10unique_ptrI9QGradientSt14default_deleteIS1_EE(
+    QGradient *grad) {
+  return new CuteQSvgGradientPaint(std::unique_ptr<QGradient>(grad));
+}

@@ -24,6 +24,8 @@ from ..occult import Rituals
 from . import CommandType, QSSGCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QDebug
   from ..QtQuick3DUtils import QSSGRenderTextureFormat
 else:
@@ -52,8 +54,8 @@ class QSSGColorAttachment(QSSGCommand):
   Every function of Qt's QSSGColorAttachment that has a ritual and that
   Python can call so far, 2 names in all: 'addDebug', 'format'. It can be
   made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QSSGColorAttachment that Python can read are attributes, 1 in all:
-  'm_name'; see the section 'NAMESPACE'.
+  QSSGColorAttachment that Python can read are attributes, 2 in all:
+  'm_name', 'm_textureCmd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +63,9 @@ class QSSGColorAttachment(QSSGCommand):
   - Qt's 'QSSGColorAttachment::~QSSGColorAttachment()': the destructor:
     Python removes its C++ QSSGColorAttachment by it, and has no other use
     for it.
+  - Qt's 'writes the data member QSSGAllocateTexturePtr
+    QSSGColorAttachment::m_textureCmd': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -110,6 +115,7 @@ class QSSGColorAttachment(QSSGCommand):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_name = Field()
+  m_textureCmd = Field()
 
   #  Virtual Variables
 
@@ -129,6 +135,23 @@ class QSSGColorAttachment(QSSGCommand):
     address = self.uglySide.call('ritual_get_19QSSGColorAttachment6m_name')
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @m_textureCmd.GET
+  def _getM_textureCmd(self) -> Optional[QSSGAllocateTexture]:
+    """
+    Reads Qt's data member 'QSSGAllocateTexturePtr
+    QSSGColorAttachment::m_textureCmd'.
+    """
+    #  reads the data member QSSGAllocateTexturePtr
+    #      QSSGColorAttachment::m_textureCmd
+    address = self.uglySide.call(
+        'ritual_get_19QSSGColorAttachment12m_textureCmd',
+    )
+    from . import QSSGAllocateTexture
+    return QSSGAllocateTexture._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGColorAttachment__ssp_QSSGAllocateTexture')
 
   def format(self) -> QSSGRenderTextureFormat:
     """

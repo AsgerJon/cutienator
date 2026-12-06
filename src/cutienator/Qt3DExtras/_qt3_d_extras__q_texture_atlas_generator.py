@@ -46,11 +46,11 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   -----------
 
   Every function of Qt's Qt3DExtras::QTextureAtlasGenerator that has a ritual
-  and that Python can call so far, 2 names in all: '__eq__', 'id'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DExtras::QTextureAtlasGenerator that Python can read are attributes, 4
-  in all: 'm_format', 'm_pixelFormat', 'm_generation', 'm_atlasId'; see the
-  section 'NAMESPACE'.
+  and that Python can call so far, 3 names in all: '__call__', '__eq__',
+  'id'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DExtras::QTextureAtlasGenerator that Python can read are
+  attributes, 5 in all: 'm_data', 'm_format', 'm_pixelFormat',
+  'm_generation', 'm_atlasId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +58,9 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   - Qt's 'Qt3DExtras::QTextureAtlasGenerator::~QTextureAtlasGenerator()': the
     destructor: Python never removes a C++
     Qt3DExtras::QTextureAtlasGenerator.
-  - Qt's 'Qt3DRender::QTextureDataPtr
-    Qt3DExtras::QTextureAtlasGenerator::operator()()': gives a type Python
-    has no way to take yet.
+  - Qt's 'writes the data member QTextureAtlasDataPtr
+    Qt3DExtras::QTextureAtlasGenerator::m_data': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,6 +109,7 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_data = Field()
   m_format = Field()
   m_pixelFormat = Field()
   m_generation = Field()
@@ -119,6 +120,24 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[Qt3DExtras.QTextureAtlasData]:
+    """
+    Reads Qt's data member 'Qt3DExtras::QTextureAtlasDataPtr
+    Qt3DExtras::QTextureAtlasGenerator::m_data'.
+    """
+    #  reads the data member QTextureAtlasDataPtr
+    #      Qt3DExtras::QTextureAtlasGenerator::m_data
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras22QTextureAtlasGenerator6m_data',
+    )
+    return Qt3DExtras.QTextureAtlasData._cuteShared(
+        address,
+        'Qt3DExtras',
+        (
+            'Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DExtras_QTextureAtl'
+            'asData'))
 
   @m_format.GET
   def _getM_format(self) -> Qt3DRender.QAbstractTexture.TextureFormat:
@@ -264,6 +283,32 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __call__(self) -> Optional[Qt3DRender.QTextureData]:
+    """
+    Calls Qt's 'Qt3DRender::QTextureDataPtr
+    Qt3DExtras::QTextureAtlasGenerator::operator()()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtextureatlasgenerator.html#operator()
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureData]
+      The cute object the QSharedPointer<Qt3DRender::QTextureData> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  Qt3DRender::QTextureDataPtr
+    #      Qt3DExtras::QTextureAtlasGenerator::operator()()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DExtras22QTextureAtlasGeneratorclEv',
+    )
+    return Qt3DRender.QTextureData._cuteShared(
+        address,
+        'Qt3DExtras',
+        'Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DRender_QTextureData')
 
   @overload(Qt3DRender.QTextureGenerator)
   def __eq__(self, other: Qt3DRender.QTextureGenerator) -> bool:

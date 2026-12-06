@@ -574,3 +574,52 @@ void ritual_set_27QQuickFontDialogImplPrivate11currentFont(
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QSharedPointer<QFontDialogOptions>
+//      QQuickFontDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_get_27QQuickFontDialogImplPrivate7options(
+    QQuickFontDialogImplPrivate *self) {
+  return new QSharedPointer<QFontDialogOptions>(self->options);
+}
+
+//  writes the data member QSharedPointer<QFontDialogOptions>
+//      QQuickFontDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFontDialogImplPrivate7options(
+    QQuickFontDialogImplPrivate *self,
+    const QSharedPointer<QFontDialogOptions> *value) {
+  self->options = value ? *value : QSharedPointer<QFontDialogOptions>();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFontDialogOptions *ritual_get_QQuickFontDialogImplPrivate__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_share_QQuickFontDialogImplPrivate__qsp_QFontDialogOptions(
+    QFontDialogOptions *self) {
+  return new QSharedPointer<QFontDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickFontDialogImplPrivate__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

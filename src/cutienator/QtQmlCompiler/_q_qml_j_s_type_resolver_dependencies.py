@@ -17,9 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QQmlJSTypeResolverDependencies(CuteMixin, metaclass=MetaCute):
@@ -36,7 +40,9 @@ class QQmlJSTypeResolverDependencies(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlJSTypeResolverDependencies yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJSTypeResolverDependencies that Python can read are attributes, 3 in
+  all: 'importer', 'mapper', 'logger'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,6 +50,15 @@ class QQmlJSTypeResolverDependencies(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJSTypeResolverDependencies::~QQmlJSTypeResolverDependencies()':
     the destructor: Python removes its C++ QQmlJSTypeResolverDependencies by
     it, and has no other use for it.
+  - Qt's 'writes the data member std::shared_ptr<QQmlJSImporter>
+    QQmlJSTypeResolverDependencies::importer': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QQmlJSResourceFileMapper>
+    QQmlJSTypeResolverDependencies::mapper': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QQmlJSLogger>
+    QQmlJSTypeResolverDependencies::logger': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -81,12 +96,71 @@ class QQmlJSTypeResolverDependencies(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSTypeResolverDependencies, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  importer = Field()
+  mapper = Field()
+  logger = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @importer.GET
+  def _getImporter(self) -> Optional[QQmlJSImporter]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QQmlJSImporter>
+    QQmlJSTypeResolverDependencies::importer'.
+    """
+    #  reads the data member std::shared_ptr<QQmlJSImporter>
+    #      QQmlJSTypeResolverDependencies::importer
+    address = self.uglySide.call(
+        'ritual_get_30QQmlJSTypeResolverDependencies8importer',
+    )
+    from . import QQmlJSImporter
+    return QQmlJSImporter._cuteShared(
+        address,
+        'QtQmlCompiler',
+        'QQmlJSTypeResolverDependencies__ssp_QQmlJSImporter')
+
+  @mapper.GET
+  def _getMapper(self) -> Optional[QQmlJSResourceFileMapper]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QQmlJSResourceFileMapper>
+    QQmlJSTypeResolverDependencies::mapper'.
+    """
+    #  reads the data member std::shared_ptr<QQmlJSResourceFileMapper>
+    #      QQmlJSTypeResolverDependencies::mapper
+    address = self.uglySide.call(
+        'ritual_get_30QQmlJSTypeResolverDependencies6mapper',
+    )
+    from . import QQmlJSResourceFileMapper
+    return QQmlJSResourceFileMapper._cuteShared(
+        address,
+        'QtQmlCompiler',
+        'QQmlJSTypeResolverDependencies__ssp_QQmlJSResourceFileMapper')
+
+  @logger.GET
+  def _getLogger(self) -> Optional[QQmlJSLogger]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QQmlJSLogger>
+    QQmlJSTypeResolverDependencies::logger'.
+    """
+    #  reads the data member std::shared_ptr<QQmlJSLogger>
+    #      QQmlJSTypeResolverDependencies::logger
+    address = self.uglySide.call(
+        'ritual_get_30QQmlJSTypeResolverDependencies6logger',
+    )
+    from . import QQmlJSLogger
+    return QQmlJSLogger._cuteShared(
+        address,
+        'QtQmlCompiler',
+        'QQmlJSTypeResolverDependencies__ssp_QQmlJSLogger')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

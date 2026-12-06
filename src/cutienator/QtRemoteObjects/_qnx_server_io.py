@@ -14,12 +14,28 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+
+from ..cute import WAIT
+from ..occult import Rituals
+from ..QtCore import QObject
 from . import QtROServerIoDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QIODevice
+  from . import QIOQnxSource
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QIOQnxSource = WAIT['QIOQnxSource']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QnxServerIo(QtROServerIoDevice):
@@ -34,14 +50,17 @@ class QnxServerIo(QtROServerIoDevice):
   -----------
 
   Every function of Qt's QnxServerIo that has a ritual and that Python can
-  call so far, 2 names in all: 'connection', 'doClose'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  call so far, 2 names in all: 'connection', 'doClose'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QnxServerIo that
+  Python can read are attributes, 1 in all: 'm_connection'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QnxServerIo::QnxServerIo(QSharedPointer<QIOQnxSource> conn, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<QIOQnxSource>
+    QnxServerIo::m_connection': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -57,9 +76,6 @@ class QnxServerIo(QtROServerIoDevice):
   - Qt tells when it has removed the C++ QnxServerIo. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QnxServerIo that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -79,12 +95,33 @@ class QnxServerIo(QtROServerIoDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QnxServerIo, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_connection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connection.GET
+  def _getM_connection(self) -> Optional[QIOQnxSource]:
+    """
+    Reads Qt's data member 'QSharedPointer<QIOQnxSource>
+    QnxServerIo::m_connection'.
+    """
+    #  reads the data member QSharedPointer<QIOQnxSource>
+    #      QnxServerIo::m_connection
+    address = self.uglySide.call('ritual_get_11QnxServerIo12m_connection')
+    from . import QIOQnxSource
+    return QIOQnxSource._cuteShared(
+        address,
+        'QtRemoteObjects',
+        'QnxServerIo__qsp_QIOQnxSource')
 
   def connection(self) -> Optional[QIODevice]:
     """
@@ -120,17 +157,44 @@ class QnxServerIo(QtROServerIoDevice):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QIOQnxSource)
+  @overload(NoneType)
+  @overload(QIOQnxSource, QObject)
+  @overload(QIOQnxSource, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      conn: Optional[QIOQnxSource],
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QnxServerIo::QnxServerIo(QSharedPointer<QIOQnxSource> conn, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QnxServerIo::QnxServerIo(QSharedPointer<QIOQnxSource> conn, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnxserverio.html#QnxServerIo
+
+    Parameters
+    ----------
+
+    conn : Optional[QIOQnxSource]
+      Passed on as a QSharedPointer<QIOQnxSource> Qt shares the object by:
+      the one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QnxServerIo.__init__' has no cute function yet. Qt's "
-        "'QnxServerIo::QnxServerIo(QSharedPointer<QIOQnxSource> conn, "
-        "QObject *parent)': takes a type Python has no way to hand over yet."
-    )
+    #  QnxServerIo::QnxServerIo(QSharedPointer<QIOQnxSource> conn, QObject
+    #      *parent)
+    self._noteCreation(QnxServerIo, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN11QnxServerIoC1E14QSharedPointerI12QIOQnxSourceEP7QObject',
+        self._sharedOf(conn, 'QtRemoteObjects',
+        'QnxServerIo__qsp_QIOQnxSource'), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

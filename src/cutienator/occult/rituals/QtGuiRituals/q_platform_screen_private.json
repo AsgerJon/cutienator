@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN22QPlatformScreenPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN22QPlatformScreenPrivateC1Ev": ["address"],
-    "ritual_ZN22QPlatformScreenPrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN22QPlatformScreenPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QPlatformScreenPrivate6screen": ["address", "address"],
+    "ritual_set_22QPlatformScreenPrivate6screen": [
+      "nothing", "address", "address"
+    ]
   }
 }

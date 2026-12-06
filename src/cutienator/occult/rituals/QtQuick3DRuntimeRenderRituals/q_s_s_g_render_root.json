@@ -38,6 +38,17 @@
     ],
     "ritual_set_14QSSGRenderRoot16m_rootDirtyFlags": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_14QSSGRenderRoot5m_gnd": ["address", "address"],
+    "ritual_set_14QSSGRenderRoot5m_gnd": ["nothing", "address", "address"],
+    "ritual_get_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData": [
+      "nothing", "address"
     ]
   }
 }

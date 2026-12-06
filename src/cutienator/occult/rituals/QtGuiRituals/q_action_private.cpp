@@ -655,3 +655,27 @@ void ritual_set_14QActionPrivate8priority(
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+
+//  reads the data member QPointer<QActionGroup> QActionPrivate::group
+extern "C" Q_DECL_EXPORT
+QActionGroup *ritual_get_14QActionPrivate5group(QActionPrivate *self) {
+  return (self->group).data();
+}
+
+//  writes the data member QPointer<QActionGroup> QActionPrivate::group
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate5group(
+    QActionPrivate *self,
+    QActionGroup *value) {
+  self->group = QPointer<QActionGroup>(value);
+}
+
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)

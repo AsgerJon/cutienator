@@ -52,6 +52,30 @@
     ],
     "ritual_ZN10Qt3DExtras22QTextureAtlasGeneratorC1EPKNS_20QTextureAtlasPrivateE": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QTextureAtlasGenerator6m_data": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QTextureAtlasGenerator6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DRender_QTextureData": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DRender_QTextureData": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DRender_QTextureData": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DExtras_QTextureAtlasData": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DExtras_QTextureAtlasData": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DExtras_QTextureAtlasGenerator__qsp_Qt3DExtras_QTextureAtlasData": [
+      "nothing", "address"
     ]
   }
 }

@@ -85,21 +85,21 @@ class QQuickPopupPrivate(QObjectPrivate):
   'getPositioner', 'setWindow', 'itemDestroyed', 'defaultPalette',
   'updateChildrenPalettes'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickPopupPrivate that Python can
-  read are attributes, 59 in all: 'focus', 'modal', 'dim', 'hasDim',
+  read are attributes, 61 in all: 'focus', 'modal', 'dim', 'hasDim',
   'visible', 'complete', 'positioning', 'hasWidth', 'hasHeight',
   'hasTopMargin', 'hasLeftMargin', 'hasRightMargin', 'hasBottomMargin',
   'hasZ', 'allowVerticalFlip', 'allowHorizontalFlip', 'allowVerticalMove',
   'allowHorizontalMove', 'allowVerticalResize', 'allowHorizontalResize',
   'hadActiveFocusBeforeExitTransition', 'interactive', 'hasClosePolicy',
   'outsidePressed', 'outsideParentPressed', 'inDestructor',
-  'relaxEdgeConstraint', 'popupWindowDirty', 'touchId', 'x', 'y',
-  'effectivePos', 'margins', 'topMargin', 'leftMargin', 'rightMargin',
-  'bottomMargin', 'pressPoint', 'transitionState', 'closePolicy',
-  'parentItem', 'dimmer', 'enter', 'exit', 'popupItem', 'popupWindow',
-  'positioner', 'enterActions', 'exitActions', 'anchors',
-  'explicitDimmerOpacity', 'prevOpacity', 'prevScale', 'title', 'popupType',
-  'popupWndModality', 'windowFlags', 'extendedWindowType', 'wmWindowType';
-  see the section 'NAMESPACE'.
+  'relaxEdgeConstraint', 'popupWindowDirty', 'lastActiveFocusItem',
+  'touchId', 'x', 'y', 'effectivePos', 'margins', 'topMargin', 'leftMargin',
+  'rightMargin', 'bottomMargin', 'pressPoint', 'transitionState',
+  'closePolicy', 'parentItem', 'dimmer', 'window', 'enter', 'exit',
+  'popupItem', 'popupWindow', 'positioner', 'enterActions', 'exitActions',
+  'anchors', 'explicitDimmerOpacity', 'prevOpacity', 'prevScale', 'title',
+  'popupType', 'popupWndModality', 'windowFlags', 'extendedWindowType',
+  'wmWindowType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +111,12 @@ class QQuickPopupPrivate(QObjectPrivate):
   - Qt's 'QQmlListProperty<QQuickItem>
     QQuickPopupPrivate::contentChildren()': gives a type Python has no way to
     take yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickPopupPrivate::lastActiveFocusItem': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickWindow>
+    QQuickPopupPrivate::window': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -359,6 +365,7 @@ class QQuickPopupPrivate(QObjectPrivate):
   inDestructor = Field()
   relaxEdgeConstraint = Field()
   popupWindowDirty = Field()
+  lastActiveFocusItem = Field()
   touchId = Field()
   x = Field()
   y = Field()
@@ -373,6 +380,7 @@ class QQuickPopupPrivate(QObjectPrivate):
   closePolicy = Field()
   parentItem = Field()
   dimmer = Field()
+  window = Field()
   enter = Field()
   exit = Field()
   popupItem = Field()
@@ -658,6 +666,20 @@ class QQuickPopupPrivate(QObjectPrivate):
         'ritual_get_18QQuickPopupPrivate16popupWindowDirty',
     )
 
+  @lastActiveFocusItem.GET
+  def _getLastActiveFocusItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickPopupPrivate::lastActiveFocusItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickPopupPrivate::lastActiveFocusItem
+    address = self.uglySide.call(
+        'ritual_get_18QQuickPopupPrivate19lastActiveFocusItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
   @touchId.GET
   def _getTouchId(self) -> int:
     """
@@ -799,6 +821,18 @@ class QQuickPopupPrivate(QObjectPrivate):
     address = self.uglySide.call('ritual_get_18QQuickPopupPrivate6dimmer')
     from ..QtQuick import QQuickItem
     return QQuickItem._cuteAt(address)
+
+  @window.GET
+  def _getWindow(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindow>
+    QQuickPopupPrivate::window'.
+    """
+    #  reads the data member QPointer<QQuickWindow>
+    #      QQuickPopupPrivate::window
+    address = self.uglySide.call('ritual_get_18QQuickPopupPrivate6window')
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   @enter.GET
   def _getEnter(self) -> Optional[QQuickTransition]:

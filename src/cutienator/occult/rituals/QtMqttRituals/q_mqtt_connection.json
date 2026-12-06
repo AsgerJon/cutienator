@@ -128,6 +128,13 @@
     ],
     "ritual_set_15QMqttConnection21m_activeSubscriptions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_15QMqttConnection11m_transport": ["address", "address"],
+    "ritual_set_15QMqttConnection11m_transport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QMqttConnection__ssp_QIODevice": ["address", "address"],
+    "ritual_share_QMqttConnection__ssp_QIODevice": ["address", "address"],
+    "ritual_drop_QMqttConnection__ssp_QIODevice": ["nothing", "address"]
   }
 }

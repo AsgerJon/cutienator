@@ -67,8 +67,8 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
   'accept', 'addDefaultSuffix', 'addDefaultSuffixes'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QQuickLabsPlatformFileDialog that Python can read
-  are attributes, 4 in all: 'm_fileMode', 'm_files', 'm_firstShow',
-  'm_selectedNameFilter'; see the section 'NAMESPACE'.
+  are attributes, 5 in all: 'm_fileMode', 'm_files', 'm_firstShow',
+  'm_options', 'm_selectedNameFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +80,9 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
   - Qt's 'void
     QQuickLabsPlatformFileDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QQuickLabsPlatformFileDialog::m_options': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -186,6 +189,7 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
   m_fileMode = Field()
   m_files = Field()
   m_firstShow = Field()
+  m_options = Field()
   m_selectedNameFilter = Field()
 
   #  Virtual Variables
@@ -232,6 +236,22 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
     return self.uglySide.call(
         'ritual_get_28QQuickLabsPlatformFileDialog11m_firstShow',
     )
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QQuickLabsPlatformFileDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QQuickLabsPlatformFileDialog::m_options
+    address = self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFileDialog9m_options',
+    )
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtLabsPlatform',
+        'QQuickLabsPlatformFileDialog__qsp_QFileDialogOptions')
 
   @m_selectedNameFilter.GET
   def _getM_selectedNameFilter(

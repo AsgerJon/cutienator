@@ -47,7 +47,7 @@ class QNonContiguousByteDeviceRingBufferImpl(QNonContiguousByteDevice):
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's
   QNonContiguousByteDeviceRingBufferImpl that Python can read are attributes,
-  1 in all: 'currentPosition'; see the section 'NAMESPACE'.
+  2 in all: 'ringBuffer', 'currentPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +60,9 @@ class QNonContiguousByteDeviceRingBufferImpl(QNonContiguousByteDevice):
   - Qt's 'QNonContiguousByteDeviceRingBufferImpl::
     ~QNonContiguousByteDeviceRingBufferImpl()': the destructor: Python never
     removes a C++ QNonContiguousByteDeviceRingBufferImpl.
+  - Qt's 'writes the data member std::shared_ptr<QRingBuffer>
+    QNonContiguousByteDeviceRingBufferImpl::ringBuffer': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -115,6 +118,7 @@ class QNonContiguousByteDeviceRingBufferImpl(QNonContiguousByteDevice):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  ringBuffer = Field()
   currentPosition = Field()
 
   #  Virtual Variables
@@ -122,6 +126,23 @@ class QNonContiguousByteDeviceRingBufferImpl(QNonContiguousByteDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ringBuffer.GET
+  def _getRingBuffer(self) -> Optional[QRingBuffer]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QRingBuffer>
+    QNonContiguousByteDeviceRingBufferImpl::ringBuffer'.
+    """
+    #  reads the data member std::shared_ptr<QRingBuffer>
+    #      QNonContiguousByteDeviceRingBufferImpl::ringBuffer
+    address = self.uglySide.call(
+        'ritual_get_38QNonContiguousByteDeviceRingBufferImpl10ringBuffer',
+    )
+    from . import QRingBuffer
+    return QRingBuffer._cuteShared(
+        address,
+        'QtCore',
+        'QNonContiguousByteDeviceRingBufferImpl__ssp_QRingBuffer')
 
   @currentPosition.GET
   def _getCurrentPosition(self) -> int:

@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -51,7 +52,9 @@ class QQuick3DXrRuntimeInfo(QObject):
   Every function of Qt's QQuick3DXrRuntimeInfo that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr',
   'enabledExtensions', 'runtimeName', 'runtimeVersion', 'graphicsApiName'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DXrRuntimeInfo that Python can read are attributes, 1 in all:
+  'm_xrmanager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +65,9 @@ class QQuick3DXrRuntimeInfo(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuick3DXrRuntimeInfo::qt_qmlMarker_uncreatable()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuick3DXrManager>
+    QQuick3DXrRuntimeInfo::m_xrmanager': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -162,12 +168,32 @@ class QQuick3DXrRuntimeInfo(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrRuntimeInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_xrmanager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_xrmanager.GET
+  def _getM_xrmanager(self) -> Optional[QQuick3DXrManager]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DXrManager>
+    QQuick3DXrRuntimeInfo::m_xrmanager'.
+    """
+    #  reads the data member QPointer<QQuick3DXrManager>
+    #      QQuick3DXrRuntimeInfo::m_xrmanager
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DXrRuntimeInfo11m_xrmanager',
+    )
+    from . import QQuick3DXrManager
+    return QQuick3DXrManager._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

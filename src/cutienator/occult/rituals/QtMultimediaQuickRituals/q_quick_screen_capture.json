@@ -33,6 +33,10 @@
     ],
     "ritual_ZN19QQuickScreenCapture13screenChangedEP16QQuickScreenInfo": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickScreenCapture11m_qmlScreen": ["address", "address"],
+    "ritual_set_19QQuickScreenCapture11m_qmlScreen": [
+      "nothing", "address", "address"
     ]
   }
 }

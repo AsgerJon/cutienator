@@ -127,3 +127,28 @@ void ritual_set_32QQuickSelectionRectangleAttached10m_dragging(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member QPointer<QQuickSelectionRectangle>
+//      QQuickSelectionRectangleAttached::m_control
+extern "C" Q_DECL_EXPORT
+QQuickSelectionRectangle *ritual_get_32QQuickSelectionRectangleAttached9m_control(
+    QQuickSelectionRectangleAttached *self) {
+  return (self->m_control).data();
+}
+
+//  writes the data member QPointer<QQuickSelectionRectangle>
+//      QQuickSelectionRectangleAttached::m_control
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickSelectionRectangleAttached9m_control(
+    QQuickSelectionRectangleAttached *self,
+    QQuickSelectionRectangle *value) {
+  self->m_control = QPointer<QQuickSelectionRectangle>(value);
+}
+
+#endif  // QT_CONFIG(quick_tableview)

@@ -51,7 +51,8 @@ class QObjectRegistry(QObject):
   'qmlAttachedProperties', 'key', 'setKey', 'target', 'setTarget',
   'keyChanged', 'targetChanged'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QObjectRegistry that Python can read
-  are attributes, 2 in all: 'm_key', 'm_target'; see the section 'NAMESPACE'.
+  are attributes, 3 in all: 'm_key', 'm_target', 'm_registry'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +65,9 @@ class QObjectRegistry(QObject):
     inner workings.
   - Qt's 'QObjectRegistry::~QObjectRegistry()': the destructor: Python never
     removes a C++ QObjectRegistry.
+  - Qt's 'writes the data member QPointer<QObjectRegistrySingleton>
+    QObjectRegistry::m_registry': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -448,6 +452,7 @@ class QObjectRegistry(QObject):
   #  changed has no function writing it, and writing it is refused.
   m_key = Field()
   m_target = Field()
+  m_registry = Field()
 
   #  Virtual Variables
 
@@ -474,6 +479,18 @@ class QObjectRegistry(QObject):
     #  reads the data member TargetGuard QObjectRegistry::m_target
     address = self.uglySide.call('ritual_get_15QObjectRegistry8m_target')
     return QObjectRegistry.TargetGuard._cuteInside(address, self)
+
+  @m_registry.GET
+  def _getM_registry(self) -> Optional[QObjectRegistrySingleton]:
+    """
+    Reads Qt's data member 'QPointer<QObjectRegistrySingleton>
+    QObjectRegistry::m_registry'.
+    """
+    #  reads the data member QPointer<QObjectRegistrySingleton>
+    #      QObjectRegistry::m_registry
+    address = self.uglySide.call('ritual_get_15QObjectRegistry10m_registry')
+    from . import QObjectRegistrySingleton
+    return QObjectRegistrySingleton._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -44,14 +44,17 @@ class QScrollAreaPrivate(QAbstractScrollAreaPrivate):
   can call so far, 3 names in all: 'q_func', 'updateScrollBars',
   'updateWidgetPosition'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QScrollAreaPrivate that Python can
-  read are attributes, 3 in all: 'widgetSize', 'resizable', 'alignment'; see
-  the section 'NAMESPACE'.
+  read are attributes, 4 in all: 'widget', 'widgetSize', 'resizable',
+  'alignment'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QScrollArea *QScrollAreaPrivate::q_func() const': takes in
     Python what 'QScrollArea *QScrollAreaPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QScrollAreaPrivate::widget': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -93,6 +96,7 @@ class QScrollAreaPrivate(QAbstractScrollAreaPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  widget = Field()
   widgetSize = Field()
   resizable = Field()
   alignment = Field()
@@ -102,6 +106,16 @@ class QScrollAreaPrivate(QAbstractScrollAreaPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QScrollAreaPrivate::widget'.
+    """
+    #  reads the data member QPointer<QWidget> QScrollAreaPrivate::widget
+    address = self.uglySide.call('ritual_get_18QScrollAreaPrivate6widget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @widgetSize.GET
   def _getWidgetSize(self) -> QSize:

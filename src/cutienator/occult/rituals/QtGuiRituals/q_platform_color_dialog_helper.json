@@ -34,6 +34,21 @@
     ],
     "ritual_ZN26QPlatformColorDialogHelper13colorSelectedERK6QColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QPlatformColorDialogHelper9m_options": [
+      "address", "address"
+    ],
+    "ritual_set_26QPlatformColorDialogHelper9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QPlatformColorDialogHelper__qsp_QColorDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QPlatformColorDialogHelper__qsp_QColorDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QPlatformColorDialogHelper__qsp_QColorDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

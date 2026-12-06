@@ -434,3 +434,30 @@ void ritual_drop_Qt3DCore_QAspectEngine__QList_Qt3DCore_QNode(
     QList<Qt3DCore::QNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DCore/qentity.h>
+
+//  a QSharedPointer<Qt3DCore::QEntity> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity(
+    QSharedPointer<Qt3DCore::QEntity> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DCore::QEntity> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QEntity> *ritual_share_Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity(
+    Qt3DCore::QEntity *self) {
+  return new QSharedPointer<Qt3DCore::QEntity>(self);
+}
+
+//  a QSharedPointer<Qt3DCore::QEntity> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity(
+    QSharedPointer<Qt3DCore::QEntity> *self) {
+  delete self;
+}

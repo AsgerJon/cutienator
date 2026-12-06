@@ -66,6 +66,19 @@
     "ritual_get_20QQuickFileNameFilter7m_globs": ["address", "address"],
     "ritual_set_20QQuickFileNameFilter7m_globs": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickFileNameFilter9m_options": ["address", "address"],
+    "ritual_set_20QQuickFileNameFilter9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickFileNameFilter__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickFileNameFilter__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickFileNameFilter__qsp_QFileDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

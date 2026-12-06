@@ -878,3 +878,47 @@ void ritual_set_15QMqttConnection21m_activeSubscriptions(
     const QMultiHash<QMqttTopicFilter, QMqttSubscription *> *value) {
   self->m_activeSubscriptions = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qiodevice.h>
+
+//  reads the data member std::shared_ptr<QIODevice>
+//      QMqttConnection::m_transport
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QIODevice> *ritual_get_15QMqttConnection11m_transport(
+    QMqttConnection *self) {
+  return new std::shared_ptr<QIODevice>(self->m_transport);
+}
+
+//  writes the data member std::shared_ptr<QIODevice>
+//      QMqttConnection::m_transport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection11m_transport(
+    QMqttConnection *self,
+    const std::shared_ptr<QIODevice> *value) {
+  self->m_transport = value ? *value : std::shared_ptr<QIODevice>();
+}
+
+//  a std::shared_ptr<QIODevice> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_QMqttConnection__ssp_QIODevice(
+    std::shared_ptr<QIODevice> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QIODevice> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QIODevice> *ritual_share_QMqttConnection__ssp_QIODevice(
+    QIODevice *self) {
+  return new std::shared_ptr<QIODevice>(self);
+}
+
+//  a std::shared_ptr<QIODevice> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QMqttConnection__ssp_QIODevice(
+    std::shared_ptr<QIODevice> *self) {
+  delete self;
+}

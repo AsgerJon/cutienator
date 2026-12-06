@@ -68,6 +68,21 @@
     ],
     "ritual_set_28QQuickLabsPlatformFontDialog13m_currentFont": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickLabsPlatformFontDialog9m_options": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformFontDialog9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickLabsPlatformFontDialog__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickLabsPlatformFontDialog__qsp_QFontDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickLabsPlatformFontDialog__qsp_QFontDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

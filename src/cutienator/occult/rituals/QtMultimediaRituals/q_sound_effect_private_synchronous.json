@@ -224,6 +224,21 @@
     ],
     "ritual_own_ZN30QSoundEffectPrivateSynchronous9setSourceE4QUrlR12QSampleCache": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_30QSoundEffectPrivateSynchronous8m_sample": [
+      "address", "address"
+    ],
+    "ritual_set_30QSoundEffectPrivateSynchronous8m_sample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSoundEffectPrivateSynchronous__ssp_QSample": [
+      "address", "address"
+    ],
+    "ritual_share_QSoundEffectPrivateSynchronous__ssp_QSample": [
+      "address", "address"
+    ],
+    "ritual_drop_QSoundEffectPrivateSynchronous__ssp_QSample": [
+      "nothing", "address"
     ]
   }
 }

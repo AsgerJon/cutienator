@@ -59,6 +59,12 @@
     ],
     "ritual_set_27QObjectRegistryAttachedType20m_qmlSetupInProgress": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_27QObjectRegistryAttachedType10m_registry": [
+      "address", "address"
+    ],
+    "ritual_set_27QObjectRegistryAttachedType10m_registry": [
+      "nothing", "address", "address"
     ]
   }
 }

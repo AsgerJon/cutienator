@@ -59,15 +59,19 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
   'childIndices', 'configurePrivate', 'setDisconnected',
   'setDynamicMetaObject'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QConnectedReplicaImplementation that Python can read are attributes, 5 in
+  QConnectedReplicaImplementation that Python can read are attributes, 6 in
   all: 'm_parentsNeedingConnect', 'm_propertyStorage', 'm_childIndices',
-  'm_curSerialId', 'm_pendingCalls'; see the section 'NAMESPACE'.
+  'connectionToSource', 'm_curSerialId', 'm_pendingCalls'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QConnectedReplicaImplementation::setProperties(QVariantList
     &&a0)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QtROIoDeviceBase>
+    QConnectedReplicaImplementation::connectionToSource': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -120,6 +124,7 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
   m_parentsNeedingConnect = Field()
   m_propertyStorage = Field()
   m_childIndices = Field()
+  connectionToSource = Field()
   m_curSerialId = Field()
   m_pendingCalls = Field()
 
@@ -179,6 +184,20 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
         'ritual_get_31QConnectedReplicaImplementation14m_childIndices',
     )
     return QList[int]._cuteInside(address, self)
+
+  @connectionToSource.GET
+  def _getConnectionToSource(self) -> Optional[QtROIoDeviceBase]:
+    """
+    Reads Qt's data member 'QPointer<QtROIoDeviceBase>
+    QConnectedReplicaImplementation::connectionToSource'.
+    """
+    #  reads the data member QPointer<QtROIoDeviceBase>
+    #      QConnectedReplicaImplementation::connectionToSource
+    address = self.uglySide.call(
+        'ritual_get_31QConnectedReplicaImplementation18connectionToSource',
+    )
+    from . import QtROIoDeviceBase
+    return QtROIoDeviceBase._cuteAt(address)
 
   @m_curSerialId.GET
   def _getM_curSerialId(self) -> int:

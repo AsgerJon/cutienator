@@ -15,15 +15,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtWebEngineCore import QWebEngineNotification
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QWebEngineNotification = WAIT['QWebEngineNotification']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,7 +50,7 @@ class DefaultNotificationPresenter(QObject):
   -----------
 
   Every function of Qt's DefaultNotificationPresenter that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject',
+  that Python can call so far, 4 names in all: 'metaObject', 'show',
   'messageClicked', 'closeNotification'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's DefaultNotificationPresenter that Python can read are
@@ -62,9 +70,8 @@ class DefaultNotificationPresenter(QObject):
   What has no ritual
   ------------------
 
-  5 of the 11 functions Qt declares: 2 not a gap; 2 leans on
-  'DefaultNotificationPresenter; 1 the compiler refuses its ritual as it
-  would be written here.
+  4 of the 11 functions Qt declares: 2 not a gap; 2 leans on
+  'DefaultNotificationPresenter.
 
   What to expect
   --------------
@@ -81,8 +88,8 @@ class DefaultNotificationPresenter(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DefaultNotificationPresenter that has no cute function
-    yet, '__init__', 'show', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +270,32 @@ class DefaultNotificationPresenter(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QWebEngineNotification)
+  @overload(NoneType)
+  def show(self, notification: Optional[QWebEngineNotification]) -> None:
+    """
+    Calls Qt's 'void DefaultNotificationPresenter::show(std::
+    unique_ptr<QWebEngineNotification> notification)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/defaultnotificationpresenter.html#show
+
+    Parameters
+    ----------
+
+    notification : Optional[QWebEngineNotification]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QWebEngineNotification> of C++; Python must have owned
+      it alone. None is passed on as no object.
+    """
+    #  void DefaultNotificationPresenter::show(std::
+    #      unique_ptr<QWebEngineNotification> notification)
+    self.uglySide.call(
+        'ritual_ZN28DefaultNotificationPresenter4showESt10unique_ptrI22QWeb'
+        'EngineNotificationSt14default_deleteIS1_EE',
+        self._addressOf(notification),
+    )
+
   def messageClicked(self) -> None:
     """
     Calls Qt's 'void DefaultNotificationPresenter::messageClicked()'.
@@ -286,19 +319,3 @@ class DefaultNotificationPresenter(QObject):
     self.uglySide.call(
         'ritual_ZN28DefaultNotificationPresenter17closeNotificationEv',
     )
-
-  @staticmethod
-  def show(*__, **_) -> Never:
-    """
-    Qt's 'void DefaultNotificationPresenter::show(std::
-    unique_ptr<QWebEngineNotification> notification)': the compiler refuses
-    its ritual as it would be written here: call to deleted constructor of
-    'std::unique_ptr<QWebEngineNotification>'.
-    """
-    raise NotImplementedError(
-        "'DefaultNotificationPresenter.show' has no cute function yet. Qt's "
-        "'void "
-        "DefaultNotificationPresenter::show(std::unique_ptr<QWebEngineNotifi"
-        "cation> notification)': the compiler refuses its ritual as it "
-        "would be written here: call to deleted constructor of "
-        "'std::unique_ptr<QWebEngineNotification>'.")

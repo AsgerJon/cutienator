@@ -60,8 +60,8 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
   'useNativeDialog', 'onCreate', 'onShow', 'accept'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QQuickLabsPlatformColorDialog that Python can read
-  are attributes, 2 in all: 'm_color', 'm_currentColor'; see the section
-  'NAMESPACE'.
+  are attributes, 3 in all: 'm_color', 'm_currentColor', 'm_options'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +73,9 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
   - Qt's 'void
     QQuickLabsPlatformColorDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QColorDialogOptions>
+    QQuickLabsPlatformColorDialog::m_options': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -153,6 +156,7 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
   #  be changed has no function writing it, and writing it is refused.
   m_color = Field()
   m_currentColor = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
@@ -191,6 +195,22 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
     )
     from ..QtGui import QColor
     return QColor._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QColorDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QColorDialogOptions>
+    QQuickLabsPlatformColorDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QColorDialogOptions>
+    #      QQuickLabsPlatformColorDialog::m_options
+    address = self.uglySide.call(
+        'ritual_get_29QQuickLabsPlatformColorDialog9m_options',
+    )
+    return QColorDialogOptions._cuteShared(
+        address,
+        'QtLabsPlatform',
+        'QQuickLabsPlatformColorDialog__qsp_QColorDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

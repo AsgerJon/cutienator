@@ -24,7 +24,7 @@ from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class UserRenderPass(QSSGRenderPass):
@@ -94,9 +94,17 @@ class UserRenderPass(QSSGRenderPass):
 
     No function of Qt's UserRenderPass::UserPassData yet. It can be made from
     Python, in 1 way; see '__init__'. The data members of Qt's
-    UserRenderPass::UserPassData that Python can read are attributes, 6 in
-    all: 'ps', 'renderables', 'shaderDefines', 'clearColor',
-    'depthStencilClearValue', 'index'; see the section 'NAMESPACE'.
+    UserRenderPass::UserPassData that Python can read are attributes, 7 in
+    all: 'ps', 'renderables', 'renderableTexture', 'shaderDefines',
+    'clearColor', 'depthStencilClearValue', 'index'; see the section
+    'NAMESPACE'.
+
+    What has a ritual and is left out, and why
+    ------------------------------------------
+
+    - Qt's 'writes the data member QSSGRhiRenderableTextureV2Ptr
+      UserRenderPass::UserPassData::renderableTexture': a data member of a
+      type Python has no way to hand over yet.
 
     What has no ritual
     ------------------
@@ -143,6 +151,7 @@ class UserRenderPass(QSSGRenderPass):
     #  refused.
     ps = Field()
     renderables = Field()
+    renderableTexture = Field()
     shaderDefines = Field()
     clearColor = Field()
     depthStencilClearValue = Field()
@@ -187,6 +196,23 @@ class UserRenderPass(QSSGRenderPass):
       )
       from . import QSSGRenderableObjectHandle
       return QList[QSSGRenderableObjectHandle]._cuteInside(address, self)
+
+    @renderableTexture.GET
+    def _getRenderableTexture(self) -> Optional[QSSGRhiRenderableTextureV2]:
+      """
+      Reads Qt's data member 'QSSGRhiRenderableTextureV2Ptr
+      UserRenderPass::UserPassData::renderableTexture'.
+      """
+      #  reads the data member QSSGRhiRenderableTextureV2Ptr
+      #      UserRenderPass::UserPassData::renderableTexture
+      address = self.uglySide.call(
+          'ritual_get_14UserRenderPass12UserPassData17renderableTexture',
+      )
+      from . import QSSGRhiRenderableTextureV2
+      return QSSGRhiRenderableTextureV2._cuteShared(
+          address,
+          'QtQuick3DRuntimeRender',
+          'UserRenderPass_UserPassData__ssp_QSSGRhiRenderableTextureV2')
 
     @shaderDefines.GET
     def _getShaderDefines(self) -> QList[QSSGShaderDefine]:

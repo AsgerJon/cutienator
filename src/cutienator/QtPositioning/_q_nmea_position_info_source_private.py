@@ -60,12 +60,12 @@ class QNmeaPositionInfoSourcePrivate(QObject):
   'openSourceDevice', 'prepareSourceDevice', 'emitUpdated'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QNmeaPositionInfoSourcePrivate that Python
-  can read are attributes, 16 in all: 'm_updateMode', 'm_lastUpdate',
-  'm_invokedStart', 'm_positionError', 'm_userEquivalentRangeError',
-  'm_source', 'm_nmeaReader', 'm_pendingUpdate', 'm_currentDate',
-  'm_updateTimer', 'm_requestTimer', 'm_horizontalAccuracy',
-  'm_verticalAccuracy', 'm_noUpdateLastInterval', 'm_updateTimeoutSent',
-  'm_connectedReadyRead'; see the section 'NAMESPACE'.
+  can read are attributes, 17 in all: 'm_updateMode', 'm_device',
+  'm_lastUpdate', 'm_invokedStart', 'm_positionError',
+  'm_userEquivalentRangeError', 'm_source', 'm_nmeaReader',
+  'm_pendingUpdate', 'm_currentDate', 'm_updateTimer', 'm_requestTimer',
+  'm_horizontalAccuracy', 'm_verticalAccuracy', 'm_noUpdateLastInterval',
+  'm_updateTimeoutSent', 'm_connectedReadyRead'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +77,9 @@ class QNmeaPositionInfoSourcePrivate(QObject):
   - Qt's 'QNmeaPositionInfoSourcePrivate::~QNmeaPositionInfoSourcePrivate()':
     the destructor: Python never removes a C++
     QNmeaPositionInfoSourcePrivate.
+  - Qt's 'writes the data member QPointer<QIODevice>
+    QNmeaPositionInfoSourcePrivate::m_device': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -132,6 +135,7 @@ class QNmeaPositionInfoSourcePrivate(QObject):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_updateMode = Field()
+  m_device = Field()
   m_lastUpdate = Field()
   m_invokedStart = Field()
   m_positionError = Field()
@@ -165,6 +169,20 @@ class QNmeaPositionInfoSourcePrivate(QObject):
     return QNmeaPositionInfoSource.UpdateMode(self.uglySide.call(
         'ritual_get_30QNmeaPositionInfoSourcePrivate12m_updateMode',
     ))
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QPointer<QIODevice>
+    QNmeaPositionInfoSourcePrivate::m_device'.
+    """
+    #  reads the data member QPointer<QIODevice>
+    #      QNmeaPositionInfoSourcePrivate::m_device
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate8m_device',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   @m_lastUpdate.GET
   def _getM_lastUpdate(self) -> QGeoPositionInfo:

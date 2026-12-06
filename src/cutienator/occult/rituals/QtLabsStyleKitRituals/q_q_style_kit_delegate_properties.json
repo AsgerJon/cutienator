@@ -293,6 +293,12 @@
     ],
     "ritual_set_28QQStyleKitDelegateProperties7m_image": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QQStyleKitDelegateProperties10m_gradient": [
+      "address", "address"
+    ],
+    "ritual_set_28QQStyleKitDelegateProperties10m_gradient": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -49,8 +49,9 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::PassManagerPrivate that has a ritual and
-  that Python can call so far, 12 names in all: 'get', 'createPassManager',
-  'deletePassManager', 'analyze', 'visitor', 'resolver',
+  that Python can call so far, 15 names in all: 'get', 'createPassManager',
+  'deletePassManager', 'registerElementPass', 'registerPropertyPass',
+  'registerPropertyPassOnBuiltinType', 'analyze', 'visitor', 'resolver',
   'findPropertyUsePasses', 'analyzeWrite', 'analyzeRead', 'analyzeCall',
   'analyzeBinding', 'addBindingSourceLocations'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
@@ -63,22 +64,12 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const PassManagerPrivate *QQmlSA::PassManagerPrivate::get(const
     PassManager *manager)': takes in Python what 'PassManagerPrivate
     *QQmlSA::PassManagerPrivate::get(PassManager *manager)' takes.
-  - Qt's 'bool QQmlSA::PassManagerPrivate::registerPropertyPass(std::
-    shared_ptr<PropertyPass> pass, QAnyStringView moduleName, QAnyStringView
-    typeName, QAnyStringView propertyName, bool allowInheritance)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool
-    QQmlSA::PassManagerPrivate::registerPropertyPassOnBuiltinType(std::
-    shared_ptr<PropertyPass> pass, QAnyStringView typeName, QAnyStringView
-    propertyName, bool allowInheritance)': takes a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
 
-  6 of the 22 functions Qt declares: 4 forbidden; 1 cannot be called and
-  cannot be called through the meta-object and cannot be copied; 1 the
-  compiler refuses its ritual as it would be written here.
+  5 of the 22 functions Qt declares: 4 forbidden; 1 cannot be called and
+  cannot be called through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -92,8 +83,7 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlSA::PassManagerPrivate.
   - Each name of Qt's QQmlSA::PassManagerPrivate that has no cute function
-    yet, 'hasImportedModule', 'registerElementPass', 'registerPropertyPass',
-    'registerPropertyPassOnBuiltinType', holds a function that raises
+    yet, 'hasImportedModule', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -440,6 +430,140 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['QQmlSA.ElementPass'])
+  @overload(NoneType)
+  def registerElementPass(self, pass_: Optional[QQmlSA.ElementPass]) -> None:
+    """
+    Calls Qt's 'void QQmlSA::PassManagerPrivate::registerElementPass(std::
+    unique_ptr<ElementPass> pass)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-passmanagerprivate.html#registerElementPass
+
+    Parameters
+    ----------
+
+    pass_ : Optional[QQmlSA.ElementPass]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QQmlSA::ElementPass> of C++; Python must have owned it
+      alone. None is passed on as no object.
+    """
+    #  void QQmlSA::PassManagerPrivate::registerElementPass(std::
+    #      unique_ptr<ElementPass> pass)
+    self.uglySide.call(
+        'ritual_ZN6QQmlSA18PassManagerPrivate19registerElementPassESt10uniq'
+        'ue_ptrINS_11ElementPassESt14default_deleteIS2_EE',
+        self._addressOf(pass_),
+    )
+
+  @overload(WAIT['QQmlSA.PropertyPass'], str, str)
+  @overload(NoneType, str, str)
+  @overload(WAIT['QQmlSA.PropertyPass'], str, str, str)
+  @overload(NoneType, str, str, str)
+  @overload(WAIT['QQmlSA.PropertyPass'], str, str, str, bool)
+  @overload(NoneType, str, str, str, bool)
+  def registerPropertyPass(
+      self,
+      pass_: Optional[QQmlSA.PropertyPass],
+      moduleName: str,
+      typeName: str,
+      propertyName: str = '',
+      allowInheritance: bool = True,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQmlSA::PassManagerPrivate::registerPropertyPass(std::
+    shared_ptr<PropertyPass> pass, QAnyStringView moduleName, QAnyStringView
+    typeName, QAnyStringView propertyName, bool allowInheritance)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-passmanagerprivate.html
+
+    Parameters
+    ----------
+
+    pass_ : Optional[QQmlSA.PropertyPass]
+      Passed on as a std::shared_ptr<QQmlSA::PropertyPass> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    moduleName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    typeName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    propertyName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    allowInheritance : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  bool QQmlSA::PassManagerPrivate::registerPropertyPass(std::
+    #      shared_ptr<PropertyPass> pass, QAnyStringView moduleName,
+    #      QAnyStringView typeName, QAnyStringView propertyName, bool
+    #      allowInheritance)
+    return self.uglySide.call(
+        'ritual_ZN6QQmlSA18PassManagerPrivate20registerPropertyPassESt10sha'
+        'red_ptrINS_12PropertyPassEE14QAnyStringViewS4_S4_b',
+        self._sharedOf(pass_, 'QtQmlCompiler',
+        'QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass'), moduleName,
+        typeName, propertyName, allowInheritance,
+    )
+
+  @overload(WAIT['QQmlSA.PropertyPass'], str)
+  @overload(NoneType, str)
+  @overload(WAIT['QQmlSA.PropertyPass'], str, str)
+  @overload(NoneType, str, str)
+  @overload(WAIT['QQmlSA.PropertyPass'], str, str, bool)
+  @overload(NoneType, str, str, bool)
+  def registerPropertyPassOnBuiltinType(
+      self,
+      pass_: Optional[QQmlSA.PropertyPass],
+      typeName: str,
+      propertyName: str = '',
+      allowInheritance: bool = True,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQmlSA::PassManagerPrivate::registerPropertyPassOnBuiltinType(std::
+    shared_ptr<PropertyPass> pass, QAnyStringView typeName, QAnyStringView
+    propertyName, bool allowInheritance)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-passmanagerprivate.html
+
+    Parameters
+    ----------
+
+    pass_ : Optional[QQmlSA.PropertyPass]
+      Passed on as a std::shared_ptr<QQmlSA::PropertyPass> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    typeName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    propertyName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    allowInheritance : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  bool QQmlSA::PassManagerPrivate::registerPropertyPassOnBuiltinType(
+    #      std::shared_ptr<PropertyPass> pass, QAnyStringView typeName,
+    #      QAnyStringView propertyName, bool allowInheritance)
+    return self.uglySide.call(
+        'ritual_ZN6QQmlSA18PassManagerPrivate33registerPropertyPassOnBuilti'
+        'nTypeESt10shared_ptrINS_12PropertyPassEE14QAnyStringViewS4_b',
+        self._sharedOf(pass_, 'QtQmlCompiler',
+        'QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass'), typeName,
+        propertyName, allowInheritance,
+    )
+
   @overload(WAIT['QQmlSA.Element'])
   def analyze(self, root: QQmlSA.Element) -> None:
     """
@@ -765,52 +889,3 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def registerElementPass(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlSA::PassManagerPrivate::registerElementPass(std::
-    unique_ptr<ElementPass> pass)': the compiler refuses its ritual as it
-    would be written here: call to deleted constructor of
-    'std::unique_ptr<ElementPass>'.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PassManagerPrivate.registerElementPass' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlSA::PassManagerPrivate::registerElementPass(std::unique_ptr<Ele"
-        "mentPass> pass)': the compiler refuses its ritual as it would be "
-        "written here: call to deleted constructor of "
-        "'std::unique_ptr<ElementPass>'.")
-
-  @staticmethod
-  def registerPropertyPass(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlSA::PassManagerPrivate::registerPropertyPass(std::
-    shared_ptr<PropertyPass> pass, QAnyStringView moduleName, QAnyStringView
-    typeName, QAnyStringView propertyName, bool allowInheritance)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PassManagerPrivate.registerPropertyPass' has no cute "
-        "function yet. Qt's 'bool "
-        "QQmlSA::PassManagerPrivate::registerPropertyPass(std::shared_ptr<Pr"
-        "opertyPass> pass, QAnyStringView moduleName, QAnyStringView "
-        "typeName, QAnyStringView propertyName, bool allowInheritance)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def registerPropertyPassOnBuiltinType(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQmlSA::PassManagerPrivate::registerPropertyPassOnBuiltinType(std::
-    shared_ptr<PropertyPass> pass, QAnyStringView typeName, QAnyStringView
-    propertyName, bool allowInheritance)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PassManagerPrivate.registerPropertyPassOnBuiltinType' has "
-        "no cute function yet. Qt's 'bool "
-        "QQmlSA::PassManagerPrivate::registerPropertyPassOnBuiltinType(std::"
-        "shared_ptr<PropertyPass> pass, QAnyStringView typeName, "
-        "QAnyStringView propertyName, bool allowInheritance)': takes a type "
-        "Python has no way to hand over yet.")

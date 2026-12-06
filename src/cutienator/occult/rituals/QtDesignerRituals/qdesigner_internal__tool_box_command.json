@@ -40,6 +40,18 @@
     ],
     "ritual_set_18qdesigner_internal14ToolBoxCommand10m_itemIcon": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ToolBoxCommand9m_toolBox": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ToolBoxCommand9m_toolBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ToolBoxCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ToolBoxCommand8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

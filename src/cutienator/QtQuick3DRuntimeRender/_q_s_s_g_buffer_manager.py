@@ -32,7 +32,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMutex
   from ..QtGui import QRhiResourceUpdateBatch
-  from ..QtQuick3DUtils import QSSGBounds3, QSSGRenderTextureFormat
+  from ..QtQuick3DUtils import QSSGBounds3, QSSGMeshBVH
+  from ..QtQuick3DUtils import QSSGRenderTextureFormat
   from . import QSSGLoadedTexture, QSSGMeshProcessingOptions
   from . import QSSGRenderContextInterface, QSSGRenderExtension
   from . import QSSGRenderGeometry, QSSGRenderImage, QSSGRenderImageTexture
@@ -73,18 +74,18 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGBufferManager that has a ritual and that Python
-  can call so far, 41 names in all: 'setRenderContextInterface',
+  can call so far, 42 names in all: 'setRenderContextInterface',
   'releaseCachedResources', 'releaseResourcesForLayer', 'loadRenderImage',
   'loadTextureData', 'loadLightmap', 'loadSkinmap', 'getMeshForPicking',
   'getModelBounds', 'loadMesh', 'loadLightmapMesh',
   'cleanupUnreferencedBuffers', 'resetUsageCounters', 'releaseGeometry',
   'releaseTextureData', 'releaseExtensionResult', 'releaseUserRenderPass',
-  'commitBufferResourceUpdates', 'processResourceLoader', 'loadMeshData',
-  'registerExtensionResult', 'toRhiFormat', 'registerMeshData',
-  'unregisterMeshData', 'runtimeMeshSourceName', 'primitivePath',
-  'meshUpdateMutex', 'increaseMemoryStat', 'decreaseMemoryStat',
-  'setLightmapSource', 'setCurrentlyLightmapBaking', 'clear',
-  'meshBufferUpdateBatch', 'loadPrimitive', 'setRhiTexture',
+  'commitBufferResourceUpdates', 'processResourceLoader', 'loadMeshBVH',
+  'loadMeshData', 'registerExtensionResult', 'toRhiFormat',
+  'registerMeshData', 'unregisterMeshData', 'runtimeMeshSourceName',
+  'primitivePath', 'meshUpdateMutex', 'increaseMemoryStat',
+  'decreaseMemoryStat', 'setLightmapSource', 'setCurrentlyLightmapBaking',
+  'clear', 'meshBufferUpdateBatch', 'loadPrimitive', 'setRhiTexture',
   'loadRenderMesh', 'createRenderMesh', 'createEnvironmentMap',
   'releaseMesh', 'releaseImage', 'validateLightmap'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
@@ -99,14 +100,6 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGBufferManager::~QSSGBufferManager()': the destructor: Python
     never removes a C++ QSSGBufferManager.
-  - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
-    QSSGRenderPath &inSourcePath)': gives a type Python has no way to take
-    yet.
-  - Qt's 'std::unique_ptr<QSSGMeshBVH>
-    QSSGBufferManager::loadMeshBVH(QSSGRenderGeometry *geometry)': gives a
-    type Python has no way to take yet.
-  - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
-    QSSGMesh::Mesh &mesh)': gives a type Python has no way to take yet.
   - Qt's 'const QHash<ImageCacheKey, ImageData>
     &QSSGBufferManager::getImageMap() const': gives
     'QHash<QSSGBufferManager::ImageCacheKey, QSSGBufferManager::ImageData>',
@@ -148,8 +141,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QSSGBufferManager.
   - Each name of Qt's QSSGBufferManager that has no cute function yet,
     'getCustomMeshMap', 'getCustomTextureMap', 'getImageMap', 'getMeshMap',
-    'getSGImageMap', 'loadMeshBVH', 'registerUserRenderPassManager', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'getSGImageMap', 'registerUserRenderPassManager', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGBufferManager, each a class in here as in
@@ -1510,6 +1503,108 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSSGRenderPath)
+  def loadMeshBVH(inSourcePath: QSSGRenderPath) -> Optional[QSSGMeshBVH]:
+    """
+    Calls Qt's 'std::unique_ptr<QSSGMeshBVH>
+    QSSGBufferManager::loadMeshBVH(const QSSGRenderPath &inSourcePath)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgbuffermanager.html#loadMeshBVH
+
+    Parameters
+    ----------
+
+    inSourcePath : QSSGRenderPath
+      Passed on as a value: Qt reads the C++ QSSGRenderPath, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGMeshBVH]
+      The object Qt gave out of its std::unique_ptr<QSSGMeshBVH>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
+    #      QSSGRenderPath &inSourcePath)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGBufferManager11loadMeshBVHERK14QSSGRenderPath',
+        CuteMixin._valueOf(inSourcePath),
+    )
+    from ..QtQuick3DUtils import QSSGMeshBVH
+    return QSSGMeshBVH._cuteTaken(address)
+
+  @staticmethod
+  @overload(QSSGRenderGeometry)
+  @overload(NoneType)
+  def loadMeshBVH(
+      geometry: Optional[QSSGRenderGeometry],
+  ) -> Optional[QSSGMeshBVH]:
+    """
+    Calls Qt's 'std::unique_ptr<QSSGMeshBVH>
+    QSSGBufferManager::loadMeshBVH(QSSGRenderGeometry *geometry)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgbuffermanager.html#loadMeshBVH
+
+    Parameters
+    ----------
+
+    geometry : Optional[QSSGRenderGeometry]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QSSGMeshBVH]
+      The object Qt gave out of its std::unique_ptr<QSSGMeshBVH>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QSSGMeshBVH>
+    #      QSSGBufferManager::loadMeshBVH(QSSGRenderGeometry *geometry)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGBufferManager11loadMeshBVHEP18QSSGRenderGeometry',
+        CuteMixin._addressOf(geometry),
+    )
+    from ..QtQuick3DUtils import QSSGMeshBVH
+    return QSSGMeshBVH._cuteTaken(address)
+
+  @staticmethod
+  @overload(WAIT['QSSGMesh.Mesh'])
+  def loadMeshBVH(mesh: QSSGMesh.Mesh) -> Optional[QSSGMeshBVH]:
+    """
+    Calls Qt's 'std::unique_ptr<QSSGMeshBVH>
+    QSSGBufferManager::loadMeshBVH(const QSSGMesh::Mesh &mesh)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgbuffermanager.html#loadMeshBVH
+
+    Parameters
+    ----------
+
+    mesh : QSSGMesh.Mesh
+      Passed on as a value: Qt reads the C++ QSSGMesh::Mesh, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGMeshBVH]
+      The object Qt gave out of its std::unique_ptr<QSSGMeshBVH>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
+    #      QSSGMesh::Mesh &mesh)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGBufferManager11loadMeshBVHERKN8QSSGMesh4MeshE',
+        CuteMixin._valueOf(mesh),
+    )
+    from ..QtQuick3DUtils import QSSGMeshBVH
+    return QSSGMeshBVH._cuteTaken(address)
 
   @staticmethod
   @overload(QSSGRenderPath)
@@ -3285,29 +3380,6 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
         "&QSSGBufferManager::getSGImageMap() const': gives "
         "'QHash<QSGTexture *, QSSGBufferManager::ImageData>', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def loadMeshBVH(*__, **_) -> Never:
-    """
-    - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
-      QSSGRenderPath &inSourcePath)': gives a type Python has no way to take
-      yet.
-    - Qt's 'std::unique_ptr<QSSGMeshBVH>
-      QSSGBufferManager::loadMeshBVH(QSSGRenderGeometry *geometry)': gives a
-      type Python has no way to take yet.
-    - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
-      QSSGMesh::Mesh &mesh)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.loadMeshBVH' has no cute function yet. Qt's "
-        "'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const "
-        "QSSGRenderPath &inSourcePath)': gives a type Python has no way to "
-        "take yet. Qt's 'std::unique_ptr<QSSGMeshBVH> "
-        "QSSGBufferManager::loadMeshBVH(QSSGRenderGeometry *geometry)': "
-        "gives a type Python has no way to take yet. Qt's "
-        "'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const "
-        "QSSGMesh::Mesh &mesh)': gives a type Python has no way to take yet."
-    )
 
   @staticmethod
   def registerUserRenderPassManager(*__, **_) -> Never:

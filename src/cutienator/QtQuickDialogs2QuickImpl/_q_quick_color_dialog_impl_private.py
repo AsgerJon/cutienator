@@ -55,9 +55,9 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   'attachedOrWarn', 'handleClick', 'eyeDropperEnter', 'eyeDropperLeave',
   'eyeDropperPointerMoved', 'alphaSliderMoved'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
-  QQuickColorDialogImplPrivate that Python can read are attributes, 5 in all:
-  'm_hsva', 'm_eyeDropperPreviousColor', 'm_eyeDropperMode', 'm_showAlpha',
-  'm_hsl'; see the section 'NAMESPACE'.
+  QQuickColorDialogImplPrivate that Python can read are attributes, 7 in all:
+  'options', 'm_hsva', 'm_eyeDropperWindow', 'm_eyeDropperPreviousColor',
+  'm_eyeDropperMode', 'm_showAlpha', 'm_hsl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +67,12 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     *QQuickColorDialogImplPrivate::q_func()' takes.
   - Qt's 'QQuickColorDialogImplPrivate::~QQuickColorDialogImplPrivate()': the
     destructor: Python never removes a C++ QQuickColorDialogImplPrivate.
+  - Qt's 'writes the data member QSharedPointer<QColorDialogOptions>
+    QQuickColorDialogImplPrivate::options': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickWindow>
+    QQuickColorDialogImplPrivate::m_eyeDropperWindow': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -145,7 +151,9 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  options = Field()
   m_hsva = Field()
+  m_eyeDropperWindow = Field()
   m_eyeDropperPreviousColor = Field()
   m_eyeDropperMode = Field()
   m_showAlpha = Field()
@@ -156,6 +164,23 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @options.GET
+  def _getOptions(self) -> Optional[QColorDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QColorDialogOptions>
+    QQuickColorDialogImplPrivate::options'.
+    """
+    #  reads the data member QSharedPointer<QColorDialogOptions>
+    #      QQuickColorDialogImplPrivate::options
+    address = self.uglySide.call(
+        'ritual_get_28QQuickColorDialogImplPrivate7options',
+    )
+    from ..QtGui import QColorDialogOptions
+    return QColorDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickColorDialogImplPrivate__qsp_QColorDialogOptions')
 
   @m_hsva.GET
   def _getM_hsva(self) -> HSVA:
@@ -171,6 +196,20 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import HSVA
     return HSVA._cuteInside(address, self)
+
+  @m_eyeDropperWindow.GET
+  def _getM_eyeDropperWindow(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindow>
+    QQuickColorDialogImplPrivate::m_eyeDropperWindow'.
+    """
+    #  reads the data member QPointer<QQuickWindow>
+    #      QQuickColorDialogImplPrivate::m_eyeDropperWindow
+    address = self.uglySide.call(
+        'ritual_get_28QQuickColorDialogImplPrivate18m_eyeDropperWindow',
+    )
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   @m_eyeDropperPreviousColor.GET
   def _getM_eyeDropperPreviousColor(self) -> QColor:

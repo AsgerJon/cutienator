@@ -82,6 +82,21 @@
     ],
     "ritual_own_ZNK25QPlatformFileDialogHelper14isSupportedUrlERK4QUrl": [
       "bool", "address", "address"
+    ],
+    "ritual_get_25QPlatformFileDialogHelper9m_options": [
+      "address", "address"
+    ],
+    "ritual_set_25QPlatformFileDialogHelper9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QPlatformFileDialogHelper__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QPlatformFileDialogHelper__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QPlatformFileDialogHelper__qsp_QFileDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

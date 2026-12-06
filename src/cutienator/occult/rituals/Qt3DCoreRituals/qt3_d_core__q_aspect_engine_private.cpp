@@ -345,3 +345,47 @@ QList<Qt3DCore::QNode *> *ritual_own_ZNK8Qt3DCore20QAspectEnginePrivate11lookupN
       self->Qt3DCore::QAspectEnginePrivate::lookupNodes(
           *ids));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DCore/qentity.h>
+
+//  reads the data member QSharedPointer<QEntity>
+//      Qt3DCore::QAspectEnginePrivate::m_root
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QEntity> *ritual_get_8Qt3DCore20QAspectEnginePrivate6m_root(
+    Qt3DCore::QAspectEnginePrivate *self) {
+  return new QSharedPointer<Qt3DCore::QEntity>(self->m_root);
+}
+
+//  writes the data member QSharedPointer<QEntity>
+//      Qt3DCore::QAspectEnginePrivate::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QAspectEnginePrivate6m_root(
+    Qt3DCore::QAspectEnginePrivate *self,
+    const QSharedPointer<Qt3DCore::QEntity> *value) {
+  self->m_root = value ? *value : QSharedPointer<Qt3DCore::QEntity>();
+}
+
+//  a QSharedPointer<Qt3DCore::QEntity> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_Qt3DCore_QAspectEnginePrivate__qsp_Qt3DCore_QEntity(
+    QSharedPointer<Qt3DCore::QEntity> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DCore::QEntity> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QEntity> *ritual_share_Qt3DCore_QAspectEnginePrivate__qsp_Qt3DCore_QEntity(
+    Qt3DCore::QEntity *self) {
+  return new QSharedPointer<Qt3DCore::QEntity>(self);
+}
+
+//  a QSharedPointer<Qt3DCore::QEntity> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DCore_QAspectEnginePrivate__qsp_Qt3DCore_QEntity(
+    QSharedPointer<Qt3DCore::QEntity> *self) {
+  delete self;
+}

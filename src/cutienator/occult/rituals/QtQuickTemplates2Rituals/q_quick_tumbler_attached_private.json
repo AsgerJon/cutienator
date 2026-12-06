@@ -33,6 +33,12 @@
     ],
     "ritual_set_28QQuickTumblerAttachedPrivate12displacement": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_28QQuickTumblerAttachedPrivate7tumbler": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickTumblerAttachedPrivate7tumbler": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -289,6 +289,31 @@
     "ritual_get_21QQuick3DSceneRenderer11profilingId": ["int", "address"],
     "ritual_set_21QQuick3DSceneRenderer11profilingId": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer11m_sgContext": ["address", "address"],
+    "ritual_set_21QQuick3DSceneRenderer11m_sgContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer12winAttacment": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer12winAttacment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer13m_renderStats": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer13m_renderStats": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_share_QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface": [
+      "nothing", "address"
     ]
   }
 }

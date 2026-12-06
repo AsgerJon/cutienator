@@ -55,8 +55,10 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
   that Python can call so far, 3 names in all: 'get', 'q_func',
   'setVideoSink'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QMediaCaptureSessionPrivate that Python can read are
-  attributes, 2 in all: 'audioInput', 'audioOutput'; see the section
-  'NAMESPACE'.
+  attributes, 12 in all: 'audioInput', 'audioBufferInput', 'audioOutput',
+  'camera', 'nativeVideoSource', 'screenCapture', 'windowCapture',
+  'videoFrameInput', 'imageCapture', 'recorder', 'videoSink', 'videoOutput';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +66,36 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
   - Qt's 'const QMediaCaptureSession *QMediaCaptureSessionPrivate::q_func()
     const': takes in Python what 'QMediaCaptureSession
     *QMediaCaptureSessionPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QAudioBufferInput>
+    QMediaCaptureSessionPrivate::audioBufferInput': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QCamera>
+    QMediaCaptureSessionPrivate::camera': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QMediaCaptureSessionPrivate::nativeVideoSource': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QScreenCapture>
+    QMediaCaptureSessionPrivate::screenCapture': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWindowCapture>
+    QMediaCaptureSessionPrivate::windowCapture': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QVideoFrameInput>
+    QMediaCaptureSessionPrivate::videoFrameInput': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QImageCapture>
+    QMediaCaptureSessionPrivate::imageCapture': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMediaRecorder>
+    QMediaCaptureSessionPrivate::recorder': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QVideoSink>
+    QMediaCaptureSessionPrivate::videoSink': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QMediaCaptureSessionPrivate::videoOutput': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -142,7 +174,17 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   audioInput = Field()
+  audioBufferInput = Field()
   audioOutput = Field()
+  camera = Field()
+  nativeVideoSource = Field()
+  screenCapture = Field()
+  windowCapture = Field()
+  videoFrameInput = Field()
+  imageCapture = Field()
+  recorder = Field()
+  videoSink = Field()
+  videoOutput = Field()
 
   #  Virtual Variables
 
@@ -164,6 +206,20 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
     from . import QAudioInput
     return QAudioInput._cuteAt(address)
 
+  @audioBufferInput.GET
+  def _getAudioBufferInput(self) -> Optional[QAudioBufferInput]:
+    """
+    Reads Qt's data member 'QPointer<QAudioBufferInput>
+    QMediaCaptureSessionPrivate::audioBufferInput'.
+    """
+    #  reads the data member QPointer<QAudioBufferInput>
+    #      QMediaCaptureSessionPrivate::audioBufferInput
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate16audioBufferInput',
+    )
+    from . import QAudioBufferInput
+    return QAudioBufferInput._cuteAt(address)
+
   @audioOutput.GET
   def _getAudioOutput(self) -> Optional[QAudioOutput]:
     """
@@ -177,6 +233,132 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
     )
     from . import QAudioOutput
     return QAudioOutput._cuteAt(address)
+
+  @camera.GET
+  def _getCamera(self) -> Optional[QCamera]:
+    """
+    Reads Qt's data member 'QPointer<QCamera>
+    QMediaCaptureSessionPrivate::camera'.
+    """
+    #  reads the data member QPointer<QCamera>
+    #      QMediaCaptureSessionPrivate::camera
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate6camera',
+    )
+    from . import QCamera
+    return QCamera._cuteAt(address)
+
+  @nativeVideoSource.GET
+  def _getNativeVideoSource(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QMediaCaptureSessionPrivate::nativeVideoSource'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QMediaCaptureSessionPrivate::nativeVideoSource
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate17nativeVideoSource',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @screenCapture.GET
+  def _getScreenCapture(self) -> Optional[QScreenCapture]:
+    """
+    Reads Qt's data member 'QPointer<QScreenCapture>
+    QMediaCaptureSessionPrivate::screenCapture'.
+    """
+    #  reads the data member QPointer<QScreenCapture>
+    #      QMediaCaptureSessionPrivate::screenCapture
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate13screenCapture',
+    )
+    from . import QScreenCapture
+    return QScreenCapture._cuteAt(address)
+
+  @windowCapture.GET
+  def _getWindowCapture(self) -> Optional[QWindowCapture]:
+    """
+    Reads Qt's data member 'QPointer<QWindowCapture>
+    QMediaCaptureSessionPrivate::windowCapture'.
+    """
+    #  reads the data member QPointer<QWindowCapture>
+    #      QMediaCaptureSessionPrivate::windowCapture
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate13windowCapture',
+    )
+    from . import QWindowCapture
+    return QWindowCapture._cuteAt(address)
+
+  @videoFrameInput.GET
+  def _getVideoFrameInput(self) -> Optional[QVideoFrameInput]:
+    """
+    Reads Qt's data member 'QPointer<QVideoFrameInput>
+    QMediaCaptureSessionPrivate::videoFrameInput'.
+    """
+    #  reads the data member QPointer<QVideoFrameInput>
+    #      QMediaCaptureSessionPrivate::videoFrameInput
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate15videoFrameInput',
+    )
+    from . import QVideoFrameInput
+    return QVideoFrameInput._cuteAt(address)
+
+  @imageCapture.GET
+  def _getImageCapture(self) -> Optional[QImageCapture]:
+    """
+    Reads Qt's data member 'QPointer<QImageCapture>
+    QMediaCaptureSessionPrivate::imageCapture'.
+    """
+    #  reads the data member QPointer<QImageCapture>
+    #      QMediaCaptureSessionPrivate::imageCapture
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate12imageCapture',
+    )
+    from . import QImageCapture
+    return QImageCapture._cuteAt(address)
+
+  @recorder.GET
+  def _getRecorder(self) -> Optional[QMediaRecorder]:
+    """
+    Reads Qt's data member 'QPointer<QMediaRecorder>
+    QMediaCaptureSessionPrivate::recorder'.
+    """
+    #  reads the data member QPointer<QMediaRecorder>
+    #      QMediaCaptureSessionPrivate::recorder
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate8recorder',
+    )
+    from . import QMediaRecorder
+    return QMediaRecorder._cuteAt(address)
+
+  @videoSink.GET
+  def _getVideoSink(self) -> Optional[QVideoSink]:
+    """
+    Reads Qt's data member 'QPointer<QVideoSink>
+    QMediaCaptureSessionPrivate::videoSink'.
+    """
+    #  reads the data member QPointer<QVideoSink>
+    #      QMediaCaptureSessionPrivate::videoSink
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate9videoSink',
+    )
+    from . import QVideoSink
+    return QVideoSink._cuteAt(address)
+
+  @videoOutput.GET
+  def _getVideoOutput(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QMediaCaptureSessionPrivate::videoOutput'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QMediaCaptureSessionPrivate::videoOutput
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate11videoOutput',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

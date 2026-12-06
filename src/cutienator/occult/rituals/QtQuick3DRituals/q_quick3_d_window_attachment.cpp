@@ -547,3 +547,66 @@ void ritual_set_24QQuick3DWindowAttachment20resourceCleanupQueue(
     const QSet<QSSGRenderGraphObject *> *value) {
   self->resourceCleanupQueue = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/qquickwindow.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
+
+//  reads the data member QPointer<QQuickWindow>
+//      QQuick3DWindowAttachment::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_24QQuick3DWindowAttachment8m_window(
+    QQuick3DWindowAttachment *self) {
+  return (self->m_window).data();
+}
+
+//  writes the data member QPointer<QQuickWindow>
+//      QQuick3DWindowAttachment::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DWindowAttachment8m_window(
+    QQuick3DWindowAttachment *self,
+    QQuickWindow *value) {
+  self->m_window = QPointer<QQuickWindow>(value);
+}
+
+//  reads the data member std::shared_ptr<QSSGRenderContextInterface>
+//      QQuick3DWindowAttachment::m_rci
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderContextInterface> *ritual_get_24QQuick3DWindowAttachment5m_rci(
+    QQuick3DWindowAttachment *self) {
+  return new std::shared_ptr<QSSGRenderContextInterface>(self->m_rci);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderContextInterface>
+//      QQuick3DWindowAttachment::m_rci
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DWindowAttachment5m_rci(
+    QQuick3DWindowAttachment *self,
+    const std::shared_ptr<QSSGRenderContextInterface> *value) {
+  self->m_rci = value ? *value : std::shared_ptr<QSSGRenderContextInterface>();
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderContextInterface *ritual_get_QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface(
+    std::shared_ptr<QSSGRenderContextInterface> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderContextInterface> *ritual_share_QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface(
+    QSSGRenderContextInterface *self) {
+  return new std::shared_ptr<QSSGRenderContextInterface>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderContextInterface> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface(
+    std::shared_ptr<QSSGRenderContextInterface> *self) {
+  delete self;
+}

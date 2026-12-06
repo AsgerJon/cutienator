@@ -61,6 +61,15 @@
     ],
     "ritual_own_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QStringE": [
       "address", "address", "address"
+    ],
+    "ritual_get_Qt3DCore_QCoreAspect__qsp_Qt3DCore_QAspectJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DCore_QCoreAspect__qsp_Qt3DCore_QAspectJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DCore_QCoreAspect__qsp_Qt3DCore_QAspectJob": [
+      "nothing", "address"
     ]
   }
 }

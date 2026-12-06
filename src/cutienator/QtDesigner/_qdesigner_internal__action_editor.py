@@ -75,12 +75,12 @@ class ActionEditor(QDesignerActionEditorInterface):
   'contextMenuRequested', 'deleteActions', 'copyActions', 'restoreSettings',
   'saveSettings', 'updateViewModeActions'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's
-  qdesigner_internal::ActionEditor that Python can read are attributes, 17 in
-  all: 'm_core', 'm_actionGroups', 'm_actionView', 'm_actionNew',
-  'm_actionEdit', 'm_actionNavigateToSlot', 'm_actionCopy', 'm_actionCut',
-  'm_actionPaste', 'm_actionSelectAll', 'm_actionDelete', 'm_viewModeGroup',
-  'm_iconViewAction', 'm_listViewAction', 'm_filter', 'm_filterWidget',
-  'm_withinSelectAction'; see the section 'NAMESPACE'.
+  qdesigner_internal::ActionEditor that Python can read are attributes, 18 in
+  all: 'm_core', 'm_formWindow', 'm_actionGroups', 'm_actionView',
+  'm_actionNew', 'm_actionEdit', 'm_actionNavigateToSlot', 'm_actionCopy',
+  'm_actionCut', 'm_actionPaste', 'm_actionSelectAll', 'm_actionDelete',
+  'm_viewModeGroup', 'm_iconViewAction', 'm_listViewAction', 'm_filter',
+  'm_filterWidget', 'm_withinSelectAction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +91,9 @@ class ActionEditor(QDesignerActionEditorInterface):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'qdesigner_internal::ActionEditor::~ActionEditor()': the destructor:
     Python never removes a C++ qdesigner_internal::ActionEditor.
+  - Qt's 'writes the data member QPointer<QDesignerFormWindowInterface>
+    qdesigner_internal::ActionEditor::m_formWindow': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -321,6 +324,7 @@ class ActionEditor(QDesignerActionEditorInterface):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_core = Field()
+  m_formWindow = Field()
   m_actionGroups = Field()
   m_actionView = Field()
   m_actionNew = Field()
@@ -357,6 +361,20 @@ class ActionEditor(QDesignerActionEditorInterface):
     )
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QPointer<QDesignerFormWindowInterface>
+    qdesigner_internal::ActionEditor::m_formWindow'.
+    """
+    #  reads the data member QPointer<QDesignerFormWindowInterface>
+    #      qdesigner_internal::ActionEditor::m_formWindow
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor12m_formWindow',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
 
   @m_actionGroups.GET
   def _getM_actionGroups(self) -> Optional[QListWidget]:

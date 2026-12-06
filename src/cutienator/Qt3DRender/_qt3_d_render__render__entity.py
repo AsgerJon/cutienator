@@ -57,10 +57,11 @@ class Entity(Qt3DRender.Render.BackendNode):
   'isTreeEnabled', 'layerIds', 'addRecursiveLayerId',
   'removeRecursiveLayerId', 'clearRecursiveLayerIds', 'd_func'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DRender::Render::Entity that Python can read are attributes, 21 in all:
-  'm_nodeManagers', 'm_parentLessTransform', 'm_transformComponent',
-  'm_materialComponent', 'm_cameraComponent', 'm_layerComponents',
-  'm_levelOfDetailComponents', 'm_rayCasterComponents',
+  Qt3DRender::Render::Entity that Python can read are attributes, 24 in all:
+  'm_nodeManagers', 'm_parentLessTransform', 'm_localBoundingVolume',
+  'm_worldBoundingVolume', 'm_worldBoundingVolumeWithChildren',
+  'm_transformComponent', 'm_materialComponent', 'm_cameraComponent',
+  'm_layerComponents', 'm_levelOfDetailComponents', 'm_rayCasterComponents',
   'm_shaderDataComponents', 'm_lightComponents',
   'm_environmentLightComponents', 'm_geometryRendererComponent',
   'm_pickingProxyComponent', 'm_objectPickerComponent',
@@ -98,6 +99,15 @@ class Entity(Qt3DRender.Render.BackendNode):
   - Qt's 'const EntityPrivate *Qt3DRender::Render::Entity::d_func() const':
     takes in Python what 'EntityPrivate
     *Qt3DRender::Render::Entity::d_func()' takes.
+  - Qt's 'writes the data member QSharedPointer<Sphere>
+    Qt3DRender::Render::Entity::m_localBoundingVolume': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<Sphere>
+    Qt3DRender::Render::Entity::m_worldBoundingVolume': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<Sphere>
+    Qt3DRender::Render::Entity::m_worldBoundingVolumeWithChildren': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -154,6 +164,9 @@ class Entity(Qt3DRender.Render.BackendNode):
   #  be changed has no function writing it, and writing it is refused.
   m_nodeManagers = Field()
   m_parentLessTransform = Field()
+  m_localBoundingVolume = Field()
+  m_worldBoundingVolume = Field()
+  m_worldBoundingVolumeWithChildren = Field()
   m_transformComponent = Field()
   m_materialComponent = Field()
   m_cameraComponent = Field()
@@ -204,6 +217,57 @@ class Entity(Qt3DRender.Render.BackendNode):
     return self.uglySide.call(
         'ritual_get_10Qt3DRender6Render6Entity21m_parentLessTransform',
     )
+
+  @m_localBoundingVolume.GET
+  def _getM_localBoundingVolume(self) -> Optional[Qt3DRender.Render.Sphere]:
+    """
+    Reads Qt's data member 'QSharedPointer<Qt3DRender::Render::Sphere>
+    Qt3DRender::Render::Entity::m_localBoundingVolume'.
+    """
+    #  reads the data member QSharedPointer<Sphere>
+    #      Qt3DRender::Render::Entity::m_localBoundingVolume
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Entity21m_localBoundingVolume',
+    )
+    return Qt3DRender.Render.Sphere._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_Render_Entity__qsp_Qt3DRender_Render_Sphere')
+
+  @m_worldBoundingVolume.GET
+  def _getM_worldBoundingVolume(self) -> Optional[Qt3DRender.Render.Sphere]:
+    """
+    Reads Qt's data member 'QSharedPointer<Qt3DRender::Render::Sphere>
+    Qt3DRender::Render::Entity::m_worldBoundingVolume'.
+    """
+    #  reads the data member QSharedPointer<Sphere>
+    #      Qt3DRender::Render::Entity::m_worldBoundingVolume
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Entity21m_worldBoundingVolume',
+    )
+    return Qt3DRender.Render.Sphere._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_Render_Entity__qsp_Qt3DRender_Render_Sphere')
+
+  @m_worldBoundingVolumeWithChildren.GET
+  def _getM_worldBoundingVolumeWithChildren(
+      self,
+  ) -> Optional[Qt3DRender.Render.Sphere]:
+    """
+    Reads Qt's data member 'QSharedPointer<Qt3DRender::Render::Sphere>
+    Qt3DRender::Render::Entity::m_worldBoundingVolumeWithChildren'.
+    """
+    #  reads the data member QSharedPointer<Sphere>
+    #      Qt3DRender::Render::Entity::m_worldBoundingVolumeWithChildren
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Entity33m_worldBoundingVolumeWithCh'
+        'ildren',
+    )
+    return Qt3DRender.Render.Sphere._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_Render_Entity__qsp_Qt3DRender_Render_Sphere')
 
   @m_transformComponent.GET
   def _getM_transformComponent(self) -> Qt3DCore.QNodeId:

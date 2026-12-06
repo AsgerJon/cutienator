@@ -82,9 +82,9 @@ class QQuick3DXrView(QQuick3DNode):
   'referenceSpaceChanged', 'depthSubmissionEnabledChanged',
   'multiViewRenderingEnabledChanged', 'view3d'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QQuick3DXrView that
-  Python can read are attributes, 5 in all: 'm_quitOnSessionEnd',
-  'm_inDestructor', 'm_isInitialized', 'm_xrItems', 'm_xrOrigin'; see the
-  section 'NAMESPACE'.
+  Python can read are attributes, 6 in all: 'm_pendingSceneEnvironment',
+  'm_quitOnSessionEnd', 'm_inDestructor', 'm_isInitialized', 'm_xrItems',
+  'm_xrOrigin'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +97,9 @@ class QQuick3DXrView(QQuick3DNode):
     removes a C++ QQuick3DXrView.
   - Qt's 'bool QQuick3DXrView::handleVirtualTouch(TouchTarget target, const
     QVector3D &pos, TouchState *touchState, QVector3D *offset)': takes a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuick3DSceneEnvironment>
+    QQuick3DXrView::m_pendingSceneEnvironment': a data member of a type
     Python has no way to hand over yet.
 
   What has no ritual
@@ -719,6 +722,7 @@ class QQuick3DXrView(QQuick3DNode):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_pendingSceneEnvironment = Field()
   m_quitOnSessionEnd = Field()
   m_inDestructor = Field()
   m_isInitialized = Field()
@@ -730,6 +734,22 @@ class QQuick3DXrView(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pendingSceneEnvironment.GET
+  def _getM_pendingSceneEnvironment(
+      self,
+  ) -> Optional[QQuick3DSceneEnvironment]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DSceneEnvironment>
+    QQuick3DXrView::m_pendingSceneEnvironment'.
+    """
+    #  reads the data member QPointer<QQuick3DSceneEnvironment>
+    #      QQuick3DXrView::m_pendingSceneEnvironment
+    address = self.uglySide.call(
+        'ritual_get_14QQuick3DXrView25m_pendingSceneEnvironment',
+    )
+    from ..QtQuick3D import QQuick3DSceneEnvironment
+    return QQuick3DSceneEnvironment._cuteAt(address)
 
   @m_quitOnSessionEnd.GET
   def _getM_quitOnSessionEnd(self) -> bool:

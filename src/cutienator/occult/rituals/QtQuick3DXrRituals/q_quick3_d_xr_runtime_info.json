@@ -32,6 +32,10 @@
     ],
     "ritual_ZNK21QQuick3DXrRuntimeInfo15graphicsApiNameEv": [
       "text", "address"
+    ],
+    "ritual_get_21QQuick3DXrRuntimeInfo11m_xrmanager": ["address", "address"],
+    "ritual_set_21QQuick3DXrRuntimeInfo11m_xrmanager": [
+      "nothing", "address", "address"
     ]
   }
 }

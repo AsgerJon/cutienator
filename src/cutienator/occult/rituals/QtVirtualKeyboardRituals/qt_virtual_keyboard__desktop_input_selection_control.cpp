@@ -657,3 +657,71 @@ void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl18m_handleWindo
     const QSize *value) {
   self->m_handleWindowSize = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/inputselectionhandle_p.h>
+
+//  reads the data member QSharedPointer<InputSelectionHandle>
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorSelectionHan
+//      dle
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl23m_anchorSelectionHandle(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return new QSharedPointer<QtVirtualKeyboard::InputSelectionHandle>(self->m_anchorSelectionHandle);
+}
+
+//  writes the data member QSharedPointer<InputSelectionHandle>
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorSelectionHan
+//      dle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl23m_anchorSelectionHandle(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> *value) {
+  self->m_anchorSelectionHandle = value ? *value : QSharedPointer<QtVirtualKeyboard::InputSelectionHandle>();
+}
+
+//  reads the data member QSharedPointer<InputSelectionHandle>
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_cursorSelectionHan
+//      dle
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl23m_cursorSelectionHandle(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return new QSharedPointer<QtVirtualKeyboard::InputSelectionHandle>(self->m_cursorSelectionHandle);
+}
+
+//  writes the data member QSharedPointer<InputSelectionHandle>
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_cursorSelectionHan
+//      dle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl23m_cursorSelectionHandle(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> *value) {
+  self->m_cursorSelectionHandle = value ? *value : QSharedPointer<QtVirtualKeyboard::InputSelectionHandle>();
+}
+
+//  a QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+QtVirtualKeyboard::InputSelectionHandle *ritual_get_QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtualKeyboard_InputSelectionHandle(
+    QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> *ritual_share_QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtualKeyboard_InputSelectionHandle(
+    QtVirtualKeyboard::InputSelectionHandle *self) {
+  return new QSharedPointer<QtVirtualKeyboard::InputSelectionHandle>(self);
+}
+
+//  a QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtualKeyboard_InputSelectionHandle(
+    QSharedPointer<QtVirtualKeyboard::InputSelectionHandle> *self) {
+  delete self;
+}

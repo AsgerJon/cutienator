@@ -58,10 +58,10 @@ class Scene2DManager(QObject):
   'stopAndClean', 'updateSizes', 'setItem', 'event', 'cleanup'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's Qt3DRender::Quick::Scene2DManager that
-  Python can read are attributes, 10 in all: 'm_rootItem', 'm_item',
-  'm_priv', 'm_id', 'm_renderPolicy', 'm_requested', 'm_initialized',
-  'm_renderSyncRequested', 'm_backendInitialized', 'm_mouseEnabled'; see the
-  section 'NAMESPACE'.
+  Python can read are attributes, 11 in all: 'm_rootItem', 'm_item',
+  'm_priv', 'm_sharedObject', 'm_id', 'm_renderPolicy', 'm_requested',
+  'm_initialized', 'm_renderSyncRequested', 'm_backendInitialized',
+  'm_mouseEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +73,9 @@ class Scene2DManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::Quick::Scene2DManager::~Scene2DManager()': the
     destructor: Python never removes a C++ Qt3DRender::Quick::Scene2DManager.
+  - Qt's 'writes the data member QSharedPointer<Scene2DSharedObject>
+    Qt3DRender::Quick::Scene2DManager::m_sharedObject': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -128,6 +131,7 @@ class Scene2DManager(QObject):
   m_rootItem = Field()
   m_item = Field()
   m_priv = Field()
+  m_sharedObject = Field()
   m_id = Field()
   m_renderPolicy = Field()
   m_requested = Field()
@@ -182,6 +186,27 @@ class Scene2DManager(QObject):
         'ritual_get_10Qt3DRender5Quick14Scene2DManager6m_priv',
     )
     return Qt3DRender.Quick.QScene2DPrivate._cuteAt(address)
+
+  @m_sharedObject.GET
+  def _getM_sharedObject(
+      self,
+  ) -> Optional[Qt3DRender.Quick.Scene2DSharedObject]:
+    """
+    Reads Qt's data member
+    'QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>
+    Qt3DRender::Quick::Scene2DManager::m_sharedObject'.
+    """
+    #  reads the data member QSharedPointer<Scene2DSharedObject>
+    #      Qt3DRender::Quick::Scene2DManager::m_sharedObject
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender5Quick14Scene2DManager14m_sharedObject',
+    )
+    return Qt3DRender.Quick.Scene2DSharedObject._cuteShared(
+        address,
+        'Qt3DQuickScene2D',
+        (
+            'Qt3DRender_Quick_Scene2DManager__qsp_Qt3DRender_Quick_Scene2D'
+            'SharedObject'))
 
   @m_id.GET
   def _getM_id(self) -> Qt3DCore.QNodeId:

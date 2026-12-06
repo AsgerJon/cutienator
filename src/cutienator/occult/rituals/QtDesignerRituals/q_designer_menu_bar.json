@@ -184,6 +184,16 @@
     ],
     "ritual_set_16QDesignerMenuBar19m_promotionTaskMenu": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QDesignerMenuBar12m_activeMenu": ["address", "address"],
+    "ritual_set_16QDesignerMenuBar12m_activeMenu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QDesignerMenuBar17m_lastFocusWidget": [
+      "address", "address"
+    ],
+    "ritual_set_16QDesignerMenuBar17m_lastFocusWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

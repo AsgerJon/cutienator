@@ -159,6 +159,12 @@
     ],
     "ritual_set_27QDeclarativeGeoMapQuickItem7matrix_": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem11sourceItem_": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem11sourceItem_": [
+      "nothing", "address", "address"
     ]
   }
 }

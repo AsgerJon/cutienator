@@ -38,6 +38,21 @@
     ],
     "ritual_ZNK26QSSGRenderContextInterface17perFrameAllocatorEv": [
       "address", "address"
+    ],
+    "ritual_get_26QSSGRenderContextInterface22m_shaderLibraryManager": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGRenderContextInterface22m_shaderLibraryManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRenderContextInterface__ssp_QSSGShaderLibraryManager": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRenderContextInterface__ssp_QSSGShaderLibraryManager": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRenderContextInterface__ssp_QSSGShaderLibraryManager": [
+      "nothing", "address"
     ]
   }
 }

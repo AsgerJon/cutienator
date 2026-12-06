@@ -560,3 +560,26 @@ QPlatformMediaRecorder *ritual_ZN22QPlatformMediaRecorderC1EP14QMediaRecorder(
     QMediaRecorder *parent) {
   return new CuteQPlatformMediaRecorder(parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qiodevice.h>
+
+//  reads the data member QPointer<QIODevice>
+//      QPlatformMediaRecorder::m_outputDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_22QPlatformMediaRecorder14m_outputDevice(
+    QPlatformMediaRecorder *self) {
+  return (self->m_outputDevice).data();
+}
+
+//  writes the data member QPointer<QIODevice>
+//      QPlatformMediaRecorder::m_outputDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformMediaRecorder14m_outputDevice(
+    QPlatformMediaRecorder *self,
+    QIODevice *value) {
+  self->m_outputDevice = QPointer<QIODevice>(value);
+}

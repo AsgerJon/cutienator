@@ -95,6 +95,10 @@
     "ritual_get_16QSplitterPrivate15opaqueResizeSet": ["bool", "address"],
     "ritual_set_16QSplitterPrivate15opaqueResizeSet": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSplitterPrivate10rubberBand": ["address", "address"],
+    "ritual_set_16QSplitterPrivate10rubberBand": [
+      "nothing", "address", "address"
     ]
   }
 }

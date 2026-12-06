@@ -55,6 +55,7 @@ from ._enum_expert import EnumExpert
 from ._flags_expert import FlagsExpert
 from ._duration_expert import DurationExpert
 from ._optional_expert import OptionalExpert
+from ._smart_pointer_expert import SmartPointerExpert
 from ._path_expert import PathExpert
 from ._address_expert import AddressExpert
 from ._function_address_expert import FunctionAddressExpert

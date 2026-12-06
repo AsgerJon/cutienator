@@ -65,6 +65,9 @@
     "ritual_get_19QAudioDevicePrivate9isDefault": ["bool", "address"],
     "ritual_set_19QAudioDevicePrivate9isDefault": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN19QAudioDevicePrivate18createQAudioDeviceESt10unique_ptrIS_St14default_deleteIS_EE": [
+      "address", "address"
     ]
   }
 }

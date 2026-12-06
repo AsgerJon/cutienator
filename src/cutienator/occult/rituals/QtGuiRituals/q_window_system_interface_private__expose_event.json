@@ -25,6 +25,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent6region": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent6window": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent6window": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,13 +47,21 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSGTransform that has a ritual and that Python can
   call so far, 7 names in all: 'setMatrix', 'matrix', 'isIdentity', '__eq__',
   '__ne__', 'compareTo', 'invertedData'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QSGTransform that Python can
+  read are attributes, 2 in all: 'm_matrixPtr', 'm_invertedPtr'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGTransform::~QSGTransform()': the destructor: Python removes its
     C++ QSGTransform by it, and has no other use for it.
+  - Qt's 'writes the data member QSharedPointer<QMatrix4x4>
+    QSGTransform::m_matrixPtr': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QSharedPointer<QMatrix4x4>
+    QSGTransform::m_invertedPtr': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -89,12 +98,49 @@ class QSGTransform(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGTransform, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_matrixPtr = Field()
+  m_invertedPtr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_matrixPtr.GET
+  def _getM_matrixPtr(self) -> Optional[QMatrix4x4]:
+    """
+    Reads Qt's data member 'QSharedPointer<QMatrix4x4>
+    QSGTransform::m_matrixPtr'.
+    """
+    #  reads the data member QSharedPointer<QMatrix4x4>
+    #      QSGTransform::m_matrixPtr
+    address = self.uglySide.call('ritual_get_12QSGTransform11m_matrixPtr')
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteShared(
+        address,
+        'QtQuick',
+        'QSGTransform__qsp_QMatrix4x4')
+
+  @m_invertedPtr.GET
+  def _getM_invertedPtr(self) -> Optional[QMatrix4x4]:
+    """
+    Reads Qt's data member 'QSharedPointer<QMatrix4x4>
+    QSGTransform::m_invertedPtr'.
+    """
+    #  reads the data member QSharedPointer<QMatrix4x4>
+    #      QSGTransform::m_invertedPtr
+    address = self.uglySide.call('ritual_get_12QSGTransform13m_invertedPtr')
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteShared(
+        address,
+        'QtQuick',
+        'QSGTransform__qsp_QMatrix4x4')
 
   def matrix(self) -> QMatrix4x4:
     """

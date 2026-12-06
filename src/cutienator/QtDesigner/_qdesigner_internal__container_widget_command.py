@@ -59,7 +59,8 @@ class ContainerWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   'containerExtension', 'init', 'removePage', 'addPage'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   qdesigner_internal::ContainerWidgetCommand that Python can read are
-  attributes, 1 in all: 'm_index'; see the section 'NAMESPACE'.
+  attributes, 3 in all: 'm_containerWidget', 'm_widget', 'm_index'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +69,12 @@ class ContainerWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     'qdesigner_internal::ContainerWidgetCommand::~ContainerWidgetCommand()':
     the destructor: Python never removes a C++
     qdesigner_internal::ContainerWidgetCommand.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ContainerWidgetCommand::m_containerWidget': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ContainerWidgetCommand::m_widget': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -110,6 +117,8 @@ class ContainerWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_containerWidget = Field()
+  m_widget = Field()
   m_index = Field()
 
   #  Virtual Variables
@@ -117,6 +126,35 @@ class ContainerWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_containerWidget.GET
+  def _getM_containerWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ContainerWidgetCommand::m_containerWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ContainerWidgetCommand::m_containerWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22ContainerWidgetCommand17m_contain'
+        'erWidget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ContainerWidgetCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ContainerWidgetCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22ContainerWidgetCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_index.GET
   def _getM_index(self) -> int:

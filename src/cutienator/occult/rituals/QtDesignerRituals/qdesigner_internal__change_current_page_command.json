@@ -43,6 +43,18 @@
     ],
     "ritual_set_18qdesigner_internal24ChangeCurrentPageCommand10m_newIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal24ChangeCurrentPageCommand17m_containerWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24ChangeCurrentPageCommand17m_containerWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24ChangeCurrentPageCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24ChangeCurrentPageCommand8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

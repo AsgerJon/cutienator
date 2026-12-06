@@ -52,15 +52,16 @@ class QQuickPalette(QQuickColorGroup):
   -----------
 
   Every function of Qt's QQuickPalette that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'active', 'inactive',
+  call so far, 26 names in all: 'metaObject', 'tr', 'active', 'inactive',
   'disabled', 'resetActive', 'resetInactive', 'resetDisabled',
   'currentColorGroup', 'setCurrentGroup', 'fromQPalette', 'toQPalette',
   'paletteProvider', 'setPaletteProvider', 'reset', 'inheritPalette',
   'setActive', 'setInactive', 'setDisabled', 'activeChanged',
-  'inactiveChanged', 'disabledChanged', 'registerColorGroup',
-  'defaultCurrentGroup'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQuickPalette that Python can read are
-  attributes, 1 in all: 'm_currentGroup'; see the section 'NAMESPACE'.
+  'inactiveChanged', 'disabledChanged', 'colorGroup', 'findColorGroup',
+  'registerColorGroup', 'defaultCurrentGroup'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QQuickPalette that Python
+  can read are attributes, 1 in all: 'm_currentGroup'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,12 +70,6 @@ class QQuickPalette(QQuickColorGroup):
     inner workings.
   - Qt's 'int QQuickPalette::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickColorGroup::GroupPtr
-    QQuickPalette::colorGroup(QPalette::ColorGroup groupTag) const': gives a
-    type Python has no way to take yet.
-  - Qt's 'QQuickColorGroup::GroupPtr
-    QQuickPalette::findColorGroup(QPalette::ColorGroup groupTag) const':
-    gives a type Python has no way to take yet.
   - Qt's 'bool QQuickPalette::isValidColorGroup(QPalette::ColorGroup
     groupTag, const QQuickColorGroup::GroupPtr &colorGroup) const': names
     'QQuickColorGroup::GroupPtr', which has no cute class yet.
@@ -100,9 +95,8 @@ class QQuickPalette(QQuickColorGroup):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickPalette that has no cute function yet,
-    'colorGroup', 'findColorGroup', 'isValidColorGroup', 'setColorGroup',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'isValidColorGroup', 'setColorGroup', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,6 +336,70 @@ class QQuickPalette(QQuickColorGroup):
     )
     from . import QQuickAbstractPaletteProvider
     return QQuickAbstractPaletteProvider._cuteAt(address)
+
+  @overload(QPalette.ColorGroup)
+  def colorGroup(
+      self,
+      groupTag: QPalette.ColorGroup,
+  ) -> Optional[QQuickColorGroup]:
+    """
+    Calls Qt's 'QQuickColorGroup::GroupPtr
+    QQuickPalette::colorGroup(QPalette::ColorGroup groupTag) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpalette.html#colorGroup
+
+    Parameters
+    ----------
+
+    groupTag : QPalette.ColorGroup
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QQuickColorGroup]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  QQuickColorGroup::GroupPtr
+    #      QQuickPalette::colorGroup(QPalette::ColorGroup groupTag) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QQuickPalette10colorGroupEN8QPalette10ColorGroupE',
+        groupTag.value,
+    )
+    return QQuickColorGroup._cuteAt(address)
+
+  @overload(QPalette.ColorGroup)
+  def findColorGroup(
+      self,
+      groupTag: QPalette.ColorGroup,
+  ) -> Optional[QQuickColorGroup]:
+    """
+    Calls Qt's 'QQuickColorGroup::GroupPtr
+    QQuickPalette::findColorGroup(QPalette::ColorGroup groupTag) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpalette.html#findColorGroup
+
+    Parameters
+    ----------
+
+    groupTag : QPalette.ColorGroup
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QQuickColorGroup]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  QQuickColorGroup::GroupPtr
+    #      QQuickPalette::findColorGroup(QPalette::ColorGroup groupTag) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QQuickPalette14findColorGroupEN8QPalette10ColorGroupE',
+        groupTag.value,
+    )
+    return QQuickColorGroup._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -662,32 +720,6 @@ class QQuickPalette(QQuickColorGroup):
         'QPalette10ColorGroupE',
         self._addressOf(group), groupTag.value,
     )
-
-  @staticmethod
-  def colorGroup(*__, **_) -> Never:
-    """
-    Qt's 'QQuickColorGroup::GroupPtr
-    QQuickPalette::colorGroup(QPalette::ColorGroup groupTag) const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPalette.colorGroup' has no cute function yet. Qt's "
-        "'QQuickColorGroup::GroupPtr "
-        "QQuickPalette::colorGroup(QPalette::ColorGroup groupTag) const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def findColorGroup(*__, **_) -> Never:
-    """
-    Qt's 'QQuickColorGroup::GroupPtr
-    QQuickPalette::findColorGroup(QPalette::ColorGroup groupTag) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPalette.findColorGroup' has no cute function yet. Qt's "
-        "'QQuickColorGroup::GroupPtr "
-        "QQuickPalette::findColorGroup(QPalette::ColorGroup groupTag) "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def isValidColorGroup(*__, **_) -> Never:

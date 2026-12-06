@@ -19,6 +19,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate9UserEvent9timestamp": [
       "nothing", "address", "unsigned long"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate9UserEvent6window": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate9UserEvent6window": [
+      "nothing", "address", "address"
     ]
   }
 }

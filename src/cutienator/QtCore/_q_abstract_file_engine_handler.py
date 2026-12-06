@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QAbstractFileEngine
 
 
 class QAbstractFileEngineHandler(CuteMixin, metaclass=MetaCute):
@@ -29,7 +33,8 @@ class QAbstractFileEngineHandler(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAbstractFileEngineHandler yet. None can be made from
+  Every function of Qt's QAbstractFileEngineHandler that has a ritual and
+  that Python can call so far, 1 name in all: 'create'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -37,9 +42,6 @@ class QAbstractFileEngineHandler(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QAbstractFileEngineHandler::~QAbstractFileEngineHandler()': the
     destructor: Python never removes a C++ QAbstractFileEngineHandler.
-  - Qt's 'std::unique_ptr<QAbstractFileEngine>
-    QAbstractFileEngineHandler::create(const QString &fileName) const': gives
-    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -60,8 +62,8 @@ class QAbstractFileEngineHandler(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractFileEngineHandler.
   - Each name of Qt's QAbstractFileEngineHandler that has no cute function
-    yet, '__init__', 'create', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +101,36 @@ class QAbstractFileEngineHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def create(self, fileName: str) -> Optional[QAbstractFileEngine]:
+    """
+    Calls Qt's 'std::unique_ptr<QAbstractFileEngine>
+    QAbstractFileEngineHandler::create(const QString &fileName) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractfileenginehandler.html#create
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QAbstractFileEngine]
+      The object Qt gave out of its std::unique_ptr<QAbstractFileEngine>,
+      which Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QAbstractFileEngine>
+    #      QAbstractFileEngineHandler::create(const QString &fileName) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QAbstractFileEngineHandler6createERK7QString', fileName,
+    )
+    from . import QAbstractFileEngine
+    return QAbstractFileEngine._cuteTaken(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,16 +180,3 @@ class QAbstractFileEngineHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QAbstractFileEngine>
-    QAbstractFileEngineHandler::create(const QString &fileName) const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngineHandler.create' has no cute function yet. Qt's "
-        "'std::unique_ptr<QAbstractFileEngine> "
-        "QAbstractFileEngineHandler::create(const QString &fileName) "
-        "const': gives a type Python has no way to take yet.")

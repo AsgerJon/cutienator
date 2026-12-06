@@ -106,14 +106,15 @@ class QDeclarativeGeoMap(QQuickItem):
   'setupMapView', 'populateMap', 'attachCopyrightNotice',
   'detachCopyrightNotice', 'mapMargins'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QDeclarativeGeoMap that
-  Python can read are attributes, 34 in all: 'm_window', 'm_plugin',
+  Python can read are attributes, 36 in all: 'm_window', 'm_plugin',
   'm_mappingManager', 'm_activeMapType', 'm_supportedMapTypes', 'm_mapViews',
-  'm_errorString', 'm_error', 'm_visibleRegion', 'm_color', 'm_cameraData',
-  'm_componentCompleted', 'm_pendingFitViewport', 'm_copyrightsVisible',
-  'm_maximumViewportLatitude', 'm_minimumViewportLatitude', 'm_initialized',
-  'm_sgNodeHasChanged', 'm_cameraCapabilities', 'm_minimumZoomLevel',
-  'm_maximumZoomLevel', 'm_userMinimumZoomLevel', 'm_userMaximumZoomLevel',
-  'm_minimumTilt', 'm_maximumTilt', 'm_userMinimumTilt', 'm_userMaximumTilt',
+  'm_map', 'm_copyrights', 'm_errorString', 'm_error', 'm_visibleRegion',
+  'm_color', 'm_cameraData', 'm_componentCompleted', 'm_pendingFitViewport',
+  'm_copyrightsVisible', 'm_maximumViewportLatitude',
+  'm_minimumViewportLatitude', 'm_initialized', 'm_sgNodeHasChanged',
+  'm_cameraCapabilities', 'm_minimumZoomLevel', 'm_maximumZoomLevel',
+  'm_userMinimumZoomLevel', 'm_userMaximumZoomLevel', 'm_minimumTilt',
+  'm_maximumTilt', 'm_userMinimumTilt', 'm_userMaximumTilt',
   'm_minimumFieldOfView', 'm_maximumFieldOfView', 'm_userMinimumFieldOfView',
   'm_userMaximumFieldOfView', 'm_copyNoticesVisible', 'm_maxChildZ',
   'm_visibleArea'; see the section 'NAMESPACE'.
@@ -131,6 +132,12 @@ class QDeclarativeGeoMap(QQuickItem):
     QList<QPointer<QDeclarativeGeoMapItemBase>> &mapItems, bool refine, bool
     onlyVisible)': names 'QList<QPointer<QDeclarativeGeoMapItemBase>>', which
     has no cute class yet.
+  - Qt's 'writes the data member QPointer<QGeoMap>
+    QDeclarativeGeoMap::m_map': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QDeclarativeGeoMapCopyrightNotice>
+    QDeclarativeGeoMap::m_copyrights': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -246,6 +253,8 @@ class QDeclarativeGeoMap(QQuickItem):
   m_activeMapType = Field()
   m_supportedMapTypes = Field()
   m_mapViews = Field()
+  m_map = Field()
+  m_copyrights = Field()
   m_errorString = Field()
   m_error = Field()
   m_visibleRegion = Field()
@@ -363,6 +372,30 @@ class QDeclarativeGeoMap(QQuickItem):
     )
     from . import QDeclarativeGeoMapItemView
     return QList[QDeclarativeGeoMapItemView]._cuteInside(address, self)
+
+  @m_map.GET
+  def _getM_map(self) -> Optional[QGeoMap]:
+    """
+    Reads Qt's data member 'QPointer<QGeoMap> QDeclarativeGeoMap::m_map'.
+    """
+    #  reads the data member QPointer<QGeoMap> QDeclarativeGeoMap::m_map
+    address = self.uglySide.call('ritual_get_18QDeclarativeGeoMap5m_map')
+    from . import QGeoMap
+    return QGeoMap._cuteAt(address)
+
+  @m_copyrights.GET
+  def _getM_copyrights(self) -> Optional[QDeclarativeGeoMapCopyrightNotice]:
+    """
+    Reads Qt's data member 'QPointer<QDeclarativeGeoMapCopyrightNotice>
+    QDeclarativeGeoMap::m_copyrights'.
+    """
+    #  reads the data member QPointer<QDeclarativeGeoMapCopyrightNotice>
+    #      QDeclarativeGeoMap::m_copyrights
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap12m_copyrights',
+    )
+    from . import QDeclarativeGeoMapCopyrightNotice
+    return QDeclarativeGeoMapCopyrightNotice._cuteAt(address)
 
   @m_errorString.GET
   def _getM_errorString(self) -> str:

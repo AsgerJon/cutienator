@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +55,20 @@ class CreateMenuBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::CreateMenuBarCommand that has a
   ritual and that Python can call so far, 3 names in all: 'init', 'undo',
-  'redo'. It can be made from Python, in 1 way; see '__init__'.
+  'redo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::CreateMenuBarCommand that Python can
+  read are attributes, 2 in all: 'm_mainWindow', 'm_menuBar'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QMainWindow>
+    qdesigner_internal::CreateMenuBarCommand::m_mainWindow': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMenuBar>
+    qdesigner_internal::CreateMenuBarCommand::m_menuBar': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,12 +100,49 @@ class CreateMenuBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::CreateMenuBarCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_mainWindow = Field()
+  m_menuBar = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mainWindow.GET
+  def _getM_mainWindow(self) -> Optional[QMainWindow]:
+    """
+    Reads Qt's data member 'QPointer<QMainWindow>
+    qdesigner_internal::CreateMenuBarCommand::m_mainWindow'.
+    """
+    #  reads the data member QPointer<QMainWindow>
+    #      qdesigner_internal::CreateMenuBarCommand::m_mainWindow
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20CreateMenuBarCommand12m_mainWindo'
+        'w',
+    )
+    from ..QtWidgets import QMainWindow
+    return QMainWindow._cuteAt(address)
+
+  @m_menuBar.GET
+  def _getM_menuBar(self) -> Optional[QMenuBar]:
+    """
+    Reads Qt's data member 'QPointer<QMenuBar>
+    qdesigner_internal::CreateMenuBarCommand::m_menuBar'.
+    """
+    #  reads the data member QPointer<QMenuBar>
+    #      qdesigner_internal::CreateMenuBarCommand::m_menuBar
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20CreateMenuBarCommand9m_menuBar',
+    )
+    from ..QtWidgets import QMenuBar
+    return QMenuBar._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

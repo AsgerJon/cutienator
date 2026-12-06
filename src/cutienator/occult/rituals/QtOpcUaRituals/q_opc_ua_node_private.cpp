@@ -95,3 +95,24 @@ void ritual_ZN17QOpcUaNodePrivate28handleMonitoringStatusChangeEN6QOpcUa13NodeAt
       QFlags<QOpcUaMonitoringParameters::Parameter>::fromInt(items),
       *param);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtOpcUa/qopcuaclient.h>
+
+//  reads the data member QPointer<QOpcUaClient> QOpcUaNodePrivate::m_client
+extern "C" Q_DECL_EXPORT
+QOpcUaClient *ritual_get_17QOpcUaNodePrivate8m_client(
+    QOpcUaNodePrivate *self) {
+  return (self->m_client).data();
+}
+
+//  writes the data member QPointer<QOpcUaClient> QOpcUaNodePrivate::m_client
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QOpcUaNodePrivate8m_client(
+    QOpcUaNodePrivate *self,
+    QOpcUaClient *value) {
+  self->m_client = QPointer<QOpcUaClient>(value);
+}

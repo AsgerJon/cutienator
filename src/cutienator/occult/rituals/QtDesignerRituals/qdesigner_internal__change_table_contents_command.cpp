@@ -109,3 +109,24 @@ void ritual_set_18qdesigner_internal26ChangeTableContentsCommand11m_iconCache(
     qdesigner_internal::DesignerIconCache *value) {
   self->m_iconCache = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QTableWidget>
+//      qdesigner_internal::ChangeTableContentsCommand::m_tableWidget
+extern "C" Q_DECL_EXPORT
+QTableWidget *ritual_get_18qdesigner_internal26ChangeTableContentsCommand13m_tableWidget(
+    qdesigner_internal::ChangeTableContentsCommand *self) {
+  return (self->m_tableWidget).data();
+}
+
+//  writes the data member QPointer<QTableWidget>
+//      qdesigner_internal::ChangeTableContentsCommand::m_tableWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal26ChangeTableContentsCommand13m_tableWidget(
+    qdesigner_internal::ChangeTableContentsCommand *self,
+    QTableWidget *value) {
+  self->m_tableWidget = QPointer<QTableWidget>(value);
+}

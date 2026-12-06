@@ -111,6 +111,15 @@
     ],
     "ritual_own_ZN29QGeoTiledMappingManagerEngine18updateTileRequestsEP12QGeoTiledMapRK4QSetI12QGeoTileSpecES6_": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_QGeoTiledMappingManagerEngine__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QGeoTiledMappingManagerEngine__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QGeoTiledMappingManagerEngine__qsp_QGeoTileTexture": [
+      "nothing", "address"
     ]
   }
 }

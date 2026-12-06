@@ -70,8 +70,8 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   -----------
 
   Every function of Qt's qdesigner_internal::ConnectionEdit that has a ritual
-  and that Python can call so far, 59 names in all: 'metaObject', 'tr',
-  'setSelected', 'selected', 'connectionCount', 'connection',
+  and that Python can call so far, 60 names in all: 'metaObject', 'tr',
+  'background', 'setSelected', 'selected', 'connectionCount', 'connection',
   'indexOfConnection', 'setSource', 'setTarget', 'undoStack', 'clear',
   'showEvent', 'aboutToAddConnection', 'connectionAdded',
   'aboutToRemoveConnection', 'connectionRemoved', 'connectionSelected',
@@ -87,11 +87,12 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   'abortConnection', 'startDrag', 'continueDrag', 'endDrag', 'adjustHotSopt',
   'connectionAt', 'endPointAt', 'paintConnection', 'paintLabel'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  qdesigner_internal::ConnectionEdit that Python can read are attributes, 10
-  in all: 'm_undo_stack', 'm_enable_update_background', 'm_tmp_con',
-  'm_start_connection_on_drag', 'm_end_point_under_mouse',
-  'm_drag_end_point', 'm_old_source_pos', 'm_old_target_pos',
-  'm_inactive_color', 'm_active_color'; see the section 'NAMESPACE'.
+  qdesigner_internal::ConnectionEdit that Python can read are attributes, 12
+  in all: 'm_bg_widget', 'm_undo_stack', 'm_enable_update_background',
+  'm_tmp_con', 'm_start_connection_on_drag', 'm_end_point_under_mouse',
+  'm_widget_under_mouse', 'm_drag_end_point', 'm_old_source_pos',
+  'm_old_target_pos', 'm_inactive_color', 'm_active_color'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,9 +105,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   - Qt's 'qdesigner_internal::ConnectionEdit::~ConnectionEdit()': the
     destructor: Python never removes a C++
     qdesigner_internal::ConnectionEdit.
-  - Qt's 'const QPointer<QWidget>
-    &qdesigner_internal::ConnectionEdit::background() const': gives
-    'QPointer<QWidget>', which has no cute class yet.
   - Qt's 'const ConnectionList
     &qdesigner_internal::ConnectionEdit::connectionList() const': gives a
     list of 'qdesigner_internal::Connection', whose class has no rituals of
@@ -115,10 +113,16 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     &qdesigner_internal::ConnectionEdit::selection() const': gives
     'QHash<qdesigner_internal::Connection *, qdesigner_internal::Connection
     *>', which has no cute class yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ConnectionEdit::m_bg_widget': a data member of a type
+    Python has no way to hand over yet.
   - Qt's 'reads the data member ConnectionList
     qdesigner_internal::ConnectionEdit::m_con_list': a list of
     'qdesigner_internal::Connection', whose class has no rituals of that
     list, so its cute class makes no kind of list of it.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ConnectionEdit::m_widget_under_mouse': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -140,8 +144,8 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::ConnectionEdit that has no cute
-    function yet, 'background', 'connectionList', 'selection', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'connectionList', 'selection', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside qdesigner_internal::ConnectionEdit, each a
@@ -351,11 +355,13 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_bg_widget = Field()
   m_undo_stack = Field()
   m_enable_update_background = Field()
   m_tmp_con = Field()
   m_start_connection_on_drag = Field()
   m_end_point_under_mouse = Field()
+  m_widget_under_mouse = Field()
   m_drag_end_point = Field()
   m_old_source_pos = Field()
   m_old_target_pos = Field()
@@ -367,6 +373,19 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bg_widget.GET
+  def _getM_bg_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ConnectionEdit::m_bg_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ConnectionEdit::m_bg_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit11m_bg_widget',
+    )
+    return QWidget._cuteAt(address)
 
   @m_undo_stack.GET
   def _getM_undo_stack(self) -> Optional[QUndoStack]:
@@ -439,6 +458,20 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
         '_mouse',
     )
     return qdesigner_internal.CETypes.EndPoint._cuteInside(address, self)
+
+  @m_widget_under_mouse.GET
+  def _getM_widget_under_mouse(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ConnectionEdit::m_widget_under_mouse'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ConnectionEdit::m_widget_under_mouse
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ConnectionEdit20m_widget_under_mo'
+        'use',
+    )
+    return QWidget._cuteAt(address)
 
   @m_drag_end_point.GET
   def _getM_drag_end_point(self) -> qdesigner_internal.CETypes.EndPoint:
@@ -540,6 +573,28 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def background(self) -> Optional[QWidget]:
+    """
+    Calls Qt's 'const QPointer<QWidget>
+    &qdesigner_internal::ConnectionEdit::background() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-connectionedit.html#background
+
+    Returns
+    -------
+
+    Optional[QWidget]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  const QPointer<QWidget>
+    #      &qdesigner_internal::ConnectionEdit::background() const
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal14ConnectionEdit10backgroundEv',
+    )
+    return QWidget._cuteAt(address)
 
   @overload(WAIT['qdesigner_internal.Connection'])
   @overload(NoneType)
@@ -2311,19 +2366,6 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
         'erNS_7CETypes8EndPoint4TypeEPNS_10ConnectionE',
         self._addressOf(p), type.value, self._addressOf(con),
     )
-
-  @staticmethod
-  def background(*__, **_) -> Never:
-    """
-    Qt's 'const QPointer<QWidget>
-    &qdesigner_internal::ConnectionEdit::background() const': gives
-    'QPointer<QWidget>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ConnectionEdit.background' has no cute "
-        "function yet. Qt's 'const QPointer<QWidget> "
-        "&qdesigner_internal::ConnectionEdit::background() const': gives "
-        "'QPointer<QWidget>', which has no cute class yet.")
 
   @staticmethod
   def connectionList(*__, **_) -> Never:

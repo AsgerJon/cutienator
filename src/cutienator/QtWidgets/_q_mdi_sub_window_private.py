@@ -73,7 +73,8 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   'hasBorder', 'autoRaise', 'isResizeOperation', 'isMoveOperation'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QMdiSubWindowPrivate that Python
-  can read are attributes, 33 in all: 'rubberBand', 'mousePressPosition',
+  can read are attributes, 38 in all: 'baseWidget', 'restoreFocusWidget',
+  'controlContainer', 'sizeGrip', 'rubberBand', 'mousePressPosition',
   'oldGeometry', 'internalMinimumSize', 'userMinimumSize', 'restoreSize',
   'resizeEnabled', 'moveEnabled', 'isInInteractiveMode',
   'isInRubberBandMode', 'isShadeMode', 'ignoreWindowTitleChange',
@@ -81,15 +82,31 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   'isShadeRequestFromMinimizeMode', 'isMaximizeMode', 'isWidgetHiddenByUs',
   'isActive', 'isExplicitlyDeactivated', 'keyboardSingleStep',
   'keyboardPageStep', 'currentOperation', 'hoveredSubControl',
-  'activeSubControl', 'focusInReason', 'options', 'lastChildWindowTitle',
-  'titleBarPalette', 'windowTitle', 'font', 'menuIcon', 'cachedStyleOptions',
-  'originalTitle'; see the section 'NAMESPACE'.
+  'activeSubControl', 'focusInReason', 'systemMenu', 'options',
+  'lastChildWindowTitle', 'titleBarPalette', 'windowTitle', 'font',
+  'menuIcon', 'cachedStyleOptions', 'originalTitle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QMdiSubWindow *QMdiSubWindowPrivate::q_func() const': takes
     in Python what 'QMdiSubWindow *QMdiSubWindowPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMdiSubWindowPrivate::baseWidget': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMdiSubWindowPrivate::restoreFocusWidget': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMdi::ControlContainer>
+    QMdiSubWindowPrivate::controlContainer': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QSizeGrip>
+    QMdiSubWindowPrivate::sizeGrip': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMenu>
+    QMdiSubWindowPrivate::systemMenu': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -506,6 +523,10 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  baseWidget = Field()
+  restoreFocusWidget = Field()
+  controlContainer = Field()
+  sizeGrip = Field()
   rubberBand = Field()
   mousePressPosition = Field()
   oldGeometry = Field()
@@ -531,6 +552,7 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   hoveredSubControl = Field()
   activeSubControl = Field()
   focusInReason = Field()
+  systemMenu = Field()
   options = Field()
   lastChildWindowTitle = Field()
   titleBarPalette = Field()
@@ -545,6 +567,61 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @baseWidget.GET
+  def _getBaseWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QMdiSubWindowPrivate::baseWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QMdiSubWindowPrivate::baseWidget
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate10baseWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @restoreFocusWidget.GET
+  def _getRestoreFocusWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QMdiSubWindowPrivate::restoreFocusWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QMdiSubWindowPrivate::restoreFocusWidget
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate18restoreFocusWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @controlContainer.GET
+  def _getControlContainer(self) -> Optional[QMdi.ControlContainer]:
+    """
+    Reads Qt's data member 'QPointer<QMdi::ControlContainer>
+    QMdiSubWindowPrivate::controlContainer'.
+    """
+    #  reads the data member QPointer<QMdi::ControlContainer>
+    #      QMdiSubWindowPrivate::controlContainer
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate16controlContainer',
+    )
+    return QMdi.ControlContainer._cuteAt(address)
+
+  @sizeGrip.GET
+  def _getSizeGrip(self) -> Optional[QSizeGrip]:
+    """
+    Reads Qt's data member 'QPointer<QSizeGrip>
+    QMdiSubWindowPrivate::sizeGrip'.
+    """
+    #  reads the data member QPointer<QSizeGrip>
+    #      QMdiSubWindowPrivate::sizeGrip
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate8sizeGrip',
+    )
+    from . import QSizeGrip
+    return QSizeGrip._cuteAt(address)
 
   @rubberBand.GET
   def _getRubberBand(self) -> Optional[QRubberBand]:
@@ -835,6 +912,19 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     return Qt.FocusReason(self.uglySide.call(
         'ritual_get_20QMdiSubWindowPrivate13focusInReason',
     ))
+
+  @systemMenu.GET
+  def _getSystemMenu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu>
+    QMdiSubWindowPrivate::systemMenu'.
+    """
+    #  reads the data member QPointer<QMenu> QMdiSubWindowPrivate::systemMenu
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate10systemMenu',
+    )
+    from . import QMenu
+    return QMenu._cuteAt(address)
 
   @options.GET
   def _getOptions(self) -> QMdiSubWindow.SubWindowOptions:

@@ -96,9 +96,9 @@ class QSslServerPrivate(QTcpServerPrivate):
     Every function of Qt's QSslServerPrivate::SocketData that has a ritual
     and that Python can call so far, 1 name in all: 'disconnectSignals'. It
     can be made from Python, in 1 way; see '__init__'. The data members of
-    Qt's QSslServerPrivate::SocketData that Python can read are attributes, 2
-    in all: 'readyReadConnection', 'destroyedConnection'; see the section
-    'NAMESPACE'.
+    Qt's QSslServerPrivate::SocketData that Python can read are attributes, 3
+    in all: 'readyReadConnection', 'destroyedConnection', 'timeoutTimer'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -109,6 +109,9 @@ class QSslServerPrivate(QTcpServerPrivate):
     - Qt's 'QSslServerPrivate::SocketData::~SocketData()': the destructor:
       Python removes its C++ QSslServerPrivate::SocketData by it, and has no
       other use for it.
+    - Qt's 'writes the data member std::shared_ptr<QTimer>
+      QSslServerPrivate::SocketData::timeoutTimer': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -154,6 +157,7 @@ class QSslServerPrivate(QTcpServerPrivate):
     #  refused.
     readyReadConnection = Field()
     destroyedConnection = Field()
+    timeoutTimer = Field()
 
     #  Virtual Variables
 
@@ -192,6 +196,23 @@ class QSslServerPrivate(QTcpServerPrivate):
           'ritual_get_17QSslServerPrivate10SocketData19destroyedConnection',
       )
       return QMetaObject.Connection._cuteInside(address, self)
+
+    @timeoutTimer.GET
+    def _getTimeoutTimer(self) -> Optional[QTimer]:
+      """
+      Reads Qt's data member 'std::shared_ptr<QTimer>
+      QSslServerPrivate::SocketData::timeoutTimer'.
+      """
+      #  reads the data member std::shared_ptr<QTimer>
+      #      QSslServerPrivate::SocketData::timeoutTimer
+      address = self.uglySide.call(
+          'ritual_get_17QSslServerPrivate10SocketData12timeoutTimer',
+      )
+      from ..QtCore import QTimer
+      return QTimer._cuteShared(
+          address,
+          'QtNetwork',
+          'QSslServerPrivate_SocketData__ssp_QTimer')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

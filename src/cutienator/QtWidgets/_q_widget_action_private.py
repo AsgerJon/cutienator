@@ -54,15 +54,18 @@ class QWidgetActionPrivate(QtWidgetsActionPrivate):
   Every function of Qt's QWidgetActionPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'widgetDestroyed'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWidgetActionPrivate that Python can read are attributes, 3 in all:
-  'createdWidgets', 'defaultWidgetInUse', 'autoCreated'; see the section
-  'NAMESPACE'.
+  QWidgetActionPrivate that Python can read are attributes, 4 in all:
+  'defaultWidget', 'createdWidgets', 'defaultWidgetInUse', 'autoCreated'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QWidgetAction *QWidgetActionPrivate::q_func() const': takes
     in Python what 'QWidgetAction *QWidgetActionPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QWidgetActionPrivate::defaultWidget': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -104,6 +107,7 @@ class QWidgetActionPrivate(QtWidgetsActionPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  defaultWidget = Field()
   createdWidgets = Field()
   defaultWidgetInUse = Field()
   autoCreated = Field()
@@ -113,6 +117,20 @@ class QWidgetActionPrivate(QtWidgetsActionPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @defaultWidget.GET
+  def _getDefaultWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QWidgetActionPrivate::defaultWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QWidgetActionPrivate::defaultWidget
+    address = self.uglySide.call(
+        'ritual_get_20QWidgetActionPrivate13defaultWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @createdWidgets.GET
   def _getCreatedWidgets(self) -> QList[QWidget]:

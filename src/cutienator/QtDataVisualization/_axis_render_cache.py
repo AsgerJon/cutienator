@@ -62,10 +62,10 @@ class AxisRenderCache(QObject):
   'isTitleFixed', 'setTitleFixed', 'clearLabels', 'maxLabelWidth'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's AxisRenderCache that Python can
-  read are attributes, 21 in all: 'm_type', 'm_title', 'm_labels', 'm_min',
+  read are attributes, 22 in all: 'm_type', 'm_title', 'm_labels', 'm_min',
   'm_max', 'm_segmentCount', 'm_subSegmentCount', 'm_labelFormat',
-  'm_reversed', 'm_font', 'm_formatter', 'm_drawer', 'm_labelItems',
-  'm_adjustedGridLinePositions', 'm_adjustedLabelPositions',
+  'm_reversed', 'm_font', 'm_formatter', 'm_ctrlFormatter', 'm_drawer',
+  'm_labelItems', 'm_adjustedGridLinePositions', 'm_adjustedLabelPositions',
   'm_positionsDirty', 'm_translate', 'm_scale', 'm_labelAutoRotation',
   'm_titleVisible', 'm_titleFixed'; see the section 'NAMESPACE'.
 
@@ -80,6 +80,9 @@ class AxisRenderCache(QObject):
     removes a C++ AxisRenderCache.
   - Qt's 'QList<LabelItem *> &AxisRenderCache::labelItems()': gives
     'QList<LabelItem *>', which has no cute class yet.
+  - Qt's 'writes the data member QPointer<QValue3DAxisFormatter>
+    AxisRenderCache::m_ctrlFormatter': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -145,6 +148,7 @@ class AxisRenderCache(QObject):
   m_reversed = Field()
   m_font = Field()
   m_formatter = Field()
+  m_ctrlFormatter = Field()
   m_drawer = Field()
   m_labelItems = Field()
   m_adjustedGridLinePositions = Field()
@@ -265,6 +269,20 @@ class AxisRenderCache(QObject):
     #  reads the data member QValue3DAxisFormatter *
     #      AxisRenderCache::m_formatter
     address = self.uglySide.call('ritual_get_15AxisRenderCache11m_formatter')
+    from . import QValue3DAxisFormatter
+    return QValue3DAxisFormatter._cuteAt(address)
+
+  @m_ctrlFormatter.GET
+  def _getM_ctrlFormatter(self) -> Optional[QValue3DAxisFormatter]:
+    """
+    Reads Qt's data member 'QPointer<QValue3DAxisFormatter>
+    AxisRenderCache::m_ctrlFormatter'.
+    """
+    #  reads the data member QPointer<QValue3DAxisFormatter>
+    #      AxisRenderCache::m_ctrlFormatter
+    address = self.uglySide.call(
+        'ritual_get_15AxisRenderCache15m_ctrlFormatter',
+    )
     from . import QValue3DAxisFormatter
     return QValue3DAxisFormatter._cuteAt(address)
 

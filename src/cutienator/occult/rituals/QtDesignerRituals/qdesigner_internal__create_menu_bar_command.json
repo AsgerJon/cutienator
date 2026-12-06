@@ -22,6 +22,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal20CreateMenuBarCommand4redoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal20CreateMenuBarCommand12m_mainWindow": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20CreateMenuBarCommand12m_mainWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20CreateMenuBarCommand9m_menuBar": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20CreateMenuBarCommand9m_menuBar": [
+      "nothing", "address", "address"
     ]
   }
 }

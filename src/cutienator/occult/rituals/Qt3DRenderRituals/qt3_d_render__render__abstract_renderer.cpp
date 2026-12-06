@@ -1252,3 +1252,33 @@ void ritual_set_10Qt3DRender6Render16AbstractRenderer30m_cachedGeneratedShaderGr
     const QHash<QByteArray, QByteArray> *value) {
   self->m_cachedGeneratedShaderGraphes = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/resourceaccessor_p.h>
+
+//  a QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor>
+//      Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderBackendResourceAccessor *ritual_get_Qt3DRender_Render_AbstractRenderer__qsp_Qt3DRender_Render_RenderBackendResourceAccessor(
+    QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor>
+//      Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor> *ritual_share_Qt3DRender_Render_AbstractRenderer__qsp_Qt3DRender_Render_RenderBackendResourceAccessor(
+    Qt3DRender::Render::RenderBackendResourceAccessor *self) {
+  return new QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor>
+//      Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_AbstractRenderer__qsp_Qt3DRender_Render_RenderBackendResourceAccessor(
+    QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor> *self) {
+  delete self;
+}

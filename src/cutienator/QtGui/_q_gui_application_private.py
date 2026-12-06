@@ -100,10 +100,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   'handleThemeChanged', 'setPalette', 'basePalette', 'handlePaletteChanged',
   'notifyDragStarted', 'clearPalette'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QGuiApplicationPrivate that Python
-  can read are attributes, 10 in all: 'modalWindowList', 'cursor_list',
+  can read are attributes, 11 in all: 'modalWindowList', 'cursor_list',
   'inputMethod', 'firstWindowTitle', 'forcedWindowIcon', 'session_manager',
   'is_session_restored', 'is_saving_session', 'lastTouchType',
-  'ownGlobalShareContext'; see the section 'NAMESPACE'.
+  'ownGlobalShareContext', 'm_a32ColorProfile'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,6 +116,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   - Qt's 'QAbstractEventDispatcher
     *QGuiApplicationPrivate::qt_qpa_core_dispatcher()': one of Qt's own inner
     workings.
+  - Qt's 'writes the data member std::shared_ptr<QColorTrcLut>
+    QGuiApplicationPrivate::m_a32ColorProfile': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -554,7 +557,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     No function of Qt's QGuiApplicationPrivate::SynthesizedMouseData yet. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QGuiApplicationPrivate::SynthesizedMouseData that Python can read
-    are attributes, 2 in all: 'pos', 'screenPos'; see the section
+    are attributes, 3 in all: 'pos', 'screenPos', 'window'; see the section
     'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -565,6 +568,9 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       )': the destructor: Python removes its C++
       QGuiApplicationPrivate::SynthesizedMouseData by it, and has no other
       use for it.
+    - Qt's 'writes the data member QPointer<QWindow>
+      QGuiApplicationPrivate::SynthesizedMouseData::window': a data member of
+      a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -620,6 +626,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  writing it is refused.
     pos = Field()
     screenPos = Field()
+    window = Field()
 
     #  Virtual Variables
 
@@ -661,6 +668,20 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       )
       from ..QtCore import QPointF
       return QPointF._cuteInside(address, self)
+
+    @window.GET
+    def _getWindow(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QPointer<QWindow>
+      QGuiApplicationPrivate::SynthesizedMouseData::window'.
+      """
+      #  reads the data member QPointer<QWindow>
+      #      QGuiApplicationPrivate::SynthesizedMouseData::window
+      address = self.uglySide.call(
+          'ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData6window',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2891,6 +2912,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   is_saving_session = Field()
   lastTouchType = Field()
   ownGlobalShareContext = Field()
+  m_a32ColorProfile = Field()
 
   #  Virtual Variables
 
@@ -3027,6 +3049,23 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     return self.uglySide.call(
         'ritual_get_22QGuiApplicationPrivate21ownGlobalShareContext',
     )
+
+  @m_a32ColorProfile.GET
+  def _getM_a32ColorProfile(self) -> Optional[QColorTrcLut]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QColorTrcLut>
+    QGuiApplicationPrivate::m_a32ColorProfile'.
+    """
+    #  reads the data member std::shared_ptr<QColorTrcLut>
+    #      QGuiApplicationPrivate::m_a32ColorProfile
+    address = self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate17m_a32ColorProfile',
+    )
+    from . import QColorTrcLut
+    return QColorTrcLut._cuteShared(
+        address,
+        'QtGui',
+        'QGuiApplicationPrivate__ssp_QColorTrcLut')
 
   def lastWindowClosed(self) -> bool:
     """

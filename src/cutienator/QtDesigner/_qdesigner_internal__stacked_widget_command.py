@@ -59,7 +59,8 @@ class StackedWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   'removePage', 'addPage'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's
   qdesigner_internal::StackedWidgetCommand that Python can read are
-  attributes, 1 in all: 'm_index'; see the section 'NAMESPACE'.
+  attributes, 3 in all: 'm_stackedWidget', 'm_widget', 'm_index'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +68,12 @@ class StackedWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   - Qt's 'qdesigner_internal::StackedWidgetCommand::~StackedWidgetCommand()':
     the destructor: Python never removes a C++
     qdesigner_internal::StackedWidgetCommand.
+  - Qt's 'writes the data member QPointer<QStackedWidget>
+    qdesigner_internal::StackedWidgetCommand::m_stackedWidget': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::StackedWidgetCommand::m_widget': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -109,6 +116,8 @@ class StackedWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_stackedWidget = Field()
+  m_widget = Field()
   m_index = Field()
 
   #  Virtual Variables
@@ -116,6 +125,35 @@ class StackedWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stackedWidget.GET
+  def _getM_stackedWidget(self) -> Optional[QStackedWidget]:
+    """
+    Reads Qt's data member 'QPointer<QStackedWidget>
+    qdesigner_internal::StackedWidgetCommand::m_stackedWidget'.
+    """
+    #  reads the data member QPointer<QStackedWidget>
+    #      qdesigner_internal::StackedWidgetCommand::m_stackedWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20StackedWidgetCommand15m_stackedWi'
+        'dget',
+    )
+    from ..QtWidgets import QStackedWidget
+    return QStackedWidget._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::StackedWidgetCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::StackedWidgetCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20StackedWidgetCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_index.GET
   def _getM_index(self) -> int:

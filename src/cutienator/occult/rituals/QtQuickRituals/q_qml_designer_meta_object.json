@@ -43,6 +43,10 @@
     ],
     "ritual_ZN22QQmlDesignerMetaObject8setValueEiRK8QVariant": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_22QQmlDesignerMetaObject9m_context": ["address", "address"],
+    "ritual_set_22QQmlDesignerMetaObject9m_context": [
+      "nothing", "address", "address"
     ]
   }
 }

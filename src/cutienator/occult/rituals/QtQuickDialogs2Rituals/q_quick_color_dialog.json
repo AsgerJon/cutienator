@@ -52,6 +52,19 @@
     "ritual_get_17QQuickColorDialog15m_selectedColor": ["address", "address"],
     "ritual_set_17QQuickColorDialog15m_selectedColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickColorDialog9m_options": ["address", "address"],
+    "ritual_set_17QQuickColorDialog9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickColorDialog__qsp_QColorDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickColorDialog__qsp_QColorDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickColorDialog__qsp_QColorDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

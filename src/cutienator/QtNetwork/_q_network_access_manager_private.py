@@ -66,11 +66,11 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   'postProcess', 'createCookieJar', 'queryProxy', 'prepareMultipart',
   'clearConnectionCache', 'q_func'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QNetworkAccessManagerPrivate that Python can read are attributes, 12
+  Qt's QNetworkAccessManagerPrivate that Python can read are attributes, 13
   in all: 'networkCache', 'cookieJar', 'thread', 'proxy', 'proxyFactory',
-  'cookieJarCreated', 'defaultAccessControl', 'redirectPolicy', 'stsCache',
-  'stsEnabled', 'autoDeleteReplies', 'transferTimeout'; see the section
-  'NAMESPACE'.
+  'cookieJarCreated', 'defaultAccessControl', 'redirectPolicy',
+  'authenticationManager', 'stsCache', 'stsEnabled', 'autoDeleteReplies',
+  'transferTimeout'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +80,10 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   - Qt's 'const QNetworkAccessManager *QNetworkAccessManagerPrivate::q_func()
     const': takes in Python what 'QNetworkAccessManager
     *QNetworkAccessManagerPrivate::q_func()' takes.
+  - Qt's 'writes the data member
+    std::shared_ptr<QNetworkAccessAuthenticationManager>
+    QNetworkAccessManagerPrivate::authenticationManager': a data member of a
+    type Python has no way to hand over yet.
   - Qt's 'writes the data member std::chrono::milliseconds
     QNetworkAccessManagerPrivate::transferTimeout': a data member of a type
     Python has no way to hand over yet.
@@ -177,6 +181,7 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   cookieJarCreated = Field()
   defaultAccessControl = Field()
   redirectPolicy = Field()
+  authenticationManager = Field()
   stsCache = Field()
   stsEnabled = Field()
   autoDeleteReplies = Field()
@@ -294,6 +299,29 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
     return QNetworkRequest.RedirectPolicy(self.uglySide.call(
         'ritual_get_28QNetworkAccessManagerPrivate14redirectPolicy',
     ))
+
+  @authenticationManager.GET
+  def _getAuthenticationManager(
+      self,
+  ) -> Optional[QNetworkAccessAuthenticationManager]:
+    """
+    Reads Qt's data member
+    'std::shared_ptr<QNetworkAccessAuthenticationManager>
+    QNetworkAccessManagerPrivate::authenticationManager'.
+    """
+    #  reads the data member
+    #      std::shared_ptr<QNetworkAccessAuthenticationManager>
+    #      QNetworkAccessManagerPrivate::authenticationManager
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate21authenticationManager',
+    )
+    from . import QNetworkAccessAuthenticationManager
+    return QNetworkAccessAuthenticationManager._cuteShared(
+        address,
+        'QtNetwork',
+        (
+            'QNetworkAccessManagerPrivate__ssp_QNetworkAccessAuthenticatio'
+            'nManager'))
 
   @stsCache.GET
   def _getStsCache(self) -> QHstsCache:

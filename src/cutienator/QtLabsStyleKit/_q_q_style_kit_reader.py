@@ -77,12 +77,13 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   'createDelegateChangesComponent', 'instantiatePropertyChanges',
   'maybeTrackDelegates', 'rebuildEffectivePalette', 'rebuildEffectiveFont'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQStyleKitReader that Python can read are attributes, 14 in all:
+  Qt's QQStyleKitReader that Python can read are attributes, 18 in all:
   'm_type', 'm_dontEmitChangedSignals', 'm_effectiveVariationsDirty',
-  'm_transitionsEnabled', 'm_completed', 'm_effectivePalette', 'm_font',
-  'm_fontDirty', 'm_lastTextFontOverridesSignature', 'm_storage',
-  'm_alternateState', 'm_state', 'm_stateGroup', 'm_trackedDelegates'; see
-  the section 'NAMESPACE'.
+  'm_transitionsEnabled', 'm_completed', 'm_palette', 'm_effectivePalette',
+  'm_font', 'm_fontDirty', 'm_lastTextFontOverridesSignature', 'm_storage',
+  'm_alternateState', 'm_state', 'm_stateGroup', 'm_trackedDelegates',
+  'm_target', 'm_explicitStyle', 'm_parentReader'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +94,18 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQStyleKitReader::~QQStyleKitReader()': the destructor: Python
     never removes a C++ QQStyleKitReader.
+  - Qt's 'writes the data member QPointer<QQuickPalette>
+    QQStyleKitReader::m_palette': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQStyleKitReader::m_target': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QQStyleKitStyle>
+    QQStyleKitReader::m_explicitStyle': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQStyleKitReader>
+    QQStyleKitReader::m_parentReader': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -299,6 +312,7 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   m_effectiveVariationsDirty = Field()
   m_transitionsEnabled = Field()
   m_completed = Field()
+  m_palette = Field()
   m_effectivePalette = Field()
   m_font = Field()
   m_fontDirty = Field()
@@ -308,6 +322,9 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   m_state = Field()
   m_stateGroup = Field()
   m_trackedDelegates = Field()
+  m_target = Field()
+  m_explicitStyle = Field()
+  m_parentReader = Field()
 
   #  Virtual Variables
 
@@ -364,6 +381,18 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     """
     #  reads the data member bool QQStyleKitReader::m_completed
     return self.uglySide.call('ritual_get_16QQStyleKitReader11m_completed')
+
+  @m_palette.GET
+  def _getM_palette(self) -> Optional[QQuickPalette]:
+    """
+    Reads Qt's data member 'QPointer<QQuickPalette>
+    QQStyleKitReader::m_palette'.
+    """
+    #  reads the data member QPointer<QQuickPalette>
+    #      QQStyleKitReader::m_palette
+    address = self.uglySide.call('ritual_get_16QQStyleKitReader9m_palette')
+    from ..QtQuick import QQuickPalette
+    return QQuickPalette._cuteAt(address)
 
   @m_effectivePalette.GET
   def _getM_effectivePalette(self) -> QPalette:
@@ -473,6 +502,42 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     return QQSK.Delegates(self.uglySide.call(
         'ritual_get_16QQStyleKitReader18m_trackedDelegates',
     ))
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject> QQStyleKitReader::m_target'.
+    """
+    #  reads the data member QPointer<QObject> QQStyleKitReader::m_target
+    address = self.uglySide.call('ritual_get_16QQStyleKitReader8m_target')
+    return QObject._cuteAt(address)
+
+  @m_explicitStyle.GET
+  def _getM_explicitStyle(self) -> Optional[QQStyleKitStyle]:
+    """
+    Reads Qt's data member 'QPointer<QQStyleKitStyle>
+    QQStyleKitReader::m_explicitStyle'.
+    """
+    #  reads the data member QPointer<QQStyleKitStyle>
+    #      QQStyleKitReader::m_explicitStyle
+    address = self.uglySide.call(
+        'ritual_get_16QQStyleKitReader15m_explicitStyle',
+    )
+    from . import QQStyleKitStyle
+    return QQStyleKitStyle._cuteAt(address)
+
+  @m_parentReader.GET
+  def _getM_parentReader(self) -> Optional[QQStyleKitReader]:
+    """
+    Reads Qt's data member 'QPointer<QQStyleKitReader>
+    QQStyleKitReader::m_parentReader'.
+    """
+    #  reads the data member QPointer<QQStyleKitReader>
+    #      QQStyleKitReader::m_parentReader
+    address = self.uglySide.call(
+        'ritual_get_16QQStyleKitReader14m_parentReader',
+    )
+    return QQStyleKitReader._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

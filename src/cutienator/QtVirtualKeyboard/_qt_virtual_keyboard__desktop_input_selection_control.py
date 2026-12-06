@@ -64,7 +64,8 @@ class DesktopInputSelectionControl(QObject):
   'cursorHandleRect', 'handleRectForCursorRect'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
   QtVirtualKeyboard::DesktopInputSelectionControl that Python can read are
-  attributes, 13 in all: 'm_inputContext', 'm_handleImage', 'm_handleState',
+  attributes, 15 in all: 'm_inputContext', 'm_anchorSelectionHandle',
+  'm_cursorSelectionHandle', 'm_handleImage', 'm_handleState',
   'm_currentDragHandle', 'm_enabled', 'm_anchorHandleVisible',
   'm_cursorHandleVisible', 'm_eventFilterEnabled', 'm_otherSelectionPoint',
   'm_eventQueue', 'm_distanceBetweenMouseAndCursor',
@@ -83,6 +84,14 @@ class DesktopInputSelectionControl(QObject):
   - Qt's 'QtVirtualKeyboard::DesktopInputSelectionControl::
     ~DesktopInputSelectionControl()': the destructor: Python never removes a
     C++ QtVirtualKeyboard::DesktopInputSelectionControl.
+  - Qt's 'writes the data member QSharedPointer<InputSelectionHandle>
+    QtVirtualKeyboard::DesktopInputSelectionControl::
+    m_anchorSelectionHandle': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QSharedPointer<InputSelectionHandle>
+    QtVirtualKeyboard::DesktopInputSelectionControl::
+    m_cursorSelectionHandle': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -197,6 +206,8 @@ class DesktopInputSelectionControl(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_inputContext = Field()
+  m_anchorSelectionHandle = Field()
+  m_cursorSelectionHandle = Field()
   m_handleImage = Field()
   m_handleState = Field()
   m_currentDragHandle = Field()
@@ -230,6 +241,52 @@ class DesktopInputSelectionControl(QObject):
     )
     from . import QVirtualKeyboardInputContext
     return QVirtualKeyboardInputContext._cuteAt(address)
+
+  @m_anchorSelectionHandle.GET
+  def _getM_anchorSelectionHandle(
+      self,
+  ) -> Optional[QtVirtualKeyboard.InputSelectionHandle]:
+    """
+    Reads Qt's data member
+    'QSharedPointer<QtVirtualKeyboard::InputSelectionHandle>
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorSelectionHandle'.
+    """
+    #  reads the data member QSharedPointer<InputSelectionHandle>
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_anchorSelectionHandle
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl23m_an'
+        'chorSelectionHandle',
+    )
+    return QtVirtualKeyboard.InputSelectionHandle._cuteShared(
+        address,
+        'QtVirtualKeyboard',
+        (
+            'QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtual'
+            'Keyboard_InputSelectionHandle'))
+
+  @m_cursorSelectionHandle.GET
+  def _getM_cursorSelectionHandle(
+      self,
+  ) -> Optional[QtVirtualKeyboard.InputSelectionHandle]:
+    """
+    Reads Qt's data member
+    'QSharedPointer<QtVirtualKeyboard::InputSelectionHandle>
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_cursorSelectionHandle'.
+    """
+    #  reads the data member QSharedPointer<InputSelectionHandle>
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_cursorSelectionHandle
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl23m_cu'
+        'rsorSelectionHandle',
+    )
+    return QtVirtualKeyboard.InputSelectionHandle._cuteShared(
+        address,
+        'QtVirtualKeyboard',
+        (
+            'QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtual'
+            'Keyboard_InputSelectionHandle'))
 
   @m_handleImage.GET
   def _getM_handleImage(self) -> QImage:

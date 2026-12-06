@@ -59,17 +59,23 @@ class QEventPointPrivate(QSharedData):
   Every function of Qt's QEventPointPrivate that has a ritual and that Python
   can call so far, 1 name in all: '__eq__'. It can be made from Python, in 3
   ways; see '__init__'. The data members of Qt's QEventPointPrivate that
-  Python can read are attributes, 18 in all: 'device', 'pos', 'scenePos',
-  'globalPos', 'globalPressPos', 'globalGrabPos', 'globalLastPos',
-  'pressure', 'rotation', 'ellipseDiameters', 'velocity', 'timestamp',
-  'lastTimestamp', 'pressTimestamp', 'uniqueId', 'pointId', 'state',
-  'accept'; see the section 'NAMESPACE'.
+  Python can read are attributes, 20 in all: 'device', 'window', 'target',
+  'pos', 'scenePos', 'globalPos', 'globalPressPos', 'globalGrabPos',
+  'globalLastPos', 'pressure', 'rotation', 'ellipseDiameters', 'velocity',
+  'timestamp', 'lastTimestamp', 'pressTimestamp', 'uniqueId', 'pointId',
+  'state', 'accept'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QEventPointPrivate::~QEventPointPrivate()': the destructor: Python
     removes its C++ QEventPointPrivate by it, and has no other use for it.
+  - Qt's 'writes the data member QPointer<QWindow>
+    QEventPointPrivate::window': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QEventPointPrivate::target': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -113,6 +119,8 @@ class QEventPointPrivate(QSharedData):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   device = Field()
+  window = Field()
+  target = Field()
   pos = Field()
   scenePos = Field()
   globalPos = Field()
@@ -148,6 +156,26 @@ class QEventPointPrivate(QSharedData):
     address = self.uglySide.call('ritual_get_18QEventPointPrivate6device')
     from . import QPointingDevice
     return QPointingDevice._cuteAt(address)
+
+  @window.GET
+  def _getWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QPointer<QWindow> QEventPointPrivate::window'.
+    """
+    #  reads the data member QPointer<QWindow> QEventPointPrivate::window
+    address = self.uglySide.call('ritual_get_18QEventPointPrivate6window')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @target.GET
+  def _getTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject> QEventPointPrivate::target'.
+    """
+    #  reads the data member QPointer<QObject> QEventPointPrivate::target
+    address = self.uglySide.call('ritual_get_18QEventPointPrivate6target')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @pos.GET
   def _getPos(self) -> QPointF:

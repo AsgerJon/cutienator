@@ -53,9 +53,9 @@ class QActionGroupPrivate(QObjectPrivate):
   Every function of Qt's QActionGroupPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'emitSignal'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QActionGroupPrivate that Python can read are attributes, 4 in all:
-  'actions', 'enabled', 'visible', 'exclusionPolicy'; see the section
-  'NAMESPACE'.
+  QActionGroupPrivate that Python can read are attributes, 5 in all:
+  'actions', 'current', 'enabled', 'visible', 'exclusionPolicy'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +64,9 @@ class QActionGroupPrivate(QObjectPrivate):
     Python what 'QActionGroup *QActionGroupPrivate::q_func()' takes.
   - Qt's 'QActionGroupPrivate::~QActionGroupPrivate()': the destructor:
     Python never removes a C++ QActionGroupPrivate.
+  - Qt's 'writes the data member QPointer<QAction>
+    QActionGroupPrivate::current': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,6 +141,7 @@ class QActionGroupPrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   actions = Field()
+  current = Field()
   enabled = Field()
   visible = Field()
   exclusionPolicy = Field()
@@ -160,6 +164,16 @@ class QActionGroupPrivate(QObjectPrivate):
     address = self.uglySide.call('ritual_get_19QActionGroupPrivate7actions')
     from . import QAction
     return QList[QAction]._cuteInside(address, self)
+
+  @current.GET
+  def _getCurrent(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction> QActionGroupPrivate::current'.
+    """
+    #  reads the data member QPointer<QAction> QActionGroupPrivate::current
+    address = self.uglySide.call('ritual_get_19QActionGroupPrivate7current')
+    from . import QAction
+    return QAction._cuteAt(address)
 
   @enabled.GET
   def _getEnabled(self) -> int:

@@ -114,9 +114,9 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     Every function of Qt's QModbusClientPrivate::QueueElement that has a
     ritual and that Python can call so far, 1 name in all: '__eq__'. It can
     be made from Python, in 3 ways; see '__init__'. The data members of Qt's
-    QModbusClientPrivate::QueueElement that Python can read are attributes, 6
-    in all: 'requestPdu', 'unit', 'numberOfRetries', 'adu', 'bytesWritten',
-    'm_timerId'; see the section 'NAMESPACE'.
+    QModbusClientPrivate::QueueElement that Python can read are attributes, 8
+    in all: 'reply', 'requestPdu', 'unit', 'numberOfRetries', 'timer', 'adu',
+    'bytesWritten', 'm_timerId'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -124,6 +124,12 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     - Qt's 'QModbusClientPrivate::QueueElement::~QueueElement()': the
       destructor: Python removes its C++ QModbusClientPrivate::QueueElement
       by it, and has no other use for it.
+    - Qt's 'writes the data member QPointer<QModbusReply>
+      QModbusClientPrivate::QueueElement::reply': a data member of a type
+      Python has no way to hand over yet.
+    - Qt's 'writes the data member QSharedPointer<QTimer>
+      QModbusClientPrivate::QueueElement::timer': a data member of a type
+      Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -176,9 +182,11 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    reply = Field()
     requestPdu = Field()
     unit = Field()
     numberOfRetries = Field()
+    timer = Field()
     adu = Field()
     bytesWritten = Field()
     m_timerId = Field()
@@ -188,6 +196,20 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @reply.GET
+    def _getReply(self) -> Optional[QModbusReply]:
+      """
+      Reads Qt's data member 'QPointer<QModbusReply>
+      QModbusClientPrivate::QueueElement::reply'.
+      """
+      #  reads the data member QPointer<QModbusReply>
+      #      QModbusClientPrivate::QueueElement::reply
+      address = self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement5reply',
+      )
+      from . import QModbusReply
+      return QModbusReply._cuteAt(address)
 
     @requestPdu.GET
     def _getRequestPdu(self) -> QModbusRequest:
@@ -234,6 +256,23 @@ class QModbusClientPrivate(QModbusDevicePrivate):
       return self.uglySide.call(
           'ritual_get_20QModbusClientPrivate12QueueElement15numberOfRetries',
       )
+
+    @timer.GET
+    def _getTimer(self) -> Optional[QTimer]:
+      """
+      Reads Qt's data member 'QSharedPointer<QTimer>
+      QModbusClientPrivate::QueueElement::timer'.
+      """
+      #  reads the data member QSharedPointer<QTimer>
+      #      QModbusClientPrivate::QueueElement::timer
+      address = self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement5timer',
+      )
+      from ..QtCore import QTimer
+      return QTimer._cuteShared(
+          address,
+          'QtSerialBus',
+          'QModbusClientPrivate_QueueElement__qsp_QTimer')
 
     @adu.GET
     def _getAdu(self) -> QByteArray:

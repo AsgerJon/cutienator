@@ -1539,3 +1539,58 @@ void ritual_ZN13QWidgetWindow19handleDragMoveEventEP14QDragMoveEvent(
   self->handleDragMoveEvent(a0);
 }
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QWidget> QWidgetWindow::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_13QWidgetWindow8m_widget(QWidgetWindow *self) {
+  return (self->m_widget).data();
+}
+
+//  writes the data member QPointer<QWidget> QWidgetWindow::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetWindow8m_widget(
+    QWidgetWindow *self,
+    QWidget *value) {
+  self->m_widget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      QWidgetWindow::m_implicit_mouse_grabber
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_13QWidgetWindow24m_implicit_mouse_grabber(
+    QWidgetWindow *self) {
+  return (self->m_implicit_mouse_grabber).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QWidgetWindow::m_implicit_mouse_grabber
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetWindow24m_implicit_mouse_grabber(
+    QWidgetWindow *self,
+    QWidget *value) {
+  self->m_implicit_mouse_grabber = QPointer<QWidget>(value);
+}
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member QPointer<QWidget> QWidgetWindow::m_dragTarget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_13QWidgetWindow12m_dragTarget(QWidgetWindow *self) {
+  return (self->m_dragTarget).data();
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member QPointer<QWidget> QWidgetWindow::m_dragTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QWidgetWindow12m_dragTarget(
+    QWidgetWindow *self,
+    QWidget *value) {
+  self->m_dragTarget = QPointer<QWidget>(value);
+}
+#endif  // QT_CONFIG(draganddrop)

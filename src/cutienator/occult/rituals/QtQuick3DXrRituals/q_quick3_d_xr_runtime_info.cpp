@@ -87,3 +87,26 @@ QString *ritual_ZNK21QQuick3DXrRuntimeInfo15graphicsApiNameEv(
     const QQuick3DXrRuntimeInfo *self) {
   return new QString(self->graphicsApiName());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrmanager_p.h>
+
+//  reads the data member QPointer<QQuick3DXrManager>
+//      QQuick3DXrRuntimeInfo::m_xrmanager
+extern "C" Q_DECL_EXPORT
+QQuick3DXrManager *ritual_get_21QQuick3DXrRuntimeInfo11m_xrmanager(
+    QQuick3DXrRuntimeInfo *self) {
+  return (self->m_xrmanager).data();
+}
+
+//  writes the data member QPointer<QQuick3DXrManager>
+//      QQuick3DXrRuntimeInfo::m_xrmanager
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DXrRuntimeInfo11m_xrmanager(
+    QQuick3DXrRuntimeInfo *self,
+    QQuick3DXrManager *value) {
+  self->m_xrmanager = QPointer<QQuick3DXrManager>(value);
+}

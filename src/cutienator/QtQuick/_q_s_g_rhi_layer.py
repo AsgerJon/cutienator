@@ -66,8 +66,8 @@ class QSGRhiLayer(QSGLayer):
   'markDirtyTexture', 'invalidated', 'grab', 'releaseResources',
   'clearMainTexture'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QSGRhiLayer that Python can read are attributes,
-  23 in all: 'm_item', 'm_logicalRect', 'm_pixelSize', 'm_dpr', 'm_format',
-  'm_renderer', 'm_texture', 'm_prevTexture', 'm_msaaColorBuffer',
+  24 in all: 'm_item', 'm_logicalRect', 'm_pixelSize', 'm_dpr', 'm_format',
+  'm_renderer', 'm_texture', 'm_prevTexture', 'm_ds', 'm_msaaColorBuffer',
   'm_secondaryTexture', 'm_rt', 'm_rtRp', 'm_context', 'm_rhi', 'm_samples',
   'm_mipmap', 'm_live', 'm_recursive', 'm_dirtyTexture', 'm_multisampling',
   'm_grab', 'm_mirrorHorizontal', 'm_mirrorVertical'; see the section
@@ -82,6 +82,9 @@ class QSGRhiLayer(QSGLayer):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSGRhiLayer::~QSGRhiLayer()': the destructor: Python never removes
     a C++ QSGRhiLayer.
+  - Qt's 'writes the data member QSharedPointer<QSGDepthStencilBuffer>
+    QSGRhiLayer::m_ds': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -188,6 +191,7 @@ class QSGRhiLayer(QSGLayer):
   m_renderer = Field()
   m_texture = Field()
   m_prevTexture = Field()
+  m_ds = Field()
   m_msaaColorBuffer = Field()
   m_secondaryTexture = Field()
   m_rt = Field()
@@ -289,6 +293,21 @@ class QSGRhiLayer(QSGLayer):
     #  reads the data member QRhiTexture * QSGRhiLayer::m_prevTexture
     address = self.uglySide.call('ritual_get_11QSGRhiLayer13m_prevTexture')
     return QRhiTexture._cuteAt(address)
+
+  @m_ds.GET
+  def _getM_ds(self) -> Optional[QSGDepthStencilBuffer]:
+    """
+    Reads Qt's data member 'QSharedPointer<QSGDepthStencilBuffer>
+    QSGRhiLayer::m_ds'.
+    """
+    #  reads the data member QSharedPointer<QSGDepthStencilBuffer>
+    #      QSGRhiLayer::m_ds
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer4m_ds')
+    from . import QSGDepthStencilBuffer
+    return QSGDepthStencilBuffer._cuteShared(
+        address,
+        'QtQuick',
+        'QSGRhiLayer__qsp_QSGDepthStencilBuffer')
 
   @m_msaaColorBuffer.GET
   def _getM_msaaColorBuffer(self) -> Optional[QRhiRenderBuffer]:

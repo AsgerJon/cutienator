@@ -13,6 +13,15 @@
     ],
     "ritual_ZN26QCache3QTileEvictionPolicyD1Ev": ["nothing", "address"],
     "ritual_ZN26QCache3QTileEvictionPolicyC1Ev": ["address"],
-    "ritual_ZN26QCache3QTileEvictionPolicyC1ERKS_": ["address", "address"]
+    "ritual_ZN26QCache3QTileEvictionPolicyC1ERKS_": ["address", "address"],
+    "ritual_get_QCache3QTileEvictionPolicy__qsp_QGeoCachedTileDisk": [
+      "address", "address"
+    ],
+    "ritual_share_QCache3QTileEvictionPolicy__qsp_QGeoCachedTileDisk": [
+      "address", "address"
+    ],
+    "ritual_drop_QCache3QTileEvictionPolicy__qsp_QGeoCachedTileDisk": [
+      "nothing", "address"
+    ]
   }
 }

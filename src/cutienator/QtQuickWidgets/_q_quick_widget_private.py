@@ -68,8 +68,8 @@ class QQuickWidgetPrivate(QWidgetPrivate):
   'ensureEngine', 'handleWindowAboutToChange', 'invalidateRenderControl',
   'rootObjectSize'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  QQuickWidgetPrivate that Python can read are attributes, 24 in all:
-  'source', 'component', 'offscreenWindow', 'renderControl', 'rhi',
+  QQuickWidgetPrivate that Python can read are attributes, 26 in all: 'root',
+  'source', 'engine', 'component', 'offscreenWindow', 'renderControl', 'rhi',
   'outputTexture', 'depthStencil', 'msaaBuffer', 'rt', 'rtRp', 'resizeMode',
   'initialSize', 'frameTimer', 'eventPending', 'updatePending', 'fakeHidden',
   'requestedSamples', 'useSoftwareRenderer', 'softwareImage', 'updateRegion',
@@ -84,6 +84,12 @@ class QQuickWidgetPrivate(QWidgetPrivate):
   - Qt's 'const QQuickWidgetPrivate *QQuickWidgetPrivate::get(const
     QQuickWidget *view)': takes in Python what 'QQuickWidgetPrivate
     *QQuickWidgetPrivate::get(QQuickWidget *view)' takes.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickWidgetPrivate::root': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QQmlEngine>
+    QQuickWidgetPrivate::engine': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -186,7 +192,9 @@ class QQuickWidgetPrivate(QWidgetPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  root = Field()
   source = Field()
+  engine = Field()
   component = Field()
   offscreenWindow = Field()
   renderControl = Field()
@@ -217,6 +225,16 @@ class QQuickWidgetPrivate(QWidgetPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @root.GET
+  def _getRoot(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem> QQuickWidgetPrivate::root'.
+    """
+    #  reads the data member QPointer<QQuickItem> QQuickWidgetPrivate::root
+    address = self.uglySide.call('ritual_get_19QQuickWidgetPrivate4root')
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
   @source.GET
   def _getSource(self) -> QUrl:
     """
@@ -229,6 +247,17 @@ class QQuickWidgetPrivate(QWidgetPrivate):
     address = self.uglySide.call('ritual_get_19QQuickWidgetPrivate6source')
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QPointer<QQmlEngine>
+    QQuickWidgetPrivate::engine'.
+    """
+    #  reads the data member QPointer<QQmlEngine> QQuickWidgetPrivate::engine
+    address = self.uglySide.call('ritual_get_19QQuickWidgetPrivate6engine')
+    from ..QtQml import QQmlEngine
+    return QQmlEngine._cuteAt(address)
 
   @component.GET
   def _getComponent(self) -> Optional[QQmlComponent]:

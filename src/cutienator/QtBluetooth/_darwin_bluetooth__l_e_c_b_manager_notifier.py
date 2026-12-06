@@ -27,6 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QBluetoothDeviceInfo, QBluetoothUuid
+  from . import QLowEnergyServicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,6 +35,11 @@ else:
   QBluetoothDeviceInfo = WAIT['QBluetoothDeviceInfo']
   QBluetoothUuid = WAIT['QBluetoothUuid']
   QByteArray = WAIT['QByteArray']
+  QLowEnergyServicePrivate = WAIT['QLowEnergyServicePrivate']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class LECBManagerNotifier(QObject):
@@ -49,9 +55,10 @@ class LECBManagerNotifier(QObject):
   -----------
 
   Every function of Qt's DarwinBluetooth::LECBManagerNotifier that has a
-  ritual and that Python can call so far, 17 names in all: 'metaObject',
+  ritual and that Python can call so far, 18 names in all: 'metaObject',
   'deviceDiscovered', 'discoveryFinished', 'connected', 'disconnected',
-  'mtuChanged', 'serviceDiscoveryFinished', 'characteristicRead',
+  'mtuChanged', 'serviceDiscoveryFinished',
+  'serviceDetailsDiscoveryFinished', 'characteristicRead',
   'characteristicWritten', 'characteristicUpdated', 'descriptorRead',
   'descriptorWritten', 'notificationEnabled', 'servicesWereModified',
   'rssiUpdated', 'LEnotSupported', 'CBManagerError'. None can be made from
@@ -65,10 +72,6 @@ class LECBManagerNotifier(QObject):
   - Qt's 'int
     DarwinBluetooth::LECBManagerNotifier::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    DarwinBluetooth::LECBManagerNotifier::serviceDetailsDiscoveryFinished(
-    QSharedPointer<QLowEnergyServicePrivate> service)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -92,8 +95,8 @@ class LECBManagerNotifier(QObject):
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
   - Each name of Qt's DarwinBluetooth::LECBManagerNotifier that has no cute
-    function yet, '__init__', 'serviceDetailsDiscoveryFinished', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,6 +309,39 @@ class LECBManagerNotifier(QObject):
     self.uglySide.call(
         'ritual_ZN15DarwinBluetooth19LECBManagerNotifier24serviceDiscoveryF'
         'inishedEv',
+    )
+
+  @overload(QLowEnergyServicePrivate)
+  @overload(NoneType)
+  def serviceDetailsDiscoveryFinished(
+      self,
+      service: Optional[QLowEnergyServicePrivate],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    DarwinBluetooth::LECBManagerNotifier::serviceDetailsDiscoveryFinished(
+    QSharedPointer<QLowEnergyServicePrivate> service)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/darwinbluetooth-lecbmanagernotifier.html
+
+    Parameters
+    ----------
+
+    service : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void DarwinBluetooth::LECBManagerNotifier::
+    #      serviceDetailsDiscoveryFinished(
+    #      QSharedPointer<QLowEnergyServicePrivate> service)
+    self.uglySide.call(
+        'ritual_ZN15DarwinBluetooth19LECBManagerNotifier31serviceDetailsDis'
+        'coveryFinishedE14QSharedPointerI24QLowEnergyServicePrivateE',
+        self._sharedOf(service, 'QtBluetooth',
+        'DarwinBluetooth_LECBManagerNotifier__qsp_QLowEnergyServicePrivate'),
     )
 
   @overload(int, QByteArray)
@@ -644,18 +680,3 @@ class LECBManagerNotifier(QObject):
         '14QBluetoothUuidN17QLowEnergyService12ServiceErrorE',
         self._valueOf(serviceUuid), error.value,
     )
-
-  @staticmethod
-  def serviceDetailsDiscoveryFinished(*__, **_) -> Never:
-    """
-    Qt's 'void
-    DarwinBluetooth::LECBManagerNotifier::serviceDetailsDiscoveryFinished(
-    QSharedPointer<QLowEnergyServicePrivate> service)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DarwinBluetooth.LECBManagerNotifier.serviceDetailsDiscoveryFinishe"
-        "d' has no cute function yet. Qt's 'void "
-        "DarwinBluetooth::LECBManagerNotifier::serviceDetailsDiscoveryFinish"
-        "ed(QSharedPointer<QLowEnergyServicePrivate> service)': takes a "
-        "type Python has no way to hand over yet.")

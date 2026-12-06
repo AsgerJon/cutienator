@@ -552,6 +552,13 @@
     ],
     "ritual_map_has_QHash_QQuickItem_ptr_int": ["bool", "address", "address"],
     "ritual_map_get_QHash_QQuickItem_ptr_int": ["int", "address", "address"],
-    "ritual_map_drop_QHash_QQuickItem_ptr_int": ["nothing", "address"]
+    "ritual_map_drop_QHash_QQuickItem_ptr_int": ["nothing", "address"],
+    "ritual_get_QQuickItem__qsp_QQuickItemGrabResult": ["address", "address"],
+    "ritual_share_QQuickItem__qsp_QQuickItemGrabResult": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickItem__qsp_QQuickItemGrabResult": [
+      "nothing", "address"
+    ]
   }
 }

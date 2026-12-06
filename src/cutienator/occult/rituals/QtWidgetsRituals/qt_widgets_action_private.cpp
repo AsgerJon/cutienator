@@ -230,3 +230,32 @@ void ritual_own_ZN22QtWidgetsActionPrivate7setMenuEP7QObject(
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+
+#if QT_CONFIG(menu)
+//  reads the data member QPointer<QMenu> QtWidgetsActionPrivate::m_menu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_22QtWidgetsActionPrivate6m_menu(
+    QtWidgetsActionPrivate *self) {
+  return (self->m_menu).data();
+}
+#endif  // QT_CONFIG(menu)
+
+#if QT_CONFIG(menu)
+//  writes the data member QPointer<QMenu> QtWidgetsActionPrivate::m_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtWidgetsActionPrivate6m_menu(
+    QtWidgetsActionPrivate *self,
+    QMenu *value) {
+  self->m_menu = QPointer<QMenu>(value);
+}
+#endif  // QT_CONFIG(menu)
+
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)

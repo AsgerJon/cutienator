@@ -11,6 +11,12 @@
     ],
     "ritual_ZNK18qdesigner_internal20CursorSelectionState7restoreEP28QDesignerFormWindowInterface": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20CursorSelectionState9m_current": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20CursorSelectionState9m_current": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -22,6 +22,13 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QtMultimediaPrivate
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
   """
@@ -44,11 +51,6 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'uint64_t
-    QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-    std::shared_ptr<QRtAudioEngineVoice> &arg)': names
-    'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice>', which has no
-    cute class yet.
   - Qt's 'QtMultimediaPrivate::QRtAudioEngineVoiceCompare::
     ~QRtAudioEngineVoiceCompare()': the destructor: Python removes its C++
     QtMultimediaPrivate::QRtAudioEngineVoiceCompare by it, and has no other
@@ -104,6 +106,37 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompare5getIdER'
         'KNS_19QRtAudioEngineVoiceE',
         CuteMixin._addressOf(arg),
+    )
+
+  @staticmethod
+  @overload(NoneType)
+  def getId(arg: Optional[QtMultimediaPrivate.QRtAudioEngineVoice]) -> int:
+    """
+    Calls Qt's 'uint64_t
+    QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
+    std::shared_ptr<QRtAudioEngineVoice> &arg)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qrtaudioenginevoicecompare.html
+
+    Parameters
+    ----------
+
+    arg : Optional[QtMultimediaPrivate.QRtAudioEngineVoice]
+      Passed on as a
+      std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  uint64_t QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
+    #      std::shared_ptr<QRtAudioEngineVoice> &arg)
+    return Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompare5getIdER'
+        'KSt10shared_ptrINS_19QRtAudioEngineVoiceEE',
+        CuteMixin._sharedOf(arg, 'QtMultimedia',
+        'QtMultimediaPrivate_QRtAudioEngineVoiceCompare__ssp_QtMultimediaPrivate_QRtAudioEngineVoice'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

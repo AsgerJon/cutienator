@@ -8,6 +8,58 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtWebEngineWidgets/private/qwebenginenotificationpresenter_p.h>
+#include <QtWidgets/QApplication>
+#include <QtWidgets/QSystemTrayIcon>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtwebengine/src/webenginewidgets/api/qwebenginenotificationpresenter.cpp, line 56, as _ZN28DefaultNotificationPresenter17closeNotificationEv
+inline void DefaultNotificationPresenter::closeNotification()
+{
+#if QT_CONFIG(systemtrayicon)
+    const QWebEngineNotification *canceled = static_cast<const QWebEngineNotification *>(QObject::sender());
+    if (m_systemTrayIcon && canceled->matches(m_activeNotification.get()))
+        m_systemTrayIcon->hide();
+#endif
+}
+
+//  from ../qtwebengine/src/webenginewidgets/api/qwebenginenotificationpresenter.cpp, line 24, as _ZN28DefaultNotificationPresenter4showESt10unique_ptrI22QWebEngineNotificationSt14default_deleteIS1_EE
+inline void DefaultNotificationPresenter::show(std::unique_ptr<QWebEngineNotification> notification)
+{
+    Q_ASSERT(notification);
+    if (m_activeNotification) {
+        m_activeNotification->close();
+        m_activeNotification->disconnect(this);
+    }
+
+    m_activeNotification = std::move(notification);
+
+#if QT_CONFIG(systemtrayicon)
+    if (m_activeNotification && m_systemTrayIcon) {
+        m_systemTrayIcon->setIcon(qApp->windowIcon());
+        m_systemTrayIcon->show();
+        QImage notificationIconImage = m_activeNotification->icon();
+        m_notificationIcon = QIcon(QPixmap::fromImage(std::move(notificationIconImage), Qt::NoFormatConversion));
+        if (!m_notificationIcon.isNull())
+            m_systemTrayIcon->showMessage(m_activeNotification->title(), m_activeNotification->message(), m_notificationIcon);
+        else
+            m_systemTrayIcon->showMessage(m_activeNotification->title(), m_activeNotification->message());
+        m_activeNotification->show();
+        connect(m_activeNotification.get(), &QWebEngineNotification::closed, this, &DefaultNotificationPresenter::closeNotification);
+    }
+#endif
+}
+//  -----------------------------------------------------------------------
 
 //  A DefaultNotificationPresenter that Python can take functions over in. Every DefaultNotificationPresenter
 //  Python makes is one. Each function below asks the Python
@@ -362,4 +414,19 @@ void ritual_set_28DefaultNotificationPresenter18m_notificationIcon(
     DefaultNotificationPresenter *self,
     const QIcon *value) {
   self->m_notificationIcon = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWebEngineCore/qwebenginenotification.h>
+
+//  void DefaultNotificationPresenter::show(std::unique_ptr<QWebEngineNotific
+//      ation> notification)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28DefaultNotificationPresenter4showESt10unique_ptrI22QWebEngineNotificationSt14default_deleteIS1_EE(
+    DefaultNotificationPresenter *self,
+    QWebEngineNotification *notification) {
+  self->show(std::unique_ptr<QWebEngineNotification>(notification));
 }

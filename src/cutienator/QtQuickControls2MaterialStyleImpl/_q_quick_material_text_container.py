@@ -62,11 +62,11 @@ class QQuickMaterialTextContainer(CuteMixin, metaclass=MetaCute):
   'controlLostActiveFocus', 'updateFocusAnimation', 'componentComplete'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQuickMaterialTextContainer that
-  Python can read are attributes, 11 in all: 'm_fillColor', 'm_outlineColor',
+  Python can read are attributes, 12 in all: 'm_fillColor', 'm_outlineColor',
   'm_focusedOutlineColor', 'm_focusAnimationProgress',
   'm_placeholderTextWidth', 'm_filled', 'm_controlHasActiveFocus',
   'm_controlHasText', 'm_placeholderHasText', 'm_horizontalPadding',
-  'm_placeholderTextHAlign'; see the section 'NAMESPACE'.
+  'm_placeholderTextHAlign', 'm_focusAnimation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +75,9 @@ class QQuickMaterialTextContainer(CuteMixin, metaclass=MetaCute):
     one of Qt's own inner workings.
   - Qt's 'int QQuickMaterialTextContainer::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QPropertyAnimation>
+    QQuickMaterialTextContainer::m_focusAnimation': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -159,6 +162,7 @@ class QQuickMaterialTextContainer(CuteMixin, metaclass=MetaCute):
   m_placeholderHasText = Field()
   m_horizontalPadding = Field()
   m_placeholderTextHAlign = Field()
+  m_focusAnimation = Field()
 
   #  Virtual Variables
 
@@ -310,6 +314,20 @@ class QQuickMaterialTextContainer(CuteMixin, metaclass=MetaCute):
             'ritual_get_27QQuickMaterialTextContainer23m_placeholderTextHAl'
             'ign',
         ))
+
+  @m_focusAnimation.GET
+  def _getM_focusAnimation(self) -> Optional[QPropertyAnimation]:
+    """
+    Reads Qt's data member 'QPointer<QPropertyAnimation>
+    QQuickMaterialTextContainer::m_focusAnimation'.
+    """
+    #  reads the data member QPointer<QPropertyAnimation>
+    #      QQuickMaterialTextContainer::m_focusAnimation
+    address = self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer16m_focusAnimation',
+    )
+    from ..QtCore import QPropertyAnimation
+    return QPropertyAnimation._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

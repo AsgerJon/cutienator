@@ -60,11 +60,11 @@ class QTabWidgetEventFilter(QObject):
   'eventFilter', 'formWindow', 'removeCurrentPage', 'addPage',
   'addPageAfter', 'pageFromPosition', 'tabBar'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QTabWidgetEventFilter
-  that Python can read are attributes, 12 in all: 'm_tabWidget',
-  'm_pressPoint', 'm_dropIndicator', 'm_dragIndex', 'm_dragPage',
-  'm_dragLabel', 'm_dragIcon', 'm_mousePressed', 'm_actionDeletePage',
-  'm_actionInsertPage', 'm_actionInsertPageAfter', 'm_pagePromotionTaskMenu';
-  see the section 'NAMESPACE'.
+  that Python can read are attributes, 13 in all: 'm_tabWidget',
+  'm_cachedTabBar', 'm_pressPoint', 'm_dropIndicator', 'm_dragIndex',
+  'm_dragPage', 'm_dragLabel', 'm_dragIcon', 'm_mousePressed',
+  'm_actionDeletePage', 'm_actionInsertPage', 'm_actionInsertPageAfter',
+  'm_pagePromotionTaskMenu'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +75,9 @@ class QTabWidgetEventFilter(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QTabWidgetEventFilter::~QTabWidgetEventFilter()': the destructor:
     Python never removes a C++ QTabWidgetEventFilter.
+  - Qt's 'writes the data member QPointer<QTabBar>
+    QTabWidgetEventFilter::m_cachedTabBar': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -273,6 +276,7 @@ class QTabWidgetEventFilter(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_tabWidget = Field()
+  m_cachedTabBar = Field()
   m_pressPoint = Field()
   m_dropIndicator = Field()
   m_dragIndex = Field()
@@ -302,6 +306,20 @@ class QTabWidgetEventFilter(QObject):
     )
     from ..QtWidgets import QTabWidget
     return QTabWidget._cuteAt(address)
+
+  @m_cachedTabBar.GET
+  def _getM_cachedTabBar(self) -> Optional[QTabBar]:
+    """
+    Reads Qt's data member 'QPointer<QTabBar>
+    QTabWidgetEventFilter::m_cachedTabBar'.
+    """
+    #  reads the data member QPointer<QTabBar>
+    #      QTabWidgetEventFilter::m_cachedTabBar
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter14m_cachedTabBar',
+    )
+    from ..QtWidgets import QTabBar
+    return QTabBar._cuteAt(address)
 
   @m_pressPoint.GET
   def _getM_pressPoint(self) -> QPoint:

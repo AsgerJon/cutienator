@@ -46,8 +46,8 @@ class QQuickItemParticleAttached(QObject):
   that Python can call so far, 4 names in all: 'metaObject', 'particle',
   'detached', 'attached'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQuickItemParticleAttached that Python can read are attributes, 1 in all:
-  'm_mp'; see the section 'NAMESPACE'.
+  QQuickItemParticleAttached that Python can read are attributes, 2 in all:
+  'm_mp', 'm_parentItem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,6 +56,9 @@ class QQuickItemParticleAttached(QObject):
     of Qt's own inner workings.
   - Qt's 'int QQuickItemParticleAttached::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickItemParticleAttached::m_parentItem': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -113,6 +116,7 @@ class QQuickItemParticleAttached(QObject):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_mp = Field()
+  m_parentItem = Field()
 
   #  Virtual Variables
 
@@ -133,6 +137,20 @@ class QQuickItemParticleAttached(QObject):
     )
     from . import QQuickItemParticle
     return QQuickItemParticle._cuteAt(address)
+
+  @m_parentItem.GET
+  def _getM_parentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickItemParticleAttached::m_parentItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickItemParticleAttached::m_parentItem
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemParticleAttached12m_parentItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

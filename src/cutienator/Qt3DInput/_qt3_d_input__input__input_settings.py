@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,6 +48,16 @@ class InputSettings(Qt3DInput.Input.BackendNode):
   Every function of Qt's Qt3DInput::Input::InputSettings that has a ritual
   and that Python can call so far, 2 names in all: 'eventSource',
   'syncFromFrontEnd'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DInput::Input::InputSettings that Python can
+  read are attributes, 1 in all: 'm_eventSource'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QObject>
+    Qt3DInput::Input::InputSettings::m_eventSource': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -78,12 +89,32 @@ class InputSettings(Qt3DInput.Input.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::InputSettings, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_eventSource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_eventSource.GET
+  def _getM_eventSource(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    Qt3DInput::Input::InputSettings::m_eventSource'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      Qt3DInput::Input::InputSettings::m_eventSource
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSettings13m_eventSource',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def eventSource(self) -> Optional[QObject]:
     """

@@ -1143,3 +1143,28 @@ void ritual_own_ZN24AbstractItemModelHandler19handleLayoutChangedERK5QListI21QPe
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  reads the data member QPointer<QAbstractItemModel>
+//      AbstractItemModelHandler::m_itemModel
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_24AbstractItemModelHandler11m_itemModel(
+    AbstractItemModelHandler *self) {
+  return (self->m_itemModel).data();
+}
+
+//  writes the data member QPointer<QAbstractItemModel>
+//      AbstractItemModelHandler::m_itemModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24AbstractItemModelHandler11m_itemModel(
+    AbstractItemModelHandler *self,
+    QAbstractItemModel *value) {
+  self->m_itemModel = QPointer<QAbstractItemModel>(value);
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

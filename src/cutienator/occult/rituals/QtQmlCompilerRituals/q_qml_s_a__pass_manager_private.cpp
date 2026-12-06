@@ -246,3 +246,37 @@ void ritual_set_6QQmlSA18PassManagerPrivate14m_typeResolver(
     QQmlJSTypeResolver *value) {
   self->m_typeResolver = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlSA::PassManagerPrivate::registerElementPass(std::unique_ptr<Elem
+//      entPass> pass)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN6QQmlSA18PassManagerPrivate19registerElementPassESt10unique_ptrINS_11ElementPassESt14default_deleteIS2_EE(
+    QQmlSA::PassManagerPrivate *self,
+    QQmlSA::ElementPass *pass) {
+  self->registerElementPass(std::unique_ptr<QQmlSA::ElementPass>(pass));
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QQmlSA::PropertyPass *ritual_get_QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass(
+    std::shared_ptr<QQmlSA::PropertyPass> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QQmlSA::PropertyPass> *ritual_share_QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass(
+    QQmlSA::PropertyPass *self) {
+  return new std::shared_ptr<QQmlSA::PropertyPass>(self);
+}
+
+//  a std::shared_ptr<QQmlSA::PropertyPass> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass(
+    std::shared_ptr<QQmlSA::PropertyPass> *self) {
+  delete self;
+}

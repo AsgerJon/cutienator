@@ -75,16 +75,17 @@ class QMenuPrivate(QWidgetPrivate):
   '_q_platformMenuAboutToShow', 'hasMouseMoved', 'updateLayoutDirection',
   'drawTearOff', 'rect', 'considerAction'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
-  members of Qt's QMenuPrivate that Python can read are attributes, 31 in
+  members of Qt's QMenuPrivate that Python can read are attributes, 38 in
   all: 'actionRects', 'widgetItems', 'mousePopupPos', 'currentAction',
-  'scroll', 'eventLoop', 'searchBuffer', 'causedPopup', 'menuAction',
-  'defaultMenuAction', 'scrollUpTearOffItem', 'scrollDownItem',
-  'maxIconWidth', 'tabWidth', 'motions', 'mousePopupDelay',
-  'activationRecursionGuard', 'ncols', 'itemsDirty', 'hasCheckableItems',
-  'lastContextMenu', 'collapsibleSeparators', 'toolTipsVisible',
-  'delayedPopupGuard', 'hasReceievedEnter', 'hasHadMouse', 'aboutToHide',
-  'tearoff', 'tornoff', 'tearoffHighlighted', 'doChildEffects'; see the
-  section 'NAMESPACE'.
+  'scroll', 'eventLoop', 'syncAction', 'searchBuffer', 'activeMenu',
+  'causedPopup', 'defaultAction', 'menuAction', 'defaultMenuAction',
+  'platformMenu', 'actionAboutToTrigger', 'noReplayFor',
+  'scrollUpTearOffItem', 'scrollDownItem', 'maxIconWidth', 'tabWidth',
+  'motions', 'mousePopupDelay', 'activationRecursionGuard', 'ncols',
+  'popupScreen', 'itemsDirty', 'hasCheckableItems', 'lastContextMenu',
+  'collapsibleSeparators', 'toolTipsVisible', 'delayedPopupGuard',
+  'hasReceievedEnter', 'hasHadMouse', 'aboutToHide', 'tearoff', 'tornoff',
+  'tearoffHighlighted', 'doChildEffects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,6 +124,25 @@ class QMenuPrivate(QWidgetPrivate):
   - Qt's 'writes the data member struct QMenuScroller *
     QMenuPrivate::scroll': a data member of a type Python has no way to hand
     over yet.
+  - Qt's 'writes the data member QPointer<QAction> QMenuPrivate::syncAction':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMenu> QMenuPrivate::activeMenu': a
+    data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QAction>
+    QMenuPrivate::defaultAction': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QPlatformMenu>
+    QMenuPrivate::platformMenu': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QAction>
+    QMenuPrivate::actionAboutToTrigger': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMenuPrivate::noReplayFor': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QScreen>
+    QMenuPrivate::popupScreen': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -417,7 +437,9 @@ class QMenuPrivate(QWidgetPrivate):
     -----------
 
     No function of Qt's QMenuPrivate::QMenuCaused yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QMenuPrivate::QMenuCaused that Python can read are attributes, 2 in all:
+    'widget', 'action'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -425,6 +447,12 @@ class QMenuPrivate(QWidgetPrivate):
     - Qt's 'QMenuPrivate::QMenuCaused::~QMenuCaused()': the destructor:
       Python removes its C++ QMenuPrivate::QMenuCaused by it, and has no
       other use for it.
+    - Qt's 'writes the data member QPointer<QWidget>
+      QMenuPrivate::QMenuCaused::widget': a data member of a type Python has
+      no way to hand over yet.
+    - Qt's 'writes the data member QPointer<QAction>
+      QMenuPrivate::QMenuCaused::action': a data member of a type Python has
+      no way to hand over yet.
 
     What to expect
     --------------
@@ -462,12 +490,48 @@ class QMenuPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMenuPrivate::QMenuCaused, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    widget = Field()
+    action = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @widget.GET
+    def _getWidget(self) -> Optional[QWidget]:
+      """
+      Reads Qt's data member 'QPointer<QWidget>
+      QMenuPrivate::QMenuCaused::widget'.
+      """
+      #  reads the data member QPointer<QWidget>
+      #      QMenuPrivate::QMenuCaused::widget
+      address = self.uglySide.call(
+          'ritual_get_12QMenuPrivate11QMenuCaused6widget',
+      )
+      from . import QWidget
+      return QWidget._cuteAt(address)
+
+    @action.GET
+    def _getAction(self) -> Optional[QAction]:
+      """
+      Reads Qt's data member 'QPointer<QAction>
+      QMenuPrivate::QMenuCaused::action'.
+      """
+      #  reads the data member QPointer<QAction>
+      #      QMenuPrivate::QMenuCaused::action
+      address = self.uglySide.call(
+          'ritual_get_12QMenuPrivate11QMenuCaused6action',
+      )
+      from ..QtGui import QAction
+      return QAction._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1139,10 +1203,16 @@ class QMenuPrivate(QWidgetPrivate):
   currentAction = Field()
   scroll = Field()
   eventLoop = Field()
+  syncAction = Field()
   searchBuffer = Field()
+  activeMenu = Field()
   causedPopup = Field()
+  defaultAction = Field()
   menuAction = Field()
   defaultMenuAction = Field()
+  platformMenu = Field()
+  actionAboutToTrigger = Field()
+  noReplayFor = Field()
   scrollUpTearOffItem = Field()
   scrollDownItem = Field()
   maxIconWidth = Field()
@@ -1151,6 +1221,7 @@ class QMenuPrivate(QWidgetPrivate):
   mousePopupDelay = Field()
   activationRecursionGuard = Field()
   ncols = Field()
+  popupScreen = Field()
   itemsDirty = Field()
   hasCheckableItems = Field()
   lastContextMenu = Field()
@@ -1237,6 +1308,15 @@ class QMenuPrivate(QWidgetPrivate):
     from ..QtCore import QEventLoop
     return QEventLoop._cuteAt(address)
 
+  @syncAction.GET
+  def _getSyncAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction> QMenuPrivate::syncAction'.
+    """
+    #  reads the data member QPointer<QAction> QMenuPrivate::syncAction
+    address = self.uglySide.call('ritual_get_12QMenuPrivate10syncAction')
+    return QAction._cuteAt(address)
+
   @searchBuffer.GET
   def _getSearchBuffer(self) -> str:
     """
@@ -1244,6 +1324,16 @@ class QMenuPrivate(QWidgetPrivate):
     """
     #  reads the data member QString QMenuPrivate::searchBuffer
     return self.uglySide.call('ritual_get_12QMenuPrivate12searchBuffer')
+
+  @activeMenu.GET
+  def _getActiveMenu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu> QMenuPrivate::activeMenu'.
+    """
+    #  reads the data member QPointer<QMenu> QMenuPrivate::activeMenu
+    address = self.uglySide.call('ritual_get_12QMenuPrivate10activeMenu')
+    from . import QMenu
+    return QMenu._cuteAt(address)
 
   @causedPopup.GET
   def _getCausedPopup(self) -> QMenuCaused:
@@ -1256,6 +1346,15 @@ class QMenuPrivate(QWidgetPrivate):
     #  reads the data member QMenuCaused QMenuPrivate::causedPopup
     address = self.uglySide.call('ritual_get_12QMenuPrivate11causedPopup')
     return QMenuPrivate.QMenuCaused._cuteInside(address, self)
+
+  @defaultAction.GET
+  def _getDefaultAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction> QMenuPrivate::defaultAction'.
+    """
+    #  reads the data member QPointer<QAction> QMenuPrivate::defaultAction
+    address = self.uglySide.call('ritual_get_12QMenuPrivate13defaultAction')
+    return QAction._cuteAt(address)
 
   @menuAction.GET
   def _getMenuAction(self) -> Optional[QAction]:
@@ -1276,6 +1375,41 @@ class QMenuPrivate(QWidgetPrivate):
         'ritual_get_12QMenuPrivate17defaultMenuAction',
     )
     return QAction._cuteAt(address)
+
+  @platformMenu.GET
+  def _getPlatformMenu(self) -> Optional[QPlatformMenu]:
+    """
+    Reads Qt's data member 'QPointer<QPlatformMenu>
+    QMenuPrivate::platformMenu'.
+    """
+    #  reads the data member QPointer<QPlatformMenu>
+    #      QMenuPrivate::platformMenu
+    address = self.uglySide.call('ritual_get_12QMenuPrivate12platformMenu')
+    from ..QtGui import QPlatformMenu
+    return QPlatformMenu._cuteAt(address)
+
+  @actionAboutToTrigger.GET
+  def _getActionAboutToTrigger(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction>
+    QMenuPrivate::actionAboutToTrigger'.
+    """
+    #  reads the data member QPointer<QAction>
+    #      QMenuPrivate::actionAboutToTrigger
+    address = self.uglySide.call(
+        'ritual_get_12QMenuPrivate20actionAboutToTrigger',
+    )
+    return QAction._cuteAt(address)
+
+  @noReplayFor.GET
+  def _getNoReplayFor(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QMenuPrivate::noReplayFor'.
+    """
+    #  reads the data member QPointer<QWidget> QMenuPrivate::noReplayFor
+    address = self.uglySide.call('ritual_get_12QMenuPrivate11noReplayFor')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @scrollUpTearOffItem.GET
   def _getScrollUpTearOffItem(self) -> Optional[ScrollerTearOffItem]:
@@ -1350,6 +1484,16 @@ class QMenuPrivate(QWidgetPrivate):
     """
     #  reads the data member quint8 QMenuPrivate::ncols
     return self.uglySide.call('ritual_get_12QMenuPrivate5ncols')
+
+  @popupScreen.GET
+  def _getPopupScreen(self) -> Optional[QScreen]:
+    """
+    Reads Qt's data member 'QPointer<QScreen> QMenuPrivate::popupScreen'.
+    """
+    #  reads the data member QPointer<QScreen> QMenuPrivate::popupScreen
+    address = self.uglySide.call('ritual_get_12QMenuPrivate11popupScreen')
+    from ..QtGui import QScreen
+    return QScreen._cuteAt(address)
 
   @itemsDirty.GET
   def _getItemsDirty(self) -> bool:

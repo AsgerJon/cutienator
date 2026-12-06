@@ -58,7 +58,7 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
   'dataReplace', 'dataRemoveLast'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
   Qt's QAbstractObjectRegistryRefPrivate that Python can read are attributes,
-  2 in all: 'm_key', 'm_data'; see the section 'NAMESPACE'.
+  3 in all: 'm_key', 'm_data', 'm_registry'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +67,9 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     *QAbstractObjectRegistryRefPrivate::q_func() const': takes in Python what
     'QAbstractObjectRegistryRef *QAbstractObjectRegistryRefPrivate::q_func()'
     takes.
+  - Qt's 'writes the data member QPointer<QObjectRegistrySingleton>
+    QAbstractObjectRegistryRefPrivate::m_registry': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -343,6 +346,7 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
   #  be changed has no function writing it, and writing it is refused.
   m_key = Field()
   m_data = Field()
+  m_registry = Field()
 
   #  Virtual Variables
 
@@ -377,6 +381,20 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     )
     from ..QtCore import QObject
     return QList[QObject]._cuteInside(address, self)
+
+  @m_registry.GET
+  def _getM_registry(self) -> Optional[QObjectRegistrySingleton]:
+    """
+    Reads Qt's data member 'QPointer<QObjectRegistrySingleton>
+    QAbstractObjectRegistryRefPrivate::m_registry'.
+    """
+    #  reads the data member QPointer<QObjectRegistrySingleton>
+    #      QAbstractObjectRegistryRefPrivate::m_registry
+    address = self.uglySide.call(
+        'ritual_get_33QAbstractObjectRegistryRefPrivate10m_registry',
+    )
+    from . import QObjectRegistrySingleton
+    return QObjectRegistrySingleton._cuteAt(address)
 
   def key(self) -> str:
     """

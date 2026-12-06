@@ -54,8 +54,9 @@ class QQuick3DXrController(QQuick3DNode):
   'jointPositionsChanged', 'jointRotationsChanged', 'jointDataUpdated',
   'isActiveChanged'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQuick3DXrController that Python can read are
-  attributes, 5 in all: 'm_controller', 'm_isActiveConnection',
-  'm_poseSpace', 'm_pokePosition', 'm_isActive'; see the section 'NAMESPACE'.
+  attributes, 6 in all: 'm_inputManager', 'm_controller',
+  'm_isActiveConnection', 'm_poseSpace', 'm_pokePosition', 'm_isActive'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +65,9 @@ class QQuick3DXrController(QQuick3DNode):
     Qt's own inner workings.
   - Qt's 'int QQuick3DXrController::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuick3DXrInputManager>
+    QQuick3DXrController::m_inputManager': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -187,6 +191,7 @@ class QQuick3DXrController(QQuick3DNode):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_inputManager = Field()
   m_controller = Field()
   m_isActiveConnection = Field()
   m_poseSpace = Field()
@@ -198,6 +203,20 @@ class QQuick3DXrController(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputManager.GET
+  def _getM_inputManager(self) -> Optional[QQuick3DXrInputManager]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DXrInputManager>
+    QQuick3DXrController::m_inputManager'.
+    """
+    #  reads the data member QPointer<QQuick3DXrInputManager>
+    #      QQuick3DXrController::m_inputManager
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DXrController14m_inputManager',
+    )
+    from . import QQuick3DXrInputManager
+    return QQuick3DXrInputManager._cuteAt(address)
 
   @m_controller.GET
   def _getM_controller(self) -> Controller:

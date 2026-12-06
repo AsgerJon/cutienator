@@ -312,3 +312,30 @@ void ritual_drop_QQmlAbstractGrpcChannel__std_shared_ptr_QAbstractGrpcChannel(
     std::shared_ptr<QAbstractGrpcChannel> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGrpc/qabstractgrpcchannel.h>
+
+//  a std::shared_ptr<QAbstractGrpcChannel> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QAbstractGrpcChannel *ritual_get_QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel(
+    std::shared_ptr<QAbstractGrpcChannel> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QAbstractGrpcChannel> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QAbstractGrpcChannel> *ritual_share_QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel(
+    QAbstractGrpcChannel *self) {
+  return new std::shared_ptr<QAbstractGrpcChannel>(self);
+}
+
+//  a std::shared_ptr<QAbstractGrpcChannel> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel(
+    std::shared_ptr<QAbstractGrpcChannel> *self) {
+  delete self;
+}

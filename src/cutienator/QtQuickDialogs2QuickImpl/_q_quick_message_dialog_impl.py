@@ -22,15 +22,17 @@ from ..QtGui import QPlatformDialogHelper
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject
+  from ..QtGui import QMessageDialogOptions
   from . import QQuickMessageDialogImplAttached
   from . import QQuickMessageDialogImplPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMessageDialogOptions = WAIT['QMessageDialogOptions']
   QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,11 +49,12 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickMessageDialogImpl that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr',
-  'qmlAttachedProperties', 'showDetailedText', 'text', 'informativeText',
-  'detailedText', 'buttonClicked', 'showDetailedTextChanged',
-  'optionsChanged', 'toggleShowDetailedText', 'itemChange', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 15 names in all: 'metaObject', 'tr',
+  'qmlAttachedProperties', 'options', 'setOptions', 'showDetailedText',
+  'text', 'informativeText', 'detailedText', 'buttonClicked',
+  'showDetailedTextChanged', 'optionsChanged', 'toggleShowDetailedText',
+  'itemChange', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +65,6 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickMessageDialogImpl::qt_qmlMarker_attached()': one of Qt's
     own inner workings.
-  - Qt's 'QSharedPointer<QMessageDialogOptions>
-    QQuickMessageDialogImpl::options() const': gives a type Python has no way
-    to take yet.
-  - Qt's 'void QQuickMessageDialogImpl::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': names
-    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
   - Qt's 'const QQuickMessageDialogImplPrivate
     *QQuickMessageDialogImpl::d_func() const': takes in Python what
     'QQuickMessageDialogImplPrivate *QQuickMessageDialogImpl::d_func()'
@@ -92,9 +89,6 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickMessageDialogImpl. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickMessageDialogImpl that has no cute function yet,
-    'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,6 +225,33 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def options(self) -> Optional[QMessageDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QMessageDialogOptions>
+    QQuickMessageDialogImpl::options() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmessagedialogimpl.html#options
+
+    Returns
+    -------
+
+    Optional[QMessageDialogOptions]
+      The cute object the QSharedPointer<QMessageDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QMessageDialogOptions>
+    #      QQuickMessageDialogImpl::options() const
+    address = self.uglySide.call(
+        'ritual_ZNK23QQuickMessageDialogImpl7optionsEv',
+    )
+    from ..QtGui import QMessageDialogOptions
+    return QMessageDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickMessageDialogImpl__qsp_QMessageDialogOptions')
+
   def showDetailedText(self) -> bool:
     """
     Calls Qt's 'bool QQuickMessageDialogImpl::showDetailedText() const'.
@@ -297,6 +318,34 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QMessageDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QMessageDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QQuickMessageDialogImpl::setOptions(const
+    QSharedPointer<QMessageDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmessagedialogimpl.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QMessageDialogOptions]
+      Passed on as a QSharedPointer<QMessageDialogOptions> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QQuickMessageDialogImpl::setOptions(const
+    #      QSharedPointer<QMessageDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN23QQuickMessageDialogImpl10setOptionsERK14QSharedPointerI'
+        '21QMessageDialogOptionsE',
+        self._sharedOf(options, 'QtQuickDialogs2QuickImpl',
+        'QQuickMessageDialogImpl__qsp_QMessageDialogOptions'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,30 +530,3 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     )
     from . import QQuickMessageDialogImplPrivate
     return QQuickMessageDialogImplPrivate._cuteAt(address)
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QMessageDialogOptions>
-    QQuickMessageDialogImpl::options() const': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMessageDialogImpl.options' has no cute function yet. Qt's "
-        "'QSharedPointer<QMessageDialogOptions> "
-        "QQuickMessageDialogImpl::options() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickMessageDialogImpl::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': names
-    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMessageDialogImpl.setOptions' has no cute function yet. "
-        "Qt's 'void QQuickMessageDialogImpl::setOptions(const "
-        "QSharedPointer<QMessageDialogOptions> &options)': names "
-        "'QSharedPointer<QMessageDialogOptions>', which has no cute class "
-        "yet.")

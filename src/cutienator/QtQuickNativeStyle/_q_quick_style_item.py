@@ -70,10 +70,10 @@ class QQuickStyleItem(QQuickItem):
   'contentSize', 'event', 'paintControlToImage', 'dprAlignedSize'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQuickStyleItem that Python can
-  read are attributes, 9 in all: 'm_overrideState', 'm_paintedImage',
-  'm_styleItemGeometry', 'm_contentSize', 'm_dirty', 'm_useNinePatchImage',
-  'm_polishing', 'm_connectedWindow', 'm_transitionDuration'; see the section
-  'NAMESPACE'.
+  read are attributes, 10 in all: 'm_overrideState', 'm_control',
+  'm_paintedImage', 'm_styleItemGeometry', 'm_contentSize', 'm_dirty',
+  'm_useNinePatchImage', 'm_polishing', 'm_connectedWindow',
+  'm_transitionDuration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +86,9 @@ class QQuickStyleItem(QQuickItem):
     inner workings.
   - Qt's 'QQuickStyleItem::~QQuickStyleItem()': the destructor: Python never
     removes a C++ QQuickStyleItem.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickStyleItem::m_control': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -244,6 +247,7 @@ class QQuickStyleItem(QQuickItem):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_overrideState = Field()
+  m_control = Field()
   m_paintedImage = Field()
   m_styleItemGeometry = Field()
   m_contentSize = Field()
@@ -269,6 +273,15 @@ class QQuickStyleItem(QQuickItem):
     return QQuickStyleItem.OverrideState(self.uglySide.call(
         'ritual_get_15QQuickStyleItem15m_overrideState',
     ))
+
+  @m_control.GET
+  def _getM_control(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem> QQuickStyleItem::m_control'.
+    """
+    #  reads the data member QPointer<QQuickItem> QQuickStyleItem::m_control
+    address = self.uglySide.call('ritual_get_15QQuickStyleItem9m_control')
+    return QQuickItem._cuteAt(address)
 
   @m_paintedImage.GET
   def _getM_paintedImage(self) -> QImage:

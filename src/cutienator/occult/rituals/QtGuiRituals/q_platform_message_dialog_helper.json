@@ -28,6 +28,21 @@
     ],
     "ritual_ZN28QPlatformMessageDialogHelper20checkBoxStateChangedEN2Qt10CheckStateE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_28QPlatformMessageDialogHelper9m_options": [
+      "address", "address"
+    ],
+    "ritual_set_28QPlatformMessageDialogHelper9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QPlatformMessageDialogHelper__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QPlatformMessageDialogHelper__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QPlatformMessageDialogHelper__qsp_QMessageDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

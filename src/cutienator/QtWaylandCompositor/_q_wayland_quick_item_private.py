@@ -56,11 +56,11 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   'placeBelowSibling', 'placeAboveParent', 'placeBelowParent', 'raise_',
   'lower'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QWaylandQuickItemPrivate that Python can read are
-  attributes, 16 in all: 'provider', 'texProviderConnection', 'paintEnabled',
-  'touchEventsEnabled', 'inputEventsEnabled', 'isDragging', 'newTexture',
-  'focusOnClick', 'belowParent', 'paintByProvider', 'hoverPos', 'lastMatrix',
-  'connectedWindow', 'connectedOutput', 'origin', 'touchingSeats'; see the
-  section 'NAMESPACE'.
+  attributes, 18 in all: 'oldSurface', 'provider', 'texProviderConnection',
+  'paintEnabled', 'touchEventsEnabled', 'inputEventsEnabled', 'isDragging',
+  'newTexture', 'focusOnClick', 'belowParent', 'paintByProvider', 'hoverPos',
+  'lastMatrix', 'connectedWindow', 'connectedOutput', 'origin',
+  'subsurfaceHandler', 'touchingSeats'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +68,15 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QWaylandQuickItem *QWaylandQuickItemPrivate::q_func() const':
     takes in Python what 'QWaylandQuickItem
     *QWaylandQuickItemPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QWaylandSurface>
+    QWaylandQuickItemPrivate::oldSurface': a data member of a type Python has
+    no way to hand over yet.
   - Qt's 'writes the data member QWaylandSurfaceTextureProvider *
     QWaylandQuickItemPrivate::provider': a data member of a type Python has
     no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QWaylandQuickItemPrivate::subsurfaceHandler': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -169,6 +175,7 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  oldSurface = Field()
   provider = Field()
   texProviderConnection = Field()
   paintEnabled = Field()
@@ -184,6 +191,7 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   connectedWindow = Field()
   connectedOutput = Field()
   origin = Field()
+  subsurfaceHandler = Field()
   touchingSeats = Field()
 
   #  Virtual Variables
@@ -191,6 +199,19 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @oldSurface.GET
+  def _getOldSurface(self) -> Optional[QWaylandSurface]:
+    """
+    Reads Qt's data member 'QPointer<QWaylandSurface>
+    QWaylandQuickItemPrivate::oldSurface'.
+    """
+    #  reads the data member QPointer<QWaylandSurface>
+    #      QWaylandQuickItemPrivate::oldSurface
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate10oldSurface',
+    )
+    return QWaylandSurface._cuteAt(address)
 
   @provider.GET
   def _getProvider(self) -> Optional[int]:
@@ -372,6 +393,20 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
     return QWaylandSurface.Origin(self.uglySide.call(
         'ritual_get_24QWaylandQuickItemPrivate6origin',
     ))
+
+  @subsurfaceHandler.GET
+  def _getSubsurfaceHandler(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QWaylandQuickItemPrivate::subsurfaceHandler'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QWaylandQuickItemPrivate::subsurfaceHandler
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate17subsurfaceHandler',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @touchingSeats.GET
   def _getTouchingSeats(self) -> QList[QWaylandSeat]:

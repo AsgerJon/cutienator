@@ -58,8 +58,8 @@ class QQuickColorDialog(QQuickAbstractDialog):
   'setOptions', 'resetOptions', 'selectedColorChanged', 'optionsChanged',
   'useNativeDialog', 'onCreate', 'onShow'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuickColorDialog that Python
-  can read are attributes, 1 in all: 'm_selectedColor'; see the section
-  'NAMESPACE'.
+  can read are attributes, 2 in all: 'm_options', 'm_selectedColor'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +70,9 @@ class QQuickColorDialog(QQuickAbstractDialog):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickColorDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QColorDialogOptions>
+    QQuickColorDialog::m_options': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -184,6 +187,7 @@ class QQuickColorDialog(QQuickAbstractDialog):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_options = Field()
   m_selectedColor = Field()
 
   #  Virtual Variables
@@ -191,6 +195,20 @@ class QQuickColorDialog(QQuickAbstractDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QColorDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QColorDialogOptions>
+    QQuickColorDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QColorDialogOptions>
+    #      QQuickColorDialog::m_options
+    address = self.uglySide.call('ritual_get_17QQuickColorDialog9m_options')
+    return QColorDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2',
+        'QQuickColorDialog__qsp_QColorDialogOptions')
 
   @m_selectedColor.GET
   def _getM_selectedColor(self) -> QColor:

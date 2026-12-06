@@ -77,6 +77,10 @@
     ],
     "ritual_own_ZNK28QAccessibleTableCornerButton5childEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_28QAccessibleTableCornerButton4view": ["address", "address"],
+    "ritual_set_28QAccessibleTableCornerButton4view": [
+      "nothing", "address", "address"
     ]
   }
 }

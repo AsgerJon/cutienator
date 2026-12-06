@@ -11,6 +11,10 @@
     "ritual_ZN23QQmlFileSelectorPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN23QQmlFileSelectorPrivate21deleteSelectorIfOwnedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QQmlFileSelectorPrivate6engine": ["address", "address"],
+    "ritual_set_23QQmlFileSelectorPrivate6engine": [
+      "nothing", "address", "address"
     ]
   }
 }

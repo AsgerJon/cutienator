@@ -113,6 +113,15 @@
       "nothing", "address"
     ],
     "ritual_get_18QFileDialogOptions1d": ["address", "address"],
-    "ritual_set_18QFileDialogOptions1d": ["nothing", "address", "address"]
+    "ritual_set_18QFileDialogOptions1d": ["nothing", "address", "address"],
+    "ritual_get_QFileDialogOptions__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QFileDialogOptions__qsp_QFileDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QFileDialogOptions__qsp_QFileDialogOptions": [
+      "nothing", "address"
+    ]
   }
 }

@@ -18,14 +18,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QFileDialogOptions
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QFileDialogOptions = WAIT['QFileDialogOptions']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,13 +50,13 @@ class QQuickFileNameFilter(QObject):
   -----------
 
   Every function of Qt's QQuickFileNameFilter that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr', 'index',
-  'setIndex', 'name', 'extensions', 'globs', 'update', 'indexChanged',
-  'nameChanged', 'extensionsChanged', 'globsChanged', 'nameFilters',
-  'nameFilter'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQuickFileNameFilter that Python can read are
-  attributes, 4 in all: 'm_index', 'm_name', 'm_extensions', 'm_globs'; see
-  the section 'NAMESPACE'.
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'index',
+  'setIndex', 'name', 'extensions', 'globs', 'options', 'setOptions',
+  'update', 'indexChanged', 'nameChanged', 'extensionsChanged',
+  'globsChanged', 'nameFilters', 'nameFilter'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QQuickFileNameFilter that
+  Python can read are attributes, 5 in all: 'm_index', 'm_name',
+  'm_extensions', 'm_globs', 'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +65,9 @@ class QQuickFileNameFilter(QObject):
     Qt's own inner workings.
   - Qt's 'int QQuickFileNameFilter::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QSharedPointer<QFileDialogOptions> QQuickFileNameFilter::options()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QQuickFileNameFilter::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QQuickFileNameFilter::m_options': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -84,9 +88,6 @@ class QQuickFileNameFilter(QObject):
   - Qt tells when it has removed the C++ QQuickFileNameFilter. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickFileNameFilter that has no cute function yet,
-    'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +164,7 @@ class QQuickFileNameFilter(QObject):
   m_name = Field()
   m_extensions = Field()
   m_globs = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
@@ -211,6 +213,23 @@ class QQuickFileNameFilter(QObject):
     #  reads the data member QStringList QQuickFileNameFilter::m_globs
     address = self.uglySide.call('ritual_get_20QQuickFileNameFilter7m_globs')
     return QStringList._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QQuickFileNameFilter::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QQuickFileNameFilter::m_options
+    address = self.uglySide.call(
+        'ritual_get_20QQuickFileNameFilter9m_options',
+    )
+    from ..QtGui import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2Utils',
+        'QQuickFileNameFilter__qsp_QFileDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -291,6 +310,32 @@ class QQuickFileNameFilter(QObject):
     #  QStringList QQuickFileNameFilter::globs() const
     address = self.uglySide.call('ritual_ZNK20QQuickFileNameFilter5globsEv')
     return QStringList._cuteOwning(address)
+
+  def options(self) -> Optional[QFileDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFileDialogOptions>
+    QQuickFileNameFilter::options() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickfilenamefilter.html#options
+
+    Returns
+    -------
+
+    Optional[QFileDialogOptions]
+      The cute object the QSharedPointer<QFileDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFileDialogOptions> QQuickFileNameFilter::options()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QQuickFileNameFilter7optionsEv',
+    )
+    from ..QtGui import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2Utils',
+        'QQuickFileNameFilter__qsp_QFileDialogOptions')
 
   def nameFilters(self) -> QStringList:
     """
@@ -408,6 +453,33 @@ class QQuickFileNameFilter(QObject):
     """
     #  void QQuickFileNameFilter::setIndex(int index)
     self.uglySide.call('ritual_ZN20QQuickFileNameFilter8setIndexEi', index)
+
+  @overload(QFileDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QFileDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QQuickFileNameFilter::setOptions(const
+    QSharedPointer<QFileDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfilenamefilter.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QFileDialogOptions]
+      Passed on as a QSharedPointer<QFileDialogOptions> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QQuickFileNameFilter::setOptions(const
+    #      QSharedPointer<QFileDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN20QQuickFileNameFilter10setOptionsERK14QSharedPointerI18Q'
+        'FileDialogOptionsE',
+        self._sharedOf(options, 'QtQuickDialogs2Utils',
+        'QQuickFileNameFilter__qsp_QFileDialogOptions'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,28 +642,3 @@ class QQuickFileNameFilter(QObject):
         'ritual_ZN20QQuickFileNameFilter12globsChangedERK5QListI7QStringE',
         self._valueOf(globs),
     )
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFileDialogOptions> QQuickFileNameFilter::options()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFileNameFilter.options' has no cute function yet. Qt's "
-        "'QSharedPointer<QFileDialogOptions> "
-        "QQuickFileNameFilter::options() const': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickFileNameFilter::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFileNameFilter.setOptions' has no cute function yet. Qt's "
-        "'void QQuickFileNameFilter::setOptions(const "
-        "QSharedPointer<QFileDialogOptions> &options)': names "
-        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")

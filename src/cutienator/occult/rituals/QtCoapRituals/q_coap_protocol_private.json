@@ -99,6 +99,24 @@
     "ritual_get_20QCoapProtocolPrivate11exchangeMap": ["address", "address"],
     "ritual_set_20QCoapProtocolPrivate11exchangeMap": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QCoapProtocolPrivate__qsp_QCoapInternalRequest": [
+      "address", "address"
+    ],
+    "ritual_share_QCoapProtocolPrivate__qsp_QCoapInternalRequest": [
+      "address", "address"
+    ],
+    "ritual_drop_QCoapProtocolPrivate__qsp_QCoapInternalRequest": [
+      "nothing", "address"
+    ],
+    "ritual_get_QCoapProtocolPrivate__qsp_QCoapInternalReply": [
+      "address", "address"
+    ],
+    "ritual_share_QCoapProtocolPrivate__qsp_QCoapInternalReply": [
+      "address", "address"
+    ],
+    "ritual_drop_QCoapProtocolPrivate__qsp_QCoapInternalReply": [
+      "nothing", "address"
     ]
   }
 }

@@ -27,6 +27,19 @@
       "nothing", "address", "address"
     ],
     "ritual_get_13ShadowMapPass7enabled": ["bool", "address"],
-    "ritual_set_13ShadowMapPass7enabled": ["nothing", "address", "bool"]
+    "ritual_set_13ShadowMapPass7enabled": ["nothing", "address", "bool"],
+    "ritual_get_13ShadowMapPass16shadowMapManager": ["address", "address"],
+    "ritual_set_13ShadowMapPass16shadowMapManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_ShadowMapPass__ssp_QSSGRenderShadowMap": [
+      "address", "address"
+    ],
+    "ritual_share_ShadowMapPass__ssp_QSSGRenderShadowMap": [
+      "address", "address"
+    ],
+    "ritual_drop_ShadowMapPass__ssp_QSSGRenderShadowMap": [
+      "nothing", "address"
+    ]
   }
 }

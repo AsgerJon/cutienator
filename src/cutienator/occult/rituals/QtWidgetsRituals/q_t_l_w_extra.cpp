@@ -250,3 +250,21 @@ void ritual_set_9QTLWExtra39explicitContentsMarginsRespectsSafeArea(
     uint value) {
   self->explicitContentsMarginsRespectsSafeArea = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qscreen.h>
+
+//  reads the data member QPointer<QScreen> QTLWExtra::initialScreen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_9QTLWExtra13initialScreen(QTLWExtra *self) {
+  return (self->initialScreen).data();
+}
+
+//  writes the data member QPointer<QScreen> QTLWExtra::initialScreen
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QTLWExtra13initialScreen(QTLWExtra *self, QScreen *value) {
+  self->initialScreen = QPointer<QScreen>(value);
+}

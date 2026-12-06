@@ -132,3 +132,28 @@ QQuickStylePrivate *ritual_ZN18QQuickStylePrivateC1ERKS_(
     const QQuickStylePrivate *other) {
   return new QQuickStylePrivate(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  a QSharedPointer<QSettings> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSettings *ritual_get_QQuickStylePrivate__qsp_QSettings(
+    QSharedPointer<QSettings> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QSettings> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QSettings> *ritual_share_QQuickStylePrivate__qsp_QSettings(
+    QSettings *self) {
+  return new QSharedPointer<QSettings>(self);
+}
+
+//  a QSharedPointer<QSettings> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickStylePrivate__qsp_QSettings(
+    QSharedPointer<QSettings> *self) {
+  delete self;
+}

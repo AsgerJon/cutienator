@@ -46,10 +46,10 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   'normalTargetX', 'floatingTargetX', 'componentComplete'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QQuickMaterialPlaceholderText that Python
-  can read are attributes, 9 in all: 'm_filled', 'm_controlHasActiveFocus',
+  can read are attributes, 10 in all: 'm_filled', 'm_controlHasActiveFocus',
   'm_controlHasText', 'm_largestHeight', 'm_verticalPadding',
   'm_controlImplicitBackgroundHeight', 'm_controlHeight', 'm_leftPadding',
-  'm_floatingLeftPadding'; see the section 'NAMESPACE'.
+  'm_floatingLeftPadding', 'm_focusAnimation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +58,9 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
     one of Qt's own inner workings.
   - Qt's 'int QQuickMaterialPlaceholderText::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QParallelAnimationGroup>
+    QQuickMaterialPlaceholderText::m_focusAnimation': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -128,6 +131,7 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   m_controlHeight = Field()
   m_leftPadding = Field()
   m_floatingLeftPadding = Field()
+  m_focusAnimation = Field()
 
   #  Virtual Variables
 
@@ -241,6 +245,20 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_29QQuickMaterialPlaceholderText21m_floatingLeftPadding',
     )
+
+  @m_focusAnimation.GET
+  def _getM_focusAnimation(self) -> Optional[QParallelAnimationGroup]:
+    """
+    Reads Qt's data member 'QPointer<QParallelAnimationGroup>
+    QQuickMaterialPlaceholderText::m_focusAnimation'.
+    """
+    #  reads the data member QPointer<QParallelAnimationGroup>
+    #      QQuickMaterialPlaceholderText::m_focusAnimation
+    address = self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText16m_focusAnimation',
+    )
+    from ..QtCore import QParallelAnimationGroup
+    return QParallelAnimationGroup._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -332,6 +332,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal14ConnectionEdit17createContextMenuER5QMenu": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit11m_bg_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit11m_bg_widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit20m_widget_under_mouse": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit20m_widget_under_mouse": [
+      "nothing", "address", "address"
     ]
   }
 }

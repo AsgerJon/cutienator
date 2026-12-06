@@ -70,6 +70,9 @@
     ],
     "ritual_set_21QSvgAbstractAnimation12m_properties": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN21QSvgAbstractAnimation9setEasingESt10unique_ptrI19QSvgEasingInterfaceSt14default_deleteIS1_EE": [
+      "nothing", "address", "address"
     ]
   }
 }

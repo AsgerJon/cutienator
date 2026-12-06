@@ -59,17 +59,17 @@ class QPlatformMediaIntegration(QObject):
   -----------
 
   Every function of Qt's QPlatformMediaIntegration that has a ritual and that
-  Python can call so far, 23 names in all: 'metaObject', 'tr', 'instance',
+  Python can call so far, 24 names in all: 'metaObject', 'tr', 'instance',
   'formatInfo', 'createScreenCapture', 'createWindowCapture',
   'capturableWindowsList', 'isCapturableWindowValid', 'videoDevices',
   'capturableWindows', 'audioDevices', 'availableBackends', 'defaultBackend',
   'setBackend', 'name', 'convertVideoFrame', 'audioBackendName',
   'isCameraSwitchingDuringRecordingSupported', 'gstreamerInterface',
   'resetInstance', 'createFormatInfo', 'createVideoDevices',
-  'createCapturableWindows'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QPlatformMediaIntegration that Python
-  can read are attributes, 1 in all: 'm_backendName'; see the section
-  'NAMESPACE'.
+  'createCapturableWindows', 'createAudioDevices'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformMediaIntegration that Python can read are attributes, 1 in all:
+  'm_backendName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,8 +121,7 @@ class QPlatformMediaIntegration(QObject):
   What has no ritual
   ------------------
 
-  3 of the 42 functions Qt declares: 2 not a gap; 1 the compiler refuses its
-  ritual as it would be written here.
+  2 of the 42 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -140,11 +139,11 @@ class QPlatformMediaIntegration(QObject):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformMediaIntegration that has no cute function
     yet, 'capturableWindowFromQWindow', 'createAudioDecoder',
-    'createAudioDevices', 'createAudioInput', 'createAudioOutput',
-    'createAudioResampler', 'createCamera', 'createCaptureSession',
-    'createGStreamerVideoSource', 'createImageCapture', 'createPlayer',
-    'createRecorder', 'createVideoSink', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createAudioInput', 'createAudioOutput', 'createAudioResampler',
+    'createCamera', 'createCaptureSession', 'createGStreamerVideoSource',
+    'createImageCapture', 'createPlayer', 'createRecorder',
+    'createVideoSink', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -964,6 +963,29 @@ class QPlatformMediaIntegration(QObject):
     from . import QPlatformCapturableWindows
     return QPlatformCapturableWindows._cuteAt(address)
 
+  def createAudioDevices(self) -> Optional[QPlatformAudioDevices]:
+    """
+    Calls Qt's 'std::unique_ptr<QPlatformAudioDevices>
+    QPlatformMediaIntegration::createAudioDevices()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediaintegration.html#createAudioDevices
+
+    Returns
+    -------
+
+    Optional[QPlatformAudioDevices]
+      The object Qt gave out of its std::unique_ptr<QPlatformAudioDevices>,
+      which Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QPlatformAudioDevices>
+    #      QPlatformMediaIntegration::createAudioDevices()
+    address = self.uglySide.call(
+        'ritual_ZN25QPlatformMediaIntegration18createAudioDevicesEv',
+    )
+    from . import QPlatformAudioDevices
+    return QPlatformAudioDevices._cuteTaken(address)
+
   @staticmethod
   def capturableWindowFromQWindow(*__, **_) -> Never:
     """
@@ -990,22 +1012,6 @@ class QPlatformMediaIntegration(QObject):
         "QString> "
         "QPlatformMediaIntegration::createAudioDecoder(QAudioDecoder *a0)': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def createAudioDevices(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QPlatformAudioDevices>
-    QPlatformMediaIntegration::createAudioDevices()': the compiler refuses
-    its ritual as it would be written here: invalid application of 'sizeof'
-    to an incomplete type 'QPlatformAudioDevices'.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaIntegration.createAudioDevices' has no cute "
-        "function yet. Qt's 'std::unique_ptr<QPlatformAudioDevices> "
-        "QPlatformMediaIntegration::createAudioDevices()': the compiler "
-        "refuses its ritual as it would be written here: invalid "
-        "application of 'sizeof' to an incomplete type "
-        "'QPlatformAudioDevices'.")
 
   @staticmethod
   def createAudioInput(*__, **_) -> Never:

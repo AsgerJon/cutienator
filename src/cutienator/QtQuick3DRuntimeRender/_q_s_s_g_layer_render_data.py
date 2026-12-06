@@ -34,16 +34,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QMatrix4x4, QRhiRenderPassDescriptor, QRhiTexture
   from ..QtGui import QVector3D
   from ..QtQuick3DUtils import QSSGBounds3
+  from ..QtQuick import QSGRenderer
   from . import QSSGBakedLightingModel, QSSGClippingFrustum
   from . import QSSGDefaultMaterialPreparationResult, QSSGFrameData
   from . import QSSGLayerRenderPreparationResultFlags, QSSGModelContext
-  from . import QSSGOITRenderContext, QSSGRenderCamera, QSSGRenderCameraData
-  from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
-  from . import QSSGRenderDefaultMaterial, QSSGRenderExtension
-  from . import QSSGRenderGraphObject, QSSGRenderModel, QSSGRenderNode
-  from . import QSSGRenderableObjectFlags, QSSGRenderableObjectHandle
-  from . import QSSGRenderer, QSSGRhiContext, QSSGRhiGraphicsPipelineState
-  from . import QSSGRhiRenderableTexture
+  from . import QSSGOITRenderContext, QSSGPerFrameAllocator, QSSGRenderCamera
+  from . import QSSGRenderCameraData, QSSGRenderContextInterface
+  from . import QSSGRenderCustomMaterial, QSSGRenderDefaultMaterial
+  from . import QSSGRenderExtension, QSSGRenderGraphObject, QSSGRenderItem2D
+  from . import QSSGRenderModel, QSSGRenderNode, QSSGRenderableObjectFlags
+  from . import QSSGRenderableObjectHandle, QSSGRenderer, QSSGRhiContext
+  from . import QSSGRhiGraphicsPipelineState, QSSGRhiRenderableTexture
   from . import QSSGShaderDefaultMaterialKeyProperties, QSSGShaderFeatures
   from . import QSSGShaderParticleMaterialKeyProperties, QSSGSubsetRenderable
 else:
@@ -63,6 +64,7 @@ else:
   QSSGRenderCustomMaterial = WAIT['QSSGRenderCustomMaterial']
   QSSGRenderDefaultMaterial = WAIT['QSSGRenderDefaultMaterial']
   QSSGRenderExtension = WAIT['QSSGRenderExtension']
+  QSSGRenderItem2D = WAIT['QSSGRenderItem2D']
   QSSGRenderModel = WAIT['QSSGRenderModel']
   QSSGRenderNode = WAIT['QSSGRenderNode']
   QSSGRenderableObjectFlags = WAIT['QSSGRenderableObjectFlags']
@@ -88,7 +90,7 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLayerRenderData that has a ritual and that
-  Python can call so far, 55 names in all: 'prepareResourceLoaders',
+  Python can call so far, 57 names in all: 'prepareResourceLoaders',
   'prepareForRender', 'prepareReflectionProbesForRender',
   'frustumCullingInline', 'filterLayerMaskInline',
   'getSortedOpaqueRenderableObjects',
@@ -104,16 +106,17 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   'getDefaultMaterialPropertyTable', 'getParticleMaterialPropertyTable',
   'globalRenderProperties', 'getOitRenderContext',
   'getOitRenderContextConst', 'prepareInstancing', 'getRenderResult',
-  'resolveLayerIblTexture', 'getCurrent', 'saveRenderState',
-  'restoreRenderState', 'setTonemapFeatures', 'getOrCreateExtensionContext',
-  'setGlobalTransform', 'getGlobalTransform', 'setGlobalOpacity',
-  'getGlobalOpacity', 'prepareModelsForRender', 'getInstanceTransforms',
-  'prepareRenderables', 'renderRenderables', 'getCameraDataImpl',
+  'resolveLayerIblTexture', 'perFrameAllocator', 'getCurrent',
+  'saveRenderState', 'restoreRenderState', 'setTonemapFeatures',
+  'getOrCreateExtensionContext', 'setGlobalTransform', 'getGlobalTransform',
+  'setGlobalOpacity', 'getGlobalOpacity', 'prepareModelsForRender',
+  'getInstanceTransforms', 'getItem2DRenderer', 'prepareRenderables',
+  'renderRenderables', 'getCameraDataImpl',
   'prepareDefaultMaterialForRender', 'prepareCustomMaterialForRender',
   'updateFilteredLayerNodes', 'ensureCachedCameraDatas',
   'updateSortedDepthObjectsListImp'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QSSGLayerRenderData that Python
-  can read are attributes, 50 in all: 'reflectionMapPass', 'zPrePassPass',
+  can read are attributes, 56 in all: 'reflectionMapPass', 'zPrePassPass',
   'ssaoMapPass', 'depthMapPass', 'depthMapPassMS', 'skyMaterialPass',
   'screenMapPass', 'reflectionPass', 'item2DPass', 'skyboxPass',
   'skyMaterialBackgroundPass', 'skyboxCubeMapPass', 'userRenderPasses',
@@ -124,13 +127,15 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   'nonExplicitCameraWithLayerMaskWarningShown', 'tooManyLightsWarningShown',
   'tooManyDirectionalLightsWarningShown', 'oitWarningUnsupportedShown',
   'oitWarningInvalidBlendModeShown', 'orderIndependentTransparencyEnabled',
-  'disableMainPasses', 'skyMaterialTexture', 'generatedShaderString',
-  'savedRenderState', 'defaultMaterialShaderKeyProperties',
+  'disableMainPasses', 'skyMaterialTexture', 'nodeData',
+  'generatedShaderString', 'savedRenderState',
+  'defaultMaterialShaderKeyProperties',
   'particleMaterialShaderKeyProperties', 'frameData', 'ps', 'features',
   'version', 'stateGeneration', 'particlesEnabled', 'hasDepthWriteObjects',
   'zPrePassActive', 'renderablesModifiedByExtension',
-  'depthPrepassObjectsState', 'oitRenderContext'; see the section
-  'NAMESPACE'.
+  'depthPrepassObjectsState', 'shadowMapManager', 'reflectionMapManager',
+  'skyMaterialManager', 'userRenderPassManager', 'motionVectorMapManager',
+  'oitRenderContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -205,10 +210,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     *QSSGLayerRenderData::getRenderResult(QSSGRenderResult::Key id) const':
     takes in Python what 'QSSGRhiRenderableTexture
     *QSSGLayerRenderData::getRenderResult(QSSGRenderResult::Key id)' takes.
-  - Qt's 'const std::unique_ptr<QSSGPerFrameAllocator>
-    &QSSGLayerRenderData::perFrameAllocator(QSSGRenderContextInterface
-    &ctx)': gives 'std::unique_ptr<QSSGPerFrameAllocator>', which has no cute
-    class yet.
   - Qt's 'QSSGRenderablesId
     QSSGLayerRenderData::createRenderables(QSSGPrepContextId prepId, const
     QSSGNodeIdList &nodes, QSSGRenderHelpers::CreateFlags createFlags)':
@@ -240,9 +241,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   - Qt's 'float QSSGLayerRenderData::getGlobalOpacity(QSSGRenderNodeHandle h,
     float defaultValue) const': takes a type Python has no way to hand over
     yet.
-  - Qt's 'QSSGRenderItem2DData::Item2DRenderer
-    QSSGLayerRenderData::getItem2DRenderer(const QSSGRenderItem2D &item)
-    const': gives a type Python has no way to take yet.
   - Qt's 'QSSGNodeIdList QSSGLayerRenderData::filter(const
     QSSGGlobalRenderNodeData::LayerNodeView &layerNodes, quint32 layerMask,
     quint32 typeMask)': names 'QSSGGlobalRenderNodeData::LayerNodeView',
@@ -292,9 +290,27 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData::modelContexts': a list of 'QSSGModelContext', whose
     class has no rituals of that list, so its cute class makes no kind of
     list of it.
+  - Qt's 'writes the data member std::shared_ptr<QSSGGlobalRenderNodeData>
+    QSSGLayerRenderData::nodeData': a data member of a type Python has no way
+    to hand over yet.
   - Qt's 'writes the data member std::optional<SavedRenderState>
     QSSGLayerRenderData::savedRenderState': a data member of a type Python
     has no way to hand over yet.
+  - Qt's 'writes the data member QSSGRenderShadowMapPtr
+    QSSGLayerRenderData::shadowMapManager': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QSSGRenderReflectionMapPtr
+    QSSGLayerRenderData::reflectionMapManager': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QSSGRenderSkyMaterialManagerPtr
+    QSSGLayerRenderData::skyMaterialManager': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QSSGUserRenderPassManagerPtr
+    QSSGLayerRenderData::userRenderPassManager': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QSSGRenderMotionVectorMapPtr
+    QSSGLayerRenderData::motionVectorMapManager': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -318,16 +334,15 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QSSGLayerRenderData that has no cute function yet,
     'calculateGlobalVariables', 'categorizeAndFilterNodes',
     'createRenderables', 'filter', 'getCachedCameraDatas', 'getItem2DMvps',
-    'getItem2DRenderer', 'getModelMvps', 'getMotionvectorMapManager',
-    'getNormalMatrix', 'getReflectionMapManager', 'getRenderableItem2Ds',
-    'getShadowMapManager', 'getSkyMaterialManager',
-    'getUserRenderPassManager', 'perFrameAllocator', 'prepareImageForRender',
-    'prepareModelBoneTextures', 'prepareParticlesForRender',
-    'requestMotionVectorMapManager', 'requestReflectionMapManager',
-    'requestShadowMapManager', 'requestSkyMaterialManager',
-    'requestUserRenderPassManager', 'setModelMaterials',
-    'setVertexInputPresence', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getModelMvps', 'getMotionvectorMapManager', 'getNormalMatrix',
+    'getReflectionMapManager', 'getRenderableItem2Ds', 'getShadowMapManager',
+    'getSkyMaterialManager', 'getUserRenderPassManager',
+    'prepareImageForRender', 'prepareModelBoneTextures',
+    'prepareParticlesForRender', 'requestMotionVectorMapManager',
+    'requestReflectionMapManager', 'requestShadowMapManager',
+    'requestSkyMaterialManager', 'requestUserRenderPassManager',
+    'setModelMaterials', 'setVertexInputPresence', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGLayerRenderData, each a class in here as
@@ -1897,6 +1912,45 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(QSSGRenderContextInterface)
+  def perFrameAllocator(
+      ctx: QSSGRenderContextInterface,
+  ) -> Optional[QSSGPerFrameAllocator]:
+    """
+    Calls Qt's 'const std::unique_ptr<QSSGPerFrameAllocator>
+    &QSSGLayerRenderData::perFrameAllocator(QSSGRenderContextInterface
+    &ctx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#perFrameAllocator
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGPerFrameAllocator]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  const std::unique_ptr<QSSGPerFrameAllocator>
+    #      &QSSGLayerRenderData::perFrameAllocator(QSSGRenderContextInterface
+    #      &ctx)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN19QSSGLayerRenderData17perFrameAllocatorER26QSSGRenderCon'
+        'textInterface',
+        CuteMixin._addressOf(ctx),
+    )
+    from . import QSSGPerFrameAllocator
+    return QSSGPerFrameAllocator._cuteAt(address)
+
+  @staticmethod
   @overload(QSSGRenderer)
   def getCurrent(renderer: QSSGRenderer) -> Optional[QSSGLayerRenderData]:
     """
@@ -2048,6 +2102,7 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   orderIndependentTransparencyEnabled = Field()
   disableMainPasses = Field()
   skyMaterialTexture = Field()
+  nodeData = Field()
   generatedShaderString = Field()
   savedRenderState = Field()
   defaultMaterialShaderKeyProperties = Field()
@@ -2062,6 +2117,11 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   zPrePassActive = Field()
   renderablesModifiedByExtension = Field()
   depthPrepassObjectsState = Field()
+  shadowMapManager = Field()
+  reflectionMapManager = Field()
+  skyMaterialManager = Field()
+  userRenderPassManager = Field()
+  motionVectorMapManager = Field()
   oitRenderContext = Field()
 
   #  Virtual Variables
@@ -2578,6 +2638,20 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     from . import QSSGRenderImageTexture
     return QSSGRenderImageTexture._cuteInside(address, self)
 
+  @nodeData.GET
+  def _getNodeData(self) -> Optional[QSSGGlobalRenderNodeData]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGGlobalRenderNodeData>
+    QSSGLayerRenderData::nodeData'.
+    """
+    #  reads the data member std::shared_ptr<QSSGGlobalRenderNodeData>
+    #      QSSGLayerRenderData::nodeData
+    address = self.uglySide.call('ritual_get_19QSSGLayerRenderData8nodeData')
+    return QSSGGlobalRenderNodeData._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLayerRenderData__ssp_QSSGGlobalRenderNodeData')
+
   @generatedShaderString.GET
   def _getGeneratedShaderString(self) -> QByteArray:
     """
@@ -2767,6 +2841,93 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_19QSSGLayerRenderData24depthPrepassObjectsState',
     )
+
+  @shadowMapManager.GET
+  def _getShadowMapManager(self) -> Optional[QSSGRenderShadowMap]:
+    """
+    Reads Qt's data member 'QSSGRenderShadowMapPtr
+    QSSGLayerRenderData::shadowMapManager'.
+    """
+    #  reads the data member QSSGRenderShadowMapPtr
+    #      QSSGLayerRenderData::shadowMapManager
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData16shadowMapManager',
+    )
+    from . import QSSGRenderShadowMap
+    return QSSGRenderShadowMap._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLayerRenderData__ssp_QSSGRenderShadowMap')
+
+  @reflectionMapManager.GET
+  def _getReflectionMapManager(self) -> Optional[QSSGRenderReflectionMap]:
+    """
+    Reads Qt's data member 'QSSGRenderReflectionMapPtr
+    QSSGLayerRenderData::reflectionMapManager'.
+    """
+    #  reads the data member QSSGRenderReflectionMapPtr
+    #      QSSGLayerRenderData::reflectionMapManager
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData20reflectionMapManager',
+    )
+    from . import QSSGRenderReflectionMap
+    return QSSGRenderReflectionMap._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLayerRenderData__ssp_QSSGRenderReflectionMap')
+
+  @skyMaterialManager.GET
+  def _getSkyMaterialManager(self) -> Optional[QSSGRenderSkyMaterialManager]:
+    """
+    Reads Qt's data member 'QSSGRenderSkyMaterialManagerPtr
+    QSSGLayerRenderData::skyMaterialManager'.
+    """
+    #  reads the data member QSSGRenderSkyMaterialManagerPtr
+    #      QSSGLayerRenderData::skyMaterialManager
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData18skyMaterialManager',
+    )
+    from . import QSSGRenderSkyMaterialManager
+    return QSSGRenderSkyMaterialManager._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLayerRenderData__ssp_QSSGRenderSkyMaterialManager')
+
+  @userRenderPassManager.GET
+  def _getUserRenderPassManager(self) -> Optional[QSSGUserRenderPassManager]:
+    """
+    Reads Qt's data member 'QSSGUserRenderPassManagerPtr
+    QSSGLayerRenderData::userRenderPassManager'.
+    """
+    #  reads the data member QSSGUserRenderPassManagerPtr
+    #      QSSGLayerRenderData::userRenderPassManager
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData21userRenderPassManager',
+    )
+    from . import QSSGUserRenderPassManager
+    return QSSGUserRenderPassManager._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLayerRenderData__ssp_QSSGUserRenderPassManager')
+
+  @motionVectorMapManager.GET
+  def _getMotionVectorMapManager(
+      self,
+  ) -> Optional[QSSGRenderMotionVectorMap]:
+    """
+    Reads Qt's data member 'QSSGRenderMotionVectorMapPtr
+    QSSGLayerRenderData::motionVectorMapManager'.
+    """
+    #  reads the data member QSSGRenderMotionVectorMapPtr
+    #      QSSGLayerRenderData::motionVectorMapManager
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData22motionVectorMapManager',
+    )
+    from . import QSSGRenderMotionVectorMap
+    return QSSGRenderMotionVectorMap._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLayerRenderData__ssp_QSSGRenderMotionVectorMap')
 
   @oitRenderContext.GET
   def _getOitRenderContext(self) -> QSSGOITRenderContext:
@@ -3095,6 +3256,44 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         self._addressOf(node),
     )
     return QSSGGlobalRenderNodeData.InstanceTransforms._cuteOwning(address)
+
+  @overload(QSSGRenderItem2D)
+  def getItem2DRenderer(
+      self,
+      item: QSSGRenderItem2D,
+  ) -> Optional[QSGRenderer]:
+    """
+    Calls Qt's 'QSSGRenderItem2DData::Item2DRenderer
+    QSSGLayerRenderData::getItem2DRenderer(const QSSGRenderItem2D &item)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getItem2DRenderer
+
+    Parameters
+    ----------
+
+    item : QSSGRenderItem2D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSGRenderer]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  QSSGRenderItem2DData::Item2DRenderer
+    #      QSSGLayerRenderData::getItem2DRenderer(const QSSGRenderItem2D
+    #      &item) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSSGLayerRenderData17getItem2DRendererERK16QSSGRenderI'
+        'tem2D',
+        self._addressOf(item),
+    )
+    from ..QtQuick import QSGRenderer
+    return QSGRenderer._cuteAt(address)
 
   @overload(QSSGRenderCamera)
   @overload(NoneType)
@@ -5337,19 +5536,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def getItem2DRenderer(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderItem2DData::Item2DRenderer
-    QSSGLayerRenderData::getItem2DRenderer(const QSSGRenderItem2D &item)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.getItem2DRenderer' has no cute function yet. "
-        "Qt's 'QSSGRenderItem2DData::Item2DRenderer "
-        "QSSGLayerRenderData::getItem2DRenderer(const QSSGRenderItem2D "
-        "&item) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def getModelMvps(*__, **_) -> Never:
     """
     - Qt's 'QMatrix4x4 QSSGLayerRenderData::getModelMvps(QSSGPrepContextId
@@ -5500,21 +5686,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "&QSSGLayerRenderData::getUserRenderPassManager() const': gives "
         "'std::shared_ptr<QSSGUserRenderPassManager>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def perFrameAllocator(*__, **_) -> Never:
-    """
-    Qt's 'const std::unique_ptr<QSSGPerFrameAllocator>
-    &QSSGLayerRenderData::perFrameAllocator(QSSGRenderContextInterface
-    &ctx)': gives 'std::unique_ptr<QSSGPerFrameAllocator>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.perFrameAllocator' has no cute function yet. "
-        "Qt's 'const std::unique_ptr<QSSGPerFrameAllocator> "
-        "&QSSGLayerRenderData::perFrameAllocator(QSSGRenderContextInterface "
-        "&ctx)': gives 'std::unique_ptr<QSSGPerFrameAllocator>', which has "
-        "no cute class yet.")
 
   @staticmethod
   def prepareImageForRender(*__, **_) -> Never:

@@ -26,11 +26,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
+  from . import QBluetoothUuid, QLowEnergyServicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QBluetoothUuid = WAIT['QBluetoothUuid']
   QByteArray = WAIT['QByteArray']
+  QLowEnergyServicePrivate = WAIT['QLowEnergyServicePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,13 +52,14 @@ class QtBluezPeripheralApplication(QObject):
   -----------
 
   Every function of Qt's QtBluezPeripheralApplication that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject',
+  that Python can call so far, 9 names in all: 'metaObject',
   'registrationNeeded', 'errorOccurred', 'registered',
   'remoteDeviceAccessEvent', 'characteristicValueUpdatedByRemote',
-  'descriptorValueUpdatedByRemote'. None can be made from Python: one comes
-  out of a function of another class that gives one back. The data members of
-  Qt's QtBluezPeripheralApplication that Python can read are attributes, 7 in
-  all: 'm_services', 'm_characteristics', 'm_descriptors', 'm_objectPath',
+  'descriptorValueUpdatedByRemote', 'handleForCharacteristic',
+  'handleForDescriptor'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QtBluezPeripheralApplication that Python can read are attributes, 7 in all:
+  'm_services', 'm_characteristics', 'm_descriptors', 'm_objectPath',
   'm_objectManager', 'm_gattManager', 'm_applicationRegistered'; see the
   section 'NAMESPACE'.
 
@@ -71,14 +75,6 @@ class QtBluezPeripheralApplication(QObject):
   - Qt's 'ManagedObjectList
     QtBluezPeripheralApplication::GetManagedObjects()': gives a type Python
     has no way to take yet.
-  - Qt's 'QLowEnergyHandle
-    QtBluezPeripheralApplication::handleForCharacteristic(QBluetoothUuid
-    uuid, QSharedPointer<QLowEnergyServicePrivate> service)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QLowEnergyHandle
-    QtBluezPeripheralApplication::handleForDescriptor(QBluetoothUuid uuid,
-    QSharedPointer<QLowEnergyServicePrivate> service, QLowEnergyHandle
-    characteristicHandle)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -104,7 +100,6 @@ class QtBluezPeripheralApplication(QObject):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QtBluezPeripheralApplication that has no cute function
     yet, 'GetManagedObjects', '__init__', 'addService',
-    'handleForCharacteristic', 'handleForDescriptor',
     'localCharacteristicWrite', 'localDescriptorWrite',
     'registerApplication', 'registerServices', 'reset',
     'unregisterApplication', 'unregisterServices', holds a function that
@@ -636,6 +631,90 @@ class QtBluezPeripheralApplication(QObject):
         characteristicHandle, descriptorHandle, self._valueOf(value),
     )
 
+  @overload(QBluetoothUuid, QLowEnergyServicePrivate)
+  @overload(QBluetoothUuid, NoneType)
+  def handleForCharacteristic(
+      self,
+      uuid: QBluetoothUuid,
+      service: Optional[QLowEnergyServicePrivate],
+  ) -> int:
+    """
+    Calls Qt's 'QLowEnergyHandle
+    QtBluezPeripheralApplication::handleForCharacteristic(QBluetoothUuid
+    uuid, QSharedPointer<QLowEnergyServicePrivate> service)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtbluezperipheralapplication.html
+
+    Parameters
+    ----------
+
+    uuid : QBluetoothUuid
+      Passed on as a value: Qt reads the C++ QBluetoothUuid, which stays
+      Python's own.
+
+    service : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  QLowEnergyHandle
+    #      QtBluezPeripheralApplication::handleForCharacteristic(
+    #      QBluetoothUuid uuid, QSharedPointer<QLowEnergyServicePrivate>
+    #      service)
+    return self.uglySide.call(
+        'ritual_ZN28QtBluezPeripheralApplication23handleForCharacteristicE1'
+        '4QBluetoothUuid14QSharedPointerI24QLowEnergyServicePrivateE',
+        self._valueOf(uuid), self._sharedOf(service, 'QtBluetooth',
+        'QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate'),
+    )
+
+  @overload(QBluetoothUuid, QLowEnergyServicePrivate, int)
+  @overload(QBluetoothUuid, NoneType, int)
+  def handleForDescriptor(
+      self,
+      uuid: QBluetoothUuid,
+      service: Optional[QLowEnergyServicePrivate],
+      characteristicHandle: int,
+  ) -> int:
+    """
+    Calls Qt's 'QLowEnergyHandle
+    QtBluezPeripheralApplication::handleForDescriptor(QBluetoothUuid uuid,
+    QSharedPointer<QLowEnergyServicePrivate> service, QLowEnergyHandle
+    characteristicHandle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtbluezperipheralapplication.html
+
+    Parameters
+    ----------
+
+    uuid : QBluetoothUuid
+      Passed on as a value: Qt reads the C++ QBluetoothUuid, which stays
+      Python's own.
+
+    service : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    characteristicHandle : int
+      Passed on as it is.
+    """
+    #  QLowEnergyHandle
+    #      QtBluezPeripheralApplication::handleForDescriptor(QBluetoothUuid
+    #      uuid, QSharedPointer<QLowEnergyServicePrivate> service,
+    #      QLowEnergyHandle characteristicHandle)
+    return self.uglySide.call(
+        'ritual_ZN28QtBluezPeripheralApplication19handleForDescriptorE14QBl'
+        'uetoothUuid14QSharedPointerI24QLowEnergyServicePrivateEt',
+        self._valueOf(uuid), self._sharedOf(service, 'QtBluetooth',
+        'QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate'),
+        characteristicHandle,
+    )
+
   @staticmethod
   def GetManagedObjects(*__, **_) -> Never:
     """
@@ -667,37 +746,6 @@ class QtBluezPeripheralApplication(QObject):
         "QLowEnergyHandle serviceHandle)': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
         "use of undeclared identifier 'QT_BT_BLUEZ'.")
-
-  @staticmethod
-  def handleForCharacteristic(*__, **_) -> Never:
-    """
-    Qt's 'QLowEnergyHandle
-    QtBluezPeripheralApplication::handleForCharacteristic(QBluetoothUuid
-    uuid, QSharedPointer<QLowEnergyServicePrivate> service)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtBluezPeripheralApplication.handleForCharacteristic' has no cute "
-        "function yet. Qt's 'QLowEnergyHandle "
-        "QtBluezPeripheralApplication::handleForCharacteristic(QBluetoothUui"
-        "d uuid, QSharedPointer<QLowEnergyServicePrivate> service)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def handleForDescriptor(*__, **_) -> Never:
-    """
-    Qt's 'QLowEnergyHandle
-    QtBluezPeripheralApplication::handleForDescriptor(QBluetoothUuid uuid,
-    QSharedPointer<QLowEnergyServicePrivate> service, QLowEnergyHandle
-    characteristicHandle)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtBluezPeripheralApplication.handleForDescriptor' has no cute "
-        "function yet. Qt's 'QLowEnergyHandle "
-        "QtBluezPeripheralApplication::handleForDescriptor(QBluetoothUuid "
-        "uuid, QSharedPointer<QLowEnergyServicePrivate> service, "
-        "QLowEnergyHandle characteristicHandle)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def localCharacteristicWrite(*__, **_) -> Never:

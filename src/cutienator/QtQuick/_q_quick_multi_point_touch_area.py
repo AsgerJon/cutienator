@@ -73,11 +73,12 @@ class QQuickMultiPointTouchArea(QQuickItem):
   'sendMouseEvent', 'shouldFilter', 'grabGesture', 'updatePaintNode',
   'ungrab'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QQuickMultiPointTouchArea that Python can read are
-  attributes, 13 in all: '_touchPrototypes', '_touchPoints',
+  attributes, 14 in all: '_touchPrototypes', '_touchPoints',
   '_releasedTouchPoints', '_pressedTouchPoints', '_movedTouchPoints',
   '_minimumTouchPoints', '_maximumTouchPoints',
-  '_lastFilterableTouchPointIds', '_mouseQpaTouchPoint', '_touchMouseDevice',
-  '_mousePos', '_stealMouse', '_mouseEnabled'; see the section 'NAMESPACE'.
+  '_lastFilterableTouchPointIds', '_mouseTouchPoint', '_mouseQpaTouchPoint',
+  '_touchMouseDevice', '_mousePos', '_stealMouse', '_mouseEnabled'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +92,9 @@ class QQuickMultiPointTouchArea(QQuickItem):
   - Qt's 'QQmlListProperty<QQuickTouchPoint>
     QQuickMultiPointTouchArea::touchPoints()': gives a type Python has no way
     to take yet.
+  - Qt's 'writes the data member QPointer<QQuickTouchPoint>
+    QQuickMultiPointTouchArea::_mouseTouchPoint': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -330,6 +334,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
   _minimumTouchPoints = Field()
   _maximumTouchPoints = Field()
   _lastFilterableTouchPointIds = Field()
+  _mouseTouchPoint = Field()
   _mouseQpaTouchPoint = Field()
   _touchMouseDevice = Field()
   _mousePos = Field()
@@ -458,6 +463,20 @@ class QQuickMultiPointTouchArea(QQuickItem):
         'ds',
     )
     return QList[int]._cuteInside(address, self)
+
+  @_mouseTouchPoint.GET
+  def _getMouseTouchPoint(self) -> Optional[QQuickTouchPoint]:
+    """
+    Reads Qt's data member 'QPointer<QQuickTouchPoint>
+    QQuickMultiPointTouchArea::_mouseTouchPoint'.
+    """
+    #  reads the data member QPointer<QQuickTouchPoint>
+    #      QQuickMultiPointTouchArea::_mouseTouchPoint
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea16_mouseTouchPoint',
+    )
+    from . import QQuickTouchPoint
+    return QQuickTouchPoint._cuteAt(address)
 
   @_mouseQpaTouchPoint.GET
   def _getMouseQpaTouchPoint(self) -> QEventPoint:

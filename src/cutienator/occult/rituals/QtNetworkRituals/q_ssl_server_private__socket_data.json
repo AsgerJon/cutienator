@@ -26,6 +26,21 @@
     ],
     "ritual_set_17QSslServerPrivate10SocketData19destroyedConnection": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QSslServerPrivate10SocketData12timeoutTimer": [
+      "address", "address"
+    ],
+    "ritual_set_17QSslServerPrivate10SocketData12timeoutTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSslServerPrivate_SocketData__ssp_QTimer": [
+      "address", "address"
+    ],
+    "ritual_share_QSslServerPrivate_SocketData__ssp_QTimer": [
+      "address", "address"
+    ],
+    "ritual_drop_QSslServerPrivate_SocketData__ssp_QTimer": [
+      "nothing", "address"
     ]
   }
 }

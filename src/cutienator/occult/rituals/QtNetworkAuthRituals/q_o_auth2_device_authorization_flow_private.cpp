@@ -927,3 +927,41 @@ void ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate5resetEv(
     QOAuth2DeviceAuthorizationFlowPrivate *self) {
   self->reset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QNetworkReply>
+//      QOAuth2DeviceAuthorizationFlowPrivate::currentAuthorizationReply
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate25currentAuthorizationReply(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return (self->currentAuthorizationReply).data();
+}
+
+//  writes the data member QPointer<QNetworkReply>
+//      QOAuth2DeviceAuthorizationFlowPrivate::currentAuthorizationReply
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate25currentAuthorizationReply(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    QNetworkReply *value) {
+  self->currentAuthorizationReply = QPointer<QNetworkReply>(value);
+}
+
+//  reads the data member QPointer<QNetworkReply>
+//      QOAuth2DeviceAuthorizationFlowPrivate::currentTokenReply
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate17currentTokenReply(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return (self->currentTokenReply).data();
+}
+
+//  writes the data member QPointer<QNetworkReply>
+//      QOAuth2DeviceAuthorizationFlowPrivate::currentTokenReply
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17currentTokenReply(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    QNetworkReply *value) {
+  self->currentTokenReply = QPointer<QNetworkReply>(value);
+}

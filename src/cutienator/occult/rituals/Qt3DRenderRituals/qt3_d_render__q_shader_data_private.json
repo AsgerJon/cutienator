@@ -17,6 +17,21 @@
     ],
     "ritual_take_Qt3DRender_QShaderDataPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender18QShaderDataPrivate16m_propertyReader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender18QShaderDataPrivate16m_propertyReader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderInterface": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderInterface": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderInterface": [
+      "nothing", "address"
     ]
   }
 }

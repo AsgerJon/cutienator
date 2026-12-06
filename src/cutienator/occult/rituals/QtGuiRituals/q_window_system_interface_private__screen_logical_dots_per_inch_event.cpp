@@ -75,3 +75,26 @@ void ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4d
     qreal value) {
   self->dpiY = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qscreen.h>
+
+//  reads the data member QPointer<QScreen>
+//      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::screen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent6screen(
+    QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *self) {
+  return (self->screen).data();
+}
+
+//  writes the data member QPointer<QScreen>
+//      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::screen
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent6screen(
+    QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *self,
+    QScreen *value) {
+  self->screen = QPointer<QScreen>(value);
+}

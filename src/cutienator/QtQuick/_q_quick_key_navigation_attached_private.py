@@ -22,6 +22,9 @@ from worktoy.waitaminute import TypeException
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
 
 class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
   """
@@ -37,9 +40,32 @@ class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
 
   No function of Qt's QQuickKeyNavigationAttachedPrivate yet. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickKeyNavigationAttachedPrivate that Python can read are attributes, 6
-  in all: 'leftSet', 'rightSet', 'upSet', 'downSet', 'tabSet', 'backtabSet';
-  see the section 'NAMESPACE'.
+  QQuickKeyNavigationAttachedPrivate that Python can read are attributes, 12
+  in all: 'left', 'right', 'up', 'down', 'tab', 'backtab', 'leftSet',
+  'rightSet', 'upSet', 'downSet', 'tabSet', 'backtabSet'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::left': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::right': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::up': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::down': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::tab': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::backtab': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -81,6 +107,12 @@ class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  left = Field()
+  right = Field()
+  up = Field()
+  down = Field()
+  tab = Field()
+  backtab = Field()
   leftSet = Field()
   rightSet = Field()
   upSet = Field()
@@ -93,6 +125,90 @@ class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @left.GET
+  def _getLeft(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::left'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickKeyNavigationAttachedPrivate::left
+    address = self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate4left',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @right.GET
+  def _getRight(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::right'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickKeyNavigationAttachedPrivate::right
+    address = self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate5right',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @up.GET
+  def _getUp(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::up'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickKeyNavigationAttachedPrivate::up
+    address = self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate2up',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @down.GET
+  def _getDown(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::down'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickKeyNavigationAttachedPrivate::down
+    address = self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate4down',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @tab.GET
+  def _getTab(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::tab'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickKeyNavigationAttachedPrivate::tab
+    address = self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate3tab',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @backtab.GET
+  def _getBacktab(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickKeyNavigationAttachedPrivate::backtab'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickKeyNavigationAttachedPrivate::backtab
+    address = self.uglySide.call(
+        'ritual_get_34QQuickKeyNavigationAttachedPrivate7backtab',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @leftSet.GET
   def _getLeftSet(self) -> bool:

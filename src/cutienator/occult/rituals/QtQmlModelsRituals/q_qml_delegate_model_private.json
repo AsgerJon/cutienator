@@ -185,6 +185,10 @@
     ],
     "ritual_ZN24QQmlDelegateModelPrivate15setInitialStateEP18QQDMIncubationTaskP7QObject": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate9m_context": ["address", "address"],
+    "ritual_set_24QQmlDelegateModelPrivate9m_context": [
+      "nothing", "address", "address"
     ]
   }
 }

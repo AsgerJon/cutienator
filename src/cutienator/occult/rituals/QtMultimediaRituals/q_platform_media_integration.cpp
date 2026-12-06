@@ -918,3 +918,17 @@ QVideoFrame *ritual_own_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVid
           *a0,
           *a1));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMultimedia/6.12.0/QtMultimedia/private/qplatformaudiodevices_p.h>
+
+//  std::unique_ptr<QPlatformAudioDevices>
+//      QPlatformMediaIntegration::createAudioDevices()
+extern "C" Q_DECL_EXPORT
+QPlatformAudioDevices *ritual_ZN25QPlatformMediaIntegration18createAudioDevicesEv(
+    QPlatformMediaIntegration *self) {
+  return (self->createAudioDevices()).release();
+}

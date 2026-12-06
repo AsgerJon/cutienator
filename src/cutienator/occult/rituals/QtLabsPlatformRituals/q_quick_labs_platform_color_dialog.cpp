@@ -414,3 +414,52 @@ void ritual_set_29QQuickLabsPlatformColorDialog14m_currentColor(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member QSharedPointer<QColorDialogOptions>
+//      QQuickLabsPlatformColorDialog::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QColorDialogOptions> *ritual_get_29QQuickLabsPlatformColorDialog9m_options(
+    QQuickLabsPlatformColorDialog *self) {
+  return new QSharedPointer<QColorDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QColorDialogOptions>
+//      QQuickLabsPlatformColorDialog::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickLabsPlatformColorDialog9m_options(
+    QQuickLabsPlatformColorDialog *self,
+    const QSharedPointer<QColorDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QColorDialogOptions>();
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QColorDialogOptions *ritual_get_QQuickLabsPlatformColorDialog__qsp_QColorDialogOptions(
+    QSharedPointer<QColorDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QColorDialogOptions> *ritual_share_QQuickLabsPlatformColorDialog__qsp_QColorDialogOptions(
+    QColorDialogOptions *self) {
+  return new QSharedPointer<QColorDialogOptions>(self);
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickLabsPlatformColorDialog__qsp_QColorDialogOptions(
+    QSharedPointer<QColorDialogOptions> *self) {
+  delete self;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

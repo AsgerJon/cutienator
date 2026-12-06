@@ -77,8 +77,8 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   'gridLayout', 'widget', 'setInsertMode', 'hideIndicator', 'showIndicator'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
   Qt's qdesigner_internal::QLayoutSupport that Python can read are
-  attributes, 4 in all: 'm_formWindow', 'm_helper', 'm_currentIndex',
-  'm_currentInsertMode'; see the section 'NAMESPACE'.
+  attributes, 5 in all: 'm_formWindow', 'm_helper', 'm_widget',
+  'm_currentIndex', 'm_currentInsertMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +97,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   - Qt's 'void qdesigner_internal::QLayoutSupport::setCurrentCell(const
     std::pair<int, int> &cell)': names 'std::pair<int, int>', which has no
     cute class yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::QLayoutSupport::m_widget': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -501,6 +504,7 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   #  be changed has no function writing it, and writing it is refused.
   m_formWindow = Field()
   m_helper = Field()
+  m_widget = Field()
   m_currentIndex = Field()
   m_currentInsertMode = Field()
 
@@ -536,6 +540,20 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
         'ritual_get_18qdesigner_internal14QLayoutSupport8m_helper',
     )
     return qdesigner_internal.LayoutHelper._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::QLayoutSupport::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::QLayoutSupport::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14QLayoutSupport8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_currentIndex.GET
   def _getM_currentIndex(self) -> int:

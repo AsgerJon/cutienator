@@ -75,3 +75,45 @@ void ritual_set_19QSSGColorAttachment6m_name(
     const QByteArray *value) {
   self->m_name = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSSGAllocateTexturePtr
+//      QSSGColorAttachment::m_textureCmd
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGAllocateTexture> *ritual_get_19QSSGColorAttachment12m_textureCmd(
+    QSSGColorAttachment *self) {
+  return new std::shared_ptr<QSSGAllocateTexture>(self->m_textureCmd);
+}
+
+//  writes the data member QSSGAllocateTexturePtr
+//      QSSGColorAttachment::m_textureCmd
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGColorAttachment12m_textureCmd(
+    QSSGColorAttachment *self,
+    const std::shared_ptr<QSSGAllocateTexture> *value) {
+  self->m_textureCmd = value ? *value : std::shared_ptr<QSSGAllocateTexture>();
+}
+
+//  a std::shared_ptr<QSSGAllocateTexture> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGAllocateTexture *ritual_get_QSSGColorAttachment__ssp_QSSGAllocateTexture(
+    std::shared_ptr<QSSGAllocateTexture> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGAllocateTexture> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGAllocateTexture> *ritual_share_QSSGColorAttachment__ssp_QSSGAllocateTexture(
+    QSSGAllocateTexture *self) {
+  return new std::shared_ptr<QSSGAllocateTexture>(self);
+}
+
+//  a std::shared_ptr<QSSGAllocateTexture> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGColorAttachment__ssp_QSSGAllocateTexture(
+    std::shared_ptr<QSSGAllocateTexture> *self) {
+  delete self;
+}

@@ -19,11 +19,12 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QSet
 from . import QSvgPaintServer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QBrush, QGradient, QPainter, QTransform
   from . import QSvgDocument, QSvgExtraStates, QSvgNode
@@ -31,6 +32,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGradient = WAIT['QGradient']
   QPainter = WAIT['QPainter']
   QSvgDocument = WAIT['QSvgDocument']
   QSvgExtraStates = WAIT['QSvgExtraStates']
@@ -56,23 +58,17 @@ class QSvgGradientPaint(QSvgPaintServer):
   Every function of Qt's QSvgGradientPaint that has a ritual and that Python
   can call so far, 11 names in all: 'type', 'setStopLink', 'stopLink',
   'setTransform', 'qtransform', 'qgradient', 'gradientStopsSet',
-  'setGradientStopsSet', 'brush', 'resolveStops', 'resolveStops_helper'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QSvgGradientPaint that Python can
-  read are attributes, 4 in all: 'm_transform', 'm_doc', 'm_link',
-  'm_gradientStopsSet'; see the section 'NAMESPACE'.
+  'setGradientStopsSet', 'brush', 'resolveStops', 'resolveStops_helper'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgGradientPaint that Python can read are attributes, 4 in all:
+  'm_transform', 'm_doc', 'm_link', 'm_gradientStopsSet'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgGradientPaint::~QSvgGradientPaint()': the destructor: Python
     never removes a C++ QSvgGradientPaint.
-
-  What has no ritual
-  ------------------
-
-  1 of the 13 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
 
   What to expect
   --------------
@@ -85,9 +81,6 @@ class QSvgGradientPaint(QSvgPaintServer):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgGradientPaint.
-  - Each name of Qt's QSvgGradientPaint that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,18 +366,32 @@ class QSvgGradientPaint(QSvgPaintServer):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QGradient)
+  @overload(NoneType)
+  def __init__(self, grad: Optional[QGradient]) -> None:
     """
-    Qt's 'QSvgGradientPaint::QSvgGradientPaint(std::unique_ptr<QGradient>
-    grad)': the compiler refuses its ritual as it would be written here: call
-    to deleted constructor of 'std::unique_ptr<QGradient>'.
+    Notes what was given, for Qt's
+    'QSvgGradientPaint::QSvgGradientPaint(std::unique_ptr<QGradient> grad)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvggradientpaint.html#QSvgGradientPaint
+
+    Parameters
+    ----------
+
+    grad : Optional[QGradient]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QGradient> of C++; Python must have owned it alone.
+      None is passed on as no object.
     """
-    raise NotImplementedError(
-        "'QSvgGradientPaint.__init__' has no cute function yet. Qt's "
-        "'QSvgGradientPaint::QSvgGradientPaint(std::unique_ptr<QGradient> "
-        "grad)': the compiler refuses its ritual as it would be written "
-        "here: call to deleted constructor of 'std::unique_ptr<QGradient>'.")
+    #  QSvgGradientPaint::QSvgGradientPaint(std::unique_ptr<QGradient> grad)
+    self._noteCreation(QSvgGradientPaint, lambda: Rituals.callFrom(
+        'QtSvg',
+        'ritual_ZN17QSvgGradientPaintC1ESt10unique_ptrI9QGradientSt14defaul'
+        't_deleteIS1_EE',
+        self._addressOf(grad),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -105,15 +105,17 @@ class QQuick3DViewport(QQuickItem):
   'getSubSceneRootItem', 'processPickResult', 'findFrontendNode',
   'findChildSceneManager', 'updateSceneManagerForImportScene'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuick3DViewport that Python can read are attributes, 26 in all:
-  'm_camera', 'm_environment', 'm_sceneRoot', 'm_importScene', 'm_node',
-  'm_renderNode', 'm_directRenderer', 'm_renderModeDirty', 'm_renderMode',
-  'm_renderFormat', 'm_explicitTextureWidth', 'm_explicitTextureHeight',
+  QQuick3DViewport that Python can read are attributes, 28 in all:
+  'm_camera', 'm_environment', 'm_builtInEnvironment', 'm_sceneRoot',
+  'm_importScene', 'm_node', 'm_renderNode', 'm_directRenderer',
+  'm_renderModeDirty', 'm_renderMode', 'm_renderFormat',
+  'm_explicitTextureWidth', 'm_explicitTextureHeight',
   'm_effectiveTextureSize', 'm_widthMultiplier', 'm_heightMultiplier',
   'm_renderStats', 'm_enableInputProcessing', 'm_lightmapBaker',
   'm_extensions', 'm_extensionListDirty', 'm_isXrViewInstance',
-  'm_visibilityChanged', 'm_syntheticTouchDevice', 'm_prevMousePos',
-  'm_renderOverrides', 'profilingId'; see the section 'NAMESPACE'.
+  'm_visibilityChanged', 'm_syntheticTouchDevice', 'm_prevMouseItem',
+  'm_prevMousePos', 'm_renderOverrides', 'profilingId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,6 +154,12 @@ class QQuick3DViewport(QQuickItem):
   - Qt's 'QQuick3DPickResult QQuick3DViewport::getNearestPickResult(const
     QVarLengthArray<QSSGRenderPickResult, 20> &pickResults) const': names
     'QVarLengthArray<QSSGRenderPickResult, 20>', which has no cute class yet.
+  - Qt's 'writes the data member QPointer<QQuick3DSceneEnvironment>
+    QQuick3DViewport::m_builtInEnvironment': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuick3DViewport::m_prevMouseItem': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -781,6 +789,7 @@ class QQuick3DViewport(QQuickItem):
   #  changed has no function writing it, and writing it is refused.
   m_camera = Field()
   m_environment = Field()
+  m_builtInEnvironment = Field()
   m_sceneRoot = Field()
   m_importScene = Field()
   m_node = Field()
@@ -802,6 +811,7 @@ class QQuick3DViewport(QQuickItem):
   m_isXrViewInstance = Field()
   m_visibilityChanged = Field()
   m_syntheticTouchDevice = Field()
+  m_prevMouseItem = Field()
   m_prevMousePos = Field()
   m_renderOverrides = Field()
   profilingId = Field()
@@ -832,6 +842,20 @@ class QQuick3DViewport(QQuickItem):
     #      QQuick3DViewport::m_environment
     address = self.uglySide.call(
         'ritual_get_16QQuick3DViewport13m_environment',
+    )
+    from . import QQuick3DSceneEnvironment
+    return QQuick3DSceneEnvironment._cuteAt(address)
+
+  @m_builtInEnvironment.GET
+  def _getM_builtInEnvironment(self) -> Optional[QQuick3DSceneEnvironment]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DSceneEnvironment>
+    QQuick3DViewport::m_builtInEnvironment'.
+    """
+    #  reads the data member QPointer<QQuick3DSceneEnvironment>
+    #      QQuick3DViewport::m_builtInEnvironment
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport20m_builtInEnvironment',
     )
     from . import QQuick3DSceneEnvironment
     return QQuick3DSceneEnvironment._cuteAt(address)
@@ -1087,6 +1111,19 @@ class QQuick3DViewport(QQuickItem):
     )
     from ..QtGui import QPointingDevice
     return QPointingDevice._cuteAt(address)
+
+  @m_prevMouseItem.GET
+  def _getM_prevMouseItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuick3DViewport::m_prevMouseItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuick3DViewport::m_prevMouseItem
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport15m_prevMouseItem',
+    )
+    return QQuickItem._cuteAt(address)
 
   @m_prevMousePos.GET
   def _getM_prevMousePos(self) -> QPointF:

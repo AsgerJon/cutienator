@@ -207,7 +207,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     No function of Qt's QQuickDeliveryAgentPrivate::HoverItemState yet. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QQuickDeliveryAgentPrivate::HoverItemState that Python can read are
-    attributes, 1 in all: 'hoverId'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'item', 'hoverId'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -216,6 +216,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
       the destructor: Python removes its C++
       QQuickDeliveryAgentPrivate::HoverItemState by it, and has no other use
       for it.
+    - Qt's 'writes the data member QPointer<QQuickItem>
+      QQuickDeliveryAgentPrivate::HoverItemState::item': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -262,6 +265,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    item = Field()
     hoverId = Field()
 
     #  Virtual Variables
@@ -269,6 +273,20 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> Optional[QQuickItem]:
+      """
+      Reads Qt's data member 'QPointer<QQuickItem>
+      QQuickDeliveryAgentPrivate::HoverItemState::item'.
+      """
+      #  reads the data member QPointer<QQuickItem>
+      #      QQuickDeliveryAgentPrivate::HoverItemState::item
+      address = self.uglySide.call(
+          'ritual_get_26QQuickDeliveryAgentPrivate14HoverItemState4item',
+      )
+      from . import QQuickItem
+      return QQuickItem._cuteAt(address)
 
     @hoverId.GET
     def _getHoverId(self) -> int:

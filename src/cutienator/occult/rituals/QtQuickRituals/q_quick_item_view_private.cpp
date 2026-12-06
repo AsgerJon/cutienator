@@ -4327,3 +4327,30 @@ void ritual_set_21QQuickItemViewPrivate16unrequestedItems(
 
 #endif  // QT_CONFIG(quick_itemview)
 #endif  // QT_CONFIG(quick_itemview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_itemview)
+#if QT_CONFIG(quick_itemview)
+
+//  reads the data member QPointer<QQmlInstanceModel>
+//      QQuickItemViewPrivate::model
+extern "C" Q_DECL_EXPORT
+QQmlInstanceModel *ritual_get_21QQuickItemViewPrivate5model(
+    QQuickItemViewPrivate *self) {
+  return (self->model).data();
+}
+
+//  writes the data member QPointer<QQmlInstanceModel>
+//      QQuickItemViewPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate5model(
+    QQuickItemViewPrivate *self,
+    QQmlInstanceModel *value) {
+  self->model = QPointer<QQmlInstanceModel>(value);
+}
+
+#endif  // QT_CONFIG(quick_itemview)
+#endif  // QT_CONFIG(quick_itemview)

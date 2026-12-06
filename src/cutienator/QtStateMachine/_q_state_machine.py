@@ -24,10 +24,9 @@ from ..QtCore import QEvent, QList, QObject, QSet
 from . import QAbstractState, QState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QAbstractAnimation, QMetaObject, QVariant
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +50,7 @@ class QStateMachine(QState):
   -----------
 
   Every function of Qt's QStateMachine that has a ritual and that Python can
-  call so far, 37 names in all: 'metaObject', 'tr', 'addState',
+  call so far, 34 names in all: 'metaObject', 'tr', 'addState',
   'removeState', 'error', 'errorString', 'clearError', 'isRunning',
   'isAnimated', 'setAnimated', 'addDefaultAnimation', 'defaultAnimations',
   'removeDefaultAnimation', 'globalRestorePolicy', 'setGlobalRestorePolicy',
@@ -59,9 +58,7 @@ class QStateMachine(QState):
   'eventFilter', 'start', 'stop', 'setRunning', 'started', 'stopped',
   'runningChanged', 'onEntry', 'onExit', 'beginSelectTransitions',
   'endSelectTransitions', 'beginMicrostep', 'endMicrostep', 'event',
-  'd_func', 'bindableAnimated', 'bindableErrorString',
-  'bindableGlobalRestorePolicy'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +69,17 @@ class QStateMachine(QState):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QStateMachine::~QStateMachine()': the destructor: Python never
     removes a C++ QStateMachine.
+  - Qt's 'QBindable<QString> QStateMachine::bindableErrorString() const':
+    gives a binding of Qt's properties, 'QBindable<QString>', which has no
+    cute class: the property is read and written by its own getter and
+    setter.
+  - Qt's 'QBindable<bool> QStateMachine::bindableAnimated()': gives a binding
+    of Qt's properties, 'QBindable<bool>', which has no cute class: the
+    property is read and written by its own getter and setter.
+  - Qt's 'QBindable<QState::RestorePolicy>
+    QStateMachine::bindableGlobalRestorePolicy()': gives a binding of Qt's
+    properties, 'QBindable<QState::RestorePolicy>', which has no cute class:
+    the property is read and written by its own getter and setter.
   - Qt's 'int QStateMachine::postDelayedEvent(QEvent *event,
     std::chrono::milliseconds delay)': takes in Python what 'int
     QStateMachine::postDelayedEvent(QEvent *event, int delay)' takes.
@@ -434,8 +442,10 @@ class QStateMachine(QState):
       self._noteCreation(QStateMachine.SignalEvent, lambda: Rituals.callFrom(
           'QtStateMachine',
           'ritual_ZN13QStateMachine11SignalEventC1EP7QObjectiRK5QListI8QVar'
-          'iantE', self._addressOf(sender, 'QObject'), signalIndex,
-          self._valueOf(arguments)))
+          'iantE',
+          self._addressOf(sender, 'QObject'), signalIndex,
+          self._valueOf(arguments),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QStateMachine.SignalEvent) -> None:
@@ -458,7 +468,8 @@ class QStateMachine(QState):
       #      QStateMachine::SignalEvent &other)
       self._noteCreation(QStateMachine.SignalEvent, lambda: Rituals.callFrom(
           'QtStateMachine', 'ritual_ZN13QStateMachine11SignalEventC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -731,7 +742,8 @@ class QStateMachine(QState):
           QStateMachine.WrappedEvent, lambda: Rituals.callFrom(
               'QtStateMachine',
               'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
-              self._addressOf(object, 'QObject'), self._addressOf(event)))
+              self._addressOf(object, 'QObject'), self._addressOf(event),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QStateMachine.WrappedEvent) -> None:
@@ -756,7 +768,8 @@ class QStateMachine(QState):
           QStateMachine.WrappedEvent, lambda: Rituals.callFrom(
               'QtStateMachine',
               'ritual_ZN13QStateMachine12WrappedEventC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -822,7 +835,8 @@ class QStateMachine(QState):
     #  QString QStateMachine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN13QStateMachine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1111,7 +1125,8 @@ class QStateMachine(QState):
     #  QStateMachine::QStateMachine(QObject *parent)
     self._noteCreation(QStateMachine, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN13QStateMachineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QState.ChildMode)
   @overload(QState.ChildMode, QObject)
@@ -1143,7 +1158,8 @@ class QStateMachine(QState):
     self._noteCreation(QStateMachine, lambda: Rituals.callFrom(
         'QtStateMachine',
         'ritual_ZN13QStateMachineC1EN6QState9ChildModeEP7QObject',
-        childMode.value, self._addressOf(parent, 'QObject')))
+        childMode.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -28,6 +28,18 @@
       "nothing", "address"
     ],
     "ritual_get_18QSSGLightmapWriter1d": ["address", "address"],
-    "ritual_set_18QSSGLightmapWriter1d": ["nothing", "address", "address"]
+    "ritual_set_18QSSGLightmapWriter1d": ["nothing", "address", "address"],
+    "ritual_get_QSSGLightmapWriter__qsp_QSSGLightmapWriter": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGLightmapWriter__qsp_QSSGLightmapWriter": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGLightmapWriter__qsp_QSSGLightmapWriter": [
+      "nothing", "address"
+    ],
+    "ritual_get_QSSGLightmapWriter__qsp_QIODevice": ["address", "address"],
+    "ritual_share_QSSGLightmapWriter__qsp_QIODevice": ["address", "address"],
+    "ritual_drop_QSSGLightmapWriter__qsp_QIODevice": ["nothing", "address"]
   }
 }

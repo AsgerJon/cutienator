@@ -823,3 +823,67 @@ void ritual_ZN28QQuickColorDialogImplPrivate22eyeDropperPointerMovedERK6QPoint(
     const QPoint *pos) {
   self->eyeDropperPointerMoved(*pos);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/qquickwindow.h>
+
+//  reads the data member QSharedPointer<QColorDialogOptions>
+//      QQuickColorDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QColorDialogOptions> *ritual_get_28QQuickColorDialogImplPrivate7options(
+    QQuickColorDialogImplPrivate *self) {
+  return new QSharedPointer<QColorDialogOptions>(self->options);
+}
+
+//  writes the data member QSharedPointer<QColorDialogOptions>
+//      QQuickColorDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickColorDialogImplPrivate7options(
+    QQuickColorDialogImplPrivate *self,
+    const QSharedPointer<QColorDialogOptions> *value) {
+  self->options = value ? *value : QSharedPointer<QColorDialogOptions>();
+}
+
+//  reads the data member QPointer<QQuickWindow>
+//      QQuickColorDialogImplPrivate::m_eyeDropperWindow
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_28QQuickColorDialogImplPrivate18m_eyeDropperWindow(
+    QQuickColorDialogImplPrivate *self) {
+  return (self->m_eyeDropperWindow).data();
+}
+
+//  writes the data member QPointer<QQuickWindow>
+//      QQuickColorDialogImplPrivate::m_eyeDropperWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickColorDialogImplPrivate18m_eyeDropperWindow(
+    QQuickColorDialogImplPrivate *self,
+    QQuickWindow *value) {
+  self->m_eyeDropperWindow = QPointer<QQuickWindow>(value);
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QColorDialogOptions *ritual_get_QQuickColorDialogImplPrivate__qsp_QColorDialogOptions(
+    QSharedPointer<QColorDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QColorDialogOptions> *ritual_share_QQuickColorDialogImplPrivate__qsp_QColorDialogOptions(
+    QColorDialogOptions *self) {
+  return new QSharedPointer<QColorDialogOptions>(self);
+}
+
+//  a QSharedPointer<QColorDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickColorDialogImplPrivate__qsp_QColorDialogOptions(
+    QSharedPointer<QColorDialogOptions> *self) {
+  delete self;
+}

@@ -60,7 +60,7 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   'setStartTime', 'endTime', 'setEndTime', 'setRotationAngle',
   'rotationAngle', 'setRotation', 'rotation', 'setMirrored', 'mirrored',
   'setStreamFrameRate', 'streamFrameRate', 'toImage', 'subtitleText',
-  'setSubtitleText', 'paint', 'videoBuffer'. It can be made from Python, in 5
+  'setSubtitleText', 'paint', 'videoBuffer'. It can be made from Python, in 6
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -78,9 +78,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 51 functions Qt declares: 3 not a gap; 1 takes or gives a type
-  that cannot be passed yet; 1 the compiler refuses its ritual as it would be
-  written here.
+  4 of the 51 functions Qt declares: 3 not a gap; 1 takes or gives a type
+  that cannot be passed yet.
 
   What to expect
   --------------
@@ -1031,6 +1030,33 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERK6QImage',
         self._valueOf(image),
+    ))
+
+  @overload(QAbstractVideoBuffer)
+  @overload(NoneType)
+  def __init__(self, videoBuffer: Optional[QAbstractVideoBuffer]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoFrame::QVideoFrame(std::unique_ptr<QAbstractVideoBuffer>
+    videoBuffer)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#QVideoFrame
+
+    Parameters
+    ----------
+
+    videoBuffer : Optional[QAbstractVideoBuffer]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QAbstractVideoBuffer> of C++; Python must have owned it
+      alone. None is passed on as no object.
+    """
+    #  QVideoFrame::QVideoFrame(std::unique_ptr<QAbstractVideoBuffer>
+    #      videoBuffer)
+    self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN11QVideoFrameC1ESt10unique_ptrI20QAbstractVideoBufferSt14'
+        'default_deleteIS1_EE',
+        self._addressOf(videoBuffer),
     ))
 
   @overload(THIS)

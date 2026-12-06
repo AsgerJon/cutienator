@@ -23,7 +23,7 @@ from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QSSGLayerRenderData, QSSGRenderer
 else:
@@ -53,14 +53,17 @@ class ReflectionMapPass(QSSGRenderPass):
   can call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's ReflectionMapPass that Python
-  can read are attributes, 3 in all: 'reflectionPassObjects', 'ps',
-  'm_includeSTO'; see the section 'NAMESPACE'.
+  can read are attributes, 4 in all: 'reflectionMapManager',
+  'reflectionPassObjects', 'ps', 'm_includeSTO'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'ReflectionMapPass::~ReflectionMapPass()': the destructor: Python
     removes its C++ ReflectionMapPass by it, and has no other use for it.
+  - Qt's 'writes the data member std::shared_ptr<QSSGRenderReflectionMap>
+    ReflectionMapPass::reflectionMapManager': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -113,6 +116,7 @@ class ReflectionMapPass(QSSGRenderPass):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  reflectionMapManager = Field()
   reflectionPassObjects = Field()
   ps = Field()
   m_includeSTO = Field()
@@ -122,6 +126,23 @@ class ReflectionMapPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reflectionMapManager.GET
+  def _getReflectionMapManager(self) -> Optional[QSSGRenderReflectionMap]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGRenderReflectionMap>
+    ReflectionMapPass::reflectionMapManager'.
+    """
+    #  reads the data member std::shared_ptr<QSSGRenderReflectionMap>
+    #      ReflectionMapPass::reflectionMapManager
+    address = self.uglySide.call(
+        'ritual_get_17ReflectionMapPass20reflectionMapManager',
+    )
+    from . import QSSGRenderReflectionMap
+    return QSSGRenderReflectionMap._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'ReflectionMapPass__ssp_QSSGRenderReflectionMap')
 
   @reflectionPassObjects.GET
   def _getReflectionPassObjects(self) -> QList[QSSGRenderableObjectHandle]:

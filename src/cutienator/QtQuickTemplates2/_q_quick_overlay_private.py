@@ -73,14 +73,25 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   'stackingOrderPopups', 'stackingOrderDrawers', 'itemGeometryChanged',
   'itemRotationChanged', 'updateGeometry'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuickOverlayPrivate that
-  Python can read are attributes, 5 in all: 'modal', 'modeless', 'allPopups',
-  'allDrawers', 'closeCascadeStopped'; see the section 'NAMESPACE'.
+  Python can read are attributes, 8 in all: 'modal', 'modeless', 'allPopups',
+  'allDrawers', 'mouseGrabberPopup', 'lastActiveFocusItem',
+  'lastActiveFocusItemPopup', 'closeCascadeStopped'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickOverlay *QQuickOverlayPrivate::q_func() const': takes
     in Python what 'QQuickOverlay *QQuickOverlayPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickPopup>
+    QQuickOverlayPrivate::mouseGrabberPopup': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickOverlayPrivate::lastActiveFocusItem': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickPopup>
+    QQuickOverlayPrivate::lastActiveFocusItemPopup': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -185,6 +196,9 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   modeless = Field()
   allPopups = Field()
   allDrawers = Field()
+  mouseGrabberPopup = Field()
+  lastActiveFocusItem = Field()
+  lastActiveFocusItemPopup = Field()
   closeCascadeStopped = Field()
 
   #  Virtual Variables
@@ -246,6 +260,48 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
     )
     from . import QQuickPopup
     return QList[QQuickPopup]._cuteInside(address, self)
+
+  @mouseGrabberPopup.GET
+  def _getMouseGrabberPopup(self) -> Optional[QQuickPopup]:
+    """
+    Reads Qt's data member 'QPointer<QQuickPopup>
+    QQuickOverlayPrivate::mouseGrabberPopup'.
+    """
+    #  reads the data member QPointer<QQuickPopup>
+    #      QQuickOverlayPrivate::mouseGrabberPopup
+    address = self.uglySide.call(
+        'ritual_get_20QQuickOverlayPrivate17mouseGrabberPopup',
+    )
+    from . import QQuickPopup
+    return QQuickPopup._cuteAt(address)
+
+  @lastActiveFocusItem.GET
+  def _getLastActiveFocusItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickOverlayPrivate::lastActiveFocusItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickOverlayPrivate::lastActiveFocusItem
+    address = self.uglySide.call(
+        'ritual_get_20QQuickOverlayPrivate19lastActiveFocusItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @lastActiveFocusItemPopup.GET
+  def _getLastActiveFocusItemPopup(self) -> Optional[QQuickPopup]:
+    """
+    Reads Qt's data member 'QPointer<QQuickPopup>
+    QQuickOverlayPrivate::lastActiveFocusItemPopup'.
+    """
+    #  reads the data member QPointer<QQuickPopup>
+    #      QQuickOverlayPrivate::lastActiveFocusItemPopup
+    address = self.uglySide.call(
+        'ritual_get_20QQuickOverlayPrivate24lastActiveFocusItemPopup',
+    )
+    from . import QQuickPopup
+    return QQuickPopup._cuteAt(address)
 
   @closeCascadeStopped.GET
   def _getCloseCascadeStopped(self) -> bool:

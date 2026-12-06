@@ -579,3 +579,24 @@ void ritual_set_21QTabWidgetEventFilter23m_pagePromotionTaskMenu(
     qdesigner_internal::PromotionTaskMenu *value) {
   self->m_pagePromotionTaskMenu = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QTabBar>
+//      QTabWidgetEventFilter::m_cachedTabBar
+extern "C" Q_DECL_EXPORT
+QTabBar *ritual_get_21QTabWidgetEventFilter14m_cachedTabBar(
+    QTabWidgetEventFilter *self) {
+  return (self->m_cachedTabBar).data();
+}
+
+//  writes the data member QPointer<QTabBar>
+//      QTabWidgetEventFilter::m_cachedTabBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter14m_cachedTabBar(
+    QTabWidgetEventFilter *self,
+    QTabBar *value) {
+  self->m_cachedTabBar = QPointer<QTabBar>(value);
+}

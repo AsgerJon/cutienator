@@ -2391,3 +2391,41 @@ void ritual_set_18QDeclarativeGeoMap13m_visibleArea(
     const QRectF *value) {
   self->m_visibleArea = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qgeomap_p.h>
+#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapcopyrightsnotice_p.h>
+
+//  reads the data member QPointer<QGeoMap> QDeclarativeGeoMap::m_map
+extern "C" Q_DECL_EXPORT
+QGeoMap *ritual_get_18QDeclarativeGeoMap5m_map(QDeclarativeGeoMap *self) {
+  return (self->m_map).data();
+}
+
+//  writes the data member QPointer<QGeoMap> QDeclarativeGeoMap::m_map
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap5m_map(
+    QDeclarativeGeoMap *self,
+    QGeoMap *value) {
+  self->m_map = QPointer<QGeoMap>(value);
+}
+
+//  reads the data member QPointer<QDeclarativeGeoMapCopyrightNotice>
+//      QDeclarativeGeoMap::m_copyrights
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapCopyrightNotice *ritual_get_18QDeclarativeGeoMap12m_copyrights(
+    QDeclarativeGeoMap *self) {
+  return (self->m_copyrights).data();
+}
+
+//  writes the data member QPointer<QDeclarativeGeoMapCopyrightNotice>
+//      QDeclarativeGeoMap::m_copyrights
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap12m_copyrights(
+    QDeclarativeGeoMap *self,
+    QDeclarativeGeoMapCopyrightNotice *value) {
+  self->m_copyrights = QPointer<QDeclarativeGeoMapCopyrightNotice>(value);
+}

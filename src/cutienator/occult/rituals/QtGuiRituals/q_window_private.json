@@ -225,6 +225,14 @@
       "nothing", "address", "address"
     ],
     "ritual_get_14QWindowPrivate11surfaceType": ["int", "address"],
-    "ritual_set_14QWindowPrivate11surfaceType": ["nothing", "address", "int"]
+    "ritual_set_14QWindowPrivate11surfaceType": ["nothing", "address", "int"],
+    "ritual_get_14QWindowPrivate15transientParent": ["address", "address"],
+    "ritual_set_14QWindowPrivate15transientParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWindowPrivate14topLevelScreen": ["address", "address"],
+    "ritual_set_14QWindowPrivate14topLevelScreen": [
+      "nothing", "address", "address"
+    ]
   }
 }

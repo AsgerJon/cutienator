@@ -129,7 +129,7 @@ class SyntaxErrorObject(QV4.ErrorObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def d(self) -> Optional[int]:
+  def d(self) -> Optional[QV4.Heap.SyntaxErrorObject]:
     """
     Calls Qt's 'const Data *QV4::SyntaxErrorObject::d() const'.
 
@@ -138,12 +138,13 @@ class SyntaxErrorObject(QV4.ErrorObject):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const QV4::SyntaxErrorObject::Data *', as
-      a number; None when Qt gave back no address.
+    Optional[QV4.Heap.SyntaxErrorObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
     """
     #  const Data *QV4::SyntaxErrorObject::d() const
-    return self.uglySide.call('ritual_ZNK3QV417SyntaxErrorObject1dEv')
+    address = self.uglySide.call('ritual_ZNK3QV417SyntaxErrorObject1dEv')
+    return QV4.Heap.SyntaxErrorObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -30,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QBluetoothUuid, QLowEnergyAdvertisingData
   from . import QLowEnergyAdvertisingParameters, QLowEnergyCharacteristic
   from . import QLowEnergyConnectionParameters, QLowEnergyDescriptor
-  from . import QLowEnergyServiceData
+  from . import QLowEnergyServiceData, QLowEnergyServicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -41,6 +41,7 @@ else:
   QLowEnergyAdvertisingParameters = WAIT['QLowEnergyAdvertisingParameters']
   QLowEnergyConnectionParameters = WAIT['QLowEnergyConnectionParameters']
   QLowEnergyServiceData = WAIT['QLowEnergyServiceData']
+  QLowEnergyServicePrivate = WAIT['QLowEnergyServicePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -59,12 +60,13 @@ class QLowEnergyControllerPrivate(QObject):
   -----------
 
   Every function of Qt's QLowEnergyControllerPrivate that has a ritual and
-  that Python can call so far, 20 names in all: 'metaObject', 'init',
+  that Python can call so far, 25 names in all: 'metaObject', 'init',
   'connectToDevice', 'disconnectFromDevice', 'discoverServices',
-  'discoverServiceDetails', 'startAdvertising', 'stopAdvertising',
-  'requestConnectionUpdate', 'addToGenericAttributeList', 'mtu', 'readRssi',
-  'addServiceHelper', 'isValidLocalAdapter', 'setError',
-  'characteristicForHandle', 'descriptorForHandle',
+  'discoverServiceDetails', 'readCharacteristic', 'readDescriptor',
+  'writeCharacteristic', 'writeDescriptor', 'startAdvertising',
+  'stopAdvertising', 'requestConnectionUpdate', 'addToGenericAttributeList',
+  'mtu', 'readRssi', 'addServiceHelper', 'isValidLocalAdapter', 'setError',
+  'serviceForHandle', 'characteristicForHandle', 'descriptorForHandle',
   'updateValueOfCharacteristic', 'updateValueOfDescriptor', 'q_func'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QLowEnergyControllerPrivate that
@@ -81,24 +83,6 @@ class QLowEnergyControllerPrivate(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QLowEnergyControllerPrivate::~QLowEnergyControllerPrivate()': the
     destructor: Python never removes a C++ QLowEnergyControllerPrivate.
-  - Qt's 'void QLowEnergyControllerPrivate::readCharacteristic(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QLowEnergyControllerPrivate::readDescriptor(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle, const QLowEnergyHandle descriptorHandle)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QLowEnergyControllerPrivate::writeCharacteristic(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle, const QByteArray &newValue, QLowEnergyService::WriteMode
-    writeMode)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QLowEnergyControllerPrivate::writeDescriptor(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle, const QLowEnergyHandle descriptorHandle, const QByteArray
-    &newValue)': takes a type Python has no way to hand over yet.
-  - Qt's 'QSharedPointer<QLowEnergyServicePrivate>
-    QLowEnergyControllerPrivate::serviceForHandle(QLowEnergyHandle handle)':
-    gives a type Python has no way to take yet.
   - Qt's 'const QLowEnergyController *QLowEnergyControllerPrivate::q_func()
     const': takes in Python what 'QLowEnergyController
     *QLowEnergyControllerPrivate::q_func()' takes.
@@ -127,10 +111,8 @@ class QLowEnergyControllerPrivate(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QLowEnergyControllerPrivate that has no cute function
-    yet, '__init__', 'invalidateServices', 'readCharacteristic',
-    'readDescriptor', 'serviceForHandle', 'setState', 'writeCharacteristic',
-    'writeDescriptor', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, '__init__', 'invalidateServices', 'setState', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -797,6 +779,188 @@ class QLowEnergyControllerPrivate(QObject):
       Passed on as its number.
     """
 
+  @overload(QLowEnergyServicePrivate, int)
+  @overload(NoneType, int)
+  def readCharacteristic(
+      self,
+      service: Optional[QLowEnergyServicePrivate],
+      charHandle: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QLowEnergyControllerPrivate::readCharacteristic(const
+    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
+    charHandle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html
+
+    Parameters
+    ----------
+
+    service : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    charHandle : int
+      Passed on as it is.
+    """
+    #  void QLowEnergyControllerPrivate::readCharacteristic(const
+    #      QSharedPointer<QLowEnergyServicePrivate> service, const
+    #      QLowEnergyHandle charHandle)
+    self.uglySide.call(
+        'ritual_ZN27QLowEnergyControllerPrivate18readCharacteristicE14QShar'
+        'edPointerI24QLowEnergyServicePrivateEt',
+        self._sharedOf(service, 'QtBluetooth',
+        'QLowEnergyControllerPrivate__qsp_QLowEnergyServicePrivate'),
+        charHandle,
+    )
+
+  @overload(QLowEnergyServicePrivate, int, int)
+  @overload(NoneType, int, int)
+  def readDescriptor(
+      self,
+      service: Optional[QLowEnergyServicePrivate],
+      charHandle: int,
+      descriptorHandle: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QLowEnergyControllerPrivate::readDescriptor(const
+    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
+    charHandle, const QLowEnergyHandle descriptorHandle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#readDescriptor
+
+    Parameters
+    ----------
+
+    service : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    charHandle : int
+      Passed on as it is.
+
+    descriptorHandle : int
+      Passed on as it is.
+    """
+    #  void QLowEnergyControllerPrivate::readDescriptor(const
+    #      QSharedPointer<QLowEnergyServicePrivate> service, const
+    #      QLowEnergyHandle charHandle, const QLowEnergyHandle
+    #      descriptorHandle)
+    self.uglySide.call(
+        'ritual_ZN27QLowEnergyControllerPrivate14readDescriptorE14QSharedPo'
+        'interI24QLowEnergyServicePrivateEtt',
+        self._sharedOf(service, 'QtBluetooth',
+        'QLowEnergyControllerPrivate__qsp_QLowEnergyServicePrivate'),
+        charHandle, descriptorHandle,
+    )
+
+  @overload(
+      QLowEnergyServicePrivate, int, QByteArray, QLowEnergyService.WriteMode,
+  )
+  @overload(NoneType, int, QByteArray, QLowEnergyService.WriteMode)
+  def writeCharacteristic(
+      self,
+      service: Optional[QLowEnergyServicePrivate],
+      charHandle: int,
+      newValue: QByteArray,
+      writeMode: QLowEnergyService.WriteMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QLowEnergyControllerPrivate::writeCharacteristic(const
+    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
+    charHandle, const QByteArray &newValue, QLowEnergyService::WriteMode
+    writeMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html
+
+    Parameters
+    ----------
+
+    service : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    charHandle : int
+      Passed on as it is.
+
+    newValue : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    writeMode : QLowEnergyService.WriteMode
+      Passed on as its number.
+    """
+    #  void QLowEnergyControllerPrivate::writeCharacteristic(const
+    #      QSharedPointer<QLowEnergyServicePrivate> service, const
+    #      QLowEnergyHandle charHandle, const QByteArray &newValue,
+    #      QLowEnergyService::WriteMode writeMode)
+    self.uglySide.call(
+        'ritual_ZN27QLowEnergyControllerPrivate19writeCharacteristicE14QSha'
+        'redPointerI24QLowEnergyServicePrivateEtRK10QByteArrayN17QLowEnergy'
+        'Service9WriteModeE',
+        self._sharedOf(service, 'QtBluetooth',
+        'QLowEnergyControllerPrivate__qsp_QLowEnergyServicePrivate'),
+        charHandle, self._valueOf(newValue), writeMode.value,
+    )
+
+  @overload(QLowEnergyServicePrivate, int, int, QByteArray)
+  @overload(NoneType, int, int, QByteArray)
+  def writeDescriptor(
+      self,
+      service: Optional[QLowEnergyServicePrivate],
+      charHandle: int,
+      descriptorHandle: int,
+      newValue: QByteArray,
+  ) -> None:
+    """
+    Calls Qt's 'void QLowEnergyControllerPrivate::writeDescriptor(const
+    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
+    charHandle, const QLowEnergyHandle descriptorHandle, const QByteArray
+    &newValue)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#writeDescriptor
+
+    Parameters
+    ----------
+
+    service : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    charHandle : int
+      Passed on as it is.
+
+    descriptorHandle : int
+      Passed on as it is.
+
+    newValue : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  void QLowEnergyControllerPrivate::writeDescriptor(const
+    #      QSharedPointer<QLowEnergyServicePrivate> service, const
+    #      QLowEnergyHandle charHandle, const QLowEnergyHandle
+    #      descriptorHandle, const QByteArray &newValue)
+    self.uglySide.call(
+        'ritual_ZN27QLowEnergyControllerPrivate15writeDescriptorE14QSharedP'
+        'ointerI24QLowEnergyServicePrivateEttRK10QByteArray',
+        self._sharedOf(service, 'QtBluetooth',
+        'QLowEnergyControllerPrivate__qsp_QLowEnergyServicePrivate'),
+        charHandle, descriptorHandle, self._valueOf(newValue),
+    )
+
   @overload(
       QLowEnergyAdvertisingParameters, QLowEnergyAdvertisingData,
       QLowEnergyAdvertisingData,
@@ -956,6 +1120,44 @@ class QLowEnergyControllerPrivate(QObject):
     return self.uglySide.call(
         'ritual_ZN27QLowEnergyControllerPrivate19isValidLocalAdapterEv',
     )
+
+  @overload(int)
+  def serviceForHandle(
+      self,
+      handle: int,
+  ) -> Optional[QLowEnergyServicePrivate]:
+    """
+    Calls Qt's 'QSharedPointer<QLowEnergyServicePrivate>
+    QLowEnergyControllerPrivate::serviceForHandle(QLowEnergyHandle handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergycontrollerprivate.html#serviceForHandle
+
+    Parameters
+    ----------
+
+    handle : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QLowEnergyServicePrivate]
+      The cute object the QSharedPointer<QLowEnergyServicePrivate> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QLowEnergyServicePrivate>
+    #      QLowEnergyControllerPrivate::serviceForHandle(QLowEnergyHandle
+    #      handle)
+    address = self.uglySide.call(
+        'ritual_ZN27QLowEnergyControllerPrivate16serviceForHandleEt', handle,
+    )
+    from . import QLowEnergyServicePrivate
+    return QLowEnergyServicePrivate._cuteShared(
+        address,
+        'QtBluetooth',
+        'QLowEnergyControllerPrivate__qsp_QLowEnergyServicePrivate')
 
   @overload(int)
   def characteristicForHandle(self, handle: int) -> QLowEnergyCharacteristic:
@@ -1139,50 +1341,6 @@ class QLowEnergyControllerPrivate(QObject):
         "and has no code for that could be taken.")
 
   @staticmethod
-  def readCharacteristic(*__, **_) -> Never:
-    """
-    Qt's 'void QLowEnergyControllerPrivate::readCharacteristic(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyControllerPrivate.readCharacteristic' has no cute "
-        "function yet. Qt's 'void "
-        "QLowEnergyControllerPrivate::readCharacteristic(const "
-        "QSharedPointer<QLowEnergyServicePrivate> service, const "
-        "QLowEnergyHandle charHandle)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def readDescriptor(*__, **_) -> Never:
-    """
-    Qt's 'void QLowEnergyControllerPrivate::readDescriptor(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle, const QLowEnergyHandle descriptorHandle)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyControllerPrivate.readDescriptor' has no cute function "
-        "yet. Qt's 'void QLowEnergyControllerPrivate::readDescriptor(const "
-        "QSharedPointer<QLowEnergyServicePrivate> service, const "
-        "QLowEnergyHandle charHandle, const QLowEnergyHandle "
-        "descriptorHandle)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def serviceForHandle(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QLowEnergyServicePrivate>
-    QLowEnergyControllerPrivate::serviceForHandle(QLowEnergyHandle handle)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyControllerPrivate.serviceForHandle' has no cute "
-        "function yet. Qt's 'QSharedPointer<QLowEnergyServicePrivate> "
-        "QLowEnergyControllerPrivate::serviceForHandle(QLowEnergyHandle "
-        "handle)': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def setState(*__, **_) -> Never:
     """
     Qt's 'void QLowEnergyControllerPrivate::setState(QLowEnergyController::
@@ -1197,36 +1355,3 @@ class QLowEnergyControllerPrivate(QObject):
         "lerState newState)': Qt's library has no name for it, and its code "
         "in Qt's source does not compile apart from its file: use of "
         "undeclared identifier 'QT_BT'.")
-
-  @staticmethod
-  def writeCharacteristic(*__, **_) -> Never:
-    """
-    Qt's 'void QLowEnergyControllerPrivate::writeCharacteristic(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle, const QByteArray &newValue, QLowEnergyService::WriteMode
-    writeMode)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyControllerPrivate.writeCharacteristic' has no cute "
-        "function yet. Qt's 'void "
-        "QLowEnergyControllerPrivate::writeCharacteristic(const "
-        "QSharedPointer<QLowEnergyServicePrivate> service, const "
-        "QLowEnergyHandle charHandle, const QByteArray &newValue, "
-        "QLowEnergyService::WriteMode writeMode)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def writeDescriptor(*__, **_) -> Never:
-    """
-    Qt's 'void QLowEnergyControllerPrivate::writeDescriptor(const
-    QSharedPointer<QLowEnergyServicePrivate> service, const QLowEnergyHandle
-    charHandle, const QLowEnergyHandle descriptorHandle, const QByteArray
-    &newValue)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyControllerPrivate.writeDescriptor' has no cute function "
-        "yet. Qt's 'void QLowEnergyControllerPrivate::writeDescriptor(const "
-        "QSharedPointer<QLowEnergyServicePrivate> service, const "
-        "QLowEnergyHandle charHandle, const QLowEnergyHandle "
-        "descriptorHandle, const QByteArray &newValue)': takes a type "
-        "Python has no way to hand over yet.")

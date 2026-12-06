@@ -736,3 +736,27 @@ void ritual_set_28QQStyleKitDelegateProperties7m_image(
     QQStyleKitImageProperties *value) {
   self->m_image = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qquickrectangle_p.h>
+
+//  reads the data member QPointer<QQuickGradient>
+//      QQStyleKitDelegateProperties::m_gradient
+extern "C" Q_DECL_EXPORT
+QQuickGradient *ritual_get_28QQStyleKitDelegateProperties10m_gradient(
+    QQStyleKitDelegateProperties *self) {
+  return (self->m_gradient).data();
+}
+
+//  writes the data member QPointer<QQuickGradient>
+//      QQStyleKitDelegateProperties::m_gradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQStyleKitDelegateProperties10m_gradient(
+    QQStyleKitDelegateProperties *self,
+    QQuickGradient *value) {
+  self->m_gradient = QPointer<QQuickGradient>(value);
+}

@@ -157,17 +157,14 @@ std::optional<QString> *ritual_ZN15QQmlSignalNames32changedHandlerNameToProperty
 //  std::optional<QByteArray>
 //      QQmlSignalNames::changedHandlerNameToPropertyName(QUtf8StringView
 //      handler)
-//  Edited by hand on 2026-12-05: Qt declares this overload but defines
-//  it nowhere, so the QStringView overload answers on the decoded text.
 extern "C" Q_DECL_EXPORT
 QByteArray *ritual_ZN15QQmlSignalNames32changedHandlerNameToPropertyNameE20QBasicUtf8StringViewILb0EE(
     const QUtf8StringView *handler) {
-  return [](std::optional<QString> given) -> QByteArray * {
-    return given ? new QByteArray(given->toUtf8()) : nullptr;
+  return [](std::optional<QByteArray> given) -> QByteArray * {
+    return given ? new QByteArray(std::move(*given)) : nullptr;
   }(
       QQmlSignalNames::changedHandlerNameToPropertyName(
-          QStringView(QString::fromUtf8(
-              handler->data(), handler->size()))));
+          *handler));
 }
 
 //  std::optional<QString>

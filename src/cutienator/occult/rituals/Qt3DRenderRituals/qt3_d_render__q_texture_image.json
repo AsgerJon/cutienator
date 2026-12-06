@@ -54,6 +54,15 @@
     "ritual_method_list_Qt3DRender_QTextureImage": ["address"],
     "ritual_drop_Qt3DRender_QTextureImage__Qt3DRender_QTextureImageDataGeneratorPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QTextureImage__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QTextureImage__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QTextureImage__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "nothing", "address"
     ]
   }
 }

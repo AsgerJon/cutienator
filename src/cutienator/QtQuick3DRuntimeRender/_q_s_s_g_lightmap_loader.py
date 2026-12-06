@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap
 from . import QSSGLightmapIODataTag
@@ -25,7 +25,19 @@ from . import QSSGLightmapIODataTag
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QVariant
+  from ..QtCore import QByteArray, QIODevice, QVariant
+  from ..QtQuick3DUtils import QSSGRenderTextureFormat
+  from . import QSSGLoadedTexture
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QIODevice = WAIT['QIODevice']
+  QSSGRenderTextureFormat = WAIT['QSSGRenderTextureFormat']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
@@ -37,28 +49,19 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLightmapLoader that has a ritual and that Python
-  can call so far, 4 names in all: 'readF32Image', 'readU32Image',
-  'readData', 'readMap'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QSSGLightmapLoader that Python can
-  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  can call so far, 6 names in all: 'open', 'readF32Image', 'readU32Image',
+  'readData', 'readMap', 'createTexture'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QSSGLightmapLoader that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGLightmapLoader::~QSSGLightmapLoader()': the destructor: Python
     never removes a C++ QSSGLightmapLoader.
-  - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
-    QSharedPointer<QIODevice> &stream)': names 'QSharedPointer<QIODevice>',
-    which has no cute class yet.
-  - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
-    QString &path)': gives a type Python has no way to take yet.
   - Qt's 'QList<std::pair<QString, QSSGLightmapIODataTag>>
     QSSGLightmapLoader::getKeys() const': gives a type Python has no way to
     take yet.
-  - Qt's 'QSSGLoadedTexture
-    *QSSGLightmapLoader::createTexture(QSharedPointer<QIODevice> stream,
-    const QSSGRenderTextureFormat &format, const QString &key)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'writes the data member struct QSSGLightmapIOPrivate *
     QSSGLightmapLoader::d': a data member of a type Python has no way to hand
     over yet.
@@ -80,13 +83,139 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGLightmapLoader.
   - Each name of Qt's QSSGLightmapLoader that has no cute function yet,
-    'createTexture', 'getKeys', 'open', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getKeys', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QIODevice)
+  @overload(NoneType)
+  def open(stream: Optional[QIODevice]) -> Optional[QSSGLightmapLoader]:
+    """
+    Calls Qt's 'QSharedPointer<QSSGLightmapLoader>
+    QSSGLightmapLoader::open(const QSharedPointer<QIODevice> &stream)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmaploader.html#open
+
+    Parameters
+    ----------
+
+    stream : Optional[QIODevice]
+      Passed on as a QSharedPointer<QIODevice> Qt shares the object by: the
+      one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    Returns
+    -------
+
+    Optional[QSSGLightmapLoader]
+      The cute object the QSharedPointer<QSSGLightmapLoader> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
+    #      QSharedPointer<QIODevice> &stream)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN18QSSGLightmapLoader4openERK14QSharedPointerI9QIODeviceE',
+        CuteMixin._sharedOf(stream, 'QtQuick3DRuntimeRender',
+        'QSSGLightmapLoader__qsp_QIODevice'),
+    )
+    return QSSGLightmapLoader._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLightmapLoader__qsp_QSSGLightmapLoader')
+
+  @staticmethod
+  @overload(str)
+  def open(path: str) -> Optional[QSSGLightmapLoader]:
+    """
+    Calls Qt's 'QSharedPointer<QSSGLightmapLoader>
+    QSSGLightmapLoader::open(const QString &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmaploader.html#open
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QSSGLightmapLoader]
+      The cute object the QSharedPointer<QSSGLightmapLoader> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
+    #      QString &path)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN18QSSGLightmapLoader4openERK7QString',
+        path,
+    )
+    return QSSGLightmapLoader._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLightmapLoader__qsp_QSSGLightmapLoader')
+
+  @staticmethod
+  @overload(QIODevice, QSSGRenderTextureFormat, str)
+  @overload(NoneType, QSSGRenderTextureFormat, str)
+  def createTexture(
+      stream: Optional[QIODevice],
+      format: QSSGRenderTextureFormat,
+      key: str,
+  ) -> Optional[QSSGLoadedTexture]:
+    """
+    Calls Qt's 'QSSGLoadedTexture
+    *QSSGLightmapLoader::createTexture(QSharedPointer<QIODevice> stream,
+    const QSSGRenderTextureFormat &format, const QString &key)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmaploader.html#createTexture
+
+    Parameters
+    ----------
+
+    stream : Optional[QIODevice]
+      Passed on as a QSharedPointer<QIODevice> Qt shares the object by: the
+      one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    format : QSSGRenderTextureFormat
+      Passed on as a value: Qt reads the C++ QSSGRenderTextureFormat, which
+      stays Python's own.
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QSSGLoadedTexture]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGLoadedTexture
+    #      *QSSGLightmapLoader::createTexture(QSharedPointer<QIODevice>
+    #      stream, const QSSGRenderTextureFormat &format, const QString &key)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN18QSSGLightmapLoader13createTextureE14QSharedPointerI9QIO'
+        'DeviceERK23QSSGRenderTextureFormatRK7QString',
+        CuteMixin._sharedOf(stream, 'QtQuick3DRuntimeRender',
+        'QSSGLightmapLoader__qsp_QIODevice'), CuteMixin._valueOf(format),
+        key,
+    )
+    from . import QSSGLoadedTexture
+    return QSSGLoadedTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,21 +443,6 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def createTexture(*__, **_) -> Never:
-    """
-    Qt's 'QSSGLoadedTexture
-    *QSSGLightmapLoader::createTexture(QSharedPointer<QIODevice> stream,
-    const QSSGRenderTextureFormat &format, const QString &key)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapLoader.createTexture' has no cute function yet. Qt's "
-        "'QSSGLoadedTexture "
-        "*QSSGLightmapLoader::createTexture(QSharedPointer<QIODevice> "
-        "stream, const QSSGRenderTextureFormat &format, const QString "
-        "&key)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def getKeys(*__, **_) -> Never:
     """
     Qt's 'QList<std::pair<QString, QSSGLightmapIODataTag>>
@@ -340,20 +454,3 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
         "'QList<std::pair<QString, QSSGLightmapIODataTag>> "
         "QSSGLightmapLoader::getKeys() const': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def open(*__, **_) -> Never:
-    """
-    - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
-      QSharedPointer<QIODevice> &stream)': names 'QSharedPointer<QIODevice>',
-      which has no cute class yet.
-    - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
-      QString &path)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapLoader.open' has no cute function yet. Qt's "
-        "'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const "
-        "QSharedPointer<QIODevice> &stream)': names "
-        "'QSharedPointer<QIODevice>', which has no cute class yet. Qt's "
-        "'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const "
-        "QString &path)': gives a type Python has no way to take yet.")

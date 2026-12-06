@@ -34,6 +34,10 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QAudioDevicePrivate(QSharedData):
   """
@@ -51,10 +55,10 @@ class QAudioDevicePrivate(QSharedData):
   -----------
 
   Every function of Qt's QAudioDevicePrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'handle'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QAudioDevicePrivate that Python can read are attributes, 4 in all: 'id',
-  'mode', 'description', 'isDefault'; see the section 'NAMESPACE'.
+  Python can call so far, 2 names in all: 'createQAudioDevice', 'handle'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QAudioDevicePrivate that Python can read are attributes, 4 in all:
+  'id', 'mode', 'description', 'isDefault'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,7 +98,7 @@ class QAudioDevicePrivate(QSharedData):
   What has no ritual
   ------------------
 
-  4 of the 18 functions Qt declares: 2 a template; 2 the compiler refuses its
+  3 of the 18 functions Qt declares: 2 a template; 1 the compiler refuses its
   ritual as it would be written here.
 
   What to expect
@@ -110,10 +114,10 @@ class QAudioDevicePrivate(QSharedData):
   - A function giving a QAudioDevicePrivate back gives a copy the ritual made
     for Python, in a new cute QAudioDevicePrivate.
   - Each name of Qt's QAudioDevicePrivate that has no cute function yet,
-    'channelConfiguration', 'createQAudioDevice', 'doWithDeviceFormat',
-    'format', 'isFormatSupported', 'maximumChannelCount',
-    'maximumSampleRate', 'minimumChannelCount', 'minimumSampleRate',
-    'preferredFormat', 'supportedSampleFormats', holds a function that raises
+    'channelConfiguration', 'doWithDeviceFormat', 'format',
+    'isFormatSupported', 'maximumChannelCount', 'maximumSampleRate',
+    'minimumChannelCount', 'minimumSampleRate', 'preferredFormat',
+    'supportedSampleFormats', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -568,6 +572,43 @@ class QAudioDevicePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(THIS)
+  @overload(NoneType)
+  def createQAudioDevice(
+      devicePrivate: Optional[QAudioDevicePrivate],
+  ) -> QAudioDevice:
+    """
+    Calls Qt's 'QAudioDevice QAudioDevicePrivate::createQAudioDevice(std::
+    unique_ptr<QAudioDevicePrivate> devicePrivate)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudiodeviceprivate.html#createQAudioDevice
+
+    Parameters
+    ----------
+
+    devicePrivate : Optional[QAudioDevicePrivate]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QAudioDevicePrivate> of C++; Python must have owned it
+      alone. None is passed on as no object.
+
+    Returns
+    -------
+
+    QAudioDevice
+      A new cute QAudioDevice around the copy Qt gave back. Python owns it.
+    """
+    #  QAudioDevice QAudioDevicePrivate::createQAudioDevice(std::
+    #      unique_ptr<QAudioDevicePrivate> devicePrivate)
+    address = Rituals.callFrom(
+        'QtMultimedia',
+        'ritual_ZN19QAudioDevicePrivate18createQAudioDeviceESt10unique_ptrI'
+        'S_St14default_deleteIS_EE',
+        CuteMixin._addressOf(devicePrivate),
+    )
+    return QAudioDevice._cuteOwning(address)
+
+  @staticmethod
   @overload(QAudioDevice)
   def handle(device: QAudioDevice) -> Optional[QAudioDevicePrivate]:
     """
@@ -816,22 +857,6 @@ class QAudioDevicePrivate(QSharedData):
         "yet. Qt's 'QAudioDeviceExpected<QAudioFormat::ChannelConfig> "
         "QAudioDevicePrivate::channelConfiguration() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def createQAudioDevice(*__, **_) -> Never:
-    """
-    Qt's 'QAudioDevice QAudioDevicePrivate::createQAudioDevice(std::
-    unique_ptr<QAudioDevicePrivate> devicePrivate)': the compiler refuses its
-    ritual as it would be written here: call to deleted constructor of
-    'std::unique_ptr<QAudioDevicePrivate>'.
-    """
-    raise NotImplementedError(
-        "'QAudioDevicePrivate.createQAudioDevice' has no cute function yet. "
-        "Qt's 'QAudioDevice "
-        "QAudioDevicePrivate::createQAudioDevice(std::unique_ptr<QAudioDevic"
-        "ePrivate> devicePrivate)': the compiler refuses its ritual as it "
-        "would be written here: call to deleted constructor of "
-        "'std::unique_ptr<QAudioDevicePrivate>'.")
 
   @staticmethod
   def doWithDeviceFormat(*__, **_) -> Never:

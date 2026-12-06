@@ -17,12 +17,24 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtCore import QSettings
+  from ..QtGui import QFont, QPalette
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSettings = WAIT['QSettings']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
@@ -38,22 +50,15 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickStylePrivate that has a ritual and that Python
-  can call so far, 11 names in all: 'style', 'effectiveStyleName',
+  can call so far, 14 names in all: 'style', 'effectiveStyleName',
   'fallbackStyle', 'isCustomStyle', 'isResolved', 'isUsingDefaultStyle',
-  'init', 'reset', 'configFilePath', 'isDarkSystemTheme', 'builtInStyles'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'init', 'reset', 'configFilePath', 'settings', 'readFont', 'readPalette',
+  'isDarkSystemTheme', 'builtInStyles'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSharedPointer<QSettings> QQuickStylePrivate::settings(const
-    QString &group)': gives a type Python has no way to take yet.
-  - Qt's 'const QFont *QQuickStylePrivate::readFont(const
-    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
-    which has no cute class yet.
-  - Qt's 'const QPalette *QQuickStylePrivate::readPalette(const
-    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
-    which has no cute class yet.
   - Qt's 'QQuickStylePrivate::~QQuickStylePrivate()': the destructor: Python
     removes its C++ QQuickStylePrivate by it, and has no other use for it.
 
@@ -76,8 +81,8 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuickStylePrivate back gives a copy the ritual made
     for Python, in a new cute QQuickStylePrivate.
   - Each name of Qt's QQuickStylePrivate that has no cute function yet,
-    'exists', 'readFont', 'readPalette', 'settings', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'exists', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +238,119 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
         'QtQuickControls2',
         'ritual_ZN18QQuickStylePrivate14configFilePathEv',
     )
+
+  @staticmethod
+  @overload()
+  @overload(str)
+  def settings(group: str = '') -> Optional[QSettings]:
+    """
+    Calls Qt's 'QSharedPointer<QSettings> QQuickStylePrivate::settings(const
+    QString &group)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstyleprivate.html#settings
+
+    Parameters
+    ----------
+
+    group : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    Returns
+    -------
+
+    Optional[QSettings]
+      The cute object the QSharedPointer<QSettings> Qt gave back points at,
+      which holds a copy of it, so the object lives as long as Python holds
+      it; None when it points at none.
+    """
+    #  QSharedPointer<QSettings> QQuickStylePrivate::settings(const QString
+    #      &group)
+    address = Rituals.callFrom(
+        'QtQuickControls2',
+        'ritual_ZN18QQuickStylePrivate8settingsERK7QString',
+        group,
+    )
+    from ..QtCore import QSettings
+    return QSettings._cuteShared(
+        address,
+        'QtQuickControls2',
+        'QQuickStylePrivate__qsp_QSettings')
+
+  @staticmethod
+  @overload(QSettings)
+  @overload(NoneType)
+  def readFont(settings: Optional[QSettings]) -> Optional[QFont]:
+    """
+    Calls Qt's 'const QFont *QQuickStylePrivate::readFont(const
+    QSharedPointer<QSettings> &settings)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstyleprivate.html#readFont
+
+    Parameters
+    ----------
+
+    settings : Optional[QSettings]
+      Passed on as a QSharedPointer<QSettings> Qt shares the object by: the
+      one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    Returns
+    -------
+
+    Optional[QFont]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QFont *QQuickStylePrivate::readFont(const
+    #      QSharedPointer<QSettings> &settings)
+    address = Rituals.callFrom(
+        'QtQuickControls2',
+        'ritual_ZN18QQuickStylePrivate8readFontERK14QSharedPointerI9QSettin'
+        'gsE',
+        CuteMixin._sharedOf(settings, 'QtQuickControls2',
+        'QQuickStylePrivate__qsp_QSettings'),
+    )
+    from ..QtGui import QFont
+    return QFont._cuteAt(address)
+
+  @staticmethod
+  @overload(QSettings)
+  @overload(NoneType)
+  def readPalette(settings: Optional[QSettings]) -> Optional[QPalette]:
+    """
+    Calls Qt's 'const QPalette *QQuickStylePrivate::readPalette(const
+    QSharedPointer<QSettings> &settings)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstyleprivate.html#readPalette
+
+    Parameters
+    ----------
+
+    settings : Optional[QSettings]
+      Passed on as a QSharedPointer<QSettings> Qt shares the object by: the
+      one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    Returns
+    -------
+
+    Optional[QPalette]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QPalette *QQuickStylePrivate::readPalette(const
+    #      QSharedPointer<QSettings> &settings)
+    address = Rituals.callFrom(
+        'QtQuickControls2',
+        'ritual_ZN18QQuickStylePrivate11readPaletteERK14QSharedPointerI9QSe'
+        'ttingsE',
+        CuteMixin._sharedOf(settings, 'QtQuickControls2',
+        'QQuickStylePrivate__qsp_QSettings'),
+    )
+    from ..QtGui import QPalette
+    return QPalette._cuteAt(address)
 
   @staticmethod
   def isDarkSystemTheme() -> bool:
@@ -399,40 +517,3 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
-
-  @staticmethod
-  def readFont(*__, **_) -> Never:
-    """
-    Qt's 'const QFont *QQuickStylePrivate::readFont(const
-    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStylePrivate.readFont' has no cute function yet. Qt's "
-        "'const QFont *QQuickStylePrivate::readFont(const "
-        "QSharedPointer<QSettings> &settings)': names "
-        "'QSharedPointer<QSettings>', which has no cute class yet.")
-
-  @staticmethod
-  def readPalette(*__, **_) -> Never:
-    """
-    Qt's 'const QPalette *QQuickStylePrivate::readPalette(const
-    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStylePrivate.readPalette' has no cute function yet. Qt's "
-        "'const QPalette *QQuickStylePrivate::readPalette(const "
-        "QSharedPointer<QSettings> &settings)': names "
-        "'QSharedPointer<QSettings>', which has no cute class yet.")
-
-  @staticmethod
-  def settings(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QSettings> QQuickStylePrivate::settings(const
-    QString &group)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickStylePrivate.settings' has no cute function yet. Qt's "
-        "'QSharedPointer<QSettings> QQuickStylePrivate::settings(const "
-        "QString &group)': gives a type Python has no way to take yet.")

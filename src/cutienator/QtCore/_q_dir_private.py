@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QDir, QDirListing, QList, QSharedData, QStringList
+from . import QDir, QList, QSharedData, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,8 +56,7 @@ class QDirPrivate(QSharedData):
   -----------
 
   Every function of Qt's QDirPrivate that has a ritual and that Python can
-  call so far, 6 names in all: 'toDirListingFlags',
-  'checkNonDirListingFlags', 'initFileLists', 'sortFileList',
+  call so far, 4 names in all: 'initFileLists', 'sortFileList',
   'getFilterSepChar', 'splitFilters'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QDirPrivate that Python can read
   are attributes, 4 in all: 'nameFilters', 'sort', 'filters', 'dirEntry'; see
@@ -66,6 +65,12 @@ class QDirPrivate(QSharedData):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QDirListing::IteratorFlags
+    QDirPrivate::toDirListingFlags(QDir::Filters filters)': gives the enum
+    'QDirListing::IteratorFlag', whose class cannot be named here.
+  - Qt's 'bool QDirPrivate::checkNonDirListingFlags(const
+    QDirListing::DirEntry &dirEntry, QDir::Filters filters)': names
+    'QDirListing::DirEntry', which has no cute class yet.
   - Qt's 'QDirPrivate::~QDirPrivate()': the destructor: Python removes its
     C++ QDirPrivate by it, and has no other use for it.
 
@@ -88,8 +93,9 @@ class QDirPrivate(QSharedData):
   - A function giving a QDirPrivate back gives a copy the ritual made for
     Python, in a new cute QDirPrivate.
   - Each name of Qt's QDirPrivate that has no cute function yet,
-    'clearCache', 'exists', 'resolveAbsoluteEntry', 'setPath', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'checkNonDirListingFlags', 'clearCache', 'exists',
+    'resolveAbsoluteEntry', 'setPath', 'toDirListingFlags', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDirPrivate, each a class in here as in C++,
@@ -363,67 +369,6 @@ class QDirPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  @overload(QDir.Filters)
-  def toDirListingFlags(filters: QDir.Filters) -> QDirListing.IteratorFlags:
-    """
-    Calls Qt's 'QDirListing::IteratorFlags
-    QDirPrivate::toDirListingFlags(QDir::Filters filters)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdirprivate.html#toDirListingFlags
-
-    Parameters
-    ----------
-
-    filters : QDir.Filters
-      Passed on as its number.
-
-    Returns
-    -------
-
-    QDirListing.IteratorFlags
-      The value standing for the combination Qt gave back.
-    """
-    #  QDirListing::IteratorFlags
-    #      QDirPrivate::toDirListingFlags(QDir::Filters filters)
-    return QDirListing.IteratorFlags(Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN11QDirPrivate17toDirListingFlagsE6QFlagsIN4QDir6FilterEE',
-        filters.value,
-    ))
-
-  @staticmethod
-  @overload(QDirListing.DirEntry, QDir.Filters)
-  def checkNonDirListingFlags(
-      dirEntry: QDirListing.DirEntry,
-      filters: QDir.Filters,
-  ) -> bool:
-    """
-    Calls Qt's 'bool QDirPrivate::checkNonDirListingFlags(const
-    QDirListing::DirEntry &dirEntry, QDir::Filters filters)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdirprivate.html#checkNonDirListingFlags
-
-    Parameters
-    ----------
-
-    dirEntry : QDirListing.DirEntry
-      Passed on as a value: Qt reads the C++ QDirListing::DirEntry, which
-      stays Python's own.
-
-    filters : QDir.Filters
-      Passed on as its number.
-    """
-    #  bool QDirPrivate::checkNonDirListingFlags(const QDirListing::DirEntry
-    #      &dirEntry, QDir::Filters filters)
-    return Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN11QDirPrivate23checkNonDirListingFlagsERKN11QDirListing8D'
-        'irEntryE6QFlagsIN4QDir6FilterEE',
-        CuteMixin._valueOf(dirEntry), filters.value,
-    )
 
   @staticmethod
   @overload(QDir.SortFlags, QList[QFileInfo], int, int)
@@ -752,6 +697,19 @@ class QDirPrivate(QSharedData):
     )
 
   @staticmethod
+  def checkNonDirListingFlags(*__, **_) -> Never:
+    """
+    Qt's 'bool QDirPrivate::checkNonDirListingFlags(const
+    QDirListing::DirEntry &dirEntry, QDir::Filters filters)': names
+    'QDirListing::DirEntry', which has no cute class yet.
+    """
+    raise NotImplementedError(
+        "'QDirPrivate.checkNonDirListingFlags' has no cute function yet. "
+        "Qt's 'bool QDirPrivate::checkNonDirListingFlags(const "
+        "QDirListing::DirEntry &dirEntry, QDir::Filters filters)': names "
+        "'QDirListing::DirEntry', which has no cute class yet.")
+
+  @staticmethod
   def clearCache(*__, **_) -> Never:
     """
     Qt's 'void QDirPrivate::clearCache(MetaDataClearing mode)': leans on
@@ -816,3 +774,17 @@ class QDirPrivate(QSharedData):
         "QFileSystemEntry::FromInternalPath)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
+
+  @staticmethod
+  def toDirListingFlags(*__, **_) -> Never:
+    """
+    Qt's 'QDirListing::IteratorFlags
+    QDirPrivate::toDirListingFlags(QDir::Filters filters)': gives the enum
+    'QDirListing::IteratorFlag', whose class cannot be named here.
+    """
+    raise NotImplementedError(
+        "'QDirPrivate.toDirListingFlags' has no cute function yet. Qt's "
+        "'QDirListing::IteratorFlags "
+        "QDirPrivate::toDirListingFlags(QDir::Filters filters)': gives the "
+        "enum 'QDirListing::IteratorFlag', whose class cannot be named here."
+    )

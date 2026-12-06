@@ -48,11 +48,11 @@ class QGeometryRendererPrivate(Qt3DCore.QBoundingVolumePrivate):
   ritual and that Python can call so far, 2 names in all: 'q_func',
   'setView'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's Qt3DRender::QGeometryRendererPrivate that Python can read
-  are attributes, 12 in all: 'm_instanceCount', 'm_vertexCount',
+  are attributes, 13 in all: 'm_instanceCount', 'm_vertexCount',
   'm_indexOffset', 'm_firstInstance', 'm_firstVertex',
   'm_indexBufferByteOffset', 'm_restartIndexValue', 'm_verticesPerPatch',
-  'm_primitiveRestart', 'm_geometry', 'm_primitiveType', 'm_sortIndex'; see
-  the section 'NAMESPACE'.
+  'm_primitiveRestart', 'm_geometry', 'm_primitiveType', 'm_geometryFactory',
+  'm_sortIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +64,9 @@ class QGeometryRendererPrivate(Qt3DCore.QBoundingVolumePrivate):
     *Qt3DRender::QGeometryRendererPrivate::q_func() const': takes in Python
     what 'QGeometryRenderer *Qt3DRender::QGeometryRendererPrivate::q_func()'
     takes.
+  - Qt's 'writes the data member Qt3DCore::QGeometryFactoryPtr
+    Qt3DRender::QGeometryRendererPrivate::m_geometryFactory': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -116,6 +119,7 @@ class QGeometryRendererPrivate(Qt3DCore.QBoundingVolumePrivate):
   m_primitiveRestart = Field()
   m_geometry = Field()
   m_primitiveType = Field()
+  m_geometryFactory = Field()
   m_sortIndex = Field()
 
   #  Virtual Variables
@@ -262,6 +266,23 @@ class QGeometryRendererPrivate(Qt3DCore.QBoundingVolumePrivate):
     return Qt3DRender.QGeometryRenderer.PrimitiveType(self.uglySide.call(
         'ritual_get_10Qt3DRender24QGeometryRendererPrivate15m_primitiveType',
     ))
+
+  @m_geometryFactory.GET
+  def _getM_geometryFactory(self) -> Optional[Qt3DCore.QGeometryFactory]:
+    """
+    Reads Qt's data member 'Qt3DCore::QGeometryFactoryPtr
+    Qt3DRender::QGeometryRendererPrivate::m_geometryFactory'.
+    """
+    #  reads the data member Qt3DCore::QGeometryFactoryPtr
+    #      Qt3DRender::QGeometryRendererPrivate::m_geometryFactory
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender24QGeometryRendererPrivate17m_geometryFacto'
+        'ry',
+    )
+    return Qt3DCore.QGeometryFactory._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_QGeometryRendererPrivate__qsp_Qt3DCore_QGeometryFactory')
 
   @m_sortIndex.GET
   def _getM_sortIndex(self) -> float:

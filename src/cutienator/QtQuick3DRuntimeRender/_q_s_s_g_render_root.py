@@ -25,7 +25,9 @@ from ..occult import Rituals
 from . import QSSGRenderNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from . import QSSGGlobalRenderNodeData
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,20 +46,20 @@ class QSSGRenderRoot(QSSGRenderNode):
   -----------
 
   Every function of Qt's QSSGRenderRoot that has a ritual and that Python can
-  call so far, 7 names in all: 'isDirty', 'markDirty', 'clearDirty',
-  'setStartVersion', 'startVersion', 'get', 'reindex'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QSSGRenderRoot
-  that Python can read are attributes, 3 in all: 'self', 'm_startVersion',
-  'm_rootDirtyFlags'; see the section 'NAMESPACE'.
+  call so far, 8 names in all: 'isDirty', 'markDirty', 'clearDirty',
+  'globalNodeData', 'setStartVersion', 'startVersion', 'get', 'reindex'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRenderRoot that Python can read are attributes, 4 in all: 'self',
+  'm_startVersion', 'm_gnd', 'm_rootDirtyFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderRoot::~QSSGRenderRoot()': the destructor: Python never
     removes a C++ QSSGRenderRoot.
-  - Qt's 'const std::shared_ptr<QSSGGlobalRenderNodeData>
-    &QSSGRenderRoot::globalNodeData() const': gives
-    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
+  - Qt's 'writes the data member std::shared_ptr<QSSGGlobalRenderNodeData>
+    QSSGRenderRoot::m_gnd': a data member of a type Python has no way to hand
+    over yet.
 
   What to expect
   --------------
@@ -70,9 +72,6 @@ class QSSGRenderRoot(QSSGRenderNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderRoot.
-  - Each name of Qt's QSSGRenderRoot that has no cute function yet,
-    'globalNodeData', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderRoot, each a class in here as in
@@ -144,6 +143,7 @@ class QSSGRenderRoot(QSSGRenderNode):
   #  changed has no function writing it, and writing it is refused.
   self = Field()
   m_startVersion = Field()
+  m_gnd = Field()
   m_rootDirtyFlags = Field()
 
   #  Virtual Variables
@@ -169,6 +169,21 @@ class QSSGRenderRoot(QSSGRenderNode):
     """
     #  reads the data member VersionType QSSGRenderRoot::m_startVersion
     return self.uglySide.call('ritual_get_14QSSGRenderRoot14m_startVersion')
+
+  @m_gnd.GET
+  def _getM_gnd(self) -> Optional[QSSGGlobalRenderNodeData]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QSSGGlobalRenderNodeData>
+    QSSGRenderRoot::m_gnd'.
+    """
+    #  reads the data member std::shared_ptr<QSSGGlobalRenderNodeData>
+    #      QSSGRenderRoot::m_gnd
+    address = self.uglySide.call('ritual_get_14QSSGRenderRoot5m_gnd')
+    from . import QSSGGlobalRenderNodeData
+    return QSSGGlobalRenderNodeData._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData')
 
   @m_rootDirtyFlags.GET
   def _getM_rootDirtyFlags(self) -> int:
@@ -198,6 +213,32 @@ class QSSGRenderRoot(QSSGRenderNode):
     return self.uglySide.call(
         'ritual_ZNK14QSSGRenderRoot7isDirtyENS_9DirtyFlagE', dirtyFlag.value,
     )
+
+  def globalNodeData(self) -> Optional[QSSGGlobalRenderNodeData]:
+    """
+    Calls Qt's 'const std::shared_ptr<QSSGGlobalRenderNodeData>
+    &QSSGRenderRoot::globalNodeData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderroot.html#globalNodeData
+
+    Returns
+    -------
+
+    Optional[QSSGGlobalRenderNodeData]
+      The cute object the std::shared_ptr<QSSGGlobalRenderNodeData> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  const std::shared_ptr<QSSGGlobalRenderNodeData>
+    #      &QSSGRenderRoot::globalNodeData() const
+    address = self.uglySide.call(
+        'ritual_ZNK14QSSGRenderRoot14globalNodeDataEv',
+    )
+    from . import QSSGGlobalRenderNodeData
+    return QSSGGlobalRenderNodeData._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData')
 
   def startVersion(self) -> int:
     """
@@ -362,17 +403,3 @@ class QSSGRenderRoot(QSSGRenderNode):
     """
     #  void QSSGRenderRoot::reindex()
     self.uglySide.call('ritual_ZN14QSSGRenderRoot7reindexEv')
-
-  @staticmethod
-  def globalNodeData(*__, **_) -> Never:
-    """
-    Qt's 'const std::shared_ptr<QSSGGlobalRenderNodeData>
-    &QSSGRenderRoot::globalNodeData() const': gives
-    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderRoot.globalNodeData' has no cute function yet. Qt's "
-        "'const std::shared_ptr<QSSGGlobalRenderNodeData> "
-        "&QSSGRenderRoot::globalNodeData() const': gives "
-        "'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute "
-        "class yet.")

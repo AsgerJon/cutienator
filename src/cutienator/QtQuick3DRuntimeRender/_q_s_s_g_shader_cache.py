@@ -31,7 +31,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QRhi
   from ..QtQuick3DUtils import QQsbInMemoryCollection
   from ..QtShaderTools import QShaderBaker
-  from . import QSSGBuiltInRhiShaderCache, QSSGRhiContext, QSSGShaderFeatures
+  from . import QSSGBuiltInRhiShaderCache, QSSGRenderGraphObject
+  from . import QSSGRhiContext, QSSGShaderFeatures
   from . import QSSGUserShaderAugmentation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,6 +40,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QRhi = WAIT['QRhi']
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
   QSSGUserShaderAugmentation = WAIT['QSSGUserShaderAugmentation']
   QShaderBaker = WAIT['QShaderBaker']
@@ -57,44 +59,24 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderCache that has a ritual and that Python
-  can call so far, 9 names in all: 'addShaderPreprocessor', 'rhiContext',
-  'releaseCachedResources', 'persistentShaderBakingCache',
-  'getBuiltInRhiShaders', 'resourceFolder', 'shaderCollectionFile',
-  'particleShaderCollectionFile', 'initBakerForPersistentUse'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QSSGShaderCache that Python can read are
-  attributes, 6 in all: 'm_rhiContext', 'm_insertStr', 'm_cacheKeyStr',
-  'm_initBaker', 'm_persistentShaderStorageFileName', 'm_builtInShaders'; see
-  the section 'NAMESPACE'.
+  can call so far, 14 names in all: 'loadBuiltinUncached',
+  'addShaderPreprocessor', 'rhiContext', 'releaseCachedResources',
+  'persistentShaderBakingCache', 'tryGetRhiShaderPipeline',
+  'tryNewPipelineFromPersistentCache', 'newPipelineFromPregenerated',
+  'compileForRhi', 'getBuiltInRhiShaders', 'resourceFolder',
+  'shaderCollectionFile', 'particleShaderCollectionFile',
+  'initBakerForPersistentUse'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  QSSGShaderCache that Python can read are attributes, 6 in all:
+  'm_rhiContext', 'm_insertStr', 'm_cacheKeyStr', 'm_initBaker',
+  'm_persistentShaderStorageFileName', 'm_builtInShaders'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiShaderPipelinePtr QSSGShaderCache::loadBuiltinUncached(const
-    QByteArray &inKey, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': gives a type Python has no way to take yet.
   - Qt's 'QSSGShaderCache::~QSSGShaderCache()': the destructor: Python never
     removes a C++ QSSGShaderCache.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGShaderCache::tryGetRhiShaderPipeline(const QByteArray &inKey, const
-    QSSGShaderFeatures &inFeatures)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGShaderCache::tryNewPipelineFromPersistentCache(const QByteArray
-    &qsbcKey, const QByteArray &inKey, const QSSGShaderFeatures &inFeatures,
-    QSSGRhiShaderPipeline::StageFlags stageFlags)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGShaderCache::newPipelineFromPregenerated(const QByteArray &inKey,
-    const QSSGShaderFeatures &inFeatures, QQsbCollection::Entry entry, const
-    QSSGRenderGraphObject &obj, QSSGRhiShaderPipeline::StageFlags
-    stageFlags)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr QSSGShaderCache::compileForRhi(const
-    QByteArray &inKey, const QByteArray &inVert, const QByteArray &inFrag,
-    const QSSGShaderFeatures &inFeatures, QSSGRhiShaderPipeline::StageFlags
-    stageFlags, const QSSGUserShaderAugmentation &shaderAugmentation, int
-    viewCount, bool perTargetCompilation)': gives a type Python has no way to
-    take yet.
   - Qt's 'writes the data member InitBakerFunc QSSGShaderCache::m_initBaker':
     a data member of a type Python has no way to hand over yet.
 
@@ -116,10 +98,8 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGShaderCache.
   - Each name of Qt's QSSGShaderCache that has no cute function yet,
-    '__init__', 'compileForRhi', 'loadBuiltinUncached',
-    'newPipelineFromPregenerated', 'tryGetRhiShaderPipeline',
-    'tryNewPipelineFromPersistentCache', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QSSGShaderCache, each a class in here as in
@@ -442,6 +422,55 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QByteArray, int, QSSGRhiShaderPipeline.StageFlags)
+  def loadBuiltinUncached(
+      self,
+      inKey: QByteArray,
+      viewCount: int,
+      vertexStageFlags: QSSGRhiShaderPipeline.StageFlags,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGShaderCache::loadBuiltinUncached(const QByteArray &inKey, int
+    viewCount, QSSGRhiShaderPipeline::StageFlags vertexStageFlags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercache.html#loadBuiltinUncached
+
+    Parameters
+    ----------
+
+    inKey : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    viewCount : int
+      Passed on as it is.
+
+    vertexStageFlags : QSSGRhiShaderPipeline.StageFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr QSSGShaderCache::loadBuiltinUncached(const
+    #      QByteArray &inKey, int viewCount,
+    #      QSSGRhiShaderPipeline::StageFlags vertexStageFlags)
+    address = self.uglySide.call(
+        'ritual_ZN15QSSGShaderCache19loadBuiltinUncachedERK10QByteArrayi6QF'
+        'lagsIN21QSSGRhiShaderPipeline9StageFlagEE',
+        self._valueOf(inKey), viewCount, vertexStageFlags.value,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGShaderCache__ssp_QSSGRhiShaderPipeline')
+
   @overload(
       QByteArray, QByteArray, ShaderType, QSSGShaderFeatures,
       QSSGUserShaderAugmentation, int,
@@ -554,6 +583,277 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     from ..QtQuick3DUtils import QQsbInMemoryCollection
     return QQsbInMemoryCollection._cuteAt(address)
 
+  @overload(QByteArray, QSSGShaderFeatures)
+  def tryGetRhiShaderPipeline(
+      self,
+      inKey: QByteArray,
+      inFeatures: QSSGShaderFeatures,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGShaderCache::tryGetRhiShaderPipeline(const QByteArray &inKey, const
+    QSSGShaderFeatures &inFeatures)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercache.html#tryGetRhiShaderPipeline
+
+    Parameters
+    ----------
+
+    inKey : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inFeatures : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGShaderCache::tryGetRhiShaderPipeline(const QByteArray &inKey,
+    #      const QSSGShaderFeatures &inFeatures)
+    address = self.uglySide.call(
+        'ritual_ZN15QSSGShaderCache23tryGetRhiShaderPipelineERK10QByteArray'
+        'RK18QSSGShaderFeatures',
+        self._valueOf(inKey), self._valueOf(inFeatures),
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(QByteArray, QByteArray, QSSGShaderFeatures)
+  @overload(
+      QByteArray, QByteArray, QSSGShaderFeatures,
+      QSSGRhiShaderPipeline.StageFlags,
+  )
+  def tryNewPipelineFromPersistentCache(
+      self,
+      qsbcKey: QByteArray,
+      inKey: QByteArray,
+      inFeatures: QSSGShaderFeatures,
+      stageFlags: QSSGRhiShaderPipeline.StageFlags = (
+          QSSGRhiShaderPipeline.StageFlags()),
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGShaderCache::tryNewPipelineFromPersistentCache(const QByteArray
+    &qsbcKey, const QByteArray &inKey, const QSSGShaderFeatures &inFeatures,
+    QSSGRhiShaderPipeline::StageFlags stageFlags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercache.html
+
+    Parameters
+    ----------
+
+    qsbcKey : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inKey : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inFeatures : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    stageFlags : QSSGRhiShaderPipeline.StageFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRhiShaderPipeline.StageFlags().
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGShaderCache::tryNewPipelineFromPersistentCache(const
+    #      QByteArray &qsbcKey, const QByteArray &inKey, const
+    #      QSSGShaderFeatures &inFeatures, QSSGRhiShaderPipeline::StageFlags
+    #      stageFlags)
+    address = self.uglySide.call(
+        'ritual_ZN15QSSGShaderCache33tryNewPipelineFromPersistentCacheERK10'
+        'QByteArrayS2_RK18QSSGShaderFeatures6QFlagsIN21QSSGRhiShaderPipelin'
+        'e9StageFlagEE',
+        self._valueOf(qsbcKey), self._valueOf(inKey),
+        self._valueOf(inFeatures), stageFlags.value,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(
+      QByteArray, QSSGShaderFeatures, QQsbCollection.Entry,
+      QSSGRenderGraphObject,
+  )
+  @overload(
+      QByteArray, QSSGShaderFeatures, QQsbCollection.Entry,
+      QSSGRenderGraphObject, QSSGRhiShaderPipeline.StageFlags,
+  )
+  def newPipelineFromPregenerated(
+      self,
+      inKey: QByteArray,
+      inFeatures: QSSGShaderFeatures,
+      entry: QQsbCollection.Entry,
+      obj: QSSGRenderGraphObject,
+      stageFlags: QSSGRhiShaderPipeline.StageFlags = (
+          QSSGRhiShaderPipeline.StageFlags()),
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGShaderCache::newPipelineFromPregenerated(const QByteArray &inKey,
+    const QSSGShaderFeatures &inFeatures, QQsbCollection::Entry entry, const
+    QSSGRenderGraphObject &obj, QSSGRhiShaderPipeline::StageFlags
+    stageFlags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercache.html#newPipelineFromPregenerated
+
+    Parameters
+    ----------
+
+    inKey : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inFeatures : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    entry : QQsbCollection.Entry
+      Passed on as a value: Qt reads the C++ QQsbCollection::Entry, which
+      stays Python's own.
+
+    obj : QSSGRenderGraphObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    stageFlags : QSSGRhiShaderPipeline.StageFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRhiShaderPipeline.StageFlags().
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGShaderCache::newPipelineFromPregenerated(const QByteArray
+    #      &inKey, const QSSGShaderFeatures &inFeatures,
+    #      QQsbCollection::Entry entry, const QSSGRenderGraphObject &obj,
+    #      QSSGRhiShaderPipeline::StageFlags stageFlags)
+    address = self.uglySide.call(
+        'ritual_ZN15QSSGShaderCache27newPipelineFromPregeneratedERK10QByteA'
+        'rrayRK18QSSGShaderFeaturesN14QQsbCollection5EntryERK21QSSGRenderGr'
+        'aphObject6QFlagsIN21QSSGRhiShaderPipeline9StageFlagEE',
+        self._valueOf(inKey), self._valueOf(inFeatures),
+        self._valueOf(entry), self._addressOf(obj), stageFlags.value,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(
+      QByteArray, QByteArray, QByteArray, QSSGShaderFeatures,
+      QSSGRhiShaderPipeline.StageFlags, QSSGUserShaderAugmentation, int,
+      bool,
+  )
+  def compileForRhi(
+      self,
+      inKey: QByteArray,
+      inVert: QByteArray,
+      inFrag: QByteArray,
+      inFeatures: QSSGShaderFeatures,
+      stageFlags: QSSGRhiShaderPipeline.StageFlags,
+      shaderAugmentation: QSSGUserShaderAugmentation,
+      viewCount: int,
+      perTargetCompilation: bool,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr QSSGShaderCache::compileForRhi(const
+    QByteArray &inKey, const QByteArray &inVert, const QByteArray &inFrag,
+    const QSSGShaderFeatures &inFeatures, QSSGRhiShaderPipeline::StageFlags
+    stageFlags, const QSSGUserShaderAugmentation &shaderAugmentation, int
+    viewCount, bool perTargetCompilation)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgshadercache.html#compileForRhi
+
+    Parameters
+    ----------
+
+    inKey : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inVert : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inFrag : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inFeatures : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    stageFlags : QSSGRhiShaderPipeline.StageFlags
+      Passed on as its number.
+
+    shaderAugmentation : QSSGUserShaderAugmentation
+      Passed on as a value: Qt reads the C++ QSSGUserShaderAugmentation,
+      which stays Python's own.
+
+    viewCount : int
+      Passed on as it is.
+
+    perTargetCompilation : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr QSSGShaderCache::compileForRhi(const
+    #      QByteArray &inKey, const QByteArray &inVert, const QByteArray
+    #      &inFrag, const QSSGShaderFeatures &inFeatures,
+    #      QSSGRhiShaderPipeline::StageFlags stageFlags, const
+    #      QSSGUserShaderAugmentation &shaderAugmentation, int viewCount,
+    #      bool perTargetCompilation)
+    address = self.uglySide.call(
+        'ritual_ZN15QSSGShaderCache13compileForRhiERK10QByteArrayS2_S2_RK18'
+        'QSSGShaderFeatures6QFlagsIN21QSSGRhiShaderPipeline9StageFlagEERK26'
+        'QSSGUserShaderAugmentationib',
+        self._valueOf(inKey), self._valueOf(inVert), self._valueOf(inFrag),
+        self._valueOf(inFeatures), stageFlags.value,
+        self._valueOf(shaderAugmentation), viewCount, perTargetCompilation,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGShaderCache__ssp_QSSGRhiShaderPipeline')
+
   def getBuiltInRhiShaders(self) -> Optional[QSSGBuiltInRhiShaderCache]:
     """
     Calls Qt's 'QSSGBuiltInRhiShaderCache
@@ -575,87 +875,3 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     )
     from . import QSSGBuiltInRhiShaderCache
     return QSSGBuiltInRhiShaderCache._cuteAt(address)
-
-  @staticmethod
-  def compileForRhi(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr QSSGShaderCache::compileForRhi(const
-    QByteArray &inKey, const QByteArray &inVert, const QByteArray &inFrag,
-    const QSSGShaderFeatures &inFeatures, QSSGRhiShaderPipeline::StageFlags
-    stageFlags, const QSSGUserShaderAugmentation &shaderAugmentation, int
-    viewCount, bool perTargetCompilation)': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderCache.compileForRhi' has no cute function yet. Qt's "
-        "'QSSGRhiShaderPipelinePtr QSSGShaderCache::compileForRhi(const "
-        "QByteArray &inKey, const QByteArray &inVert, const QByteArray "
-        "&inFrag, const QSSGShaderFeatures &inFeatures, "
-        "QSSGRhiShaderPipeline::StageFlags stageFlags, const "
-        "QSSGUserShaderAugmentation &shaderAugmentation, int viewCount, "
-        "bool perTargetCompilation)': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
-  def loadBuiltinUncached(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr QSSGShaderCache::loadBuiltinUncached(const
-    QByteArray &inKey, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderCache.loadBuiltinUncached' has no cute function yet. "
-        "Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGShaderCache::loadBuiltinUncached(const QByteArray &inKey, int "
-        "viewCount, QSSGRhiShaderPipeline::StageFlags vertexStageFlags)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def newPipelineFromPregenerated(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGShaderCache::newPipelineFromPregenerated(const QByteArray &inKey,
-    const QSSGShaderFeatures &inFeatures, QQsbCollection::Entry entry, const
-    QSSGRenderGraphObject &obj, QSSGRhiShaderPipeline::StageFlags
-    stageFlags)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderCache.newPipelineFromPregenerated' has no cute function "
-        "yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGShaderCache::newPipelineFromPregenerated(const QByteArray "
-        "&inKey, const QSSGShaderFeatures &inFeatures, "
-        "QQsbCollection::Entry entry, const QSSGRenderGraphObject &obj, "
-        "QSSGRhiShaderPipeline::StageFlags stageFlags)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def tryGetRhiShaderPipeline(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGShaderCache::tryGetRhiShaderPipeline(const QByteArray &inKey, const
-    QSSGShaderFeatures &inFeatures)': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderCache.tryGetRhiShaderPipeline' has no cute function "
-        "yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGShaderCache::tryGetRhiShaderPipeline(const QByteArray &inKey, "
-        "const QSSGShaderFeatures &inFeatures)': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def tryNewPipelineFromPersistentCache(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGShaderCache::tryNewPipelineFromPersistentCache(const QByteArray
-    &qsbcKey, const QByteArray &inKey, const QSSGShaderFeatures &inFeatures,
-    QSSGRhiShaderPipeline::StageFlags stageFlags)': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderCache.tryNewPipelineFromPersistentCache' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGShaderCache::tryNewPipelineFromPersistentCache(const "
-        "QByteArray &qsbcKey, const QByteArray &inKey, const "
-        "QSSGShaderFeatures &inFeatures, QSSGRhiShaderPipeline::StageFlags "
-        "stageFlags)': gives a type Python has no way to take yet.")

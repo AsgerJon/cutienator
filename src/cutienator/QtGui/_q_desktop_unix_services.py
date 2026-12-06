@@ -60,8 +60,8 @@ class QDesktopUnixServices(QPlatformServices):
   'openDocumentWithoutPortal', 'openDocumentWithPortal',
   'openUrlWithoutPortal', 'openUrlWithPortal'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QDesktopUnixServices that
-  Python can read are attributes, 4 in all: 'm_webBrowser',
-  'm_documentLauncher', 'm_hasNoPortal',
+  Python can read are attributes, 5 in all: 'm_webBrowser',
+  'm_documentLauncher', 'm_watcher', 'm_hasNoPortal',
   'm_hasScreenshotPortalWithColorPicking'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -69,6 +69,9 @@ class QDesktopUnixServices(QPlatformServices):
 
   - Qt's 'QDesktopUnixServices::~QDesktopUnixServices()': the destructor:
     Python never removes a C++ QDesktopUnixServices.
+  - Qt's 'writes the data member QPointer<QDBusPendingCallWatcher>
+    QDesktopUnixServices::m_watcher': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -165,6 +168,7 @@ class QDesktopUnixServices(QPlatformServices):
   #  changed has no function writing it, and writing it is refused.
   m_webBrowser = Field()
   m_documentLauncher = Field()
+  m_watcher = Field()
   m_hasNoPortal = Field()
   m_hasScreenshotPortalWithColorPicking = Field()
 
@@ -194,6 +198,20 @@ class QDesktopUnixServices(QPlatformServices):
     return self.uglySide.call(
         'ritual_get_20QDesktopUnixServices18m_documentLauncher',
     )
+
+  @m_watcher.GET
+  def _getM_watcher(self) -> Optional[QDBusPendingCallWatcher]:
+    """
+    Reads Qt's data member 'QPointer<QDBusPendingCallWatcher>
+    QDesktopUnixServices::m_watcher'.
+    """
+    #  reads the data member QPointer<QDBusPendingCallWatcher>
+    #      QDesktopUnixServices::m_watcher
+    address = self.uglySide.call(
+        'ritual_get_20QDesktopUnixServices9m_watcher',
+    )
+    from ..QtDBus import QDBusPendingCallWatcher
+    return QDBusPendingCallWatcher._cuteAt(address)
 
   @m_hasNoPortal.GET
   def _getM_hasNoPortal(self) -> bool:

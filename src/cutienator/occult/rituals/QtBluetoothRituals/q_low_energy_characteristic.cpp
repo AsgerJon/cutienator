@@ -207,3 +207,48 @@ void ritual_set_24QLowEnergyCharacteristic4data(
     QLowEnergyCharacteristicPrivate *value) {
   self->data = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtBluetooth/QtBluetooth>
+#include <QtBluetooth/6.12.0/QtBluetooth/private/qlowenergyserviceprivate_p.h>
+
+//  reads the data member QSharedPointer<QLowEnergyServicePrivate>
+//      QLowEnergyCharacteristic::d_ptr
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QLowEnergyServicePrivate> *ritual_get_24QLowEnergyCharacteristic5d_ptr(
+    QLowEnergyCharacteristic *self) {
+  return new QSharedPointer<QLowEnergyServicePrivate>(self->d_ptr);
+}
+
+//  writes the data member QSharedPointer<QLowEnergyServicePrivate>
+//      QLowEnergyCharacteristic::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLowEnergyCharacteristic5d_ptr(
+    QLowEnergyCharacteristic *self,
+    const QSharedPointer<QLowEnergyServicePrivate> *value) {
+  self->d_ptr = value ? *value : QSharedPointer<QLowEnergyServicePrivate>();
+}
+
+//  a QSharedPointer<QLowEnergyServicePrivate> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QLowEnergyServicePrivate *ritual_get_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate(
+    QSharedPointer<QLowEnergyServicePrivate> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QLowEnergyServicePrivate> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QLowEnergyServicePrivate> *ritual_share_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate(
+    QLowEnergyServicePrivate *self) {
+  return new QSharedPointer<QLowEnergyServicePrivate>(self);
+}
+
+//  a QSharedPointer<QLowEnergyServicePrivate> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate(
+    QSharedPointer<QLowEnergyServicePrivate> *self) {
+  delete self;
+}

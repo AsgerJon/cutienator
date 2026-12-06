@@ -53,6 +53,27 @@
     ],
     "ritual_set_20QModbusClientPrivate12QueueElement9m_timerId": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement5reply": [
+      "address", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement5reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QModbusClientPrivate12QueueElement5timer": [
+      "address", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate12QueueElement5timer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QModbusClientPrivate_QueueElement__qsp_QTimer": [
+      "address", "address"
+    ],
+    "ritual_share_QModbusClientPrivate_QueueElement__qsp_QTimer": [
+      "address", "address"
+    ],
+    "ritual_drop_QModbusClientPrivate_QueueElement__qsp_QTimer": [
+      "nothing", "address"
     ]
   }
 }

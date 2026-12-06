@@ -21,8 +21,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
+  from ..QtQuick import QSGRenderer
   from . import QSSGRenderItem2D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,11 +41,12 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderItem2DData that has a ritual and that
-  Python can call so far, 2 names in all: 'releaseRenderData', 'releaseAll'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QSSGRenderItem2DData that
-  Python can read are attributes, 2 in all: 'flipMatrix', 'm_version'; see
-  the section 'NAMESPACE'.
+  Python can call so far, 3 names in all: 'getItem2DRenderer',
+  'releaseRenderData', 'releaseAll'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QSSGRenderItem2DData that Python can read are attributes, 4 in all:
+  'm_gnd', 'item2DRenderContext', 'flipMatrix', 'm_version'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +62,6 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   - Qt's 'ModelViewProjections
     QSSGRenderItem2DData::getModelViewProjection(const QSSGRenderItem2D
     &item) const': gives a type Python has no way to take yet.
-  - Qt's 'Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const
-    QSSGRenderItem2D &item) const': gives a type Python has no way to take
-    yet.
   - Qt's 'const QSSGGlobalRenderNodeDataPtr
     &QSSGRenderItem2DData::globalNodeData() const': gives
     'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
@@ -70,6 +69,12 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
     QSSGRenderer *renderer, const QSSGRenderCameraDataList
     &renderCameraData)': names 'QSSGItem2DsView', which has no cute class
     yet.
+  - Qt's 'writes the data member QSSGGlobalRenderNodeDataPtr
+    QSSGRenderItem2DData::m_gnd': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QSGRenderContext>
+    QSSGRenderItem2DData::item2DRenderContext': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -88,9 +93,9 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderItem2DData.
   - Each name of Qt's QSSGRenderItem2DData that has no cute function yet,
-    '__init__', 'getItem2DRenderer', 'getModelViewProjection',
-    'globalNodeData', 'updateItem2DData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'getModelViewProjection', 'globalNodeData',
+    'updateItem2DData', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +120,8 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_gnd = Field()
+  item2DRenderContext = Field()
   flipMatrix = Field()
   m_version = Field()
 
@@ -123,6 +130,35 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gnd.GET
+  def _getM_gnd(self) -> Optional[QSSGGlobalRenderNodeData]:
+    """
+    Reads Qt's data member 'QSSGGlobalRenderNodeDataPtr
+    QSSGRenderItem2DData::m_gnd'.
+    """
+    #  reads the data member QSSGGlobalRenderNodeDataPtr
+    #      QSSGRenderItem2DData::m_gnd
+    address = self.uglySide.call('ritual_get_20QSSGRenderItem2DData5m_gnd')
+    from . import QSSGGlobalRenderNodeData
+    return QSSGGlobalRenderNodeData._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRenderItem2DData__ssp_QSSGGlobalRenderNodeData')
+
+  @item2DRenderContext.GET
+  def _getItem2DRenderContext(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QPointer<QSGRenderContext>
+    QSSGRenderItem2DData::item2DRenderContext'.
+    """
+    #  reads the data member QPointer<QSGRenderContext>
+    #      QSSGRenderItem2DData::item2DRenderContext
+    address = self.uglySide.call(
+        'ritual_get_20QSSGRenderItem2DData19item2DRenderContext',
+    )
+    from ..QtQuick import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
 
   @flipMatrix.GET
   def _getFlipMatrix(self) -> QMatrix4x4:
@@ -144,6 +180,42 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member quint32 QSSGRenderItem2DData::m_version
     return self.uglySide.call('ritual_get_20QSSGRenderItem2DData9m_version')
+
+  @overload(QSSGRenderItem2D)
+  def getItem2DRenderer(
+      self,
+      item: QSSGRenderItem2D,
+  ) -> Optional[QSGRenderer]:
+    """
+    Calls Qt's 'Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const
+    QSSGRenderItem2D &item) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderitem2ddata.html#getItem2DRenderer
+
+    Parameters
+    ----------
+
+    item : QSSGRenderItem2D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSGRenderer]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const
+    #      QSSGRenderItem2D &item) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QSSGRenderItem2DData17getItem2DRendererERK16QSSGRender'
+        'Item2D',
+        self._addressOf(item),
+    )
+    from ..QtQuick import QSGRenderer
+    return QSGRenderer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,19 +310,6 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGRenderItem2DData::releaseAll()
     self.uglySide.call('ritual_ZN20QSSGRenderItem2DData10releaseAllEv')
-
-  @staticmethod
-  def getItem2DRenderer(*__, **_) -> Never:
-    """
-    Qt's 'Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const
-    QSSGRenderItem2D &item) const': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderItem2DData.getItem2DRenderer' has no cute function yet. "
-        "Qt's 'Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const "
-        "QSSGRenderItem2D &item) const': gives a type Python has no way to "
-        "take yet.")
 
   @staticmethod
   def getModelViewProjection(*__, **_) -> Never:

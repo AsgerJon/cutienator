@@ -28,12 +28,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QScreen
   from . import QCapturableWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCapturableWindow = WAIT['QCapturableWindow']
+  QScreen = WAIT['QScreen']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -77,8 +79,6 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   - Qt's 'bool QPlatformSurfaceCapture::checkScreenWithError(ScreenSource
     &screen)': names 'QPlatformSurfaceCapture::ScreenSource', which has no
     cute class yet.
-  - Qt's 'void QPlatformSurfaceCapture::sourceChanged(ScreenSource a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'writes the data member std::optional<qreal>
     QPlatformSurfaceCapture::m_frameRate': a data member of a type Python has
     no way to hand over yet.
@@ -623,6 +623,30 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
         'ritual_ZN23QPlatformSurfaceCapture13sourceChangedE17QCapturableWin'
         'dow',
         self._valueOf(a0),
+    )
+
+  @overload(QScreen)
+  @overload(NoneType)
+  def sourceChanged(self, a0: Optional[QScreen]) -> None:
+    """
+    Calls Qt's 'void QPlatformSurfaceCapture::sourceChanged(ScreenSource
+    a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsurfacecapture.html#sourceChanged
+
+    Parameters
+    ----------
+
+    a0 : Optional[QScreen]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QPlatformSurfaceCapture::sourceChanged(ScreenSource a0)
+    self.uglySide.call(
+        'ritual_ZN23QPlatformSurfaceCapture13sourceChangedE8QPointerI7QScre'
+        'enE',
+        self._addressOf(a0),
     )
 
   @overload(Error, str)

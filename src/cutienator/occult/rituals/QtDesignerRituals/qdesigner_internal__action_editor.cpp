@@ -1704,3 +1704,26 @@ void ritual_set_18qdesigner_internal12ActionEditor20m_withinSelectAction(
     bool value) {
   self->m_withinSelectAction = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtDesigner/abstractformwindow.h>
+
+//  reads the data member QPointer<QDesignerFormWindowInterface>
+//      qdesigner_internal::ActionEditor::m_formWindow
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_18qdesigner_internal12ActionEditor12m_formWindow(
+    qdesigner_internal::ActionEditor *self) {
+  return (self->m_formWindow).data();
+}
+
+//  writes the data member QPointer<QDesignerFormWindowInterface>
+//      qdesigner_internal::ActionEditor::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor12m_formWindow(
+    qdesigner_internal::ActionEditor *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_formWindow = QPointer<QDesignerFormWindowInterface>(value);
+}

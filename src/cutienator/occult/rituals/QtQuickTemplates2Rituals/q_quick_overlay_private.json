@@ -89,6 +89,24 @@
     ],
     "ritual_ZN20QQuickOverlayPrivate13handleReleaseEP10QQuickItemP6QEventP11QQuickPopup": [
       "bool", "address", "address", "address", "address"
+    ],
+    "ritual_get_20QQuickOverlayPrivate17mouseGrabberPopup": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickOverlayPrivate17mouseGrabberPopup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickOverlayPrivate19lastActiveFocusItem": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickOverlayPrivate19lastActiveFocusItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickOverlayPrivate24lastActiveFocusItemPopup": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickOverlayPrivate24lastActiveFocusItemPopup": [
+      "nothing", "address", "address"
     ]
   }
 }

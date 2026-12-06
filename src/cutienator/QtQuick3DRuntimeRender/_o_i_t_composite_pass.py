@@ -58,14 +58,17 @@ class OITCompositePass(QSSGRenderPass):
   can call so far, 5 names in all: 'renderPrep', 'renderPass', 'passType',
   'resetForFrame', 'setMethod'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's OITCompositePass that Python can read
-  are attributes, 4 in all: 'method', 'compositeSrb', 'ps', 'shaderFeatures';
-  see the section 'NAMESPACE'.
+  are attributes, 5 in all: 'method', 'compositeSrb', 'ps', 'shaderFeatures',
+  'compositeShaderPipeline'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'OITCompositePass::~OITCompositePass()': the destructor: Python
     removes its C++ OITCompositePass by it, and has no other use for it.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    OITCompositePass::compositeShaderPipeline': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -112,6 +115,7 @@ class OITCompositePass(QSSGRenderPass):
   compositeSrb = Field()
   ps = Field()
   shaderFeatures = Field()
+  compositeShaderPipeline = Field()
 
   #  Virtual Variables
 
@@ -174,6 +178,23 @@ class OITCompositePass(QSSGRenderPass):
     )
     from . import QSSGShaderFeatures
     return QSSGShaderFeatures._cuteInside(address, self)
+
+  @compositeShaderPipeline.GET
+  def _getCompositeShaderPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    OITCompositePass::compositeShaderPipeline'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      OITCompositePass::compositeShaderPipeline
+    address = self.uglySide.call(
+        'ritual_get_16OITCompositePass23compositeShaderPipeline',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'OITCompositePass__ssp_QSSGRhiShaderPipeline')
 
   def passType(self) -> QSSGRenderPass.Type:
     """

@@ -25,7 +25,7 @@ from ..QtCore import QObject
 from ..QtQml import QAbstractAnimationJob
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDebug, QMetaObject
   from . import QQuickAbstractAnimation, QQuickWindow
@@ -56,13 +56,14 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   -----------
 
   Every function of Qt's QQuickAnimatorProxyJob that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'duration',
-  'updateCurrentTime', 'updateLoopCount', 'updateState', 'debugAnimation',
-  'windowChanged', 'sceneGraphInitialized', 'syncBackCurrentValues',
-  'readyToAnimate', 'setWindow', 'findAnimationContext'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickAnimatorProxyJob that Python can read are attributes, 2 in all:
-  'm_duration', 'm_internalState'; see the section 'NAMESPACE'.
+  Python can call so far, 14 names in all: 'metaObject', 'tr', 'duration',
+  'job', 'updateCurrentTime', 'updateLoopCount', 'updateState',
+  'debugAnimation', 'windowChanged', 'sceneGraphInitialized',
+  'syncBackCurrentValues', 'readyToAnimate', 'setWindow',
+  'findAnimationContext'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickAnimatorProxyJob that Python can
+  read are attributes, 4 in all: 'm_controller', 'm_job', 'm_duration',
+  'm_internalState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +74,12 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickAnimatorProxyJob::~QQuickAnimatorProxyJob()': the destructor:
     Python never removes a C++ QQuickAnimatorProxyJob.
-  - Qt's 'const QSharedPointer<QAbstractAnimationJob>
-    &QQuickAnimatorProxyJob::job() const': gives
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
+  - Qt's 'writes the data member QPointer<QQuickAnimatorController>
+    QQuickAnimatorProxyJob::m_controller': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<QAbstractAnimationJob>
+    QQuickAnimatorProxyJob::m_job': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,9 +100,6 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   - Qt tells when it has removed the C++ QQuickAnimatorProxyJob. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickAnimatorProxyJob that has no cute function yet,
-    'job', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuickAnimatorProxyJob, each a class in here
@@ -233,6 +234,8 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_controller = Field()
+  m_job = Field()
   m_duration = Field()
   m_internalState = Field()
 
@@ -241,6 +244,34 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_controller.GET
+  def _getM_controller(self) -> Optional[QQuickAnimatorController]:
+    """
+    Reads Qt's data member 'QPointer<QQuickAnimatorController>
+    QQuickAnimatorProxyJob::m_controller'.
+    """
+    #  reads the data member QPointer<QQuickAnimatorController>
+    #      QQuickAnimatorProxyJob::m_controller
+    address = self.uglySide.call(
+        'ritual_get_22QQuickAnimatorProxyJob12m_controller',
+    )
+    from . import QQuickAnimatorController
+    return QQuickAnimatorController._cuteAt(address)
+
+  @m_job.GET
+  def _getM_job(self) -> Optional[QAbstractAnimationJob]:
+    """
+    Reads Qt's data member 'QSharedPointer<QAbstractAnimationJob>
+    QQuickAnimatorProxyJob::m_job'.
+    """
+    #  reads the data member QSharedPointer<QAbstractAnimationJob>
+    #      QQuickAnimatorProxyJob::m_job
+    address = self.uglySide.call('ritual_get_22QQuickAnimatorProxyJob5m_job')
+    return QAbstractAnimationJob._cuteShared(
+        address,
+        'QtQuick',
+        'QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob')
 
   @m_duration.GET
   def _getM_duration(self) -> int:
@@ -298,6 +329,29 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK22QQuickAnimatorProxyJob8durationEv'
     return self.uglySide.call(ritual)
+
+  def job(self) -> Optional[QAbstractAnimationJob]:
+    """
+    Calls Qt's 'const QSharedPointer<QAbstractAnimationJob>
+    &QQuickAnimatorProxyJob::job() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickanimatorproxyjob.html#job
+
+    Returns
+    -------
+
+    Optional[QAbstractAnimationJob]
+      The cute object the QSharedPointer<QAbstractAnimationJob> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  const QSharedPointer<QAbstractAnimationJob>
+    #      &QQuickAnimatorProxyJob::job() const
+    address = self.uglySide.call('ritual_ZNK22QQuickAnimatorProxyJob3jobEv')
+    return QAbstractAnimationJob._cuteShared(
+        address,
+        'QtQuick',
+        'QQuickAnimatorProxyJob__qsp_QAbstractAnimationJob')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,17 +632,3 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     """
     #  void QQuickAnimatorProxyJob::readyToAnimate()
     self.uglySide.call('ritual_ZN22QQuickAnimatorProxyJob14readyToAnimateEv')
-
-  @staticmethod
-  def job(*__, **_) -> Never:
-    """
-    Qt's 'const QSharedPointer<QAbstractAnimationJob>
-    &QQuickAnimatorProxyJob::job() const': gives
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimatorProxyJob.job' has no cute function yet. Qt's 'const "
-        "QSharedPointer<QAbstractAnimationJob> "
-        "&QQuickAnimatorProxyJob::job() const': gives "
-        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
-        "yet.")

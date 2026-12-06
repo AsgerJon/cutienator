@@ -76,9 +76,9 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   'processStructRecursive', 'processEnumRecursive',
   'processSubtypeOfKnownTypeRecursive'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QOpcUaGenericStructHandlerPrivate
-  that Python can read are attributes, 5 in all: 'm_finishedCount',
-  'm_hasError', 'm_abstractTypeIds', 'm_maxNestingLevel', 'm_initialized';
-  see the section 'NAMESPACE'.
+  that Python can read are attributes, 6 in all: 'm_client',
+  'm_finishedCount', 'm_hasError', 'm_abstractTypeIds', 'm_maxNestingLevel',
+  'm_initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +87,9 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
     *QOpcUaGenericStructHandlerPrivate::q_func() const': takes in Python what
     'QOpcUaGenericStructHandler *QOpcUaGenericStructHandlerPrivate::q_func()'
     takes.
+  - Qt's 'writes the data member QPointer<QOpcUaClient>
+    QOpcUaGenericStructHandlerPrivate::m_client': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -783,6 +786,7 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_client = Field()
   m_finishedCount = Field()
   m_hasError = Field()
   m_abstractTypeIds = Field()
@@ -794,6 +798,20 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_client.GET
+  def _getM_client(self) -> Optional[QOpcUaClient]:
+    """
+    Reads Qt's data member 'QPointer<QOpcUaClient>
+    QOpcUaGenericStructHandlerPrivate::m_client'.
+    """
+    #  reads the data member QPointer<QOpcUaClient>
+    #      QOpcUaGenericStructHandlerPrivate::m_client
+    address = self.uglySide.call(
+        'ritual_get_33QOpcUaGenericStructHandlerPrivate8m_client',
+    )
+    from . import QOpcUaClient
+    return QOpcUaClient._cuteAt(address)
 
   @m_finishedCount.GET
   def _getM_finishedCount(self) -> int:

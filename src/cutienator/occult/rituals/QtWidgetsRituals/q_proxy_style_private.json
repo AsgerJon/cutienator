@@ -10,6 +10,10 @@
     "ritual_ZNK18QProxyStylePrivate15ensureBaseStyleEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QProxyStylePrivateC1Ev": ["address"]
+    "ritual_ZN18QProxyStylePrivateC1Ev": ["address"],
+    "ritual_get_18QProxyStylePrivate9baseStyle": ["address", "address"],
+    "ritual_set_18QProxyStylePrivate9baseStyle": [
+      "nothing", "address", "address"
+    ]
   }
 }

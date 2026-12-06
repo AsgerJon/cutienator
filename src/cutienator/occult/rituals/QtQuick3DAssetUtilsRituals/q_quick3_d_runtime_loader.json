@@ -110,6 +110,14 @@
     ],
     "ritual_set_21QQuick3DRuntimeLoader19m_instancingChanged": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DRuntimeLoader6m_root": ["address", "address"],
+    "ritual_set_21QQuick3DRuntimeLoader6m_root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DRuntimeLoader10m_imported": ["address", "address"],
+    "ritual_set_21QQuick3DRuntimeLoader10m_imported": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -68,6 +68,18 @@
     ],
     "ritual_set_6QQmlSA18PassManagerPrivate14m_typeResolver": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN6QQmlSA18PassManagerPrivate19registerElementPassESt10unique_ptrINS_11ElementPassESt14default_deleteIS2_EE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass": [
+      "nothing", "address"
     ]
   }
 }

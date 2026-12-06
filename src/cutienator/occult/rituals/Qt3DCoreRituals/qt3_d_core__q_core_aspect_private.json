@@ -42,6 +42,21 @@
     ],
     "ritual_set_8Qt3DCore18QCoreAspectPrivate24m_boundingVolumesEnabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore18QCoreAspectPrivate28m_calculateBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore18QCoreAspectPrivate28m_calculateBoundingVolumeJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVolumeJob": [
+      "nothing", "address"
     ]
   }
 }

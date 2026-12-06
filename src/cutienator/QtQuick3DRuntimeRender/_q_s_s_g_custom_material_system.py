@@ -32,7 +32,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
   from . import QSSGRenderModel, QSSGRenderSubset, QSSGRhiContext
   from . import QSSGRhiGraphicsPipelineState, QSSGRhiShaderPipeline
-  from . import QSSGShaderFeatures, QSSGSubsetRenderable
+  from . import QSSGShaderDefaultMaterialKeyProperties, QSSGShaderFeatures
+  from . import QSSGSubsetRenderable, QSSGUserShaderAugmentation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,8 +51,10 @@ else:
   QSSGRhiContext = WAIT['QSSGRhiContext']
   QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
   QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
+  QSSGShaderDefaultMaterialKeyProperties = WAIT['QSSGShaderDefaultMaterialKeyProperties']
   QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
   QSSGSubsetRenderable = WAIT['QSSGSubsetRenderable']
+  QSSGUserShaderAugmentation = WAIT['QSSGUserShaderAugmentation']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -68,26 +71,19 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGCustomMaterialSystem that has a ritual and that
-  Python can call so far, 7 names in all: 'setShaderResources',
+  Python can call so far, 8 names in all: 'setShaderResources',
   'setRenderContextInterface', 'releaseCachedResources', 'prepareForRender',
-  'rhiPrepareRenderable', 'applyRhiShaderPropertyValues',
-  'rhiRenderRenderable'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QSSGCustomMaterialSystem that Python
-  can read are attributes, 1 in all: 'context'; see the section 'NAMESPACE'.
+  'shadersForCustomMaterial', 'rhiPrepareRenderable',
+  'applyRhiShaderPropertyValues', 'rhiRenderRenderable'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGCustomMaterialSystem that Python can read are attributes, 1 in all:
+  'context'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGCustomMaterialSystem::~QSSGCustomMaterialSystem()': the
     destructor: Python never removes a C++ QSSGCustomMaterialSystem.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGCustomMaterialSystem::shadersForCustomMaterial(
-    QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial
-    &material, QSSGSubsetRenderable &renderable, const
-    QSSGShaderDefaultMaterialKeyProperties
-    &defaultMaterialShaderKeyProperties, const QSSGShaderFeatures
-    &featureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    gives a type Python has no way to take yet.
   - Qt's 'void QSSGCustomMaterialSystem::updateUniformsForCustomMaterial(
     QSSGRhiShaderPipeline &shaderPipeline, QSSGRhiContext *rhiCtx, const
     QSSGLayerRenderData &inData, char *ubufData, QSSGRhiGraphicsPipelineState
@@ -113,8 +109,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGCustomMaterialSystem.
   - Each name of Qt's QSSGCustomMaterialSystem that has no cute function yet,
-    'shadersForCustomMaterial', 'updateUniformsForCustomMaterial', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'updateUniformsForCustomMaterial', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,6 +372,95 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(inModel), self._valueOf(inSubset),
         self._addressOf(inMaterial),
     )
+
+  @overload(
+      QSSGRhiGraphicsPipelineState, QSSGRenderCustomMaterial,
+      QSSGSubsetRenderable, QSSGShaderDefaultMaterialKeyProperties,
+      QSSGShaderFeatures, QSSGUserShaderAugmentation,
+  )
+  @overload(
+      NoneType, QSSGRenderCustomMaterial, QSSGSubsetRenderable,
+      QSSGShaderDefaultMaterialKeyProperties, QSSGShaderFeatures,
+      QSSGUserShaderAugmentation,
+  )
+  def shadersForCustomMaterial(
+      self,
+      ps: Optional[QSSGRhiGraphicsPipelineState],
+      material: QSSGRenderCustomMaterial,
+      renderable: QSSGSubsetRenderable,
+      defaultMaterialShaderKeyProperties: QSSGShaderDefaultMaterialKeyProperties,
+      featureSet: QSSGShaderFeatures,
+      shaderAugmentation: QSSGUserShaderAugmentation,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGCustomMaterialSystem::shadersForCustomMaterial(
+    QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial
+    &material, QSSGSubsetRenderable &renderable, const
+    QSSGShaderDefaultMaterialKeyProperties
+    &defaultMaterialShaderKeyProperties, const QSSGShaderFeatures
+    &featureSet, const QSSGUserShaderAugmentation &shaderAugmentation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialsystem.html
+
+    Parameters
+    ----------
+
+    ps : Optional[QSSGRhiGraphicsPipelineState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    material : QSSGRenderCustomMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    renderable : QSSGSubsetRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    defaultMaterialShaderKeyProperties : QSSGShaderDefaultMaterialKeyProperties
+      Passed on as a value: Qt reads the C++
+      QSSGShaderDefaultMaterialKeyProperties, which stays Python's own.
+
+    featureSet : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    shaderAugmentation : QSSGUserShaderAugmentation
+      Passed on as a value: Qt reads the C++ QSSGUserShaderAugmentation,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGCustomMaterialSystem::shadersForCustomMaterial(
+    #      QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial
+    #      &material, QSSGSubsetRenderable &renderable, const
+    #      QSSGShaderDefaultMaterialKeyProperties
+    #      &defaultMaterialShaderKeyProperties, const QSSGShaderFeatures
+    #      &featureSet, const QSSGUserShaderAugmentation &shaderAugmentation)
+    address = self.uglySide.call(
+        'ritual_ZN24QSSGCustomMaterialSystem24shadersForCustomMaterialEP28Q'
+        'SSGRhiGraphicsPipelineStateRK24QSSGRenderCustomMaterialR20QSSGSubs'
+        'etRenderableRK38QSSGShaderDefaultMaterialKeyPropertiesRK18QSSGShad'
+        'erFeaturesRK26QSSGUserShaderAugmentation',
+        self._addressOf(ps), self._addressOf(material),
+        self._addressOf(renderable),
+        self._valueOf(defaultMaterialShaderKeyProperties),
+        self._valueOf(featureSet), self._valueOf(shaderAugmentation),
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGCustomMaterialSystem__ssp_QSSGRhiShaderPipeline')
 
   @overload(
       QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
@@ -1128,29 +1213,6 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         self._valueOf(state), userPassIndex,
     )
     return needsSetViewport.value
-
-  @staticmethod
-  def shadersForCustomMaterial(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGCustomMaterialSystem::shadersForCustomMaterial(
-    QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial
-    &material, QSSGSubsetRenderable &renderable, const
-    QSSGShaderDefaultMaterialKeyProperties
-    &defaultMaterialShaderKeyProperties, const QSSGShaderFeatures
-    &featureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGCustomMaterialSystem.shadersForCustomMaterial' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGCustomMaterialSystem::shadersForCustomMaterial(QSSGRhiGraphicsP"
-        "ipelineState *ps, const QSSGRenderCustomMaterial &material, "
-        "QSSGSubsetRenderable &renderable, const "
-        "QSSGShaderDefaultMaterialKeyProperties "
-        "&defaultMaterialShaderKeyProperties, const QSSGShaderFeatures "
-        "&featureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def updateUniformsForCustomMaterial(*__, **_) -> Never:

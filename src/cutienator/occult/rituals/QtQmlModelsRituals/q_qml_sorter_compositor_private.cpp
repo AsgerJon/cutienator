@@ -189,3 +189,28 @@ void ritual_set_27QQmlSorterCompositorPrivate11m_sfpmModel(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  reads the data member QPointer<QQmlSorterBase>
+//      QQmlSorterCompositorPrivate::m_primarySorter
+extern "C" Q_DECL_EXPORT
+QQmlSorterBase *ritual_get_27QQmlSorterCompositorPrivate15m_primarySorter(
+    QQmlSorterCompositorPrivate *self) {
+  return (self->m_primarySorter).data();
+}
+
+//  writes the data member QPointer<QQmlSorterBase>
+//      QQmlSorterCompositorPrivate::m_primarySorter
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlSorterCompositorPrivate15m_primarySorter(
+    QQmlSorterCompositorPrivate *self,
+    QQmlSorterBase *value) {
+  self->m_primarySorter = QPointer<QQmlSorterBase>(value);
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

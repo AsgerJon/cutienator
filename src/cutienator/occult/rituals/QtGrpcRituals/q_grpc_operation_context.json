@@ -89,6 +89,15 @@
     ],
     "ritual_drop_QGrpcOperationContext__std_shared_ptr_const_QAbstractProtobufSerializer": [
       "nothing", "address"
+    ],
+    "ritual_get_QGrpcOperationContext__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_share_QGrpcOperationContext__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_drop_QGrpcOperationContext__ssp_QAbstractProtobufSerializer": [
+      "nothing", "address"
     ]
   }
 }

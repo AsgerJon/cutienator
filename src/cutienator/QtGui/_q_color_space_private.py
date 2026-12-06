@@ -28,7 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QPointF
-  from . import QColorTransform
+  from . import QColorTransform, QColorTrcLut
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -106,7 +106,8 @@ class QColorSpacePrivate(QSharedData):
     What exists
     -----------
 
-    No function of Qt's QColorSpacePrivate::LUT yet. It can be made from
+    Every function of Qt's QColorSpacePrivate::LUT that has a ritual and that
+    Python can call so far, 1 name in all: '__getitem__'. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
     QColorSpacePrivate::LUT that Python can read are attributes, 1 in all:
     'generated'; see the section 'NAMESPACE'.
@@ -118,9 +119,6 @@ class QColorSpacePrivate(QSharedData):
       its C++ QColorSpacePrivate::LUT by it, and has no other use for it.
     - Qt's 'std::shared_ptr<QColorTrcLut>
       &QColorSpacePrivate::LUT::operator[](int i)': gives
-      'std::shared_ptr<QColorTrcLut>', which has no cute class yet.
-    - Qt's 'const std::shared_ptr<QColorTrcLut>
-      &QColorSpacePrivate::LUT::operator[](int i) const': gives
       'std::shared_ptr<QColorTrcLut>', which has no cute class yet.
 
     What to expect
@@ -227,6 +225,40 @@ class QColorSpacePrivate(QSharedData):
     def __deepcopy__(self, memo: dict) -> LUT:
       """As '__copy__': C++ copies a QColorSpacePrivate::LUT whole."""
       return QColorSpacePrivate.LUT(self)
+
+    @overload(int)
+    def __getitem__(self, i: int) -> Optional[QColorTrcLut]:
+      """
+      Calls Qt's 'const std::shared_ptr<QColorTrcLut>
+      &QColorSpacePrivate::LUT::operator[](int i) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcolorspaceprivate-lut.html#operator[]
+
+      Parameters
+      ----------
+
+      i : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      Optional[QColorTrcLut]
+        The cute object the std::shared_ptr<QColorTrcLut> Qt gave back points
+        at, which holds a copy of it, so the object lives as long as Python
+        holds it; None when it points at none.
+      """
+      #  const std::shared_ptr<QColorTrcLut>
+      #      &QColorSpacePrivate::LUT::operator[](int i) const
+      address = self.uglySide.call(
+          'ritual_ZNK18QColorSpacePrivate3LUTixEi', i,
+      )
+      from . import QColorTrcLut
+      return QColorTrcLut._cuteShared(
+          address,
+          'QtGui',
+          'QColorSpacePrivate_LUT__ssp_QColorTrcLut')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

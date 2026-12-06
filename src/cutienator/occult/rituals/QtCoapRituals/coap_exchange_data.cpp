@@ -99,3 +99,62 @@ void ritual_map_drop_QMap_QByteArray_CoapExchangeData(
     QMap<QByteArray, CoapExchangeData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCoap/qcoapreply.h>
+#include <QtCoap/6.12.0/QtCoap/private/qcoapinternalrequest_p.h>
+
+//  reads the data member QPointer<QCoapReply> CoapExchangeData::userReply
+extern "C" Q_DECL_EXPORT
+QCoapReply *ritual_get_16CoapExchangeData9userReply(CoapExchangeData *self) {
+  return (self->userReply).data();
+}
+
+//  writes the data member QPointer<QCoapReply> CoapExchangeData::userReply
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CoapExchangeData9userReply(
+    CoapExchangeData *self,
+    QCoapReply *value) {
+  self->userReply = QPointer<QCoapReply>(value);
+}
+
+//  reads the data member QSharedPointer<QCoapInternalRequest>
+//      CoapExchangeData::request
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QCoapInternalRequest> *ritual_get_16CoapExchangeData7request(
+    CoapExchangeData *self) {
+  return new QSharedPointer<QCoapInternalRequest>(self->request);
+}
+
+//  writes the data member QSharedPointer<QCoapInternalRequest>
+//      CoapExchangeData::request
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CoapExchangeData7request(
+    CoapExchangeData *self,
+    const QSharedPointer<QCoapInternalRequest> *value) {
+  self->request = value ? *value : QSharedPointer<QCoapInternalRequest>();
+}
+
+//  a QSharedPointer<QCoapInternalRequest> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QCoapInternalRequest *ritual_get_CoapExchangeData__qsp_QCoapInternalRequest(
+    QSharedPointer<QCoapInternalRequest> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QCoapInternalRequest> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QCoapInternalRequest> *ritual_share_CoapExchangeData__qsp_QCoapInternalRequest(
+    QCoapInternalRequest *self) {
+  return new QSharedPointer<QCoapInternalRequest>(self);
+}
+
+//  a QSharedPointer<QCoapInternalRequest> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_CoapExchangeData__qsp_QCoapInternalRequest(
+    QSharedPointer<QCoapInternalRequest> *self) {
+  delete self;
+}

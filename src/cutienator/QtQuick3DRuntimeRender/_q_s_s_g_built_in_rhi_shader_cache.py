@@ -25,13 +25,15 @@ from ..occult import Rituals
 from . import QSSGRenderLayer, QSSGRhiShaderPipeline
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QByteArray
   from . import QSSGShaderCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QSSGShaderCache = WAIT['QSSGShaderCache']
 
 
@@ -48,92 +50,25 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGBuiltInRhiShaderCache that has a ritual and that
-  Python can call so far, 1 name in all: 'releaseCachedResources'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGBuiltInRhiShaderCache that Python can read are attributes, 1 in all:
-  'm_shaderCache'; see the section 'NAMESPACE'.
+  Python can call so far, 25 names in all: 'releaseCachedResources',
+  'getRhiGridShader', 'getRhiSsaoShader', 'getRhiSkyBoxCubeShader',
+  'getRhiSkyBoxShader', 'getRhiSupersampleResolveShader',
+  'getRhiProgressiveAAShader', 'getRhiMotionVectorShader',
+  'getRhiTemporalAAShader', 'getRhiSimpleQuadShader',
+  'getRhiLightmapUVRasterizationShader', 'getRhiLightmapDilateShader',
+  'getRhiDebugObjectShader', 'getRhiReflectionprobePreFilterShader',
+  'getRhiSkyIblPreFilterShader', 'getRhiSkyIblPreFilterNormalizeShader',
+  'getRhienvironmentmapPreFilterShader', 'getRhiEnvironmentmapShader',
+  'getRhiClearMRTShader', 'getRhiOitCompositeShader',
+  'getRhiCubeMapToAtlasShader', 'getRhiClearShadowMapShader',
+  'getRhiClearImageShader', 'getRhiClearBufferShader', 'getBuiltinRhiShader'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGBuiltInRhiShaderCache that Python can read are attributes, 1 in
+  all: 'm_shaderCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiGridShader(int viewCount)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSsaoShader(int viewCount)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyBoxCubeShader(QSSGRenderLayer::
-    TonemapMode tonemapMode, bool isLinear, int viewCount)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyBoxShader(QSSGRenderLayer::
-    TonemapMode tonemapMode, bool isRGBE, int viewCount)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSupersampleResolveShader(int
-    viewCount)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiProgressiveAAShader()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiMotionVectorShader(bool skin, bool
-    instance, bool morph)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiTemporalAAShader()': gives a type Python
-    has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSimpleQuadShader(int viewCount,
-    QSSGRenderLayer::TonemapMode tonemapMode)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiLightmapUVRasterizationShader(
-    LightmapUVRasterizationShaderMode mode)': gives a type Python has no way
-    to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiLightmapDilateShader()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiDebugObjectShader(int viewCount)': gives
-    a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiReflectionprobePreFilterShader()': gives
-    a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterShader()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterNormalizeShader()': gives
-    a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhienvironmentmapPreFilterShader(bool
-    isRGBE)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiEnvironmentmapShader()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearMRTShader()': gives a type Python
-    has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiOitCompositeShader(QSSGRenderLayer::
-    OITMethod method, bool multisample, bool use_buffers)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiCubeMapToAtlasShader()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearShadowMapShader()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearImageShader()': gives a type Python
-    has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearBufferShader()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray &name,
-    BuiltinShader &storage, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': gives a type Python has no way to take yet.
   - Qt's 'QSSGBuiltInRhiShaderCache::~QSSGBuiltInRhiShaderCache()': the
     destructor: Python removes its C++ QSSGBuiltInRhiShaderCache by it, and
     has no other use for it.
@@ -150,20 +85,6 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGBuiltInRhiShaderCache back gives a copy the
     ritual made for Python, in a new cute QSSGBuiltInRhiShaderCache.
-  - Each name of Qt's QSSGBuiltInRhiShaderCache that has no cute function
-    yet, 'getBuiltinRhiShader', 'getRhiClearBufferShader',
-    'getRhiClearImageShader', 'getRhiClearMRTShader',
-    'getRhiClearShadowMapShader', 'getRhiCubeMapToAtlasShader',
-    'getRhiDebugObjectShader', 'getRhiEnvironmentmapShader',
-    'getRhiGridShader', 'getRhiLightmapDilateShader',
-    'getRhiLightmapUVRasterizationShader', 'getRhiMotionVectorShader',
-    'getRhiOitCompositeShader', 'getRhiProgressiveAAShader',
-    'getRhiReflectionprobePreFilterShader', 'getRhiSimpleQuadShader',
-    'getRhiSkyBoxCubeShader', 'getRhiSkyBoxShader',
-    'getRhiSkyIblPreFilterNormalizeShader', 'getRhiSkyIblPreFilterShader',
-    'getRhiSsaoShader', 'getRhiSupersampleResolveShader',
-    'getRhiTemporalAAShader', 'getRhienvironmentmapPreFilterShader', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGBuiltInRhiShaderCache, each a class in
@@ -201,7 +122,8 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     No function of Qt's QSSGBuiltInRhiShaderCache::BuiltinShader yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QSSGBuiltInRhiShaderCache::BuiltinShader that Python can read are
-    attributes, 1 in all: 'viewCount'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'shaderPipeline', 'viewCount'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -210,6 +132,9 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QSSGBuiltInRhiShaderCache::BuiltinShader by it, and has no other use
       for it.
+    - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+      QSSGBuiltInRhiShaderCache::BuiltinShader::shaderPipeline': a data
+      member of a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -256,6 +181,7 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    shaderPipeline = Field()
     viewCount = Field()
 
     #  Virtual Variables
@@ -263,6 +189,26 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @shaderPipeline.GET
+    def _getShaderPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+      """
+      Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+      QSSGBuiltInRhiShaderCache::BuiltinShader::shaderPipeline'.
+      """
+      #  reads the data member QSSGRhiShaderPipelinePtr
+      #      QSSGBuiltInRhiShaderCache::BuiltinShader::shaderPipeline
+      address = self.uglySide.call(
+          'ritual_get_25QSSGBuiltInRhiShaderCache13BuiltinShader14shaderPip'
+          'eline',
+      )
+      from . import QSSGRhiShaderPipeline
+      return QSSGRhiShaderPipeline._cuteShared(
+          address,
+          'QtQuick3DRuntimeRender',
+          (
+              'QSSGBuiltInRhiShaderCache_BuiltinShader__ssp_QSSGRhiShaderP'
+              'ipeline'))
 
     @viewCount.GET
     def _getViewCount(self) -> int:
@@ -546,328 +492,855 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QSSGBuiltInRhiShaderCache22releaseCachedResourcesEv',
     )
 
-  @staticmethod
-  def getBuiltinRhiShader(*__, **_) -> Never:
+  @overload(int)
+  def getRhiGridShader(
+      self,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
     """
-    Qt's 'QSSGRhiShaderPipelinePtr
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiGridShader(int viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html#getRhiGridShader
+
+    Parameters
+    ----------
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiGridShader(int viewCount)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache16getRhiGridShaderEi',
+        viewCount,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(int)
+  def getRhiSsaoShader(
+      self,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiSsaoShader(int viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html#getRhiSsaoShader
+
+    Parameters
+    ----------
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiSsaoShader(int viewCount)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache16getRhiSsaoShaderEi',
+        viewCount,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(QSSGRenderLayer.TonemapMode, bool, int)
+  def getRhiSkyBoxCubeShader(
+      self,
+      tonemapMode: QSSGRenderLayer.TonemapMode,
+      isLinear: bool,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiSkyBoxCubeShader(QSSGRenderLayer::
+    TonemapMode tonemapMode, bool isLinear, int viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    tonemapMode : QSSGRenderLayer.TonemapMode
+      Passed on as its number.
+
+    isLinear : bool
+      Passed on as it is.
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiSkyBoxCubeShader(
+    #      QSSGRenderLayer::TonemapMode tonemapMode, bool isLinear, int
+    #      viewCount)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache22getRhiSkyBoxCubeShaderEN15QS'
+        'SGRenderLayer11TonemapModeEbi',
+        tonemapMode.value, isLinear, viewCount,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(QSSGRenderLayer.TonemapMode, bool, int)
+  def getRhiSkyBoxShader(
+      self,
+      tonemapMode: QSSGRenderLayer.TonemapMode,
+      isRGBE: bool,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiSkyBoxShader(QSSGRenderLayer::
+    TonemapMode tonemapMode, bool isRGBE, int viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html#getRhiSkyBoxShader
+
+    Parameters
+    ----------
+
+    tonemapMode : QSSGRenderLayer.TonemapMode
+      Passed on as its number.
+
+    isRGBE : bool
+      Passed on as it is.
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiSkyBoxShader(QSSGRenderLayer::
+    #      TonemapMode tonemapMode, bool isRGBE, int viewCount)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache18getRhiSkyBoxShaderEN15QSSGRe'
+        'nderLayer11TonemapModeEbi',
+        tonemapMode.value, isRGBE, viewCount,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(int)
+  def getRhiSupersampleResolveShader(
+      self,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiSupersampleResolveShader(int
+    viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiSupersampleResolveShader(int
+    #      viewCount)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache30getRhiSupersampleResolveShad'
+        'erEi',
+        viewCount,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiProgressiveAAShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiProgressiveAAShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiProgressiveAAShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache25getRhiProgressiveAAShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(bool, bool, bool)
+  def getRhiMotionVectorShader(
+      self,
+      skin: bool,
+      instance: bool,
+      morph: bool,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiMotionVectorShader(bool skin, bool
+    instance, bool morph)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    skin : bool
+      Passed on as it is.
+
+    instance : bool
+      Passed on as it is.
+
+    morph : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiMotionVectorShader(bool skin,
+    #      bool instance, bool morph)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache24getRhiMotionVectorShaderEbbb',
+        skin, instance, morph,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiTemporalAAShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiTemporalAAShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiTemporalAAShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache22getRhiTemporalAAShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(int)
+  @overload(int, QSSGRenderLayer.TonemapMode)
+  def getRhiSimpleQuadShader(
+      self,
+      viewCount: int,
+      tonemapMode: QSSGRenderLayer.TonemapMode = (
+          QSSGRenderLayer.TonemapMode.NULL),
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiSimpleQuadShader(int viewCount,
+    QSSGRenderLayer::TonemapMode tonemapMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    viewCount : int
+      Passed on as it is.
+
+    tonemapMode : QSSGRenderLayer.TonemapMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRenderLayer.TonemapMode.NULL.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiSimpleQuadShader(int viewCount,
+    #      QSSGRenderLayer::TonemapMode tonemapMode)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache22getRhiSimpleQuadShaderEiN15Q'
+        'SSGRenderLayer11TonemapModeE',
+        viewCount, tonemapMode.value,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(LightmapUVRasterizationShaderMode)
+  def getRhiLightmapUVRasterizationShader(
+      self,
+      mode: LightmapUVRasterizationShaderMode,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiLightmapUVRasterizationShader(
+    LightmapUVRasterizationShaderMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    mode : LightmapUVRasterizationShaderMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiLightmapUVRasterizationShader(
+    #      LightmapUVRasterizationShaderMode mode)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache35getRhiLightmapUVRasterizatio'
+        'nShaderENS_33LightmapUVRasterizationShaderModeE',
+        mode.value,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiLightmapDilateShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiLightmapDilateShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiLightmapDilateShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache26getRhiLightmapDilateShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(int)
+  def getRhiDebugObjectShader(
+      self,
+      viewCount: int,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiDebugObjectShader(int viewCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    viewCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiDebugObjectShader(int viewCount)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache23getRhiDebugObjectShaderEi',
+        viewCount,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiReflectionprobePreFilterShader(
+      self,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiReflectionprobePreFilterShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiReflectionprobePreFilterShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache36getRhiReflectionprobePreFilt'
+        'erShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiSkyIblPreFilterShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache27getRhiSkyIblPreFilterShaderE'
+        'v',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiSkyIblPreFilterNormalizeShader(
+      self,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterNormalizeShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterNormalizeShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache36getRhiSkyIblPreFilterNormali'
+        'zeShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(bool)
+  def getRhienvironmentmapPreFilterShader(
+      self,
+      isRGBE: bool,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhienvironmentmapPreFilterShader(bool
+    isRGBE)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    isRGBE : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhienvironmentmapPreFilterShader(
+    #      bool isRGBE)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache35getRhienvironmentmapPreFilte'
+        'rShaderEb',
+        isRGBE,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiEnvironmentmapShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiEnvironmentmapShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiEnvironmentmapShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache26getRhiEnvironmentmapShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiClearMRTShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiClearMRTShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiClearMRTShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache20getRhiClearMRTShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(QSSGRenderLayer.OITMethod, bool)
+  @overload(QSSGRenderLayer.OITMethod, bool, bool)
+  def getRhiOitCompositeShader(
+      self,
+      method: QSSGRenderLayer.OITMethod,
+      multisample: bool,
+      use_buffers: bool = False,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiOitCompositeShader(QSSGRenderLayer::
+    OITMethod method, bool multisample, bool use_buffers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    method : QSSGRenderLayer.OITMethod
+      Passed on as its number.
+
+    multisample : bool
+      Passed on as it is.
+
+    use_buffers : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiOitCompositeShader(
+    #      QSSGRenderLayer::OITMethod method, bool multisample, bool
+    #      use_buffers)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache24getRhiOitCompositeShaderEN15'
+        'QSSGRenderLayer9OITMethodEbb',
+        method.value, multisample, use_buffers,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiCubeMapToAtlasShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiCubeMapToAtlasShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiCubeMapToAtlasShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache26getRhiCubeMapToAtlasShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiClearShadowMapShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiClearShadowMapShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiClearShadowMapShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache26getRhiClearShadowMapShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiClearImageShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiClearImageShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiClearImageShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache22getRhiClearImageShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  def getRhiClearBufferShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGBuiltInRhiShaderCache::getRhiClearBufferShader()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getRhiClearBufferShader()
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache23getRhiClearBufferShaderEv',
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')
+
+  @overload(QByteArray, BuiltinShader)
+  @overload(QByteArray, BuiltinShader, int)
+  @overload(QByteArray, BuiltinShader, int, QSSGRhiShaderPipeline.StageFlags)
+  def getBuiltinRhiShader(
+      self,
+      name: QByteArray,
+      storage: BuiltinShader,
+      viewCount: int = 1,
+      vertexStageFlags: QSSGRhiShaderPipeline.StageFlags = (
+          QSSGRhiShaderPipeline.StageFlags.UsedWithoutIa),
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
     QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray &name,
     BuiltinShader &storage, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getBuiltinRhiShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray "
-        "&name, BuiltinShader &storage, int viewCount, "
-        "QSSGRhiShaderPipeline::StageFlags vertexStageFlags)': gives a type "
-        "Python has no way to take yet.")
+    vertexStageFlags)'.
 
-  @staticmethod
-  def getRhiClearBufferShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearBufferShader()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiClearBufferShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiClearBufferShader()': gives a "
-        "type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html#getBuiltinRhiShader
 
-  @staticmethod
-  def getRhiClearImageShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearImageShader()': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiClearImageShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiClearImageShader()': gives a type "
-        "Python has no way to take yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def getRhiClearMRTShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearMRTShader()': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiClearMRTShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiClearMRTShader()': gives a type "
-        "Python has no way to take yet.")
+    name : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
 
-  @staticmethod
-  def getRhiClearShadowMapShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiClearShadowMapShader()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiClearShadowMapShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiClearShadowMapShader()': gives a "
-        "type Python has no way to take yet.")
+    storage : BuiltinShader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
 
-  @staticmethod
-  def getRhiCubeMapToAtlasShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiCubeMapToAtlasShader()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiCubeMapToAtlasShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiCubeMapToAtlasShader()': gives a "
-        "type Python has no way to take yet.")
+    viewCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
 
-  @staticmethod
-  def getRhiDebugObjectShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiDebugObjectShader(int viewCount)': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiDebugObjectShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiDebugObjectShader(int "
-        "viewCount)': gives a type Python has no way to take yet.")
+    vertexStageFlags : QSSGRhiShaderPipeline.StageFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRhiShaderPipeline.StageFlags.UsedWithoutIa.
 
-  @staticmethod
-  def getRhiEnvironmentmapShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiEnvironmentmapShader()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiEnvironmentmapShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiEnvironmentmapShader()': gives a "
-        "type Python has no way to take yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def getRhiGridShader(*__, **_) -> Never:
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
     """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiGridShader(int viewCount)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiGridShader' has no cute function "
-        "yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiGridShader(int viewCount)': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiLightmapDilateShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiLightmapDilateShader()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiLightmapDilateShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiLightmapDilateShader()': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiLightmapUVRasterizationShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiLightmapUVRasterizationShader(
-    LightmapUVRasterizationShaderMode mode)': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiLightmapUVRasterizationShader' "
-        "has no cute function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiLightmapUVRasterizationShader(Ligh"
-        "tmapUVRasterizationShaderMode mode)': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def getRhiMotionVectorShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiMotionVectorShader(bool skin, bool
-    instance, bool morph)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiMotionVectorShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiMotionVectorShader(bool skin, "
-        "bool instance, bool morph)': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
-  def getRhiOitCompositeShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiOitCompositeShader(QSSGRenderLayer::
-    OITMethod method, bool multisample, bool use_buffers)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiOitCompositeShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiOitCompositeShader(QSSGRenderLayer"
-        "::OITMethod method, bool multisample, bool use_buffers)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiProgressiveAAShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiProgressiveAAShader()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiProgressiveAAShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiProgressiveAAShader()': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiReflectionprobePreFilterShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiReflectionprobePreFilterShader()': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiReflectionprobePreFilterShader' "
-        "has no cute function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiReflectionprobePreFilterShader()':"
-        " gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiSimpleQuadShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSimpleQuadShader(int viewCount,
-    QSSGRenderLayer::TonemapMode tonemapMode)': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiSimpleQuadShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiSimpleQuadShader(int viewCount, "
-        "QSSGRenderLayer::TonemapMode tonemapMode)': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def getRhiSkyBoxCubeShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyBoxCubeShader(QSSGRenderLayer::
-    TonemapMode tonemapMode, bool isLinear, int viewCount)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiSkyBoxCubeShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiSkyBoxCubeShader(QSSGRenderLayer::"
-        "TonemapMode tonemapMode, bool isLinear, int viewCount)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiSkyBoxShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyBoxShader(QSSGRenderLayer::
-    TonemapMode tonemapMode, bool isRGBE, int viewCount)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiSkyBoxShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiSkyBoxShader(QSSGRenderLayer::Tone"
-        "mapMode tonemapMode, bool isRGBE, int viewCount)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiSkyIblPreFilterNormalizeShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterNormalizeShader()': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiSkyIblPreFilterNormalizeShader' "
-        "has no cute function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterNormalizeShader()':"
-        " gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiSkyIblPreFilterShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterShader()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiSkyIblPreFilterShader' has no "
-        "cute function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiSkyIblPreFilterShader()': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiSsaoShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSsaoShader(int viewCount)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiSsaoShader' has no cute function "
-        "yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiSsaoShader(int viewCount)': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiSupersampleResolveShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiSupersampleResolveShader(int
-    viewCount)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiSupersampleResolveShader' has no "
-        "cute function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiSupersampleResolveShader(int "
-        "viewCount)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getRhiTemporalAAShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhiTemporalAAShader()': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhiTemporalAAShader' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhiTemporalAAShader()': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def getRhienvironmentmapPreFilterShader(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGBuiltInRhiShaderCache::getRhienvironmentmapPreFilterShader(bool
-    isRGBE)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.getRhienvironmentmapPreFilterShader' "
-        "has no cute function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGBuiltInRhiShaderCache::getRhienvironmentmapPreFilterShader(bool"
-        " isRGBE)': gives a type Python has no way to take yet.")
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray
+    #      &name, BuiltinShader &storage, int viewCount,
+    #      QSSGRhiShaderPipeline::StageFlags vertexStageFlags)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCache19getBuiltinRhiShaderERK10QByt'
+        'eArrayRNS_13BuiltinShaderEi6QFlagsIN21QSSGRhiShaderPipeline9StageF'
+        'lagEE',
+        self._valueOf(name), self._addressOf(storage), viewCount,
+        vertexStageFlags.value,
+    )
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline')

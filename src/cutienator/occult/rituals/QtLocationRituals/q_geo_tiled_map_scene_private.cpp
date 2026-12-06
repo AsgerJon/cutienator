@@ -428,3 +428,30 @@ void ritual_set_24QGeoTiledMapScenePrivate14m_visibleTiles(
     const QSet<QGeoTileSpec> *value) {
   self->m_visibleTiles = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qabstractgeotilecache_p.h>
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QGeoTileTexture *ritual_get_QGeoTiledMapScenePrivate__qsp_QGeoTileTexture(
+    QSharedPointer<QGeoTileTexture> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QGeoTileTexture> *ritual_share_QGeoTiledMapScenePrivate__qsp_QGeoTileTexture(
+    QGeoTileTexture *self) {
+  return new QSharedPointer<QGeoTileTexture>(self);
+}
+
+//  a QSharedPointer<QGeoTileTexture> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QGeoTiledMapScenePrivate__qsp_QGeoTileTexture(
+    QSharedPointer<QGeoTileTexture> *self) {
+  delete self;
+}

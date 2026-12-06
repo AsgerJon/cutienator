@@ -84,3 +84,107 @@ void ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharacteristicD1Ev(
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  reads the data member
+//      QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interfa
+//      ce> QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::charact
+//      eristic
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface> *ritual_get_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic14characteristic(
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic *self) {
+  return new QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface>(self->characteristic);
+}
+
+//  writes the data member
+//      QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interfa
+//      ce> QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::charact
+//      eristic
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic14characteristic(
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic *self,
+    const QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface> *value) {
+  self->characteristic = value ? *value : QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface>();
+}
+
+//  reads the data member
+//      QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterf
+//      ace>
+//      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::charMonitor
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface> *ritual_get_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic11charMonitor(
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic *self) {
+  return new QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface>(self->charMonitor);
+}
+
+//  writes the data member
+//      QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterf
+//      ace>
+//      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic::charMonitor
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic11charMonitor(
+    QLowEnergyControllerPrivateBluezDBus::GattCharacteristic *self,
+    const QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface> *value) {
+  self->charMonitor = value ? *value : QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface>();
+}
+
+//  a
+//      QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interfa
+//      ce> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface *ritual_get_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgBluezGattCharacteristic1Interface(
+    QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface> *self) {
+  return self->get();
+}
+
+//  a
+//      QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interfa
+//      ce> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface> *ritual_share_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgBluezGattCharacteristic1Interface(
+    QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface *self) {
+  return new QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface>(self);
+}
+
+//  a
+//      QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interfa
+//      ce> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgBluezGattCharacteristic1Interface(
+    QSharedPointer<QtBluetoothPrivate::OrgBluezGattCharacteristic1Interface> *self) {
+  delete self;
+}
+
+//  a
+//      QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterf
+//      ace> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *ritual_get_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface(
+    QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface> *self) {
+  return self->get();
+}
+
+//  a
+//      QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterf
+//      ace> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface> *ritual_share_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface(
+    QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *self) {
+  return new QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface>(self);
+}
+
+//  a
+//      QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterf
+//      ace> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface(
+    QSharedPointer<QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

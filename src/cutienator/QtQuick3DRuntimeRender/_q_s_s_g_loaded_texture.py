@@ -23,14 +23,16 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QIODevice
   from ..QtQuick3DUtils import QSSGRenderTextureFormat
   from . import QSSGRenderTextureData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QIODevice = WAIT['QIODevice']
   QSSGRenderTextureData = WAIT['QSSGRenderTextureData']
   QSSGRenderTextureFormat = WAIT['QSSGRenderTextureFormat']
 
@@ -52,23 +54,20 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLoadedTexture that has a ritual and that Python
-  can call so far, 7 names in all: 'setFormatFromComponents',
+  can call so far, 8 names in all: 'setFormatFromComponents',
   'scanForTransparency', 'load', 'loadQImage', 'loadCompressedImage',
-  'loadTextureData', 'loadLightmapImage'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QSSGLoadedTexture that
-  Python can read are attributes, 11 in all: 'width', 'height', 'depth',
-  'components', 'data', 'ownsData', 'textureFileData', 'image',
-  'dataSizeInBytes', 'format', 'isSRGB'; see the section 'NAMESPACE'.
+  'loadHdrImage', 'loadTextureData', 'loadLightmapImage'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGLoadedTexture that Python can read are attributes, 11 in all: 'width',
+  'height', 'depth', 'components', 'data', 'ownsData', 'textureFileData',
+  'image', 'dataSizeInBytes', 'format', 'isSRGB'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGLoadedTexture::~QSSGLoadedTexture()': the destructor: Python
     removes its C++ QSSGLoadedTexture by it, and has no other use for it.
-  - Qt's 'QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const
-    QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
-    &inFormat)': names 'QSharedPointer<QIODevice>', which has no cute class
-    yet.
   - Qt's 'writes the data member void * QSSGLoadedTexture::data': a data
     member of a type Python has no way to hand over yet.
 
@@ -84,9 +83,6 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGLoadedTexture back gives a copy the ritual made
     for Python, in a new cute QSSGLoadedTexture.
-  - Each name of Qt's QSSGLoadedTexture that has no cute function yet,
-    'loadHdrImage', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +199,52 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture19loadCompressedImageERK7QString',
         inPath,
+    )
+    return QSSGLoadedTexture._cuteAt(address)
+
+  @staticmethod
+  @overload(QIODevice, QSSGRenderTextureFormat)
+  @overload(NoneType, QSSGRenderTextureFormat)
+  def loadHdrImage(
+      source: Optional[QIODevice],
+      inFormat: QSSGRenderTextureFormat,
+  ) -> Optional[QSSGLoadedTexture]:
+    """
+    Calls Qt's 'QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const
+    QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
+    &inFormat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgloadedtexture.html#loadHdrImage
+
+    Parameters
+    ----------
+
+    source : Optional[QIODevice]
+      Passed on as a QSharedPointer<QIODevice> Qt shares the object by: the
+      one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    inFormat : QSSGRenderTextureFormat
+      Passed on as a value: Qt reads the C++ QSSGRenderTextureFormat, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGLoadedTexture]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const
+    #      QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
+    #      &inFormat)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGLoadedTexture12loadHdrImageERK14QSharedPointerI9QIO'
+        'DeviceERK23QSSGRenderTextureFormat',
+        CuteMixin._sharedOf(source, 'QtQuick3DRuntimeRender',
+        'QSSGLoadedTexture__qsp_QIODevice'), CuteMixin._valueOf(inFormat),
     )
     return QSSGLoadedTexture._cuteAt(address)
 
@@ -674,18 +716,3 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def loadHdrImage(*__, **_) -> Never:
-    """
-    Qt's 'QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const
-    QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
-    &inFormat)': names 'QSharedPointer<QIODevice>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLoadedTexture.loadHdrImage' has no cute function yet. Qt's "
-        "'QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const "
-        "QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat "
-        "&inFormat)': names 'QSharedPointer<QIODevice>', which has no cute "
-        "class yet.")

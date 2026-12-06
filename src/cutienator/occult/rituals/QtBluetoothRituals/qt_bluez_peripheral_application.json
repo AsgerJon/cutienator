@@ -90,6 +90,15 @@
     ],
     "ritual_set_28QtBluezPeripheralApplication13m_descriptors": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_share_QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate": [
+      "address", "address"
+    ],
+    "ritual_drop_QtBluezPeripheralApplication__qsp_QLowEnergyServicePrivate": [
+      "nothing", "address"
     ]
   }
 }

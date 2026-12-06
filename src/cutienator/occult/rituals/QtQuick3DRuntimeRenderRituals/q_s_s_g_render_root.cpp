@@ -125,3 +125,47 @@ void ritual_set_14QSSGRenderRoot16m_rootDirtyFlags(
     QSSGRenderRoot::FlagT value) {
   self->m_rootDirtyFlags = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderdata_p.h>
+
+//  reads the data member std::shared_ptr<QSSGGlobalRenderNodeData>
+//      QSSGRenderRoot::m_gnd
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGGlobalRenderNodeData> *ritual_get_14QSSGRenderRoot5m_gnd(
+    QSSGRenderRoot *self) {
+  return new std::shared_ptr<QSSGGlobalRenderNodeData>(self->m_gnd);
+}
+
+//  writes the data member std::shared_ptr<QSSGGlobalRenderNodeData>
+//      QSSGRenderRoot::m_gnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderRoot5m_gnd(
+    QSSGRenderRoot *self,
+    const std::shared_ptr<QSSGGlobalRenderNodeData> *value) {
+  self->m_gnd = value ? *value : std::shared_ptr<QSSGGlobalRenderNodeData>();
+}
+
+//  a std::shared_ptr<QSSGGlobalRenderNodeData> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGGlobalRenderNodeData *ritual_get_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData(
+    std::shared_ptr<QSSGGlobalRenderNodeData> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGGlobalRenderNodeData> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGGlobalRenderNodeData> *ritual_share_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData(
+    QSSGGlobalRenderNodeData *self) {
+  return new std::shared_ptr<QSSGGlobalRenderNodeData>(self);
+}
+
+//  a std::shared_ptr<QSSGGlobalRenderNodeData> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData(
+    std::shared_ptr<QSSGGlobalRenderNodeData> *self) {
+  delete self;
+}

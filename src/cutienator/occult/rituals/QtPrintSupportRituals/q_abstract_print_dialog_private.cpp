@@ -715,3 +715,32 @@ void ritual_own_ZN27QAbstractPrintDialogPrivate7setTabsERK5QListIP7QWidgetE(
 
 #endif  // QT_CONFIG(printdialog)
 #endif  // QT_CONFIG(printdialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+#if QT_CONFIG(printdialog)
+#if QT_CONFIG(printdialog)
+
+//  reads the data member QPointer<QObject>
+//      QAbstractPrintDialogPrivate::receiverToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_27QAbstractPrintDialogPrivate27receiverToDisconnectOnClose(
+    QAbstractPrintDialogPrivate *self) {
+  return (self->receiverToDisconnectOnClose).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QAbstractPrintDialogPrivate::receiverToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractPrintDialogPrivate27receiverToDisconnectOnClose(
+    QAbstractPrintDialogPrivate *self,
+    QObject *value) {
+  self->receiverToDisconnectOnClose = QPointer<QObject>(value);
+}
+
+#endif  // QT_CONFIG(printdialog)
+#endif  // QT_CONFIG(printdialog)

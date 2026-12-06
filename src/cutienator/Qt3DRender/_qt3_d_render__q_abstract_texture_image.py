@@ -40,11 +40,12 @@ class QAbstractTextureImage(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractTextureImage that has a ritual
-  and that Python can call so far, 13 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'mipLevel', 'layer', 'face', 'setMipLevel', 'setLayer', 'setFace',
   'mipLevelChanged', 'layerChanged', 'faceChanged',
-  'notifyDataGeneratorChanged', 'd_func'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'notifyDataGeneratorChanged', 'dataGenerator', 'd_func'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +57,6 @@ class QAbstractTextureImage(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QAbstractTextureImage::~QAbstractTextureImage()': the
     destructor: Python never removes a C++ Qt3DRender::QAbstractTextureImage.
-  - Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::QAbstractTextureImage::dataGenerator() const': gives a type
-    Python has no way to take yet.
   - Qt's 'const QAbstractTextureImagePrivate
     *Qt3DRender::QAbstractTextureImage::d_func() const': takes in Python what
     'QAbstractTextureImagePrivate
@@ -86,7 +84,7 @@ class QAbstractTextureImage(Qt3DCore.QNode):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DRender::QAbstractTextureImage that has no cute
-    function yet, '__init__', 'dataGenerator', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -248,6 +246,35 @@ class QAbstractTextureImage(Qt3DCore.QNode):
     return Qt3DRender.QAbstractTexture.CubeMapFace(self.uglySide.call(
         'ritual_ZNK10Qt3DRender21QAbstractTextureImage4faceEv',
     ))
+
+  def dataGenerator(self) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
+    """
+    Calls Qt's 'QTextureImageDataGeneratorPtr
+    Qt3DRender::QAbstractTextureImage::dataGenerator() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstracttextureimage.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageDataGenerator]
+      The cute object the
+      QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataGeneratorPtr
+    #      Qt3DRender::QAbstractTextureImage::dataGenerator() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender21QAbstractTextureImage13dataGeneratorEv',
+    )
+    return Qt3DRender.QTextureImageDataGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QAbstractTextureImage__qsp_Qt3DRender_QTextureImag'
+            'eDataGenerator'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -476,19 +503,6 @@ class QAbstractTextureImage(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender21QAbstractTextureImage6d_funcEv',
     )
     return Qt3DRender.QAbstractTextureImagePrivate._cuteAt(address)
-
-  @staticmethod
-  def dataGenerator(*__, **_) -> Never:
-    """
-    Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::QAbstractTextureImage::dataGenerator() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QAbstractTextureImage.dataGenerator' has no cute "
-        "function yet. Qt's 'QTextureImageDataGeneratorPtr "
-        "Qt3DRender::QAbstractTextureImage::dataGenerator() const': gives a "
-        "type Python has no way to take yet.")
 
 
 #  Qt's 'QList<Qt3DRender::QAbstractTextureImage *>': the list of

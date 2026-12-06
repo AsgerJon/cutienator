@@ -61,7 +61,7 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::AbstractRenderer that has a
-  ritual and that Python can call so far, 49 names in all: 'dumpInfo', 'api',
+  ritual and that Python can call so far, 50 names in all: 'dumpInfo', 'api',
   'setRenderDriver', 'renderDriver', 'time', 'setTime', 'setJobsInLastFrame',
   'setAspect', 'setNodeManagers', 'setServices', 'setSurfaceExposed',
   'aspect', 'nodeManagers', 'services', 'initialize', 'shutdown',
@@ -71,8 +71,8 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   'sceneRoot', 'frameGraphRoot', 'frameAdvanceService', 'setSettings',
   'settings', 'executeCommand', 'setOpenGLContext', 'setRHIContext',
   'setDefaultRHIRenderTarget', 'setRHICommandBuffer', 'setScreen', 'screen',
-  'accessOpenGLTexture', 'setOffscreenSurfaceHelper', 'format',
-  'shareContext', 'contextInfo', 'containsGeneratedShaderGraph',
+  'accessOpenGLTexture', 'resourceAccessor', 'setOffscreenSurfaceHelper',
+  'format', 'shareContext', 'contextInfo', 'containsGeneratedShaderGraph',
   'cachedGeneratedShaderGraph', 'insertGeneratedShaderGraph',
   'removeGeneratedShaderGraph'. None can be made from Python: one comes out
   of a function of another class that gives one back. The data members of
@@ -92,9 +92,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DRender::Render::AbstractRenderer::renderBinJobs()': gives a type
     Python has no way to take yet.
-  - Qt's 'QSharedPointer<RenderBackendResourceAccessor>
-    Qt3DRender::Render::AbstractRenderer::resourceAccessor() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -115,9 +112,8 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::AbstractRenderer.
   - Each name of Qt's Qt3DRender::Render::AbstractRenderer that has no cute
-    function yet, '__init__', 'preRenderingJobs', 'renderBinJobs',
-    'resourceAccessor', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    function yet, '__init__', 'preRenderingJobs', 'renderBinJobs', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::AbstractRenderer, each a
@@ -780,6 +776,38 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(ritual)
     from ..QtGui import QScreen
     return QScreen._cuteAt(address)
+
+  def resourceAccessor(
+      self,
+  ) -> Optional[Qt3DRender.Render.RenderBackendResourceAccessor]:
+    """
+    Calls Qt's 'QSharedPointer<RenderBackendResourceAccessor>
+    Qt3DRender::Render::AbstractRenderer::resourceAccessor() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.Render.RenderBackendResourceAccessor]
+      The cute object the
+      QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<RenderBackendResourceAccessor>
+    #      Qt3DRender::Render::AbstractRenderer::resourceAccessor() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render16AbstractRenderer16resourceAccessorE'
+        'v',
+    )
+    return Qt3DRender.Render.RenderBackendResourceAccessor._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_Render_AbstractRenderer__qsp_Qt3DRender_Render_Ren'
+            'derBackendResourceAccessor'))
 
   @abstract
   def shareContext(self) -> Optional[QOpenGLContext]:
@@ -1696,16 +1724,3 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
         "function yet. Qt's 'std::vector<Qt3DCore::QAspectJobPtr> "
         "Qt3DRender::Render::AbstractRenderer::renderBinJobs()': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def resourceAccessor(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<RenderBackendResourceAccessor>
-    Qt3DRender::Render::AbstractRenderer::resourceAccessor() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.AbstractRenderer.resourceAccessor' has no cute "
-        "function yet. Qt's 'QSharedPointer<RenderBackendResourceAccessor> "
-        "Qt3DRender::Render::AbstractRenderer::resourceAccessor() const': "
-        "gives a type Python has no way to take yet.")

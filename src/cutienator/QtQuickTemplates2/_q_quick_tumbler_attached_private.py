@@ -56,8 +56,8 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
   that Python can call so far, 5 names in all: 'q_func', 'get', 'init',
   'calculateDisplacement', 'emitIfDisplacementChanged'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickTumblerAttachedPrivate that Python can read are attributes, 2 in all:
-  'index', 'displacement'; see the section 'NAMESPACE'.
+  QQuickTumblerAttachedPrivate that Python can read are attributes, 3 in all:
+  'tumbler', 'index', 'displacement'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +65,9 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
   - Qt's 'const QQuickTumblerAttached *QQuickTumblerAttachedPrivate::q_func()
     const': takes in Python what 'QQuickTumblerAttached
     *QQuickTumblerAttachedPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickTumbler>
+    QQuickTumblerAttachedPrivate::tumbler': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -144,6 +147,7 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  tumbler = Field()
   index = Field()
   displacement = Field()
 
@@ -152,6 +156,20 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tumbler.GET
+  def _getTumbler(self) -> Optional[QQuickTumbler]:
+    """
+    Reads Qt's data member 'QPointer<QQuickTumbler>
+    QQuickTumblerAttachedPrivate::tumbler'.
+    """
+    #  reads the data member QPointer<QQuickTumbler>
+    #      QQuickTumblerAttachedPrivate::tumbler
+    address = self.uglySide.call(
+        'ritual_get_28QQuickTumblerAttachedPrivate7tumbler',
+    )
+    from . import QQuickTumbler
+    return QQuickTumbler._cuteAt(address)
 
   @index.GET
   def _getIndex(self) -> int:

@@ -33,3 +33,26 @@ QWindowSystemInterfacePrivate::PlatformPanelEvent *ritual_ZN29QWindowSystemInter
     const QWindowSystemInterfacePrivate::PlatformPanelEvent *other) {
   return new QWindowSystemInterfacePrivate::PlatformPanelEvent(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+
+//  reads the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::PlatformPanelEvent::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_29QWindowSystemInterfacePrivate18PlatformPanelEvent6window(
+    QWindowSystemInterfacePrivate::PlatformPanelEvent *self) {
+  return (self->window).data();
+}
+
+//  writes the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::PlatformPanelEvent::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate18PlatformPanelEvent6window(
+    QWindowSystemInterfacePrivate::PlatformPanelEvent *self,
+    QWindow *value) {
+  self->window = QPointer<QWindow>(value);
+}

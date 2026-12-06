@@ -17,14 +17,21 @@ from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArrayView, QDebug
+  from ..QtProtobuf import QAbstractProtobufSerializer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractProtobufSerializer = WAIT['QAbstractProtobufSerializer']
+  QByteArrayView = WAIT['QByteArrayView']
   QDebug = WAIT['QDebug']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
@@ -40,16 +47,13 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcSerializationFormat that has a ritual and that
-  Python can call so far, 6 names in all: 'swap', 'suffix', '__eq__',
-  '__ne__', '__rlshift__', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Python can call so far, 7 names in all: 'swap', 'suffix', 'serializer',
+  '__eq__', '__ne__', '__rlshift__', 'd_func'. It can be made from Python, in
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGrpcSerializationFormat::QGrpcSerializationFormat(QByteArrayView
-    suffix, std::shared_ptr<QAbstractProtobufSerializer> serializer)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QGrpcSerializationFormat::~QGrpcSerializationFormat()': the
     destructor: Python removes its C++ QGrpcSerializationFormat by it, and
     has no other use for it.
@@ -64,9 +68,6 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcSerializationFormat::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
-    QGrpcSerializationFormat::serializer() const': gives a type Python has no
-    way to take yet.
   - Qt's 'const QGrpcSerializationFormatPrivate
     *QGrpcSerializationFormat::d_func() const': takes in Python what
     'QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()'
@@ -84,9 +85,6 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGrpcSerializationFormat back gives a copy the ritual
     made for Python, in a new cute QGrpcSerializationFormat.
-  - Each name of Qt's QGrpcSerializationFormat that has no cute function yet,
-    'serializer', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +135,33 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArrayView
     return QByteArrayView._cuteOwning(address)
+
+  def serializer(self) -> Optional[QAbstractProtobufSerializer]:
+    """
+    Calls Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
+    QGrpcSerializationFormat::serializer() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcserializationformat.html#serializer
+
+    Returns
+    -------
+
+    Optional[QAbstractProtobufSerializer]
+      The cute object the std::shared_ptr<QAbstractProtobufSerializer> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QAbstractProtobufSerializer>
+    #      QGrpcSerializationFormat::serializer() const
+    address = self.uglySide.call(
+        'ritual_ZNK24QGrpcSerializationFormat10serializerEv',
+    )
+    from ..QtProtobuf import QAbstractProtobufSerializer
+    return QAbstractProtobufSerializer._cuteShared(
+        address,
+        'QtGrpc',
+        'QGrpcSerializationFormat__ssp_QAbstractProtobufSerializer')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,6 +319,45 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
         format.value,
     ))
 
+  @overload(QByteArrayView, QAbstractProtobufSerializer)
+  @overload(QByteArrayView, NoneType)
+  def __init__(
+      self,
+      suffix: QByteArrayView,
+      serializer: Optional[QAbstractProtobufSerializer],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGrpcSerializationFormat::QGrpcSerializationFormat(QByteArrayView
+    suffix, std::shared_ptr<QAbstractProtobufSerializer> serializer)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcserializationformat.html
+
+    Parameters
+    ----------
+
+    suffix : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    serializer : Optional[QAbstractProtobufSerializer]
+      Passed on as a std::shared_ptr<QAbstractProtobufSerializer> Qt shares
+      the object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  QGrpcSerializationFormat::QGrpcSerializationFormat(QByteArrayView
+    #      suffix, std::shared_ptr<QAbstractProtobufSerializer> serializer)
+    self._noteCreation(QGrpcSerializationFormat, lambda: Rituals.callFrom(
+        'QtGrpc',
+        'ritual_ZN24QGrpcSerializationFormatC1E14QByteArrayViewSt10shared_p'
+        'trI27QAbstractProtobufSerializerE',
+        self._valueOf(suffix), self._sharedOf(serializer, 'QtGrpc',
+        'QGrpcSerializationFormat__ssp_QAbstractProtobufSerializer'),
+    ))
+
   @overload(THIS)
   def __init__(self, a0: QGrpcSerializationFormat) -> None:
     """
@@ -376,16 +440,3 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcSerializationFormatPrivate *QGrpcSerializationFormat::d_func()
     return self.uglySide.call('ritual_ZN24QGrpcSerializationFormat6d_funcEv')
-
-  @staticmethod
-  def serializer(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QAbstractProtobufSerializer>
-    QGrpcSerializationFormat::serializer() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcSerializationFormat.serializer' has no cute function yet. "
-        "Qt's 'std::shared_ptr<QAbstractProtobufSerializer> "
-        "QGrpcSerializationFormat::serializer() const': gives a type Python "
-        "has no way to take yet.")

@@ -165,3 +165,41 @@ void ritual_own_ZN18qdesigner_internal20DeleteMenuBarCommand4redoEv(
     qdesigner_internal::DeleteMenuBarCommand *self) {
   self->qdesigner_internal::DeleteMenuBarCommand::redo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QMainWindow>
+//      qdesigner_internal::DeleteMenuBarCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+QMainWindow *ritual_get_18qdesigner_internal20DeleteMenuBarCommand12m_mainWindow(
+    qdesigner_internal::DeleteMenuBarCommand *self) {
+  return (self->m_mainWindow).data();
+}
+
+//  writes the data member QPointer<QMainWindow>
+//      qdesigner_internal::DeleteMenuBarCommand::m_mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20DeleteMenuBarCommand12m_mainWindow(
+    qdesigner_internal::DeleteMenuBarCommand *self,
+    QMainWindow *value) {
+  self->m_mainWindow = QPointer<QMainWindow>(value);
+}
+
+//  reads the data member QPointer<QMenuBar>
+//      qdesigner_internal::DeleteMenuBarCommand::m_menuBar
+extern "C" Q_DECL_EXPORT
+QMenuBar *ritual_get_18qdesigner_internal20DeleteMenuBarCommand9m_menuBar(
+    qdesigner_internal::DeleteMenuBarCommand *self) {
+  return (self->m_menuBar).data();
+}
+
+//  writes the data member QPointer<QMenuBar>
+//      qdesigner_internal::DeleteMenuBarCommand::m_menuBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20DeleteMenuBarCommand9m_menuBar(
+    qdesigner_internal::DeleteMenuBarCommand *self,
+    QMenuBar *value) {
+  self->m_menuBar = QPointer<QMenuBar>(value);
+}

@@ -27,15 +27,16 @@ from ..QtCore import QIODevice
 from . import QAudio, QSoundEffect, QSoundEffectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QUrl
-  from . import QAudioDevice, QAudioSink, QSampleCache
+  from . import QAudioDevice, QAudioSink, QSample, QSampleCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAudioDevice = WAIT['QAudioDevice']
+  QSample = WAIT['QSample']
   QSampleCache = WAIT['QSampleCache']
   QUrl = WAIT['QUrl']
 
@@ -59,17 +60,18 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   -----------
 
   Every function of Qt's QSoundEffectPrivateSynchronous that has a ritual and
-  that Python can call so far, 26 names in all: 'readData', 'writeData',
+  that Python can call so far, 27 names in all: 'readData', 'writeData',
   'size', 'bytesAvailable', 'isSequential', 'atEnd', 'setLoopsRemaining',
   'setStatus', 'setPlaying', 'updateAudioOutput', 'decoderError',
-  'loopCount', 'setLoopCount', 'loopsRemaining', 'volume', 'setVolume',
-  'muted', 'setMuted', 'play', 'stop', 'playing', 'setAudioDevice',
-  'setSource', 'status', 'audioDevice', 'stateChanged'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QSoundEffectPrivateSynchronous that Python can read are attributes, 12 in
+  'sampleReady', 'loopCount', 'setLoopCount', 'loopsRemaining', 'volume',
+  'setVolume', 'muted', 'setMuted', 'play', 'stop', 'playing',
+  'setAudioDevice', 'setSource', 'status', 'audioDevice', 'stateChanged'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSoundEffectPrivateSynchronous that Python can read are attributes, 13 in
   all: 'q_ptr', 'm_audioDevice', 'm_loopCount', 'm_runningCount',
-  'm_playing', 'm_audioBuffer', 'm_muted', 'm_volume', 'm_offset', 'm_url',
-  'm_status', 'm_sampleReady'; see the section 'NAMESPACE'.
+  'm_playing', 'm_sample', 'm_audioBuffer', 'm_muted', 'm_volume',
+  'm_offset', 'm_url', 'm_status', 'm_sampleReady'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +79,9 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   - Qt's 'QSoundEffectPrivateSynchronous::~QSoundEffectPrivateSynchronous()':
     the destructor: Python never removes a C++
     QSoundEffectPrivateSynchronous.
-  - Qt's 'void QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr
-    a0)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member SharedSamplePtr
+    QSoundEffectPrivateSynchronous::m_sample': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -94,9 +97,6 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   - Qt tells when it has removed the C++ QSoundEffectPrivateSynchronous.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSoundEffectPrivateSynchronous that has no cute
-    function yet, 'sampleReady', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSoundEffectPrivateSynchronous, each a
@@ -351,6 +351,7 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   m_loopCount = Field()
   m_runningCount = Field()
   m_playing = Field()
+  m_sample = Field()
   m_audioBuffer = Field()
   m_muted = Field()
   m_volume = Field()
@@ -426,6 +427,23 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     return self.uglySide.call(
         'ritual_get_30QSoundEffectPrivateSynchronous9m_playing',
     )
+
+  @m_sample.GET
+  def _getM_sample(self) -> Optional[QSample]:
+    """
+    Reads Qt's data member 'SharedSamplePtr
+    QSoundEffectPrivateSynchronous::m_sample'.
+    """
+    #  reads the data member SharedSamplePtr
+    #      QSoundEffectPrivateSynchronous::m_sample
+    address = self.uglySide.call(
+        'ritual_get_30QSoundEffectPrivateSynchronous8m_sample',
+    )
+    from . import QSample
+    return QSample._cuteShared(
+        address,
+        'QtMultimedia',
+        'QSoundEffectPrivateSynchronous__ssp_QSample')
 
   @m_audioBuffer.GET
   def _getM_audioBuffer(self) -> QAudioBuffer:
@@ -1193,6 +1211,32 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
         'ritual_ZN30QSoundEffectPrivateSynchronous12decoderErrorEv',
     )
 
+  @overload(QSample)
+  @overload(NoneType)
+  def sampleReady(self, sample: Optional[QSample]) -> None:
+    """
+    Calls Qt's 'void
+    QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsoundeffectprivatesynchronous.html#sampleReady
+
+    Parameters
+    ----------
+
+    sample : Optional[QSample]
+      Passed on as a std::shared_ptr<QSample> Qt shares the object by: the
+      one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+    """
+    #  void QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr a0)
+    self.uglySide.call(
+        'ritual_ZN30QSoundEffectPrivateSynchronous11sampleReadyESt10shared_'
+        'ptrI7QSampleE',
+        self._sharedOf(sample, 'QtMultimedia',
+        'QSoundEffectPrivateSynchronous__ssp_QSample'),
+    )
+
   def play(self) -> None:
     """
     Calls Qt's 'void QSoundEffectPrivateSynchronous::play()'.
@@ -1240,15 +1284,3 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
         'tateE',
         state.value,
     )
-
-  @staticmethod
-  def sampleReady(*__, **_) -> Never:
-    """
-    Qt's 'void QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr
-    a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSoundEffectPrivateSynchronous.sampleReady' has no cute function "
-        "yet. Qt's 'void "
-        "QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr a0)': "
-        "takes a type Python has no way to hand over yet.")

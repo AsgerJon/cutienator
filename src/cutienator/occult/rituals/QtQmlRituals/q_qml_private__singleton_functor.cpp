@@ -60,3 +60,30 @@ void ritual_set_11QQmlPrivate16SingletonFunctor13alreadyCalled(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 3)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+#if QT_DEPRECATED_SINCE(6, 3)
+
+//  reads the data member QPointer<QObject>
+//      QQmlPrivate::SingletonFunctor::m_object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_11QQmlPrivate16SingletonFunctor8m_object(
+    QQmlPrivate::SingletonFunctor *self) {
+  return (self->m_object).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QQmlPrivate::SingletonFunctor::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate16SingletonFunctor8m_object(
+    QQmlPrivate::SingletonFunctor *self,
+    QObject *value) {
+  self->m_object = QPointer<QObject>(value);
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 3)

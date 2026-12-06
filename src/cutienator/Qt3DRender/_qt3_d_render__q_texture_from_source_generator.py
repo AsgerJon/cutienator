@@ -54,19 +54,17 @@ class QTextureFromSourceGenerator(Qt3DRender.QTextureGenerator):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureFromSourceGenerator that has a
-  ritual and that Python can call so far, 5 names in all: '__eq__', 'status',
-  'id', 'url', 'isMirrored'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  Qt3DRender::QTextureFromSourceGenerator that Python can read are
-  attributes, 7 in all: 'm_url', 'm_status', 'm_mirrored', 'm_sourceData',
-  'm_texture', 'm_engine', 'm_format'; see the section 'NAMESPACE'.
+  ritual and that Python can call so far, 6 names in all: '__call__',
+  '__eq__', 'status', 'id', 'url', 'isMirrored'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's Qt3DRender::QTextureFromSourceGenerator that
+  Python can read are attributes, 7 in all: 'm_url', 'm_status',
+  'm_mirrored', 'm_sourceData', 'm_texture', 'm_engine', 'm_format'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTextureDataPtr
-    Qt3DRender::QTextureFromSourceGenerator::operator()()': gives a type
-    Python has no way to take yet.
   - Qt's
     'Qt3DRender::QTextureFromSourceGenerator::~QTextureFromSourceGenerator(
     )': the destructor: Python removes its C++
@@ -438,6 +436,33 @@ class QTextureFromSourceGenerator(Qt3DRender.QTextureGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __call__(self) -> Optional[Qt3DRender.QTextureData]:
+    """
+    Calls Qt's 'QTextureDataPtr
+    Qt3DRender::QTextureFromSourceGenerator::operator()()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturefromsourcegenerator.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureData]
+      The cute object the QSharedPointer<Qt3DRender::QTextureData> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  QTextureDataPtr Qt3DRender::QTextureFromSourceGenerator::operator()()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender27QTextureFromSourceGeneratorclEv',
+    )
+    return Qt3DRender.QTextureData._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QTextureFromSourceGenerator__qsp_Qt3DRender_QTextu'
+            'reData'))
 
   @overload(Qt3DRender.QTextureGenerator)
   def __eq__(self, other: Qt3DRender.QTextureGenerator) -> bool:

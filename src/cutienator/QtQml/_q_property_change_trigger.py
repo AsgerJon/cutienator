@@ -53,8 +53,15 @@ class QPropertyChangeTrigger(QPropertyObserver):
   Every function of Qt's QPropertyChangeTrigger that has a ritual and that
   Python can call so far, 2 names in all: 'trigger', 'property'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QPropertyChangeTrigger that Python can read are attributes, 2 in all:
-  'm_expression', 'propertyIndex'; see the section 'NAMESPACE'.
+  QPropertyChangeTrigger that Python can read are attributes, 3 in all:
+  'target', 'm_expression', 'propertyIndex'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QObject>
+    QPropertyChangeTrigger::target': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,6 +145,7 @@ class QPropertyChangeTrigger(QPropertyObserver):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  target = Field()
   m_expression = Field()
   propertyIndex = Field()
 
@@ -146,6 +154,19 @@ class QPropertyChangeTrigger(QPropertyObserver):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.GET
+  def _getTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QPropertyChangeTrigger::target'.
+    """
+    #  reads the data member QPointer<QObject> QPropertyChangeTrigger::target
+    address = self.uglySide.call(
+        'ritual_get_22QPropertyChangeTrigger6target',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @m_expression.GET
   def _getM_expression(self) -> Optional[QQmlJavaScriptExpression]:

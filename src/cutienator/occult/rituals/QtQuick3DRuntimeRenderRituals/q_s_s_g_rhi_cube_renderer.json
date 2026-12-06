@@ -16,6 +16,23 @@
     ],
     "ritual_ZN19QSSGRhiCubeRendererD1Ev": ["nothing", "address"],
     "ritual_ZN19QSSGRhiCubeRendererC1Ev": ["address"],
-    "ritual_ZN19QSSGRhiCubeRendererC1ERKS_": ["address", "address"]
+    "ritual_ZN19QSSGRhiCubeRendererC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGRhiCubeRenderer6m_vbuf": ["address", "address"],
+    "ritual_set_19QSSGRhiCubeRenderer6m_vbuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiCubeRenderer6m_ibuf": ["address", "address"],
+    "ritual_set_19QSSGRhiCubeRenderer6m_ibuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRhiCubeRenderer__ssp_QSSGRhiBuffer": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRhiCubeRenderer__ssp_QSSGRhiBuffer": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRhiCubeRenderer__ssp_QSSGRhiBuffer": [
+      "nothing", "address"
+    ]
   }
 }

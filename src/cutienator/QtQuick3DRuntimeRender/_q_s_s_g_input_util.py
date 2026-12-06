@@ -18,11 +18,22 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QIODevice, QString
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QString = WAIT['QString']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
@@ -37,19 +48,13 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGInputUtil yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  Every function of Qt's QSSGInputUtil that has a ritual and that Python can
+  call so far, 2 names in all: 'getStreamForFile', 'getStreamForTextureFile'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSharedPointer<QIODevice> QSSGInputUtil::getStreamForFile(const
-    QString &inPath, bool inQuiet, QString *outPath)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QSharedPointer<QIODevice>
-    QSSGInputUtil::getStreamForTextureFile(const QString &inPath, bool
-    inQuiet, QString *outPath, FileType *outFileType)': gives a type Python
-    has no way to take yet.
   - Qt's 'QSSGInputUtil::~QSSGInputUtil()': the destructor: Python removes
     its C++ QSSGInputUtil by it, and has no other use for it.
 
@@ -65,9 +70,6 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGInputUtil back gives a copy the ritual made for
     Python, in a new cute QSSGInputUtil.
-  - Each name of Qt's QSSGInputUtil that has no cute function yet,
-    'getStreamForFile', 'getStreamForTextureFile', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGInputUtil, each a class in here as in
@@ -87,6 +89,122 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  @overload(str, bool)
+  @overload(str, bool, QString)
+  @overload(str, bool, NoneType)
+  def getStreamForFile(
+      inPath: str,
+      inQuiet: bool = False,
+      outPath: Optional[QString] = None,
+  ) -> Optional[QIODevice]:
+    """
+    Calls Qt's 'QSharedPointer<QIODevice>
+    QSSGInputUtil::getStreamForFile(const QString &inPath, bool inQuiet,
+    QString *outPath)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssginpututil.html#getStreamForFile
+
+    Parameters
+    ----------
+
+    inPath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    inQuiet : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    outPath : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QIODevice]
+      The cute object the QSharedPointer<QIODevice> Qt gave back points at,
+      which holds a copy of it, so the object lives as long as Python holds
+      it; None when it points at none.
+    """
+    #  QSharedPointer<QIODevice> QSSGInputUtil::getStreamForFile(const
+    #      QString &inPath, bool inQuiet, QString *outPath)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN13QSSGInputUtil16getStreamForFileERK7QStringbPS0_',
+        inPath, inQuiet, CuteMixin._addressOf(outPath),
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGInputUtil__qsp_QIODevice')
+
+  @staticmethod
+  @overload(str)
+  @overload(str, bool)
+  @overload(str, bool, QString)
+  @overload(str, bool, NoneType)
+  @overload(str, bool, QString, int)
+  @overload(str, bool, QString, NoneType)
+  @overload(str, bool, NoneType, int)
+  @overload(str, bool, NoneType, NoneType)
+  def getStreamForTextureFile(
+      inPath: str,
+      inQuiet: bool = False,
+      outPath: Optional[QString] = None,
+      outFileType: Optional[int] = None,
+  ) -> Optional[QIODevice]:
+    """
+    Calls Qt's 'QSharedPointer<QIODevice>
+    QSSGInputUtil::getStreamForTextureFile(const QString &inPath, bool
+    inQuiet, QString *outPath, FileType *outFileType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssginpututil.html#getStreamForTextureFile
+
+    Parameters
+    ----------
+
+    inPath : str
+      Passed on as it is: a QString is made of it for the call.
+
+    inQuiet : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    outPath : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    outFileType : Optional[int]
+      The address of a 'QSSGInputUtil::FileType', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QIODevice]
+      The cute object the QSharedPointer<QIODevice> Qt gave back points at,
+      which holds a copy of it, so the object lives as long as Python holds
+      it; None when it points at none.
+    """
+    #  QSharedPointer<QIODevice> QSSGInputUtil::getStreamForTextureFile(const
+    #      QString &inPath, bool inQuiet, QString *outPath, FileType
+    #      *outFileType)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN13QSSGInputUtil23getStreamForTextureFileERK7QStringbPS0_P'
+        'NS_8FileTypeE',
+        inPath, inQuiet, CuteMixin._addressOf(outPath), outFileType,
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGInputUtil__qsp_QIODevice')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,31 +311,3 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def getStreamForFile(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QIODevice> QSSGInputUtil::getStreamForFile(const
-    QString &inPath, bool inQuiet, QString *outPath)': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGInputUtil.getStreamForFile' has no cute function yet. Qt's "
-        "'QSharedPointer<QIODevice> QSSGInputUtil::getStreamForFile(const "
-        "QString &inPath, bool inQuiet, QString *outPath)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def getStreamForTextureFile(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QIODevice>
-    QSSGInputUtil::getStreamForTextureFile(const QString &inPath, bool
-    inQuiet, QString *outPath, FileType *outFileType)': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGInputUtil.getStreamForTextureFile' has no cute function yet. "
-        "Qt's 'QSharedPointer<QIODevice> "
-        "QSSGInputUtil::getStreamForTextureFile(const QString &inPath, bool "
-        "inQuiet, QString *outPath, FileType *outFileType)': gives a type "
-        "Python has no way to take yet.")

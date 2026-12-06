@@ -62,11 +62,13 @@ class QMenuBarPrivate(QWidgetPrivate):
   '_q_updateLayout', 'isVisible', 'menuRect', 'handleReparent',
   'getPlatformMenu', 'findInsertionPlatformMenu', 'copyActionToPlatformMenu',
   'indexOf'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QMenuBarPrivate that Python can read are attributes, 13 in
-  all: 'itemsDirty', 'shortcutIndexMap', 'actionRects', 'mouseDown',
-  'closePopupMode', 'defaultPopDown', 'popupState', 'keyboardState',
-  'altPressed', 'extension', 'doChildEffects', 'hiddenActions',
-  'platformMenuBar'; see the section 'NAMESPACE'.
+  members of Qt's QMenuBarPrivate that Python can read are attributes, 20 in
+  all: 'itemsDirty', 'shortcutIndexMap', 'actionRects', 'hoverAction',
+  'currentAction', 'mouseDown', 'closePopupMode', 'defaultPopDown',
+  'popupState', 'activeMenu', 'keyboardState', 'altPressed',
+  'keyboardFocusWidget', 'leftWidget', 'rightWidget', 'extension',
+  'doChildEffects', 'hiddenActions', 'defaultAction', 'platformMenuBar'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +77,30 @@ class QMenuBarPrivate(QWidgetPrivate):
     what 'QMenuBar *QMenuBarPrivate::q_func()' takes.
   - Qt's 'QMenuBarPrivate::~QMenuBarPrivate()': the destructor: Python never
     removes a C++ QMenuBarPrivate.
+  - Qt's 'writes the data member QPointer<QAction>
+    QMenuBarPrivate::hoverAction': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QAction>
+    QMenuBarPrivate::currentAction': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QMenu>
+    QMenuBarPrivate::activeMenu': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMenuBarPrivate::keyboardFocusWidget': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMenuBarPrivate::leftWidget': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QMenuBarPrivate::rightWidget': a data member of a type Python has no way
+    to hand over yet.
   - Qt's 'writes the data member QMenuBarExtension *
     QMenuBarPrivate::extension': a data member of a type Python has no way to
     hand over yet.
+  - Qt's 'writes the data member QPointer<QAction>
+    QMenuBarPrivate::defaultAction': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -122,15 +145,22 @@ class QMenuBarPrivate(QWidgetPrivate):
   itemsDirty = Field()
   shortcutIndexMap = Field()
   actionRects = Field()
+  hoverAction = Field()
+  currentAction = Field()
   mouseDown = Field()
   closePopupMode = Field()
   defaultPopDown = Field()
   popupState = Field()
+  activeMenu = Field()
   keyboardState = Field()
   altPressed = Field()
+  keyboardFocusWidget = Field()
+  leftWidget = Field()
+  rightWidget = Field()
   extension = Field()
   doChildEffects = Field()
   hiddenActions = Field()
+  defaultAction = Field()
   platformMenuBar = Field()
 
   #  Virtual Variables
@@ -174,6 +204,27 @@ class QMenuBarPrivate(QWidgetPrivate):
     from ..QtCore import QRect
     return QList[QRect]._cuteInside(address, self)
 
+  @hoverAction.GET
+  def _getHoverAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction> QMenuBarPrivate::hoverAction'.
+    """
+    #  reads the data member QPointer<QAction> QMenuBarPrivate::hoverAction
+    address = self.uglySide.call('ritual_get_15QMenuBarPrivate11hoverAction')
+    return QAction._cuteAt(address)
+
+  @currentAction.GET
+  def _getCurrentAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction>
+    QMenuBarPrivate::currentAction'.
+    """
+    #  reads the data member QPointer<QAction> QMenuBarPrivate::currentAction
+    address = self.uglySide.call(
+        'ritual_get_15QMenuBarPrivate13currentAction',
+    )
+    return QAction._cuteAt(address)
+
   @mouseDown.GET
   def _getMouseDown(self) -> int:
     """
@@ -206,6 +257,16 @@ class QMenuBarPrivate(QWidgetPrivate):
     #  reads the data member uint QMenuBarPrivate::popupState
     return self.uglySide.call('ritual_get_15QMenuBarPrivate10popupState')
 
+  @activeMenu.GET
+  def _getActiveMenu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu> QMenuBarPrivate::activeMenu'.
+    """
+    #  reads the data member QPointer<QMenu> QMenuBarPrivate::activeMenu
+    address = self.uglySide.call('ritual_get_15QMenuBarPrivate10activeMenu')
+    from . import QMenu
+    return QMenu._cuteAt(address)
+
   @keyboardState.GET
   def _getKeyboardState(self) -> int:
     """
@@ -221,6 +282,40 @@ class QMenuBarPrivate(QWidgetPrivate):
     """
     #  reads the data member uint QMenuBarPrivate::altPressed
     return self.uglySide.call('ritual_get_15QMenuBarPrivate10altPressed')
+
+  @keyboardFocusWidget.GET
+  def _getKeyboardFocusWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QMenuBarPrivate::keyboardFocusWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QMenuBarPrivate::keyboardFocusWidget
+    address = self.uglySide.call(
+        'ritual_get_15QMenuBarPrivate19keyboardFocusWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @leftWidget.GET
+  def _getLeftWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QMenuBarPrivate::leftWidget'.
+    """
+    #  reads the data member QPointer<QWidget> QMenuBarPrivate::leftWidget
+    address = self.uglySide.call('ritual_get_15QMenuBarPrivate10leftWidget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @rightWidget.GET
+  def _getRightWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QMenuBarPrivate::rightWidget'.
+    """
+    #  reads the data member QPointer<QWidget> QMenuBarPrivate::rightWidget
+    address = self.uglySide.call('ritual_get_15QMenuBarPrivate11rightWidget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @extension.GET
   def _getExtension(self) -> Optional[int]:
@@ -251,6 +346,18 @@ class QMenuBarPrivate(QWidgetPrivate):
         'ritual_get_15QMenuBarPrivate13hiddenActions',
     )
     return QList[QAction]._cuteInside(address, self)
+
+  @defaultAction.GET
+  def _getDefaultAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction>
+    QMenuBarPrivate::defaultAction'.
+    """
+    #  reads the data member QPointer<QAction> QMenuBarPrivate::defaultAction
+    address = self.uglySide.call(
+        'ritual_get_15QMenuBarPrivate13defaultAction',
+    )
+    return QAction._cuteAt(address)
 
   @platformMenuBar.GET
   def _getPlatformMenuBar(self) -> Optional[QPlatformMenuBar]:

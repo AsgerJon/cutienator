@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from ..QtCore import QObject
 from . import QQmlDelegateModelItem
 
@@ -37,7 +39,9 @@ class QQmlDMObjectData(QQmlDelegateModelItem):
   Every function of Qt's QQmlDMObjectData that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'modelData',
   'modelDataChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlDMObjectData that Python can read are attributes, 1 in all:
+  'm_modelData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,6 +52,9 @@ class QQmlDMObjectData(QQmlDelegateModelItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlDMObjectData::initProxy()':
     gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQmlDMObjectData::m_modelData': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -94,12 +101,29 @@ class QQmlDMObjectData(QQmlDelegateModelItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDMObjectData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_modelData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_modelData.GET
+  def _getM_modelData(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject> QQmlDMObjectData::m_modelData'.
+    """
+    #  reads the data member QPointer<QObject> QQmlDMObjectData::m_modelData
+    address = self.uglySide.call(
+        'ritual_get_16QQmlDMObjectData11m_modelData',
+    )
+    return QObject._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -55,7 +55,7 @@ class QDBusMenuBar(QPlatformMenuBar):
   'syncMenu', 'handleReparent', 'menuForTag', 'createMenu'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QDBusMenuBar that Python can read are
-  attributes, 5 in all: 'm_menu', 'm_menuAdaptor', 'm_menuItems',
+  attributes, 6 in all: 'm_menu', 'm_menuAdaptor', 'm_menuItems', 'm_window',
   'm_windowId', 'm_objectPath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -67,6 +67,8 @@ class QDBusMenuBar(QPlatformMenuBar):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDBusMenuBar::~QDBusMenuBar()': the destructor: Python never
     removes a C++ QDBusMenuBar.
+  - Qt's 'writes the data member QPointer<QWindow> QDBusMenuBar::m_window': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -126,6 +128,7 @@ class QDBusMenuBar(QPlatformMenuBar):
   m_menu = Field()
   m_menuAdaptor = Field()
   m_menuItems = Field()
+  m_window = Field()
   m_windowId = Field()
   m_objectPath = Field()
 
@@ -168,6 +171,16 @@ class QDBusMenuBar(QPlatformMenuBar):
     address = self.uglySide.call('ritual_get_12QDBusMenuBar11m_menuItems')
     from . import QDBusPlatformMenuItem
     return QHash['quint64', QDBusPlatformMenuItem]._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QPointer<QWindow> QDBusMenuBar::m_window'.
+    """
+    #  reads the data member QPointer<QWindow> QDBusMenuBar::m_window
+    address = self.uglySide.call('ritual_get_12QDBusMenuBar8m_window')
+    from . import QWindow
+    return QWindow._cuteAt(address)
 
   @m_windowId.GET
   def _getM_windowId(self) -> int:

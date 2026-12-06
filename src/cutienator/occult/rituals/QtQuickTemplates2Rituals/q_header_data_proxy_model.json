@@ -106,6 +106,10 @@
     ],
     "ritual_own_ZNK21QHeaderDataProxyModel9roleNamesEv": [
       "address", "address"
+    ],
+    "ritual_get_21QHeaderDataProxyModel7m_model": ["address", "address"],
+    "ritual_set_21QHeaderDataProxyModel7m_model": [
+      "nothing", "address", "address"
     ]
   }
 }

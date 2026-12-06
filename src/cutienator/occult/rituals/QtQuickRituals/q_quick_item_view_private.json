@@ -588,6 +588,10 @@
     ],
     "ritual_set_21QQuickItemViewPrivate16unrequestedItems": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate5model": ["address", "address"],
+    "ritual_set_21QQuickItemViewPrivate5model": [
+      "nothing", "address", "address"
     ]
   }
 }

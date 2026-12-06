@@ -25,27 +25,31 @@ from ..QtQuick3DUtils import QSSGRenderTextureCubeFace
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QByteArray
   from ..QtGui import QRhiRenderPassDescriptor
   from . import QSSGLayerRenderData, QSSGParticlesRenderable
   from . import QSSGReflectionMapEntry, QSSGRenderCamera, QSSGRenderModel
-  from . import QSSGRhiContext, QSSGRhiGraphicsPipelineState
+  from . import QSSGRenderer, QSSGRhiContext, QSSGRhiGraphicsPipelineState
   from . import QSSGRhiShaderPipeline, QSSGRhiShaderResourceBindingList
-  from . import QSSGShaderFeatures
+  from . import QSSGShaderFeatures, QSSGShaderParticleMaterialKeyProperties
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
   QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
   QSSGParticlesRenderable = WAIT['QSSGParticlesRenderable']
   QSSGReflectionMapEntry = WAIT['QSSGReflectionMapEntry']
   QSSGRenderCamera = WAIT['QSSGRenderCamera']
   QSSGRenderModel = WAIT['QSSGRenderModel']
+  QSSGRenderer = WAIT['QSSGRenderer']
   QSSGRhiContext = WAIT['QSSGRhiContext']
   QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
   QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
   QSSGRhiShaderResourceBindingList = WAIT['QSSGRhiShaderResourceBindingList']
   QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
+  QSSGShaderParticleMaterialKeyProperties = WAIT['QSSGShaderParticleMaterialKeyProperties']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -65,7 +69,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGParticleRenderer that has a ritual and that
-  Python can call so far, 6 names in all: 'updateUniformsForParticleModel',
+  Python can call so far, 8 names in all: 'updateUniformsForParticleModel',
+  'getShaderPipelineParticles', 'generateRhiShaderPipeline',
   'rhiPrepareRenderable', 'rhiRenderRenderable', 'prepareParticlesForModel',
   'particleShaderFeatures', 'setShaderCacheEnabled'. It can be made from
   Python, in 2 ways; see '__init__'.
@@ -78,16 +83,6 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     QSSGRhiContext *rhiCtx, char *ubufData, QSSGParticlesRenderable
     &renderable, const QSSGRenderCameraList &cameras)': names
     'QSSGRenderCameraList', which has no cute class yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer &renderer,
-    QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGParticleRenderer::generateRhiShaderPipeline(QSSGRenderer &renderer,
-    QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet, QByteArray &shaderString, const
-    QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': gives a
-    type Python has no way to take yet.
   - Qt's 'QSSGParticleRenderer::~QSSGParticleRenderer()': the destructor:
     Python removes its C++ QSSGParticleRenderer by it, and has no other use
     for it.
@@ -105,7 +100,6 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGParticleRenderer back gives a copy the ritual
     made for Python, in a new cute QSSGParticleRenderer.
   - Each name of Qt's QSSGParticleRenderer that has no cute function yet,
-    'generateRhiShaderPipeline', 'getShaderPipelineParticles',
     'updateUniformsForParticles', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -163,6 +157,135 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(shaderPipeline), ubufData[0],
         CuteMixin._addressOf(model), offset,
     )
+
+  @staticmethod
+  @overload(QSSGRenderer, QSSGParticlesRenderable, QSSGShaderFeatures)
+  def getShaderPipelineParticles(
+      renderer: QSSGRenderer,
+      inRenderable: QSSGParticlesRenderable,
+      inFeatureSet: QSSGShaderFeatures,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer &renderer,
+    QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
+    &inFeatureSet)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inRenderable : QSSGParticlesRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inFeatureSet : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer
+    #      &renderer, QSSGParticlesRenderable &inRenderable, const
+    #      QSSGShaderFeatures &inFeatureSet)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN20QSSGParticleRenderer26getShaderPipelineParticlesER12QSS'
+        'GRendererR23QSSGParticlesRenderableRK18QSSGShaderFeatures',
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(inRenderable),
+        CuteMixin._valueOf(inFeatureSet),
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGParticleRenderer__ssp_QSSGRhiShaderPipeline')
+
+  @staticmethod
+  @overload(
+      QSSGRenderer, QSSGParticlesRenderable, QSSGShaderFeatures, QByteArray,
+      QSSGShaderParticleMaterialKeyProperties,
+  )
+  def generateRhiShaderPipeline(
+      renderer: QSSGRenderer,
+      inRenderable: QSSGParticlesRenderable,
+      inFeatureSet: QSSGShaderFeatures,
+      shaderString: QByteArray,
+      shaderKeyProperties: QSSGShaderParticleMaterialKeyProperties,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGParticleRenderer::generateRhiShaderPipeline(QSSGRenderer &renderer,
+    QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
+    &inFeatureSet, QByteArray &shaderString, const
+    QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inRenderable : QSSGParticlesRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inFeatureSet : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    shaderString : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderKeyProperties : QSSGShaderParticleMaterialKeyProperties
+      Passed on as a value: Qt reads the C++
+      QSSGShaderParticleMaterialKeyProperties, which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGParticleRenderer::generateRhiShaderPipeline(QSSGRenderer
+    #      &renderer, QSSGParticlesRenderable &inRenderable, const
+    #      QSSGShaderFeatures &inFeatureSet, QByteArray &shaderString, const
+    #      QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN20QSSGParticleRenderer25generateRhiShaderPipelineER12QSSG'
+        'RendererR23QSSGParticlesRenderableRK18QSSGShaderFeaturesR10QByteAr'
+        'rayRK39QSSGShaderParticleMaterialKeyProperties',
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(inRenderable),
+        CuteMixin._valueOf(inFeatureSet), CuteMixin._addressOf(shaderString),
+        CuteMixin._valueOf(shaderKeyProperties),
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGParticleRenderer__ssp_QSSGRhiShaderPipeline')
 
   @staticmethod
   @overload(
@@ -1004,41 +1127,6 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def generateRhiShaderPipeline(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGParticleRenderer::generateRhiShaderPipeline(QSSGRenderer &renderer,
-    QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet, QByteArray &shaderString, const
-    QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGParticleRenderer.generateRhiShaderPipeline' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGParticleRenderer::generateRhiShaderPipeline(QSSGRenderer "
-        "&renderer, QSSGParticlesRenderable &inRenderable, const "
-        "QSSGShaderFeatures &inFeatureSet, QByteArray &shaderString, const "
-        "QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getShaderPipelineParticles(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer &renderer,
-    QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGParticleRenderer.getShaderPipelineParticles' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer "
-        "&renderer, QSSGParticlesRenderable &inRenderable, const "
-        "QSSGShaderFeatures &inFeatureSet)': gives a type Python has no way "
-        "to take yet.")
 
   @staticmethod
   def updateUniformsForParticles(*__, **_) -> Never:

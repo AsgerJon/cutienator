@@ -32,6 +32,12 @@
     "ritual_method_list_QQuick3DShaderUtilsRenderPassDepthTextureAttachment": ["address"],
     "ritual_own_ZN51QQuick3DShaderUtilsRenderPassDepthTextureAttachment12cloneCommandEv": [
       "address", "address"
+    ],
+    "ritual_get_51QQuick3DShaderUtilsRenderPassDepthTextureAttachment6target": [
+      "address", "address"
+    ],
+    "ritual_set_51QQuick3DShaderUtilsRenderPassDepthTextureAttachment6target": [
+      "nothing", "address", "address"
     ]
   }
 }

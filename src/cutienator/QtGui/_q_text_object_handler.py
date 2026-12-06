@@ -45,14 +45,17 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QTextObjectHandler yet. It can be made from Python, in
   2 ways; see '__init__'. The data members of Qt's QTextObjectHandler that
-  Python can read are attributes, 1 in all: 'iface'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 2 in all: 'iface', 'component'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextObjectHandler::~QTextObjectHandler()': the destructor: Python
     removes its C++ QTextObjectHandler by it, and has no other use for it.
+  - Qt's 'writes the data member QPointer<QObject>
+    QTextObjectHandler::component': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -96,6 +99,7 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   iface = Field()
+  component = Field()
 
   #  Virtual Variables
 
@@ -113,6 +117,16 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_18QTextObjectHandler5iface')
     from . import QTextObjectInterface
     return QTextObjectInterface._cuteAt(address)
+
+  @component.GET
+  def _getComponent(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject> QTextObjectHandler::component'.
+    """
+    #  reads the data member QPointer<QObject> QTextObjectHandler::component
+    address = self.uglySide.call('ritual_get_18QTextObjectHandler9component')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

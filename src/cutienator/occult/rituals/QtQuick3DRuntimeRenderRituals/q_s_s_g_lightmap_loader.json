@@ -34,6 +34,18 @@
       "nothing", "address"
     ],
     "ritual_get_18QSSGLightmapLoader1d": ["address", "address"],
-    "ritual_set_18QSSGLightmapLoader1d": ["nothing", "address", "address"]
+    "ritual_set_18QSSGLightmapLoader1d": ["nothing", "address", "address"],
+    "ritual_get_QSSGLightmapLoader__qsp_QSSGLightmapLoader": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGLightmapLoader__qsp_QSSGLightmapLoader": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGLightmapLoader__qsp_QSSGLightmapLoader": [
+      "nothing", "address"
+    ],
+    "ritual_get_QSSGLightmapLoader__qsp_QIODevice": ["address", "address"],
+    "ritual_share_QSSGLightmapLoader__qsp_QIODevice": ["address", "address"],
+    "ritual_drop_QSSGLightmapLoader__qsp_QIODevice": ["nothing", "address"]
   }
 }

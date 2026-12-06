@@ -33,6 +33,10 @@
     "ritual_get_19QActionGroupPrivate15exclusionPolicy": ["int", "address"],
     "ritual_set_19QActionGroupPrivate15exclusionPolicy": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_19QActionGroupPrivate7current": ["address", "address"],
+    "ritual_set_19QActionGroupPrivate7current": [
+      "nothing", "address", "address"
     ]
   }
 }

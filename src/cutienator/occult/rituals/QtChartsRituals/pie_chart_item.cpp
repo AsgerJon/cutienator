@@ -1533,3 +1533,25 @@ void ritual_set_12PieChartItem12m_sliceItems(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  reads the data member QPointer<QPieSeries> PieChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QPieSeries *ritual_get_12PieChartItem8m_series(PieChartItem *self) {
+  return (self->m_series).data();
+}
+
+//  writes the data member QPointer<QPieSeries> PieChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieChartItem8m_series(
+    PieChartItem *self,
+    QPieSeries *value) {
+  self->m_series = QPointer<QPieSeries>(value);
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

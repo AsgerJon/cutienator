@@ -68,20 +68,27 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
   'bytesAvailable', 'isChunked', 'isConnectionCloseEnabled', 'isCompressed',
   'removeAutoDecompressHeader'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QHttpNetworkReplyPrivate that Python
-  can read are attributes, 25 in all: 'request', 'ssl', 'errorString',
+  can read are attributes, 27 in all: 'request', 'ssl', 'errorString',
   'bodyLength', 'contentRead', 'totalProgress', 'fragment',
   'chunkedTransferEncoding', 'connectionCloseEnabled',
   'forceConnectionCloseEnabled', 'lastChunkRead', 'currentChunkSize',
   'currentChunkRead', 'readBufferMaxSize', 'totallyUploadedData',
-  'removedContentLength', 'httpErrorCode', 'autoDecompress', 'responseData',
-  'requestIsPrepared', 'pipeliningUsed', 'h2Used', 'downstreamLimited',
-  'userProvidedDownloadBuffer', 'redirectUrl'; see the section 'NAMESPACE'.
+  'removedContentLength', 'connection', 'connectionChannel', 'httpErrorCode',
+  'autoDecompress', 'responseData', 'requestIsPrepared', 'pipeliningUsed',
+  'h2Used', 'downstreamLimited', 'userProvidedDownloadBuffer', 'redirectUrl';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QHttpNetworkReplyPrivate::~QHttpNetworkReplyPrivate()': the
     destructor: Python never removes a C++ QHttpNetworkReplyPrivate.
+  - Qt's 'writes the data member QPointer<QHttpNetworkConnection>
+    QHttpNetworkReplyPrivate::connection': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QHttpNetworkConnectionChannel>
+    QHttpNetworkReplyPrivate::connectionChannel': a data member of a type
+    Python has no way to hand over yet.
   - Qt's 'writes the data member char *
     QHttpNetworkReplyPrivate::userProvidedDownloadBuffer': a data member of a
     type Python has no way to hand over yet.
@@ -174,6 +181,8 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
   readBufferMaxSize = Field()
   totallyUploadedData = Field()
   removedContentLength = Field()
+  connection = Field()
+  connectionChannel = Field()
   httpErrorCode = Field()
   autoDecompress = Field()
   responseData = Field()
@@ -374,6 +383,34 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
     return self.uglySide.call(
         'ritual_get_24QHttpNetworkReplyPrivate20removedContentLength',
     )
+
+  @connection.GET
+  def _getConnection(self) -> Optional[QHttpNetworkConnection]:
+    """
+    Reads Qt's data member 'QPointer<QHttpNetworkConnection>
+    QHttpNetworkReplyPrivate::connection'.
+    """
+    #  reads the data member QPointer<QHttpNetworkConnection>
+    #      QHttpNetworkReplyPrivate::connection
+    address = self.uglySide.call(
+        'ritual_get_24QHttpNetworkReplyPrivate10connection',
+    )
+    from . import QHttpNetworkConnection
+    return QHttpNetworkConnection._cuteAt(address)
+
+  @connectionChannel.GET
+  def _getConnectionChannel(self) -> Optional[QHttpNetworkConnectionChannel]:
+    """
+    Reads Qt's data member 'QPointer<QHttpNetworkConnectionChannel>
+    QHttpNetworkReplyPrivate::connectionChannel'.
+    """
+    #  reads the data member QPointer<QHttpNetworkConnectionChannel>
+    #      QHttpNetworkReplyPrivate::connectionChannel
+    address = self.uglySide.call(
+        'ritual_get_24QHttpNetworkReplyPrivate17connectionChannel',
+    )
+    from . import QHttpNetworkConnectionChannel
+    return QHttpNetworkConnectionChannel._cuteAt(address)
 
   @httpErrorCode.GET
   def _getHttpErrorCode(self) -> QNetworkReply.NetworkError:

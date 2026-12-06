@@ -59,8 +59,19 @@ class ChangeListContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   has a ritual and that Python can call so far, 3 names in all: 'init',
   'redo', 'undo'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's qdesigner_internal::ChangeListContentsCommand that
-  Python can read are attributes, 3 in all: 'm_oldItemsState',
-  'm_newItemsState', 'm_iconCache'; see the section 'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'm_listWidget', 'm_comboBox',
+  'm_oldItemsState', 'm_newItemsState', 'm_iconCache'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QListWidget>
+    qdesigner_internal::ChangeListContentsCommand::m_listWidget': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QComboBox>
+    qdesigner_internal::ChangeListContentsCommand::m_comboBox': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -99,6 +110,8 @@ class ChangeListContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_listWidget = Field()
+  m_comboBox = Field()
   m_oldItemsState = Field()
   m_newItemsState = Field()
   m_iconCache = Field()
@@ -108,6 +121,36 @@ class ChangeListContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_listWidget.GET
+  def _getM_listWidget(self) -> Optional[QListWidget]:
+    """
+    Reads Qt's data member 'QPointer<QListWidget>
+    qdesigner_internal::ChangeListContentsCommand::m_listWidget'.
+    """
+    #  reads the data member QPointer<QListWidget>
+    #      qdesigner_internal::ChangeListContentsCommand::m_listWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ChangeListContentsCommand12m_list'
+        'Widget',
+    )
+    from ..QtWidgets import QListWidget
+    return QListWidget._cuteAt(address)
+
+  @m_comboBox.GET
+  def _getM_comboBox(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QPointer<QComboBox>
+    qdesigner_internal::ChangeListContentsCommand::m_comboBox'.
+    """
+    #  reads the data member QPointer<QComboBox>
+    #      qdesigner_internal::ChangeListContentsCommand::m_comboBox
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ChangeListContentsCommand10m_comb'
+        'oBox',
+    )
+    from ..QtWidgets import QComboBox
+    return QComboBox._cuteAt(address)
 
   @m_oldItemsState.GET
   def _getM_oldItemsState(self) -> qdesigner_internal.ListContents:

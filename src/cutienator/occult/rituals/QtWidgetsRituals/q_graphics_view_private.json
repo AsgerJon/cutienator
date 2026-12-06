@@ -432,6 +432,10 @@
     ],
     "ritual_set_20QGraphicsViewPrivate13exposedRegion": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate5scene": ["address", "address"],
+    "ritual_set_20QGraphicsViewPrivate5scene": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -55,6 +55,12 @@
     ],
     "ritual_set_33QAbstractObjectRegistryRefPrivate6m_data": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_33QAbstractObjectRegistryRefPrivate10m_registry": [
+      "address", "address"
+    ],
+    "ritual_set_33QAbstractObjectRegistryRefPrivate10m_registry": [
+      "nothing", "address", "address"
     ]
   }
 }

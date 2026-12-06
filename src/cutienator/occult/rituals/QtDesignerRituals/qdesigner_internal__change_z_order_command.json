@@ -31,6 +31,18 @@
     ],
     "ritual_set_18qdesigner_internal19ChangeZOrderCommand17m_oldParentZOrder": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19ChangeZOrderCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19ChangeZOrderCommand8m_widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19ChangeZOrderCommand14m_oldPreceding": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19ChangeZOrderCommand14m_oldPreceding": [
+      "nothing", "address", "address"
     ]
   }
 }

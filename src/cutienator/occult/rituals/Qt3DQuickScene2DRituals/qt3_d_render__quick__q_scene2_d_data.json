@@ -38,6 +38,21 @@
     ],
     "ritual_set_10Qt3DRender5Quick12QScene2DData12mouseEnabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick12QScene2DData12sharedObject": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick12QScene2DData12sharedObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSharedObject": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSharedObject": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSharedObject": [
+      "nothing", "address"
     ]
   }
 }

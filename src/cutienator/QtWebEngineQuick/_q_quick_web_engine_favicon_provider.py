@@ -22,14 +22,16 @@ from ..occult import Rituals
 from ..QtQuick import QQuickAsyncImageProvider
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QSize, QUrl
   from ..QtQuick import QQuickImageResponse
+  from . import FaviconImageResponse
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  FaviconImageResponse = WAIT['FaviconImageResponse']
   QSize = WAIT['QSize']
   QUrl = WAIT['QUrl']
 
@@ -51,10 +53,10 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
   -----------
 
   Every function of Qt's QQuickWebEngineFaviconProvider that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'identifier', 'faviconProviderUrlBase', 'faviconProviderUrl', 'isIconUrl',
-  'requestImageResponse'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'requestImageResponse', 'imageResponseRequested'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +65,6 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     one of Qt's own inner workings.
   - Qt's 'int QQuickWebEngineFaviconProvider::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickWebEngineFaviconProvider::imageResponseRequested(
-    QPointer<FaviconImageResponse> faviconResponse)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,9 +85,6 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
   - Qt tells when it has removed the C++ QQuickWebEngineFaviconProvider.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickWebEngineFaviconProvider that has no cute
-    function yet, 'imageResponseRequested', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,16 +399,30 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     from ..QtQuick import QQuickImageResponse
     return QQuickImageResponse._cuteAt(address)
 
-  @staticmethod
-  def imageResponseRequested(*__, **_) -> Never:
+  @overload(FaviconImageResponse)
+  @overload(NoneType)
+  def imageResponseRequested(
+      self,
+      faviconResponse: Optional[FaviconImageResponse],
+  ) -> None:
     """
-    Qt's 'void QQuickWebEngineFaviconProvider::imageResponseRequested(
-    QPointer<FaviconImageResponse> faviconResponse)': takes a type Python has
-    no way to hand over yet.
+    Calls Qt's 'void QQuickWebEngineFaviconProvider::imageResponseRequested(
+    QPointer<FaviconImageResponse> faviconResponse)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebenginefaviconprovider.html
+
+    Parameters
+    ----------
+
+    faviconResponse : Optional[FaviconImageResponse]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickWebEngineFaviconProvider.imageResponseRequested' has no "
-        "cute function yet. Qt's 'void "
-        "QQuickWebEngineFaviconProvider::imageResponseRequested(QPointer<Fav"
-        "iconImageResponse> faviconResponse)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QQuickWebEngineFaviconProvider::imageResponseRequested(
+    #      QPointer<FaviconImageResponse> faviconResponse)
+    self.uglySide.call(
+        'ritual_ZN30QQuickWebEngineFaviconProvider22imageResponseRequestedE'
+        '8QPointerI20FaviconImageResponseE',
+        self._addressOf(faviconResponse),
+    )

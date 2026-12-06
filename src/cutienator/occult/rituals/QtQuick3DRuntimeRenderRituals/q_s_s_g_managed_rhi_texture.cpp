@@ -67,3 +67,47 @@ void ritual_drop_QSSGManagedRhiTexture__QSSGManagedRhiTexture_Ptr(
     QSSGManagedRhiTexture::Ptr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssguserrenderpassmanager_p.h>
+
+//  reads the data member std::shared_ptr<QSSGUserRenderPassManager>
+//      QSSGManagedRhiTexture::m_manager
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGUserRenderPassManager> *ritual_get_21QSSGManagedRhiTexture9m_manager(
+    QSSGManagedRhiTexture *self) {
+  return new std::shared_ptr<QSSGUserRenderPassManager>(self->m_manager);
+}
+
+//  writes the data member std::shared_ptr<QSSGUserRenderPassManager>
+//      QSSGManagedRhiTexture::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGManagedRhiTexture9m_manager(
+    QSSGManagedRhiTexture *self,
+    const std::shared_ptr<QSSGUserRenderPassManager> *value) {
+  self->m_manager = value ? *value : std::shared_ptr<QSSGUserRenderPassManager>();
+}
+
+//  a std::shared_ptr<QSSGUserRenderPassManager> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGUserRenderPassManager *ritual_get_QSSGManagedRhiTexture__ssp_QSSGUserRenderPassManager(
+    std::shared_ptr<QSSGUserRenderPassManager> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGUserRenderPassManager> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGUserRenderPassManager> *ritual_share_QSSGManagedRhiTexture__ssp_QSSGUserRenderPassManager(
+    QSSGUserRenderPassManager *self) {
+  return new std::shared_ptr<QSSGUserRenderPassManager>(self);
+}
+
+//  a std::shared_ptr<QSSGUserRenderPassManager> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGManagedRhiTexture__ssp_QSSGUserRenderPassManager(
+    std::shared_ptr<QSSGUserRenderPassManager> *self) {
+  delete self;
+}

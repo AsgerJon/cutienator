@@ -46,8 +46,9 @@ class QQuickViewTransitionAttached(QObject):
   'destinationChanged', 'targetIndexesChanged', 'targetItemsChanged'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQuickViewTransitionAttached that
-  Python can read are attributes, 4 in all: 'm_destination',
-  'm_targetIndexes', 'm_targetItems', 'm_index'; see the section 'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'm_destination',
+  'm_targetIndexes', 'm_targetItems', 'm_item', 'm_index'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +64,9 @@ class QQuickViewTransitionAttached(QObject):
   - Qt's 'QQmlListProperty<QObject>
     QQuickViewTransitionAttached::targetItems()': gives a type Python has no
     way to take yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickViewTransitionAttached::m_item': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -135,6 +139,7 @@ class QQuickViewTransitionAttached(QObject):
   m_destination = Field()
   m_targetIndexes = Field()
   m_targetItems = Field()
+  m_item = Field()
   m_index = Field()
 
   #  Virtual Variables
@@ -191,6 +196,20 @@ class QQuickViewTransitionAttached(QObject):
         'ritual_get_28QQuickViewTransitionAttached13m_targetItems',
     )
     return QList[QObject]._cuteInside(address, self)
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickViewTransitionAttached::m_item'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickViewTransitionAttached::m_item
+    address = self.uglySide.call(
+        'ritual_get_28QQuickViewTransitionAttached6m_item',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @m_index.GET
   def _getM_index(self) -> int:

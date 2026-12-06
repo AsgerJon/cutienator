@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,7 +37,10 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
   can call so far, 7 names in all: 'metaObject', 'delegateStyle',
   'delegateStyleChanged', 'updateImplicitSize', 'maybeCreateColor',
   'maybeCreateGradient', 'maybeCreateImage'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQStyleKitDelegate that Python can read are attributes, 4
+  in all: 'm_delegateProperties', 'm_colorOverlay', 'm_gradientOverlay',
+  'm_imageOverlay'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,6 +49,18 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QQStyleKitDelegate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQStyleKitDelegateProperties>
+    QQStyleKitDelegate::m_delegateProperties': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQStyleKitDelegate::m_colorOverlay': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQStyleKitDelegate::m_gradientOverlay': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQStyleKitDelegate::m_imageOverlay': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -92,12 +109,79 @@ class QQStyleKitDelegate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitDelegate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_delegateProperties = Field()
+  m_colorOverlay = Field()
+  m_gradientOverlay = Field()
+  m_imageOverlay = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_delegateProperties.GET
+  def _getM_delegateProperties(
+      self,
+  ) -> Optional[QQStyleKitDelegateProperties]:
+    """
+    Reads Qt's data member 'QPointer<QQStyleKitDelegateProperties>
+    QQStyleKitDelegate::m_delegateProperties'.
+    """
+    #  reads the data member QPointer<QQStyleKitDelegateProperties>
+    #      QQStyleKitDelegate::m_delegateProperties
+    address = self.uglySide.call(
+        'ritual_get_18QQStyleKitDelegate20m_delegateProperties',
+    )
+    from . import QQStyleKitDelegateProperties
+    return QQStyleKitDelegateProperties._cuteAt(address)
+
+  @m_colorOverlay.GET
+  def _getM_colorOverlay(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQStyleKitDelegate::m_colorOverlay'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQStyleKitDelegate::m_colorOverlay
+    address = self.uglySide.call(
+        'ritual_get_18QQStyleKitDelegate14m_colorOverlay',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_gradientOverlay.GET
+  def _getM_gradientOverlay(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQStyleKitDelegate::m_gradientOverlay'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQStyleKitDelegate::m_gradientOverlay
+    address = self.uglySide.call(
+        'ritual_get_18QQStyleKitDelegate17m_gradientOverlay',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_imageOverlay.GET
+  def _getM_imageOverlay(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQStyleKitDelegate::m_imageOverlay'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQStyleKitDelegate::m_imageOverlay
+    address = self.uglySide.call(
+        'ritual_get_18QQStyleKitDelegate14m_imageOverlay',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

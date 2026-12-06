@@ -18,9 +18,10 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
+  from . import QIOQnxSource
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,10 +40,10 @@ class QQnxNativeServer(QObject):
   -----------
 
   Every function of Qt's QQnxNativeServer that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
   'newConnection', 'close', 'hasPendingConnections', 'isListening', 'listen',
-  'serverName', 'waitForNewConnection', 'onSourceClosed'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'nextPendingConnection', 'serverName', 'waitForNewConnection',
+  'onSourceClosed'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +57,6 @@ class QQnxNativeServer(QObject):
     *QQnxNativeServer::d_func()' takes.
   - Qt's 'QQnxNativeServer::~QQnxNativeServer()': the destructor: Python
     never removes a C++ QQnxNativeServer.
-  - Qt's 'QSharedPointer<QIOQnxSource>
-    QQnxNativeServer::nextPendingConnection()': gives a type Python has no
-    way to take yet.
 
   What has no ritual
   ------------------
@@ -79,9 +77,6 @@ class QQnxNativeServer(QObject):
   - Qt tells when it has removed the C++ QQnxNativeServer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQnxNativeServer that has no cute function yet,
-    'nextPendingConnection', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,6 +324,32 @@ class QQnxNativeServer(QObject):
         'ritual_ZN16QQnxNativeServer6listenERK7QString', name,
     )
 
+  def nextPendingConnection(self) -> Optional[QIOQnxSource]:
+    """
+    Calls Qt's 'QSharedPointer<QIOQnxSource>
+    QQnxNativeServer::nextPendingConnection()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqnxnativeserver.html#nextPendingConnection
+
+    Returns
+    -------
+
+    Optional[QIOQnxSource]
+      The cute object the QSharedPointer<QIOQnxSource> Qt gave back points
+      at, which holds a copy of it, so the object lives as long as Python
+      holds it; None when it points at none.
+    """
+    #  QSharedPointer<QIOQnxSource> QQnxNativeServer::nextPendingConnection()
+    address = self.uglySide.call(
+        'ritual_ZN16QQnxNativeServer21nextPendingConnectionEv',
+    )
+    from . import QIOQnxSource
+    return QIOQnxSource._cuteShared(
+        address,
+        'QtRemoteObjects',
+        'QQnxNativeServer__qsp_QIOQnxSource')
+
   @overload()
   @overload(int)
   def waitForNewConnection(self, msec: int = 0) -> Tuple[bool, bool]:
@@ -368,16 +389,3 @@ class QQnxNativeServer(QObject):
     """
     #  void QQnxNativeServer::onSourceClosed()
     self.uglySide.call('ritual_ZN16QQnxNativeServer14onSourceClosedEv')
-
-  @staticmethod
-  def nextPendingConnection(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QIOQnxSource>
-    QQnxNativeServer::nextPendingConnection()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQnxNativeServer.nextPendingConnection' has no cute function yet. "
-        "Qt's 'QSharedPointer<QIOQnxSource> "
-        "QQnxNativeServer::nextPendingConnection()': gives a type Python "
-        "has no way to take yet.")

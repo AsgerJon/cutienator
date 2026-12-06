@@ -113,3 +113,47 @@ const std::unique_ptr<QSSGPerFrameAllocator> *ritual_ZNK26QSSGRenderContextInter
     const QSSGRenderContextInterface *self) {
   return &(self->perFrameAllocator());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershaderlibrarymanager_p.h>
+
+//  reads the data member std::shared_ptr<QSSGShaderLibraryManager>
+//      QSSGRenderContextInterface::m_shaderLibraryManager
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGShaderLibraryManager> *ritual_get_26QSSGRenderContextInterface22m_shaderLibraryManager(
+    QSSGRenderContextInterface *self) {
+  return new std::shared_ptr<QSSGShaderLibraryManager>(self->m_shaderLibraryManager);
+}
+
+//  writes the data member std::shared_ptr<QSSGShaderLibraryManager>
+//      QSSGRenderContextInterface::m_shaderLibraryManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGRenderContextInterface22m_shaderLibraryManager(
+    QSSGRenderContextInterface *self,
+    const std::shared_ptr<QSSGShaderLibraryManager> *value) {
+  self->m_shaderLibraryManager = value ? *value : std::shared_ptr<QSSGShaderLibraryManager>();
+}
+
+//  a std::shared_ptr<QSSGShaderLibraryManager> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGShaderLibraryManager *ritual_get_QSSGRenderContextInterface__ssp_QSSGShaderLibraryManager(
+    std::shared_ptr<QSSGShaderLibraryManager> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGShaderLibraryManager> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGShaderLibraryManager> *ritual_share_QSSGRenderContextInterface__ssp_QSSGShaderLibraryManager(
+    QSSGShaderLibraryManager *self) {
+  return new std::shared_ptr<QSSGShaderLibraryManager>(self);
+}
+
+//  a std::shared_ptr<QSSGShaderLibraryManager> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRenderContextInterface__ssp_QSSGShaderLibraryManager(
+    std::shared_ptr<QSSGShaderLibraryManager> *self) {
+  delete self;
+}

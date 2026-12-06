@@ -83,17 +83,34 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   'contentData_count', 'contentData_at', 'contentData_clear',
   'defaultPalette', 'resolvedPopupType', 'resetContentItem'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickMenuPrivate that Python can read are attributes, 15 in all:
+  QQuickMenuPrivate that Python can read are attributes, 20 in all:
   'cascade', 'collapsibleSeparators', 'updatingCollapsedSeparators',
   'triedToCreateNativeMenu', 'hoverTimer', 'currentIndex', 'overlap',
-  'textPadding', 'contentData', 'delegate', 'title', 'icon', 'nativeItems',
-  'collapsedSeparators', 'lastDevicePixelRatio'; see the section 'NAMESPACE'.
+  'textPadding', 'parentMenu', 'currentItem', 'contentItem', 'contentData',
+  'contentModel', 'delegate', 'title', 'icon', 'nativeItems',
+  'collapsedSeparators', 'menuBar', 'lastDevicePixelRatio'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickMenu *QQuickMenuPrivate::q_func() const': takes in
     Python what 'QQuickMenu *QQuickMenuPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickMenu>
+    QQuickMenuPrivate::parentMenu': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickMenuItem>
+    QQuickMenuPrivate::currentItem': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickMenuPrivate::contentItem': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQmlObjectModel>
+    QQuickMenuPrivate::contentModel': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickMenuBar>
+    QQuickMenuPrivate::menuBar': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -400,12 +417,17 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   currentIndex = Field()
   overlap = Field()
   textPadding = Field()
+  parentMenu = Field()
+  currentItem = Field()
+  contentItem = Field()
   contentData = Field()
+  contentModel = Field()
   delegate = Field()
   title = Field()
   icon = Field()
   nativeItems = Field()
   collapsedSeparators = Field()
+  menuBar = Field()
   lastDevicePixelRatio = Field()
 
   #  Virtual Variables
@@ -486,6 +508,48 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
     #  reads the data member qreal QQuickMenuPrivate::textPadding
     return self.uglySide.call('ritual_get_17QQuickMenuPrivate11textPadding')
 
+  @parentMenu.GET
+  def _getParentMenu(self) -> Optional[QQuickMenu]:
+    """
+    Reads Qt's data member 'QPointer<QQuickMenu>
+    QQuickMenuPrivate::parentMenu'.
+    """
+    #  reads the data member QPointer<QQuickMenu>
+    #      QQuickMenuPrivate::parentMenu
+    address = self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate10parentMenu',
+    )
+    from . import QQuickMenu
+    return QQuickMenu._cuteAt(address)
+
+  @currentItem.GET
+  def _getCurrentItem(self) -> Optional[QQuickMenuItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickMenuItem>
+    QQuickMenuPrivate::currentItem'.
+    """
+    #  reads the data member QPointer<QQuickMenuItem>
+    #      QQuickMenuPrivate::currentItem
+    address = self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate11currentItem',
+    )
+    from . import QQuickMenuItem
+    return QQuickMenuItem._cuteAt(address)
+
+  @contentItem.GET
+  def _getContentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickMenuPrivate::contentItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickMenuPrivate::contentItem
+    address = self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate11contentItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
   @contentData.GET
   def _getContentData(self) -> QList[QObject]:
     """
@@ -500,6 +564,20 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
     )
     from ..QtCore import QObject
     return QList[QObject]._cuteInside(address, self)
+
+  @contentModel.GET
+  def _getContentModel(self) -> Optional[QQmlObjectModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlObjectModel>
+    QQuickMenuPrivate::contentModel'.
+    """
+    #  reads the data member QPointer<QQmlObjectModel>
+    #      QQuickMenuPrivate::contentModel
+    address = self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate12contentModel',
+    )
+    from ..QtQmlModels import QQmlObjectModel
+    return QQmlObjectModel._cuteAt(address)
 
   @delegate.GET
   def _getDelegate(self) -> Optional[QQmlComponent]:
@@ -563,6 +641,18 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
     )
     from ..QtQuick import QQuickItem
     return QSet[QQuickItem]._cuteInside(address, self)
+
+  @menuBar.GET
+  def _getMenuBar(self) -> Optional[QQuickMenuBar]:
+    """
+    Reads Qt's data member 'QPointer<QQuickMenuBar>
+    QQuickMenuPrivate::menuBar'.
+    """
+    #  reads the data member QPointer<QQuickMenuBar>
+    #      QQuickMenuPrivate::menuBar
+    address = self.uglySide.call('ritual_get_17QQuickMenuPrivate7menuBar')
+    from . import QQuickMenuBar
+    return QQuickMenuBar._cuteAt(address)
 
   @lastDevicePixelRatio.GET
   def _getLastDevicePixelRatio(self) -> float:

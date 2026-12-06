@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +25,10 @@ from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QShaderDataPrivate(Qt3DCore.QComponentPrivate):
@@ -40,17 +45,19 @@ class QShaderDataPrivate(Qt3DCore.QComponentPrivate):
 
   Every function of Qt's Qt3DRender::QShaderDataPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QShaderDataPrivate that Python can read are attributes, 1 in
+  all: 'm_propertyReader'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Qt3DRender::QShaderDataPrivate::QShaderDataPrivate(
-    PropertyReaderInterfacePtr reader)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'const QShaderData *Qt3DRender::QShaderDataPrivate::q_func() const':
     takes in Python what 'QShaderData
     *Qt3DRender::QShaderDataPrivate::q_func()' takes.
+  - Qt's 'writes the data member PropertyReaderInterfacePtr
+    Qt3DRender::QShaderDataPrivate::m_propertyReader': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -87,12 +94,38 @@ class QShaderDataPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QShaderDataPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_propertyReader = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyReader.GET
+  def _getM_propertyReader(
+      self,
+  ) -> Optional[Qt3DRender.PropertyReaderInterface]:
+    """
+    Reads Qt's data member 'Qt3DRender::PropertyReaderInterfacePtr
+    Qt3DRender::QShaderDataPrivate::m_propertyReader'.
+    """
+    #  reads the data member PropertyReaderInterfacePtr
+    #      Qt3DRender::QShaderDataPrivate::m_propertyReader
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QShaderDataPrivate16m_propertyReader',
+    )
+    return Qt3DRender.PropertyReaderInterface._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderI'
+            'nterface'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +156,39 @@ class QShaderDataPrivate(Qt3DCore.QComponentPrivate):
     #  Qt3DRender::QShaderDataPrivate::QShaderDataPrivate()
     self._noteCreation(QShaderDataPrivate, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderDataPrivateC1Ev',
+    ))
+
+  @overload(WAIT['Qt3DRender.PropertyReaderInterface'])
+  @overload(NoneType)
+  def __init__(
+      self,
+      reader: Optional[Qt3DRender.PropertyReaderInterface],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QShaderDataPrivate::QShaderDataPrivate(
+    PropertyReaderInterfacePtr reader)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshaderdataprivate.html
+
+    Parameters
+    ----------
+
+    reader : Optional[Qt3DRender.PropertyReaderInterface]
+      Passed on as a QSharedPointer<Qt3DRender::PropertyReaderInterface> Qt
+      shares the object by: the one the object holds, or, for an object
+      Python owned alone, a first one, which takes the object over. None is
+      passed on as no object.
+    """
+    #  Qt3DRender::QShaderDataPrivate::QShaderDataPrivate(
+    #      PropertyReaderInterfacePtr reader)
+    self._noteCreation(QShaderDataPrivate, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender18QShaderDataPrivateC1E14QSharedPointerINS_23'
+        'PropertyReaderInterfaceEE',
+        self._sharedOf(reader, 'Qt3DRender',
+        'Qt3DRender_QShaderDataPrivate__qsp_Qt3DRender_PropertyReaderInterface'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

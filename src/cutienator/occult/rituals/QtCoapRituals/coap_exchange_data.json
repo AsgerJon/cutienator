@@ -29,6 +29,23 @@
     ],
     "ritual_map_drop_QMap_QByteArray_CoapExchangeData": [
       "nothing", "address"
+    ],
+    "ritual_get_16CoapExchangeData9userReply": ["address", "address"],
+    "ritual_set_16CoapExchangeData9userReply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16CoapExchangeData7request": ["address", "address"],
+    "ritual_set_16CoapExchangeData7request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_CoapExchangeData__qsp_QCoapInternalRequest": [
+      "address", "address"
+    ],
+    "ritual_share_CoapExchangeData__qsp_QCoapInternalRequest": [
+      "address", "address"
+    ],
+    "ritual_drop_CoapExchangeData__qsp_QCoapInternalRequest": [
+      "nothing", "address"
     ]
   }
 }

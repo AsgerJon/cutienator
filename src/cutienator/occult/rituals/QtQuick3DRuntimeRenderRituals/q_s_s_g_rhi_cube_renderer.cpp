@@ -69,3 +69,60 @@ QSSGRhiCubeRenderer *ritual_ZN19QSSGRhiCubeRendererC1ERKS_(
     const QSSGRhiCubeRenderer *other) {
   return new QSSGRhiCubeRenderer(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+
+//  reads the data member QSSGRhiBufferPtr QSSGRhiCubeRenderer::m_vbuf
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiBuffer> *ritual_get_19QSSGRhiCubeRenderer6m_vbuf(
+    QSSGRhiCubeRenderer *self) {
+  return new std::shared_ptr<QSSGRhiBuffer>(self->m_vbuf);
+}
+
+//  writes the data member QSSGRhiBufferPtr QSSGRhiCubeRenderer::m_vbuf
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiCubeRenderer6m_vbuf(
+    QSSGRhiCubeRenderer *self,
+    const std::shared_ptr<QSSGRhiBuffer> *value) {
+  self->m_vbuf = value ? *value : std::shared_ptr<QSSGRhiBuffer>();
+}
+
+//  reads the data member QSSGRhiBufferPtr QSSGRhiCubeRenderer::m_ibuf
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiBuffer> *ritual_get_19QSSGRhiCubeRenderer6m_ibuf(
+    QSSGRhiCubeRenderer *self) {
+  return new std::shared_ptr<QSSGRhiBuffer>(self->m_ibuf);
+}
+
+//  writes the data member QSSGRhiBufferPtr QSSGRhiCubeRenderer::m_ibuf
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiCubeRenderer6m_ibuf(
+    QSSGRhiCubeRenderer *self,
+    const std::shared_ptr<QSSGRhiBuffer> *value) {
+  self->m_ibuf = value ? *value : std::shared_ptr<QSSGRhiBuffer>();
+}
+
+//  a std::shared_ptr<QSSGRhiBuffer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRhiBuffer *ritual_get_QSSGRhiCubeRenderer__ssp_QSSGRhiBuffer(
+    std::shared_ptr<QSSGRhiBuffer> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRhiBuffer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiBuffer> *ritual_share_QSSGRhiCubeRenderer__ssp_QSSGRhiBuffer(
+    QSSGRhiBuffer *self) {
+  return new std::shared_ptr<QSSGRhiBuffer>(self);
+}
+
+//  a std::shared_ptr<QSSGRhiBuffer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRhiCubeRenderer__ssp_QSSGRhiBuffer(
+    std::shared_ptr<QSSGRhiBuffer> *self) {
+  delete self;
+}

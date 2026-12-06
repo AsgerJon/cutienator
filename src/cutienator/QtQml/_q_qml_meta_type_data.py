@@ -36,6 +36,7 @@ else:
   QMetaObject = WAIT['QMetaObject']
   QMetaType = WAIT['QMetaType']
   QQmlType = WAIT['QQmlType']
+  QQmlTypeModule = WAIT['QQmlTypeModule']
   QQmlTypePrivate = WAIT['QQmlTypePrivate']
   QTypeRevision = WAIT['QTypeRevision']
 
@@ -57,8 +58,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlMetaTypeData that has a ritual and that Python
-  can call so far, 11 names in all: 'registerType', 'findTypeModule',
-  'registerModuleTypes', 'propertyCacheForVersion',
+  can call so far, 12 names in all: 'registerType', 'findTypeModule',
+  'addTypeModule', 'registerModuleTypes', 'propertyCacheForVersion',
   'setPropertyCacheForVersion', 'propertyCache',
   'findPropertyCacheInCompositeTypes', 'setTypeRegistrationFailures',
   'recordTypeRegFailure', 'clearCompositeTypes', 'clearCompositeMetaTypes'.
@@ -92,9 +93,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 18 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 the compiler refuses code it writes itself for the
-  class, where the file stands, and names no line of the ritual.
+  1 of the 18 functions Qt declares: 1 the compiler refuses code it writes
+  itself for the class, where the file stands, and names no line of the
+  ritual.
 
   What to expect
   --------------
@@ -109,9 +110,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlMetaTypeData back gives a copy the ritual made
     for Python, in a new cute QQmlMetaTypeData.
   - Each name of Qt's QQmlMetaTypeData that has no cute function yet,
-    'addTypeModule', 'clearCompositeType',
-    'propertyCacheForPotentialInlineComponentType', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'clearCompositeType', 'propertyCacheForPotentialInlineComponentType',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QQmlMetaTypeData, each a class in here as
@@ -558,16 +559,13 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlMetaTypeData::VersionedUri that has a ritual
     and that Python can call so far, 2 names in all: '__eq__', '__lt__'. It
-    can be made from Python, in 3 ways; see '__init__'. The data members of
+    can be made from Python, in 4 ways; see '__init__'. The data members of
     Qt's QQmlMetaTypeData::VersionedUri that Python can read are attributes,
     2 in all: 'uri', 'majorVersion'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QQmlMetaTypeData::VersionedUri::VersionedUri(const
-      std::unique_ptr<QQmlTypeModule> &module)': names
-      'std::unique_ptr<QQmlTypeModule>', which has no cute class yet.
     - Qt's 'QQmlMetaTypeData::VersionedUri::~VersionedUri()': the destructor:
       Python removes its C++ QQmlMetaTypeData::VersionedUri by it, and has no
       other use for it.
@@ -591,6 +589,7 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  until it is made; see 'WAIT'. A type checker reads the imports at the
     #  top of the file instead.
     if not TYPE_CHECKING:
+      QQmlTypeModule = WAIT['QQmlTypeModule']
       QTypeRevision = WAIT['QTypeRevision']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -815,6 +814,36 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
               'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERK7QString13QTyp'
               'eRevision',
               uri, self._valueOf(version),
+          ))
+
+    @overload(QQmlTypeModule)
+    @overload(NoneType)
+    def __init__(self, module: Optional[QQmlTypeModule]) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlMetaTypeData::VersionedUri::VersionedUri(const
+      std::unique_ptr<QQmlTypeModule> &module)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlmetatypedata-versioneduri.html#VersionedUri
+
+      Parameters
+      ----------
+
+      module : Optional[QQmlTypeModule]
+        Handed over to Qt, which owns the object from here on, as a
+        std::unique_ptr<QQmlTypeModule> of C++; Python must have owned it
+        alone. None is passed on as no object.
+      """
+      #  QQmlMetaTypeData::VersionedUri::VersionedUri(const
+      #      std::unique_ptr<QQmlTypeModule> &module)
+      self._noteCreation(
+          QQmlMetaTypeData.VersionedUri, lambda: Rituals.callFrom(
+              'QtQml',
+              'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERKSt10unique_ptr'
+              'I14QQmlTypeModuleSt14default_deleteIS2_EE',
+              self._addressOf(module),
           ))
 
     @overload(THIS)
@@ -1301,6 +1330,46 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     from . import QQmlTypeModule
     return QQmlTypeModule._cuteAt(address)
 
+  @overload(QQmlTypeModule)
+  @overload(NoneType)
+  def addTypeModule(
+      self,
+      module: Optional[QQmlTypeModule],
+  ) -> Optional[QQmlTypeModule]:
+    """
+    Calls Qt's 'QQmlTypeModule
+    *QQmlMetaTypeData::addTypeModule(std::unique_ptr<QQmlTypeModule>
+    module)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatypedata.html#addTypeModule
+
+    Parameters
+    ----------
+
+    module : Optional[QQmlTypeModule]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QQmlTypeModule> of C++; Python must have owned it
+      alone. None is passed on as no object.
+
+    Returns
+    -------
+
+    Optional[QQmlTypeModule]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlTypeModule
+    #      *QQmlMetaTypeData::addTypeModule(std::unique_ptr<QQmlTypeModule>
+    #      module)
+    address = self.uglySide.call(
+        'ritual_ZN16QQmlMetaTypeData13addTypeModuleESt10unique_ptrI14QQmlTy'
+        'peModuleSt14default_deleteIS1_EE',
+        self._addressOf(module),
+    )
+    from . import QQmlTypeModule
+    return QQmlTypeModule._cuteAt(address)
+
   @overload(str)
   def registerModuleTypes(self, uri: str) -> bool:
     """
@@ -1446,22 +1515,6 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QQmlMetaTypeData23clearCompositeMetaTypesEv',
     )
-
-  @staticmethod
-  def addTypeModule(*__, **_) -> Never:
-    """
-    Qt's 'QQmlTypeModule
-    *QQmlMetaTypeData::addTypeModule(std::unique_ptr<QQmlTypeModule>
-    module)': the compiler refuses its ritual as it would be written here:
-    call to deleted constructor of 'std::unique_ptr<QQmlTypeModule>'.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaTypeData.addTypeModule' has no cute function yet. Qt's "
-        "'QQmlTypeModule "
-        "*QQmlMetaTypeData::addTypeModule(std::unique_ptr<QQmlTypeModule> "
-        "module)': the compiler refuses its ritual as it would be written "
-        "here: call to deleted constructor of "
-        "'std::unique_ptr<QQmlTypeModule>'.")
 
   @staticmethod
   def clearCompositeType(*__, **_) -> Never:

@@ -89,3 +89,45 @@ QQuickFolderDialogImplAttachedPrivate *ritual_ZN37QQuickFolderDialogImplAttached
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QPointer<QQuickListView>
+//      QQuickFolderDialogImplAttachedPrivate::folderDialogListView
+extern "C" Q_DECL_EXPORT
+QQuickListView *ritual_get_37QQuickFolderDialogImplAttachedPrivate20folderDialogListView(
+    QQuickFolderDialogImplAttachedPrivate *self) {
+  return (self->folderDialogListView).data();
+}
+
+//  writes the data member QPointer<QQuickListView>
+//      QQuickFolderDialogImplAttachedPrivate::folderDialogListView
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQuickFolderDialogImplAttachedPrivate20folderDialogListView(
+    QQuickFolderDialogImplAttachedPrivate *self,
+    QQuickListView *value) {
+  self->folderDialogListView = QPointer<QQuickListView>(value);
+}
+
+//  reads the data member QPointer<QQuickFolderBreadcrumbBar>
+//      QQuickFolderDialogImplAttachedPrivate::breadcrumbBar
+extern "C" Q_DECL_EXPORT
+QQuickFolderBreadcrumbBar *ritual_get_37QQuickFolderDialogImplAttachedPrivate13breadcrumbBar(
+    QQuickFolderDialogImplAttachedPrivate *self) {
+  return (self->breadcrumbBar).data();
+}
+
+//  writes the data member QPointer<QQuickFolderBreadcrumbBar>
+//      QQuickFolderDialogImplAttachedPrivate::breadcrumbBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQuickFolderDialogImplAttachedPrivate13breadcrumbBar(
+    QQuickFolderDialogImplAttachedPrivate *self,
+    QQuickFolderBreadcrumbBar *value) {
+  self->breadcrumbBar = QPointer<QQuickFolderBreadcrumbBar>(value);
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

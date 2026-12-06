@@ -70,7 +70,7 @@ class QQuickFileDialog(QQuickAbstractDialog):
   'onShow', 'onHide', 'accept', 'addDefaultSuffix', 'addDefaultSuffixes',
   'setSelectedFiles'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQuickFileDialog that Python can read are
-  attributes, 3 in all: 'm_fileMode', 'm_selectedFiles',
+  attributes, 4 in all: 'm_fileMode', 'm_selectedFiles', 'm_options',
   'm_selectedNameFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -82,6 +82,9 @@ class QQuickFileDialog(QQuickAbstractDialog):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickFileDialog::qt_qmlMarker_extendedNamespace()': one of
     Qt's own inner workings.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QQuickFileDialog::m_options': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -215,6 +218,7 @@ class QQuickFileDialog(QQuickAbstractDialog):
   #  changed has no function writing it, and writing it is refused.
   m_fileMode = Field()
   m_selectedFiles = Field()
+  m_options = Field()
   m_selectedNameFilter = Field()
 
   #  Virtual Variables
@@ -248,6 +252,20 @@ class QQuickFileDialog(QQuickAbstractDialog):
     )
     from ..QtCore import QUrl
     return QList[QUrl]._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QQuickFileDialog::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QQuickFileDialog::m_options
+    address = self.uglySide.call('ritual_get_16QQuickFileDialog9m_options')
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2',
+        'QQuickFileDialog__qsp_QFileDialogOptions')
 
   @m_selectedNameFilter.GET
   def _getM_selectedNameFilter(self) -> Optional[QQuickFileNameFilter]:

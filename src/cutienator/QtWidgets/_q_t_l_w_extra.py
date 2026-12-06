@@ -38,12 +38,18 @@ class QTLWExtra(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QTLWExtra yet. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QTLWExtra that Python can read are attributes, 19 in all:
+  Qt's QTLWExtra that Python can read are attributes, 20 in all:
   'backingStore', 'sharedPainter', 'window', 'caption', 'iconText', 'role',
   'filePath', 'incw', 'inch', 'basew', 'baseh', 'frameStrut',
-  'normalGeometry', 'savedFlags', 'opacity', 'posIncludesFrame',
-  'sizeAdjusted', 'embedded', 'explicitContentsMarginsRespectsSafeArea'; see
-  the section 'NAMESPACE'.
+  'normalGeometry', 'savedFlags', 'initialScreen', 'opacity',
+  'posIncludesFrame', 'sizeAdjusted', 'embedded',
+  'explicitContentsMarginsRespectsSafeArea'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QScreen> QTLWExtra::initialScreen':
+    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -103,6 +109,7 @@ class QTLWExtra(CuteMixin, metaclass=MetaCute):
   frameStrut = Field()
   normalGeometry = Field()
   savedFlags = Field()
+  initialScreen = Field()
   opacity = Field()
   posIncludesFrame = Field()
   sizeAdjusted = Field()
@@ -242,6 +249,16 @@ class QTLWExtra(CuteMixin, metaclass=MetaCute):
     return Qt.WindowFlags(self.uglySide.call(
         'ritual_get_9QTLWExtra10savedFlags',
     ))
+
+  @initialScreen.GET
+  def _getInitialScreen(self) -> Optional[QScreen]:
+    """
+    Reads Qt's data member 'QPointer<QScreen> QTLWExtra::initialScreen'.
+    """
+    #  reads the data member QPointer<QScreen> QTLWExtra::initialScreen
+    address = self.uglySide.call('ritual_get_9QTLWExtra13initialScreen')
+    from ..QtGui import QScreen
+    return QScreen._cuteAt(address)
 
   @opacity.GET
   def _getOpacity(self) -> int:

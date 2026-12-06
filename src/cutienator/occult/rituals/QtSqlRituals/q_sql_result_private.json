@@ -74,6 +74,10 @@
     ],
     "ritual_set_17QSqlResultPrivate24positionalBindingEnabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSqlResultPrivate9sqldriver": ["address", "address"],
+    "ritual_set_17QSqlResultPrivate9sqldriver": [
+      "nothing", "address", "address"
     ]
   }
 }

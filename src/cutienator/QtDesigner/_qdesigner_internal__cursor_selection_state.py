@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +47,16 @@ class CursorSelectionState(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's qdesigner_internal::CursorSelectionState that has a
   ritual and that Python can call so far, 2 names in all: 'save', 'restore'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's qdesigner_internal::CursorSelectionState that Python can read are
+  attributes, 1 in all: 'm_current'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::CursorSelectionState::m_current': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -83,12 +93,33 @@ class CursorSelectionState(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::CursorSelectionState, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_current = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_current.GET
+  def _getM_current(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::CursorSelectionState::m_current'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::CursorSelectionState::m_current
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20CursorSelectionState9m_current',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

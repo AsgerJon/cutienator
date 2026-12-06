@@ -113,6 +113,27 @@
     ],
     "ritual_set_21QSSGRenderSkyMaterial21m_backgroundViewCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial15iblPassPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial15iblPassPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderSkyMaterial18backgroundPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRenderSkyMaterial18backgroundPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

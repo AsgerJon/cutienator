@@ -68,11 +68,11 @@ class Scene3DItem(QQuickItem):
   'needsRender', 'updateWindowSurface', 'applyAspects'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's Qt3DRender::Scene3DItem that Python can read are
-  attributes, 13 in all: 'm_aspects', 'm_entity', 'm_aspectEngine',
+  attributes, 14 in all: 'm_aspects', 'm_entity', 'm_aspectEngine',
   'm_aspectToDelete', 'm_lastManagerNode', 'm_multisample', 'm_dirty',
-  'm_wasFrameProcessed', 'm_wasSGUpdated', 'm_cameraAspectRatioMode',
-  'm_compositingMode', 'm_windowConnection', 'm_framesToRender'; see the
-  section 'NAMESPACE'.
+  'm_wasFrameProcessed', 'm_wasSGUpdated', 'm_camera',
+  'm_cameraAspectRatioMode', 'm_compositingMode', 'm_windowConnection',
+  'm_framesToRender'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +83,9 @@ class Scene3DItem(QQuickItem):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::Scene3DItem::~Scene3DItem()': the destructor: Python
     never removes a C++ Qt3DRender::Scene3DItem.
+  - Qt's 'writes the data member QPointer<Qt3DRender::QCamera>
+    Qt3DRender::Scene3DItem::m_camera': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -172,6 +175,7 @@ class Scene3DItem(QQuickItem):
   m_dirty = Field()
   m_wasFrameProcessed = Field()
   m_wasSGUpdated = Field()
+  m_camera = Field()
   m_cameraAspectRatioMode = Field()
   m_compositingMode = Field()
   m_windowConnection = Field()
@@ -289,6 +293,19 @@ class Scene3DItem(QQuickItem):
     return self.uglySide.call(
         'ritual_get_10Qt3DRender11Scene3DItem14m_wasSGUpdated',
     )
+
+  @m_camera.GET
+  def _getM_camera(self) -> Optional[Qt3DRender.QCamera]:
+    """
+    Reads Qt's data member 'QPointer<Qt3DRender::QCamera>
+    Qt3DRender::Scene3DItem::m_camera'.
+    """
+    #  reads the data member QPointer<Qt3DRender::QCamera>
+    #      Qt3DRender::Scene3DItem::m_camera
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem8m_camera',
+    )
+    return Qt3DRender.QCamera._cuteAt(address)
 
   @m_cameraAspectRatioMode.GET
   def _getM_cameraAspectRatioMode(self) -> CameraAspectRatioMode:

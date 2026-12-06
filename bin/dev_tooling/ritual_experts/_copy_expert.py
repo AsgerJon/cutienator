@@ -116,7 +116,7 @@ class CopyExpert(ReachExpert):
   #  The kinds of the rituals of ours that stand for no function of the
   #  header by themselves.
   __ours_only__ = ('own', 'cast', 'take', 'list', 'map', 'drop',
-                   'method list')
+                   'method list', 'smart helper')
 
   #  Private Variables
   #  The code taken from Qt's source for the class, and the lines that

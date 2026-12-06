@@ -23,21 +23,33 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QByteArray
   from ..QtGui import QVector3D
   from ..QtQuick import QSGRenderContext
-  from . import QSSGBufferManager, QSSGLayerRenderData
+  from . import QSSGBufferManager, QSSGLayerRenderData, QSSGProgramGenerator
   from . import QSSGRenderContextInterface, QSSGRenderLayer, QSSGRenderNode
-  from . import QSSGRenderPickResult, QSSGRenderer
+  from . import QSSGRenderPickResult, QSSGRenderer, QSSGRhiShaderPipeline
+  from . import QSSGShaderCache, QSSGShaderDefaultMaterialKeyProperties
+  from . import QSSGShaderFeatures, QSSGShaderLibraryManager
+  from . import QSSGSubsetRenderable, QSSGUserShaderAugmentation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QSGRenderContext = WAIT['QSGRenderContext']
   QSSGBufferManager = WAIT['QSSGBufferManager']
+  QSSGProgramGenerator = WAIT['QSSGProgramGenerator']
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderLayer = WAIT['QSSGRenderLayer']
   QSSGRenderNode = WAIT['QSSGRenderNode']
   QSSGRenderer = WAIT['QSSGRenderer']
+  QSSGShaderCache = WAIT['QSSGShaderCache']
+  QSSGShaderDefaultMaterialKeyProperties = WAIT['QSSGShaderDefaultMaterialKeyProperties']
+  QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
+  QSSGShaderLibraryManager = WAIT['QSSGShaderLibraryManager']
+  QSSGSubsetRenderable = WAIT['QSSGSubsetRenderable']
+  QSSGUserShaderAugmentation = WAIT['QSSGUserShaderAugmentation']
   QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -58,33 +70,17 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRendererPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'closestPointOnSubsetRenderable',
-  'syncPickClosestPoint', 'isGlobalPickingEnabled',
-  'setGlobalPickingEnabled', 'setRenderContextInterface',
-  'setSgRenderContext', 'getCurrentRenderData', 'getSgRenderContext'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 11 names in all: 'generateRhiShaderPipelineImpl',
+  'generateRhiShaderPipeline', 'getShaderPipelineForDefaultMaterial',
+  'closestPointOnSubsetRenderable', 'syncPickClosestPoint',
+  'isGlobalPickingEnabled', 'setGlobalPickingEnabled',
+  'setRenderContextInterface', 'setSgRenderContext', 'getCurrentRenderData',
+  'getSgRenderContext'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRendererPrivate::generateRhiShaderPipelineImpl(QSSGSubsetRenderable
-    &renderable, QSSGShaderLibraryManager &shaderLibraryManager,
-    QSSGShaderCache &shaderCache, QSSGProgramGenerator
-    &shaderProgramGenerator, const QSSGShaderDefaultMaterialKeyProperties
-    &shaderKeyProperties, const QSSGShaderFeatures &featureSet, const
-    QSSGUserShaderAugmentation &shaderAugmentation, QByteArray
-    &shaderString)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer &renderer,
-    QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(QSSGRenderer
-    &renderer, QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    gives a type Python has no way to take yet.
   - Qt's 'void QSSGRendererPrivate::getLayerHitObjectList(const
     QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
     QSSGRenderRay &ray, bool inPickEverything, PickResultList
@@ -131,16 +127,250 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRendererPrivate back gives a copy the ritual made
     for Python, in a new cute QSSGRendererPrivate.
   - Each name of Qt's QSSGRendererPrivate that has no cute function yet,
-    'generateRhiShaderPipeline', 'generateRhiShaderPipelineImpl',
-    'getLayerHitObjectList', 'getShaderPipelineForDefaultMaterial',
-    'intersectRayWithItem2D', 'intersectRayWithSubsetRenderable', 'syncPick',
-    'syncPickAll', 'syncPickInFrustum', 'syncPickSubset', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'getLayerHitObjectList', 'intersectRayWithItem2D',
+    'intersectRayWithSubsetRenderable', 'syncPick', 'syncPickAll',
+    'syncPickInFrustum', 'syncPickSubset', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QSSGSubsetRenderable, QSSGShaderLibraryManager, QSSGShaderCache,
+      QSSGProgramGenerator, QSSGShaderDefaultMaterialKeyProperties,
+      QSSGShaderFeatures, QSSGUserShaderAugmentation, QByteArray,
+  )
+  def generateRhiShaderPipelineImpl(
+      renderable: QSSGSubsetRenderable,
+      shaderLibraryManager: QSSGShaderLibraryManager,
+      shaderCache: QSSGShaderCache,
+      shaderProgramGenerator: QSSGProgramGenerator,
+      shaderKeyProperties: QSSGShaderDefaultMaterialKeyProperties,
+      featureSet: QSSGShaderFeatures,
+      shaderAugmentation: QSSGUserShaderAugmentation,
+      shaderString: QByteArray,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGRendererPrivate::generateRhiShaderPipelineImpl(QSSGSubsetRenderable
+    &renderable, QSSGShaderLibraryManager &shaderLibraryManager,
+    QSSGShaderCache &shaderCache, QSSGProgramGenerator
+    &shaderProgramGenerator, const QSSGShaderDefaultMaterialKeyProperties
+    &shaderKeyProperties, const QSSGShaderFeatures &featureSet, const
+    QSSGUserShaderAugmentation &shaderAugmentation, QByteArray
+    &shaderString)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html
+
+    Parameters
+    ----------
+
+    renderable : QSSGSubsetRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderLibraryManager : QSSGShaderLibraryManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderCache : QSSGShaderCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderProgramGenerator : QSSGProgramGenerator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shaderKeyProperties : QSSGShaderDefaultMaterialKeyProperties
+      Passed on as a value: Qt reads the C++
+      QSSGShaderDefaultMaterialKeyProperties, which stays Python's own.
+
+    featureSet : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    shaderAugmentation : QSSGUserShaderAugmentation
+      Passed on as a value: Qt reads the C++ QSSGUserShaderAugmentation,
+      which stays Python's own.
+
+    shaderString : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGRendererPrivate::generateRhiShaderPipelineImpl(
+    #      QSSGSubsetRenderable &renderable, QSSGShaderLibraryManager
+    #      &shaderLibraryManager, QSSGShaderCache &shaderCache,
+    #      QSSGProgramGenerator &shaderProgramGenerator, const
+    #      QSSGShaderDefaultMaterialKeyProperties &shaderKeyProperties, const
+    #      QSSGShaderFeatures &featureSet, const QSSGUserShaderAugmentation
+    #      &shaderAugmentation, QByteArray &shaderString)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN19QSSGRendererPrivate29generateRhiShaderPipelineImplER20Q'
+        'SSGSubsetRenderableR24QSSGShaderLibraryManagerR15QSSGShaderCacheR2'
+        '0QSSGProgramGeneratorRK38QSSGShaderDefaultMaterialKeyPropertiesRK1'
+        '8QSSGShaderFeaturesRK26QSSGUserShaderAugmentationR10QByteArray',
+        CuteMixin._addressOf(renderable),
+        CuteMixin._addressOf(shaderLibraryManager),
+        CuteMixin._addressOf(shaderCache),
+        CuteMixin._addressOf(shaderProgramGenerator),
+        CuteMixin._valueOf(shaderKeyProperties),
+        CuteMixin._valueOf(featureSet),
+        CuteMixin._valueOf(shaderAugmentation),
+        CuteMixin._addressOf(shaderString),
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRendererPrivate__ssp_QSSGRhiShaderPipeline')
+
+  @staticmethod
+  @overload(
+      QSSGRenderer, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGUserShaderAugmentation,
+  )
+  def generateRhiShaderPipeline(
+      renderer: QSSGRenderer,
+      inRenderable: QSSGSubsetRenderable,
+      inFeatureSet: QSSGShaderFeatures,
+      shaderAugmentation: QSSGUserShaderAugmentation,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer &renderer,
+    QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
+    &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#generateRhiShaderPipeline
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inRenderable : QSSGSubsetRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inFeatureSet : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    shaderAugmentation : QSSGUserShaderAugmentation
+      Passed on as a value: Qt reads the C++ QSSGUserShaderAugmentation,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer
+    #      &renderer, QSSGSubsetRenderable &inRenderable, const
+    #      QSSGShaderFeatures &inFeatureSet, const QSSGUserShaderAugmentation
+    #      &shaderAugmentation)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN19QSSGRendererPrivate25generateRhiShaderPipelineER12QSSGR'
+        'endererR20QSSGSubsetRenderableRK18QSSGShaderFeaturesRK26QSSGUserSh'
+        'aderAugmentation',
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(inRenderable),
+        CuteMixin._valueOf(inFeatureSet),
+        CuteMixin._valueOf(shaderAugmentation),
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRendererPrivate__ssp_QSSGRhiShaderPipeline')
+
+  @staticmethod
+  @overload(
+      QSSGRenderer, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGUserShaderAugmentation,
+  )
+  def getShaderPipelineForDefaultMaterial(
+      renderer: QSSGRenderer,
+      inRenderable: QSSGSubsetRenderable,
+      inFeatureSet: QSSGShaderFeatures,
+      shaderAugmentation: QSSGUserShaderAugmentation,
+  ) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Calls Qt's 'QSSGRhiShaderPipelinePtr
+    QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(QSSGRenderer
+    &renderer, QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
+    &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inRenderable : QSSGSubsetRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inFeatureSet : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    shaderAugmentation : QSSGUserShaderAugmentation
+      Passed on as a value: Qt reads the C++ QSSGUserShaderAugmentation,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiShaderPipeline]
+      The cute object the std::shared_ptr<QSSGRhiShaderPipeline> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSSGRhiShaderPipelinePtr
+    #      QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(
+    #      QSSGRenderer &renderer, QSSGSubsetRenderable &inRenderable, const
+    #      QSSGShaderFeatures &inFeatureSet, const QSSGUserShaderAugmentation
+    #      &shaderAugmentation)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN19QSSGRendererPrivate35getShaderPipelineForDefaultMateria'
+        'lER12QSSGRendererR20QSSGSubsetRenderableRK18QSSGShaderFeaturesRK26'
+        'QSSGUserShaderAugmentation',
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(inRenderable),
+        CuteMixin._valueOf(inFeatureSet),
+        CuteMixin._valueOf(shaderAugmentation),
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGRendererPrivate__ssp_QSSGRhiShaderPipeline')
 
   @staticmethod
   @overload(
@@ -599,47 +829,6 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def generateRhiShaderPipeline(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer &renderer,
-    QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.generateRhiShaderPipeline' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer "
-        "&renderer, QSSGSubsetRenderable &inRenderable, const "
-        "QSSGShaderFeatures &inFeatureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def generateRhiShaderPipelineImpl(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRendererPrivate::generateRhiShaderPipelineImpl(QSSGSubsetRenderable
-    &renderable, QSSGShaderLibraryManager &shaderLibraryManager,
-    QSSGShaderCache &shaderCache, QSSGProgramGenerator
-    &shaderProgramGenerator, const QSSGShaderDefaultMaterialKeyProperties
-    &shaderKeyProperties, const QSSGShaderFeatures &featureSet, const
-    QSSGUserShaderAugmentation &shaderAugmentation, QByteArray
-    &shaderString)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.generateRhiShaderPipelineImpl' has no cute "
-        "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGRendererPrivate::generateRhiShaderPipelineImpl(QSSGSubsetRender"
-        "able &renderable, QSSGShaderLibraryManager &shaderLibraryManager, "
-        "QSSGShaderCache &shaderCache, QSSGProgramGenerator "
-        "&shaderProgramGenerator, const "
-        "QSSGShaderDefaultMaterialKeyProperties &shaderKeyProperties, const "
-        "QSSGShaderFeatures &featureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation, QByteArray &shaderString)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def getLayerHitObjectList(*__, **_) -> Never:
     """
     Qt's 'void QSSGRendererPrivate::getLayerHitObjectList(const
@@ -656,23 +845,6 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "&outIntersectionResult)': names "
         "'QSSGRendererPrivate::PickResultList', which has no cute class yet."
     )
-
-  @staticmethod
-  def getShaderPipelineForDefaultMaterial(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiShaderPipelinePtr
-    QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(QSSGRenderer
-    &renderer, QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.getShaderPipelineForDefaultMaterial' has no "
-        "cute function yet. Qt's 'QSSGRhiShaderPipelinePtr "
-        "QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(QSSGRender"
-        "er &renderer, QSSGSubsetRenderable &inRenderable, const "
-        "QSSGShaderFeatures &inFeatureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def intersectRayWithItem2D(*__, **_) -> Never:

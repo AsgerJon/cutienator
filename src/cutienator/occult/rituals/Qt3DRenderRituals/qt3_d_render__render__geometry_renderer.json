@@ -167,6 +167,21 @@
     ],
     "ritual_set_10Qt3DRender6Render16GeometryRenderer11m_sortIndex": [
       "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render16GeometryRenderer17m_geometryFactory": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16GeometryRenderer17m_geometryFactory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory": [
+      "nothing", "address"
     ]
   }
 }

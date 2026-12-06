@@ -54,8 +54,8 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   Python can call so far, 4 names in all: 'addref', 'release', 'get',
   'elementType'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QQmlListReferencePrivate that Python can read are
-  attributes, 3 in all: 'propertyType', 'refCount', 'm_elementType'; see the
-  section 'NAMESPACE'.
+  attributes, 4 in all: 'object', 'propertyType', 'refCount',
+  'm_elementType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +66,9 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlListReferencePrivate::~QQmlListReferencePrivate()': the
     destructor: Python removes its C++ QQmlListReferencePrivate by it, and
     has no other use for it.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQmlListReferencePrivate::object': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -146,6 +149,7 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  object = Field()
   propertyType = Field()
   refCount = Field()
   m_elementType = Field()
@@ -155,6 +159,20 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @object.GET
+  def _getObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QQmlListReferencePrivate::object'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QQmlListReferencePrivate::object
+    address = self.uglySide.call(
+        'ritual_get_24QQmlListReferencePrivate6object',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @propertyType.GET
   def _getPropertyType(self) -> QMetaType:

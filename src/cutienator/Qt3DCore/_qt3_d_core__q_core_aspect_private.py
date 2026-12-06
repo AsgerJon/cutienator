@@ -47,8 +47,8 @@ class QCoreAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   that Python can call so far, 4 names in all: 'q_func', 'get', 'jobsDone',
   'frameDone'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's Qt3DCore::QCoreAspectPrivate that Python can read are
-  attributes, 2 in all: 'm_initialized', 'm_boundingVolumesEnabled'; see the
-  section 'NAMESPACE'.
+  attributes, 3 in all: 'm_initialized', 'm_calculateBoundingVolumeJob',
+  'm_boundingVolumesEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +58,9 @@ class QCoreAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   - Qt's 'const QCoreAspect *Qt3DCore::QCoreAspectPrivate::q_func() const':
     takes in Python what 'QCoreAspect
     *Qt3DCore::QCoreAspectPrivate::q_func()' takes.
+  - Qt's 'writes the data member CalculateBoundingVolumeJobPtr
+    Qt3DCore::QCoreAspectPrivate::m_calculateBoundingVolumeJob': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -136,6 +139,7 @@ class QCoreAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_initialized = Field()
+  m_calculateBoundingVolumeJob = Field()
   m_boundingVolumesEnabled = Field()
 
   #  Virtual Variables
@@ -154,6 +158,27 @@ class QCoreAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     return self.uglySide.call(
         'ritual_get_8Qt3DCore18QCoreAspectPrivate13m_initialized',
     )
+
+  @m_calculateBoundingVolumeJob.GET
+  def _getM_calculateBoundingVolumeJob(
+      self,
+  ) -> Optional[Qt3DCore.CalculateBoundingVolumeJob]:
+    """
+    Reads Qt's data member 'Qt3DCore::CalculateBoundingVolumeJobPtr
+    Qt3DCore::QCoreAspectPrivate::m_calculateBoundingVolumeJob'.
+    """
+    #  reads the data member CalculateBoundingVolumeJobPtr
+    #      Qt3DCore::QCoreAspectPrivate::m_calculateBoundingVolumeJob
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore18QCoreAspectPrivate28m_calculateBoundingVolum'
+        'eJob',
+    )
+    return Qt3DCore.CalculateBoundingVolumeJob._cuteShared(
+        address,
+        'Qt3DCore',
+        (
+            'Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVo'
+            'lumeJob'))
 
   @m_boundingVolumesEnabled.GET
   def _getM_boundingVolumesEnabled(self) -> bool:

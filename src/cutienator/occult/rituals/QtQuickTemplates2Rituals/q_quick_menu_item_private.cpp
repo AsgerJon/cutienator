@@ -1056,3 +1056,27 @@ void ritual_ZN21QQuickMenuItemPrivate12executeArrowEb(
 }
 
 #endif  // QT_CONFIG(qml_object_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_object_model)
+
+//  reads the data member QPointer<QQuickMenu> QQuickMenuItemPrivate::subMenu
+extern "C" Q_DECL_EXPORT
+QQuickMenu *ritual_get_21QQuickMenuItemPrivate7subMenu(
+    QQuickMenuItemPrivate *self) {
+  return (self->subMenu).data();
+}
+
+//  writes the data member QPointer<QQuickMenu>
+//      QQuickMenuItemPrivate::subMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickMenuItemPrivate7subMenu(
+    QQuickMenuItemPrivate *self,
+    QQuickMenu *value) {
+  self->subMenu = QPointer<QQuickMenu>(value);
+}
+
+#endif  // QT_CONFIG(qml_object_model)

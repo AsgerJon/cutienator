@@ -411,3 +411,52 @@ void ritual_set_28QQuickLabsPlatformFontDialog13m_currentFont(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member QSharedPointer<QFontDialogOptions>
+//      QQuickLabsPlatformFontDialog::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_get_28QQuickLabsPlatformFontDialog9m_options(
+    QQuickLabsPlatformFontDialog *self) {
+  return new QSharedPointer<QFontDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QFontDialogOptions>
+//      QQuickLabsPlatformFontDialog::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformFontDialog9m_options(
+    QQuickLabsPlatformFontDialog *self,
+    const QSharedPointer<QFontDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QFontDialogOptions>();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFontDialogOptions *ritual_get_QQuickLabsPlatformFontDialog__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_share_QQuickLabsPlatformFontDialog__qsp_QFontDialogOptions(
+    QFontDialogOptions *self) {
+  return new QSharedPointer<QFontDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickLabsPlatformFontDialog__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  delete self;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

@@ -50,6 +50,12 @@
     ],
     "ritual_set_29QWaylandQuickShellEventFilter14waitForRelease": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_29QWaylandQuickShellEventFilter6client": [
+      "address", "address"
+    ],
+    "ritual_set_29QWaylandQuickShellEventFilter6client": [
+      "nothing", "address", "address"
     ]
   }
 }

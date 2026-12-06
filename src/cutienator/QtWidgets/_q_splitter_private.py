@@ -61,9 +61,10 @@ class QSplitterPrivate(QFramePrivate):
   'insertWidget', 'doMove', 'setGeo', 'findWidgetJustBeforeOrJustAfter',
   'updateHandles', 'setSizes_helper', 'shouldShowWidget'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's QSplitterPrivate
-  that Python can read are attributes, 9 in all: 'list', 'orient', 'opaque',
-  'firstShow', 'childrenCollapsible', 'compatMode', 'handleWidth',
-  'blockChildAdd', 'opaqueResizeSet'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 10 in all: 'rubberBand', 'list',
+  'orient', 'opaque', 'firstShow', 'childrenCollapsible', 'compatMode',
+  'handleWidth', 'blockChildAdd', 'opaqueResizeSet'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +73,9 @@ class QSplitterPrivate(QFramePrivate):
     what 'QSplitter *QSplitterPrivate::q_func()' takes.
   - Qt's 'QSplitterPrivate::~QSplitterPrivate()': the destructor: Python
     never removes a C++ QSplitterPrivate.
+  - Qt's 'writes the data member QPointer<QRubberBand>
+    QSplitterPrivate::rubberBand': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -113,6 +117,7 @@ class QSplitterPrivate(QFramePrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  rubberBand = Field()
   list = Field()
   orient = Field()
   opaque = Field()
@@ -128,6 +133,18 @@ class QSplitterPrivate(QFramePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rubberBand.GET
+  def _getRubberBand(self) -> Optional[QRubberBand]:
+    """
+    Reads Qt's data member 'QPointer<QRubberBand>
+    QSplitterPrivate::rubberBand'.
+    """
+    #  reads the data member QPointer<QRubberBand>
+    #      QSplitterPrivate::rubberBand
+    address = self.uglySide.call('ritual_get_16QSplitterPrivate10rubberBand')
+    from . import QRubberBand
+    return QRubberBand._cuteAt(address)
 
   @list.GET
   def _getList(self) -> QList[QSplitterLayoutStruct]:

@@ -287,6 +287,30 @@
     "ritual_ZNK20QMdiSubWindowPrivate7menuBarEv": ["address", "address"],
     "ritual_ZN20QMdiSubWindowPrivate11setSizeGripEP9QSizeGrip": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate10baseWidget": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate10baseWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate18restoreFocusWidget": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate18restoreFocusWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate16controlContainer": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate16controlContainer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate8sizeGrip": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate8sizeGrip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate10systemMenu": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate10systemMenu": [
+      "nothing", "address", "address"
     ]
   }
 }

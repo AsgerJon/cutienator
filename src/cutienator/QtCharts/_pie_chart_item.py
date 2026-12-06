@@ -70,9 +70,9 @@ class PieChartItem(ChartItem):
   'handleSliceChanged', 'handleSeriesVisibleChanged', 'handleOpacityChanged',
   'setAnimation', 'cleanup', 'updateSliceGeometry'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's PieChartItem
-  that Python can read are attributes, 6 in all: 'm_sliceItems', 'm_rect',
-  'm_pieCenter', 'm_pieRadius', 'm_holeSize', 'm_animation'; see the section
-  'NAMESPACE'.
+  that Python can read are attributes, 7 in all: 'm_sliceItems', 'm_series',
+  'm_rect', 'm_pieCenter', 'm_pieRadius', 'm_holeSize', 'm_animation'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +83,9 @@ class PieChartItem(ChartItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'PieChartItem::~PieChartItem()': the destructor: Python never
     removes a C++ PieChartItem.
+  - Qt's 'writes the data member QPointer<QPieSeries>
+    PieChartItem::m_series': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -176,6 +179,7 @@ class PieChartItem(ChartItem):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_sliceItems = Field()
+  m_series = Field()
   m_rect = Field()
   m_pieCenter = Field()
   m_pieRadius = Field()
@@ -201,6 +205,16 @@ class PieChartItem(ChartItem):
     address = self.uglySide.call('ritual_get_12PieChartItem12m_sliceItems')
     from . import PieSliceItem
     return QHash[QPieSlice, PieSliceItem]._cuteInside(address, self)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QPieSeries]:
+    """
+    Reads Qt's data member 'QPointer<QPieSeries> PieChartItem::m_series'.
+    """
+    #  reads the data member QPointer<QPieSeries> PieChartItem::m_series
+    address = self.uglySide.call('ritual_get_12PieChartItem8m_series')
+    from . import QPieSeries
+    return QPieSeries._cuteAt(address)
 
   @m_rect.GET
   def _getM_rect(self) -> QRectF:

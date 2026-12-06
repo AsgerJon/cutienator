@@ -384,3 +384,29 @@ void ritual_list_drop_Qt3DRender__QShaderData_ptr(
     QList<Qt3DRender::QShaderData *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  a QSharedPointer<Qt3DRender::PropertyReaderInterface> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::PropertyReaderInterface *ritual_get_Qt3DRender_QShaderData__qsp_Qt3DRender_PropertyReaderInterface(
+    QSharedPointer<Qt3DRender::PropertyReaderInterface> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::PropertyReaderInterface> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::PropertyReaderInterface> *ritual_share_Qt3DRender_QShaderData__qsp_Qt3DRender_PropertyReaderInterface(
+    Qt3DRender::PropertyReaderInterface *self) {
+  return new QSharedPointer<Qt3DRender::PropertyReaderInterface>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::PropertyReaderInterface> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QShaderData__qsp_Qt3DRender_PropertyReaderInterface(
+    QSharedPointer<Qt3DRender::PropertyReaderInterface> *self) {
+  delete self;
+}

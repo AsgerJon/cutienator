@@ -94,17 +94,18 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   'deleteEndOfLine', 'parseInputMask', 'isValidInput', 'hasAcceptableInput',
   'checkIsValid', 'maskString', 'clearString', 'stripString', 'findInMask'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuickTextInputPrivate that Python can read are attributes, 72 in all:
+  Qt's QQuickTextInputPrivate that Python can read are attributes, 74 in all:
   'tripleClickTimer', 'contentSize', 'pressPos', 'tripleClickStartPoint',
-  'hscroll', 'vscroll', 'm_text', 'm_inputMask', 'm_cancelText', 'font',
-  'sourceFont', 'cursorItem', 'textNode', 'm_inputControl', 'm_transactions',
-  'm_history', 'color', 'selectionColor', 'selectedTextColor',
-  'lastSelectionStart', 'lastSelectionEnd', 'm_cursor', 'm_preeditCursor',
-  'm_undoPreeditState', 'm_blinkEnabled', 'm_blinkTimer', 'm_maxLength',
-  'm_lastCursorPos', 'm_undoState', 'm_selstart', 'm_selend',
-  'inputMethodHints', 'hAlign', 'vAlign', 'wrapMode', 'm_echoMode',
-  'renderType', 'updateType', 'mouseSelectionMode', 'm_layoutDirection',
-  'm_blank', 'm_passwordCharacter', 'm_passwordMaskDelay', 'focusOnPress',
+  'cursorComponent', 'm_validator', 'hscroll', 'vscroll', 'm_text',
+  'm_inputMask', 'm_cancelText', 'font', 'sourceFont', 'cursorItem',
+  'textNode', 'm_inputControl', 'm_transactions', 'm_history', 'color',
+  'selectionColor', 'selectedTextColor', 'lastSelectionStart',
+  'lastSelectionEnd', 'm_cursor', 'm_preeditCursor', 'm_undoPreeditState',
+  'm_blinkEnabled', 'm_blinkTimer', 'm_maxLength', 'm_lastCursorPos',
+  'm_undoState', 'm_selstart', 'm_selend', 'inputMethodHints', 'hAlign',
+  'vAlign', 'wrapMode', 'm_echoMode', 'renderType', 'updateType',
+  'mouseSelectionMode', 'm_layoutDirection', 'm_blank',
+  'm_passwordCharacter', 'm_passwordMaskDelay', 'focusOnPress',
   'cursorVisible', 'cursorPending', 'autoScroll', 'selectByMouse',
   'canPaste', 'canPasteValid', 'canUndo', 'canRedo', 'hAlignImplicit',
   'selectPressed', 'hadSelectionOnMousePress', 'textLayoutDirty',
@@ -122,6 +123,12 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     takes.
   - Qt's 'QQuickTextInputPrivate::~QQuickTextInputPrivate()': the destructor:
     Python never removes a C++ QQuickTextInputPrivate.
+  - Qt's 'writes the data member QPointer<QQmlComponent>
+    QQuickTextInputPrivate::cursorComponent': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QValidator>
+    QQuickTextInputPrivate::m_validator': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1332,6 +1339,8 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   contentSize = Field()
   pressPos = Field()
   tripleClickStartPoint = Field()
+  cursorComponent = Field()
+  m_validator = Field()
   hscroll = Field()
   vscroll = Field()
   m_text = Field()
@@ -1468,6 +1477,34 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     )
     from ..QtCore import QPointF
     return QPointF._cuteInside(address, self)
+
+  @cursorComponent.GET
+  def _getCursorComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QPointer<QQmlComponent>
+    QQuickTextInputPrivate::cursorComponent'.
+    """
+    #  reads the data member QPointer<QQmlComponent>
+    #      QQuickTextInputPrivate::cursorComponent
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate15cursorComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_validator.GET
+  def _getM_validator(self) -> Optional[QValidator]:
+    """
+    Reads Qt's data member 'QPointer<QValidator>
+    QQuickTextInputPrivate::m_validator'.
+    """
+    #  reads the data member QPointer<QValidator>
+    #      QQuickTextInputPrivate::m_validator
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTextInputPrivate11m_validator',
+    )
+    from ..QtGui import QValidator
+    return QValidator._cuteAt(address)
 
   @hscroll.GET
   def _getHscroll(self) -> float:

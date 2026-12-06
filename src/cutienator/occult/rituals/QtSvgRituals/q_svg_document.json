@@ -147,6 +147,25 @@
     "ritual_get_12QSvgDocument9m_options": ["int", "address"],
     "ritual_own_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraStates": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN12QSvgDocument10addSvgFontERK7QStringSt10unique_ptrI8QSvgFontSt14default_deleteIS4_EE": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_get_12QSvgDocument10m_animator": ["address", "address"],
+    "ritual_set_12QSvgDocument10m_animator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSvgDocument__ssp_QSvgPaintServer": ["address", "address"],
+    "ritual_share_QSvgDocument__ssp_QSvgPaintServer": ["address", "address"],
+    "ritual_drop_QSvgDocument__ssp_QSvgPaintServer": ["nothing", "address"],
+    "ritual_get_QSvgDocument__qsp_QSvgAbstractAnimator": [
+      "address", "address"
+    ],
+    "ritual_share_QSvgDocument__qsp_QSvgAbstractAnimator": [
+      "address", "address"
+    ],
+    "ritual_drop_QSvgDocument__qsp_QSvgAbstractAnimator": [
+      "nothing", "address"
     ]
   }
 }

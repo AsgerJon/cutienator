@@ -44,8 +44,9 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
   Every function of Qt's QQuickTableViewDelegatePrivate that has a ritual and
   that Python can call so far, 2 names in all: 'q_func', 'defaultPalette'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickTableViewDelegatePrivate that Python can read are attributes, 3 in
-  all: 'current', 'selected', 'editing'; see the section 'NAMESPACE'.
+  QQuickTableViewDelegatePrivate that Python can read are attributes, 4 in
+  all: 'm_tableView', 'current', 'selected', 'editing'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +55,9 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
     *QQuickTableViewDelegatePrivate::q_func() const': takes in Python what
     'QQuickTableViewDelegate *QQuickTableViewDelegatePrivate::q_func()'
     takes.
+  - Qt's 'writes the data member QPointer<QQuickTableView>
+    QQuickTableViewDelegatePrivate::m_tableView': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -95,6 +99,7 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_tableView = Field()
   current = Field()
   selected = Field()
   editing = Field()
@@ -104,6 +109,20 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tableView.GET
+  def _getM_tableView(self) -> Optional[QQuickTableView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickTableView>
+    QQuickTableViewDelegatePrivate::m_tableView'.
+    """
+    #  reads the data member QPointer<QQuickTableView>
+    #      QQuickTableViewDelegatePrivate::m_tableView
+    address = self.uglySide.call(
+        'ritual_get_30QQuickTableViewDelegatePrivate11m_tableView',
+    )
+    from ..QtQuick import QQuickTableView
+    return QQuickTableView._cuteAt(address)
 
   @current.GET
   def _getCurrent(self) -> bool:

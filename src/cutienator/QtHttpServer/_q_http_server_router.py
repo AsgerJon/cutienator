@@ -56,12 +56,15 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     *QHttpServerRouter::d_func()' takes.
   - Qt's 'QHttpServerRouter::~QHttpServerRouter()': the destructor: Python
     never removes a C++ QHttpServerRouter.
+  - Qt's 'QHttpServerRouterRule
+    *QHttpServerRouter::addRuleImpl(std::unique_ptr<QHttpServerRouterRule>
+    rule, std::initializer_list<QMetaType> metaTypes)': takes a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  9 of the 18 functions Qt declares: 4 forbidden; 3 a template; 1 not a gap;
-  1 the compiler refuses its ritual as it would be written here.
+  8 of the 18 functions Qt declares: 4 forbidden; 3 a template; 1 not a gap.
 
   What to expect
   --------------
@@ -319,14 +322,12 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QHttpServerRouterRule
     *QHttpServerRouter::addRuleImpl(std::unique_ptr<QHttpServerRouterRule>
-    rule, std::initializer_list<QMetaType> metaTypes)': the compiler refuses
-    its ritual as it would be written here: call to deleted constructor of
-    'std::unique_ptr<QHttpServerRouterRule>'.
+    rule, std::initializer_list<QMetaType> metaTypes)': takes a type Python
+    has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QHttpServerRouter.addRuleImpl' has no cute function yet. Qt's "
         "'QHttpServerRouterRule "
         "*QHttpServerRouter::addRuleImpl(std::unique_ptr<QHttpServerRouterRu"
-        "le> rule, std::initializer_list<QMetaType> metaTypes)': the "
-        "compiler refuses its ritual as it would be written here: call to "
-        "deleted constructor of 'std::unique_ptr<QHttpServerRouterRule>'.")
+        "le> rule, std::initializer_list<QMetaType> metaTypes)': takes a "
+        "type Python has no way to hand over yet.")

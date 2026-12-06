@@ -55,3 +55,26 @@ QPointF *ritual_get_29QWindowSystemInterfacePrivate10EnterEvent9globalPos(
     QWindowSystemInterfacePrivate::EnterEvent *self) {
   return new QPointF(self->globalPos);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+
+//  reads the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::EnterEvent::enter
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_29QWindowSystemInterfacePrivate10EnterEvent5enter(
+    QWindowSystemInterfacePrivate::EnterEvent *self) {
+  return (self->enter).data();
+}
+
+//  writes the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::EnterEvent::enter
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10EnterEvent5enter(
+    QWindowSystemInterfacePrivate::EnterEvent *self,
+    QWindow *value) {
+  self->enter = QPointer<QWindow>(value);
+}

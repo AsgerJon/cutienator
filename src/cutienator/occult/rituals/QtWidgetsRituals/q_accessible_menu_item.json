@@ -80,6 +80,10 @@
     ],
     "ritual_own_ZNK19QAccessibleMenuItem20keyBindingsForActionERK7QString": [
       "address", "address", "text"
+    ],
+    "ritual_get_19QAccessibleMenuItem7m_owner": ["address", "address"],
+    "ritual_set_19QAccessibleMenuItem7m_owner": [
+      "nothing", "address", "address"
     ]
   }
 }

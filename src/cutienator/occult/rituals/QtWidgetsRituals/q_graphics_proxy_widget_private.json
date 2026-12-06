@@ -124,6 +124,22 @@
     ],
     "ritual_set_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate6widget": ["address", "address"],
+    "ritual_set_27QGraphicsProxyWidgetPrivate6widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate20lastWidgetUnderMouse": [
+      "address", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate20lastWidgetUnderMouse": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate20embeddedMouseGrabber": [
+      "address", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate20embeddedMouseGrabber": [
+      "nothing", "address", "address"
     ]
   }
 }

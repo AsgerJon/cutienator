@@ -375,7 +375,8 @@ class ProbeExpert(RitualExpert):
     Qt's source or in a Cute++ class, is left for 'CopyExpert.settle'
     and the tester to find.
     """
-    from . import CopyExpert, HeldValueExpert, RitualFileExpert
+    from . import (CopyExpert, HeldValueExpert, RitualFileExpert,
+                   SmartPointerExpert)
     self.__unwritten_extras__ = []
     generator = self.getGenerator()
     for _ in range(self.__settle_rounds__):
@@ -432,6 +433,7 @@ class ProbeExpert(RitualExpert):
           else:
             unwritten.append((plan['function'], reason))
       generator.getExpert(HeldValueExpert).forgetDrops(written)
+      generator.getExpert(SmartPointerExpert).forgetHelpers(written)
 
   @staticmethod
   def _findSuspects(written: List[Record]) -> List[Record]:

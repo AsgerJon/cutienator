@@ -138,7 +138,7 @@ class QQuickItemPrivate(QObjectPrivate):
   'effectiveCursor', 'effectiveCursorHandler', 'updatePolish',
   'dumpItemTree', 'sizePolicy'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickItemPrivate that Python can read
-  are attributes, 62 in all: '_anchors', 'changeListeners', '_stateGroup',
+  are attributes, 63 in all: '_anchors', 'changeListeners', '_stateGroup',
   'flags', 'widthValidFlag', 'heightValidFlag', 'componentComplete',
   'keepMouse', 'keepTouch', 'hoverEnabled', 'smooth', 'antialiasing',
   'focus', 'activeFocus', 'notifiedFocus', 'notifiedActiveFocus',
@@ -154,9 +154,9 @@ class QQuickItemPrivate(QObjectPrivate):
   'eventHandlingChildrenWithinBounds',
   'eventHandlingChildrenWithinBoundsSet', 'customOverlay', 'dirtyAttributes',
   'nextDirtyItem', 'prevDirtyItem', 'window', 'windowRefCount', 'parentItem',
-  'childItems', 'sortedChildItems', 'implicitWidth', 'implicitHeight',
-  'baselineOffset', 'transforms', 'itemNodeInstance', 'paintNode',
-  'szPolicy'; see the section 'NAMESPACE'.
+  'childItems', 'sortedChildItems', 'subFocusItem', 'implicitWidth',
+  'implicitHeight', 'baselineOffset', 'transforms', 'itemNodeInstance',
+  'paintNode', 'szPolicy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -192,6 +192,9 @@ class QQuickItemPrivate(QObjectPrivate):
   - Qt's 'writes the data member QList<QQuickItem *> *
     QQuickItemPrivate::sortedChildItems': a data member of a type Python has
     no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickItemPrivate::subFocusItem': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -623,13 +626,13 @@ class QQuickItemPrivate(QObjectPrivate):
 
     No function of Qt's QQuickItemPrivate::ExtraData yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QQuickItemPrivate::ExtraData that Python can read are attributes, 30 in
+    QQuickItemPrivate::ExtraData that Python can read are attributes, 31 in
     all: 'z', 'scale', 'rotation', 'opacity',
     'biggestPointerHandlerMarginCache', 'contents', 'screenAttached',
     'layoutDirectionAttached', 'enterKeyAttached', 'keyHandler',
     'pointerHandlers', 'contextMenu', 'layer', 'cursor',
     'userTransformOriginPoint', 'effectRefCount', 'hideRefCount',
-    'recursiveEffectRefCount', 'maskContainsIndex', 'opacityNode',
+    'recursiveEffectRefCount', 'maskContainsIndex', 'mask', 'opacityNode',
     'clipNode', 'rootNode', 'subsceneDeliveryAgent', 'resourcesList',
     'acceptedMouseButtons', 'acceptedMouseButtonsWithoutHandlers', 'origin',
     'transparentForPositioner', 'mutabilityGroup', 'mutabilityGroupSet'; see
@@ -641,6 +644,9 @@ class QQuickItemPrivate(QObjectPrivate):
     - Qt's 'QQuickItemPrivate::ExtraData::~ExtraData()': the destructor:
       Python removes its C++ QQuickItemPrivate::ExtraData by it, and has no
       other use for it.
+    - Qt's 'writes the data member QPointer<QObject>
+      QQuickItemPrivate::ExtraData::mask': a data member of a type Python has
+      no way to hand over yet.
 
     What to expect
     --------------
@@ -703,6 +709,7 @@ class QQuickItemPrivate(QObjectPrivate):
     hideRefCount = Field()
     recursiveEffectRefCount = Field()
     maskContainsIndex = Field()
+    mask = Field()
     opacityNode = Field()
     clipNode = Field()
     rootNode = Field()
@@ -970,6 +977,20 @@ class QQuickItemPrivate(QObjectPrivate):
       return self.uglySide.call(
           'ritual_get_17QQuickItemPrivate9ExtraData17maskContainsIndex',
       )
+
+    @mask.GET
+    def _getMask(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QPointer<QObject>
+      QQuickItemPrivate::ExtraData::mask'.
+      """
+      #  reads the data member QPointer<QObject>
+      #      QQuickItemPrivate::ExtraData::mask
+      address = self.uglySide.call(
+          'ritual_get_17QQuickItemPrivate9ExtraData4mask',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
 
     @opacityNode.GET
     def _getOpacityNode(self) -> Optional[QSGOpacityNode]:
@@ -2868,6 +2889,7 @@ class QQuickItemPrivate(QObjectPrivate):
   parentItem = Field()
   childItems = Field()
   sortedChildItems = Field()
+  subFocusItem = Field()
   implicitWidth = Field()
   implicitHeight = Field()
   baselineOffset = Field()
@@ -3433,6 +3455,19 @@ class QQuickItemPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_17QQuickItemPrivate16sortedChildItems',
     )
+
+  @subFocusItem.GET
+  def _getSubFocusItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQuickItemPrivate::subFocusItem'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQuickItemPrivate::subFocusItem
+    address = self.uglySide.call(
+        'ritual_get_17QQuickItemPrivate12subFocusItem',
+    )
+    return QQuickItem._cuteAt(address)
 
   @implicitWidth.GET
   def _getImplicitWidth(self) -> float:

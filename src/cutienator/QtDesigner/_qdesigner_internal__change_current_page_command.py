@@ -59,8 +59,8 @@ class ChangeCurrentPageCommand(qdesigner_internal.QDesignerFormWindowCommand):
   'containerExtension', 'init', 'redo', 'undo'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
   qdesigner_internal::ChangeCurrentPageCommand that Python can read are
-  attributes, 2 in all: 'm_oldIndex', 'm_newIndex'; see the section
-  'NAMESPACE'.
+  attributes, 4 in all: 'm_containerWidget', 'm_widget', 'm_oldIndex',
+  'm_newIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +69,12 @@ class ChangeCurrentPageCommand(qdesigner_internal.QDesignerFormWindowCommand):
     'qdesigner_internal::ChangeCurrentPageCommand::~ChangeCurrentPageCommand(
     )': the destructor: Python never removes a C++
     qdesigner_internal::ChangeCurrentPageCommand.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ChangeCurrentPageCommand::m_containerWidget': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ChangeCurrentPageCommand::m_widget': a data member of
+    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -112,6 +118,8 @@ class ChangeCurrentPageCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_containerWidget = Field()
+  m_widget = Field()
   m_oldIndex = Field()
   m_newIndex = Field()
 
@@ -120,6 +128,35 @@ class ChangeCurrentPageCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_containerWidget.GET
+  def _getM_containerWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ChangeCurrentPageCommand::m_containerWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ChangeCurrentPageCommand::m_containerWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24ChangeCurrentPageCommand17m_conta'
+        'inerWidget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ChangeCurrentPageCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ChangeCurrentPageCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24ChangeCurrentPageCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_oldIndex.GET
   def _getM_oldIndex(self) -> int:

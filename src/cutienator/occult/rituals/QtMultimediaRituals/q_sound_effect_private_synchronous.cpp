@@ -1262,3 +1262,47 @@ void ritual_own_ZN30QSoundEffectPrivateSynchronous9setSourceE4QUrlR12QSampleCach
     QSampleCache *a1) {
   self->QSoundEffectPrivateSynchronous::setSource(*a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMultimedia/6.12.0/QtMultimedia/private/qsamplecache_p.h>
+
+//  reads the data member SharedSamplePtr
+//      QSoundEffectPrivateSynchronous::m_sample
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSample> *ritual_get_30QSoundEffectPrivateSynchronous8m_sample(
+    QSoundEffectPrivateSynchronous *self) {
+  return new std::shared_ptr<QSample>(self->m_sample);
+}
+
+//  writes the data member SharedSamplePtr
+//      QSoundEffectPrivateSynchronous::m_sample
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous8m_sample(
+    QSoundEffectPrivateSynchronous *self,
+    const std::shared_ptr<QSample> *value) {
+  self->m_sample = value ? *value : std::shared_ptr<QSample>();
+}
+
+//  a std::shared_ptr<QSample> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSample *ritual_get_QSoundEffectPrivateSynchronous__ssp_QSample(
+    std::shared_ptr<QSample> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSample> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSample> *ritual_share_QSoundEffectPrivateSynchronous__ssp_QSample(
+    QSample *self) {
+  return new std::shared_ptr<QSample>(self);
+}
+
+//  a std::shared_ptr<QSample> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSoundEffectPrivateSynchronous__ssp_QSample(
+    std::shared_ptr<QSample> *self) {
+  delete self;
+}

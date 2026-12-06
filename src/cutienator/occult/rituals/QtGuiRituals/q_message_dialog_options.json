@@ -89,6 +89,15 @@
       "nothing", "address"
     ],
     "ritual_get_21QMessageDialogOptions1d": ["address", "address"],
-    "ritual_set_21QMessageDialogOptions1d": ["nothing", "address", "address"]
+    "ritual_set_21QMessageDialogOptions1d": ["nothing", "address", "address"],
+    "ritual_get_QMessageDialogOptions__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QMessageDialogOptions__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QMessageDialogOptions__qsp_QMessageDialogOptions": [
+      "nothing", "address"
+    ]
   }
 }

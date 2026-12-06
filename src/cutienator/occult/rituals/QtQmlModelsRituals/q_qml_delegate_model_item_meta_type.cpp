@@ -158,3 +158,30 @@ void ritual_set_29QQmlDelegateModelItemMetaType9modelKind(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QPointer<QQmlInstanceModel>
+//      QQmlDelegateModelItemMetaType::model
+extern "C" Q_DECL_EXPORT
+QQmlInstanceModel *ritual_get_29QQmlDelegateModelItemMetaType5model(
+    QQmlDelegateModelItemMetaType *self) {
+  return (self->model).data();
+}
+
+//  writes the data member QPointer<QQmlInstanceModel>
+//      QQmlDelegateModelItemMetaType::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelItemMetaType5model(
+    QQmlDelegateModelItemMetaType *self,
+    QQmlInstanceModel *value) {
+  self->model = QPointer<QQmlInstanceModel>(value);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

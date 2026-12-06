@@ -25,6 +25,15 @@
     "ritual_ZNK17QGrpcHttp2Channel10serializerEv": ["address", "address"],
     "ritual_drop_QGrpcHttp2Channel__std_shared_ptr_QAbstractProtobufSerializer": [
       "nothing", "address"
+    ],
+    "ritual_get_QGrpcHttp2Channel__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_share_QGrpcHttp2Channel__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_drop_QGrpcHttp2Channel__ssp_QAbstractProtobufSerializer": [
+      "nothing", "address"
     ]
   }
 }

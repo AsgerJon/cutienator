@@ -480,6 +480,14 @@
     ],
     "ritual_set_18QWidgetLineControl18m_accessibleObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl11m_validator": ["address", "address"],
+    "ritual_set_18QWidgetLineControl11m_validator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl11m_completer": ["address", "address"],
+    "ritual_set_18QWidgetLineControl11m_completer": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -26,3 +26,26 @@ QDesignerFormEditorInterface *ritual_ZNK18qdesigner_internal26QDesignerFormEdito
     const qdesigner_internal::QDesignerFormEditorCommand *self) {
   return self->core();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtDesigner/abstractformeditor.h>
+
+//  reads the data member QPointer<QDesignerFormEditorInterface>
+//      qdesigner_internal::QDesignerFormEditorCommand::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal26QDesignerFormEditorCommand6m_core(
+    qdesigner_internal::QDesignerFormEditorCommand *self) {
+  return (self->m_core).data();
+}
+
+//  writes the data member QPointer<QDesignerFormEditorInterface>
+//      qdesigner_internal::QDesignerFormEditorCommand::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal26QDesignerFormEditorCommand6m_core(
+    qdesigner_internal::QDesignerFormEditorCommand *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = QPointer<QDesignerFormEditorInterface>(value);
+}

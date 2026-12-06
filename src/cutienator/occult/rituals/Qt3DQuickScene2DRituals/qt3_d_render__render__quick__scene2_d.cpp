@@ -436,3 +436,91 @@ void ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_connections(
     const QList<QMetaObject::Connection> *value) {
   self->m_connections = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DQuickScene2D/6.12.0/Qt3DQuickScene2D/private/scene2dsharedobject_p.h>
+#include <Qt3DRender/qpickevent.h>
+
+//  reads the data member
+//      QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>
+//      Qt3DRender::Render::Quick::Scene2D::m_sharedObject
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_sharedObject(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return new QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>(self->m_sharedObject);
+}
+
+//  writes the data member
+//      QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>
+//      Qt3DRender::Render::Quick::Scene2D::m_sharedObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_sharedObject(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *value) {
+  self->m_sharedObject = value ? *value : QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>();
+}
+
+//  reads the data member Qt3DRender::QPickEventPtr
+//      Qt3DRender::Render::Quick::Scene2D::m_cachedPickEvent
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QPickEvent> *ritual_get_10Qt3DRender6Render5Quick7Scene2D17m_cachedPickEvent(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return new QSharedPointer<Qt3DRender::QPickEvent>(self->m_cachedPickEvent);
+}
+
+//  writes the data member Qt3DRender::QPickEventPtr
+//      Qt3DRender::Render::Quick::Scene2D::m_cachedPickEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D17m_cachedPickEvent(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const QSharedPointer<Qt3DRender::QPickEvent> *value) {
+  self->m_cachedPickEvent = value ? *value : QSharedPointer<Qt3DRender::QPickEvent>();
+}
+
+//  a QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Quick::Scene2DSharedObject *ritual_get_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2DSharedObject(
+    QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *ritual_share_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2DSharedObject(
+    Qt3DRender::Quick::Scene2DSharedObject *self) {
+  return new QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_Quick_Scene2DSharedObject(
+    QSharedPointer<Qt3DRender::Quick::Scene2DSharedObject> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<Qt3DRender::QPickEvent> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QPickEvent *ritual_get_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent(
+    QSharedPointer<Qt3DRender::QPickEvent> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QPickEvent> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QPickEvent> *ritual_share_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent(
+    Qt3DRender::QPickEvent *self) {
+  return new QSharedPointer<Qt3DRender::QPickEvent>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QPickEvent> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent(
+    QSharedPointer<Qt3DRender::QPickEvent> *self) {
+  delete self;
+}

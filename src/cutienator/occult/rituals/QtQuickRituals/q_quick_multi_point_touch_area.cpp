@@ -1534,3 +1534,24 @@ void ritual_set_25QQuickMultiPointTouchArea13_mouseEnabled(
     bool value) {
   self->_mouseEnabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QQuickTouchPoint>
+//      QQuickMultiPointTouchArea::_mouseTouchPoint
+extern "C" Q_DECL_EXPORT
+QQuickTouchPoint *ritual_get_25QQuickMultiPointTouchArea16_mouseTouchPoint(
+    QQuickMultiPointTouchArea *self) {
+  return (self->_mouseTouchPoint).data();
+}
+
+//  writes the data member QPointer<QQuickTouchPoint>
+//      QQuickMultiPointTouchArea::_mouseTouchPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickMultiPointTouchArea16_mouseTouchPoint(
+    QQuickMultiPointTouchArea *self,
+    QQuickTouchPoint *value) {
+  self->_mouseTouchPoint = QPointer<QQuickTouchPoint>(value);
+}

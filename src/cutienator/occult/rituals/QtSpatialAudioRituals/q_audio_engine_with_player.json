@@ -30,6 +30,45 @@
     "ritual_get_22QAudioEngineWithPlayer8m_paused": ["bool", "address"],
     "ritual_set_22QAudioEngineWithPlayer8m_paused": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAudioEngineWithPlayer16m_playbackEngine": [
+      "address", "address"
+    ],
+    "ritual_set_22QAudioEngineWithPlayer16m_playbackEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAudioEngineWithPlayer13m_engineVoice": [
+      "address", "address"
+    ],
+    "ritual_set_22QAudioEngineWithPlayer13m_engineVoice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QAudioEngineWithPlayer__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "address", "address"
+    ],
+    "ritual_share_QAudioEngineWithPlayer__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "address", "address"
+    ],
+    "ritual_drop_QAudioEngineWithPlayer__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "nothing", "address"
+    ],
+    "ritual_get_QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine": [
+      "address", "address"
+    ],
+    "ritual_share_QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine": [
+      "address", "address"
+    ],
+    "ritual_drop_QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngine": [
+      "nothing", "address"
+    ],
+    "ritual_get_QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngineVoice": [
+      "address", "address"
+    ],
+    "ritual_share_QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngineVoice": [
+      "address", "address"
+    ],
+    "ritual_drop_QAudioEngineWithPlayer__ssp_QtMultimediaPrivate_QRtAudioEngineVoice": [
+      "nothing", "address"
     ]
   }
 }

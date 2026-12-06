@@ -59,7 +59,15 @@ class AdjustWidgetSizeCommand(qdesigner_internal.QDesignerFormWindowCommand):
   'undo', 'widgetForAdjust', 'updatePropertyEditor'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   qdesigner_internal::AdjustWidgetSizeCommand that Python can read are
-  attributes, 1 in all: 'm_geometry'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'm_widget', 'm_geometry'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::AdjustWidgetSizeCommand::m_widget': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -102,6 +110,7 @@ class AdjustWidgetSizeCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_widget = Field()
   m_geometry = Field()
 
   #  Virtual Variables
@@ -109,6 +118,20 @@ class AdjustWidgetSizeCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::AdjustWidgetSizeCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::AdjustWidgetSizeCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal23AdjustWidgetSizeCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_geometry.GET
   def _getM_geometry(self) -> QRect:

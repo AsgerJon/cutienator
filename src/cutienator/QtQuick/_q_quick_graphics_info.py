@@ -58,7 +58,7 @@ class QQuickGraphicsInfo(QObject):
   'profileChanged', 'renderableTypeChanged', 'updateInfo', 'setWindow'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQuickGraphicsInfo that Python can
-  read are attributes, 8 in all: 'm_api', 'm_shaderType',
+  read are attributes, 9 in all: 'm_window', 'm_api', 'm_shaderType',
   'm_shaderCompilationType', 'm_shaderSourceType', 'm_majorVersion',
   'm_minorVersion', 'm_profile', 'm_renderableType'; see the section
   'NAMESPACE'.
@@ -74,6 +74,9 @@ class QQuickGraphicsInfo(QObject):
     own inner workings.
   - Qt's 'void QQuickGraphicsInfo::qt_qmlMarker_attached()': one of Qt's own
     inner workings.
+  - Qt's 'writes the data member QPointer<QQuickWindow>
+    QQuickGraphicsInfo::m_window': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -214,6 +217,7 @@ class QQuickGraphicsInfo(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_window = Field()
   m_api = Field()
   m_shaderType = Field()
   m_shaderCompilationType = Field()
@@ -228,6 +232,18 @@ class QQuickGraphicsInfo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindow>
+    QQuickGraphicsInfo::m_window'.
+    """
+    #  reads the data member QPointer<QQuickWindow>
+    #      QQuickGraphicsInfo::m_window
+    address = self.uglySide.call('ritual_get_18QQuickGraphicsInfo8m_window')
+    from . import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   @m_api.GET
   def _getM_api(self) -> GraphicsApi:

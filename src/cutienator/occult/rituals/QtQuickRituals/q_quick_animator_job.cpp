@@ -688,3 +688,24 @@ void ritual_qset_drop_QQuickAnimatorJob_ptr(
     QSet<QQuickAnimatorJob *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+//  reads the data member QPointer<QQuickItem> QQuickAnimatorJob::m_target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QQuickAnimatorJob8m_target(
+    QQuickAnimatorJob *self) {
+  return (self->m_target).data();
+}
+
+//  writes the data member QPointer<QQuickItem> QQuickAnimatorJob::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob8m_target(
+    QQuickAnimatorJob *self,
+    QQuickItem *value) {
+  self->m_target = QPointer<QQuickItem>(value);
+}

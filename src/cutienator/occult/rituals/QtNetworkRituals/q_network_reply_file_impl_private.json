@@ -20,6 +20,12 @@
     ],
     "ritual_set_28QNetworkReplyFileImplPrivate14managerPrivate": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QNetworkReplyFileImplPrivate8realFile": [
+      "address", "address"
+    ],
+    "ritual_set_28QNetworkReplyFileImplPrivate8realFile": [
+      "nothing", "address", "address"
     ]
   }
 }

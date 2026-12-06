@@ -121,3 +121,30 @@ void ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9modifiers(
 }
 
 #endif  // !defined(QT_NO_CONTEXTMENU)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+
+#if !defined(QT_NO_CONTEXTMENU)
+
+//  reads the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent6window(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self) {
+  return (self->window).data();
+}
+
+//  writes the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent6window(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self,
+    QWindow *value) {
+  self->window = QPointer<QWindow>(value);
+}
+
+#endif  // !defined(QT_NO_CONTEXTMENU)

@@ -89,11 +89,12 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   'delegateRefCount', 'isPersistent', 'selectedDraggableIndexes',
   'maybeStartDrag', 'doDelayedReset', 'visualRect', 'delegateForIndex'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QAbstractItemViewPrivate that Python can read are attributes, 61 in all:
-  'model', 'ctrlDragSelectionFlag', 'noSelectionOnMousePress',
-  'selectionMode', 'selectionBehavior', 'editorIndexHash', 'indexEditorHash',
-  'persistent', 'currentlyCommittingEditor', 'lastEditedIndex',
-  'pressClosedEditor', 'waitForIMCommit', 'enteredIndex', 'pressedIndex',
+  QAbstractItemViewPrivate that Python can read are attributes, 63 in all:
+  'model', 'itemDelegate', 'selectionModel', 'ctrlDragSelectionFlag',
+  'noSelectionOnMousePress', 'selectionMode', 'selectionBehavior',
+  'editorIndexHash', 'indexEditorHash', 'persistent',
+  'currentlyCommittingEditor', 'lastEditedIndex', 'pressClosedEditor',
+  'waitForIMCommit', 'enteredIndex', 'pressedIndex',
   'currentSelectionStartIndex', 'pressedModifiers', 'pressedPosition',
   'draggedPosition', 'pressedAlreadySelected', 'releaseFromDoubleClick',
   'viewportEnteredNeeded', 'state', 'stateBeforeAnimation', 'editTriggers',
@@ -117,6 +118,12 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     *QAbstractItemViewPrivate::q_func()' takes.
   - Qt's 'QAbstractItemViewPrivate::~QAbstractItemViewPrivate()': the
     destructor: Python never removes a C++ QAbstractItemViewPrivate.
+  - Qt's 'writes the data member QPointer<QAbstractItemDelegate>
+    QAbstractItemViewPrivate::itemDelegate': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QItemSelectionModel>
+    QAbstractItemViewPrivate::selectionModel': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -338,6 +345,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   model = Field()
+  itemDelegate = Field()
+  selectionModel = Field()
   ctrlDragSelectionFlag = Field()
   noSelectionOnMousePress = Field()
   selectionMode = Field()
@@ -418,6 +427,33 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     )
     from ..QtCore import QAbstractItemModel
     return QAbstractItemModel._cuteAt(address)
+
+  @itemDelegate.GET
+  def _getItemDelegate(self) -> Optional[QAbstractItemDelegate]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractItemDelegate>
+    QAbstractItemViewPrivate::itemDelegate'.
+    """
+    #  reads the data member QPointer<QAbstractItemDelegate>
+    #      QAbstractItemViewPrivate::itemDelegate
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12itemDelegate',
+    )
+    from . import QAbstractItemDelegate
+    return QAbstractItemDelegate._cuteAt(address)
+
+  @selectionModel.GET
+  def _getSelectionModel(self) -> Optional[QItemSelectionModel]:
+    """
+    Reads Qt's data member 'QPointer<QItemSelectionModel>
+    QAbstractItemViewPrivate::selectionModel'.
+    """
+    #  reads the data member QPointer<QItemSelectionModel>
+    #      QAbstractItemViewPrivate::selectionModel
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate14selectionModel',
+    )
+    return QItemSelectionModel._cuteAt(address)
 
   @ctrlDragSelectionFlag.GET
   def _getCtrlDragSelectionFlag(self) -> QItemSelectionModel.SelectionFlag:

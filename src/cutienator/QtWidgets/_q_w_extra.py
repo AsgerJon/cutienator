@@ -37,18 +37,22 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QWExtra yet. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QWExtra that Python can read are attributes, 18 in all: 'glContext',
-  'proxyWidget', 'mask', 'styleSheet', 'minw', 'minh', 'maxw', 'maxh',
-  'customDpiX', 'customDpiY', 'staticContentsSize', 'explicitMinSize',
-  'explicitMaxSize', 'autoFillBackground', 'nativeChildrenForced',
-  'inRenderWithPainter', 'hasMask', 'hasWindowContainer'; see the section
-  'NAMESPACE'.
+  Qt's QWExtra that Python can read are attributes, 20 in all: 'glContext',
+  'proxyWidget', 'style', 'focus_proxy', 'mask', 'styleSheet', 'minw',
+  'minh', 'maxw', 'maxh', 'customDpiX', 'customDpiY', 'staticContentsSize',
+  'explicitMinSize', 'explicitMaxSize', 'autoFillBackground',
+  'nativeChildrenForced', 'inRenderWithPainter', 'hasMask',
+  'hasWindowContainer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'writes the data member void * QWExtra::glContext': a data member of
     a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QStyle> QWExtra::style': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget> QWExtra::focus_proxy': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,6 +100,8 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   glContext = Field()
   proxyWidget = Field()
+  style = Field()
+  focus_proxy = Field()
   mask = Field()
   styleSheet = Field()
   minw = Field()
@@ -136,6 +142,26 @@ class QWExtra(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_7QWExtra11proxyWidget')
     from . import QGraphicsProxyWidget
     return QGraphicsProxyWidget._cuteAt(address)
+
+  @style.GET
+  def _getStyle(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QPointer<QStyle> QWExtra::style'.
+    """
+    #  reads the data member QPointer<QStyle> QWExtra::style
+    address = self.uglySide.call('ritual_get_7QWExtra5style')
+    from . import QStyle
+    return QStyle._cuteAt(address)
+
+  @focus_proxy.GET
+  def _getFocus_proxy(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QWExtra::focus_proxy'.
+    """
+    #  reads the data member QPointer<QWidget> QWExtra::focus_proxy
+    address = self.uglySide.call('ritual_get_7QWExtra11focus_proxy')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @mask.GET
   def _getMask(self) -> QRegion:

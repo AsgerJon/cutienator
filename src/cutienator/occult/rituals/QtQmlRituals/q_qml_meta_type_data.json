@@ -76,6 +76,9 @@
     ],
     "ritual_set_16QQmlMetaTypeData31speculativeInlineComponentTypes": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QQmlMetaTypeData13addTypeModuleESt10unique_ptrI14QQmlTypeModuleSt14default_deleteIS1_EE": [
+      "address", "address", "address"
     ]
   }
 }

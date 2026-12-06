@@ -38,6 +38,12 @@
     ],
     "ritual_set_30QQuickTableViewDelegatePrivate7editing": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickTableViewDelegatePrivate11m_tableView": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickTableViewDelegatePrivate11m_tableView": [
+      "nothing", "address", "address"
     ]
   }
 }

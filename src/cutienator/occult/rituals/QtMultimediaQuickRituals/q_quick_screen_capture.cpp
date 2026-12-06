@@ -94,3 +94,27 @@ void ritual_ZN19QQuickScreenCapture13screenChangedEP16QQuickScreenInfo(
     QQuickScreenInfo *a0) {
   self->screenChanged(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qquickscreen_p.h>
+
+//  reads the data member QPointer<QQuickScreenInfo>
+//      QQuickScreenCapture::m_qmlScreen
+extern "C" Q_DECL_EXPORT
+QQuickScreenInfo *ritual_get_19QQuickScreenCapture11m_qmlScreen(
+    QQuickScreenCapture *self) {
+  return (self->m_qmlScreen).data();
+}
+
+//  writes the data member QPointer<QQuickScreenInfo>
+//      QQuickScreenCapture::m_qmlScreen
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickScreenCapture11m_qmlScreen(
+    QQuickScreenCapture *self,
+    QQuickScreenInfo *value) {
+  self->m_qmlScreen = QPointer<QQuickScreenInfo>(value);
+}

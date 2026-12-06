@@ -22,6 +22,21 @@
     ],
     "ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCategoryNodeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_36QDeclarativeSupportedCategoriesModel17PlaceCategoryNode12declCategory": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativeSupportedCategoriesModel17PlaceCategoryNode12declCategory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QDeclarativeSupportedCategoriesModel_PlaceCategoryNode__qsp_QDeclarativeCategory": [
+      "address", "address"
+    ],
+    "ritual_share_QDeclarativeSupportedCategoriesModel_PlaceCategoryNode__qsp_QDeclarativeCategory": [
+      "address", "address"
+    ],
+    "ritual_drop_QDeclarativeSupportedCategoriesModel_PlaceCategoryNode__qsp_QDeclarativeCategory": [
+      "nothing", "address"
     ]
   }
 }

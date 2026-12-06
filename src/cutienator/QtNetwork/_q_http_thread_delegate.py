@@ -74,16 +74,18 @@ class QHttpThreadDelegate(QObject):
   'synchronousAuthenticationRequiredSlot',
   'synchronousProxyAuthenticationRequiredSlot'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
-  members of Qt's QHttpThreadDelegate that Python can read are attributes, 28
+  members of Qt's QHttpThreadDelegate that Python can read are attributes, 31
   in all: 'ssl', 'httpRequest', 'downloadBufferMaximumSize',
-  'readBufferMaxSize', 'bytesEmitted', 'cacheProxy', 'transparentProxy',
-  'synchronous', 'connectionCacheExpiryTimeoutSeconds',
-  'synchronousDownloadData', 'incomingHeaders', 'incomingStatusCode',
-  'incomingReasonPhrase', 'isPipeliningUsed', 'isHttp2Used', 'isCompressed',
-  'incomingContentLength', 'removedContentLength', 'incomingErrorCode',
-  'incomingErrorDetail', 'http1Parameters', 'http2Parameters',
-  'tcpKeepAliveParameters', 'httpConnection', 'cacheKey', 'httpReply',
-  'notifiedFinished', 'synchronousRequestLoop'; see the section 'NAMESPACE'.
+  'readBufferMaxSize', 'bytesEmitted', 'pendingDownloadData',
+  'pendingDownloadProgress', 'cacheProxy', 'transparentProxy',
+  'authenticationManager', 'synchronous',
+  'connectionCacheExpiryTimeoutSeconds', 'synchronousDownloadData',
+  'incomingHeaders', 'incomingStatusCode', 'incomingReasonPhrase',
+  'isPipeliningUsed', 'isHttp2Used', 'isCompressed', 'incomingContentLength',
+  'removedContentLength', 'incomingErrorCode', 'incomingErrorDetail',
+  'http1Parameters', 'http2Parameters', 'tcpKeepAliveParameters',
+  'httpConnection', 'cacheKey', 'httpReply', 'notifiedFinished',
+  'synchronousRequestLoop'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +100,16 @@ class QHttpThreadDelegate(QObject):
     int a1, const QString &a2, bool a3, QSharedPointer<char> a4, qint64 a5,
     qint64 a6, bool a7, bool a8)': takes a type Python has no way to hand
     over yet.
+  - Qt's 'writes the data member std::shared_ptr<QAtomicInt>
+    QHttpThreadDelegate::pendingDownloadData': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<QAtomicInt>
+    QHttpThreadDelegate::pendingDownloadProgress': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member
+    std::shared_ptr<QNetworkAccessAuthenticationManager>
+    QHttpThreadDelegate::authenticationManager': a data member of a type
+    Python has no way to hand over yet.
   - Qt's 'writes the data member std::optional<qint64>
     QHttpThreadDelegate::connectionCacheExpiryTimeoutSeconds': a data member
     of a type Python has no way to hand over yet.
@@ -171,8 +183,11 @@ class QHttpThreadDelegate(QObject):
   downloadBufferMaximumSize = Field()
   readBufferMaxSize = Field()
   bytesEmitted = Field()
+  pendingDownloadData = Field()
+  pendingDownloadProgress = Field()
   cacheProxy = Field()
   transparentProxy = Field()
+  authenticationManager = Field()
   synchronous = Field()
   connectionCacheExpiryTimeoutSeconds = Field()
   synchronousDownloadData = Field()
@@ -257,6 +272,40 @@ class QHttpThreadDelegate(QObject):
         'ritual_get_19QHttpThreadDelegate12bytesEmitted',
     )
 
+  @pendingDownloadData.GET
+  def _getPendingDownloadData(self) -> Optional[QAtomicInt]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QAtomicInt>
+    QHttpThreadDelegate::pendingDownloadData'.
+    """
+    #  reads the data member std::shared_ptr<QAtomicInt>
+    #      QHttpThreadDelegate::pendingDownloadData
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate19pendingDownloadData',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteShared(
+        address,
+        'QtNetwork',
+        'QHttpThreadDelegate__ssp_QAtomicInt')
+
+  @pendingDownloadProgress.GET
+  def _getPendingDownloadProgress(self) -> Optional[QAtomicInt]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QAtomicInt>
+    QHttpThreadDelegate::pendingDownloadProgress'.
+    """
+    #  reads the data member std::shared_ptr<QAtomicInt>
+    #      QHttpThreadDelegate::pendingDownloadProgress
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate23pendingDownloadProgress',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteShared(
+        address,
+        'QtNetwork',
+        'QHttpThreadDelegate__ssp_QAtomicInt')
+
   @cacheProxy.GET
   def _getCacheProxy(self) -> QNetworkProxy:
     """
@@ -287,6 +336,27 @@ class QHttpThreadDelegate(QObject):
     )
     from . import QNetworkProxy
     return QNetworkProxy._cuteInside(address, self)
+
+  @authenticationManager.GET
+  def _getAuthenticationManager(
+      self,
+  ) -> Optional[QNetworkAccessAuthenticationManager]:
+    """
+    Reads Qt's data member
+    'std::shared_ptr<QNetworkAccessAuthenticationManager>
+    QHttpThreadDelegate::authenticationManager'.
+    """
+    #  reads the data member
+    #      std::shared_ptr<QNetworkAccessAuthenticationManager>
+    #      QHttpThreadDelegate::authenticationManager
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate21authenticationManager',
+    )
+    from . import QNetworkAccessAuthenticationManager
+    return QNetworkAccessAuthenticationManager._cuteShared(
+        address,
+        'QtNetwork',
+        'QHttpThreadDelegate__ssp_QNetworkAccessAuthenticationManager')
 
   @synchronous.GET
   def _getSynchronous(self) -> bool:

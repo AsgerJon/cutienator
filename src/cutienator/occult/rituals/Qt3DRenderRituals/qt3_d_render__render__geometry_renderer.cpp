@@ -493,3 +493,47 @@ void ritual_set_10Qt3DRender6Render16GeometryRenderer11m_sortIndex(
     float value) {
   self->m_sortIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DCore/6.12.0/Qt3DCore/private/qgeometryfactory_p.h>
+
+//  reads the data member Qt3DCore::QGeometryFactoryPtr
+//      Qt3DRender::Render::GeometryRenderer::m_geometryFactory
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QGeometryFactory> *ritual_get_10Qt3DRender6Render16GeometryRenderer17m_geometryFactory(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return new QSharedPointer<Qt3DCore::QGeometryFactory>(self->m_geometryFactory);
+}
+
+//  writes the data member Qt3DCore::QGeometryFactoryPtr
+//      Qt3DRender::Render::GeometryRenderer::m_geometryFactory
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer17m_geometryFactory(
+    Qt3DRender::Render::GeometryRenderer *self,
+    const QSharedPointer<Qt3DCore::QGeometryFactory> *value) {
+  self->m_geometryFactory = value ? *value : QSharedPointer<Qt3DCore::QGeometryFactory>();
+}
+
+//  a QSharedPointer<Qt3DCore::QGeometryFactory> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QGeometryFactory *ritual_get_Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory(
+    QSharedPointer<Qt3DCore::QGeometryFactory> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DCore::QGeometryFactory> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QGeometryFactory> *ritual_share_Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory(
+    Qt3DCore::QGeometryFactory *self) {
+  return new QSharedPointer<Qt3DCore::QGeometryFactory>(self);
+}
+
+//  a QSharedPointer<Qt3DCore::QGeometryFactory> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory(
+    QSharedPointer<Qt3DCore::QGeometryFactory> *self) {
+  delete self;
+}

@@ -16,6 +16,12 @@
     ],
     "ritual_take_qdesigner_internal_DockWidgetCommand": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal17DockWidgetCommand12m_dockWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17DockWidgetCommand12m_dockWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

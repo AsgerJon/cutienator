@@ -143,6 +143,27 @@
     ],
     "ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl18m_handleWindowSize": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl23m_anchorSelectionHandle": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl23m_anchorSelectionHandle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl23m_cursorSelectionHandle": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl23m_cursorSelectionHandle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtualKeyboard_InputSelectionHandle": [
+      "address", "address"
+    ],
+    "ritual_share_QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtualKeyboard_InputSelectionHandle": [
+      "address", "address"
+    ],
+    "ritual_drop_QtVirtualKeyboard_DesktopInputSelectionControl__qsp_QtVirtualKeyboard_InputSelectionHandle": [
+      "nothing", "address"
     ]
   }
 }

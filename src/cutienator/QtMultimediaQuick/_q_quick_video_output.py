@@ -71,11 +71,12 @@ class QQuickVideoOutput(QQuickItem):
   'updateHdr', 'disconnectWindowConnections', '_q_newFrame',
   '_q_updateGeometry', 'setSignalBackoff'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuickVideoOutput that Python
-  can read are attributes, 15 in all: 'm_nativeSize', 'm_geometryDirty',
+  can read are attributes, 17 in all: 'm_nativeSize', 'm_geometryDirty',
   'm_lastRect', 'm_contentRect', 'm_orientation', 'm_mirrored',
-  'm_frameDisplayingRotation', 'm_aspectRatioMode', 'm_sink',
+  'm_frameDisplayingRotation', 'm_aspectRatioMode', 'm_window', 'm_sink',
   'm_videoFormat', 'm_frame', 'm_frameChanged', 'm_renderedRect',
-  'm_sourceTextureRect', 'm_endOfStreamPolicy'; see the section 'NAMESPACE'.
+  'm_sourceTextureRect', 'm_endOfStreamPolicy', 'm_destructorGuard'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +87,12 @@ class QQuickVideoOutput(QQuickItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickVideoOutput::~QQuickVideoOutput()': the destructor: Python
     never removes a C++ QQuickVideoOutput.
+  - Qt's 'writes the data member QPointer<QQuickWindow>
+    QQuickVideoOutput::m_window': a data member of a type Python has no way
+    to hand over yet.
+  - Qt's 'writes the data member std::shared_ptr<DestructorGuard>
+    QQuickVideoOutput::m_destructorGuard': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -415,6 +422,7 @@ class QQuickVideoOutput(QQuickItem):
   m_mirrored = Field()
   m_frameDisplayingRotation = Field()
   m_aspectRatioMode = Field()
+  m_window = Field()
   m_sink = Field()
   m_videoFormat = Field()
   m_frame = Field()
@@ -422,6 +430,7 @@ class QQuickVideoOutput(QQuickItem):
   m_renderedRect = Field()
   m_sourceTextureRect = Field()
   m_endOfStreamPolicy = Field()
+  m_destructorGuard = Field()
 
   #  Virtual Variables
 
@@ -526,6 +535,18 @@ class QQuickVideoOutput(QQuickItem):
         'ritual_get_17QQuickVideoOutput17m_aspectRatioMode',
     ))
 
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindow>
+    QQuickVideoOutput::m_window'.
+    """
+    #  reads the data member QPointer<QQuickWindow>
+    #      QQuickVideoOutput::m_window
+    address = self.uglySide.call('ritual_get_17QQuickVideoOutput8m_window')
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
   @m_sink.GET
   def _getM_sink(self) -> Optional[QVideoSink]:
     """
@@ -616,6 +637,23 @@ class QQuickVideoOutput(QQuickItem):
     return QQuickVideoOutput.EndOfStreamPolicy(self.uglySide.call(
         'ritual_get_17QQuickVideoOutput19m_endOfStreamPolicy',
     ))
+
+  @m_destructorGuard.GET
+  def _getM_destructorGuard(self) -> Optional[DestructorGuard]:
+    """
+    Reads Qt's data member
+    'std::shared_ptr<QQuickVideoOutput::DestructorGuard>
+    QQuickVideoOutput::m_destructorGuard'.
+    """
+    #  reads the data member std::shared_ptr<DestructorGuard>
+    #      QQuickVideoOutput::m_destructorGuard
+    address = self.uglySide.call(
+        'ritual_get_17QQuickVideoOutput17m_destructorGuard',
+    )
+    return QQuickVideoOutput.DestructorGuard._cuteShared(
+        address,
+        'QtMultimediaQuick',
+        'QQuickVideoOutput__ssp_QQuickVideoOutput_DestructorGuard')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

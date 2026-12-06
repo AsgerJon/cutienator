@@ -45,8 +45,8 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
   ritual and that Python can call so far, 2 names in all: 'q_func',
   'repaint'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's Qt3DRender::QPaintedTextureImagePrivate that Python can
-  read are attributes, 3 in all: 'm_imageSize', 'm_devicePixelRatio',
-  'm_generation'; see the section 'NAMESPACE'.
+  read are attributes, 4 in all: 'm_imageSize', 'm_devicePixelRatio',
+  'm_currentGenerator', 'm_generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +59,9 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
     *Qt3DRender::QPaintedTextureImagePrivate::q_func() const': takes in
     Python what 'QPaintedTextureImage
     *Qt3DRender::QPaintedTextureImagePrivate::q_func()' takes.
+  - Qt's 'writes the data member QTextureImageDataGeneratorPtr
+    Qt3DRender::QPaintedTextureImagePrivate::m_currentGenerator': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -103,6 +106,7 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
   #  refused.
   m_imageSize = Field()
   m_devicePixelRatio = Field()
+  m_currentGenerator = Field()
   m_generation = Field()
 
   #  Virtual Variables
@@ -140,6 +144,27 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
         'ritual_get_10Qt3DRender27QPaintedTextureImagePrivate18m_devicePixe'
         'lRatio',
     )
+
+  @m_currentGenerator.GET
+  def _getM_currentGenerator(
+      self,
+  ) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTextureImageDataGeneratorPtr
+    Qt3DRender::QPaintedTextureImagePrivate::m_currentGenerator'.
+    """
+    #  reads the data member QTextureImageDataGeneratorPtr
+    #      Qt3DRender::QPaintedTextureImagePrivate::m_currentGenerator
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender27QPaintedTextureImagePrivate18m_currentGen'
+        'erator',
+    )
+    return Qt3DRender.QTextureImageDataGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QPaintedTextureImagePrivate__qsp_Qt3DRender_QTextu'
+            'reImageDataGenerator'))
 
   @m_generation.GET
   def _getM_generation(self) -> int:

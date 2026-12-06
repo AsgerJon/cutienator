@@ -59,8 +59,22 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
   'undo'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's qdesigner_internal::ReparentWidgetCommand that Python can
-  read are attributes, 4 in all: 'm_oldPos', 'm_newPos', 'm_oldParentList',
+  read are attributes, 7 in all: 'm_widget', 'm_oldPos', 'm_newPos',
+  'm_oldParentWidget', 'm_newParentWidget', 'm_oldParentList',
   'm_oldParentZOrder'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ReparentWidgetCommand::m_widget': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ReparentWidgetCommand::m_oldParentWidget': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ReparentWidgetCommand::m_newParentWidget': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -98,8 +112,11 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_widget = Field()
   m_oldPos = Field()
   m_newPos = Field()
+  m_oldParentWidget = Field()
+  m_newParentWidget = Field()
   m_oldParentList = Field()
   m_oldParentZOrder = Field()
 
@@ -108,6 +125,20 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ReparentWidgetCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ReparentWidgetCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21ReparentWidgetCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_oldPos.GET
   def _getM_oldPos(self) -> QPoint:
@@ -142,6 +173,36 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     )
     from ..QtCore import QPoint
     return QPoint._cuteInside(address, self)
+
+  @m_oldParentWidget.GET
+  def _getM_oldParentWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ReparentWidgetCommand::m_oldParentWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ReparentWidgetCommand::m_oldParentWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_oldParen'
+        'tWidget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_newParentWidget.GET
+  def _getM_newParentWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ReparentWidgetCommand::m_newParentWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ReparentWidgetCommand::m_newParentWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_newParen'
+        'tWidget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_oldParentList.GET
   def _getM_oldParentList(self) -> QList[QWidget]:

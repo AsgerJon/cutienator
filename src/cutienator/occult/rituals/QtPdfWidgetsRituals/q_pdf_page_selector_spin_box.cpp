@@ -1447,3 +1447,26 @@ QValidator::State ritual_own_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi(
       *text,
       *pos);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtPdf/qpdfdocument.h>
+
+//  reads the data member QPointer<QPdfDocument>
+//      QPdfPageSelectorSpinBox::m_document
+extern "C" Q_DECL_EXPORT
+QPdfDocument *ritual_get_23QPdfPageSelectorSpinBox10m_document(
+    QPdfPageSelectorSpinBox *self) {
+  return (self->m_document).data();
+}
+
+//  writes the data member QPointer<QPdfDocument>
+//      QPdfPageSelectorSpinBox::m_document
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPdfPageSelectorSpinBox10m_document(
+    QPdfPageSelectorSpinBox *self,
+    QPdfDocument *value) {
+  self->m_document = QPointer<QPdfDocument>(value);
+}

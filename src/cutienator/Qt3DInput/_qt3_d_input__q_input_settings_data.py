@@ -17,9 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QInputSettingsData(CuteMixin, metaclass=MetaCute):
@@ -36,7 +40,9 @@ class QInputSettingsData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's Qt3DInput::QInputSettingsData yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QInputSettingsData that Python can read are attributes, 1 in
+  all: 'eventSource'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,6 +50,9 @@ class QInputSettingsData(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DInput::QInputSettingsData::~QInputSettingsData()': the
     destructor: Python removes its C++ Qt3DInput::QInputSettingsData by it,
     and has no other use for it.
+  - Qt's 'writes the data member QPointer<QObject>
+    Qt3DInput::QInputSettingsData::eventSource': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -81,12 +90,32 @@ class QInputSettingsData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QInputSettingsData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  eventSource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @eventSource.GET
+  def _getEventSource(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    Qt3DInput::QInputSettingsData::eventSource'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      Qt3DInput::QInputSettingsData::eventSource
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput18QInputSettingsData11eventSource',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

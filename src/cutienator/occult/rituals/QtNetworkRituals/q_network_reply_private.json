@@ -66,6 +66,10 @@
     "ritual_get_20QNetworkReplyPrivate10isFinished": ["bool", "address"],
     "ritual_set_20QNetworkReplyPrivate10isFinished": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_20QNetworkReplyPrivate7manager": ["address", "address"],
+    "ritual_set_20QNetworkReplyPrivate7manager": [
+      "nothing", "address", "address"
     ]
   }
 }

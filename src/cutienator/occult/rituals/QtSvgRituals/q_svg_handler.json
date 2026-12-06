@@ -90,6 +90,14 @@
     ],
     "ritual_get_11QSvgHandler12m_ownsReader": ["bool", "address"],
     "ritual_get_11QSvgHandler9m_options": ["int", "address"],
-    "ritual_get_11QSvgHandler14m_animatorType": ["unsigned int", "address"]
+    "ritual_get_11QSvgHandler14m_animatorType": ["unsigned int", "address"],
+    "ritual_ZN11QSvgHandler12takeDocumentEv": ["address", "address"],
+    "ritual_get_11QSvgHandler13m_paintServer": ["address", "address"],
+    "ritual_set_11QSvgHandler13m_paintServer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSvgHandler__ssp_QSvgPaintServer": ["address", "address"],
+    "ritual_share_QSvgHandler__ssp_QSvgPaintServer": ["address", "address"],
+    "ritual_drop_QSvgHandler__ssp_QSvgPaintServer": ["nothing", "address"]
   }
 }

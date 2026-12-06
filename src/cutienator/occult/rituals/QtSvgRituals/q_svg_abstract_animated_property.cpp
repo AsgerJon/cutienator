@@ -262,3 +262,18 @@ void ritual_set_28QSvgAbstractAnimatedProperty6m_type(
     QSvgAbstractAnimatedProperty::Type value) {
   self->m_type = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtSvg/6.12.0/QtSvg/private/qsvgeasinginterface_p.h>
+
+//  void QSvgAbstractAnimatedProperty::appendEasing(QSvgEasingInterfacePtr
+//      easing)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QSvgAbstractAnimatedProperty12appendEasingESt10unique_ptrI19QSvgEasingInterfaceSt14default_deleteIS1_EE(
+    QSvgAbstractAnimatedProperty *self,
+    QSvgEasingInterface *easing) {
+  self->appendEasing(std::unique_ptr<QSvgEasingInterface>(easing));
+}

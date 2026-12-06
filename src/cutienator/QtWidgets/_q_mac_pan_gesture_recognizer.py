@@ -58,8 +58,8 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'create',
   'recognize', 'reset', 'timerEvent'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QMacPanGestureRecognizer that
-  Python can read are attributes, 2 in all: '_startPos', '_panCanceled'; see
-  the section 'NAMESPACE'.
+  Python can read are attributes, 3 in all: '_startPos', '_panCanceled',
+  '_target'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +68,9 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
     of Qt's own inner workings.
   - Qt's 'int QMacPanGestureRecognizer::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QObject>
+    QMacPanGestureRecognizer::_target': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -167,6 +170,7 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
   #  changed has no function writing it, and writing it is refused.
   _startPos = Field()
   _panCanceled = Field()
+  _target = Field()
 
   #  Virtual Variables
 
@@ -198,6 +202,19 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
     return self.uglySide.call(
         'ritual_get_24QMacPanGestureRecognizer12_panCanceled',
     )
+
+  @_target.GET
+  def _getTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QMacPanGestureRecognizer::_target'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QMacPanGestureRecognizer::_target
+    address = self.uglySide.call(
+        'ritual_get_24QMacPanGestureRecognizer7_target',
+    )
+    return QObject._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -18,7 +18,9 @@ from typing import TYPE_CHECKING
 from . import QVideoTextureHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QVideoFrameTexturesHandles
 
 
 class QVideoFrameTexturesFromHandlesSet(QVideoTextureHelper.QVideoFrameTexturesFromRhiTextureArray):
@@ -37,25 +39,22 @@ class QVideoFrameTexturesFromHandlesSet(QVideoTextureHelper.QVideoFrameTexturesF
   What exists
   -----------
 
-  No function of Qt's QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet
-  yet. None can be made from Python: one comes out of a function of another
-  class that gives one back.
+  Every function of Qt's
+  QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet that has a ritual
+  and that Python can call so far, 1 name in all: 'takeHandles'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::
+    QVideoFrameTexturesFromHandlesSet(RhiTextureArray &&rhiTextures,
+    QVideoFrameTexturesHandlesUPtr handles)': takes a type Python has no way
+    to hand over yet.
+  - Qt's 'QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::
     ~QVideoFrameTexturesFromHandlesSet()': the destructor: Python never
     removes a C++ QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet.
-  - Qt's 'QVideoFrameTexturesHandlesUPtr
-    QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::takeHandles()':
-    gives a type Python has no way to take yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
 
   What to expect
   --------------
@@ -125,20 +124,16 @@ class QVideoFrameTexturesFromHandlesSet(QVideoTextureHelper.QVideoFrameTexturesF
     """
     Qt's 'QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::
     QVideoFrameTexturesFromHandlesSet(RhiTextureArray &&rhiTextures,
-    QVideoFrameTexturesHandlesUPtr handles)': the compiler refuses its ritual
-    as it would be written here: call to deleted constructor of
-    'QVideoFrameTexturesHandlesUPtr' (aka
-    'std::unique_ptr<QVideoFrameTexturesHandles>').
+    QVideoFrameTexturesHandlesUPtr handles)': takes a type Python has no way
+    to hand over yet.
     """
     raise NotImplementedError(
         "'QVideoTextureHelper.QVideoFrameTexturesFromHandlesSet.__init__' "
         "has no cute function yet. Qt's "
         "'QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::QVideoFram"
         "eTexturesFromHandlesSet(RhiTextureArray &&rhiTextures, "
-        "QVideoFrameTexturesHandlesUPtr handles)': the compiler refuses its "
-        "ritual as it would be written here: call to deleted constructor of "
-        "'QVideoFrameTexturesHandlesUPtr' (aka "
-        "'std::unique_ptr<QVideoFrameTexturesHandles>').")
+        "QVideoFrameTexturesHandlesUPtr handles)': takes a type Python has "
+        "no way to hand over yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,3 +154,29 @@ class QVideoFrameTexturesFromHandlesSet(QVideoTextureHelper.QVideoFrameTexturesF
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def takeHandles(self) -> Optional[QVideoFrameTexturesHandles]:
+    """
+    Calls Qt's 'QVideoFrameTexturesHandlesUPtr
+    QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::takeHandles()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideotexturehelper-qvideoframetexturesfromhandlesset.html
+
+    Returns
+    -------
+
+    Optional[QVideoFrameTexturesHandles]
+      The object Qt gave out of its
+      std::unique_ptr<QVideoFrameTexturesHandles>, which Python owns from
+      here on; None when there was none.
+    """
+    #  QVideoFrameTexturesHandlesUPtr
+    #      QVideoTextureHelper::QVideoFrameTexturesFromHandlesSet::
+    #      takeHandles()
+    address = self.uglySide.call(
+        'ritual_ZN19QVideoTextureHelper33QVideoFrameTexturesFromHandlesSet1'
+        '1takeHandlesEv',
+    )
+    from . import QVideoFrameTexturesHandles
+    return QVideoFrameTexturesHandles._cuteTaken(address)

@@ -69,11 +69,11 @@ class QQuick3DSceneManager(QObject):
   'getOrSetWindowAttachment', 'needsUpdate', 'windowChanged',
   'updateResources', 'updateNodes', 'updateExtensions'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DSceneManager that Python can read are attributes, 14 in all:
+  QQuick3DSceneManager that Python can read are attributes, 15 in all:
   'dirtySecondPassResources', 'dirtyBoundingBoxList', 'cleanupNodeList',
   'resourceCleanupQueue', 'parentlessItems', 'qsgDynamicTextures',
   'm_nodeMap', 'resourceLoaders', 'autoRegisteredExtensions',
-  'userRenderPasses', 'm_window', 'inputHandlingEnabled',
+  'userRenderPasses', 'm_window', 'wattached', 'inputHandlingEnabled',
   'sharedResourceRemoved', 'autoRegisteredExtensionsDirty'; see the section
   'NAMESPACE'.
 
@@ -86,6 +86,9 @@ class QQuick3DSceneManager(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DSceneManager::~QQuick3DSceneManager()': the destructor:
     Python never removes a C++ QQuick3DSceneManager.
+  - Qt's 'writes the data member QPointer<QQuick3DWindowAttachment>
+    QQuick3DSceneManager::wattached': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -590,6 +593,7 @@ class QQuick3DSceneManager(QObject):
   autoRegisteredExtensions = Field()
   userRenderPasses = Field()
   m_window = Field()
+  wattached = Field()
   inputHandlingEnabled = Field()
   sharedResourceRemoved = Field()
   autoRegisteredExtensionsDirty = Field()
@@ -768,6 +772,20 @@ class QQuick3DSceneManager(QObject):
     )
     from ..QtQuick import QQuickWindow
     return QQuickWindow._cuteAt(address)
+
+  @wattached.GET
+  def _getWattached(self) -> Optional[QQuick3DWindowAttachment]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DWindowAttachment>
+    QQuick3DSceneManager::wattached'.
+    """
+    #  reads the data member QPointer<QQuick3DWindowAttachment>
+    #      QQuick3DSceneManager::wattached
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager9wattached',
+    )
+    from . import QQuick3DWindowAttachment
+    return QQuick3DWindowAttachment._cuteAt(address)
 
   @inputHandlingEnabled.GET
   def _getInputHandlingEnabled(self) -> int:

@@ -859,3 +859,41 @@ void ritual_set_10QBasicDrag9m_lastPos(
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QPointer<QWindow> QBasicDrag::m_windowUnderCursor
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_10QBasicDrag19m_windowUnderCursor(QBasicDrag *self) {
+  return (self->m_windowUnderCursor).data();
+}
+
+//  writes the data member QPointer<QWindow> QBasicDrag::m_windowUnderCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag19m_windowUnderCursor(
+    QBasicDrag *self,
+    QWindow *value) {
+  self->m_windowUnderCursor = QPointer<QWindow>(value);
+}
+
+//  reads the data member QPointer<QDrag> QBasicDrag::m_drag
+extern "C" Q_DECL_EXPORT
+QDrag *ritual_get_10QBasicDrag6m_drag(QBasicDrag *self) {
+  return (self->m_drag).data();
+}
+
+//  writes the data member QPointer<QDrag> QBasicDrag::m_drag
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag6m_drag(QBasicDrag *self, QDrag *value) {
+  self->m_drag = QPointer<QDrag>(value);
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

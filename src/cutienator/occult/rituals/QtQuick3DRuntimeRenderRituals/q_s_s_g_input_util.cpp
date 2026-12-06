@@ -70,3 +70,30 @@ extern "C" Q_DECL_EXPORT
 QSSGInputUtil *ritual_ZN13QSSGInputUtilC1ERKS_(const QSSGInputUtil *other) {
   return new QSSGInputUtil(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qiodevice.h>
+
+//  a QSharedPointer<QIODevice> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_QSSGInputUtil__qsp_QIODevice(
+    QSharedPointer<QIODevice> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QIODevice> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QIODevice> *ritual_share_QSSGInputUtil__qsp_QIODevice(
+    QIODevice *self) {
+  return new QSharedPointer<QIODevice>(self);
+}
+
+//  a QSharedPointer<QIODevice> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGInputUtil__qsp_QIODevice(
+    QSharedPointer<QIODevice> *self) {
+  delete self;
+}

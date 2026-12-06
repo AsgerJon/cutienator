@@ -549,3 +549,48 @@ void ritual_list_drop_QRemoteObjectReplica_ptr(
     QList<QRemoteObjectReplica *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtRemoteObjects/QtRemoteObjects>
+#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectreplica_p.h>
+
+//  reads the data member QSharedPointer<QReplicaImplementationInterface>
+//      QRemoteObjectReplica::d_impl
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QReplicaImplementationInterface> *ritual_get_20QRemoteObjectReplica6d_impl(
+    QRemoteObjectReplica *self) {
+  return new QSharedPointer<QReplicaImplementationInterface>(self->d_impl);
+}
+
+//  writes the data member QSharedPointer<QReplicaImplementationInterface>
+//      QRemoteObjectReplica::d_impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectReplica6d_impl(
+    QRemoteObjectReplica *self,
+    const QSharedPointer<QReplicaImplementationInterface> *value) {
+  self->d_impl = value ? *value : QSharedPointer<QReplicaImplementationInterface>();
+}
+
+//  a QSharedPointer<QReplicaImplementationInterface> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QReplicaImplementationInterface *ritual_get_QRemoteObjectReplica__qsp_QReplicaImplementationInterface(
+    QSharedPointer<QReplicaImplementationInterface> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QReplicaImplementationInterface> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QReplicaImplementationInterface> *ritual_share_QRemoteObjectReplica__qsp_QReplicaImplementationInterface(
+    QReplicaImplementationInterface *self) {
+  return new QSharedPointer<QReplicaImplementationInterface>(self);
+}
+
+//  a QSharedPointer<QReplicaImplementationInterface> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRemoteObjectReplica__qsp_QReplicaImplementationInterface(
+    QSharedPointer<QReplicaImplementationInterface> *self) {
+  delete self;
+}

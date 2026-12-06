@@ -51,9 +51,9 @@ class QPageSetupDialogPrivate(QDialogPrivate):
   Every function of Qt's QPageSetupDialogPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'setPrinter'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QPageSetupDialogPrivate that Python can read are attributes, 3 in all:
-  'printer', 'ownsPrinter', 'memberToDisconnectOnClose'; see the section
-  'NAMESPACE'.
+  QPageSetupDialogPrivate that Python can read are attributes, 4 in all:
+  'printer', 'ownsPrinter', 'receiverToDisconnectOnClose',
+  'memberToDisconnectOnClose'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +61,9 @@ class QPageSetupDialogPrivate(QDialogPrivate):
   - Qt's 'const QPageSetupDialog *QPageSetupDialogPrivate::q_func() const':
     takes in Python what 'QPageSetupDialog
     *QPageSetupDialogPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QObject>
+    QPageSetupDialogPrivate::receiverToDisconnectOnClose': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -104,6 +107,7 @@ class QPageSetupDialogPrivate(QDialogPrivate):
   #  changed has no function writing it, and writing it is refused.
   printer = Field()
   ownsPrinter = Field()
+  receiverToDisconnectOnClose = Field()
   memberToDisconnectOnClose = Field()
 
   #  Virtual Variables
@@ -133,6 +137,20 @@ class QPageSetupDialogPrivate(QDialogPrivate):
     return self.uglySide.call(
         'ritual_get_23QPageSetupDialogPrivate11ownsPrinter',
     )
+
+  @receiverToDisconnectOnClose.GET
+  def _getReceiverToDisconnectOnClose(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QPageSetupDialogPrivate::receiverToDisconnectOnClose'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QPageSetupDialogPrivate::receiverToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_23QPageSetupDialogPrivate27receiverToDisconnectOnClose',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @memberToDisconnectOnClose.GET
   def _getMemberToDisconnectOnClose(self) -> QByteArray:

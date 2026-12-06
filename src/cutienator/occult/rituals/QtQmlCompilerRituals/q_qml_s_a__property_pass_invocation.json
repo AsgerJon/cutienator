@@ -21,6 +21,19 @@
     ],
     "ritual_set_6QQmlSA22PropertyPassInvocation16allowInheritance": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_6QQmlSA22PropertyPassInvocation4pass": ["address", "address"],
+    "ritual_set_6QQmlSA22PropertyPassInvocation4pass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQmlSA_PropertyPassInvocation__ssp_QQmlSA_PropertyPass": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlSA_PropertyPassInvocation__ssp_QQmlSA_PropertyPass": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlSA_PropertyPassInvocation__ssp_QQmlSA_PropertyPass": [
+      "nothing", "address"
     ]
   }
 }

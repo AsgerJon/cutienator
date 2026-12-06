@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -56,7 +57,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   'serviceAvailability', 'setServiceUuid', 'serviceUuid',
   'serviceClassUuids', 'isRegistered', 'registerService',
   'unregisterService', '__rlshift__', 'streamingOperator'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QBluetoothServiceInfo that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +70,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBluetoothServiceInfo &QBluetoothServiceInfo::operator=(const
     QBluetoothServiceInfo &other)': assignment: Python binds a name and has
     no operator for it.
+  - Qt's 'writes the data member QSharedPointer<QBluetoothServiceInfoPrivate>
+    QBluetoothServiceInfo::d_ptr': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -567,12 +573,33 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothServiceInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QBluetoothServiceInfoPrivate]:
+    """
+    Reads Qt's data member 'QSharedPointer<QBluetoothServiceInfoPrivate>
+    QBluetoothServiceInfo::d_ptr'.
+    """
+    #  reads the data member QSharedPointer<QBluetoothServiceInfoPrivate>
+    #      QBluetoothServiceInfo::d_ptr
+    address = self.uglySide.call('ritual_get_21QBluetoothServiceInfo5d_ptr')
+    from . import QBluetoothServiceInfoPrivate
+    return QBluetoothServiceInfoPrivate._cuteShared(
+        address,
+        'QtBluetooth',
+        'QBluetoothServiceInfo__qsp_QBluetoothServiceInfoPrivate')
 
   def isValid(self) -> bool:
     """

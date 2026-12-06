@@ -1239,3 +1239,32 @@ void ritual_own_ZN22QQmlTableInstanceModel15setWatchedRolesERK5QListI10QByteArra
 
 #endif  // QT_CONFIG(qml_table_model)
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/qqmlcontext.h>
+
+#if QT_CONFIG(qml_table_model)
+#if QT_CONFIG(qml_table_model)
+
+//  reads the data member QPointer<QQmlContext>
+//      QQmlTableInstanceModel::m_qmlContext
+extern "C" Q_DECL_EXPORT
+QQmlContext *ritual_get_22QQmlTableInstanceModel12m_qmlContext(
+    QQmlTableInstanceModel *self) {
+  return (self->m_qmlContext).data();
+}
+
+//  writes the data member QPointer<QQmlContext>
+//      QQmlTableInstanceModel::m_qmlContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlTableInstanceModel12m_qmlContext(
+    QQmlTableInstanceModel *self,
+    QQmlContext *value) {
+  self->m_qmlContext = QPointer<QQmlContext>(value);
+}
+
+#endif  // QT_CONFIG(qml_table_model)
+#endif  // QT_CONFIG(qml_table_model)

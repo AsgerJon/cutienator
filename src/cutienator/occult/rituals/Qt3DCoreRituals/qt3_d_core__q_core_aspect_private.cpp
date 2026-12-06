@@ -219,3 +219,49 @@ void ritual_set_8Qt3DCore18QCoreAspectPrivate24m_boundingVolumesEnabled(
     bool value) {
   self->m_boundingVolumesEnabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DCore/6.12.0/Qt3DCore/private/calcboundingvolumejob_p.h>
+
+//  reads the data member CalculateBoundingVolumeJobPtr
+//      Qt3DCore::QCoreAspectPrivate::m_calculateBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> *ritual_get_8Qt3DCore18QCoreAspectPrivate28m_calculateBoundingVolumeJob(
+    Qt3DCore::QCoreAspectPrivate *self) {
+  return new QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob>(self->m_calculateBoundingVolumeJob);
+}
+
+//  writes the data member CalculateBoundingVolumeJobPtr
+//      Qt3DCore::QCoreAspectPrivate::m_calculateBoundingVolumeJob
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18QCoreAspectPrivate28m_calculateBoundingVolumeJob(
+    Qt3DCore::QCoreAspectPrivate *self,
+    const QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> *value) {
+  self->m_calculateBoundingVolumeJob = value ? *value : QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob>();
+}
+
+//  a QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::CalculateBoundingVolumeJob *ritual_get_Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVolumeJob(
+    QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> *ritual_share_Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVolumeJob(
+    Qt3DCore::CalculateBoundingVolumeJob *self) {
+  return new QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob>(self);
+}
+
+//  a QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVolumeJob(
+    QSharedPointer<Qt3DCore::CalculateBoundingVolumeJob> *self) {
+  delete self;
+}

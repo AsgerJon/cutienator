@@ -186,3 +186,31 @@ void ritual_drop_QQuickMessageDialogImpl__QSharedPointer_QMessageDialogOptions(
     QSharedPointer<QMessageDialogOptions> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QMessageDialogOptions *ritual_get_QQuickMessageDialogImpl__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMessageDialogOptions> *ritual_share_QQuickMessageDialogImpl__qsp_QMessageDialogOptions(
+    QMessageDialogOptions *self) {
+  return new QSharedPointer<QMessageDialogOptions>(self);
+}
+
+//  a QSharedPointer<QMessageDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickMessageDialogImpl__qsp_QMessageDialogOptions(
+    QSharedPointer<QMessageDialogOptions> *self) {
+  delete self;
+}

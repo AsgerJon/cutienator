@@ -274,3 +274,45 @@ void ritual_set_9Qt3DInput20QMouseHandlerPrivate19m_pressAndHoldTimer(
     QTimer *value) {
   self->m_pressAndHoldTimer = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QMouseEventPtr
+//      Qt3DInput::QMouseHandlerPrivate::m_lastPressedEvent
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DInput::QMouseEvent> *ritual_get_9Qt3DInput20QMouseHandlerPrivate18m_lastPressedEvent(
+    Qt3DInput::QMouseHandlerPrivate *self) {
+  return new QSharedPointer<Qt3DInput::QMouseEvent>(self->m_lastPressedEvent);
+}
+
+//  writes the data member QMouseEventPtr
+//      Qt3DInput::QMouseHandlerPrivate::m_lastPressedEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput20QMouseHandlerPrivate18m_lastPressedEvent(
+    Qt3DInput::QMouseHandlerPrivate *self,
+    const QSharedPointer<Qt3DInput::QMouseEvent> *value) {
+  self->m_lastPressedEvent = value ? *value : QSharedPointer<Qt3DInput::QMouseEvent>();
+}
+
+//  a QSharedPointer<Qt3DInput::QMouseEvent> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QMouseEvent *ritual_get_Qt3DInput_QMouseHandlerPrivate__qsp_Qt3DInput_QMouseEvent(
+    QSharedPointer<Qt3DInput::QMouseEvent> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DInput::QMouseEvent> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DInput::QMouseEvent> *ritual_share_Qt3DInput_QMouseHandlerPrivate__qsp_Qt3DInput_QMouseEvent(
+    Qt3DInput::QMouseEvent *self) {
+  return new QSharedPointer<Qt3DInput::QMouseEvent>(self);
+}
+
+//  a QSharedPointer<Qt3DInput::QMouseEvent> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DInput_QMouseHandlerPrivate__qsp_Qt3DInput_QMouseEvent(
+    QSharedPointer<Qt3DInput::QMouseEvent> *self) {
+  delete self;
+}

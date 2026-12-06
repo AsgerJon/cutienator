@@ -278,3 +278,47 @@ void ritual_ZN11SSAOMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
     QSSGLayerRenderData *data) {
   self->renderPrep(*renderer, *data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+
+//  reads the data member QSSGRhiShaderPipelinePtr
+//      SSAOMapPass::ssaoShaderPipeline
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiShaderPipeline> *ritual_get_11SSAOMapPass18ssaoShaderPipeline(
+    SSAOMapPass *self) {
+  return new std::shared_ptr<QSSGRhiShaderPipeline>(self->ssaoShaderPipeline);
+}
+
+//  writes the data member QSSGRhiShaderPipelinePtr
+//      SSAOMapPass::ssaoShaderPipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_11SSAOMapPass18ssaoShaderPipeline(
+    SSAOMapPass *self,
+    const std::shared_ptr<QSSGRhiShaderPipeline> *value) {
+  self->ssaoShaderPipeline = value ? *value : std::shared_ptr<QSSGRhiShaderPipeline>();
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderPipeline *ritual_get_SSAOMapPass__ssp_QSSGRhiShaderPipeline(
+    std::shared_ptr<QSSGRhiShaderPipeline> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiShaderPipeline> *ritual_share_SSAOMapPass__ssp_QSSGRhiShaderPipeline(
+    QSSGRhiShaderPipeline *self) {
+  return new std::shared_ptr<QSSGRhiShaderPipeline>(self);
+}
+
+//  a std::shared_ptr<QSSGRhiShaderPipeline> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_SSAOMapPass__ssp_QSSGRhiShaderPipeline(
+    std::shared_ptr<QSSGRhiShaderPipeline> *self) {
+  delete self;
+}

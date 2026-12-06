@@ -1624,3 +1624,40 @@ void ritual_set_16QDesignerMenuBar19m_promotionTaskMenu(
     qdesigner_internal::PromotionTaskMenu *value) {
   self->m_promotionTaskMenu = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QMenu> QDesignerMenuBar::m_activeMenu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_16QDesignerMenuBar12m_activeMenu(QDesignerMenuBar *self) {
+  return (self->m_activeMenu).data();
+}
+
+//  writes the data member QPointer<QMenu> QDesignerMenuBar::m_activeMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar12m_activeMenu(
+    QDesignerMenuBar *self,
+    QMenu *value) {
+  self->m_activeMenu = QPointer<QMenu>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      QDesignerMenuBar::m_lastFocusWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_16QDesignerMenuBar17m_lastFocusWidget(
+    QDesignerMenuBar *self) {
+  return (self->m_lastFocusWidget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QDesignerMenuBar::m_lastFocusWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar17m_lastFocusWidget(
+    QDesignerMenuBar *self,
+    QWidget *value) {
+  self->m_lastFocusWidget = QPointer<QWidget>(value);
+}

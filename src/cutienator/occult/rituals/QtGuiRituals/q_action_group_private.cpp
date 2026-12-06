@@ -198,3 +198,28 @@ void ritual_set_19QActionGroupPrivate15exclusionPolicy(
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+
+//  reads the data member QPointer<QAction> QActionGroupPrivate::current
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_19QActionGroupPrivate7current(
+    QActionGroupPrivate *self) {
+  return (self->current).data();
+}
+
+//  writes the data member QPointer<QAction> QActionGroupPrivate::current
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QActionGroupPrivate7current(
+    QActionGroupPrivate *self,
+    QAction *value) {
+  self->current = QPointer<QAction>(value);
+}
+
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)

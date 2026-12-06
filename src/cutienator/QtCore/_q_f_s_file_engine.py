@@ -20,8 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from . import QAbstractFileEngine, QDirListing, QFileDevice, QIODeviceBase
-from . import QList, QStringList
+from . import QAbstractFileEngine, QFileDevice, QIODeviceBase, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -72,7 +71,8 @@ class QFSFileEngine(QAbstractFileEngine):
     a type Python has no way to hand over yet.
   - Qt's 'IteratorUniquePtr QFSFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
-    &filterNames)': gives a type Python has no way to take yet.
+    &filterNames)': names the enum 'QDirListing::IteratorFlag', whose class
+    cannot be named here.
 
   What to expect
   --------------

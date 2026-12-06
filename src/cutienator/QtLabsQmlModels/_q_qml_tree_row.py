@@ -51,11 +51,12 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlTreeRow that has a ritual and that Python can
-  call so far, 12 names in all: 'parent', 'setParent', 'getRow', 'addChild',
-  'rowCount', 'subTreeSize', 'data', 'removeChildAt', 'setData', 'setField',
-  'toVariant', 'unpackVariantMap'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QQmlTreeRow that Python can read are
-  attributes, 2 in all: 'm_parent', 'dataMap'; see the section 'NAMESPACE'.
+  call so far, 14 names in all: 'parent', 'setParent', 'getRow', 'addChild',
+  'insertChild', 'rowCount', 'subTreeSize', 'data', 'removeChildAt',
+  'takeChild', 'setData', 'setField', 'toVariant', 'unpackVariantMap'. It can
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlTreeRow that Python can read are attributes, 2 in all: 'm_parent',
+  'dataMap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,17 +69,15 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     const_iterator &child)': names
     'std::vector<std::unique_ptr<QQmlTreeRow>>::const_iterator', which has no
     cute class yet.
-  - Qt's 'std::unique_ptr<QQmlTreeRow> QQmlTreeRow::takeChild(int i)': gives
-    a type Python has no way to take yet.
   - Qt's 'QQmlTreeRow::~QQmlTreeRow()': the destructor: Python removes its
     C++ QQmlTreeRow by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 the compiler refuses code it writes itself for the
-  class, where the file stands, and names no line of the ritual.
+  1 of the 23 functions Qt declares: 1 the compiler refuses code it writes
+  itself for the class, where the file stands, and names no line of the
+  ritual.
 
   What to expect
   --------------
@@ -93,8 +92,8 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlTreeRow back gives a copy the ritual made for
     Python, in a new cute QQmlTreeRow.
   - Each name of Qt's QQmlTreeRow that has no cute function yet, 'children',
-    'insertChild', 'removeChild', 'takeChild', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'removeChild', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,6 +531,34 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QQmlTreeRow8addChildEPS_', self._addressOf(child),
     )
 
+  @overload(int, THIS)
+  @overload(int, NoneType)
+  def insertChild(self, index: int, child: Optional[QQmlTreeRow]) -> None:
+    """
+    Calls Qt's 'void QQmlTreeRow::insertChild(int index,
+    std::unique_ptr<QQmlTreeRow> child)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltreerow.html#insertChild
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    child : Optional[QQmlTreeRow]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QQmlTreeRow> of C++; Python must have owned it alone.
+      None is passed on as no object.
+    """
+    #  void QQmlTreeRow::insertChild(int index, std::unique_ptr<QQmlTreeRow>
+    #      child)
+    self.uglySide.call(
+        'ritual_ZN11QQmlTreeRow11insertChildEiSt10unique_ptrIS_St14default_'
+        'deleteIS_EE',
+        index, self._addressOf(child),
+    )
+
   @overload(int)
   def removeChildAt(self, i: int) -> None:
     """
@@ -547,6 +574,30 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlTreeRow::removeChildAt(int i)
     self.uglySide.call('ritual_ZN11QQmlTreeRow13removeChildAtEi', i)
+
+  @overload(int)
+  def takeChild(self, i: int) -> Optional[QQmlTreeRow]:
+    """
+    Calls Qt's 'std::unique_ptr<QQmlTreeRow> QQmlTreeRow::takeChild(int i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltreerow.html#takeChild
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlTreeRow]
+      The object Qt gave out of its std::unique_ptr<QQmlTreeRow>, which
+      Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QQmlTreeRow> QQmlTreeRow::takeChild(int i)
+    address = self.uglySide.call('ritual_ZN11QQmlTreeRow9takeChildEi', i)
+    return QQmlTreeRow._cuteTaken(address)
 
   @overload(QMap[str, QVariant])
   def unpackVariantMap(self, dataMap: QMap[str, QVariant]) -> None:
@@ -585,21 +636,6 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
         "has no cute class yet.")
 
   @staticmethod
-  def insertChild(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlTreeRow::insertChild(int index,
-    std::unique_ptr<QQmlTreeRow> child)': the compiler refuses its ritual as
-    it would be written here: call to deleted constructor of
-    'std::unique_ptr<QQmlTreeRow>'.
-    """
-    raise NotImplementedError(
-        "'QQmlTreeRow.insertChild' has no cute function yet. Qt's 'void "
-        "QQmlTreeRow::insertChild(int index, std::unique_ptr<QQmlTreeRow> "
-        "child)': the compiler refuses its ritual as it would be written "
-        "here: call to deleted constructor of "
-        "'std::unique_ptr<QQmlTreeRow>'.")
-
-  @staticmethod
   def removeChild(*__, **_) -> Never:
     """
     Qt's 'void
@@ -614,14 +650,3 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
         ":const_iterator &child)': names "
         "'std::vector<std::unique_ptr<QQmlTreeRow>>::const_iterator', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def takeChild(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QQmlTreeRow> QQmlTreeRow::takeChild(int i)': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTreeRow.takeChild' has no cute function yet. Qt's "
-        "'std::unique_ptr<QQmlTreeRow> QQmlTreeRow::takeChild(int i)': "
-        "gives a type Python has no way to take yet.")

@@ -123,6 +123,28 @@
     ],
     "ritual_set_19QSSGRhiEffectSystem15m_pendingClears": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem11m_sgContext": ["address", "address"],
+    "ritual_set_19QSSGRhiEffectSystem11m_sgContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRhiEffectSystem__ssp_QSSGRenderContextInterface": [
+      "nothing", "address"
+    ],
+    "ritual_get_QSSGRhiEffectSystem__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRhiEffectSystem__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRhiEffectSystem__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

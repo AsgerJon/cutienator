@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -41,7 +42,12 @@ class QQuickFileDialogImplAttachedPrivate(QObjectPrivate):
   Every function of Qt's QQuickFileDialogImplAttachedPrivate that has a
   ritual and that Python can call so far, 3 names in all:
   'fileNameEditedByUser', 'fileNameEditingByUserFinished', 'q_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickFileDialogImplAttachedPrivate that Python can read are attributes, 9
+  in all: 'buttonBox', 'nameFiltersComboBox', 'filterLabel',
+  'fileDialogListView', 'breadcrumbBar', 'fileNameLabel',
+  'fileNameTextField', 'overwriteConfirmationDialog', 'sideBar'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,6 +56,33 @@ class QQuickFileDialogImplAttachedPrivate(QObjectPrivate):
     *QQuickFileDialogImplAttachedPrivate::q_func() const': takes in Python
     what 'QQuickFileDialogImplAttached
     *QQuickFileDialogImplAttachedPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickDialogButtonBox>
+    QQuickFileDialogImplAttachedPrivate::buttonBox': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickComboBox>
+    QQuickFileDialogImplAttachedPrivate::nameFiltersComboBox': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickLabel>
+    QQuickFileDialogImplAttachedPrivate::filterLabel': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickListView>
+    QQuickFileDialogImplAttachedPrivate::fileDialogListView': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickFolderBreadcrumbBar>
+    QQuickFileDialogImplAttachedPrivate::breadcrumbBar': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickLabel>
+    QQuickFileDialogImplAttachedPrivate::fileNameLabel': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickTextField>
+    QQuickFileDialogImplAttachedPrivate::fileNameTextField': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickDialog>
+    QQuickFileDialogImplAttachedPrivate::overwriteConfirmationDialog': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickSideBar>
+    QQuickFileDialogImplAttachedPrivate::sideBar': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,12 +129,156 @@ class QQuickFileDialogImplAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFileDialogImplAttachedPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  buttonBox = Field()
+  nameFiltersComboBox = Field()
+  filterLabel = Field()
+  fileDialogListView = Field()
+  breadcrumbBar = Field()
+  fileNameLabel = Field()
+  fileNameTextField = Field()
+  overwriteConfirmationDialog = Field()
+  sideBar = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buttonBox.GET
+  def _getButtonBox(self) -> Optional[QQuickDialogButtonBox]:
+    """
+    Reads Qt's data member 'QPointer<QQuickDialogButtonBox>
+    QQuickFileDialogImplAttachedPrivate::buttonBox'.
+    """
+    #  reads the data member QPointer<QQuickDialogButtonBox>
+    #      QQuickFileDialogImplAttachedPrivate::buttonBox
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate9buttonBox',
+    )
+    from ..QtQuickTemplates2 import QQuickDialogButtonBox
+    return QQuickDialogButtonBox._cuteAt(address)
+
+  @nameFiltersComboBox.GET
+  def _getNameFiltersComboBox(self) -> Optional[QQuickComboBox]:
+    """
+    Reads Qt's data member 'QPointer<QQuickComboBox>
+    QQuickFileDialogImplAttachedPrivate::nameFiltersComboBox'.
+    """
+    #  reads the data member QPointer<QQuickComboBox>
+    #      QQuickFileDialogImplAttachedPrivate::nameFiltersComboBox
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate19nameFiltersCombo'
+        'Box',
+    )
+    from ..QtQuickTemplates2 import QQuickComboBox
+    return QQuickComboBox._cuteAt(address)
+
+  @filterLabel.GET
+  def _getFilterLabel(self) -> Optional[QQuickLabel]:
+    """
+    Reads Qt's data member 'QPointer<QQuickLabel>
+    QQuickFileDialogImplAttachedPrivate::filterLabel'.
+    """
+    #  reads the data member QPointer<QQuickLabel>
+    #      QQuickFileDialogImplAttachedPrivate::filterLabel
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate11filterLabel',
+    )
+    from ..QtQuickTemplates2 import QQuickLabel
+    return QQuickLabel._cuteAt(address)
+
+  @fileDialogListView.GET
+  def _getFileDialogListView(self) -> Optional[QQuickListView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickListView>
+    QQuickFileDialogImplAttachedPrivate::fileDialogListView'.
+    """
+    #  reads the data member QPointer<QQuickListView>
+    #      QQuickFileDialogImplAttachedPrivate::fileDialogListView
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate18fileDialogListVi'
+        'ew',
+    )
+    from ..QtQuick import QQuickListView
+    return QQuickListView._cuteAt(address)
+
+  @breadcrumbBar.GET
+  def _getBreadcrumbBar(self) -> Optional[QQuickFolderBreadcrumbBar]:
+    """
+    Reads Qt's data member 'QPointer<QQuickFolderBreadcrumbBar>
+    QQuickFileDialogImplAttachedPrivate::breadcrumbBar'.
+    """
+    #  reads the data member QPointer<QQuickFolderBreadcrumbBar>
+    #      QQuickFileDialogImplAttachedPrivate::breadcrumbBar
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate13breadcrumbBar',
+    )
+    from . import QQuickFolderBreadcrumbBar
+    return QQuickFolderBreadcrumbBar._cuteAt(address)
+
+  @fileNameLabel.GET
+  def _getFileNameLabel(self) -> Optional[QQuickLabel]:
+    """
+    Reads Qt's data member 'QPointer<QQuickLabel>
+    QQuickFileDialogImplAttachedPrivate::fileNameLabel'.
+    """
+    #  reads the data member QPointer<QQuickLabel>
+    #      QQuickFileDialogImplAttachedPrivate::fileNameLabel
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate13fileNameLabel',
+    )
+    from ..QtQuickTemplates2 import QQuickLabel
+    return QQuickLabel._cuteAt(address)
+
+  @fileNameTextField.GET
+  def _getFileNameTextField(self) -> Optional[QQuickTextField]:
+    """
+    Reads Qt's data member 'QPointer<QQuickTextField>
+    QQuickFileDialogImplAttachedPrivate::fileNameTextField'.
+    """
+    #  reads the data member QPointer<QQuickTextField>
+    #      QQuickFileDialogImplAttachedPrivate::fileNameTextField
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate17fileNameTextFiel'
+        'd',
+    )
+    from ..QtQuickTemplates2 import QQuickTextField
+    return QQuickTextField._cuteAt(address)
+
+  @overwriteConfirmationDialog.GET
+  def _getOverwriteConfirmationDialog(self) -> Optional[QQuickDialog]:
+    """
+    Reads Qt's data member 'QPointer<QQuickDialog>
+    QQuickFileDialogImplAttachedPrivate::overwriteConfirmationDialog'.
+    """
+    #  reads the data member QPointer<QQuickDialog>
+    #      QQuickFileDialogImplAttachedPrivate::overwriteConfirmationDialog
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate27overwriteConfirm'
+        'ationDialog',
+    )
+    from ..QtQuickTemplates2 import QQuickDialog
+    return QQuickDialog._cuteAt(address)
+
+  @sideBar.GET
+  def _getSideBar(self) -> Optional[QQuickSideBar]:
+    """
+    Reads Qt's data member 'QPointer<QQuickSideBar>
+    QQuickFileDialogImplAttachedPrivate::sideBar'.
+    """
+    #  reads the data member QPointer<QQuickSideBar>
+    #      QQuickFileDialogImplAttachedPrivate::sideBar
+    address = self.uglySide.call(
+        'ritual_get_35QQuickFileDialogImplAttachedPrivate7sideBar',
+    )
+    from . import QQuickSideBar
+    return QQuickSideBar._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -48,7 +48,9 @@ class Handler(CuteMixin, metaclass=MetaCute):
   'skeletonManager', 'cleanupHandleList'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's Qt3DAnimation::Animation::Handler that Python can read are
-  attributes, 1 in all: 'm_simulationTime'; see the section 'NAMESPACE'.
+  attributes, 4 in all: 'm_loadAnimationClipJob',
+  'm_findRunningClipAnimatorsJob', 'm_buildBlendTreesJob',
+  'm_simulationTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +80,15 @@ class Handler(CuteMixin, metaclass=MetaCute):
     QVector<HBlendedClipAnimator> *animators)': takes in Python what 'void
     Qt3DAnimation::Animation::Handler::cleanupHandleList(
     QVector<HAnimationClip> *clips)' takes.
+  - Qt's 'writes the data member QSharedPointer<LoadAnimationClipJob>
+    Qt3DAnimation::Animation::Handler::m_loadAnimationClipJob': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<FindRunningClipAnimatorsJob>
+    Qt3DAnimation::Animation::Handler::m_findRunningClipAnimatorsJob': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member BuildBlendTreesJobPtr
+    Qt3DAnimation::Animation::Handler::m_buildBlendTreesJob': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -139,6 +150,9 @@ class Handler(CuteMixin, metaclass=MetaCute):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_loadAnimationClipJob = Field()
+  m_findRunningClipAnimatorsJob = Field()
+  m_buildBlendTreesJob = Field()
   m_simulationTime = Field()
 
   #  Virtual Variables
@@ -146,6 +160,70 @@ class Handler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loadAnimationClipJob.GET
+  def _getM_loadAnimationClipJob(
+      self,
+  ) -> Optional[Qt3DAnimation.Animation.LoadAnimationClipJob]:
+    """
+    Reads Qt's data member
+    'QSharedPointer<Qt3DAnimation::Animation::LoadAnimationClipJob>
+    Qt3DAnimation::Animation::Handler::m_loadAnimationClipJob'.
+    """
+    #  reads the data member QSharedPointer<LoadAnimationClipJob>
+    #      Qt3DAnimation::Animation::Handler::m_loadAnimationClipJob
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation7Handler22m_loadAnimationClipJ'
+        'ob',
+    )
+    return Qt3DAnimation.Animation.LoadAnimationClipJob._cuteShared(
+        address,
+        'Qt3DAnimation',
+        (
+            'Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_'
+            'LoadAnimationClipJob'))
+
+  @m_findRunningClipAnimatorsJob.GET
+  def _getM_findRunningClipAnimatorsJob(
+      self,
+  ) -> Optional[Qt3DAnimation.Animation.FindRunningClipAnimatorsJob]:
+    """
+    Reads Qt's data member
+    'QSharedPointer<Qt3DAnimation::Animation::FindRunningClipAnimatorsJob>
+    Qt3DAnimation::Animation::Handler::m_findRunningClipAnimatorsJob'.
+    """
+    #  reads the data member QSharedPointer<FindRunningClipAnimatorsJob>
+    #      Qt3DAnimation::Animation::Handler::m_findRunningClipAnimatorsJob
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation7Handler29m_findRunningClipAni'
+        'matorsJob',
+    )
+    return Qt3DAnimation.Animation.FindRunningClipAnimatorsJob._cuteShared(
+        address,
+        'Qt3DAnimation',
+        (
+            'Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_'
+            'FindRunningClipAnimatorsJob'))
+
+  @m_buildBlendTreesJob.GET
+  def _getM_buildBlendTreesJob(
+      self,
+  ) -> Optional[Qt3DAnimation.Animation.BuildBlendTreesJob]:
+    """
+    Reads Qt's data member 'Qt3DAnimation::Animation::BuildBlendTreesJobPtr
+    Qt3DAnimation::Animation::Handler::m_buildBlendTreesJob'.
+    """
+    #  reads the data member BuildBlendTreesJobPtr
+    #      Qt3DAnimation::Animation::Handler::m_buildBlendTreesJob
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation7Handler20m_buildBlendTreesJob',
+    )
+    return Qt3DAnimation.Animation.BuildBlendTreesJob._cuteShared(
+        address,
+        'Qt3DAnimation',
+        (
+            'Qt3DAnimation_Animation_Handler__qsp_Qt3DAnimation_Animation_'
+            'BuildBlendTreesJob'))
 
   @m_simulationTime.GET
   def _getM_simulationTime(self) -> int:

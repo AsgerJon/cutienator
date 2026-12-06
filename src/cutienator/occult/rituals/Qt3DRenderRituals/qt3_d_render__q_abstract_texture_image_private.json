@@ -41,6 +41,15 @@
     ],
     "ritual_set_10Qt3DRender28QAbstractTextureImagePrivate6m_face": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_Qt3DRender_QAbstractTextureImagePrivate__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QAbstractTextureImagePrivate__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QAbstractTextureImagePrivate__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "nothing", "address"
     ]
   }
 }

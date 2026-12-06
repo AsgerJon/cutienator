@@ -70,6 +70,21 @@
     ],
     "ritual_set_29QQuickLabsPlatformColorDialog14m_currentColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickLabsPlatformColorDialog9m_options": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickLabsPlatformColorDialog9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickLabsPlatformColorDialog__qsp_QColorDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickLabsPlatformColorDialog__qsp_QColorDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickLabsPlatformColorDialog__qsp_QColorDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

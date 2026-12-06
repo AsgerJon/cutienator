@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QPainter
   from . import QSvgExtraStates, QSvgNode
@@ -47,20 +47,15 @@ class QSvgStaticStyle(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgStaticStyle that has a ritual and that Python
-  can call so far, 4 names in all: 'apply', 'revert', 'property',
-  'isDefaultProperty'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 5 names in all: 'apply', 'revert', 'appendProperty',
+  'property', 'isDefaultProperty'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgStaticStyle::~QSvgStaticStyle()': the destructor: Python never
     removes a C++ QSvgStaticStyle.
-
-  What has no ritual
-  ------------------
-
-  1 of the 7 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
 
   What to expect
   --------------
@@ -73,9 +68,6 @@ class QSvgStaticStyle(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgStaticStyle.
-  - Each name of Qt's QSvgStaticStyle that has no cute function yet,
-    'appendProperty', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,17 +264,27 @@ class QSvgStaticStyle(CuteMixin, metaclass=MetaCute):
         self._addressOf(p), self._addressOf(states),
     )
 
-  @staticmethod
-  def appendProperty(*__, **_) -> Never:
+  @overload(QSvgStyleProperty)
+  @overload(NoneType)
+  def appendProperty(self, prop: Optional[QSvgStyleProperty]) -> None:
     """
-    Qt's 'void QSvgStaticStyle::appendProperty(QSvgStylePropertyPtr prop)':
-    the compiler refuses its ritual as it would be written here: call to
-    deleted constructor of 'QSvgStylePropertyPtr' (aka
-    'std::unique_ptr<QSvgStyleProperty>').
+    Calls Qt's 'void QSvgStaticStyle::appendProperty(QSvgStylePropertyPtr
+    prop)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstaticstyle.html#appendProperty
+
+    Parameters
+    ----------
+
+    prop : Optional[QSvgStyleProperty]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QSvgStyleProperty> of C++; Python must have owned it
+      alone. None is passed on as no object.
     """
-    raise NotImplementedError(
-        "'QSvgStaticStyle.appendProperty' has no cute function yet. Qt's "
-        "'void QSvgStaticStyle::appendProperty(QSvgStylePropertyPtr prop)': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to deleted constructor of 'QSvgStylePropertyPtr' (aka "
-        "'std::unique_ptr<QSvgStyleProperty>').")
+    #  void QSvgStaticStyle::appendProperty(QSvgStylePropertyPtr prop)
+    self.uglySide.call(
+        'ritual_ZN15QSvgStaticStyle14appendPropertyESt10unique_ptrI17QSvgSt'
+        'ylePropertySt14default_deleteIS1_EE',
+        self._addressOf(prop),
+    )

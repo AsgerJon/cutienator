@@ -220,3 +220,45 @@ bool ritual_own_ZNK25QPlatformFileDialogHelper14isSupportedUrlERK4QUrl(
     const QUrl *url) {
   return self->QPlatformFileDialogHelper::isSupportedUrl(*url);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSharedPointer<QFileDialogOptions>
+//      QPlatformFileDialogHelper::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_get_25QPlatformFileDialogHelper9m_options(
+    QPlatformFileDialogHelper *self) {
+  return new QSharedPointer<QFileDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QFileDialogOptions>
+//      QPlatformFileDialogHelper::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPlatformFileDialogHelper9m_options(
+    QPlatformFileDialogHelper *self,
+    const QSharedPointer<QFileDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QFileDialogOptions>();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFileDialogOptions *ritual_get_QPlatformFileDialogHelper__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_share_QPlatformFileDialogHelper__qsp_QFileDialogOptions(
+    QFileDialogOptions *self) {
+  return new QSharedPointer<QFileDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QPlatformFileDialogHelper__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  delete self;
+}

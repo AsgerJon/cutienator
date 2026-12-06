@@ -68,15 +68,26 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   'setEnabled', 'isEnabled', 'generateLine', 'generateBox',
   'levelOfDetailColor', 'debugNormals'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QSSGDebugDrawSystem that Python
-  can read are attributes, 9 in all: 'm_indexSize', 'm_pointsSize',
+  can read are attributes, 12 in all: 'm_indexSize', 'm_pointsSize',
   'm_persistentLines', 'm_lines', 'm_persistentBounds', 'm_bounds',
-  'm_persistentPoints', 'm_points', 'modes'; see the section 'NAMESPACE'.
+  'm_persistentPoints', 'm_points', 'm_lineVertexBuffer',
+  'm_lineIndexBuffer', 'm_pointVertexBuffer', 'modes'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGDebugDrawSystem::~QSSGDebugDrawSystem()': the destructor:
     Python never removes a C++ QSSGDebugDrawSystem.
+  - Qt's 'writes the data member QSSGRhiBufferPtr
+    QSSGDebugDrawSystem::m_lineVertexBuffer': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QSSGRhiBufferPtr
+    QSSGDebugDrawSystem::m_lineIndexBuffer': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QSSGRhiBufferPtr
+    QSSGDebugDrawSystem::m_pointVertexBuffer': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -951,6 +962,9 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   m_bounds = Field()
   m_persistentPoints = Field()
   m_points = Field()
+  m_lineVertexBuffer = Field()
+  m_lineIndexBuffer = Field()
+  m_pointVertexBuffer = Field()
   modes = Field()
 
   #  Virtual Variables
@@ -1061,6 +1075,57 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     #      QSSGDebugDrawSystem::m_points
     address = self.uglySide.call('ritual_get_19QSSGDebugDrawSystem8m_points')
     return QList[QSSGDebugDrawSystem.VertexData]._cuteInside(address, self)
+
+  @m_lineVertexBuffer.GET
+  def _getM_lineVertexBuffer(self) -> Optional[QSSGRhiBuffer]:
+    """
+    Reads Qt's data member 'QSSGRhiBufferPtr
+    QSSGDebugDrawSystem::m_lineVertexBuffer'.
+    """
+    #  reads the data member QSSGRhiBufferPtr
+    #      QSSGDebugDrawSystem::m_lineVertexBuffer
+    address = self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem18m_lineVertexBuffer',
+    )
+    from . import QSSGRhiBuffer
+    return QSSGRhiBuffer._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGDebugDrawSystem__ssp_QSSGRhiBuffer')
+
+  @m_lineIndexBuffer.GET
+  def _getM_lineIndexBuffer(self) -> Optional[QSSGRhiBuffer]:
+    """
+    Reads Qt's data member 'QSSGRhiBufferPtr
+    QSSGDebugDrawSystem::m_lineIndexBuffer'.
+    """
+    #  reads the data member QSSGRhiBufferPtr
+    #      QSSGDebugDrawSystem::m_lineIndexBuffer
+    address = self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem17m_lineIndexBuffer',
+    )
+    from . import QSSGRhiBuffer
+    return QSSGRhiBuffer._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGDebugDrawSystem__ssp_QSSGRhiBuffer')
+
+  @m_pointVertexBuffer.GET
+  def _getM_pointVertexBuffer(self) -> Optional[QSSGRhiBuffer]:
+    """
+    Reads Qt's data member 'QSSGRhiBufferPtr
+    QSSGDebugDrawSystem::m_pointVertexBuffer'.
+    """
+    #  reads the data member QSSGRhiBufferPtr
+    #      QSSGDebugDrawSystem::m_pointVertexBuffer
+    address = self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem19m_pointVertexBuffer',
+    )
+    from . import QSSGRhiBuffer
+    return QSSGRhiBuffer._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGDebugDrawSystem__ssp_QSSGRhiBuffer')
 
   @modes.GET
   def _getModes(self) -> int:

@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +55,20 @@ class DeleteStatusBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::DeleteStatusBarCommand that has
   a ritual and that Python can call so far, 3 names in all: 'init', 'undo',
-  'redo'. It can be made from Python, in 1 way; see '__init__'.
+  'redo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::DeleteStatusBarCommand that Python can
+  read are attributes, 2 in all: 'm_mainWindow', 'm_statusBar'; see the
+  section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QMainWindow>
+    qdesigner_internal::DeleteStatusBarCommand::m_mainWindow': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QStatusBar>
+    qdesigner_internal::DeleteStatusBarCommand::m_statusBar': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,12 +100,50 @@ class DeleteStatusBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::DeleteStatusBarCommand,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_mainWindow = Field()
+  m_statusBar = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mainWindow.GET
+  def _getM_mainWindow(self) -> Optional[QMainWindow]:
+    """
+    Reads Qt's data member 'QPointer<QMainWindow>
+    qdesigner_internal::DeleteStatusBarCommand::m_mainWindow'.
+    """
+    #  reads the data member QPointer<QMainWindow>
+    #      qdesigner_internal::DeleteStatusBarCommand::m_mainWindow
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22DeleteStatusBarCommand12m_mainWin'
+        'dow',
+    )
+    from ..QtWidgets import QMainWindow
+    return QMainWindow._cuteAt(address)
+
+  @m_statusBar.GET
+  def _getM_statusBar(self) -> Optional[QStatusBar]:
+    """
+    Reads Qt's data member 'QPointer<QStatusBar>
+    qdesigner_internal::DeleteStatusBarCommand::m_statusBar'.
+    """
+    #  reads the data member QPointer<QStatusBar>
+    #      qdesigner_internal::DeleteStatusBarCommand::m_statusBar
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22DeleteStatusBarCommand11m_statusB'
+        'ar',
+    )
+    from ..QtWidgets import QStatusBar
+    return QStatusBar._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

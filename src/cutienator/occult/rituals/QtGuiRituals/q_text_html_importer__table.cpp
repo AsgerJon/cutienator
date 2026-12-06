@@ -169,3 +169,30 @@ void ritual_set_17QTextHtmlImporter5Table11currentCell(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qtextobject.h>
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  reads the data member QPointer<QTextFrame>
+//      QTextHtmlImporter::Table::frame
+extern "C" Q_DECL_EXPORT
+QTextFrame *ritual_get_17QTextHtmlImporter5Table5frame(
+    QTextHtmlImporter::Table *self) {
+  return (self->frame).data();
+}
+
+//  writes the data member QPointer<QTextFrame>
+//      QTextHtmlImporter::Table::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter5Table5frame(
+    QTextHtmlImporter::Table *self,
+    QTextFrame *value) {
+  self->frame = QPointer<QTextFrame>(value);
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

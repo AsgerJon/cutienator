@@ -1631,3 +1631,26 @@ void ritual_set_27QQuickAbstractButtonPrivate5group(
     QQuickButtonGroup *value) {
   self->group = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickaction_p.h>
+
+//  reads the data member QPointer<QQuickAction>
+//      QQuickAbstractButtonPrivate::action
+extern "C" Q_DECL_EXPORT
+QQuickAction *ritual_get_27QQuickAbstractButtonPrivate6action(
+    QQuickAbstractButtonPrivate *self) {
+  return (self->action).data();
+}
+
+//  writes the data member QPointer<QQuickAction>
+//      QQuickAbstractButtonPrivate::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate6action(
+    QQuickAbstractButtonPrivate *self,
+    QQuickAction *value) {
+  self->action = QPointer<QQuickAction>(value);
+}

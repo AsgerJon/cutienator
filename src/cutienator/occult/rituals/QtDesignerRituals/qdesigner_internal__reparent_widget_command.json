@@ -46,6 +46,24 @@
     ],
     "ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_oldParentZOrder": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21ReparentWidgetCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21ReparentWidgetCommand8m_widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_oldParentWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_oldParentWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_newParentWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_newParentWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

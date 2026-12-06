@@ -22,10 +22,10 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QRhiTexture
-  from . import QVideoFrame
+  from . import QVideoFrame, QVideoFrameTexturesHandles
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -42,18 +42,17 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVideoFrameTextures that has a ritual and that
-  Python can call so far, 3 names in all: 'texture', 'onFrameEndInvoked',
-  'setSourceFrame'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QVideoFrameTextures that Python can read are
-  attributes, 1 in all: 'm_sourceFrame'; see the section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'texture', 'onFrameEndInvoked',
+  'takeHandles', 'setSourceFrame'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QVideoFrameTextures that Python can
+  read are attributes, 1 in all: 'm_sourceFrame'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVideoFrameTextures::~QVideoFrameTextures()': the destructor:
     Python never removes a C++ QVideoFrameTextures.
-  - Qt's 'QVideoFrameTexturesHandlesUPtr QVideoFrameTextures::takeHandles()':
-    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -66,9 +65,6 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QVideoFrameTextures.
-  - Each name of Qt's QVideoFrameTextures that has no cute function yet,
-    'takeHandles', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,14 +273,25 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN19QVideoFrameTextures17onFrameEndInvokedEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def takeHandles(*__, **_) -> Never:
+  def takeHandles(self) -> Optional[QVideoFrameTexturesHandles]:
     """
-    Qt's 'QVideoFrameTexturesHandlesUPtr QVideoFrameTextures::takeHandles()':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'QVideoFrameTexturesHandlesUPtr
+    QVideoFrameTextures::takeHandles()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideoframetextures.html#takeHandles
+
+    Returns
+    -------
+
+    Optional[QVideoFrameTexturesHandles]
+      The object Qt gave out of its
+      std::unique_ptr<QVideoFrameTexturesHandles>, which Python owns from
+      here on; None when there was none.
     """
-    raise NotImplementedError(
-        "'QVideoFrameTextures.takeHandles' has no cute function yet. Qt's "
-        "'QVideoFrameTexturesHandlesUPtr "
-        "QVideoFrameTextures::takeHandles()': gives a type Python has no "
-        "way to take yet.")
+    #  QVideoFrameTexturesHandlesUPtr QVideoFrameTextures::takeHandles()
+    address = self.uglySide.call(
+        'ritual_ZN19QVideoFrameTextures11takeHandlesEv',
+    )
+    from . import QVideoFrameTexturesHandles
+    return QVideoFrameTexturesHandles._cuteTaken(address)

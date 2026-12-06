@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
-from . import QAudioEngine
+from . import QAudioEngine, QSpatialAudioPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -55,16 +55,16 @@ class QAudioEnginePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QAudioEnginePrivate that has a ritual and that
-  Python can call so far, 21 names in all: 'q_func', 'get', 'sampleRate',
+  Python can call so far, 22 names in all: 'q_func', 'get', 'sampleRate',
   'setDistanceScale', 'distanceScale', 'masterVolume', 'listenerPosition',
   'setOutputMode', 'outputMode', 'addRoom', 'removeRoom', 'currentRoom',
   'updateRoomEffects', 'start', 'stop', 'setPaused', 'isPaused',
-  'setOutputDevice', 'outputDevice', 'addSound', 'removeSound'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QAudioEnginePrivate that Python can read
-  are attributes, 6 in all: 'm_masterVolume', 'm_sampleRate',
-  'm_distanceScale', 'm_position', 'm_outputMode', 'm_currentRoom'; see the
-  section 'NAMESPACE'.
+  'setOutputDevice', 'outputDevice', 'addSound', 'removeSound',
+  'setSoundPlaybackData'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QAudioEnginePrivate that Python can read are attributes, 6 in all:
+  'm_masterVolume', 'm_sampleRate', 'm_distanceScale', 'm_position',
+  'm_outputMode', 'm_currentRoom'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,10 +73,6 @@ class QAudioEnginePrivate(QObjectPrivate):
     Python what 'QAudioEngine *QAudioEnginePrivate::q_func()' takes.
   - Qt's 'QAudioEnginePrivate::~QAudioEnginePrivate()': the destructor:
     Python never removes a C++ QAudioEnginePrivate.
-  - Qt's 'void
-    QAudioEnginePrivate::setSoundPlaybackData(QSpatialAudioSoundPrivate *a0,
-    SharedPlaybackState a1)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'SmallestRoomForListenerResult
     QAudioEnginePrivate::findSmallestRoomForListener(QSpan<QAudioRoom *>
     rooms) const': takes a type Python has no way to hand over yet.
@@ -106,8 +102,8 @@ class QAudioEnginePrivate(QObjectPrivate):
   - Each name of Qt's QAudioEnginePrivate that has no cute function yet,
     '__init__', 'findSmallestRoomForListener', 'roomEffectsEnabled',
     'setListenerPosition', 'setListenerRotation', 'setMasterVolume',
-    'setRoomEffectsEnabled', 'setSoundPlaybackData', 'updateRooms', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'setRoomEffectsEnabled', 'updateRooms', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QAudioEnginePrivate, each a class in here
@@ -860,6 +856,52 @@ class QAudioEnginePrivate(QObjectPrivate):
       Python's own.
     """
 
+  @overload(
+      QSpatialAudioSoundPrivate,
+      WAIT['QSpatialAudioPrivate.QSpatialAudioPlaybackState'],
+  )
+  @overload(QSpatialAudioSoundPrivate, NoneType)
+  @overload(
+      NoneType, WAIT['QSpatialAudioPrivate.QSpatialAudioPlaybackState'],
+  )
+  @overload(NoneType, NoneType)
+  def setSoundPlaybackData(
+      self,
+      a0: Optional[QSpatialAudioSoundPrivate],
+      state: Optional[QSpatialAudioPrivate.QSpatialAudioPlaybackState],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAudioEnginePrivate::setSoundPlaybackData(QSpatialAudioSoundPrivate *a0,
+    SharedPlaybackState a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudioengineprivate.html#setSoundPlaybackData
+
+    Parameters
+    ----------
+
+    a0 : Optional[QSpatialAudioSoundPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    state : Optional[QSpatialAudioPrivate.QSpatialAudioPlaybackState]
+      Passed on as a
+      std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> Qt
+      shares the object by: the one the object holds, or, for an object
+      Python owned alone, a first one, which takes the object over. None is
+      passed on as no object.
+    """
+    #  void QAudioEnginePrivate::setSoundPlaybackData(
+    #      QSpatialAudioSoundPrivate *a0, SharedPlaybackState a1)
+    self.uglySide.call(
+        'ritual_ZN19QAudioEnginePrivate20setSoundPlaybackDataEP25QSpatialAu'
+        'dioSoundPrivateSt10shared_ptrIN20QSpatialAudioPrivate26QSpatialAud'
+        'ioPlaybackStateEE',
+        self._addressOf(a0), self._sharedOf(state, 'QtSpatialAudio',
+        'QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1130,21 +1172,6 @@ class QAudioEnginePrivate(QObjectPrivate):
         "a0)': Qt's library has no name for it, and its code in Qt's source "
         "does not compile apart from its file: member access into "
         "incomplete type 'element_type' (aka 'vraudio::ResonanceAudio').")
-
-  @staticmethod
-  def setSoundPlaybackData(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAudioEnginePrivate::setSoundPlaybackData(QSpatialAudioSoundPrivate *a0,
-    SharedPlaybackState a1)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QAudioEnginePrivate.setSoundPlaybackData' has no cute function "
-        "yet. Qt's 'void "
-        "QAudioEnginePrivate::setSoundPlaybackData(QSpatialAudioSoundPrivate"
-        " *a0, SharedPlaybackState a1)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def updateRooms(*__, **_) -> Never:

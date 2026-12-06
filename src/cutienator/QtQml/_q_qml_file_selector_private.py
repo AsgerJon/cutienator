@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum
@@ -40,7 +41,9 @@ class QQmlFileSelectorPrivate(QObjectPrivate):
 
   Every function of Qt's QQmlFileSelectorPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'deleteSelectorIfOwned'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQmlFileSelectorPrivate that Python can read are attributes, 1 in all:
+  'engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,6 +53,9 @@ class QQmlFileSelectorPrivate(QObjectPrivate):
     *QQmlFileSelectorPrivate::q_func()' takes.
   - Qt's 'QQmlFileSelectorPrivate::~QQmlFileSelectorPrivate()': the
     destructor: Python never removes a C++ QQmlFileSelectorPrivate.
+  - Qt's 'writes the data member QPointer<QQmlEngine>
+    QQmlFileSelectorPrivate::engine': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -99,12 +105,32 @@ class QQmlFileSelectorPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlFileSelectorPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QPointer<QQmlEngine>
+    QQmlFileSelectorPrivate::engine'.
+    """
+    #  reads the data member QPointer<QQmlEngine>
+    #      QQmlFileSelectorPrivate::engine
+    address = self.uglySide.call(
+        'ritual_get_23QQmlFileSelectorPrivate6engine',
+    )
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

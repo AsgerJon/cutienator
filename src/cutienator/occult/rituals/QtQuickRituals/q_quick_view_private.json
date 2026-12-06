@@ -61,6 +61,12 @@
     ],
     "ritual_set_17QQuickViewPrivate17initialProperties": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickViewPrivate4root": ["address", "address"],
+    "ritual_set_17QQuickViewPrivate4root": ["nothing", "address", "address"],
+    "ritual_get_17QQuickViewPrivate6engine": ["address", "address"],
+    "ritual_set_17QQuickViewPrivate6engine": [
+      "nothing", "address", "address"
     ]
   }
 }

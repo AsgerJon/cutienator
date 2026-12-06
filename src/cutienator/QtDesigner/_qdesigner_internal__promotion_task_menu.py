@@ -68,7 +68,7 @@ class PromotionTaskMenu(QObject):
   'createPromotionActions', 'formWindow'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's
   qdesigner_internal::PromotionTaskMenu that Python can read are attributes,
-  7 in all: 'm_mode', 'm_promotionActions', 'm_globalEditAction',
+  8 in all: 'm_mode', 'm_widget', 'm_promotionActions', 'm_globalEditAction',
   'm_EditPromoteToAction', 'm_EditSignalsSlotsAction', 'm_promoteLabel',
   'm_demoteLabel'; see the section 'NAMESPACE'.
 
@@ -84,6 +84,9 @@ class PromotionTaskMenu(QObject):
     qdesigner_internal::PromotionTaskMenu::promotionSelectionList(
     QDesignerFormWindowInterface *formWindow) const': gives a type Python has
     no way to take yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::PromotionTaskMenu::m_widget': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -252,6 +255,7 @@ class PromotionTaskMenu(QObject):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   m_mode = Field()
+  m_widget = Field()
   m_promotionActions = Field()
   m_globalEditAction = Field()
   m_EditPromoteToAction = Field()
@@ -276,6 +280,20 @@ class PromotionTaskMenu(QObject):
     return PromotionTaskMenu.Mode(self.uglySide.call(
         'ritual_get_18qdesigner_internal17PromotionTaskMenu6m_mode',
     ))
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::PromotionTaskMenu::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::PromotionTaskMenu::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_promotionActions.GET
   def _getM_promotionActions(self) -> QList[QAction]:

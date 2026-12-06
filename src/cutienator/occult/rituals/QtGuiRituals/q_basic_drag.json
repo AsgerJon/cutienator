@@ -91,6 +91,12 @@
     "ritual_get_10QBasicDrag8m_screen": ["address", "address"],
     "ritual_set_10QBasicDrag8m_screen": ["nothing", "address", "address"],
     "ritual_get_10QBasicDrag9m_lastPos": ["address", "address"],
-    "ritual_set_10QBasicDrag9m_lastPos": ["nothing", "address", "address"]
+    "ritual_set_10QBasicDrag9m_lastPos": ["nothing", "address", "address"],
+    "ritual_get_10QBasicDrag19m_windowUnderCursor": ["address", "address"],
+    "ritual_set_10QBasicDrag19m_windowUnderCursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QBasicDrag6m_drag": ["address", "address"],
+    "ritual_set_10QBasicDrag6m_drag": ["nothing", "address", "address"]
   }
 }

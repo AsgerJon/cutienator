@@ -748,3 +748,79 @@ void ritual_own_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraStates(
     QSvgExtraStates *a1) {
   self->QSvgDocument::drawCommand(a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtSvg/6.12.0/QtSvg/private/qsvgfont_p.h>
+#include <QtSvg/6.12.0/QtSvg/private/qsvganimator_p.h>
+#include <QtSvg/6.12.0/QtSvg/private/qsvgpaintserver_p.h>
+
+//  void QSvgDocument::addSvgFont(const QString &name, QSvgFontPtr font)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QSvgDocument10addSvgFontERK7QStringSt10unique_ptrI8QSvgFontSt14default_deleteIS4_EE(
+    QSvgDocument *self,
+    const QString *name,
+    QSvgFont *font) {
+  self->addSvgFont(*name, std::unique_ptr<QSvgFont>(font));
+}
+
+//  reads the data member QSharedPointer<QSvgAbstractAnimator>
+//      QSvgDocument::m_animator
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QSvgAbstractAnimator> *ritual_get_12QSvgDocument10m_animator(
+    QSvgDocument *self) {
+  return new QSharedPointer<QSvgAbstractAnimator>(self->m_animator);
+}
+
+//  writes the data member QSharedPointer<QSvgAbstractAnimator>
+//      QSvgDocument::m_animator
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument10m_animator(
+    QSvgDocument *self,
+    const QSharedPointer<QSvgAbstractAnimator> *value) {
+  self->m_animator = value ? *value : QSharedPointer<QSvgAbstractAnimator>();
+}
+
+//  a std::shared_ptr<QSvgPaintServer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSvgPaintServer *ritual_get_QSvgDocument__ssp_QSvgPaintServer(
+    std::shared_ptr<QSvgPaintServer> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSvgPaintServer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSvgPaintServer> *ritual_share_QSvgDocument__ssp_QSvgPaintServer(
+    QSvgPaintServer *self) {
+  return new std::shared_ptr<QSvgPaintServer>(self);
+}
+
+//  a std::shared_ptr<QSvgPaintServer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSvgDocument__ssp_QSvgPaintServer(
+    std::shared_ptr<QSvgPaintServer> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<QSvgAbstractAnimator> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSvgAbstractAnimator *ritual_get_QSvgDocument__qsp_QSvgAbstractAnimator(
+    QSharedPointer<QSvgAbstractAnimator> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QSvgAbstractAnimator> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QSvgAbstractAnimator> *ritual_share_QSvgDocument__qsp_QSvgAbstractAnimator(
+    QSvgAbstractAnimator *self) {
+  return new QSharedPointer<QSvgAbstractAnimator>(self);
+}
+
+//  a QSharedPointer<QSvgAbstractAnimator> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSvgDocument__qsp_QSvgAbstractAnimator(
+    QSharedPointer<QSvgAbstractAnimator> *self) {
+  delete self;
+}

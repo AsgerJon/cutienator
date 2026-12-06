@@ -62,11 +62,11 @@ class QLineEditPrivate(QWidgetPrivate):
   'clearButtonIcon', 'setClearButtonEnabled', 'positionSideWidgets',
   'hasSideWidgets', 'findSideWidget'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QLineEditPrivate that Python can
-  read are attributes, 16 in all: 'control', 'tripleClick', 'frame',
-  'contextMenuEnabled', 'cursorVisible', 'dragEnabled', 'clickCausedFocus',
-  'edited', 'hscroll', 'vscroll', 'alignment', 'mousePressPos',
-  'textMargins', 'placeholderText', 'lastTextSize', 'mouseYThreshold'; see
-  the section 'NAMESPACE'.
+  read are attributes, 17 in all: 'control', 'selectAllAction',
+  'tripleClick', 'frame', 'contextMenuEnabled', 'cursorVisible',
+  'dragEnabled', 'clickCausedFocus', 'edited', 'hscroll', 'vscroll',
+  'alignment', 'mousePressPos', 'textMargins', 'placeholderText',
+  'lastTextSize', 'mouseYThreshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +81,9 @@ class QLineEditPrivate(QWidgetPrivate):
   - Qt's 'const SideWidgetEntryList &QLineEditPrivate::rightSideWidgetList()
     const': gives 'std::vector<QLineEditPrivate::SideWidgetEntry>', which has
     no cute class yet.
+  - Qt's 'writes the data member QPointer<QAction>
+    QLineEditPrivate::selectAllAction': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1009,6 +1012,7 @@ class QLineEditPrivate(QWidgetPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   control = Field()
+  selectAllAction = Field()
   tripleClick = Field()
   frame = Field()
   contextMenuEnabled = Field()
@@ -1040,6 +1044,20 @@ class QLineEditPrivate(QWidgetPrivate):
     address = self.uglySide.call('ritual_get_16QLineEditPrivate7control')
     from . import QWidgetLineControl
     return QWidgetLineControl._cuteAt(address)
+
+  @selectAllAction.GET
+  def _getSelectAllAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QPointer<QAction>
+    QLineEditPrivate::selectAllAction'.
+    """
+    #  reads the data member QPointer<QAction>
+    #      QLineEditPrivate::selectAllAction
+    address = self.uglySide.call(
+        'ritual_get_16QLineEditPrivate15selectAllAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
 
   @tripleClick.GET
   def _getTripleClick(self) -> QPoint:

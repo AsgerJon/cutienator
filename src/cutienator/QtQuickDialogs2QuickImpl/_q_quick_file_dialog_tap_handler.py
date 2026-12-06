@@ -61,9 +61,9 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
   'handleDrop', 'handleContainsDragChanged', 'handleEventPoint',
   'wantsEventPoint', 'resetDragData'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QQuickFileDialogTapHandler that Python can read are attributes, 3 in
-  all: 'm_state', 'm_sourceUrl', 'm_longPressed'; see the section
-  'NAMESPACE'.
+  Qt's QQuickFileDialogTapHandler that Python can read are attributes, 5 in
+  all: 'm_drag', 'm_dropArea', 'm_state', 'm_sourceUrl', 'm_longPressed'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +72,12 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
     of Qt's own inner workings.
   - Qt's 'int QQuickFileDialogTapHandler::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QDrag>
+    QQuickFileDialogTapHandler::m_drag': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuickDropArea>
+    QQuickFileDialogTapHandler::m_dropArea': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,6 +144,8 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_drag = Field()
+  m_dropArea = Field()
   m_state = Field()
   m_sourceUrl = Field()
   m_longPressed = Field()
@@ -147,6 +155,34 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_drag.GET
+  def _getM_drag(self) -> Optional[QDrag]:
+    """
+    Reads Qt's data member 'QPointer<QDrag>
+    QQuickFileDialogTapHandler::m_drag'.
+    """
+    #  reads the data member QPointer<QDrag>
+    #      QQuickFileDialogTapHandler::m_drag
+    address = self.uglySide.call(
+        'ritual_get_26QQuickFileDialogTapHandler6m_drag',
+    )
+    from ..QtGui import QDrag
+    return QDrag._cuteAt(address)
+
+  @m_dropArea.GET
+  def _getM_dropArea(self) -> Optional[QQuickDropArea]:
+    """
+    Reads Qt's data member 'QPointer<QQuickDropArea>
+    QQuickFileDialogTapHandler::m_dropArea'.
+    """
+    #  reads the data member QPointer<QQuickDropArea>
+    #      QQuickFileDialogTapHandler::m_dropArea
+    address = self.uglySide.call(
+        'ritual_get_26QQuickFileDialogTapHandler10m_dropArea',
+    )
+    from ..QtQuick import QQuickDropArea
+    return QQuickDropArea._cuteAt(address)
 
   @m_state.GET
   def _getM_state(self) -> State:

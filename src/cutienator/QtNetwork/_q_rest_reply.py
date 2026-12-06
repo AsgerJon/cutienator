@@ -46,7 +46,7 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   'readBody', 'readText', 'isSuccess', 'httpStatus', 'isHttpStatusSuccess',
   'hasError', 'error', 'errorString'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QRestReply that Python can read
-  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'wrapped', 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +59,9 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QDebug operator<<(QDebug debug, const QRestReply &reply)': an
     operator between other classes, written inside this one.
+  - Qt's 'writes the data member QPointer<QNetworkReply>
+    QRestReply::wrapped': a data member of a type Python has no way to hand
+    over yet.
 
   What has no ritual
   ------------------
@@ -99,6 +102,7 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  wrapped = Field()
   d = Field()
 
   #  Virtual Variables
@@ -106,6 +110,15 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wrapped.GET
+  def _getWrapped(self) -> Optional[QNetworkReply]:
+    """
+    Reads Qt's data member 'QPointer<QNetworkReply> QRestReply::wrapped'.
+    """
+    #  reads the data member QPointer<QNetworkReply> QRestReply::wrapped
+    address = self.uglySide.call('ritual_get_10QRestReply7wrapped')
+    return QNetworkReply._cuteAt(address)
 
   @d.GET
   def _getD(self) -> Optional[QRestReplyPrivate]:

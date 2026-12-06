@@ -87,12 +87,12 @@ class ChartPresenter(QObject):
   'createTitleItem', 'handleSeriesAdded', 'handleSeriesRemoved',
   'handleAxisAdded', 'handleAxisRemoved', 'plotAreaChanged'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  ChartPresenter that Python can read are attributes, 19 in all: 'm_chart',
+  ChartPresenter that Python can read are attributes, 20 in all: 'm_chart',
   'm_chartItems', 'm_axisItems', 'm_series', 'm_axes', 'm_options',
   'm_animationDuration', 'm_animationCurve', 'm_state', 'm_statePoint',
   'm_layout', 'm_background', 'm_plotAreaBackground', 'm_title', 'm_rect',
-  'm_localizeNumbers', 'm_locale', 'm_glUseWidget', 'm_fixedRect'; see the
-  section 'NAMESPACE'.
+  'm_localizeNumbers', 'm_locale', 'm_glWidget', 'm_glUseWidget',
+  'm_fixedRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,6 +103,9 @@ class ChartPresenter(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'ChartPresenter::~ChartPresenter()': the destructor: Python never
     removes a C++ ChartPresenter.
+  - Qt's 'writes the data member QPointer<GLWidget>
+    ChartPresenter::m_glWidget': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -360,6 +363,7 @@ class ChartPresenter(QObject):
   m_rect = Field()
   m_localizeNumbers = Field()
   m_locale = Field()
+  m_glWidget = Field()
   m_glUseWidget = Field()
   m_fixedRect = Field()
 
@@ -568,6 +572,16 @@ class ChartPresenter(QObject):
     address = self.uglySide.call('ritual_get_14ChartPresenter8m_locale')
     from ..QtCore import QLocale
     return QLocale._cuteInside(address, self)
+
+  @m_glWidget.GET
+  def _getM_glWidget(self) -> Optional[GLWidget]:
+    """
+    Reads Qt's data member 'QPointer<GLWidget> ChartPresenter::m_glWidget'.
+    """
+    #  reads the data member QPointer<GLWidget> ChartPresenter::m_glWidget
+    address = self.uglySide.call('ritual_get_14ChartPresenter10m_glWidget')
+    from . import GLWidget
+    return GLWidget._cuteAt(address)
 
   @m_glUseWidget.GET
   def _getM_glUseWidget(self) -> bool:

@@ -57,8 +57,8 @@ class TabWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   ritual and that Python can call so far, 3 names in all: 'init',
   'removePage', 'addPage'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's qdesigner_internal::TabWidgetCommand
-  that Python can read are attributes, 3 in all: 'm_index', 'm_itemText',
-  'm_itemIcon'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 5 in all: 'm_tabWidget', 'm_widget',
+  'm_index', 'm_itemText', 'm_itemIcon'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +66,12 @@ class TabWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   - Qt's 'qdesigner_internal::TabWidgetCommand::~TabWidgetCommand()': the
     destructor: Python never removes a C++
     qdesigner_internal::TabWidgetCommand.
+  - Qt's 'writes the data member QPointer<QTabWidget>
+    qdesigner_internal::TabWidgetCommand::m_tabWidget': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::TabWidgetCommand::m_widget': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -107,6 +113,8 @@ class TabWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_tabWidget = Field()
+  m_widget = Field()
   m_index = Field()
   m_itemText = Field()
   m_itemIcon = Field()
@@ -116,6 +124,34 @@ class TabWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tabWidget.GET
+  def _getM_tabWidget(self) -> Optional[QTabWidget]:
+    """
+    Reads Qt's data member 'QPointer<QTabWidget>
+    qdesigner_internal::TabWidgetCommand::m_tabWidget'.
+    """
+    #  reads the data member QPointer<QTabWidget>
+    #      qdesigner_internal::TabWidgetCommand::m_tabWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16TabWidgetCommand11m_tabWidget',
+    )
+    from ..QtWidgets import QTabWidget
+    return QTabWidget._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::TabWidgetCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::TabWidgetCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16TabWidgetCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_index.GET
   def _getM_index(self) -> int:

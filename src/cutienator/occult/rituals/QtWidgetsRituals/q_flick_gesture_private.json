@@ -19,6 +19,10 @@
     "ritual_get_20QFlickGesturePrivate14macIgnoreWheel": ["bool", "address"],
     "ritual_set_20QFlickGesturePrivate14macIgnoreWheel": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_20QFlickGesturePrivate8receiver": ["address", "address"],
+    "ritual_set_20QFlickGesturePrivate8receiver": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -122,7 +122,8 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
     No function of Qt's QQuick3DPropertyChangedTracker::Tracked yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QQuick3DPropertyChangedTracker::Tracked that Python can read are
-    attributes, 2 in all: 'watcher', 'pid'; see the section 'NAMESPACE'.
+    attributes, 3 in all: 'watcher', 'object', 'pid'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -131,6 +132,9 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QQuick3DPropertyChangedTracker::Tracked by it, and has no other use for
       it.
+    - Qt's 'writes the data member QPointer<QQuick3DObject>
+      QQuick3DPropertyChangedTracker::Tracked::object': a data member of a
+      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -178,6 +182,7 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
     watcher = Field()
+    object = Field()
     pid = Field()
 
     #  Virtual Variables
@@ -199,6 +204,20 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
       )
       from . import QQuick3DPropertyWatcher
       return QQuick3DPropertyWatcher._cuteAt(address)
+
+    @object.GET
+    def _getObject(self) -> Optional[QQuick3DObject]:
+      """
+      Reads Qt's data member 'QPointer<QQuick3DObject>
+      QQuick3DPropertyChangedTracker::Tracked::object'.
+      """
+      #  reads the data member QPointer<QQuick3DObject>
+      #      QQuick3DPropertyChangedTracker::Tracked::object
+      address = self.uglySide.call(
+          'ritual_get_30QQuick3DPropertyChangedTracker7Tracked6object',
+      )
+      from . import QQuick3DObject
+      return QQuick3DObject._cuteAt(address)
 
     @pid.GET
     def _getPid(self) -> int:

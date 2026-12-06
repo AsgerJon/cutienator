@@ -148,6 +148,156 @@
     ],
     "ritual_set_10Qt3DRender20QRenderAspectPrivate16m_submissionType": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate22m_updateTreeEnabledJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate22m_updateTreeEnabledJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate19m_worldTransformJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate19m_worldTransformJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate25m_expandBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate25m_expandBoundingVolumeJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate28m_calculateBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate28m_calculateBoundingVolumeJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate30m_updateWorldBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate30m_updateWorldBoundingVolumeJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate26m_updateSkinningPaletteJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate26m_updateSkinningPaletteJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate24m_updateLevelOfDetailJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate24m_updateLevelOfDetailJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate23m_updateEntityLayersJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate23m_updateEntityLayersJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate23m_pickBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate23m_pickBoundingVolumeJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate15m_rayCastingJob": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate15m_rayCastingJob": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateTreeEnabledJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateTreeEnabledJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateTreeEnabledJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldTransformJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldTransformJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldTransformJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_ExpandBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_ExpandBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_ExpandBoundingVolumeJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_CalculateBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_CalculateBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_CalculateBoundingVolumeJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateWorldBoundingVolumeJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateSkinningPaletteJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateSkinningPaletteJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateSkinningPaletteJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateLevelOfDetailJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateLevelOfDetailJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateLevelOfDetailJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateEntityLayersJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateEntityLayersJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_UpdateEntityLayersJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_PickBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_PickBoundingVolumeJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_PickBoundingVolumeJob": [
+      "nothing", "address"
+    ],
+    "ritual_get_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_RayCastingJob": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_RayCastingJob": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QRenderAspectPrivate__qsp_Qt3DRender_Render_RayCastingJob": [
+      "nothing", "address"
     ]
   }
 }

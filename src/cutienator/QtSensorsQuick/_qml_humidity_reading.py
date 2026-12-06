@@ -26,11 +26,10 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from ..QtSensors import QHumiditySensor, QSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,13 +53,13 @@ class QmlHumidityReading(QmlSensorReading):
   -----------
 
   Every function of Qt's QmlHumidityReading that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'relativeHumidity',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'relativeHumidity',
   'absoluteHumidity', 'relativeHumidityChanged', 'absoluteHumidityChanged',
   'reading', 'readingUpdate', '_qt_property_m_relativeHumidity_offset',
-  '_qt_property_m_absoluteHumidity_offset', 'bindableAbsoluteHumidity',
-  'bindableRelativeHumidity'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QmlHumidityReading that Python can
-  read are attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
+  '_qt_property_m_absoluteHumidity_offset'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QmlHumidityReading that
+  Python can read are attributes, 1 in all: 'm_sensor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +72,14 @@ class QmlHumidityReading(QmlSensorReading):
     own inner workings.
   - Qt's 'QmlHumidityReading::~QmlHumidityReading()': the destructor: Python
     never removes a C++ QmlHumidityReading.
+  - Qt's 'QBindable<qreal> QmlHumidityReading::bindableRelativeHumidity()
+    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
+  - Qt's 'QBindable<qreal> QmlHumidityReading::bindableAbsoluteHumidity()
+    const': gives a binding of Qt's properties, 'QBindable<qreal>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
 
   What has no ritual
   ------------------
@@ -154,7 +161,8 @@ class QmlHumidityReading(QmlSensorReading):
     #  QString QmlHumidityReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN18QmlHumidityReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_relativeHumidity_offset() -> int:
@@ -169,7 +177,8 @@ class QmlHumidityReading(QmlSensorReading):
     return Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN18QmlHumidityReading38_qt_property_m_relativeHumidity_off'
-        'setEv')
+        'setEv',
+    )
 
   @staticmethod
   def _qt_property_m_absoluteHumidity_offset() -> int:
@@ -184,7 +193,8 @@ class QmlHumidityReading(QmlSensorReading):
     return Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN18QmlHumidityReading38_qt_property_m_absoluteHumidity_off'
-        'setEv')
+        'setEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,7 +357,8 @@ class QmlHumidityReading(QmlSensorReading):
     self._noteCreation(QmlHumidityReading, lambda: Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN18QmlHumidityReadingC1EP15QHumiditySensor',
-        self._addressOf(sensor)))
+        self._addressOf(sensor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

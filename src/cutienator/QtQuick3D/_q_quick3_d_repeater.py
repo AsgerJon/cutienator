@@ -65,7 +65,7 @@ class QQuick3DRepeater(QQuick3DNode):
   'modelUpdated', 'requestItems', 'applyDelegateChange',
   'createDelegateModel', 'connectModel', 'disconnectModel'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DRepeater that Python can read are attributes, 5 in all:
+  QQuick3DRepeater that Python can read are attributes, 6 in all: 'm_model',
   'm_itemCount', 'm_ownModel', 'm_delegateValidated', 'm_explicitDelegate',
   'm_explicitDelegateModelAccess'; see the section 'NAMESPACE'.
 
@@ -78,6 +78,9 @@ class QQuick3DRepeater(QQuick3DNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DRepeater::~QQuick3DRepeater()': the destructor: Python
     never removes a C++ QQuick3DRepeater.
+  - Qt's 'writes the data member QPointer<QQmlInstanceModel>
+    QQuick3DRepeater::m_model': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -197,6 +200,7 @@ class QQuick3DRepeater(QQuick3DNode):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_model = Field()
   m_itemCount = Field()
   m_ownModel = Field()
   m_delegateValidated = Field()
@@ -208,6 +212,18 @@ class QQuick3DRepeater(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlInstanceModel>
+    QQuick3DRepeater::m_model'.
+    """
+    #  reads the data member QPointer<QQmlInstanceModel>
+    #      QQuick3DRepeater::m_model
+    address = self.uglySide.call('ritual_get_16QQuick3DRepeater7m_model')
+    from ..QtQmlModels import QQmlInstanceModel
+    return QQmlInstanceModel._cuteAt(address)
 
   @m_itemCount.GET
   def _getM_itemCount(self) -> int:

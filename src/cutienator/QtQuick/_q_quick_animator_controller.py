@@ -47,14 +47,14 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   -----------
 
   Every function of Qt's QQuickAnimatorController that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'advance',
+  Python can call so far, 16 names in all: 'metaObject', 'advance',
   'beforeNodeSync', 'afterNodeSync', 'animationFinished',
-  'animationStateChanged', 'requestSync', 'lock', 'unlock',
-  'windowNodesDestroyed', 'window', 'start_helper'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QQuickAnimatorController that Python can read are
-  attributes, 2 in all: 'm_runningAnimators', 'm_window'; see the section
-  'NAMESPACE'.
+  'animationStateChanged', 'requestSync', 'start', 'cancel', 'pause',
+  'isPendingStart', 'lock', 'unlock', 'windowNodesDestroyed', 'window',
+  'start_helper'. None can be made from Python: one comes out of a function
+  of another class that gives one back. The data members of Qt's
+  QQuickAnimatorController that Python can read are attributes, 2 in all:
+  'm_runningAnimators', 'm_window'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,18 +65,6 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickAnimatorController::~QQuickAnimatorController()': the
     destructor: Python never removes a C++ QQuickAnimatorController.
-  - Qt's 'void QQuickAnimatorController::start(const
-    QSharedPointer<QAbstractAnimationJob> &job)': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-  - Qt's 'void QQuickAnimatorController::cancel(const
-    QSharedPointer<QAbstractAnimationJob> &job)': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-  - Qt's 'void QQuickAnimatorController::pause(const
-    QSharedPointer<QAbstractAnimationJob> &job)': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-  - Qt's 'bool QQuickAnimatorController::isPendingStart(const
-    QSharedPointer<QAbstractAnimationJob> &job) const': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -99,8 +87,8 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickAnimatorController that has no cute function yet,
-    '__init__', 'cancel', 'isPendingStart', 'pause', 'start', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +187,34 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QAbstractAnimationJob)
+  @overload(NoneType)
+  def isPendingStart(self, job: Optional[QAbstractAnimationJob]) -> bool:
+    """
+    Calls Qt's 'bool QQuickAnimatorController::isPendingStart(const
+    QSharedPointer<QAbstractAnimationJob> &job) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimatorcontroller.html#isPendingStart
+
+    Parameters
+    ----------
+
+    job : Optional[QAbstractAnimationJob]
+      Passed on as a QSharedPointer<QAbstractAnimationJob> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  bool QQuickAnimatorController::isPendingStart(const
+    #      QSharedPointer<QAbstractAnimationJob> &job) const
+    return self.uglySide.call(
+        'ritual_ZNK24QQuickAnimatorController14isPendingStartERK14QSharedPo'
+        'interI21QAbstractAnimationJobE',
+        self._sharedOf(job, 'QtQuick',
+        'QQuickAnimatorController__qsp_QAbstractAnimationJob'),
+    )
 
   def window(self) -> Optional[QQuickWindow]:
     """
@@ -434,6 +450,90 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
     #  void QQuickAnimatorController::requestSync()
     self.uglySide.call('ritual_ZN24QQuickAnimatorController11requestSyncEv')
 
+  @overload(QAbstractAnimationJob)
+  @overload(NoneType)
+  def start(self, job: Optional[QAbstractAnimationJob]) -> None:
+    """
+    Calls Qt's 'void QQuickAnimatorController::start(const
+    QSharedPointer<QAbstractAnimationJob> &job)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimatorcontroller.html#start
+
+    Parameters
+    ----------
+
+    job : Optional[QAbstractAnimationJob]
+      Passed on as a QSharedPointer<QAbstractAnimationJob> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QQuickAnimatorController::start(const
+    #      QSharedPointer<QAbstractAnimationJob> &job)
+    self.uglySide.call(
+        'ritual_ZN24QQuickAnimatorController5startERK14QSharedPointerI21QAb'
+        'stractAnimationJobE',
+        self._sharedOf(job, 'QtQuick',
+        'QQuickAnimatorController__qsp_QAbstractAnimationJob'),
+    )
+
+  @overload(QAbstractAnimationJob)
+  @overload(NoneType)
+  def cancel(self, job: Optional[QAbstractAnimationJob]) -> None:
+    """
+    Calls Qt's 'void QQuickAnimatorController::cancel(const
+    QSharedPointer<QAbstractAnimationJob> &job)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimatorcontroller.html#cancel
+
+    Parameters
+    ----------
+
+    job : Optional[QAbstractAnimationJob]
+      Passed on as a QSharedPointer<QAbstractAnimationJob> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QQuickAnimatorController::cancel(const
+    #      QSharedPointer<QAbstractAnimationJob> &job)
+    self.uglySide.call(
+        'ritual_ZN24QQuickAnimatorController6cancelERK14QSharedPointerI21QA'
+        'bstractAnimationJobE',
+        self._sharedOf(job, 'QtQuick',
+        'QQuickAnimatorController__qsp_QAbstractAnimationJob'),
+    )
+
+  @overload(QAbstractAnimationJob)
+  @overload(NoneType)
+  def pause(self, job: Optional[QAbstractAnimationJob]) -> None:
+    """
+    Calls Qt's 'void QQuickAnimatorController::pause(const
+    QSharedPointer<QAbstractAnimationJob> &job)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimatorcontroller.html#pause
+
+    Parameters
+    ----------
+
+    job : Optional[QAbstractAnimationJob]
+      Passed on as a QSharedPointer<QAbstractAnimationJob> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QQuickAnimatorController::pause(const
+    #      QSharedPointer<QAbstractAnimationJob> &job)
+    self.uglySide.call(
+        'ritual_ZN24QQuickAnimatorController5pauseERK14QSharedPointerI21QAb'
+        'stractAnimationJobE',
+        self._sharedOf(job, 'QtQuick',
+        'QQuickAnimatorController__qsp_QAbstractAnimationJob'),
+    )
+
   def lock(self) -> None:
     """
     Calls Qt's 'void QQuickAnimatorController::lock()'.
@@ -489,59 +589,3 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
         'ationJob',
         self._addressOf(job, 'QAbstractAnimationJob'),
     )
-
-  @staticmethod
-  def cancel(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimatorController::cancel(const
-    QSharedPointer<QAbstractAnimationJob> &job)': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimatorController.cancel' has no cute function yet. Qt's "
-        "'void QQuickAnimatorController::cancel(const "
-        "QSharedPointer<QAbstractAnimationJob> &job)': names "
-        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def isPendingStart(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickAnimatorController::isPendingStart(const
-    QSharedPointer<QAbstractAnimationJob> &job) const': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimatorController.isPendingStart' has no cute function "
-        "yet. Qt's 'bool QQuickAnimatorController::isPendingStart(const "
-        "QSharedPointer<QAbstractAnimationJob> &job) const': names "
-        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def pause(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimatorController::pause(const
-    QSharedPointer<QAbstractAnimationJob> &job)': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimatorController.pause' has no cute function yet. Qt's "
-        "'void QQuickAnimatorController::pause(const "
-        "QSharedPointer<QAbstractAnimationJob> &job)': names "
-        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def start(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAnimatorController::start(const
-    QSharedPointer<QAbstractAnimationJob> &job)': names
-    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAnimatorController.start' has no cute function yet. Qt's "
-        "'void QQuickAnimatorController::start(const "
-        "QSharedPointer<QAbstractAnimationJob> &job)': names "
-        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
-        "yet.")

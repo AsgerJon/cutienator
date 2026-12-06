@@ -25,6 +25,12 @@
     ],
     "ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData9screenPos": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData6window": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData6window": [
+      "nothing", "address", "address"
     ]
   }
 }

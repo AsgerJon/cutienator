@@ -30,3 +30,26 @@ void ritual_ZNK18qdesigner_internal20CursorSelectionState7restoreEP28QDesignerFo
     QDesignerFormWindowInterface *formWindow) {
   self->restore(formWindow);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::CursorSelectionState::m_current
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal20CursorSelectionState9m_current(
+    qdesigner_internal::CursorSelectionState *self) {
+  return (self->m_current).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::CursorSelectionState::m_current
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20CursorSelectionState9m_current(
+    qdesigner_internal::CursorSelectionState *self,
+    QWidget *value) {
+  self->m_current = QPointer<QWidget>(value);
+}

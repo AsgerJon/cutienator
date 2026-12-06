@@ -1511,3 +1511,47 @@ void ritual_set_31QQuickSelectionRectanglePrivate10m_dragging(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickSelectionRectanglePrivate::m_target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_31QQuickSelectionRectanglePrivate8m_target(
+    QQuickSelectionRectanglePrivate *self) {
+  return (self->m_target).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickSelectionRectanglePrivate::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate8m_target(
+    QQuickSelectionRectanglePrivate *self,
+    QQuickItem *value) {
+  self->m_target = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickSelectionRectanglePrivate::m_draggedHandle
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_31QQuickSelectionRectanglePrivate15m_draggedHandle(
+    QQuickSelectionRectanglePrivate *self) {
+  return (self->m_draggedHandle).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickSelectionRectanglePrivate::m_draggedHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate15m_draggedHandle(
+    QQuickSelectionRectanglePrivate *self,
+    QQuickItem *value) {
+  self->m_draggedHandle = QPointer<QQuickItem>(value);
+}
+
+#endif  // QT_CONFIG(quick_tableview)

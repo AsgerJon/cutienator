@@ -1364,3 +1364,32 @@ QList<QString> *ritual_own_ZNK19QAccessibleMenuItem20keyBindingsForActionERK7QSt
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(menu)
+
+//  reads the data member QPointer<QWidget> QAccessibleMenuItem::m_owner
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_19QAccessibleMenuItem7m_owner(
+    QAccessibleMenuItem *self) {
+  return (self->m_owner).data();
+}
+
+//  writes the data member QPointer<QWidget> QAccessibleMenuItem::m_owner
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAccessibleMenuItem7m_owner(
+    QAccessibleMenuItem *self,
+    QWidget *value) {
+  self->m_owner = QPointer<QWidget>(value);
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

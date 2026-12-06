@@ -70,12 +70,12 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   'refSceneManager', 'derefSceneManager', 'updateSubFocusItem', 'itemChange',
   'updatePolish', 'requestSecondaryUpdate'. It can be made from Python, in 3
   ways; see '__init__'. The data members of Qt's QQuick3DObjectPrivate that
-  Python can read are attributes, 19 in all: 'changeListeners',
+  Python can read are attributes, 20 in all: 'changeListeners',
   '_stateGroup', 'dirtyAttributes', 'nextDirtyItem', 'prevDirtyItem',
-  'sceneRefCount', 'parentItem', 'childItems', 'subFocusItem', 'spatialNode',
-  'type', 'flags', 'secondaryUpdateRequested', 'componentComplete',
-  'preSyncNeeded', 'culled', 'sharedResource', 'contentItem2d',
-  'profilingId'; see the section 'NAMESPACE'.
+  'sceneManager', 'sceneRefCount', 'parentItem', 'childItems',
+  'subFocusItem', 'spatialNode', 'type', 'flags', 'secondaryUpdateRequested',
+  'componentComplete', 'preSyncNeeded', 'culled', 'sharedResource',
+  'contentItem2d', 'profilingId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +101,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     take yet.
   - Qt's 'writes the data member QQuick3DObject **
     QQuick3DObjectPrivate::prevDirtyItem': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QQuick3DSceneManager>
+    QQuick3DObjectPrivate::sceneManager': a data member of a type Python has
     no way to hand over yet.
 
   What has no ritual
@@ -1432,6 +1435,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   dirtyAttributes = Field()
   nextDirtyItem = Field()
   prevDirtyItem = Field()
+  sceneManager = Field()
   sceneRefCount = Field()
   parentItem = Field()
   childItems = Field()
@@ -1516,6 +1520,20 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_21QQuick3DObjectPrivate13prevDirtyItem',
     )
+
+  @sceneManager.GET
+  def _getSceneManager(self) -> Optional[QQuick3DSceneManager]:
+    """
+    Reads Qt's data member 'QPointer<QQuick3DSceneManager>
+    QQuick3DObjectPrivate::sceneManager'.
+    """
+    #  reads the data member QPointer<QQuick3DSceneManager>
+    #      QQuick3DObjectPrivate::sceneManager
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate12sceneManager',
+    )
+    from . import QQuick3DSceneManager
+    return QQuick3DSceneManager._cuteAt(address)
 
   @sceneRefCount.GET
   def _getSceneRefCount(self) -> int:

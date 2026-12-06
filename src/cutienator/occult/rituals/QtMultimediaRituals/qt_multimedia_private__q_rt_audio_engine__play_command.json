@@ -10,6 +10,21 @@
     ],
     "ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11PlayCommandD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate14QRtAudioEngine11PlayCommand5voice": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate14QRtAudioEngine11PlayCommand5voice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QtMultimediaPrivate_QRtAudioEngine_PlayCommand__ssp_QtMultimediaPrivate_QRtAudioEngineVoice": [
+      "address", "address"
+    ],
+    "ritual_share_QtMultimediaPrivate_QRtAudioEngine_PlayCommand__ssp_QtMultimediaPrivate_QRtAudioEngineVoice": [
+      "address", "address"
+    ],
+    "ritual_drop_QtMultimediaPrivate_QRtAudioEngine_PlayCommand__ssp_QtMultimediaPrivate_QRtAudioEngineVoice": [
+      "nothing", "address"
     ]
   }
 }

@@ -21,6 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQmlAbstractGrpcChannelPrivate
+  from ..QtGrpc import QAbstractGrpcChannel
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,9 +40,9 @@ class QQmlAbstractGrpcChannel(QObject):
   -----------
 
   Every function of Qt's QQmlAbstractGrpcChannel that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 4 names in all: 'metaObject', 'tr', 'channel',
+  'd_func'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,9 +53,6 @@ class QQmlAbstractGrpcChannel(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlAbstractGrpcChannel::~QQmlAbstractGrpcChannel()': the
     destructor: Python never removes a C++ QQmlAbstractGrpcChannel.
-  - Qt's 'std::shared_ptr<QAbstractGrpcChannel>
-    QQmlAbstractGrpcChannel::channel() const': gives a type Python has no way
-    to take yet.
   - Qt's 'const QQmlAbstractGrpcChannelPrivate
     *QQmlAbstractGrpcChannel::d_func() const': takes in Python what
     'QQmlAbstractGrpcChannelPrivate *QQmlAbstractGrpcChannel::d_func()'
@@ -82,8 +80,8 @@ class QQmlAbstractGrpcChannel(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlAbstractGrpcChannel that has no cute function yet,
-    '__init__', 'channel', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +190,33 @@ class QQmlAbstractGrpcChannel(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def channel(self) -> Optional[QAbstractGrpcChannel]:
+    """
+    Calls Qt's 'std::shared_ptr<QAbstractGrpcChannel>
+    QQmlAbstractGrpcChannel::channel() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractgrpcchannel.html#channel
+
+    Returns
+    -------
+
+    Optional[QAbstractGrpcChannel]
+      The cute object the std::shared_ptr<QAbstractGrpcChannel> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QAbstractGrpcChannel>
+    #      QQmlAbstractGrpcChannel::channel() const
+    address = self.uglySide.call(
+        'ritual_ZNK23QQmlAbstractGrpcChannel7channelEv',
+    )
+    from ..QtGrpc import QAbstractGrpcChannel
+    return QAbstractGrpcChannel._cuteShared(
+        address,
+        'QtGrpcQuick',
+        'QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,16 +295,3 @@ class QQmlAbstractGrpcChannel(QObject):
     )
     from . import QQmlAbstractGrpcChannelPrivate
     return QQmlAbstractGrpcChannelPrivate._cuteAt(address)
-
-  @staticmethod
-  def channel(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QAbstractGrpcChannel>
-    QQmlAbstractGrpcChannel::channel() const': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractGrpcChannel.channel' has no cute function yet. Qt's "
-        "'std::shared_ptr<QAbstractGrpcChannel> "
-        "QQmlAbstractGrpcChannel::channel() const': gives a type Python has "
-        "no way to take yet.")

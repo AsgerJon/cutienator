@@ -23,15 +23,20 @@ from ..QtCore import QMap
 from . import QSSGLightmapIODataTag
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QByteArray, QVariant
+  from ..QtCore import QByteArray, QIODevice, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QIODevice = WAIT['QIODevice']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
@@ -43,7 +48,7 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLightmapWriter that has a ritual and that Python
-  can call so far, 5 names in all: 'writeF32Image', 'writeU32Image',
+  can call so far, 6 names in all: 'open', 'writeF32Image', 'writeU32Image',
   'writeData', 'writeMap', 'close'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSSGLightmapWriter that Python can
   read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
@@ -53,11 +58,6 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGLightmapWriter::~QSSGLightmapWriter()': the destructor: Python
     never removes a C++ QSSGLightmapWriter.
-  - Qt's 'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const
-    QSharedPointer<QIODevice> &stream)': names 'QSharedPointer<QIODevice>',
-    which has no cute class yet.
-  - Qt's 'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const
-    QString &path)': gives a type Python has no way to take yet.
   - Qt's 'writes the data member struct QSSGLightmapIOPrivate *
     QSSGLightmapWriter::d': a data member of a type Python has no way to hand
     over yet.
@@ -78,14 +78,85 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGLightmapWriter.
-  - Each name of Qt's QSSGLightmapWriter that has no cute function yet,
-    'open', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QIODevice)
+  @overload(NoneType)
+  def open(stream: Optional[QIODevice]) -> Optional[QSSGLightmapWriter]:
+    """
+    Calls Qt's 'QSharedPointer<QSSGLightmapWriter>
+    QSSGLightmapWriter::open(const QSharedPointer<QIODevice> &stream)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmapwriter.html#open
+
+    Parameters
+    ----------
+
+    stream : Optional[QIODevice]
+      Passed on as a QSharedPointer<QIODevice> Qt shares the object by: the
+      one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+
+    Returns
+    -------
+
+    Optional[QSSGLightmapWriter]
+      The cute object the QSharedPointer<QSSGLightmapWriter> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const
+    #      QSharedPointer<QIODevice> &stream)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN18QSSGLightmapWriter4openERK14QSharedPointerI9QIODeviceE',
+        CuteMixin._sharedOf(stream, 'QtQuick3DRuntimeRender',
+        'QSSGLightmapWriter__qsp_QIODevice'),
+    )
+    return QSSGLightmapWriter._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLightmapWriter__qsp_QSSGLightmapWriter')
+
+  @staticmethod
+  @overload(str)
+  def open(path: str) -> Optional[QSSGLightmapWriter]:
+    """
+    Calls Qt's 'QSharedPointer<QSSGLightmapWriter>
+    QSSGLightmapWriter::open(const QString &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmapwriter.html#open
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QSSGLightmapWriter]
+      The cute object the QSharedPointer<QSSGLightmapWriter> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const
+    #      QString &path)
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN18QSSGLightmapWriter4openERK7QString',
+        path,
+    )
+    return QSSGLightmapWriter._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGLightmapWriter__qsp_QSSGLightmapWriter')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,20 +392,3 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
         'ataTagRK4QMapIS0_8QVariantE',
         key, tag.value, self._valueOf(data),
     )
-
-  @staticmethod
-  def open(*__, **_) -> Never:
-    """
-    - Qt's 'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const
-      QSharedPointer<QIODevice> &stream)': names 'QSharedPointer<QIODevice>',
-      which has no cute class yet.
-    - Qt's 'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const
-      QString &path)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapWriter.open' has no cute function yet. Qt's "
-        "'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const "
-        "QSharedPointer<QIODevice> &stream)': names "
-        "'QSharedPointer<QIODevice>', which has no cute class yet. Qt's "
-        "'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const "
-        "QString &path)': gives a type Python has no way to take yet.")

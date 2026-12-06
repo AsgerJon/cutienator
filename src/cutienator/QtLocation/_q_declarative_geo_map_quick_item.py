@@ -67,10 +67,10 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
   'anchorPointChanged', 'zoomLevelChanged', 'geometryChange', 'updatePolish',
   'afterChildrenChanged', 'afterViewportChanged', 'scaleFactor'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QDeclarativeGeoMapQuickItem that Python can read are attributes, 8 in all:
-  'coordinate_', 'geoshape_', 'opacityContainer_', 'anchorPoint_',
-  'zoomLevel_', 'mapAndSourceItemSet_', 'updatingGeometry_', 'matrix_'; see
-  the section 'NAMESPACE'.
+  QDeclarativeGeoMapQuickItem that Python can read are attributes, 9 in all:
+  'coordinate_', 'geoshape_', 'sourceItem_', 'opacityContainer_',
+  'anchorPoint_', 'zoomLevel_', 'mapAndSourceItemSet_', 'updatingGeometry_',
+  'matrix_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +81,9 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDeclarativeGeoMapQuickItem::~QDeclarativeGeoMapQuickItem()': the
     destructor: Python never removes a C++ QDeclarativeGeoMapQuickItem.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QDeclarativeGeoMapQuickItem::sourceItem_': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -183,6 +186,7 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
   #  be changed has no function writing it, and writing it is refused.
   coordinate_ = Field()
   geoshape_ = Field()
+  sourceItem_ = Field()
   opacityContainer_ = Field()
   anchorPoint_ = Field()
   zoomLevel_ = Field()
@@ -227,6 +231,19 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
     )
     from ..QtPositioning import QGeoRectangle
     return QGeoRectangle._cuteInside(address, self)
+
+  @sourceItem_.GET
+  def _getSourceItem_(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QDeclarativeGeoMapQuickItem::sourceItem_'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QDeclarativeGeoMapQuickItem::sourceItem_
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem11sourceItem_',
+    )
+    return QQuickItem._cuteAt(address)
 
   @opacityContainer_.GET
   def _getOpacityContainer_(self) -> Optional[QQuickItem]:

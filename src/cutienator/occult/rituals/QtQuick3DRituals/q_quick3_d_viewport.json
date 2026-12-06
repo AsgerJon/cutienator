@@ -393,6 +393,16 @@
     "ritual_get_16QQuick3DViewport11profilingId": ["int", "address"],
     "ritual_set_16QQuick3DViewport11profilingId": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DViewport20m_builtInEnvironment": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuick3DViewport20m_builtInEnvironment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport15m_prevMouseItem": ["address", "address"],
+    "ritual_set_16QQuick3DViewport15m_prevMouseItem": [
+      "nothing", "address", "address"
     ]
   }
 }

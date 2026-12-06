@@ -23,11 +23,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray
   from . import QBluetoothUuid, QLowEnergyDescriptor
+  from . import QLowEnergyServicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBluetoothUuid = WAIT['QBluetoothUuid']
+  QLowEnergyServicePrivate = WAIT['QLowEnergyServicePrivate']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
@@ -46,9 +52,10 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   Python can call so far, 13 names in all: '__eq__', '__ne__', 'name',
   'uuid', 'value', 'properties', 'descriptor', 'descriptors',
   'clientCharacteristicConfiguration', 'isValid', 'handle',
-  'attributeHandle', 'equals'. It can be made from Python, in 2 ways; see
+  'attributeHandle', 'equals'. It can be made from Python, in 3 ways; see
   '__init__'. The data members of Qt's QLowEnergyCharacteristic that Python
-  can read are attributes, 1 in all: 'data'; see the section 'NAMESPACE'.
+  can read are attributes, 2 in all: 'd_ptr', 'data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +66,9 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLowEnergyCharacteristic &QLowEnergyCharacteristic::operator=(const
     QLowEnergyCharacteristic &other)': assignment: Python binds a name and
     has no operator for it.
-  - Qt's 'QLowEnergyCharacteristic::QLowEnergyCharacteristic(
-    QSharedPointer<QLowEnergyServicePrivate> p, QLowEnergyHandle handle)':
-    takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QSharedPointer<QLowEnergyServicePrivate>
+    QLowEnergyCharacteristic::d_ptr': a data member of a type Python has no
+    way to hand over yet.
   - Qt's 'writes the data member QLowEnergyCharacteristicPrivate *
     QLowEnergyCharacteristic::data': a data member of a type Python has no
     way to hand over yet.
@@ -161,6 +168,7 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
   data = Field()
 
   #  Virtual Variables
@@ -168,6 +176,23 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QLowEnergyServicePrivate]:
+    """
+    Reads Qt's data member 'QSharedPointer<QLowEnergyServicePrivate>
+    QLowEnergyCharacteristic::d_ptr'.
+    """
+    #  reads the data member QSharedPointer<QLowEnergyServicePrivate>
+    #      QLowEnergyCharacteristic::d_ptr
+    address = self.uglySide.call(
+        'ritual_get_24QLowEnergyCharacteristic5d_ptr',
+    )
+    from . import QLowEnergyServicePrivate
+    return QLowEnergyServicePrivate._cuteShared(
+        address,
+        'QtBluetooth',
+        'QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate')
 
   @data.GET
   def _getData(self) -> Optional[int]:
@@ -499,6 +524,45 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLowEnergyCharacteristic, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN24QLowEnergyCharacteristicC1ERKS_',
         self._valueOf(other),
+    ))
+
+  @overload(QLowEnergyServicePrivate, int)
+  @overload(NoneType, int)
+  def __init__(
+      self,
+      p: Optional[QLowEnergyServicePrivate],
+      handle: int,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLowEnergyCharacteristic::QLowEnergyCharacteristic(
+    QSharedPointer<QLowEnergyServicePrivate> p, QLowEnergyHandle handle)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergycharacteristic.html
+
+    Parameters
+    ----------
+
+    p : Optional[QLowEnergyServicePrivate]
+      Passed on as a QSharedPointer<QLowEnergyServicePrivate> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    handle : int
+      Passed on as it is.
+    """
+    #  QLowEnergyCharacteristic::QLowEnergyCharacteristic(
+    #      QSharedPointer<QLowEnergyServicePrivate> p, QLowEnergyHandle
+    #      handle)
+    self._noteCreation(QLowEnergyCharacteristic, lambda: Rituals.callFrom(
+        'QtBluetooth',
+        'ritual_ZN24QLowEnergyCharacteristicC1E14QSharedPointerI24QLowEnerg'
+        'yServicePrivateEt',
+        self._sharedOf(p, 'QtBluetooth',
+        'QLowEnergyCharacteristic__qsp_QLowEnergyServicePrivate'), handle,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

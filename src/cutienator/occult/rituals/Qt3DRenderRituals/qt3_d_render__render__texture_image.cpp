@@ -210,3 +210,50 @@ void ritual_set_10Qt3DRender6Render12TextureImage6m_face(
     Qt3DRender::QAbstractTexture::CubeMapFace value) {
   self->m_face = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/qtextureimagedatagenerator.h>
+
+//  reads the data member QTextureImageDataGeneratorPtr
+//      Qt3DRender::Render::TextureImage::m_generator
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *ritual_get_10Qt3DRender6Render12TextureImage11m_generator(
+    Qt3DRender::Render::TextureImage *self) {
+  return new QSharedPointer<Qt3DRender::QTextureImageDataGenerator>(self->m_generator);
+}
+
+//  writes the data member QTextureImageDataGeneratorPtr
+//      Qt3DRender::Render::TextureImage::m_generator
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12TextureImage11m_generator(
+    Qt3DRender::Render::TextureImage *self,
+    const QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *value) {
+  self->m_generator = value ? *value : QSharedPointer<Qt3DRender::QTextureImageDataGenerator>();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Python holds
+//      (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImageDataGenerator *ritual_get_Qt3DRender_Render_TextureImage__qsp_Qt3DRender_QTextureImageDataGenerator(
+    QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Python holds
+//      (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *ritual_share_Qt3DRender_Render_TextureImage__qsp_Qt3DRender_QTextureImageDataGenerator(
+    Qt3DRender::QTextureImageDataGenerator *self) {
+  return new QSharedPointer<Qt3DRender::QTextureImageDataGenerator>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Python holds
+//      (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_TextureImage__qsp_Qt3DRender_QTextureImageDataGenerator(
+    QSharedPointer<Qt3DRender::QTextureImageDataGenerator> *self) {
+  delete self;
+}

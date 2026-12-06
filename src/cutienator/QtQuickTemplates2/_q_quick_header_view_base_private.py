@@ -26,9 +26,10 @@ from ..QtCore import Qt
 from ..QtQuick import QQuickTableViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QObject, QVariant
+  from ..QtQuick import QQuickItem
   from . import QQuickHeaderViewBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -56,14 +57,14 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
   -----------
 
   Every function of Qt's QQuickHeaderViewBasePrivate that has a ritual and
-  that Python can call so far, 15 names in all: 'q_func', 'get', 'init',
-  'orientation', 'setOrientation', 'modelImpl', 'setModelImpl', 'syncModel',
-  'syncSyncView', 'selectionSourceModel', 'initItemCallback',
-  'logicalRowIndex', 'logicalColumnIndex', 'visualRowIndex',
-  'visualColumnIndex'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QQuickHeaderViewBasePrivate that Python can read
-  are attributes, 2 in all: 'm_modelExplicitlySet', 'm_textRole'; see the
-  section 'NAMESPACE'.
+  that Python can call so far, 16 names in all: 'q_func', 'get', 'init',
+  'orientation', 'setOrientation', 'delegateItemAt', 'modelImpl',
+  'setModelImpl', 'syncModel', 'syncSyncView', 'selectionSourceModel',
+  'initItemCallback', 'logicalRowIndex', 'logicalColumnIndex',
+  'visualRowIndex', 'visualColumnIndex'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickHeaderViewBasePrivate
+  that Python can read are attributes, 2 in all: 'm_modelExplicitlySet',
+  'm_textRole'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +74,6 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
     *QQuickHeaderViewBasePrivate::q_func()' takes.
   - Qt's 'QQuickHeaderViewBasePrivate::~QQuickHeaderViewBasePrivate()': the
     destructor: Python never removes a C++ QQuickHeaderViewBasePrivate.
-  - Qt's 'const QPointer<QQuickItem>
-    QQuickHeaderViewBasePrivate::delegateItemAt(int row, int col) const':
-    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -88,9 +86,6 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickHeaderViewBasePrivate.
-  - Each name of Qt's QQuickHeaderViewBasePrivate that has no cute function
-    yet, 'delegateItemAt', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuickHeaderViewBasePrivate, each a class
@@ -445,6 +440,41 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
     return Qt.Orientation(self.uglySide.call(
         'ritual_ZNK27QQuickHeaderViewBasePrivate11orientationEv',
     ))
+
+  @overload(int, int)
+  def delegateItemAt(self, row: int, col: int) -> Optional[QQuickItem]:
+    """
+    Calls Qt's 'const QPointer<QQuickItem>
+    QQuickHeaderViewBasePrivate::delegateItemAt(int row, int col) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickheaderviewbaseprivate.html#delegateItemAt
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    col : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQuickItem]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  const QPointer<QQuickItem>
+    #      QQuickHeaderViewBasePrivate::delegateItemAt(int row, int col)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK27QQuickHeaderViewBasePrivate14delegateItemAtEii',
+        row, col,
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   def modelImpl(self) -> QVariant:
     """
@@ -803,16 +833,3 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
           'ritual_own_ZN27QQuickHeaderViewBasePrivate16initItemCallbackEiP7'
           'QObject')
     self.uglySide.call(ritual, modelIndex, self._addressOf(item, 'QObject'))
-
-  @staticmethod
-  def delegateItemAt(*__, **_) -> Never:
-    """
-    Qt's 'const QPointer<QQuickItem>
-    QQuickHeaderViewBasePrivate::delegateItemAt(int row, int col) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickHeaderViewBasePrivate.delegateItemAt' has no cute function "
-        "yet. Qt's 'const QPointer<QQuickItem> "
-        "QQuickHeaderViewBasePrivate::delegateItemAt(int row, int col) "
-        "const': gives a type Python has no way to take yet.")

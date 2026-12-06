@@ -42,6 +42,12 @@
     ],
     "ritual_set_27QQmlSorterCompositorPrivate11m_sfpmModel": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlSorterCompositorPrivate15m_primarySorter": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlSorterCompositorPrivate15m_primarySorter": [
+      "nothing", "address", "address"
     ]
   }
 }

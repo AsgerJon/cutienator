@@ -423,3 +423,26 @@ void ritual_set_27QObjectRegistryAttachedType20m_qmlSetupInProgress(
     bool value) {
   self->m_qmlSetupInProgress = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQmlDesignSupport/6.12.0/QtQmlDesignSupport/private/qobjectregistrysingleton_p.h>
+
+//  reads the data member QPointer<QObjectRegistrySingleton>
+//      QObjectRegistryAttachedType::m_registry
+extern "C" Q_DECL_EXPORT
+QObjectRegistrySingleton *ritual_get_27QObjectRegistryAttachedType10m_registry(
+    QObjectRegistryAttachedType *self) {
+  return (self->m_registry).data();
+}
+
+//  writes the data member QPointer<QObjectRegistrySingleton>
+//      QObjectRegistryAttachedType::m_registry
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QObjectRegistryAttachedType10m_registry(
+    QObjectRegistryAttachedType *self,
+    QObjectRegistrySingleton *value) {
+  self->m_registry = QPointer<QObjectRegistrySingleton>(value);
+}

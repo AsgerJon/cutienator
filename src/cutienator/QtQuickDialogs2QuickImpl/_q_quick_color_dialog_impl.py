@@ -21,16 +21,17 @@ from ..occult import Rituals
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject
-  from ..QtGui import QColor
+  from ..QtGui import QColor, QColorDialogOptions
   from . import QQuickColorDialogImplAttached, QQuickColorDialogImplPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
+  QColorDialogOptions = WAIT['QColorDialogOptions']
   QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,13 +48,13 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickColorDialogImpl that has a ritual and that
-  Python can call so far, 28 names in all: 'metaObject', 'tr',
-  'qmlAttachedProperties', 'color', 'setColor', 'red', 'setRed', 'green',
-  'setGreen', 'blue', 'setBlue', 'alpha', 'setAlpha', 'hue', 'setHue',
-  'saturation', 'setSaturation', 'value', 'setValue', 'lightness',
-  'setLightness', 'isHsl', 'setHsl', 'invokeEyeDropper', 'colorChanged',
-  'specChanged', 'itemChange', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  Python can call so far, 30 names in all: 'metaObject', 'tr',
+  'qmlAttachedProperties', 'options', 'setOptions', 'color', 'setColor',
+  'red', 'setRed', 'green', 'setGreen', 'blue', 'setBlue', 'alpha',
+  'setAlpha', 'hue', 'setHue', 'saturation', 'setSaturation', 'value',
+  'setValue', 'lightness', 'setLightness', 'isHsl', 'setHsl',
+  'invokeEyeDropper', 'colorChanged', 'specChanged', 'itemChange', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +65,6 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickColorDialogImpl::qt_qmlMarker_attached()': one of Qt's
     own inner workings.
-  - Qt's 'QSharedPointer<QColorDialogOptions>
-    QQuickColorDialogImpl::options() const': gives a type Python has no way
-    to take yet.
-  - Qt's 'void QQuickColorDialogImpl::setOptions(const
-    QSharedPointer<QColorDialogOptions> &options)': names
-    'QSharedPointer<QColorDialogOptions>', which has no cute class yet.
   - Qt's 'const QQuickColorDialogImplPrivate *QQuickColorDialogImpl::d_func()
     const': takes in Python what 'QQuickColorDialogImplPrivate
     *QQuickColorDialogImpl::d_func()' takes.
@@ -93,9 +88,6 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickColorDialogImpl. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickColorDialogImpl that has no cute function yet,
-    'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +220,32 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def options(self) -> Optional[QColorDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QColorDialogOptions>
+    QQuickColorDialogImpl::options() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcolordialogimpl.html#options
+
+    Returns
+    -------
+
+    Optional[QColorDialogOptions]
+      The cute object the QSharedPointer<QColorDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QColorDialogOptions> QQuickColorDialogImpl::options()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK21QQuickColorDialogImpl7optionsEv',
+    )
+    from ..QtGui import QColorDialogOptions
+    return QColorDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickColorDialogImpl__qsp_QColorDialogOptions')
+
   def color(self) -> QColor:
     """
     Calls Qt's 'QColor QQuickColorDialogImpl::color() const'.
@@ -335,6 +353,33 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QColorDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QColorDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QQuickColorDialogImpl::setOptions(const
+    QSharedPointer<QColorDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcolordialogimpl.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QColorDialogOptions]
+      Passed on as a QSharedPointer<QColorDialogOptions> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QQuickColorDialogImpl::setOptions(const
+    #      QSharedPointer<QColorDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN21QQuickColorDialogImpl10setOptionsERK14QSharedPointerI19'
+        'QColorDialogOptionsE',
+        self._sharedOf(options, 'QtQuickDialogs2QuickImpl',
+        'QQuickColorDialogImpl__qsp_QColorDialogOptions'),
+    )
 
   @overload(QColor)
   def setColor(self, c: QColor) -> None:
@@ -664,30 +709,3 @@ class QQuickColorDialogImpl(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN21QQuickColorDialogImpl6d_funcEv')
     from . import QQuickColorDialogImplPrivate
     return QQuickColorDialogImplPrivate._cuteAt(address)
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QColorDialogOptions>
-    QQuickColorDialogImpl::options() const': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickColorDialogImpl.options' has no cute function yet. Qt's "
-        "'QSharedPointer<QColorDialogOptions> "
-        "QQuickColorDialogImpl::options() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickColorDialogImpl::setOptions(const
-    QSharedPointer<QColorDialogOptions> &options)': names
-    'QSharedPointer<QColorDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickColorDialogImpl.setOptions' has no cute function yet. Qt's "
-        "'void QQuickColorDialogImpl::setOptions(const "
-        "QSharedPointer<QColorDialogOptions> &options)': names "
-        "'QSharedPointer<QColorDialogOptions>', which has no cute class yet."
-    )

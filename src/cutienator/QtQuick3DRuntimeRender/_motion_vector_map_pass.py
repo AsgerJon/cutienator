@@ -46,8 +46,8 @@ class MotionVectorMapPass(QSSGRenderPass):
   Python can call so far, 2 names in all: 'passType', 'resetForFrame'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's MotionVectorMapPass that Python
-  can read are attributes, 4 in all: 'rhiMotionVectorTexture', 'camera',
-  'ps', 'enabled'; see the section 'NAMESPACE'.
+  can read are attributes, 5 in all: 'rhiMotionVectorTexture', 'camera',
+  'ps', 'enabled', 'motionVectorMapManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +55,9 @@ class MotionVectorMapPass(QSSGRenderPass):
   - Qt's 'MotionVectorMapPass::~MotionVectorMapPass()': the destructor:
     Python removes its C++ MotionVectorMapPass by it, and has no other use
     for it.
+  - Qt's 'writes the data member QSSGRenderMotionVectorMapPtr
+    MotionVectorMapPass::motionVectorMapManager': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -111,6 +114,7 @@ class MotionVectorMapPass(QSSGRenderPass):
   camera = Field()
   ps = Field()
   enabled = Field()
+  motionVectorMapManager = Field()
 
   #  Virtual Variables
 
@@ -163,6 +167,25 @@ class MotionVectorMapPass(QSSGRenderPass):
     """
     #  reads the data member bool MotionVectorMapPass::enabled
     return self.uglySide.call('ritual_get_19MotionVectorMapPass7enabled')
+
+  @motionVectorMapManager.GET
+  def _getMotionVectorMapManager(
+      self,
+  ) -> Optional[QSSGRenderMotionVectorMap]:
+    """
+    Reads Qt's data member 'QSSGRenderMotionVectorMapPtr
+    MotionVectorMapPass::motionVectorMapManager'.
+    """
+    #  reads the data member QSSGRenderMotionVectorMapPtr
+    #      MotionVectorMapPass::motionVectorMapManager
+    address = self.uglySide.call(
+        'ritual_get_19MotionVectorMapPass22motionVectorMapManager',
+    )
+    from . import QSSGRenderMotionVectorMap
+    return QSSGRenderMotionVectorMap._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'MotionVectorMapPass__ssp_QSSGRenderMotionVectorMap')
 
   def passType(self) -> QSSGRenderPass.Type:
     """

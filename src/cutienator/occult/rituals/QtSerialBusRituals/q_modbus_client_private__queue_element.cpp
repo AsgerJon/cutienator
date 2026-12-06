@@ -156,3 +156,65 @@ void ritual_set_20QModbusClientPrivate12QueueElement9m_timerId(
     qint32 value) {
   self->m_timerId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtSerialBus/qmodbusreply.h>
+#include <QtCore/qtimer.h>
+
+//  reads the data member QPointer<QModbusReply>
+//      QModbusClientPrivate::QueueElement::reply
+extern "C" Q_DECL_EXPORT
+QModbusReply *ritual_get_20QModbusClientPrivate12QueueElement5reply(
+    QModbusClientPrivate::QueueElement *self) {
+  return (self->reply).data();
+}
+
+//  writes the data member QPointer<QModbusReply>
+//      QModbusClientPrivate::QueueElement::reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement5reply(
+    QModbusClientPrivate::QueueElement *self,
+    QModbusReply *value) {
+  self->reply = QPointer<QModbusReply>(value);
+}
+
+//  reads the data member QSharedPointer<QTimer>
+//      QModbusClientPrivate::QueueElement::timer
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QTimer> *ritual_get_20QModbusClientPrivate12QueueElement5timer(
+    QModbusClientPrivate::QueueElement *self) {
+  return new QSharedPointer<QTimer>(self->timer);
+}
+
+//  writes the data member QSharedPointer<QTimer>
+//      QModbusClientPrivate::QueueElement::timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement5timer(
+    QModbusClientPrivate::QueueElement *self,
+    const QSharedPointer<QTimer> *value) {
+  self->timer = value ? *value : QSharedPointer<QTimer>();
+}
+
+//  a QSharedPointer<QTimer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_QModbusClientPrivate_QueueElement__qsp_QTimer(
+    QSharedPointer<QTimer> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QTimer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QTimer> *ritual_share_QModbusClientPrivate_QueueElement__qsp_QTimer(
+    QTimer *self) {
+  return new QSharedPointer<QTimer>(self);
+}
+
+//  a QSharedPointer<QTimer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QModbusClientPrivate_QueueElement__qsp_QTimer(
+    QSharedPointer<QTimer> *self) {
+  delete self;
+}

@@ -25,6 +25,12 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8oldState": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEvent6window": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEvent6window": [
+      "nothing", "address", "address"
     ]
   }
 }

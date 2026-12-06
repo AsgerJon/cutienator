@@ -297,3 +297,24 @@ void ritual_set_20QQmlIncubatorPrivate17initialProperties(
     const QMap<QString, QVariant> *value) {
   self->initialProperties = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QObject> QQmlIncubatorPrivate::result
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_20QQmlIncubatorPrivate6result(
+    QQmlIncubatorPrivate *self) {
+  return (self->result).data();
+}
+
+//  writes the data member QPointer<QObject> QQmlIncubatorPrivate::result
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate6result(
+    QQmlIncubatorPrivate *self,
+    QObject *value) {
+  self->result = QPointer<QObject>(value);
+}

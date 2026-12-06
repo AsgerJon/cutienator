@@ -1399,3 +1399,24 @@ void ritual_set_27QDeclarativeGeoMapQuickItem7matrix_(
     QMapQuickItemMatrix4x4 *value) {
   self->matrix_ = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QQuickItem>
+//      QDeclarativeGeoMapQuickItem::sourceItem_
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_27QDeclarativeGeoMapQuickItem11sourceItem_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return (self->sourceItem_).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QDeclarativeGeoMapQuickItem::sourceItem_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem11sourceItem_(
+    QDeclarativeGeoMapQuickItem *self,
+    QQuickItem *value) {
+  self->sourceItem_ = QPointer<QQuickItem>(value);
+}

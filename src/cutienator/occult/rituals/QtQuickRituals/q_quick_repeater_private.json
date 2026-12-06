@@ -52,6 +52,10 @@
     "ritual_get_21QQuickRepeaterPrivate9itemCount": ["int", "address"],
     "ritual_set_21QQuickRepeaterPrivate9itemCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickRepeaterPrivate5model": ["address", "address"],
+    "ritual_set_21QQuickRepeaterPrivate5model": [
+      "nothing", "address", "address"
     ]
   }
 }

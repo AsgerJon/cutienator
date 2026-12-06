@@ -112,6 +112,12 @@
     ],
     "ritual_set_14QDialogPrivate23m_platformHelperCreated": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_14QDialogPrivate7mainDef": ["address", "address"],
+    "ritual_set_14QDialogPrivate7mainDef": ["nothing", "address", "address"],
+    "ritual_get_14QDialogPrivate9eventLoop": ["address", "address"],
+    "ritual_set_14QDialogPrivate9eventLoop": [
+      "nothing", "address", "address"
     ]
   }
 }

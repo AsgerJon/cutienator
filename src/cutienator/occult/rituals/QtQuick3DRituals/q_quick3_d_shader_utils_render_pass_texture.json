@@ -36,6 +36,21 @@
     "ritual_take_QQuick3DShaderUtilsRenderPassTexture": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QQuick3DShaderUtilsRenderPassTexture": ["address"]
+    "ritual_method_list_QQuick3DShaderUtilsRenderPassTexture": ["address"],
+    "ritual_get_36QQuick3DShaderUtilsRenderPassTexture7command": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuick3DShaderUtilsRenderPassTexture7command": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuick3DShaderUtilsRenderPassTexture__ssp_QSSGAllocateTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QQuick3DShaderUtilsRenderPassTexture__ssp_QSSGAllocateTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuick3DShaderUtilsRenderPassTexture__ssp_QSSGAllocateTexture": [
+      "nothing", "address"
+    ]
   }
 }

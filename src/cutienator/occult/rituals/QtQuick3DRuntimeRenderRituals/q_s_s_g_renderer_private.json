@@ -74,6 +74,15 @@
     "ritual_drop_QSSGRendererPrivate__QList_const_QSSGRenderNode": [
       "nothing", "address"
     ],
-    "ritual_ZN19QSSGRendererPrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN19QSSGRendererPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_QSSGRendererPrivate__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRendererPrivate__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRendererPrivate__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
+    ]
   }
 }

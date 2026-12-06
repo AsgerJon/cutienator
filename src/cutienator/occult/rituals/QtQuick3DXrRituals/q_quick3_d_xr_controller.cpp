@@ -299,3 +299,26 @@ void ritual_qset_drop_QQuick3DXrController_ptr(
     QSet<QQuick3DXrController *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrinputmanager_p.h>
+
+//  reads the data member QPointer<QQuick3DXrInputManager>
+//      QQuick3DXrController::m_inputManager
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputManager *ritual_get_20QQuick3DXrController14m_inputManager(
+    QQuick3DXrController *self) {
+  return (self->m_inputManager).data();
+}
+
+//  writes the data member QPointer<QQuick3DXrInputManager>
+//      QQuick3DXrController::m_inputManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DXrController14m_inputManager(
+    QQuick3DXrController *self,
+    QQuick3DXrInputManager *value) {
+  self->m_inputManager = QPointer<QQuick3DXrInputManager>(value);
+}

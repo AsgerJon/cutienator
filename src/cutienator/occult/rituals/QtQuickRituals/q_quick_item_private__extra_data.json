@@ -177,6 +177,10 @@
     ],
     "ritual_set_17QQuickItemPrivate9ExtraData18mutabilityGroupSet": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QQuickItemPrivate9ExtraData4mask": ["address", "address"],
+    "ritual_set_17QQuickItemPrivate9ExtraData4mask": [
+      "nothing", "address", "address"
     ]
   }
 }

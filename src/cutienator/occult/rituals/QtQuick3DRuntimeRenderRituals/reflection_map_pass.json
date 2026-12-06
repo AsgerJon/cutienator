@@ -22,6 +22,21 @@
     "ritual_get_17ReflectionMapPass12m_includeSTO": ["bool", "address"],
     "ritual_set_17ReflectionMapPass12m_includeSTO": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17ReflectionMapPass20reflectionMapManager": [
+      "address", "address"
+    ],
+    "ritual_set_17ReflectionMapPass20reflectionMapManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_ReflectionMapPass__ssp_QSSGRenderReflectionMap": [
+      "address", "address"
+    ],
+    "ritual_share_ReflectionMapPass__ssp_QSSGRenderReflectionMap": [
+      "address", "address"
+    ],
+    "ritual_drop_ReflectionMapPass__ssp_QSSGRenderReflectionMap": [
+      "nothing", "address"
     ]
   }
 }

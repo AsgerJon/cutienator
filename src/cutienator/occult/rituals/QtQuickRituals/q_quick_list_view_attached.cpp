@@ -311,3 +311,49 @@ const QMetaObject *ritual_method_list_QQuickListViewAttached() {
 
 #endif  // QT_CONFIG(quick_listview)
 #endif  // QT_CONFIG(quick_listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+#if QT_CONFIG(quick_listview)
+#if QT_CONFIG(quick_listview)
+
+//  reads the data member QPointer<QQuickItem>
+//      QQuickListViewAttached::m_sectionItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_22QQuickListViewAttached13m_sectionItem(
+    QQuickListViewAttached *self) {
+  return (self->m_sectionItem).data();
+}
+
+//  writes the data member QPointer<QQuickItem>
+//      QQuickListViewAttached::m_sectionItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickListViewAttached13m_sectionItem(
+    QQuickListViewAttached *self,
+    QQuickItem *value) {
+  self->m_sectionItem = QPointer<QQuickItem>(value);
+}
+
+//  reads the data member QPointer<QQuickListView>
+//      QQuickListViewAttached::m_view
+extern "C" Q_DECL_EXPORT
+QQuickListView *ritual_get_22QQuickListViewAttached6m_view(
+    QQuickListViewAttached *self) {
+  return (self->m_view).data();
+}
+
+//  writes the data member QPointer<QQuickListView>
+//      QQuickListViewAttached::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickListViewAttached6m_view(
+    QQuickListViewAttached *self,
+    QQuickListView *value) {
+  self->m_view = QPointer<QQuickListView>(value);
+}
+
+#endif  // QT_CONFIG(quick_listview)
+#endif  // QT_CONFIG(quick_listview)

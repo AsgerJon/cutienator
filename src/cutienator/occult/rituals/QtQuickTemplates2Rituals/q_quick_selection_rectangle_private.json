@@ -113,6 +113,18 @@
     ],
     "ritual_set_31QQuickSelectionRectanglePrivate10m_dragging": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate8m_target": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate8m_target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickSelectionRectanglePrivate15m_draggedHandle": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickSelectionRectanglePrivate15m_draggedHandle": [
+      "nothing", "address", "address"
     ]
   }
 }

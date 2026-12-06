@@ -209,3 +209,48 @@ void ritual_set_16QQuickFontDialog14m_selectedFont(
     const QFont *value) {
   self->m_selectedFont = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+//  reads the data member QSharedPointer<QFontDialogOptions>
+//      QQuickFontDialog::m_options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_get_16QQuickFontDialog9m_options(
+    QQuickFontDialog *self) {
+  return new QSharedPointer<QFontDialogOptions>(self->m_options);
+}
+
+//  writes the data member QSharedPointer<QFontDialogOptions>
+//      QQuickFontDialog::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickFontDialog9m_options(
+    QQuickFontDialog *self,
+    const QSharedPointer<QFontDialogOptions> *value) {
+  self->m_options = value ? *value : QSharedPointer<QFontDialogOptions>();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFontDialogOptions *ritual_get_QQuickFontDialog__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_share_QQuickFontDialog__qsp_QFontDialogOptions(
+    QFontDialogOptions *self) {
+  return new QSharedPointer<QFontDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickFontDialog__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  delete self;
+}

@@ -1873,3 +1873,53 @@ void ritual_set_18QWidgetLineControl18m_accessibleObject(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qvalidator.h>
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+
+#if !defined(QT_NO_VALIDATOR)
+//  reads the data member QPointer<QValidator>
+//      QWidgetLineControl::m_validator
+extern "C" Q_DECL_EXPORT
+QValidator *ritual_get_18QWidgetLineControl11m_validator(
+    QWidgetLineControl *self) {
+  return (self->m_validator).data();
+}
+#endif  // !defined(QT_NO_VALIDATOR)
+
+#if !defined(QT_NO_VALIDATOR)
+//  writes the data member QPointer<QValidator>
+//      QWidgetLineControl::m_validator
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl11m_validator(
+    QWidgetLineControl *self,
+    QValidator *value) {
+  self->m_validator = QPointer<QValidator>(value);
+}
+#endif  // !defined(QT_NO_VALIDATOR)
+
+//  reads the data member QPointer<QCompleter>
+//      QWidgetLineControl::m_completer
+extern "C" Q_DECL_EXPORT
+QCompleter *ritual_get_18QWidgetLineControl11m_completer(
+    QWidgetLineControl *self) {
+  return (self->m_completer).data();
+}
+
+//  writes the data member QPointer<QCompleter>
+//      QWidgetLineControl::m_completer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl11m_completer(
+    QWidgetLineControl *self,
+    QCompleter *value) {
+  self->m_completer = QPointer<QCompleter>(value);
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

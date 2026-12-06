@@ -59,11 +59,11 @@ class QDialogPrivate(QWidgetPrivate):
   'platformHelper', 'canBeNativeDialog', 'close', 'recreate', 'dialogCode',
   'initHelper', 'helperPrepareShow', 'helperDone'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's QDialogPrivate
-  that Python can read are attributes, 15 in all: 'orientation', 'extension',
-  'doShowExtension', 'size', 'min', 'max', 'resizer', 'sizeGripEnabled',
-  'lastRMBPress', 'rescode', 'resetModalityTo', 'wasModalitySet',
-  'nativeDialogInUse', 'm_platformHelper', 'm_platformHelperCreated'; see the
-  section 'NAMESPACE'.
+  that Python can read are attributes, 17 in all: 'mainDef', 'orientation',
+  'extension', 'doShowExtension', 'size', 'min', 'max', 'resizer',
+  'sizeGripEnabled', 'lastRMBPress', 'rescode', 'resetModalityTo',
+  'wasModalitySet', 'eventLoop', 'nativeDialogInUse', 'm_platformHelper',
+  'm_platformHelperCreated'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +72,12 @@ class QDialogPrivate(QWidgetPrivate):
     what 'QDialog *QDialogPrivate::q_func()' takes.
   - Qt's 'QDialogPrivate::~QDialogPrivate()': the destructor: Python never
     removes a C++ QDialogPrivate.
+  - Qt's 'writes the data member QPointer<QPushButton>
+    QDialogPrivate::mainDef': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QEventLoop>
+    QDialogPrivate::eventLoop': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -153,6 +159,7 @@ class QDialogPrivate(QWidgetPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  mainDef = Field()
   orientation = Field()
   extension = Field()
   doShowExtension = Field()
@@ -165,6 +172,7 @@ class QDialogPrivate(QWidgetPrivate):
   rescode = Field()
   resetModalityTo = Field()
   wasModalitySet = Field()
+  eventLoop = Field()
   nativeDialogInUse = Field()
   m_platformHelper = Field()
   m_platformHelperCreated = Field()
@@ -174,6 +182,16 @@ class QDialogPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mainDef.GET
+  def _getMainDef(self) -> Optional[QPushButton]:
+    """
+    Reads Qt's data member 'QPointer<QPushButton> QDialogPrivate::mainDef'.
+    """
+    #  reads the data member QPointer<QPushButton> QDialogPrivate::mainDef
+    address = self.uglySide.call('ritual_get_14QDialogPrivate7mainDef')
+    from . import QPushButton
+    return QPushButton._cuteAt(address)
 
   @orientation.GET
   def _getOrientation(self) -> Qt.Orientation:
@@ -292,6 +310,16 @@ class QDialogPrivate(QWidgetPrivate):
     """
     #  reads the data member bool QDialogPrivate::wasModalitySet
     return self.uglySide.call('ritual_get_14QDialogPrivate14wasModalitySet')
+
+  @eventLoop.GET
+  def _getEventLoop(self) -> Optional[QEventLoop]:
+    """
+    Reads Qt's data member 'QPointer<QEventLoop> QDialogPrivate::eventLoop'.
+    """
+    #  reads the data member QPointer<QEventLoop> QDialogPrivate::eventLoop
+    address = self.uglySide.call('ritual_get_14QDialogPrivate9eventLoop')
+    from ..QtCore import QEventLoop
+    return QEventLoop._cuteAt(address)
 
   @nativeDialogInUse.GET
   def _getNativeDialogInUse(self) -> bool:

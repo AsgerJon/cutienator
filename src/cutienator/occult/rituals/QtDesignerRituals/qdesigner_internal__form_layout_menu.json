@@ -46,6 +46,12 @@
     ],
     "ritual_set_18qdesigner_internal14FormLayoutMenu12m_separator2": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14FormLayoutMenu8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14FormLayoutMenu8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

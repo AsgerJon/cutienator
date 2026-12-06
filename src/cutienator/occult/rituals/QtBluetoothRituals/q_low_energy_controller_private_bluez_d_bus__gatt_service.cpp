@@ -86,3 +86,54 @@ void ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService15characteris
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  reads the data member
+//      QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>
+//      QLowEnergyControllerPrivateBluezDBus::GattService::batteryInterface
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> *ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService16batteryInterface(
+    QLowEnergyControllerPrivateBluezDBus::GattService *self) {
+  return new QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>(self->batteryInterface);
+}
+
+//  writes the data member
+//      QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>
+//      QLowEnergyControllerPrivateBluezDBus::GattService::batteryInterface
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService16batteryInterface(
+    QLowEnergyControllerPrivateBluezDBus::GattService *self,
+    const QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> *value) {
+  self->batteryInterface = value ? *value : QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>();
+}
+
+//  a QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> Python
+//      holds (get)
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezBattery1Interface *ritual_get_QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBluetoothPrivate_OrgBluezBattery1Interface(
+    QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> Python
+//      holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> *ritual_share_QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBluetoothPrivate_OrgBluezBattery1Interface(
+    QtBluetoothPrivate::OrgBluezBattery1Interface *self) {
+  return new QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface>(self);
+}
+
+//  a QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> Python
+//      holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBluetoothPrivate_OrgBluezBattery1Interface(
+    QSharedPointer<QtBluetoothPrivate::OrgBluezBattery1Interface> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

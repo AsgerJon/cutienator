@@ -12,6 +12,19 @@
     "ritual_set_13DebugDrawPass2ps": ["nothing", "address", "address"],
     "ritual_ZN13DebugDrawPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_13DebugDrawPass17debugObjectShader": ["address", "address"],
+    "ritual_set_13DebugDrawPass17debugObjectShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_DebugDrawPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_DebugDrawPass__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_DebugDrawPass__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

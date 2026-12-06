@@ -85,6 +85,24 @@
     ],
     "ritual_set_25QSSGUserRenderPassManager25m_deferredReleaseTextures": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGUserRenderPassManager__ssp_QSSGUserRenderPassManager": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGUserRenderPassManager__ssp_QSSGUserRenderPassManager": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGUserRenderPassManager__ssp_QSSGUserRenderPassManager": [
+      "nothing", "address"
+    ],
+    "ritual_get_QSSGUserRenderPassManager__ssp_QSSGRhiRenderableTextureV2": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGUserRenderPassManager__ssp_QSSGRhiRenderableTextureV2": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGUserRenderPassManager__ssp_QSSGRhiRenderableTextureV2": [
+      "nothing", "address"
     ]
   }
 }

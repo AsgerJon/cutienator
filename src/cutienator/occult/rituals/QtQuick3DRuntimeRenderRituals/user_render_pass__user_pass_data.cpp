@@ -15,6 +15,37 @@
 #include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+#include <QtCore/qvariant.h>
+#include <QtGui/private/qrhi_p.h>
+#include <QtQuick3DUtils/private/qquick3dprofiler_p.h>
+#include <QtQuick3DUtils/private/qssgmesh_p.h>
+#include <QtQuick3DUtils/private/qssgassert_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderableimage_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendermesh_p.h>
+#include <QtQuick3DRuntimeRender/private/qssguserrenderpassmanager_p.h>
+#include <QtQuick3DUtils/private/qssgutils_p.h>
+#include <QtQuick3DUtils/private/qssgassert_p.h>
+#include <QtGui/qquaternion.h>
+#include <memory>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtquick3d/src/runtimerender/qssgrhicontext.cpp, line 1841, as _ZN26QSSGRhiRenderableTextureV2D1Ev
+inline QSSGRhiRenderableTextureV2::~QSSGRhiRenderableTextureV2()
+{
+    for (auto &tex : textures)
+        tex->invalidate();
+}
+//  -----------------------------------------------------------------------
 
 //  UserRenderPass::UserPassData::UserPassData()
 extern "C" Q_DECL_EXPORT
@@ -118,4 +149,48 @@ void ritual_set_14UserRenderPass12UserPassData5index(
     UserRenderPass::UserPassData *self,
     qsizetype value) {
   self->index = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+
+//  reads the data member QSSGRhiRenderableTextureV2Ptr
+//      UserRenderPass::UserPassData::renderableTexture
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiRenderableTextureV2> *ritual_get_14UserRenderPass12UserPassData17renderableTexture(
+    UserRenderPass::UserPassData *self) {
+  return new std::shared_ptr<QSSGRhiRenderableTextureV2>(self->renderableTexture);
+}
+
+//  writes the data member QSSGRhiRenderableTextureV2Ptr
+//      UserRenderPass::UserPassData::renderableTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_14UserRenderPass12UserPassData17renderableTexture(
+    UserRenderPass::UserPassData *self,
+    const std::shared_ptr<QSSGRhiRenderableTextureV2> *value) {
+  self->renderableTexture = value ? *value : std::shared_ptr<QSSGRhiRenderableTextureV2>();
+}
+
+//  a std::shared_ptr<QSSGRhiRenderableTextureV2> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTextureV2 *ritual_get_UserRenderPass_UserPassData__ssp_QSSGRhiRenderableTextureV2(
+    std::shared_ptr<QSSGRhiRenderableTextureV2> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRhiRenderableTextureV2> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRhiRenderableTextureV2> *ritual_share_UserRenderPass_UserPassData__ssp_QSSGRhiRenderableTextureV2(
+    QSSGRhiRenderableTextureV2 *self) {
+  return new std::shared_ptr<QSSGRhiRenderableTextureV2>(self);
+}
+
+//  a std::shared_ptr<QSSGRhiRenderableTextureV2> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_UserRenderPass_UserPassData__ssp_QSSGRhiRenderableTextureV2(
+    std::shared_ptr<QSSGRhiRenderableTextureV2> *self) {
+  delete self;
 }

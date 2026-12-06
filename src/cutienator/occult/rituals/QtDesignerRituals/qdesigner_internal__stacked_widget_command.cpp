@@ -290,3 +290,43 @@ void ritual_set_18qdesigner_internal20StackedWidgetCommand7m_index(
     int value) {
   self->m_index = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member QPointer<QStackedWidget>
+//      qdesigner_internal::StackedWidgetCommand::m_stackedWidget
+extern "C" Q_DECL_EXPORT
+QStackedWidget *ritual_get_18qdesigner_internal20StackedWidgetCommand15m_stackedWidget(
+    qdesigner_internal::StackedWidgetCommand *self) {
+  return (self->m_stackedWidget).data();
+}
+
+//  writes the data member QPointer<QStackedWidget>
+//      qdesigner_internal::StackedWidgetCommand::m_stackedWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20StackedWidgetCommand15m_stackedWidget(
+    qdesigner_internal::StackedWidgetCommand *self,
+    QStackedWidget *value) {
+  self->m_stackedWidget = QPointer<QStackedWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::StackedWidgetCommand::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal20StackedWidgetCommand8m_widget(
+    qdesigner_internal::StackedWidgetCommand *self) {
+  return (self->m_widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::StackedWidgetCommand::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20StackedWidgetCommand8m_widget(
+    qdesigner_internal::StackedWidgetCommand *self,
+    QWidget *value) {
+  self->m_widget = QPointer<QWidget>(value);
+}

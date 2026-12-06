@@ -2127,3 +2127,24 @@ void ritual_ZN10Qt3DRender11Scene3DItem25setCameraAspectModeHelperEv(
     Qt3DRender::Scene3DItem *self) {
   self->setCameraAspectModeHelper();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<Qt3DRender::QCamera>
+//      Qt3DRender::Scene3DItem::m_camera
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QCamera *ritual_get_10Qt3DRender11Scene3DItem8m_camera(
+    Qt3DRender::Scene3DItem *self) {
+  return (self->m_camera).data();
+}
+
+//  writes the data member QPointer<Qt3DRender::QCamera>
+//      Qt3DRender::Scene3DItem::m_camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11Scene3DItem8m_camera(
+    Qt3DRender::Scene3DItem *self,
+    Qt3DRender::QCamera *value) {
+  self->m_camera = QPointer<Qt3DRender::QCamera>(value);
+}

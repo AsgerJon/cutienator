@@ -73,6 +73,10 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_16QQStyleKitLayout9m_enabled": ["bool", "address"],
-    "ritual_set_16QQStyleKitLayout9m_enabled": ["nothing", "address", "bool"]
+    "ritual_set_16QQStyleKitLayout9m_enabled": ["nothing", "address", "bool"],
+    "ritual_get_16QQStyleKitLayout11m_container": ["address", "address"],
+    "ritual_set_16QQStyleKitLayout11m_container": [
+      "nothing", "address", "address"
+    ]
   }
 }

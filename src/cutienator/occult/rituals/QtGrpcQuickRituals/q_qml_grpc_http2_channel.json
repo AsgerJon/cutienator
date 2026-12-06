@@ -46,6 +46,15 @@
     "ritual_method_list_QQmlGrpcHttp2Channel": ["address"],
     "ritual_drop_QQmlGrpcHttp2Channel__std_shared_ptr_QAbstractGrpcChannel": [
       "nothing", "address"
+    ],
+    "ritual_get_QQmlGrpcHttp2Channel__ssp_QAbstractGrpcChannel": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlGrpcHttp2Channel__ssp_QAbstractGrpcChannel": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlGrpcHttp2Channel__ssp_QAbstractGrpcChannel": [
+      "nothing", "address"
     ]
   }
 }

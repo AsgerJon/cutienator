@@ -188,3 +188,26 @@ void ritual_set_28QNetworkReplyFileImplPrivate14managerPrivate(
     QNetworkAccessManagerPrivate *value) {
   self->managerPrivate = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qfile.h>
+
+//  reads the data member QPointer<QFile>
+//      QNetworkReplyFileImplPrivate::realFile
+extern "C" Q_DECL_EXPORT
+QFile *ritual_get_28QNetworkReplyFileImplPrivate8realFile(
+    QNetworkReplyFileImplPrivate *self) {
+  return (self->realFile).data();
+}
+
+//  writes the data member QPointer<QFile>
+//      QNetworkReplyFileImplPrivate::realFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyFileImplPrivate8realFile(
+    QNetworkReplyFileImplPrivate *self,
+    QFile *value) {
+  self->realFile = QPointer<QFile>(value);
+}

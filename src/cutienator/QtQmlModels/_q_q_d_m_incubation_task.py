@@ -55,8 +55,15 @@ class QQDMIncubationTask(QQmlIncubator):
   can call so far, 3 names in all: 'initializeRequiredProperties',
   'statusChanged', 'setInitialState'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QQDMIncubationTask that Python can read are attributes, 2 in all:
-  'incubating', 'vdm'; see the section 'NAMESPACE'.
+  Qt's QQDMIncubationTask that Python can read are attributes, 3 in all:
+  'incubating', 'vdm', 'proxiedObject'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QObject>
+    QQDMIncubationTask::proxiedObject': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -108,6 +115,7 @@ class QQDMIncubationTask(QQmlIncubator):
   #  changed has no function writing it, and writing it is refused.
   incubating = Field()
   vdm = Field()
+  proxiedObject = Field()
 
   #  Virtual Variables
 
@@ -140,6 +148,20 @@ class QQDMIncubationTask(QQmlIncubator):
     address = self.uglySide.call('ritual_get_18QQDMIncubationTask3vdm')
     from . import QQmlDelegateModelPrivate
     return QQmlDelegateModelPrivate._cuteAt(address)
+
+  @proxiedObject.GET
+  def _getProxiedObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QQDMIncubationTask::proxiedObject'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QQDMIncubationTask::proxiedObject
+    address = self.uglySide.call(
+        'ritual_get_18QQDMIncubationTask13proxiedObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

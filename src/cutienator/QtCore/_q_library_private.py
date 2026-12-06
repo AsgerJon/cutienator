@@ -43,8 +43,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QLibraryPrivate that has a ritual and that Python
   can call so far, 4 names in all: 'loadHints', 'prefix_sys', 'get',
   'mergeLoadHints'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QLibraryPrivate that Python can read are attributes, 8
-  in all: 'fileName', 'fullVersion', 'metaData', 'errorString',
+  data members of Qt's QLibraryPrivate that Python can read are attributes, 9
+  in all: 'fileName', 'fullVersion', 'inst', 'metaData', 'errorString',
   'qualifiedFileName', 'loadHintsInt', 'libraryRefCount',
   'libraryUnloadCount'; see the section 'NAMESPACE'.
 
@@ -53,6 +53,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QLibraryPrivate::~QLibraryPrivate()': the destructor: Python never
     removes a C++ QLibraryPrivate.
+  - Qt's 'writes the data member QPointer<QObject> QLibraryPrivate::inst': a
+    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -325,6 +327,7 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   fileName = Field()
   fullVersion = Field()
+  inst = Field()
   metaData = Field()
   errorString = Field()
   qualifiedFileName = Field()
@@ -353,6 +356,16 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member const QString QLibraryPrivate::fullVersion
     return self.uglySide.call('ritual_get_15QLibraryPrivate11fullVersion')
+
+  @inst.GET
+  def _getInst(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject> QLibraryPrivate::inst'.
+    """
+    #  reads the data member QPointer<QObject> QLibraryPrivate::inst
+    address = self.uglySide.call('ritual_get_15QLibraryPrivate4inst')
+    from . import QObject
+    return QObject._cuteAt(address)
 
   @metaData.GET
   def _getMetaData(self) -> QPluginParsedMetaData:

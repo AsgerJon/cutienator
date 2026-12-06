@@ -384,3 +384,25 @@ void ritual_set_12QDragManager14m_platformDrag(
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QPointer<QDrag> QDragManager::m_object
+extern "C" Q_DECL_EXPORT
+QDrag *ritual_get_12QDragManager8m_object(QDragManager *self) {
+  return (self->m_object).data();
+}
+
+//  writes the data member QPointer<QDrag> QDragManager::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDragManager8m_object(QDragManager *self, QDrag *value) {
+  self->m_object = QPointer<QDrag>(value);
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

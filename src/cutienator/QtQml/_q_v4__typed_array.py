@@ -41,19 +41,13 @@ class TypedArray(QV4.Object):
   -----------
 
   Every function of Qt's QV4::TypedArray that has a ritual and that Python
-  can call so far, 19 names in all: 'staticVTable', '__dataTest',
+  can call so far, 20 names in all: 'staticVTable', '__dataTest',
   'd_unchecked', 'd', 'create', 'byteOffset', 'byteLength',
   'bytesPerElement', 'length', 'arrayData', 'constArrayData',
-  'hasDetachedArrayData', 'arrayDataLength', 'virtualGet',
+  'hasDetachedArrayData', 'arrayDataLength', 'arrayType', 'virtualGet',
   'virtualHasProperty', 'virtualGetOwnProperty', 'virtualPut',
   'virtualDefineOwnProperty', 'virtualOwnPropertyKeys'. None can be made from
   Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'Heap::TypedArray::Type QV4::TypedArray::arrayType() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -556,6 +550,25 @@ class TypedArray(QV4.Object):
     return self.uglySide.call(
         'ritual_ZNK3QV410TypedArray15arrayDataLengthEv',
     )
+
+  def arrayType(self) -> QV4.TypedArrayType:
+    """
+    Calls Qt's 'Heap::TypedArray::Type QV4::TypedArray::arrayType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-typedarray.html#arrayType
+
+    Returns
+    -------
+
+    QV4.TypedArrayType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QV4.TypedArrayType(number)' gives.
+    """
+    #  Heap::TypedArray::Type QV4::TypedArray::arrayType() const
+    return QV4.TypedArrayType(self.uglySide.call(
+        'ritual_ZNK3QV410TypedArray9arrayTypeEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -24,15 +24,16 @@ from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtQuick import QSGImageNode
-  from . import QGeoTileSpec, QGeoTiledMapScene
+  from . import QGeoTileSpec, QGeoTileTexture, QGeoTiledMapScene
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoTileSpec = WAIT['QGeoTileSpec']
+  QGeoTileTexture = WAIT['QGeoTileTexture']
   QSGImageNode = WAIT['QSGImageNode']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,16 +53,16 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGeoTiledMapScenePrivate that has a ritual and that
-  Python can call so far, 7 names in all: 'q_func', 'setVisibleTiles',
-  'removeTiles', 'buildGeometry', 'updateTileBounds', 'setupCamera',
-  'isTiltedOrRotated'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QGeoTiledMapScenePrivate that Python can read are
-  attributes, 20 in all: 'm_screenSize', 'm_tileSize', 'm_cameraData',
-  'm_visibleArea', 'm_visibleTiles', 'm_cameraUp', 'm_cameraEye',
-  'm_cameraCenter', 'm_projectionMatrix', 'm_scaleFactor', 'm_intZoomLevel',
-  'm_sideLength', 'm_updatedTextures', 'm_minTileX', 'm_minTileY',
-  'm_maxTileX', 'm_maxTileY', 'm_tileXWrapsBelow', 'm_linearScaling',
-  'm_dropTextures'; see the section 'NAMESPACE'.
+  Python can call so far, 8 names in all: 'q_func', 'addTile',
+  'setVisibleTiles', 'removeTiles', 'buildGeometry', 'updateTileBounds',
+  'setupCamera', 'isTiltedOrRotated'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QGeoTiledMapScenePrivate that
+  Python can read are attributes, 20 in all: 'm_screenSize', 'm_tileSize',
+  'm_cameraData', 'm_visibleArea', 'm_visibleTiles', 'm_cameraUp',
+  'm_cameraEye', 'm_cameraCenter', 'm_projectionMatrix', 'm_scaleFactor',
+  'm_intZoomLevel', 'm_sideLength', 'm_updatedTextures', 'm_minTileX',
+  'm_minTileY', 'm_maxTileX', 'm_maxTileY', 'm_tileXWrapsBelow',
+  'm_linearScaling', 'm_dropTextures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +72,6 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     *QGeoTiledMapScenePrivate::q_func()' takes.
   - Qt's 'QGeoTiledMapScenePrivate::~QGeoTiledMapScenePrivate()': the
     destructor: Python never removes a C++ QGeoTiledMapScenePrivate.
-  - Qt's 'void QGeoTiledMapScenePrivate::addTile(const QGeoTileSpec &spec,
-    QSharedPointer<QGeoTileTexture> texture)': takes a type Python has no way
-    to hand over yet.
 
   What to expect
   --------------
@@ -86,9 +84,6 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoTiledMapScenePrivate.
-  - Each name of Qt's QGeoTiledMapScenePrivate that has no cute function yet,
-    'addTile', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -803,6 +798,41 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     from . import QGeoTiledMapScene
     return QGeoTiledMapScene._cuteAt(address)
 
+  @overload(QGeoTileSpec, QGeoTileTexture)
+  @overload(QGeoTileSpec, NoneType)
+  def addTile(
+      self,
+      spec: QGeoTileSpec,
+      texture: Optional[QGeoTileTexture],
+  ) -> None:
+    """
+    Calls Qt's 'void QGeoTiledMapScenePrivate::addTile(const QGeoTileSpec
+    &spec, QSharedPointer<QGeoTileTexture> texture)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmapsceneprivate.html#addTile
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    texture : Optional[QGeoTileTexture]
+      Passed on as a QSharedPointer<QGeoTileTexture> Qt shares the object by:
+      the one the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over. None is passed on as no object.
+    """
+    #  void QGeoTiledMapScenePrivate::addTile(const QGeoTileSpec &spec,
+    #      QSharedPointer<QGeoTileTexture> texture)
+    self.uglySide.call(
+        'ritual_ZN24QGeoTiledMapScenePrivate7addTileERK12QGeoTileSpec14QSha'
+        'redPointerI15QGeoTileTextureE',
+        self._valueOf(spec), self._sharedOf(texture, 'QtLocation',
+        'QGeoTiledMapScenePrivate__qsp_QGeoTileTexture'),
+    )
+
   @overload(QSet[QGeoTileSpec])
   def removeTiles(self, oldTiles: QSet[QGeoTileSpec]) -> None:
     """
@@ -909,16 +939,3 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     """
     #  void QGeoTiledMapScenePrivate::setupCamera()
     self.uglySide.call('ritual_ZN24QGeoTiledMapScenePrivate11setupCameraEv')
-
-  @staticmethod
-  def addTile(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTiledMapScenePrivate::addTile(const QGeoTileSpec &spec,
-    QSharedPointer<QGeoTileTexture> texture)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMapScenePrivate.addTile' has no cute function yet. Qt's "
-        "'void QGeoTiledMapScenePrivate::addTile(const QGeoTileSpec &spec, "
-        "QSharedPointer<QGeoTileTexture> texture)': takes a type Python has "
-        "no way to hand over yet.")

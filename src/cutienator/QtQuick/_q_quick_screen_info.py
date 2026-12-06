@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -59,7 +60,9 @@ class QQuickScreenInfo(QObject):
   'logicalPixelDensityChanged', 'pixelDensityChanged',
   'devicePixelRatioChanged', 'primaryOrientationChanged',
   'orientationChanged', 'virtualXChanged', 'virtualYChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickScreenInfo that Python can read are attributes, 1 in all: 'm_screen';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +73,9 @@ class QQuickScreenInfo(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickScreenInfo::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
+  - Qt's 'writes the data member QPointer<QScreen>
+    QQuickScreenInfo::m_screen': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -185,12 +191,28 @@ class QQuickScreenInfo(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickScreenInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_screen = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_screen.GET
+  def _getM_screen(self) -> Optional[QScreen]:
+    """
+    Reads Qt's data member 'QPointer<QScreen> QQuickScreenInfo::m_screen'.
+    """
+    #  reads the data member QPointer<QScreen> QQuickScreenInfo::m_screen
+    address = self.uglySide.call('ritual_get_16QQuickScreenInfo8m_screen')
+    from ..QtGui import QScreen
+    return QScreen._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

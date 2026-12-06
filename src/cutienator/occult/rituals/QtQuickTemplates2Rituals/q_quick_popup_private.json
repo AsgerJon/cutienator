@@ -418,6 +418,16 @@
     "ritual_get_18QQuickPopupPrivate12wmWindowType": ["int", "address"],
     "ritual_set_18QQuickPopupPrivate12wmWindowType": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickPopupPrivate19lastActiveFocusItem": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickPopupPrivate19lastActiveFocusItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickPopupPrivate6window": ["address", "address"],
+    "ritual_set_18QQuickPopupPrivate6window": [
+      "nothing", "address", "address"
     ]
   }
 }

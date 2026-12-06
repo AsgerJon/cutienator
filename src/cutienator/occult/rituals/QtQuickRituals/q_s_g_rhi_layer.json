@@ -179,6 +179,17 @@
     "ritual_get_11QSGRhiLayer16m_mirrorVertical": ["unsigned int", "address"],
     "ritual_set_11QSGRhiLayer16m_mirrorVertical": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGRhiLayer4m_ds": ["address", "address"],
+    "ritual_set_11QSGRhiLayer4m_ds": ["nothing", "address", "address"],
+    "ritual_get_QSGRhiLayer__qsp_QSGDepthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_share_QSGRhiLayer__qsp_QSGDepthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_drop_QSGRhiLayer__qsp_QSGDepthStencilBuffer": [
+      "nothing", "address"
     ]
   }
 }

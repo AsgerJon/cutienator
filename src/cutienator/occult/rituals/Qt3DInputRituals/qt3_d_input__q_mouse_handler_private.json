@@ -39,6 +39,21 @@
     ],
     "ritual_set_9Qt3DInput20QMouseHandlerPrivate19m_pressAndHoldTimer": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput20QMouseHandlerPrivate18m_lastPressedEvent": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput20QMouseHandlerPrivate18m_lastPressedEvent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DInput_QMouseHandlerPrivate__qsp_Qt3DInput_QMouseEvent": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DInput_QMouseHandlerPrivate__qsp_Qt3DInput_QMouseEvent": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DInput_QMouseHandlerPrivate__qsp_Qt3DInput_QMouseEvent": [
+      "nothing", "address"
     ]
   }
 }

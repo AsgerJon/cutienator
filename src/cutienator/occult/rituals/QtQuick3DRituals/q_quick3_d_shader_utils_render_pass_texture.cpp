@@ -433,3 +433,48 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QQuick3DShaderUtilsRenderPassTexture() {
   return &QQuick3DShaderUtilsRenderPassTexture::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+
+//  reads the data member std::shared_ptr<QSSGAllocateTexture>
+//      QQuick3DShaderUtilsRenderPassTexture::command
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGAllocateTexture> *ritual_get_36QQuick3DShaderUtilsRenderPassTexture7command(
+    QQuick3DShaderUtilsRenderPassTexture *self) {
+  return new std::shared_ptr<QSSGAllocateTexture>(self->command);
+}
+
+//  writes the data member std::shared_ptr<QSSGAllocateTexture>
+//      QQuick3DShaderUtilsRenderPassTexture::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QQuick3DShaderUtilsRenderPassTexture7command(
+    QQuick3DShaderUtilsRenderPassTexture *self,
+    const std::shared_ptr<QSSGAllocateTexture> *value) {
+  self->command = value ? *value : std::shared_ptr<QSSGAllocateTexture>();
+}
+
+//  a std::shared_ptr<QSSGAllocateTexture> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGAllocateTexture *ritual_get_QQuick3DShaderUtilsRenderPassTexture__ssp_QSSGAllocateTexture(
+    std::shared_ptr<QSSGAllocateTexture> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGAllocateTexture> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGAllocateTexture> *ritual_share_QQuick3DShaderUtilsRenderPassTexture__ssp_QSSGAllocateTexture(
+    QSSGAllocateTexture *self) {
+  return new std::shared_ptr<QSSGAllocateTexture>(self);
+}
+
+//  a std::shared_ptr<QSSGAllocateTexture> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuick3DShaderUtilsRenderPassTexture__ssp_QSSGAllocateTexture(
+    std::shared_ptr<QSSGAllocateTexture> *self) {
+  delete self;
+}

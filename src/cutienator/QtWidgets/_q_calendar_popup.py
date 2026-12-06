@@ -62,8 +62,8 @@ class QCalendarPopup(QWidget):
   'mouseReleaseEvent', 'event', 'verifyCalendarInstance'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QCalendarPopup that Python can read are
-  attributes, 3 in all: 'oldDate', 'dateChanged', 'calendarSystem'; see the
-  section 'NAMESPACE'.
+  attributes, 4 in all: 'calendar', 'oldDate', 'dateChanged',
+  'calendarSystem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +72,9 @@ class QCalendarPopup(QWidget):
     inner workings.
   - Qt's 'int QCalendarPopup::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QCalendarWidget>
+    QCalendarPopup::calendar': a data member of a type Python has no way to
+    hand over yet.
 
   What has no ritual
   ------------------
@@ -126,6 +129,7 @@ class QCalendarPopup(QWidget):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  calendar = Field()
   oldDate = Field()
   dateChanged = Field()
   calendarSystem = Field()
@@ -135,6 +139,18 @@ class QCalendarPopup(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @calendar.GET
+  def _getCalendar(self) -> Optional[QCalendarWidget]:
+    """
+    Reads Qt's data member 'QPointer<QCalendarWidget>
+    QCalendarPopup::calendar'.
+    """
+    #  reads the data member QPointer<QCalendarWidget>
+    #      QCalendarPopup::calendar
+    address = self.uglySide.call('ritual_get_14QCalendarPopup8calendar')
+    from . import QCalendarWidget
+    return QCalendarWidget._cuteAt(address)
 
   @oldDate.GET
   def _getOldDate(self) -> QDate:

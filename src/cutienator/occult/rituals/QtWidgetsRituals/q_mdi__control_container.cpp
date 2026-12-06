@@ -437,3 +437,121 @@ const QMetaObject *ritual_method_list_QMdi_ControlContainer() {
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  reads the data member QPointer<QWidget>
+//      QMdi::ControlContainer::previousLeft
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_4QMdi16ControlContainer12previousLeft(
+    QMdi::ControlContainer *self) {
+  return (self->previousLeft).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QMdi::ControlContainer::previousLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QMdi16ControlContainer12previousLeft(
+    QMdi::ControlContainer *self,
+    QWidget *value) {
+  self->previousLeft = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      QMdi::ControlContainer::previousRight
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_4QMdi16ControlContainer13previousRight(
+    QMdi::ControlContainer *self) {
+  return (self->previousRight).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QMdi::ControlContainer::previousRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QMdi16ControlContainer13previousRight(
+    QMdi::ControlContainer *self,
+    QWidget *value) {
+  self->previousRight = QPointer<QWidget>(value);
+}
+
+#if QT_CONFIG(menubar)
+//  reads the data member QPointer<QMenuBar>
+//      QMdi::ControlContainer::m_menuBar
+extern "C" Q_DECL_EXPORT
+QMenuBar *ritual_get_4QMdi16ControlContainer9m_menuBar(
+    QMdi::ControlContainer *self) {
+  return (self->m_menuBar).data();
+}
+#endif  // QT_CONFIG(menubar)
+
+#if QT_CONFIG(menubar)
+//  writes the data member QPointer<QMenuBar>
+//      QMdi::ControlContainer::m_menuBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QMdi16ControlContainer9m_menuBar(
+    QMdi::ControlContainer *self,
+    QMenuBar *value) {
+  self->m_menuBar = QPointer<QMenuBar>(value);
+}
+#endif  // QT_CONFIG(menubar)
+
+//  reads the data member QPointer<QWidget>
+//      QMdi::ControlContainer::m_controllerWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_4QMdi16ControlContainer18m_controllerWidget(
+    QMdi::ControlContainer *self) {
+  return (self->m_controllerWidget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QMdi::ControlContainer::m_controllerWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QMdi16ControlContainer18m_controllerWidget(
+    QMdi::ControlContainer *self,
+    QWidget *value) {
+  self->m_controllerWidget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      QMdi::ControlContainer::m_menuLabel
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_4QMdi16ControlContainer11m_menuLabel(
+    QMdi::ControlContainer *self) {
+  return (self->m_menuLabel).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QMdi::ControlContainer::m_menuLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QMdi16ControlContainer11m_menuLabel(
+    QMdi::ControlContainer *self,
+    QWidget *value) {
+  self->m_menuLabel = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QMdiSubWindow>
+//      QMdi::ControlContainer::mdiChild
+extern "C" Q_DECL_EXPORT
+QMdiSubWindow *ritual_get_4QMdi16ControlContainer8mdiChild(
+    QMdi::ControlContainer *self) {
+  return (self->mdiChild).data();
+}
+
+//  writes the data member QPointer<QMdiSubWindow>
+//      QMdi::ControlContainer::mdiChild
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QMdi16ControlContainer8mdiChild(
+    QMdi::ControlContainer *self,
+    QMdiSubWindow *value) {
+  self->mdiChild = QPointer<QMdiSubWindow>(value);
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

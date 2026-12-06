@@ -47,11 +47,11 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
 
   No function of Qt's QQuickWindowQmlImplPrivate yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickWindowQmlImplPrivate that Python can read are attributes, 10 in all:
+  QQuickWindowQmlImplPrivate that Python can read are attributes, 11 in all:
   'componentComplete', 'visible', 'visibleExplicitlySet', 'visibility',
   'visibilityExplicitlySet', 'rootItemMarker',
-  'itemParentWindowChangeListener', 'visualParent', 'z', 'screenInfo'; see
-  the section 'NAMESPACE'.
+  'itemParentWindowChangeListener', 'visualParent', 'windowContainer', 'z',
+  'screenInfo'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +59,9 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
   - Qt's 'writes the data member QQuickWindow::Visibility
     QQuickWindowQmlImplPrivate::visibility': names the enum
     'QQuickWindow::Visibility', whose class cannot be named here.
+  - Qt's 'writes the data member QPointer<QQuickWindowContainer>
+    QQuickWindowQmlImplPrivate::windowContainer': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -108,6 +111,7 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
   rootItemMarker = Field()
   itemParentWindowChangeListener = Field()
   visualParent = Field()
+  windowContainer = Field()
   z = Field()
   screenInfo = Field()
 
@@ -220,6 +224,20 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
+
+  @windowContainer.GET
+  def _getWindowContainer(self) -> Optional[QQuickWindowContainer]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWindowContainer>
+    QQuickWindowQmlImplPrivate::windowContainer'.
+    """
+    #  reads the data member QPointer<QQuickWindowContainer>
+    #      QQuickWindowQmlImplPrivate::windowContainer
+    address = self.uglySide.call(
+        'ritual_get_26QQuickWindowQmlImplPrivate15windowContainer',
+    )
+    from . import QQuickWindowContainer
+    return QQuickWindowContainer._cuteAt(address)
 
   @z.GET
   def _getZ(self) -> float:

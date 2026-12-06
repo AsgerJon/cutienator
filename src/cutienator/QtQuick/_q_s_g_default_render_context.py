@@ -26,15 +26,16 @@ from ..QtGui import QShader
 from . import QSGRenderContext, QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QSize
   from ..QtGui import QImage, QRawFont, QRhi, QRhiCommandBuffer
   from ..QtGui import QRhiRenderPassDescriptor, QRhiResourceUpdateBatch
   from ..QtGui import QRhiTexture
   from . import QQuickGraphicsConfiguration, QSGCompressedTextureFactory
-  from . import QSGContext, QSGCurveGlyphAtlas, QSGDistanceFieldGlyphCache
-  from . import QSGMaterialShader, QSGRenderTarget, QSGRenderer, QSGTexture
+  from . import QSGContext, QSGCurveGlyphAtlas, QSGDepthStencilBuffer
+  from . import QSGDistanceFieldGlyphCache, QSGMaterialShader
+  from . import QSGRenderTarget, QSGRenderer, QSGTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,9 +47,11 @@ else:
   QRhiTexture = WAIT['QRhiTexture']
   QSGCompressedTextureFactory = WAIT['QSGCompressedTextureFactory']
   QSGContext = WAIT['QSGContext']
+  QSGDepthStencilBuffer = WAIT['QSGDepthStencilBuffer']
   QSGMaterialShader = WAIT['QSGMaterialShader']
   QSGRenderTarget = WAIT['QSGRenderTarget']
   QSGRenderer = WAIT['QSGRenderer']
+  QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -67,7 +70,7 @@ class QSGDefaultRenderContext(QSGRenderContext):
   -----------
 
   Every function of Qt's QSGDefaultRenderContext that has a ritual and that
-  Python can call so far, 29 names in all: 'metaObject', 'tr', 'rhi',
+  Python can call so far, 31 names in all: 'metaObject', 'tr', 'rhi',
   'isValid', 'initialize', 'invalidate', 'prepareSync', 'beginNextFrame',
   'renderNextFrame', 'endNextFrame', 'preprocess', 'invalidateGlyphCaches',
   'flushGlyphCaches', 'distanceFieldGlyphCache', 'curveGlyphAtlas',
@@ -76,7 +79,8 @@ class QSGDefaultRenderContext(QSGRenderContext):
   'msaaSampleCount', 'currentFrameCommandBuffer', 'currentFrameRenderPass',
   'currentDevicePixelRatio', 'maybeGlyphCacheResourceUpdates',
   'glyphCacheResourceUpdates', 'deferredReleaseGlyphCacheTexture',
-  'resetGlyphCacheResources'. It can be made from Python, in 1 way; see
+  'resetGlyphCacheResources', 'getDepthStencilBuffer',
+  'addDepthStencilBuffer'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSGDefaultRenderContext that Python
   can read are attributes, 10 in all: 'm_initParams', 'm_rhi',
   'm_maxTextureSize', 'm_rhiAtlasManager', 'm_currentFrameCommandBuffer',
@@ -91,12 +95,6 @@ class QSGDefaultRenderContext(QSGRenderContext):
     Qt's own inner workings.
   - Qt's 'int QSGDefaultRenderContext::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QSharedPointer<QSGDepthStencilBuffer>
-    QSGDefaultRenderContext::getDepthStencilBuffer(const QSize &size, int
-    sampleCount)': gives a type Python has no way to take yet.
-  - Qt's 'void QSGDefaultRenderContext::addDepthStencilBuffer(const
-    QSharedPointer<QSGDepthStencilBuffer> &ds)': names
-    'QSharedPointer<QSGDepthStencilBuffer>', which has no cute class yet.
   - Qt's 'reads the data member QHash<FontKey, QSGCurveGlyphAtlas *>
     QSGDefaultRenderContext::m_curveGlyphAtlases': a map of
     'QHash<QSGRenderContext::FontKey, QSGCurveGlyphAtlas *>', whose class has
@@ -121,9 +119,6 @@ class QSGDefaultRenderContext(QSGRenderContext):
   - Qt tells when it has removed the C++ QSGDefaultRenderContext. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSGDefaultRenderContext that has no cute function yet,
-    'addDepthStencilBuffer', 'getDepthStencilBuffer', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSGDefaultRenderContext, each a class in
@@ -1661,30 +1656,78 @@ class QSGDefaultRenderContext(QSGRenderContext):
         'ritual_ZN23QSGDefaultRenderContext24resetGlyphCacheResourcesEv',
     )
 
-  @staticmethod
-  def addDepthStencilBuffer(*__, **_) -> Never:
+  @overload(QSize, int)
+  def getDepthStencilBuffer(
+      self,
+      size: QSize,
+      sampleCount: int,
+  ) -> Optional[QSGDepthStencilBuffer]:
     """
-    Qt's 'void QSGDefaultRenderContext::addDepthStencilBuffer(const
-    QSharedPointer<QSGDepthStencilBuffer> &ds)': names
-    'QSharedPointer<QSGDepthStencilBuffer>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGDefaultRenderContext.addDepthStencilBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "QSGDefaultRenderContext::addDepthStencilBuffer(const "
-        "QSharedPointer<QSGDepthStencilBuffer> &ds)': names "
-        "'QSharedPointer<QSGDepthStencilBuffer>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def getDepthStencilBuffer(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QSGDepthStencilBuffer>
+    Calls Qt's 'QSharedPointer<QSGDepthStencilBuffer>
     QSGDefaultRenderContext::getDepthStencilBuffer(const QSize &size, int
-    sampleCount)': gives a type Python has no way to take yet.
+    sampleCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdefaultrendercontext.html#getDepthStencilBuffer
+
+    Parameters
+    ----------
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    sampleCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSGDepthStencilBuffer]
+      The cute object the QSharedPointer<QSGDepthStencilBuffer> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
     """
-    raise NotImplementedError(
-        "'QSGDefaultRenderContext.getDepthStencilBuffer' has no cute "
-        "function yet. Qt's 'QSharedPointer<QSGDepthStencilBuffer> "
-        "QSGDefaultRenderContext::getDepthStencilBuffer(const QSize &size, "
-        "int sampleCount)': gives a type Python has no way to take yet.")
+    #  QSharedPointer<QSGDepthStencilBuffer>
+    #      QSGDefaultRenderContext::getDepthStencilBuffer(const QSize &size,
+    #      int sampleCount)
+    address = self.uglySide.call(
+        'ritual_ZN23QSGDefaultRenderContext21getDepthStencilBufferERK5QSize'
+        'i',
+        self._valueOf(size), sampleCount,
+    )
+    from . import QSGDepthStencilBuffer
+    return QSGDepthStencilBuffer._cuteShared(
+        address,
+        'QtQuick',
+        'QSGDefaultRenderContext__qsp_QSGDepthStencilBuffer')
+
+  @overload(QSGDepthStencilBuffer)
+  @overload(NoneType)
+  def addDepthStencilBuffer(
+      self,
+      ds: Optional[QSGDepthStencilBuffer],
+  ) -> None:
+    """
+    Calls Qt's 'void QSGDefaultRenderContext::addDepthStencilBuffer(const
+    QSharedPointer<QSGDepthStencilBuffer> &ds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdefaultrendercontext.html#addDepthStencilBuffer
+
+    Parameters
+    ----------
+
+    ds : Optional[QSGDepthStencilBuffer]
+      Passed on as a QSharedPointer<QSGDepthStencilBuffer> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QSGDefaultRenderContext::addDepthStencilBuffer(const
+    #      QSharedPointer<QSGDepthStencilBuffer> &ds)
+    self.uglySide.call(
+        'ritual_ZN23QSGDefaultRenderContext21addDepthStencilBufferERK14QSha'
+        'redPointerI21QSGDepthStencilBufferE',
+        self._sharedOf(ds, 'QtQuick',
+        'QSGDefaultRenderContext__qsp_QSGDepthStencilBuffer'),
+    )

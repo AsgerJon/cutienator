@@ -25,12 +25,14 @@ from . import QAbstractFileEngine, QFileDevice, QSharedData
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QDateTime, QFileInfo
+  from . import QDateTime, QFileInfo, QFileSystemEntry, QFileSystemMetaData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QFileInfo = WAIT['QFileInfo']
+  QFileSystemEntry = WAIT['QFileSystemEntry']
+  QFileSystemMetaData = WAIT['QFileSystemMetaData']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -55,7 +57,7 @@ class QFileInfoPrivate(QSharedData):
   Every function of Qt's QFileInfoPrivate that has a ritual and that Python
   can call so far, 7 names in all: 'get', 'clearFlags', 'clear',
   'getFileFlags', 'getFileTime', 'getCachedFlag', 'setCachedFlag'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QFileInfoPrivate that Python can read are attributes, 7 in all:
   'fileEntry', 'metaData', 'cachedFlags', 'isDefaultConstructed',
   'cache_enabled', 'fileFlags', 'fileSize'; see the section 'NAMESPACE'.
@@ -69,8 +71,8 @@ class QFileInfoPrivate(QSharedData):
   What has no ritual
   ------------------
 
-  8 of the 17 functions Qt declares: 5 leans on 'QFileSystemEngine; 2 a
-  template; 1 the compiler refuses its ritual as it would be written here.
+  7 of the 17 functions Qt declares: 5 leans on 'QFileSystemEngine; 2 a
+  template.
 
   What to expect
   --------------
@@ -419,6 +421,50 @@ class QFileInfoPrivate(QSharedData):
     #  QFileInfoPrivate::QFileInfoPrivate()
     self._noteCreation(QFileInfoPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QFileInfoPrivateC1Ev',
+    ))
+
+  @overload(QFileSystemEntry, QFileSystemMetaData, QAbstractFileEngine)
+  @overload(QFileSystemEntry, QFileSystemMetaData, NoneType)
+  def __init__(
+      self,
+      file: QFileSystemEntry,
+      data: QFileSystemMetaData,
+      engine: Optional[QAbstractFileEngine],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QFileInfoPrivate::QFileInfoPrivate(const
+    QFileSystemEntry &file, const QFileSystemMetaData &data,
+    std::unique_ptr<QAbstractFileEngine> engine)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileinfoprivate.html#QFileInfoPrivate
+
+    Parameters
+    ----------
+
+    file : QFileSystemEntry
+      Passed on as a value: Qt reads the C++ QFileSystemEntry, which stays
+      Python's own.
+
+    data : QFileSystemMetaData
+      Passed on as a value: Qt reads the C++ QFileSystemMetaData, which stays
+      Python's own.
+
+    engine : Optional[QAbstractFileEngine]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QAbstractFileEngine> of C++; Python must have owned it
+      alone. None is passed on as no object.
+    """
+    #  QFileInfoPrivate::QFileInfoPrivate(const QFileSystemEntry &file, const
+    #      QFileSystemMetaData &data, std::unique_ptr<QAbstractFileEngine>
+    #      engine)
+    self._noteCreation(QFileInfoPrivate, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN16QFileInfoPrivateC1ERK16QFileSystemEntryRK19QFileSystemM'
+        'etaDataSt10unique_ptrI19QAbstractFileEngineSt14default_deleteIS7_E'
+        'E',
+        self._valueOf(file), self._valueOf(data), self._addressOf(engine),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

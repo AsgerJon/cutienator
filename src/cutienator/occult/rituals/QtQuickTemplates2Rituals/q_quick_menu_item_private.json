@@ -54,6 +54,10 @@
     ],
     "ritual_ZN21QQuickMenuItemPrivate12executeArrowEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickMenuItemPrivate7subMenu": ["address", "address"],
+    "ritual_set_21QQuickMenuItemPrivate7subMenu": [
+      "nothing", "address", "address"
     ]
   }
 }

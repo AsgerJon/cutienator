@@ -66,14 +66,14 @@ class QComboBoxPrivate(QWidgetPrivate):
   'initViewItemOption', 'updateViewContainerPaletteAndOpacity',
   'updateFocusPolicy', 'doHidePopup', 'updateCurrentText', 'disconnectModel'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QComboBoxPrivate that Python can read are attributes, 26 in all:
-  'model', 'lineEdit', 'currentIndex', 'root', 'placeholderText',
-  'currentText', 'hoverRect', 'iconSize', 'minimumSizeHint', 'sizeHint',
-  'insertPolicy', 'sizeAdjustPolicy', 'arrowState', 'hoverControl',
-  'labelDrawingMode', 'minimumContentsLength', 'indexBeforeChange',
-  'maxVisibleItems', 'maxCount', 'modelColumn', 'placeholderIndex',
-  'shownOnce', 'duplicatesEnabled', 'frame', 'inserting', 'hidingPopup'; see
-  the section 'NAMESPACE'.
+  Qt's QComboBoxPrivate that Python can read are attributes, 27 in all:
+  'model', 'lineEdit', 'container', 'currentIndex', 'root',
+  'placeholderText', 'currentText', 'hoverRect', 'iconSize',
+  'minimumSizeHint', 'sizeHint', 'insertPolicy', 'sizeAdjustPolicy',
+  'arrowState', 'hoverControl', 'labelDrawingMode', 'minimumContentsLength',
+  'indexBeforeChange', 'maxVisibleItems', 'maxCount', 'modelColumn',
+  'placeholderIndex', 'shownOnce', 'duplicatesEnabled', 'frame', 'inserting',
+  'hidingPopup'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +82,9 @@ class QComboBoxPrivate(QWidgetPrivate):
     what 'QComboBox *QComboBoxPrivate::q_func()' takes.
   - Qt's 'QComboBoxPrivate::~QComboBoxPrivate()': the destructor: Python
     never removes a C++ QComboBoxPrivate.
+  - Qt's 'writes the data member QPointer<QComboBoxPrivateContainer>
+    QComboBoxPrivate::container': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,6 +141,7 @@ class QComboBoxPrivate(QWidgetPrivate):
   #  changed has no function writing it, and writing it is refused.
   model = Field()
   lineEdit = Field()
+  container = Field()
   currentIndex = Field()
   root = Field()
   placeholderText = Field()
@@ -188,6 +192,18 @@ class QComboBoxPrivate(QWidgetPrivate):
     address = self.uglySide.call('ritual_get_16QComboBoxPrivate8lineEdit')
     from . import QLineEdit
     return QLineEdit._cuteAt(address)
+
+  @container.GET
+  def _getContainer(self) -> Optional[QComboBoxPrivateContainer]:
+    """
+    Reads Qt's data member 'QPointer<QComboBoxPrivateContainer>
+    QComboBoxPrivate::container'.
+    """
+    #  reads the data member QPointer<QComboBoxPrivateContainer>
+    #      QComboBoxPrivate::container
+    address = self.uglySide.call('ritual_get_16QComboBoxPrivate9container')
+    from . import QComboBoxPrivateContainer
+    return QComboBoxPrivateContainer._cuteAt(address)
 
   @currentIndex.GET
   def _getCurrentIndex(self) -> QPersistentModelIndex:

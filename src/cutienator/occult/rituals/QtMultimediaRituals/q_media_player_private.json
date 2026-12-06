@@ -52,6 +52,24 @@
     "ritual_set_19QMediaPlayerPrivate5state": ["nothing", "address", "int"],
     "ritual_ZN19QMediaPlayerPrivate8setMediaE4QUrlP9QIODevice": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate17audioBufferOutput": [
+      "address", "address"
+    ],
+    "ritual_set_19QMediaPlayerPrivate17audioBufferOutput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate11audioOutput": ["address", "address"],
+    "ritual_set_19QMediaPlayerPrivate11audioOutput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate9videoSink": ["address", "address"],
+    "ritual_set_19QMediaPlayerPrivate9videoSink": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate11videoOutput": ["address", "address"],
+    "ritual_set_19QMediaPlayerPrivate11videoOutput": [
+      "nothing", "address", "address"
     ]
   }
 }

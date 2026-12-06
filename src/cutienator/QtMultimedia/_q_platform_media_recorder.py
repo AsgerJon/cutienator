@@ -58,14 +58,17 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   'actualLocationChanged', 'updateError', 'metaDataChanged', 'mediaRecorder',
   'findActualLocation'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QPlatformMediaRecorder that Python can read are
-  attributes, 5 in all: 'q', 'm_actualLocation', 'm_outputLocation',
-  'm_duration', 'm_state'; see the section 'NAMESPACE'.
+  attributes, 6 in all: 'q', 'm_actualLocation', 'm_outputLocation',
+  'm_outputDevice', 'm_duration', 'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPlatformMediaRecorder::~QPlatformMediaRecorder()': the destructor:
     Python never removes a C++ QPlatformMediaRecorder.
+  - Qt's 'writes the data member QPointer<QIODevice>
+    QPlatformMediaRecorder::m_outputDevice': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -180,6 +183,7 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   q = Field()
   m_actualLocation = Field()
   m_outputLocation = Field()
+  m_outputDevice = Field()
   m_duration = Field()
   m_state = Field()
 
@@ -227,6 +231,20 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @m_outputDevice.GET
+  def _getM_outputDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QPointer<QIODevice>
+    QPlatformMediaRecorder::m_outputDevice'.
+    """
+    #  reads the data member QPointer<QIODevice>
+    #      QPlatformMediaRecorder::m_outputDevice
+    address = self.uglySide.call(
+        'ritual_get_22QPlatformMediaRecorder14m_outputDevice',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   @m_duration.GET
   def _getM_duration(self) -> int:

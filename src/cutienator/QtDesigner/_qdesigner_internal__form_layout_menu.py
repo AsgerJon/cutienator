@@ -59,9 +59,9 @@ class FormLayoutMenu(QObject):
   and that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'populate', 'preferredEditAction', 'slotAddRow'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  qdesigner_internal::FormLayoutMenu that Python can read are attributes, 3
-  in all: 'm_separator1', 'm_populateFormAction', 'm_separator2'; see the
-  section 'NAMESPACE'.
+  qdesigner_internal::FormLayoutMenu that Python can read are attributes, 4
+  in all: 'm_separator1', 'm_populateFormAction', 'm_separator2', 'm_widget';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +71,9 @@ class FormLayoutMenu(QObject):
   - Qt's 'int
     qdesigner_internal::FormLayoutMenu::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::FormLayoutMenu::m_widget': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -164,6 +167,7 @@ class FormLayoutMenu(QObject):
   m_separator1 = Field()
   m_populateFormAction = Field()
   m_separator2 = Field()
+  m_widget = Field()
 
   #  Virtual Variables
 
@@ -213,6 +217,20 @@ class FormLayoutMenu(QObject):
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::FormLayoutMenu::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::FormLayoutMenu::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14FormLayoutMenu8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -919,3 +919,28 @@ void ritual_set_25QQmlTreeModelToTableModel19m_queuedDataChanged(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_table_model)
+
+//  reads the data member QPointer<QAbstractItemModel>
+//      QQmlTreeModelToTableModel::m_model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_25QQmlTreeModelToTableModel7m_model(
+    QQmlTreeModelToTableModel *self) {
+  return (self->m_model).data();
+}
+
+//  writes the data member QPointer<QAbstractItemModel>
+//      QQmlTreeModelToTableModel::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel7m_model(
+    QQmlTreeModelToTableModel *self,
+    QAbstractItemModel *value) {
+  self->m_model = QPointer<QAbstractItemModel>(value);
+}
+
+#endif  // QT_CONFIG(qml_table_model)

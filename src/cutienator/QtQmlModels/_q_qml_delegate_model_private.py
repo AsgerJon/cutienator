@@ -72,9 +72,9 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   'group_count', 'group_at', 'releaseIncubator', 'setInitialState'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQmlDelegateModelPrivate that
-  Python can read are attributes, 18 in all: 'm_compositor',
-  'm_delegateChooser', 'm_delegateChooserChanged', 'm_parts', 'm_cache',
-  'm_reusableItemsPool', 'm_finishedIncubating', 'm_watchedRoles',
+  Python can read are attributes, 19 in all: 'm_compositor',
+  'm_delegateChooser', 'm_delegateChooserChanged', 'm_context', 'm_parts',
+  'm_cache', 'm_reusableItemsPool', 'm_finishedIncubating', 'm_watchedRoles',
   'm_filterGroup', 'm_count', 'm_groupCount', 'm_compositorGroup',
   'm_complete', 'm_delegateValidated', 'm_reset', 'm_transaction',
   'm_incubatorCleanupScheduled', 'm_waitingToFetchMore'; see the section
@@ -100,6 +100,9 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   - Qt's 'void QQmlDelegateModelPrivate::itemsChanged(const
     QList<Compositor::Change> &changes)': names 'QList<Compositor::Change>',
     which has no cute class yet.
+  - Qt's 'writes the data member QPointer<QQmlContext>
+    QQmlDelegateModelPrivate::m_context': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -329,6 +332,7 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   m_compositor = Field()
   m_delegateChooser = Field()
   m_delegateChooserChanged = Field()
+  m_context = Field()
   m_parts = Field()
   m_cache = Field()
   m_reusableItemsPool = Field()
@@ -395,6 +399,20 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
         'ritual_get_24QQmlDelegateModelPrivate24m_delegateChooserChanged',
     )
     return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QQmlContext]:
+    """
+    Reads Qt's data member 'QPointer<QQmlContext>
+    QQmlDelegateModelPrivate::m_context'.
+    """
+    #  reads the data member QPointer<QQmlContext>
+    #      QQmlDelegateModelPrivate::m_context
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPrivate9m_context',
+    )
+    from ..QtQml import QQmlContext
+    return QQmlContext._cuteAt(address)
 
   @m_parts.GET
   def _getM_parts(self) -> Optional[QQmlDelegateModelParts]:

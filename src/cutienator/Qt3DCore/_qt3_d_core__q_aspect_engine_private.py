@@ -53,8 +53,8 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
   'shutdown', 'exitSimulationLoop', 'initNodeTree', 'initNode', 'initEntity',
   'addNode', 'removeNode', 'lookupNode', 'lookupNodes', 'get'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DCore::QAspectEnginePrivate that Python can read are attributes, 6 in
-  all: 'm_factory', 'm_aspectManager', 'm_scene', 'm_aspects',
+  Qt3DCore::QAspectEnginePrivate that Python can read are attributes, 7 in
+  all: 'm_factory', 'm_aspectManager', 'm_scene', 'm_root', 'm_aspects',
   'm_initialized', 'm_runMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -65,6 +65,9 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
   - Qt's 'const QAspectEngine *Qt3DCore::QAspectEnginePrivate::q_func()
     const': takes in Python what 'QAspectEngine
     *Qt3DCore::QAspectEnginePrivate::q_func()' takes.
+  - Qt's 'writes the data member QSharedPointer<QEntity>
+    Qt3DCore::QAspectEnginePrivate::m_root': a data member of a type Python
+    has no way to hand over yet.
 
   What to expect
   --------------
@@ -154,6 +157,7 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
   m_factory = Field()
   m_aspectManager = Field()
   m_scene = Field()
+  m_root = Field()
   m_aspects = Field()
   m_initialized = Field()
   m_runMode = Field()
@@ -204,6 +208,22 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
         'ritual_get_8Qt3DCore20QAspectEnginePrivate7m_scene',
     )
     return Qt3DCore.QScene._cuteAt(address)
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'QSharedPointer<Qt3DCore::QEntity>
+    Qt3DCore::QAspectEnginePrivate::m_root'.
+    """
+    #  reads the data member QSharedPointer<QEntity>
+    #      Qt3DCore::QAspectEnginePrivate::m_root
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore20QAspectEnginePrivate6m_root',
+    )
+    return Qt3DCore.QEntity._cuteShared(
+        address,
+        'Qt3DCore',
+        'Qt3DCore_QAspectEnginePrivate__qsp_Qt3DCore_QEntity')
 
   @m_aspects.GET
   def _getM_aspects(self) -> QList[Qt3DCore.QAbstractAspect]:

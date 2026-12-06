@@ -467,7 +467,7 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV48Compiler11ControlFlow9loopLabelEv',
     )
 
-  def generator(self) -> Optional[int]:
+  def generator(self) -> Optional[QV4.Moth.BytecodeGenerator]:
     """
     Calls Qt's 'BytecodeGenerator *QV4::Compiler::ControlFlow::generator()
     const'.
@@ -478,15 +478,15 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a
-      'QV4::Compiler::ControlFlow::BytecodeGenerator *', as a number; None
-      when Qt gave back no address.
+    Optional[QV4.Moth.BytecodeGenerator]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
     """
     #  BytecodeGenerator *QV4::Compiler::ControlFlow::generator() const
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZNK3QV48Compiler11ControlFlow9generatorEv',
     )
+    return QV4.Moth.BytecodeGenerator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

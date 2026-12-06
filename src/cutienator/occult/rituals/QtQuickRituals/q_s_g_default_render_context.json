@@ -221,6 +221,15 @@
     ],
     "ritual_set_23QSGDefaultRenderContext19m_curveGlyphAtlases": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QSGDefaultRenderContext__qsp_QSGDepthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_share_QSGDefaultRenderContext__qsp_QSGDepthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_drop_QSGDefaultRenderContext__qsp_QSGDepthStencilBuffer": [
+      "nothing", "address"
     ]
   }
 }

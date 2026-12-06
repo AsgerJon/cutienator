@@ -16,13 +16,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..QtCore import QList, QMetaObject
 from . import QRemoteObjectReplicaImplementation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QVariant
   from . import QRemoteObjectPendingCall
@@ -48,13 +49,18 @@ class QInProcessReplicaImplementation(QRemoteObjectReplicaImplementation):
   Every function of Qt's QInProcessReplicaImplementation that has a ritual
   and that Python can call so far, 3 names in all: 'isShortCircuit',
   '_q_send', '_q_sendWithReply'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QInProcessReplicaImplementation that Python can read are attributes, 1
+  in all: 'connectionToSource'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QInProcessReplicaImplementation::setProperties(QVariantList
     &&a0)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QRemoteObjectSourceBase>
+    QInProcessReplicaImplementation::connectionToSource': a data member of a
+    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -98,12 +104,32 @@ class QInProcessReplicaImplementation(QRemoteObjectReplicaImplementation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInProcessReplicaImplementation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  connectionToSource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @connectionToSource.GET
+  def _getConnectionToSource(self) -> Optional[QRemoteObjectSourceBase]:
+    """
+    Reads Qt's data member 'QPointer<QRemoteObjectSourceBase>
+    QInProcessReplicaImplementation::connectionToSource'.
+    """
+    #  reads the data member QPointer<QRemoteObjectSourceBase>
+    #      QInProcessReplicaImplementation::connectionToSource
+    address = self.uglySide.call(
+        'ritual_get_31QInProcessReplicaImplementation18connectionToSource',
+    )
+    from . import QRemoteObjectSourceBase
+    return QRemoteObjectSourceBase._cuteAt(address)
 
   def isShortCircuit(self) -> bool:
     """

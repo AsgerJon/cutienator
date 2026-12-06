@@ -128,3 +128,58 @@ void ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_oldParentZOrder(
     const QList<QWidget *> *value) {
   self->m_oldParentZOrder = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::ReparentWidgetCommand::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal21ReparentWidgetCommand8m_widget(
+    qdesigner_internal::ReparentWidgetCommand *self) {
+  return (self->m_widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::ReparentWidgetCommand::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21ReparentWidgetCommand8m_widget(
+    qdesigner_internal::ReparentWidgetCommand *self,
+    QWidget *value) {
+  self->m_widget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::ReparentWidgetCommand::m_oldParentWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_oldParentWidget(
+    qdesigner_internal::ReparentWidgetCommand *self) {
+  return (self->m_oldParentWidget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::ReparentWidgetCommand::m_oldParentWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_oldParentWidget(
+    qdesigner_internal::ReparentWidgetCommand *self,
+    QWidget *value) {
+  self->m_oldParentWidget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QWidget>
+//      qdesigner_internal::ReparentWidgetCommand::m_newParentWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_newParentWidget(
+    qdesigner_internal::ReparentWidgetCommand *self) {
+  return (self->m_newParentWidget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      qdesigner_internal::ReparentWidgetCommand::m_newParentWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_newParentWidget(
+    qdesigner_internal::ReparentWidgetCommand *self,
+    QWidget *value) {
+  self->m_newParentWidget = QPointer<QWidget>(value);
+}

@@ -115,13 +115,14 @@ class QRhiGles2(QRhiImplementation):
   'sanityCheckVertexFragmentInterface', 'isProgramBinaryDiskCacheEnabled',
   'trySaveToPipelineCache'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QRhiGles2 that Python can read are attributes, 34 in all: 'rhiFlags',
+  QRhiGles2 that Python can read are attributes, 35 in all: 'rhiFlags',
   'ctx', 'importedContext', 'requestedFormat', 'fallbackSurface',
-  'maybeShareContext', 'needsMakeCurrentDueToSwap', 'f', 'glPolygonMode',
-  'glTexImage1D', 'glTexStorage1D', 'glTexSubImage1D', 'glCopyTexSubImage1D',
-  'glCompressedTexImage1D', 'glCompressedTexSubImage1D',
-  'glFramebufferTexture1D', 'glFramebufferTextureMultiviewOVR',
-  'glQueryCounter', 'glGetQueryObjectui64v', 'glObjectLabel',
+  'maybeWindow', 'maybeShareContext', 'needsMakeCurrentDueToSwap', 'f',
+  'glPolygonMode', 'glTexImage1D', 'glTexStorage1D', 'glTexSubImage1D',
+  'glCopyTexSubImage1D', 'glCompressedTexImage1D',
+  'glCompressedTexSubImage1D', 'glFramebufferTexture1D',
+  'glFramebufferTextureMultiviewOVR', 'glQueryCounter',
+  'glGetQueryObjectui64v', 'glObjectLabel',
   'glFramebufferTexture2DMultisampleEXT',
   'glFramebufferTextureMultisampleMultiviewOVR',
   'glRenderbufferStorageMultisampleEXT', 'glMultiDrawArraysIndirect',
@@ -140,6 +141,8 @@ class QRhiGles2(QRhiImplementation):
     QRhiGles2::beginOffscreenFrame(QRhiCommandBuffer **cb,
     QRhi::BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag',
     whose class cannot be named here.
+  - Qt's 'writes the data member QPointer<QWindow> QRhiGles2::maybeWindow': a
+    data member of a type Python has no way to hand over yet.
   - Qt's 'writes the data member void (*)(GLenum, GLenum)
     QRhiGles2::glPolygonMode': a data member of a type Python has no way to
     hand over yet.
@@ -3336,6 +3339,7 @@ class QRhiGles2(QRhiImplementation):
   importedContext = Field()
   requestedFormat = Field()
   fallbackSurface = Field()
+  maybeWindow = Field()
   maybeShareContext = Field()
   needsMakeCurrentDueToSwap = Field()
   f = Field()
@@ -3420,6 +3424,16 @@ class QRhiGles2(QRhiImplementation):
     address = self.uglySide.call('ritual_get_9QRhiGles215fallbackSurface')
     from . import QSurface
     return QSurface._cuteAt(address)
+
+  @maybeWindow.GET
+  def _getMaybeWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QPointer<QWindow> QRhiGles2::maybeWindow'.
+    """
+    #  reads the data member QPointer<QWindow> QRhiGles2::maybeWindow
+    address = self.uglySide.call('ritual_get_9QRhiGles211maybeWindow')
+    from . import QWindow
+    return QWindow._cuteAt(address)
 
   @maybeShareContext.GET
   def _getMaybeShareContext(self) -> Optional[QOpenGLContext]:

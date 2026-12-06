@@ -70,9 +70,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFormBuilderExtra that has a ritual and that Python
-  can call so far, 44 names in all: 'clear', 'readUi', 'msgInvalidUiFile',
+  can call so far, 46 names in all: 'clear', 'readUi', 'msgInvalidUiFile',
   'applyPropertyInternally', 'applyInternalProperties', 'applyBuddy',
-  'parentWidgetIsSet', 'setProcessingLayoutWidget', 'processingLayoutWidget',
+  'parentWidget', 'parentWidgetIsSet', 'setParentWidget',
+  'setProcessingLayoutWidget', 'processingLayoutWidget',
   'setResourceBuilder', 'resourceBuilder', 'setTextBuilder', 'textBuilder',
   'storeCustomWidgetData', 'customWidgetAddPageMethod',
   'customWidgetBaseClass', 'isCustomWidgetContainer', 'registerButtonGroups',
@@ -87,22 +88,18 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   'setupBrush', 'saveBrush', 'propertyByName', 'isQFontComboBox',
   'clearResourceBuilder', 'clearTextBuilder'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QFormBuilderExtra that
-  Python can read are attributes, 17 in all: 'm_pluginPaths',
+  Python can read are attributes, 18 in all: 'm_pluginPaths',
   'm_customWidgets', 'm_laidout', 'm_actions', 'm_actionGroups',
   'm_fullyQualifiedEnums', 'm_saveVersion', 'm_defaultMargin',
   'm_defaultSpacing', 'm_workingDirectory', 'm_errorString', 'm_language',
   'm_buddies', 'm_layoutWidget', 'm_resourceBuilder', 'm_textBuilder',
-  'm_parentWidgetIsSet'; see the section 'NAMESPACE'.
+  'm_parentWidget', 'm_parentWidgetIsSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFormBuilderExtra::~QFormBuilderExtra()': the destructor: Python
     never removes a C++ QFormBuilderExtra.
-  - Qt's 'const QPointer<QWidget> &QFormBuilderExtra::parentWidget() const':
-    gives 'QPointer<QWidget>', which has no cute class yet.
-  - Qt's 'void QFormBuilderExtra::setParentWidget(const QPointer<QWidget>
-    &w)': names 'QPointer<QWidget>', which has no cute class yet.
   - Qt's 'const ButtonGroupHash &QFormBuilderExtra::buttonGroups() const':
     gives 'QHash<QString, std::pair<DomButtonGroup *, QButtonGroup *>>',
     which has no cute class yet.
@@ -112,6 +109,9 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QFormBuilderExtra::setPixmapProperty(DomProperty *p, const
     std::pair<QString, QString> &ip)': names 'std::pair<QString, QString>',
     which has no cute class yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QFormBuilderExtra::m_parentWidget': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -130,9 +130,8 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFormBuilderExtra.
   - Each name of Qt's QFormBuilderExtra that has no cute function yet,
-    'buttonGroups', 'parentWidget', 'setParentWidget', 'setPixmapProperty',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'buttonGroups', 'setPixmapProperty', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFormBuilderExtra, each a class in here as in
@@ -1325,6 +1324,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   m_layoutWidget = Field()
   m_resourceBuilder = Field()
   m_textBuilder = Field()
+  m_parentWidget = Field()
   m_parentWidgetIsSet = Field()
 
   #  Virtual Variables
@@ -1535,6 +1535,20 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     from . import QTextBuilder
     return QTextBuilder._cuteAt(address)
 
+  @m_parentWidget.GET
+  def _getM_parentWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QFormBuilderExtra::m_parentWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QFormBuilderExtra::m_parentWidget
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra14m_parentWidget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
   @m_parentWidgetIsSet.GET
   def _getM_parentWidgetIsSet(self) -> bool:
     """
@@ -1544,6 +1558,28 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_17QFormBuilderExtra19m_parentWidgetIsSet',
     )
+
+  def parentWidget(self) -> Optional[QWidget]:
+    """
+    Calls Qt's 'const QPointer<QWidget> &QFormBuilderExtra::parentWidget()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qformbuilderextra.html#parentWidget
+
+    Returns
+    -------
+
+    Optional[QWidget]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  const QPointer<QWidget> &QFormBuilderExtra::parentWidget() const
+    address = self.uglySide.call(
+        'ritual_ZNK17QFormBuilderExtra12parentWidgetEv',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   def parentWidgetIsSet(self) -> bool:
     """
@@ -1960,6 +1996,30 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
         'ritual_set_17QFormBuilderExtra19m_parentWidgetIsSet', value,
     )
 
+  @overload(QWidget)
+  @overload(NoneType)
+  def setParentWidget(self, w: Optional[QWidget]) -> None:
+    """
+    Calls Qt's 'void QFormBuilderExtra::setParentWidget(const
+    QPointer<QWidget> &w)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qformbuilderextra.html#setParentWidget
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QFormBuilderExtra::setParentWidget(const QPointer<QWidget> &w)
+    self.uglySide.call(
+        'ritual_ZN17QFormBuilderExtra15setParentWidgetERK8QPointerI7QWidget'
+        'E',
+        self._addressOf(w),
+    )
+
   @overload(bool)
   def setProcessingLayoutWidget(self, processing: bool) -> None:
     """
@@ -2259,28 +2319,6 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
         "&QFormBuilderExtra::buttonGroups()': gives 'QHash<QString, "
         "std::pair<DomButtonGroup *, QButtonGroup *>>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def parentWidget(*__, **_) -> Never:
-    """
-    Qt's 'const QPointer<QWidget> &QFormBuilderExtra::parentWidget() const':
-    gives 'QPointer<QWidget>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFormBuilderExtra.parentWidget' has no cute function yet. Qt's "
-        "'const QPointer<QWidget> &QFormBuilderExtra::parentWidget() "
-        "const': gives 'QPointer<QWidget>', which has no cute class yet.")
-
-  @staticmethod
-  def setParentWidget(*__, **_) -> Never:
-    """
-    Qt's 'void QFormBuilderExtra::setParentWidget(const QPointer<QWidget>
-    &w)': names 'QPointer<QWidget>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFormBuilderExtra.setParentWidget' has no cute function yet. Qt's "
-        "'void QFormBuilderExtra::setParentWidget(const QPointer<QWidget> "
-        "&w)': names 'QPointer<QWidget>', which has no cute class yet.")
 
   @staticmethod
   def setPixmapProperty(*__, **_) -> Never:

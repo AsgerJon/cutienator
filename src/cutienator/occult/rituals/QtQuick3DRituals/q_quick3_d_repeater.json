@@ -110,6 +110,10 @@
     ],
     "ritual_set_16QQuick3DRepeater29m_explicitDelegateModelAccess": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DRepeater7m_model": ["address", "address"],
+    "ritual_set_16QQuick3DRepeater7m_model": [
+      "nothing", "address", "address"
     ]
   }
 }

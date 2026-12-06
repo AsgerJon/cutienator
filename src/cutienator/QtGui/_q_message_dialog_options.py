@@ -22,7 +22,7 @@ from ..QtCore import Qt, QList
 from . import QPlatformDialogHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QPixmap
 else:
@@ -45,9 +45,9 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMessageDialogOptions that has a ritual and that
-  Python can call so far, 30 names in all: 'windowTitle', 'setWindowTitle',
-  'setStandardIcon', 'standardIcon', 'setIconPixmap', 'iconPixmap',
-  'setText', 'text', 'setInformativeText', 'informativeText',
+  Python can call so far, 32 names in all: 'create', 'clone', 'windowTitle',
+  'setWindowTitle', 'setStandardIcon', 'standardIcon', 'setIconPixmap',
+  'iconPixmap', 'setText', 'text', 'setInformativeText', 'informativeText',
   'setDetailedText', 'detailedText', 'setOption', 'testOption', 'setOptions',
   'options', 'setStandardButtons', 'standardButtons', 'addButton',
   'removeButton', 'customButtons', 'customButton', 'clearCustomButtons',
@@ -62,12 +62,6 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QMessageDialogOptions::~QMessageDialogOptions()': the destructor:
     Python never removes a C++ QMessageDialogOptions.
-  - Qt's 'QSharedPointer<QMessageDialogOptions>
-    QMessageDialogOptions::create()': gives a type Python has no way to take
-    yet.
-  - Qt's 'QSharedPointer<QMessageDialogOptions>
-    QMessageDialogOptions::clone() const': gives a type Python has no way to
-    take yet.
   - Qt's 'writes the data member QMessageDialogOptionsPrivate *
     QMessageDialogOptions::d': a data member of a type Python has no way to
     hand over yet.
@@ -88,9 +82,6 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMessageDialogOptions.
-  - Each name of Qt's QMessageDialogOptions that has no cute function yet,
-    'clone', 'create', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QMessageDialogOptions, each a class in here
@@ -443,6 +434,31 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def create() -> Optional[QMessageDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QMessageDialogOptions>
+    QMessageDialogOptions::create()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagedialogoptions.html#create
+
+    Returns
+    -------
+
+    Optional[QMessageDialogOptions]
+      The cute object the QSharedPointer<QMessageDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QMessageDialogOptions> QMessageDialogOptions::create()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN21QMessageDialogOptions6createEv',
+    )
+    return QMessageDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QMessageDialogOptions__qsp_QMessageDialogOptions')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,6 +494,29 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     #  reads the data member QMessageDialogOptionsPrivate *
     #      QMessageDialogOptions::d
     return self.uglySide.call('ritual_get_21QMessageDialogOptions1d')
+
+  def clone(self) -> Optional[QMessageDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QMessageDialogOptions>
+    QMessageDialogOptions::clone() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagedialogoptions.html#clone
+
+    Returns
+    -------
+
+    Optional[QMessageDialogOptions]
+      The cute object the QSharedPointer<QMessageDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QMessageDialogOptions> QMessageDialogOptions::clone()
+    #      const
+    address = self.uglySide.call('ritual_ZNK21QMessageDialogOptions5cloneEv')
+    return QMessageDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QMessageDialogOptions__qsp_QMessageDialogOptions')
 
   def windowTitle(self) -> str:
     """
@@ -1153,29 +1192,3 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN21QMessageDialogOptions18clearCustomButtonsEv',
     )
-
-  @staticmethod
-  def clone(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QMessageDialogOptions>
-    QMessageDialogOptions::clone() const': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QMessageDialogOptions.clone' has no cute function yet. Qt's "
-        "'QSharedPointer<QMessageDialogOptions> "
-        "QMessageDialogOptions::clone() const': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QMessageDialogOptions>
-    QMessageDialogOptions::create()': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QMessageDialogOptions.create' has no cute function yet. Qt's "
-        "'QSharedPointer<QMessageDialogOptions> "
-        "QMessageDialogOptions::create()': gives a type Python has no way "
-        "to take yet.")

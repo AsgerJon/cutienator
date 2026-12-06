@@ -81,18 +81,18 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   'insertParagraphSeparator', 'append', '_q_copyLink', '_q_updateBlock',
   '_q_documentLayoutChanged'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QWidgetTextControlPrivate that Python
-  can read are attributes, 34 in all: 'doc', 'cursorOn', 'cursorVisible',
+  can read are attributes, 35 in all: 'doc', 'cursorOn', 'cursorVisible',
   'cursor', 'cursorIsFocusIndicator', 'lastCharFormat', 'dndFeedbackCursor',
   'interactionFlags', 'trippleClickPoint', 'dragEnabled', 'mousePressed',
-  'mightStartDrag', 'mousePressPos', 'lastSelectionPosition',
-  'lastSelectionAnchor', 'ignoreAutomaticScrollbarAdjustement',
-  'selectedWordOnDoubleClick', 'selectedBlockOnTrippleClick',
-  'overwriteMode', 'acceptRichText', 'preeditCursor', 'hideCursor',
-  'extraSelections', 'palette', 'hasFocus', 'isEnabled', 'highlightedAnchor',
-  'anchorOnMousePress', 'blockWithMarkerUnderMouse',
-  'hadSelectionOnMousePress', 'ignoreUnusedNavigationEvents',
-  'openExternalLinks', 'wordSelectionEnabled', 'linkToCopy'; see the section
-  'NAMESPACE'.
+  'mightStartDrag', 'mousePressPos', 'contextWidget',
+  'lastSelectionPosition', 'lastSelectionAnchor',
+  'ignoreAutomaticScrollbarAdjustement', 'selectedWordOnDoubleClick',
+  'selectedBlockOnTrippleClick', 'overwriteMode', 'acceptRichText',
+  'preeditCursor', 'hideCursor', 'extraSelections', 'palette', 'hasFocus',
+  'isEnabled', 'highlightedAnchor', 'anchorOnMousePress',
+  'blockWithMarkerUnderMouse', 'hadSelectionOnMousePress',
+  'ignoreUnusedNavigationEvents', 'openExternalLinks',
+  'wordSelectionEnabled', 'linkToCopy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +100,9 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   - Qt's 'const QWidgetTextControl *QWidgetTextControlPrivate::q_func()
     const': takes in Python what 'QWidgetTextControl
     *QWidgetTextControlPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QWidgetTextControlPrivate::contextWidget': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -165,6 +168,7 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   mousePressed = Field()
   mightStartDrag = Field()
   mousePressPos = Field()
+  contextWidget = Field()
   lastSelectionPosition = Field()
   lastSelectionAnchor = Field()
   ignoreAutomaticScrollbarAdjustement = Field()
@@ -354,6 +358,20 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     )
     from ..QtCore import QPointF
     return QPointF._cuteInside(address, self)
+
+  @contextWidget.GET
+  def _getContextWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QWidgetTextControlPrivate::contextWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QWidgetTextControlPrivate::contextWidget
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate13contextWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   @lastSelectionPosition.GET
   def _getLastSelectionPosition(self) -> int:

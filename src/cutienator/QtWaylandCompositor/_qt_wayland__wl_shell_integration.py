@@ -70,9 +70,9 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
   'devicePixelRatio', 'filterMouseMoveEvent', 'filterMouseReleaseEvent'. None
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QtWayland::WlShellIntegration that
-  Python can read are attributes, 7 in all: 'm_item', 'grabberState',
-  'isPopup', 'currentState', 'nextState', 'normalPosition', 'finalPosition';
-  see the section 'NAMESPACE'.
+  Python can read are attributes, 8 in all: 'm_item', 'm_shellSurface',
+  'grabberState', 'isPopup', 'currentState', 'nextState', 'normalPosition',
+  'finalPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +83,9 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QtWayland::WlShellIntegration::~WlShellIntegration()': the
     destructor: Python never removes a C++ QtWayland::WlShellIntegration.
+  - Qt's 'writes the data member QPointer<QWaylandWlShellSurface>
+    QtWayland::WlShellIntegration::m_shellSurface': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -162,6 +165,7 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_item = Field()
+  m_shellSurface = Field()
   grabberState = Field()
   isPopup = Field()
   currentState = Field()
@@ -188,6 +192,19 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     )
     from . import QWaylandQuickShellSurfaceItem
     return QWaylandQuickShellSurfaceItem._cuteAt(address)
+
+  @m_shellSurface.GET
+  def _getM_shellSurface(self) -> Optional[QWaylandWlShellSurface]:
+    """
+    Reads Qt's data member 'QPointer<QWaylandWlShellSurface>
+    QtWayland::WlShellIntegration::m_shellSurface'.
+    """
+    #  reads the data member QPointer<QWaylandWlShellSurface>
+    #      QtWayland::WlShellIntegration::m_shellSurface
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration14m_shellSurface',
+    )
+    return QWaylandWlShellSurface._cuteAt(address)
 
   @grabberState.GET
   def _getGrabberState(self) -> GrabberState:

@@ -550,3 +550,39 @@ void ritual_set_19QQmlPropertyPrivate9nameCache(
     const QString *value) {
   self->nameCache = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/qqmlengine.h>
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QQmlEngine> QQmlPropertyPrivate::engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_19QQmlPropertyPrivate6engine(
+    QQmlPropertyPrivate *self) {
+  return (self->engine).data();
+}
+
+//  writes the data member QPointer<QQmlEngine> QQmlPropertyPrivate::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyPrivate6engine(
+    QQmlPropertyPrivate *self,
+    QQmlEngine *value) {
+  self->engine = QPointer<QQmlEngine>(value);
+}
+
+//  reads the data member QPointer<QObject> QQmlPropertyPrivate::object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_19QQmlPropertyPrivate6object(QQmlPropertyPrivate *self) {
+  return (self->object).data();
+}
+
+//  writes the data member QPointer<QObject> QQmlPropertyPrivate::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyPrivate6object(
+    QQmlPropertyPrivate *self,
+    QObject *value) {
+  self->object = QPointer<QObject>(value);
+}

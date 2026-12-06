@@ -19,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QDir, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QUrl
 else:
@@ -42,12 +42,12 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileDialogOptions that has a ritual and that Python
-  can call so far, 40 names in all: 'windowTitle', 'setWindowTitle',
-  'setOption', 'testOption', 'setOptions', 'options', 'filter', 'setFilter',
-  'setViewMode', 'viewMode', 'setFileMode', 'fileMode', 'setAcceptMode',
-  'acceptMode', 'setSidebarUrls', 'sidebarUrls', 'useDefaultNameFilters',
-  'setUseDefaultNameFilters', 'setNameFilters', 'nameFilters',
-  'setMimeTypeFilters', 'mimeTypeFilters', 'setDefaultSuffix',
+  can call so far, 42 names in all: 'create', 'clone', 'windowTitle',
+  'setWindowTitle', 'setOption', 'testOption', 'setOptions', 'options',
+  'filter', 'setFilter', 'setViewMode', 'viewMode', 'setFileMode',
+  'fileMode', 'setAcceptMode', 'acceptMode', 'setSidebarUrls', 'sidebarUrls',
+  'useDefaultNameFilters', 'setUseDefaultNameFilters', 'setNameFilters',
+  'nameFilters', 'setMimeTypeFilters', 'mimeTypeFilters', 'setDefaultSuffix',
   'defaultSuffix', 'setHistory', 'history', 'setLabelText', 'labelText',
   'isLabelExplicitlySet', 'initialDirectory', 'setInitialDirectory',
   'initiallySelectedMimeTypeFilter', 'setInitiallySelectedMimeTypeFilter',
@@ -63,10 +63,6 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QFileDialogOptions::~QFileDialogOptions()': the destructor: Python
     never removes a C++ QFileDialogOptions.
-  - Qt's 'QSharedPointer<QFileDialogOptions> QFileDialogOptions::create()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QSharedPointer<QFileDialogOptions> QFileDialogOptions::clone()
-    const': gives a type Python has no way to take yet.
   - Qt's 'writes the data member QFileDialogOptionsPrivate *
     QFileDialogOptions::d': a data member of a type Python has no way to hand
     over yet.
@@ -87,9 +83,6 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFileDialogOptions.
-  - Each name of Qt's QFileDialogOptions that has no cute function yet,
-    'clone', 'create', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QFileDialogOptions, each a class in here as
@@ -160,6 +153,31 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  def create() -> Optional[QFileDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFileDialogOptions>
+    QFileDialogOptions::create()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledialogoptions.html#create
+
+    Returns
+    -------
+
+    Optional[QFileDialogOptions]
+      The cute object the QSharedPointer<QFileDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFileDialogOptions> QFileDialogOptions::create()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QFileDialogOptions6createEv',
+    )
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QFileDialogOptions__qsp_QFileDialogOptions')
+
+  @staticmethod
   def defaultNameFilterString() -> str:
     """
     Calls Qt's 'QString QFileDialogOptions::defaultNameFilterString()'.
@@ -213,6 +231,28 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     #  reads the data member QFileDialogOptionsPrivate *
     #      QFileDialogOptions::d
     return self.uglySide.call('ritual_get_18QFileDialogOptions1d')
+
+  def clone(self) -> Optional[QFileDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFileDialogOptions>
+    QFileDialogOptions::clone() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledialogoptions.html#clone
+
+    Returns
+    -------
+
+    Optional[QFileDialogOptions]
+      The cute object the QSharedPointer<QFileDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFileDialogOptions> QFileDialogOptions::clone() const
+    address = self.uglySide.call('ritual_ZNK18QFileDialogOptions5cloneEv')
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QFileDialogOptions__qsp_QFileDialogOptions')
 
   def windowTitle(self) -> str:
     """
@@ -1071,25 +1111,3 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
         'elE',
         label.value,
     )
-
-  @staticmethod
-  def clone(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFileDialogOptions> QFileDialogOptions::clone()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileDialogOptions.clone' has no cute function yet. Qt's "
-        "'QSharedPointer<QFileDialogOptions> QFileDialogOptions::clone() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFileDialogOptions> QFileDialogOptions::create()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileDialogOptions.create' has no cute function yet. Qt's "
-        "'QSharedPointer<QFileDialogOptions> QFileDialogOptions::create()': "
-        "gives a type Python has no way to take yet.")

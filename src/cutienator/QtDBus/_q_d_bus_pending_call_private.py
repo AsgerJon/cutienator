@@ -56,14 +56,17 @@ class QDBusPendingCallPrivate(QSharedData):
   Python can call so far, 4 names in all: 'setReplyCallback',
   'waitForFinished', 'setMetaTypes', 'checkReceivedSignature'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QDBusPendingCallPrivate that Python can read are attributes, 8 in all:
-  'sentMessage', 'connection', 'metaTypes', 'methodIdx', 'watcherHelper',
-  'replyMessage', 'pending', 'expectedReplySignature'; see the section
-  'NAMESPACE'.
+  QDBusPendingCallPrivate that Python can read are attributes, 9 in all:
+  'sentMessage', 'connection', 'receiver', 'metaTypes', 'methodIdx',
+  'watcherHelper', 'replyMessage', 'pending', 'expectedReplySignature'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'writes the data member QPointer<QObject>
+    QDBusPendingCallPrivate::receiver': a data member of a type Python has no
+    way to hand over yet.
   - Qt's 'writes the data member DBusPendingCall *
     QDBusPendingCallPrivate::pending': a data member of a type Python has no
     way to hand over yet.
@@ -116,6 +119,7 @@ class QDBusPendingCallPrivate(QSharedData):
   #  changed has no function writing it, and writing it is refused.
   sentMessage = Field()
   connection = Field()
+  receiver = Field()
   metaTypes = Field()
   methodIdx = Field()
   watcherHelper = Field()
@@ -156,6 +160,20 @@ class QDBusPendingCallPrivate(QSharedData):
     )
     from . import QDBusConnectionPrivate
     return QDBusConnectionPrivate._cuteAt(address)
+
+  @receiver.GET
+  def _getReceiver(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QDBusPendingCallPrivate::receiver'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QDBusPendingCallPrivate::receiver
+    address = self.uglySide.call(
+        'ritual_get_23QDBusPendingCallPrivate8receiver',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @metaTypes.GET
   def _getMetaTypes(self) -> QList[QMetaType]:

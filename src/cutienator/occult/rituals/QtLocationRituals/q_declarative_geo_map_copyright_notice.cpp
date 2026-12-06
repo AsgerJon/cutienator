@@ -1285,3 +1285,26 @@ void ritual_set_33QDeclarativeGeoMapCopyrightNotice23m_userDefinedStyleSheet(
     bool value) {
   self->m_userDefinedStyleSheet = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomap_p.h>
+
+//  reads the data member QPointer<QDeclarativeGeoMap>
+//      QDeclarativeGeoMapCopyrightNotice::m_mapSource
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMap *ritual_get_33QDeclarativeGeoMapCopyrightNotice11m_mapSource(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return (self->m_mapSource).data();
+}
+
+//  writes the data member QPointer<QDeclarativeGeoMap>
+//      QDeclarativeGeoMapCopyrightNotice::m_mapSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice11m_mapSource(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    QDeclarativeGeoMap *value) {
+  self->m_mapSource = QPointer<QDeclarativeGeoMap>(value);
+}

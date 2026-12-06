@@ -643,3 +643,30 @@ void ritual_set_39QRandomAccessAsyncFileThreadPoolBackend19numProcessedBuffers(
 
 #endif  // QT_CONFIG(future) && QT_CONFIG(thread)
 #endif  // QT_CONFIG(async_io)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(async_io)
+#if QT_CONFIG(future) && QT_CONFIG(thread)
+
+//  reads the data member QPointer<QIOOperation>
+//      QRandomAccessAsyncFileThreadPoolBackend::m_currentOperation
+extern "C" Q_DECL_EXPORT
+QIOOperation *ritual_get_39QRandomAccessAsyncFileThreadPoolBackend18m_currentOperation(
+    QRandomAccessAsyncFileThreadPoolBackend *self) {
+  return (self->m_currentOperation).data();
+}
+
+//  writes the data member QPointer<QIOOperation>
+//      QRandomAccessAsyncFileThreadPoolBackend::m_currentOperation
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QRandomAccessAsyncFileThreadPoolBackend18m_currentOperation(
+    QRandomAccessAsyncFileThreadPoolBackend *self,
+    QIOOperation *value) {
+  self->m_currentOperation = QPointer<QIOOperation>(value);
+}
+
+#endif  // QT_CONFIG(future) && QT_CONFIG(thread)
+#endif  // QT_CONFIG(async_io)

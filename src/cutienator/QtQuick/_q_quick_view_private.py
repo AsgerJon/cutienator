@@ -64,9 +64,9 @@ class QQuickViewPrivate(QQuickWindowPrivate):
   'execute', 'itemGeometryChanged', 'initResize', 'updateSize',
   'setRootObject', 'init', 'rootObjectSize'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuickViewPrivate that Python
-  can read are attributes, 6 in all: 'source', 'component', 'resizeMode',
-  'initialSize', 'frameTimer', 'initialProperties'; see the section
-  'NAMESPACE'.
+  can read are attributes, 8 in all: 'root', 'source', 'engine', 'component',
+  'resizeMode', 'initialSize', 'frameTimer', 'initialProperties'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +78,12 @@ class QQuickViewPrivate(QQuickWindowPrivate):
     *QQuickViewPrivate::get(QQuickView *view)' takes.
   - Qt's 'QQuickViewPrivate::~QQuickViewPrivate()': the destructor: Python
     never removes a C++ QQuickViewPrivate.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickViewPrivate::root': a data member of a type Python has no way to
+    hand over yet.
+  - Qt's 'writes the data member QPointer<QQmlEngine>
+    QQuickViewPrivate::engine': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -178,7 +184,9 @@ class QQuickViewPrivate(QQuickWindowPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  root = Field()
   source = Field()
+  engine = Field()
   component = Field()
   resizeMode = Field()
   initialSize = Field()
@@ -191,6 +199,16 @@ class QQuickViewPrivate(QQuickWindowPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @root.GET
+  def _getRoot(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem> QQuickViewPrivate::root'.
+    """
+    #  reads the data member QPointer<QQuickItem> QQuickViewPrivate::root
+    address = self.uglySide.call('ritual_get_17QQuickViewPrivate4root')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
   @source.GET
   def _getSource(self) -> QUrl:
     """
@@ -202,6 +220,16 @@ class QQuickViewPrivate(QQuickWindowPrivate):
     address = self.uglySide.call('ritual_get_17QQuickViewPrivate6source')
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QPointer<QQmlEngine> QQuickViewPrivate::engine'.
+    """
+    #  reads the data member QPointer<QQmlEngine> QQuickViewPrivate::engine
+    address = self.uglySide.call('ritual_get_17QQuickViewPrivate6engine')
+    from ..QtQml import QQmlEngine
+    return QQmlEngine._cuteAt(address)
 
   @component.GET
   def _getComponent(self) -> Optional[QQmlComponent]:

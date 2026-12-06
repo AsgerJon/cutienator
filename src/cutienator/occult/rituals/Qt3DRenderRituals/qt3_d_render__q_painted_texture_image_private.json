@@ -38,6 +38,21 @@
     ],
     "ritual_set_10Qt3DRender27QPaintedTextureImagePrivate12m_generation": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_10Qt3DRender27QPaintedTextureImagePrivate18m_currentGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender27QPaintedTextureImagePrivate18m_currentGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_Qt3DRender_QPaintedTextureImagePrivate__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "address", "address"
+    ],
+    "ritual_share_Qt3DRender_QPaintedTextureImagePrivate__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QPaintedTextureImagePrivate__qsp_Qt3DRender_QTextureImageDataGenerator": [
+      "nothing", "address"
     ]
   }
 }

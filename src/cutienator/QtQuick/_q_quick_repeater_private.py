@@ -55,8 +55,9 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
   'applyDelegateChange', 'applyDelegateModelAccessChange', 'connectModel',
   'disconnectModel'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQuickRepeaterPrivate that Python can read are
-  attributes, 5 in all: 'ownModel', 'delegateValidated', 'explicitDelegate',
-  'explicitDelegateModelAccess', 'itemCount'; see the section 'NAMESPACE'.
+  attributes, 6 in all: 'model', 'ownModel', 'delegateValidated',
+  'explicitDelegate', 'explicitDelegateModelAccess', 'itemCount'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +66,9 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
     in Python what 'QQuickRepeater *QQuickRepeaterPrivate::q_func()' takes.
   - Qt's 'QQuickRepeaterPrivate::~QQuickRepeaterPrivate()': the destructor:
     Python never removes a C++ QQuickRepeaterPrivate.
+  - Qt's 'writes the data member QPointer<QQmlInstanceModel>
+    QQuickRepeaterPrivate::model': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -106,6 +110,7 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  model = Field()
   ownModel = Field()
   delegateValidated = Field()
   explicitDelegate = Field()
@@ -117,6 +122,18 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlInstanceModel>
+    QQuickRepeaterPrivate::model'.
+    """
+    #  reads the data member QPointer<QQmlInstanceModel>
+    #      QQuickRepeaterPrivate::model
+    address = self.uglySide.call('ritual_get_21QQuickRepeaterPrivate5model')
+    from ..QtQmlModels import QQmlInstanceModel
+    return QQmlInstanceModel._cuteAt(address)
 
   @ownModel.GET
   def _getOwnModel(self) -> bool:

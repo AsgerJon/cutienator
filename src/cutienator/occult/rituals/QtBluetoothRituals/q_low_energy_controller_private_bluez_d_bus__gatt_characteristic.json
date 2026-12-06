@@ -25,6 +25,36 @@
     ],
     "ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharacteristicD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic14characteristic": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic14characteristic": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic11charMonitor": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus18GattCharacteristic11charMonitor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgBluezGattCharacteristic1Interface": [
+      "address", "address"
+    ],
+    "ritual_share_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgBluezGattCharacteristic1Interface": [
+      "address", "address"
+    ],
+    "ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgBluezGattCharacteristic1Interface": [
+      "nothing", "address"
+    ],
+    "ritual_get_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface": [
+      "address", "address"
+    ],
+    "ritual_share_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface": [
+      "address", "address"
+    ],
+    "ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface": [
+      "nothing", "address"
     ]
   }
 }

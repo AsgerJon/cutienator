@@ -45,10 +45,10 @@ class QTextureImage(Qt3DRender.QAbstractTextureImage):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureImage that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'source',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'source',
   'status', 'isMirrored', 'setSource', 'setMirrored', 'sourceChanged',
-  'statusChanged', 'mirroredChanged', 'setStatus', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'statusChanged', 'mirroredChanged', 'setStatus', 'dataGenerator', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class QTextureImage(Qt3DRender.QAbstractTextureImage):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QTextureImage::~QTextureImage()': the destructor:
     Python never removes a C++ Qt3DRender::QTextureImage.
-  - Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::QTextureImage::dataGenerator() const': gives a type Python
-    has no way to take yet.
   - Qt's 'const QTextureImagePrivate *Qt3DRender::QTextureImage::d_func()
     const': takes in Python what 'QTextureImagePrivate
     *Qt3DRender::QTextureImage::d_func()' takes.
@@ -250,6 +247,35 @@ class QTextureImage(Qt3DRender.QAbstractTextureImage):
     return self.uglySide.call(
         'ritual_ZNK10Qt3DRender13QTextureImage10isMirroredEv',
     )
+
+  def dataGenerator(self) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
+    """
+    Calls Qt's 'QTextureImageDataGeneratorPtr
+    Qt3DRender::QTextureImage::dataGenerator() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtextureimage.html#dataGenerator
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageDataGenerator]
+      The cute object the
+      QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataGeneratorPtr
+    #      Qt3DRender::QTextureImage::dataGenerator() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender13QTextureImage13dataGeneratorEv',
+    )
+    return Qt3DRender.QTextureImageDataGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_QTextureImage__qsp_Qt3DRender_QTextureImageDataGen'
+            'erator'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,10 +21,10 @@ from ..occult import Rituals
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject
-  from ..QtGui import QFocusEvent, QFont, QKeyEvent
+  from ..QtGui import QFocusEvent, QFont, QFontDialogOptions, QKeyEvent
   from . import QQuickFontDialogImplAttached, QQuickFontDialogImplPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -32,6 +32,7 @@ else:
   #  see 'WAIT'.
   QFocusEvent = WAIT['QFocusEvent']
   QFont = WAIT['QFont']
+  QFontDialogOptions = WAIT['QFontDialogOptions']
   QKeyEvent = WAIT['QKeyEvent']
   QObject = WAIT['QObject']
 
@@ -49,11 +50,11 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickFontDialogImpl that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr',
-  'qmlAttachedProperties', 'currentFont', 'setCurrentFont', 'init',
-  'optionsChanged', 'currentFontChanged', 'keyReleaseEvent', 'focusOutEvent',
-  'itemChange', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 14 names in all: 'metaObject', 'tr',
+  'qmlAttachedProperties', 'options', 'setOptions', 'currentFont',
+  'setCurrentFont', 'init', 'optionsChanged', 'currentFontChanged',
+  'keyReleaseEvent', 'focusOutEvent', 'itemChange', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +65,6 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickFontDialogImpl::qt_qmlMarker_attached()': one of Qt's
     own inner workings.
-  - Qt's 'QSharedPointer<QFontDialogOptions> QQuickFontDialogImpl::options()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QQuickFontDialogImpl::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': names
-    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
   - Qt's 'const QQuickFontDialogImplPrivate *QQuickFontDialogImpl::d_func()
     const': takes in Python what 'QQuickFontDialogImplPrivate
     *QQuickFontDialogImpl::d_func()' takes.
@@ -92,9 +88,6 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickFontDialogImpl. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickFontDialogImpl that has no cute function yet,
-    'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +219,32 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def options(self) -> Optional[QFontDialogOptions]:
+    """
+    Calls Qt's 'QSharedPointer<QFontDialogOptions>
+    QQuickFontDialogImpl::options() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickfontdialogimpl.html#options
+
+    Returns
+    -------
+
+    Optional[QFontDialogOptions]
+      The cute object the QSharedPointer<QFontDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QFontDialogOptions> QQuickFontDialogImpl::options()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QQuickFontDialogImpl7optionsEv',
+    )
+    from ..QtGui import QFontDialogOptions
+    return QFontDialogOptions._cuteShared(
+        address,
+        'QtQuickDialogs2QuickImpl',
+        'QQuickFontDialogImpl__qsp_QFontDialogOptions')
+
   def currentFont(self) -> QFont:
     """
     Calls Qt's 'QFont QQuickFontDialogImpl::currentFont() const'.
@@ -249,6 +268,33 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QFontDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QFontDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QQuickFontDialogImpl::setOptions(const
+    QSharedPointer<QFontDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfontdialogimpl.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QFontDialogOptions]
+      Passed on as a QSharedPointer<QFontDialogOptions> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QQuickFontDialogImpl::setOptions(const
+    #      QSharedPointer<QFontDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN20QQuickFontDialogImpl10setOptionsERK14QSharedPointerI18Q'
+        'FontDialogOptionsE',
+        self._sharedOf(options, 'QtQuickDialogs2QuickImpl',
+        'QQuickFontDialogImpl__qsp_QFontDialogOptions'),
+    )
 
   @overload(QFont)
   @overload(QFont, bool)
@@ -478,28 +524,3 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN20QQuickFontDialogImpl6d_funcEv')
     from . import QQuickFontDialogImplPrivate
     return QQuickFontDialogImplPrivate._cuteAt(address)
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QFontDialogOptions> QQuickFontDialogImpl::options()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFontDialogImpl.options' has no cute function yet. Qt's "
-        "'QSharedPointer<QFontDialogOptions> "
-        "QQuickFontDialogImpl::options() const': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickFontDialogImpl::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': names
-    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFontDialogImpl.setOptions' has no cute function yet. Qt's "
-        "'void QQuickFontDialogImpl::setOptions(const "
-        "QSharedPointer<QFontDialogOptions> &options)': names "
-        "'QSharedPointer<QFontDialogOptions>', which has no cute class yet.")

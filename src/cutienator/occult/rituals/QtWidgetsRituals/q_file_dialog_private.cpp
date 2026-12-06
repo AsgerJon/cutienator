@@ -1592,3 +1592,71 @@ void ritual_set_18QFileDialogPrivate11sidebarUrls(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  reads the data member QPointer<QObject>
+//      QFileDialogPrivate::receiverToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18QFileDialogPrivate27receiverToDisconnectOnClose(
+    QFileDialogPrivate *self) {
+  return (self->receiverToDisconnectOnClose).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QFileDialogPrivate::receiverToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate27receiverToDisconnectOnClose(
+    QFileDialogPrivate *self,
+    QObject *value) {
+  self->receiverToDisconnectOnClose = QPointer<QObject>(value);
+}
+
+//  reads the data member QSharedPointer<QFileDialogOptions>
+//      QFileDialogPrivate::options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_get_18QFileDialogPrivate7options(
+    QFileDialogPrivate *self) {
+  return new QSharedPointer<QFileDialogOptions>(self->options);
+}
+
+//  writes the data member QSharedPointer<QFileDialogOptions>
+//      QFileDialogPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate7options(
+    QFileDialogPrivate *self,
+    const QSharedPointer<QFileDialogOptions> *value) {
+  self->options = value ? *value : QSharedPointer<QFileDialogOptions>();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFileDialogOptions *ritual_get_QFileDialogPrivate__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_share_QFileDialogPrivate__qsp_QFileDialogOptions(
+    QFileDialogOptions *self) {
+  return new QSharedPointer<QFileDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QFileDialogPrivate__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

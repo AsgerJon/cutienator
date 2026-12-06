@@ -40,6 +40,12 @@
     ],
     "ritual_set_18qdesigner_internal25ChangeTreeContentsCommand11m_iconCache": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeTreeContentsCommand12m_treeWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeTreeContentsCommand12m_treeWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

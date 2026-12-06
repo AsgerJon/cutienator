@@ -61,6 +61,18 @@
     ],
     "ritual_set_18qdesigner_internal18BreakLayoutCommand14m_propertyMask": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal18BreakLayoutCommand12m_layoutBase": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18BreakLayoutCommand12m_layoutBase": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18BreakLayoutCommand8m_layout": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18BreakLayoutCommand8m_layout": [
+      "nothing", "address", "address"
     ]
   }
 }

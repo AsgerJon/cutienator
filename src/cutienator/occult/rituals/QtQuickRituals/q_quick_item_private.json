@@ -805,6 +805,10 @@
     "ritual_get_17QQuickItemPrivate8szPolicy": ["address", "address"],
     "ritual_set_17QQuickItemPrivate8szPolicy": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickItemPrivate12subFocusItem": ["address", "address"],
+    "ritual_set_17QQuickItemPrivate12subFocusItem": [
+      "nothing", "address", "address"
     ]
   }
 }

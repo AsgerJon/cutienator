@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +54,16 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
   that Python can call so far, 12 names in all: 'object', 'role', 'state',
   'rect', 'isValid', 'childAt', 'childCount', 'indexOfChild', 'text',
   'setText', 'parent', 'child'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QAccessibleTableCornerButton that
+  Python can read are attributes, 1 in all: 'view'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QAbstractItemView>
+    QAccessibleTableCornerButton::view': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -92,12 +102,32 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleTableCornerButton, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  view = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @view.GET
+  def _getView(self) -> Optional[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractItemView>
+    QAccessibleTableCornerButton::view'.
+    """
+    #  reads the data member QPointer<QAbstractItemView>
+    #      QAccessibleTableCornerButton::view
+    address = self.uglySide.call(
+        'ritual_get_28QAccessibleTableCornerButton4view',
+    )
+    from . import QAbstractItemView
+    return QAbstractItemView._cuteAt(address)
 
   def object(self) -> Optional[QObject]:
     """

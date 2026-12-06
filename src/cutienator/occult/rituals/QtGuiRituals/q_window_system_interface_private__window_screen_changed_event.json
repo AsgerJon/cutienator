@@ -13,6 +13,18 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChangedEventC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6window": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6screen": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate24WindowScreenChangedEvent6screen": [
+      "nothing", "address", "address"
     ]
   }
 }

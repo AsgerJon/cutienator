@@ -76,10 +76,11 @@ class QQmlDelegateModelItem(QObject):
   'rowChanged', 'columnChanged', 'referenceSript', 'releaseScript'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQmlDelegateModelItem that Python
-  can read are attributes, 11 in all: 'm_incubationTask', 'm_delegate',
-  'm_groups', 'm_index', 'm_row', 'm_column', 'm_objectStrongRef',
-  'm_objectWeakRef', 'm_scriptRef', 'm_useStructuredModelData',
-  'm_persistentIndex'; see the section 'NAMESPACE'.
+  can read are attributes, 12 in all: 'm_object', 'm_incubationTask',
+  'm_delegate', 'm_groups', 'm_index', 'm_row', 'm_column',
+  'm_objectStrongRef', 'm_objectWeakRef', 'm_scriptRef',
+  'm_useStructuredModelData', 'm_persistentIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +111,9 @@ class QQmlDelegateModelItem(QObject):
     &QQmlDelegateModelItem::metaType() const': gives
     'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute class
     yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QQmlDelegateModelItem::m_object': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1065,6 +1069,7 @@ class QQmlDelegateModelItem(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_object = Field()
   m_incubationTask = Field()
   m_delegate = Field()
   m_groups = Field()
@@ -1082,6 +1087,19 @@ class QQmlDelegateModelItem(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QQmlDelegateModelItem::m_object'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QQmlDelegateModelItem::m_object
+    address = self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem8m_object',
+    )
+    return QObject._cuteAt(address)
 
   @m_incubationTask.GET
   def _getM_incubationTask(self) -> Optional[QQDMIncubationTask]:

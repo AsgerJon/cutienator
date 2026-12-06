@@ -66,7 +66,7 @@ class QHttpNetworkConnectionChannel(QObject):
   'isSocketWriting', 'isSocketWaiting', 'isSocketReading'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QHttpNetworkConnectionChannel that Python
-  can read are attributes, 28 in all: 'socket', 'ssl', 'isInitialized',
+  can read are attributes, 29 in all: 'socket', 'ssl', 'isInitialized',
   'waitingForPotentialAbort', 'needInvokeReceiveReply',
   'needInvokeReadyRead', 'needInvokeSendRequest', 'state', 'request',
   'reply', 'written', 'bytesTotal', 'resendCurrent', 'lastStatus',
@@ -74,7 +74,8 @@ class QHttpNetworkConnectionChannel(QObject):
   'proxyAuthenticator', 'authenticationCredentialsSent',
   'proxyCredentialsSent', 'switchedToHttp2', 'ignoreAllSslErrors',
   'ignoreSslErrorsList', 'sslConfiguration', 'pipeliningSupported',
-  'pipeline', 'networkLayerPreference', 'proxy'; see the section 'NAMESPACE'.
+  'pipeline', 'networkLayerPreference', 'connection', 'proxy'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +84,9 @@ class QHttpNetworkConnectionChannel(QObject):
     &pair)': names 'HttpMessagePair', which has no cute class yet.
   - Qt's 'writes the data member std::optional<QSslConfiguration>
     QHttpNetworkConnectionChannel::sslConfiguration': a data member of a type
+    Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QHttpNetworkConnection>
+    QHttpNetworkConnectionChannel::connection': a data member of a type
     Python has no way to hand over yet.
 
   What has no ritual
@@ -196,6 +200,7 @@ class QHttpNetworkConnectionChannel(QObject):
   pipeliningSupported = Field()
   pipeline = Field()
   networkLayerPreference = Field()
+  connection = Field()
   proxy = Field()
 
   #  Virtual Variables
@@ -559,6 +564,20 @@ class QHttpNetworkConnectionChannel(QObject):
     return QAbstractSocket.NetworkLayerProtocol(self.uglySide.call(
         'ritual_get_29QHttpNetworkConnectionChannel22networkLayerPreference',
     ))
+
+  @connection.GET
+  def _getConnection(self) -> Optional[QHttpNetworkConnection]:
+    """
+    Reads Qt's data member 'QPointer<QHttpNetworkConnection>
+    QHttpNetworkConnectionChannel::connection'.
+    """
+    #  reads the data member QPointer<QHttpNetworkConnection>
+    #      QHttpNetworkConnectionChannel::connection
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel10connection',
+    )
+    from . import QHttpNetworkConnection
+    return QHttpNetworkConnection._cuteAt(address)
 
   @proxy.GET
   def _getProxy(self) -> QNetworkProxy:

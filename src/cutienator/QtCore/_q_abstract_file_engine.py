@@ -23,12 +23,13 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QDirListing, QFileDevice, QIODeviceBase, QStringList
+from . import QFileDevice, QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from . import QAbstractFileEnginePrivate, QByteArray, QDateTime
+  from . import QAbstractFileEngineIterator, QAbstractFileEnginePrivate
+  from . import QByteArray, QDateTime
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,28 +51,25 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFileEngine that has a ritual and that
-  Python can call so far, 40 names in all: 'open', 'close', 'flush',
+  Python can call so far, 42 names in all: 'open', 'close', 'flush',
   'syncToDisk', 'size', 'pos', 'seek', 'isSequential', 'remove', 'copy',
   'rename', 'renameOverwrite', 'link', 'mkdir', 'rmdir', 'setSize',
   'caseSensitive', 'isRelativePath', 'fileFlags', 'setPermissions', 'id',
   'fileName', 'ownerId', 'owner', 'setFileTime', 'fileTime', 'setFileName',
-  'handle', 'cloneTo', 'atEnd', 'unmap', 'read', 'readLine', 'write',
-  'error', 'errorString', 'extension', 'supportsExtension', 'setError',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'handle', 'cloneTo', 'atEnd', 'unmap', 'endEntryList', 'read', 'readLine',
+  'write', 'error', 'errorString', 'extension', 'supportsExtension',
+  'create', 'setError', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractFileEngine::~QAbstractFileEngine()': the destructor:
     Python never removes a C++ QAbstractFileEngine.
-  - Qt's 'IteratorUniquePtr QAbstractFileEngine::endEntryList()': gives a
-    type Python has no way to take yet.
   - Qt's 'IteratorUniquePtr QAbstractFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
-    &filterNames)': gives a type Python has no way to take yet.
-  - Qt's 'std::unique_ptr<QAbstractFileEngine>
-    QAbstractFileEngine::create(const QString &fileName)': gives a type
-    Python has no way to take yet.
+    &filterNames)': names the enum 'QDirListing::IteratorFlag', whose class
+    cannot be named here.
   - Qt's 'const QAbstractFileEnginePrivate *QAbstractFileEngine::d_func()
     const': takes in Python what 'QAbstractFileEnginePrivate
     *QAbstractFileEngine::d_func()' takes.
@@ -94,8 +92,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractFileEngine.
   - Each name of Qt's QAbstractFileEngine that has no cute function yet,
-    'beginEntryList', 'create', 'endEntryList', 'map', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'beginEntryList', 'map', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractFileEngine, each a class in here as
@@ -961,6 +959,36 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  def create(fileName: str) -> Optional[QAbstractFileEngine]:
+    """
+    Calls Qt's 'std::unique_ptr<QAbstractFileEngine>
+    QAbstractFileEngine::create(const QString &fileName)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#create
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QAbstractFileEngine]
+      The object Qt gave out of its std::unique_ptr<QAbstractFileEngine>,
+      which Python owns from here on; None when there was none.
+    """
+    #  std::unique_ptr<QAbstractFileEngine> QAbstractFileEngine::create(const
+    #      QString &fileName)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN19QAbstractFileEngine6createERK7QString',
+        fileName,
+    )
+    return QAbstractFileEngine._cuteTaken(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2007,6 +2035,28 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     )
     return given, ptr.value
 
+  def endEntryList(self) -> Optional[QAbstractFileEngineIterator]:
+    """
+    Calls Qt's 'IteratorUniquePtr QAbstractFileEngine::endEntryList()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractfileengine.html#endEntryList
+
+    Returns
+    -------
+
+    Optional[QAbstractFileEngineIterator]
+      The object Qt gave out of its
+      std::unique_ptr<QAbstractFileEngineIterator>, which Python owns from
+      here on; None when there was none.
+    """
+    #  IteratorUniquePtr QAbstractFileEngine::endEntryList()
+    address = self.uglySide.call(
+        'ritual_ZN19QAbstractFileEngine12endEntryListEv',
+    )
+    from . import QAbstractFileEngineIterator
+    return QAbstractFileEngineIterator._cuteTaken(address)
+
   @overload(object, int)
   def read(self, data: object, maxlen: int) -> int:
     """
@@ -2152,38 +2202,15 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'IteratorUniquePtr QAbstractFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
-    &filterNames)': gives a type Python has no way to take yet.
+    &filterNames)': names the enum 'QDirListing::IteratorFlag', whose class
+    cannot be named here.
     """
     raise NotImplementedError(
         "'QAbstractFileEngine.beginEntryList' has no cute function yet. "
         "Qt's 'IteratorUniquePtr QAbstractFileEngine::beginEntryList(const "
         "QString &path, QDirListing::IteratorFlags filters, const "
-        "QStringList &filterNames)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'std::unique_ptr<QAbstractFileEngine>
-    QAbstractFileEngine::create(const QString &fileName)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.create' has no cute function yet. Qt's "
-        "'std::unique_ptr<QAbstractFileEngine> "
-        "QAbstractFileEngine::create(const QString &fileName)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def endEntryList(*__, **_) -> Never:
-    """
-    Qt's 'IteratorUniquePtr QAbstractFileEngine::endEntryList()': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.endEntryList' has no cute function yet. Qt's "
-        "'IteratorUniquePtr QAbstractFileEngine::endEntryList()': gives a "
-        "type Python has no way to take yet.")
+        "QStringList &filterNames)': names the enum "
+        "'QDirListing::IteratorFlag', whose class cannot be named here.")
 
   @staticmethod
   def map(*__, **_) -> Never:

@@ -53,8 +53,8 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   'remove_sys_qpa', 'addPlatformMenu'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's QSystemTrayIconPrivate that Python can read are attributes,
-  6 in all: 'icon', 'toolTip', 'sys', 'qpa_sys', 'visible', 'trayWatcher';
-  see the section 'NAMESPACE'.
+  7 in all: 'menu', 'icon', 'toolTip', 'sys', 'qpa_sys', 'visible',
+  'trayWatcher'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +62,9 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   - Qt's 'const QSystemTrayIcon *QSystemTrayIconPrivate::q_func() const':
     takes in Python what 'QSystemTrayIcon *QSystemTrayIconPrivate::q_func()'
     takes.
+  - Qt's 'writes the data member QPointer<QMenu>
+    QSystemTrayIconPrivate::menu': a data member of a type Python has no way
+    to hand over yet.
   - Qt's 'writes the data member QSystemTrayIconSys *
     QSystemTrayIconPrivate::sys': a data member of a type Python has no way
     to hand over yet.
@@ -122,6 +125,7 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  menu = Field()
   icon = Field()
   toolTip = Field()
   sys = Field()
@@ -134,6 +138,16 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @menu.GET
+  def _getMenu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu> QSystemTrayIconPrivate::menu'.
+    """
+    #  reads the data member QPointer<QMenu> QSystemTrayIconPrivate::menu
+    address = self.uglySide.call('ritual_get_22QSystemTrayIconPrivate4menu')
+    from . import QMenu
+    return QMenu._cuteAt(address)
 
   @icon.GET
   def _getIcon(self) -> QIcon:

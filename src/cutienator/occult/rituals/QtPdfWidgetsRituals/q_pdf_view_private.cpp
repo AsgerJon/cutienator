@@ -726,3 +726,42 @@ void ritual_set_15QPdfViewPrivate18m_screenResolution(
     qreal value) {
   self->m_screenResolution = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtPdf/qpdfdocument.h>
+#include <QtPdf/qpdfsearchmodel.h>
+
+//  reads the data member QPointer<QPdfDocument> QPdfViewPrivate::m_document
+extern "C" Q_DECL_EXPORT
+QPdfDocument *ritual_get_15QPdfViewPrivate10m_document(
+    QPdfViewPrivate *self) {
+  return (self->m_document).data();
+}
+
+//  writes the data member QPointer<QPdfDocument> QPdfViewPrivate::m_document
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate10m_document(
+    QPdfViewPrivate *self,
+    QPdfDocument *value) {
+  self->m_document = QPointer<QPdfDocument>(value);
+}
+
+//  reads the data member QPointer<QPdfSearchModel>
+//      QPdfViewPrivate::m_searchModel
+extern "C" Q_DECL_EXPORT
+QPdfSearchModel *ritual_get_15QPdfViewPrivate13m_searchModel(
+    QPdfViewPrivate *self) {
+  return (self->m_searchModel).data();
+}
+
+//  writes the data member QPointer<QPdfSearchModel>
+//      QPdfViewPrivate::m_searchModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfViewPrivate13m_searchModel(
+    QPdfViewPrivate *self,
+    QPdfSearchModel *value) {
+  self->m_searchModel = QPointer<QPdfSearchModel>(value);
+}

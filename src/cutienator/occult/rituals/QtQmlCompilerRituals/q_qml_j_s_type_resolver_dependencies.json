@@ -9,6 +9,51 @@
     "ritual_ZN30QQmlJSTypeResolverDependenciesC1Ev": ["address"],
     "ritual_ZN30QQmlJSTypeResolverDependenciesC1ERKS_": [
       "address", "address"
+    ],
+    "ritual_get_30QQmlJSTypeResolverDependencies8importer": [
+      "address", "address"
+    ],
+    "ritual_set_30QQmlJSTypeResolverDependencies8importer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQmlJSTypeResolverDependencies6mapper": [
+      "address", "address"
+    ],
+    "ritual_set_30QQmlJSTypeResolverDependencies6mapper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQmlJSTypeResolverDependencies6logger": [
+      "address", "address"
+    ],
+    "ritual_set_30QQmlJSTypeResolverDependencies6logger": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQmlJSTypeResolverDependencies__ssp_QQmlJSImporter": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlJSTypeResolverDependencies__ssp_QQmlJSImporter": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlJSTypeResolverDependencies__ssp_QQmlJSImporter": [
+      "nothing", "address"
+    ],
+    "ritual_get_QQmlJSTypeResolverDependencies__ssp_QQmlJSResourceFileMapper": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlJSTypeResolverDependencies__ssp_QQmlJSResourceFileMapper": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlJSTypeResolverDependencies__ssp_QQmlJSResourceFileMapper": [
+      "nothing", "address"
+    ],
+    "ritual_get_QQmlJSTypeResolverDependencies__ssp_QQmlJSLogger": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlJSTypeResolverDependencies__ssp_QQmlJSLogger": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlJSTypeResolverDependencies__ssp_QQmlJSLogger": [
+      "nothing", "address"
     ]
   }
 }

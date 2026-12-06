@@ -1639,3 +1639,31 @@ void ritual_drop_Q3DGraphsWidgetItem__QSharedPointer_QQuickItemGrabResult(
     QSharedPointer<QQuickItemGrabResult> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/qquickitemgrabresult.h>
+
+//  a QSharedPointer<QQuickItemGrabResult> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QQuickItemGrabResult *ritual_get_Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult(
+    QSharedPointer<QQuickItemGrabResult> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QQuickItemGrabResult> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QQuickItemGrabResult> *ritual_share_Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult(
+    QQuickItemGrabResult *self) {
+  return new QSharedPointer<QQuickItemGrabResult>(self);
+}
+
+//  a QSharedPointer<QQuickItemGrabResult> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult(
+    QSharedPointer<QQuickItemGrabResult> *self) {
+  delete self;
+}

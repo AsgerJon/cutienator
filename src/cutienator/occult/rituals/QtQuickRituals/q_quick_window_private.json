@@ -380,6 +380,12 @@
     ],
     "ritual_set_19QQuickWindowPrivate15parentlessItems": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate16windowPaletteRef": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate16windowPaletteRef": [
+      "nothing", "address", "address"
     ]
   }
 }

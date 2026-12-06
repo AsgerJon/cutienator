@@ -42,14 +42,17 @@ class QSSGRenderItem2D(QSSGRenderNode):
 
   No function of Qt's QSSGRenderItem2D yet. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QSSGRenderItem2D that Python
-  can read are attributes, 1 in all: 'm_rootNode'; see the section
-  'NAMESPACE'.
+  can read are attributes, 2 in all: 'm_rootNode', 'm_frontEndObject'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderItem2D::~QSSGRenderItem2D()': the destructor: Python
     never removes a C++ QSSGRenderItem2D.
+  - Qt's 'writes the data member QPointer<QObject>
+    QSSGRenderItem2D::m_frontEndObject': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -92,6 +95,7 @@ class QSSGRenderItem2D(QSSGRenderNode):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_rootNode = Field()
+  m_frontEndObject = Field()
 
   #  Virtual Variables
 
@@ -108,6 +112,20 @@ class QSSGRenderItem2D(QSSGRenderNode):
     address = self.uglySide.call('ritual_get_16QSSGRenderItem2D10m_rootNode')
     from ..QtQuick import QSGRootNode
     return QSGRootNode._cuteAt(address)
+
+  @m_frontEndObject.GET
+  def _getM_frontEndObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QSSGRenderItem2D::m_frontEndObject'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QSSGRenderItem2D::m_frontEndObject
+    address = self.uglySide.call(
+        'ritual_get_16QSSGRenderItem2D16m_frontEndObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

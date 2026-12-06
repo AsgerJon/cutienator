@@ -1436,3 +1436,26 @@ void ritual_set_19QQuickWindowPrivate15parentlessItems(
     const QSet<QQuickItem *> *value) {
   self->parentlessItems = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickpalette_p.h>
+
+//  reads the data member QPointer<QQuickPalette>
+//      QQuickWindowPrivate::windowPaletteRef
+extern "C" Q_DECL_EXPORT
+QQuickPalette *ritual_get_19QQuickWindowPrivate16windowPaletteRef(
+    QQuickWindowPrivate *self) {
+  return (self->windowPaletteRef).data();
+}
+
+//  writes the data member QPointer<QQuickPalette>
+//      QQuickWindowPrivate::windowPaletteRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate16windowPaletteRef(
+    QQuickWindowPrivate *self,
+    QQuickPalette *value) {
+  self->windowPaletteRef = QPointer<QQuickPalette>(value);
+}

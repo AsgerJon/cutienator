@@ -56,15 +56,28 @@ class QMediaPlayerPrivate(QObjectPrivate):
   Python can call so far, 8 names in all: 'q_func', 'get', 'setMedia',
   'trackMetaData', 'setState', 'setStatus', 'setError', 'setVideoSink'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QMediaPlayerPrivate that Python can read are attributes, 6 in all:
-  'control', 'qrcMedia', 'source', 'stream', 'playbackOptions', 'state'; see
-  the section 'NAMESPACE'.
+  QMediaPlayerPrivate that Python can read are attributes, 10 in all:
+  'control', 'audioBufferOutput', 'audioOutput', 'videoSink', 'videoOutput',
+  'qrcMedia', 'source', 'stream', 'playbackOptions', 'state'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QMediaPlayer *QMediaPlayerPrivate::q_func() const': takes in
     Python what 'QMediaPlayer *QMediaPlayerPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QAudioBufferOutput>
+    QMediaPlayerPrivate::audioBufferOutput': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QAudioOutput>
+    QMediaPlayerPrivate::audioOutput': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QVideoSink>
+    QMediaPlayerPrivate::videoSink': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QMediaPlayerPrivate::videoOutput': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -138,6 +151,10 @@ class QMediaPlayerPrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   control = Field()
+  audioBufferOutput = Field()
+  audioOutput = Field()
+  videoSink = Field()
+  videoOutput = Field()
   qrcMedia = Field()
   source = Field()
   stream = Field()
@@ -160,6 +177,62 @@ class QMediaPlayerPrivate(QObjectPrivate):
     #      QMediaPlayerPrivate::control
     address = self.uglySide.call('ritual_get_19QMediaPlayerPrivate7control')
     return QPlatformMediaPlayer._cuteAt(address)
+
+  @audioBufferOutput.GET
+  def _getAudioBufferOutput(self) -> Optional[QAudioBufferOutput]:
+    """
+    Reads Qt's data member 'QPointer<QAudioBufferOutput>
+    QMediaPlayerPrivate::audioBufferOutput'.
+    """
+    #  reads the data member QPointer<QAudioBufferOutput>
+    #      QMediaPlayerPrivate::audioBufferOutput
+    address = self.uglySide.call(
+        'ritual_get_19QMediaPlayerPrivate17audioBufferOutput',
+    )
+    from . import QAudioBufferOutput
+    return QAudioBufferOutput._cuteAt(address)
+
+  @audioOutput.GET
+  def _getAudioOutput(self) -> Optional[QAudioOutput]:
+    """
+    Reads Qt's data member 'QPointer<QAudioOutput>
+    QMediaPlayerPrivate::audioOutput'.
+    """
+    #  reads the data member QPointer<QAudioOutput>
+    #      QMediaPlayerPrivate::audioOutput
+    address = self.uglySide.call(
+        'ritual_get_19QMediaPlayerPrivate11audioOutput',
+    )
+    from . import QAudioOutput
+    return QAudioOutput._cuteAt(address)
+
+  @videoSink.GET
+  def _getVideoSink(self) -> Optional[QVideoSink]:
+    """
+    Reads Qt's data member 'QPointer<QVideoSink>
+    QMediaPlayerPrivate::videoSink'.
+    """
+    #  reads the data member QPointer<QVideoSink>
+    #      QMediaPlayerPrivate::videoSink
+    address = self.uglySide.call(
+        'ritual_get_19QMediaPlayerPrivate9videoSink',
+    )
+    from . import QVideoSink
+    return QVideoSink._cuteAt(address)
+
+  @videoOutput.GET
+  def _getVideoOutput(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QMediaPlayerPrivate::videoOutput'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QMediaPlayerPrivate::videoOutput
+    address = self.uglySide.call(
+        'ritual_get_19QMediaPlayerPrivate11videoOutput',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @qrcMedia.GET
   def _getQrcMedia(self) -> QUrl:

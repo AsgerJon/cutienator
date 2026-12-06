@@ -96,3 +96,62 @@ extern "C" Q_DECL_EXPORT
 QSGTransform *ritual_ZN12QSGTransformC1ERKS_(const QSGTransform *other) {
   return new QSGTransform(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSharedPointer<QMatrix4x4>
+//      QSGTransform::m_matrixPtr
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMatrix4x4> *ritual_get_12QSGTransform11m_matrixPtr(
+    QSGTransform *self) {
+  return new QSharedPointer<QMatrix4x4>(self->m_matrixPtr);
+}
+
+//  writes the data member QSharedPointer<QMatrix4x4>
+//      QSGTransform::m_matrixPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSGTransform11m_matrixPtr(
+    QSGTransform *self,
+    const QSharedPointer<QMatrix4x4> *value) {
+  self->m_matrixPtr = value ? *value : QSharedPointer<QMatrix4x4>();
+}
+
+//  reads the data member QSharedPointer<QMatrix4x4>
+//      QSGTransform::m_invertedPtr
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMatrix4x4> *ritual_get_12QSGTransform13m_invertedPtr(
+    QSGTransform *self) {
+  return new QSharedPointer<QMatrix4x4>(self->m_invertedPtr);
+}
+
+//  writes the data member QSharedPointer<QMatrix4x4>
+//      QSGTransform::m_invertedPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSGTransform13m_invertedPtr(
+    QSGTransform *self,
+    const QSharedPointer<QMatrix4x4> *value) {
+  self->m_invertedPtr = value ? *value : QSharedPointer<QMatrix4x4>();
+}
+
+//  a QSharedPointer<QMatrix4x4> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_QSGTransform__qsp_QMatrix4x4(
+    QSharedPointer<QMatrix4x4> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QMatrix4x4> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QMatrix4x4> *ritual_share_QSGTransform__qsp_QMatrix4x4(
+    QMatrix4x4 *self) {
+  return new QSharedPointer<QMatrix4x4>(self);
+}
+
+//  a QSharedPointer<QMatrix4x4> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSGTransform__qsp_QMatrix4x4(
+    QSharedPointer<QMatrix4x4> *self) {
+  delete self;
+}

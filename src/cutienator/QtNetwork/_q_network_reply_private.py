@@ -49,8 +49,8 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
   Every function of Qt's QNetworkReplyPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'setManager', 'q_func'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QNetworkReplyPrivate that Python can read are attributes, 10 in all:
-  'request', 'originalRequest', 'url', 'readBufferMaxSize',
+  QNetworkReplyPrivate that Python can read are attributes, 11 in all:
+  'request', 'originalRequest', 'url', 'manager', 'readBufferMaxSize',
   'downloadProgressSignalChoke', 'uploadProgressSignalChoke',
   'emitAllUploadProgressSignals', 'operation', 'errorCode', 'isFinished'; see
   the section 'NAMESPACE'.
@@ -60,6 +60,9 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
 
   - Qt's 'const QNetworkReply *QNetworkReplyPrivate::q_func() const': takes
     in Python what 'QNetworkReply *QNetworkReplyPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QNetworkAccessManager>
+    QNetworkReplyPrivate::manager': a data member of a type Python has no way
+    to hand over yet.
 
   What to expect
   --------------
@@ -164,6 +167,7 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
   request = Field()
   originalRequest = Field()
   url = Field()
+  manager = Field()
   readBufferMaxSize = Field()
   downloadProgressSignalChoke = Field()
   uploadProgressSignalChoke = Field()
@@ -218,6 +222,17 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
     address = self.uglySide.call('ritual_get_20QNetworkReplyPrivate3url')
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @manager.GET
+  def _getManager(self) -> Optional[QNetworkAccessManager]:
+    """
+    Reads Qt's data member 'QPointer<QNetworkAccessManager>
+    QNetworkReplyPrivate::manager'.
+    """
+    #  reads the data member QPointer<QNetworkAccessManager>
+    #      QNetworkReplyPrivate::manager
+    address = self.uglySide.call('ritual_get_20QNetworkReplyPrivate7manager')
+    return QNetworkAccessManager._cuteAt(address)
 
   @readBufferMaxSize.GET
   def _getReadBufferMaxSize(self) -> int:

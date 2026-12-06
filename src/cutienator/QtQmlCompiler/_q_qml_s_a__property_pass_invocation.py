@@ -20,8 +20,11 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
@@ -39,8 +42,8 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQmlSA::PropertyPassInvocation yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlSA::PropertyPassInvocation that Python can read are attributes, 2 in
-  all: 'property', 'allowInheritance'; see the section 'NAMESPACE'.
+  QQmlSA::PropertyPassInvocation that Python can read are attributes, 3 in
+  all: 'property', 'pass_', 'allowInheritance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,6 +51,9 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlSA::PropertyPassInvocation::~PropertyPassInvocation()': the
     destructor: Python removes its C++ QQmlSA::PropertyPassInvocation by it,
     and has no other use for it.
+  - Qt's 'writes the data member std::shared_ptr<QQmlSA::PropertyPass>
+    QQmlSA::PropertyPassInvocation::pass': a data member of a type Python has
+    no way to hand over yet.
 
   What to expect
   --------------
@@ -91,6 +97,7 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   property = Field()
+  pass_ = Field()
   allowInheritance = Field()
 
   #  Virtual Variables
@@ -109,6 +116,22 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_6QQmlSA22PropertyPassInvocation8property',
     )
+
+  @pass_.GET
+  def _getPass_(self) -> Optional[QQmlSA.PropertyPass]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QQmlSA::PropertyPass>
+    QQmlSA::PropertyPassInvocation::pass'.
+    """
+    #  reads the data member std::shared_ptr<QQmlSA::PropertyPass>
+    #      QQmlSA::PropertyPassInvocation::pass
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA22PropertyPassInvocation4pass',
+    )
+    return QQmlSA.PropertyPass._cuteShared(
+        address,
+        'QtQmlCompiler',
+        'QQmlSA_PropertyPassInvocation__ssp_QQmlSA_PropertyPass')
 
   @allowInheritance.GET
   def _getAllowInheritance(self) -> bool:

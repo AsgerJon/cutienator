@@ -29,7 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QXmlStreamAttributes
-  from . import QSvgCssAnimation, QSvgNode
+  from . import QSvgCssAnimation, QSvgCssEasing, QSvgNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -55,11 +55,12 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgCssHandler that has a ritual and that Python can
-  call so far, 6 names in all: 'createAnimation', 'collectAnimations',
+  call so far, 8 names in all: 'createAnimation', 'collectAnimations',
   'parseStyleSheet', 'parseDecltoString', 'parseCSStoXMLAttrs',
-  'styleLookup'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QSvgCssHandler that Python can read are attributes, 1
-  in all: 'm_selector'; see the section 'NAMESPACE'.
+  'styleLookup', 'createEasingFromKeyword', 'createStepsEasing'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSvgCssHandler that Python can read are attributes, 1 in all: 'm_selector';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,12 +71,6 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     QSvgCssHandler::createEasing(QSvgCssValues::EasingFunction
     easingFunction, const QSvgCssValues::EasingValues &values)': names
     'QSvgCssValues::EasingValues', which has no cute class yet.
-  - Qt's 'QSvgCssEasingPtr
-    QSvgCssHandler::createEasingFromKeyword(QSvgCssValues::EasingFunction
-    easingFunction)': gives a type Python has no way to take yet.
-  - Qt's 'QSvgCssEasingPtr QSvgCssHandler::createStepsEasing(const
-    QSvgCssValues::StepValues &values)': gives a type Python has no way to
-    take yet.
 
   What to expect
   --------------
@@ -90,8 +85,8 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   - A function giving a QSvgCssHandler back gives a copy the ritual made for
     Python, in a new cute QSvgCssHandler.
   - Each name of Qt's QSvgCssHandler that has no cute function yet,
-    'createEasing', 'createEasingFromKeyword', 'createStepsEasing', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'createEasing', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +124,81 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
         'E',
         CuteMixin._valueOf(decl),
     )
+
+  @staticmethod
+  @overload(QSvgCssValues.EasingFunction)
+  def createEasingFromKeyword(
+      easingFunction: QSvgCssValues.EasingFunction,
+  ) -> Optional[QSvgCssEasing]:
+    """
+    Calls Qt's 'QSvgCssEasingPtr
+    QSvgCssHandler::createEasingFromKeyword(QSvgCssValues::EasingFunction
+    easingFunction)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcsshandler.html#createEasingFromKeyword
+
+    Parameters
+    ----------
+
+    easingFunction : QSvgCssValues.EasingFunction
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QSvgCssEasing]
+      The object Qt gave out of its std::unique_ptr<QSvgCssEasing>, which
+      Python owns from here on; None when there was none.
+    """
+    #  QSvgCssEasingPtr
+    #      QSvgCssHandler::createEasingFromKeyword(QSvgCssValues::
+    #      EasingFunction easingFunction)
+    address = Rituals.callFrom(
+        'QtSvg',
+        'ritual_ZN14QSvgCssHandler23createEasingFromKeywordEN13QSvgCssValue'
+        's14EasingFunctionE',
+        easingFunction.value,
+    )
+    from . import QSvgCssEasing
+    return QSvgCssEasing._cuteTaken(address)
+
+  @staticmethod
+  @overload(WAIT['QSvgCssValues.StepValues'])
+  def createStepsEasing(
+      values: QSvgCssValues.StepValues,
+  ) -> Optional[QSvgCssEasing]:
+    """
+    Calls Qt's 'QSvgCssEasingPtr QSvgCssHandler::createStepsEasing(const
+    QSvgCssValues::StepValues &values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcsshandler.html#createStepsEasing
+
+    Parameters
+    ----------
+
+    values : QSvgCssValues.StepValues
+      Passed on as a value: Qt reads the C++ QSvgCssValues::StepValues, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QSvgCssEasing]
+      The object Qt gave out of its std::unique_ptr<QSvgCssEasing>, which
+      Python owns from here on; None when there was none.
+    """
+    #  QSvgCssEasingPtr QSvgCssHandler::createStepsEasing(const
+    #      QSvgCssValues::StepValues &values)
+    address = Rituals.callFrom(
+        'QtSvg',
+        'ritual_ZN14QSvgCssHandler17createStepsEasingERKN13QSvgCssValues10S'
+        'tepValuesE',
+        CuteMixin._valueOf(values),
+    )
+    from . import QSvgCssEasing
+    return QSvgCssEasing._cuteTaken(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,29 +517,3 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
         "QSvgCssHandler::createEasing(QSvgCssValues::EasingFunction "
         "easingFunction, const QSvgCssValues::EasingValues &values)': names "
         "'QSvgCssValues::EasingValues', which has no cute class yet.")
-
-  @staticmethod
-  def createEasingFromKeyword(*__, **_) -> Never:
-    """
-    Qt's 'QSvgCssEasingPtr
-    QSvgCssHandler::createEasingFromKeyword(QSvgCssValues::EasingFunction
-    easingFunction)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgCssHandler.createEasingFromKeyword' has no cute function yet. "
-        "Qt's 'QSvgCssEasingPtr "
-        "QSvgCssHandler::createEasingFromKeyword(QSvgCssValues::EasingFuncti"
-        "on easingFunction)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def createStepsEasing(*__, **_) -> Never:
-    """
-    Qt's 'QSvgCssEasingPtr QSvgCssHandler::createStepsEasing(const
-    QSvgCssValues::StepValues &values)': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgCssHandler.createStepsEasing' has no cute function yet. Qt's "
-        "'QSvgCssEasingPtr QSvgCssHandler::createStepsEasing(const "
-        "QSvgCssValues::StepValues &values)': gives a type Python has no "
-        "way to take yet.")

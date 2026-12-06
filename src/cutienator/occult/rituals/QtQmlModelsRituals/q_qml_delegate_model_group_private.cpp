@@ -243,3 +243,30 @@ void ritual_ZN29QQmlDelegateModelGroupPrivate17destroyingPackageEP13QQuickPackag
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QPointer<QQmlDelegateModel>
+//      QQmlDelegateModelGroupPrivate::model
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel *ritual_get_29QQmlDelegateModelGroupPrivate5model(
+    QQmlDelegateModelGroupPrivate *self) {
+  return (self->model).data();
+}
+
+//  writes the data member QPointer<QQmlDelegateModel>
+//      QQmlDelegateModelGroupPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelGroupPrivate5model(
+    QQmlDelegateModelGroupPrivate *self,
+    QQmlDelegateModel *value) {
+  self->model = QPointer<QQmlDelegateModel>(value);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

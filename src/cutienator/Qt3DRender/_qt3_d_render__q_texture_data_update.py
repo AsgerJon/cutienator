@@ -35,8 +35,8 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureDataUpdate that has a ritual and
-  that Python can call so far, 15 names in all: 'swap', 'x', 'y', 'z',
-  'layer', 'mipLevel', 'face', 'setX', 'setY', 'setZ', 'setLayer',
+  that Python can call so far, 16 names in all: 'swap', 'x', 'y', 'z',
+  'layer', 'mipLevel', 'face', 'data', 'setX', 'setY', 'setZ', 'setLayer',
   'setMipLevel', 'setFace', '__eq__', 'd_func'. It can be made from Python,
   in 2 ways; see '__init__'.
 
@@ -52,8 +52,6 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::QTextureDataUpdate::~QTextureDataUpdate()': the
     destructor: Python removes its C++ Qt3DRender::QTextureDataUpdate by it,
     and has no other use for it.
-  - Qt's 'QTextureImageDataPtr Qt3DRender::QTextureDataUpdate::data() const':
-    gives a type Python has no way to take yet.
   - Qt's 'void Qt3DRender::QTextureDataUpdate::setData(const
     QTextureImageDataPtr &data)': names 'Qt3DRender::QTextureImageDataPtr',
     which has no cute class yet.
@@ -75,7 +73,7 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DRender::QTextureDataUpdate back gives a copy the
     ritual made for Python, in a new cute Qt3DRender::QTextureDataUpdate.
   - Each name of Qt's Qt3DRender::QTextureDataUpdate that has no cute
-    function yet, 'data', 'setData', holds a function that raises
+    function yet, 'setData', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -189,6 +187,31 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     return Qt3DRender.QAbstractTexture.CubeMapFace(self.uglySide.call(
         'ritual_ZNK10Qt3DRender18QTextureDataUpdate4faceEv',
     ))
+
+  def data(self) -> Optional[Qt3DRender.QTextureImageData]:
+    """
+    Calls Qt's 'QTextureImageDataPtr Qt3DRender::QTextureDataUpdate::data()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturedataupdate.html#data
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageData]
+      The cute object the QSharedPointer<Qt3DRender::QTextureImageData> Qt
+      gave back points at, which holds a copy of it, so the object lives as
+      long as Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataPtr Qt3DRender::QTextureDataUpdate::data() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender18QTextureDataUpdate4dataEv',
+    )
+    return Qt3DRender.QTextureImageData._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,17 +489,6 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10Qt3DRender18QTextureDataUpdate6d_funcEv',
     )
     return Qt3DRender.QTextureDataUpdatePrivate._cuteAt(address)
-
-  @staticmethod
-  def data(*__, **_) -> Never:
-    """
-    Qt's 'QTextureImageDataPtr Qt3DRender::QTextureDataUpdate::data() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTextureDataUpdate.data' has no cute function yet. "
-        "Qt's 'QTextureImageDataPtr Qt3DRender::QTextureDataUpdate::data() "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def setData(*__, **_) -> Never:

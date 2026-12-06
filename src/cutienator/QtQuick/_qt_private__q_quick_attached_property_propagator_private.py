@@ -68,8 +68,8 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
   'firstCppMetaObject', 'findAttachedParent', 'findAttachedChildren',
   'findAttachedItem'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QtPrivate::QQuickAttachedPropertyPropagatorPrivate
-  that Python can read are attributes, 2 in all: 'attachedChildren',
-  'attacherMetaObject'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 3 in all: 'attachedChildren',
+  'attachedParent', 'attacherMetaObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +78,9 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
     *QtPrivate::QQuickAttachedPropertyPropagatorPrivate::q_func() const':
     takes in Python what 'QQuickAttachedPropertyPropagator
     *QtPrivate::QQuickAttachedPropertyPropagatorPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QQuickAttachedPropertyPropagator>
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attachedParent': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -351,6 +354,7 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   attachedChildren = Field()
+  attachedParent = Field()
   attacherMetaObject = Field()
 
   #  Virtual Variables
@@ -379,6 +383,23 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
         'tachedChildren',
     )
     return QList[QtPrivate.QQuickAttachedPropertyPropagator]._cuteInside(address, self)
+
+  @attachedParent.GET
+  def _getAttachedParent(
+      self,
+  ) -> Optional[QtPrivate.QQuickAttachedPropertyPropagator]:
+    """
+    Reads Qt's data member
+    'QPointer<QtPrivate::QQuickAttachedPropertyPropagator>
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attachedParent'.
+    """
+    #  reads the data member QPointer<QQuickAttachedPropertyPropagator>
+    #      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attachedParent
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate14at'
+        'tachedParent',
+    )
+    return QtPrivate.QQuickAttachedPropertyPropagator._cuteAt(address)
 
   @attacherMetaObject.GET
   def _getAttacherMetaObject(self) -> Optional[QMetaObject]:

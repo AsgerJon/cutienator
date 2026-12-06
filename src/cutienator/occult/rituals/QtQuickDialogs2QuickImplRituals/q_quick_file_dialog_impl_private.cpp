@@ -781,3 +781,52 @@ void ritual_set_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet(
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QSharedPointer<QFileDialogOptions>
+//      QQuickFileDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_get_27QQuickFileDialogImplPrivate7options(
+    QQuickFileDialogImplPrivate *self) {
+  return new QSharedPointer<QFileDialogOptions>(self->options);
+}
+
+//  writes the data member QSharedPointer<QFileDialogOptions>
+//      QQuickFileDialogImplPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate7options(
+    QQuickFileDialogImplPrivate *self,
+    const QSharedPointer<QFileDialogOptions> *value) {
+  self->options = value ? *value : QSharedPointer<QFileDialogOptions>();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFileDialogOptions *ritual_get_QQuickFileDialogImplPrivate__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFileDialogOptions> *ritual_share_QQuickFileDialogImplPrivate__qsp_QFileDialogOptions(
+    QFileDialogOptions *self) {
+  return new QSharedPointer<QFileDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFileDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickFileDialogImplPrivate__qsp_QFileDialogOptions(
+    QSharedPointer<QFileDialogOptions> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

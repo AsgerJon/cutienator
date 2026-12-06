@@ -500,6 +500,14 @@
     "ritual_get_18QDeclarativeGeoMap13m_visibleArea": ["address", "address"],
     "ritual_set_18QDeclarativeGeoMap13m_visibleArea": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap5m_map": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap5m_map": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDeclarativeGeoMap12m_copyrights": ["address", "address"],
+    "ritual_set_18QDeclarativeGeoMap12m_copyrights": [
+      "nothing", "address", "address"
     ]
   }
 }

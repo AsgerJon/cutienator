@@ -67,7 +67,15 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   'keyBindingsForAction', 'verticalHeader', 'horizontalHeader', 'selectCell',
   'unselectCell'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QAccessibleTableCell that Python can read are
-  attributes, 2 in all: 'm_index', 'm_role'; see the section 'NAMESPACE'.
+  attributes, 3 in all: 'view', 'm_index', 'm_role'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QAbstractItemView>
+    QAccessibleTableCell::view': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -115,6 +123,7 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  view = Field()
   m_index = Field()
   m_role = Field()
 
@@ -123,6 +132,18 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @view.GET
+  def _getView(self) -> Optional[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractItemView>
+    QAccessibleTableCell::view'.
+    """
+    #  reads the data member QPointer<QAbstractItemView>
+    #      QAccessibleTableCell::view
+    address = self.uglySide.call('ritual_get_20QAccessibleTableCell4view')
+    from . import QAbstractItemView
+    return QAbstractItemView._cuteAt(address)
 
   @m_index.GET
   def _getM_index(self) -> QPersistentModelIndex:

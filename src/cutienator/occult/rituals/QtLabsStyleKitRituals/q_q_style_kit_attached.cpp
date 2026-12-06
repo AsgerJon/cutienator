@@ -459,3 +459,43 @@ void ritual_set_18QQStyleKitAttached10m_styleUrl(
     const QUrl *value) {
   self->m_styleUrl = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtQml/qqmlengine.h>
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitstyle_p.h>
+
+//  reads the data member QPointer<QQmlEngine> QQStyleKitAttached::m_engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_18QQStyleKitAttached8m_engine(
+    QQStyleKitAttached *self) {
+  return (self->m_engine).data();
+}
+
+//  writes the data member QPointer<QQmlEngine> QQStyleKitAttached::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQStyleKitAttached8m_engine(
+    QQStyleKitAttached *self,
+    QQmlEngine *value) {
+  self->m_engine = QPointer<QQmlEngine>(value);
+}
+
+//  reads the data member QPointer<QQStyleKitStyle>
+//      QQStyleKitAttached::m_style
+extern "C" Q_DECL_EXPORT
+QQStyleKitStyle *ritual_get_18QQStyleKitAttached7m_style(
+    QQStyleKitAttached *self) {
+  return (self->m_style).data();
+}
+
+//  writes the data member QPointer<QQStyleKitStyle>
+//      QQStyleKitAttached::m_style
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQStyleKitAttached7m_style(
+    QQStyleKitAttached *self,
+    QQStyleKitStyle *value) {
+  self->m_style = QPointer<QQStyleKitStyle>(value);
+}

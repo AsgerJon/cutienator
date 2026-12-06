@@ -60,8 +60,8 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   'syncFromFrontEnd', 'generatePropertyValuesForBlockIfNeeded',
   'lookupResource'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's Qt3DRender::Render::ShaderData that Python can read
-  are attributes, 2 in all: 'm_worldMatrix', 'm_managers'; see the section
-  'NAMESPACE'.
+  are attributes, 3 in all: 'm_propertyReader', 'm_worldMatrix',
+  'm_managers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +77,9 @@ class ShaderData(Qt3DRender.Render.BackendNode):
     const': gives 'std::vector<std::tuple<int, int, const
     Qt3DRender::Render::ShaderData::PropertyValue *>>', which has no cute
     class yet.
+  - Qt's 'writes the data member PropertyReaderInterfacePtr
+    Qt3DRender::Render::ShaderData::m_propertyReader': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -546,6 +549,7 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_propertyReader = Field()
   m_worldMatrix = Field()
   m_managers = Field()
 
@@ -554,6 +558,26 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyReader.GET
+  def _getM_propertyReader(
+      self,
+  ) -> Optional[Qt3DRender.PropertyReaderInterface]:
+    """
+    Reads Qt's data member 'Qt3DRender::PropertyReaderInterfacePtr
+    Qt3DRender::Render::ShaderData::m_propertyReader'.
+    """
+    #  reads the data member PropertyReaderInterfacePtr
+    #      Qt3DRender::Render::ShaderData::m_propertyReader
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10ShaderData16m_propertyReader',
+    )
+    return Qt3DRender.PropertyReaderInterface._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_Render_ShaderData__qsp_Qt3DRender_PropertyReaderIn'
+            'terface'))
 
   @m_worldMatrix.GET
   def _getM_worldMatrix(self) -> QMatrix4x4:

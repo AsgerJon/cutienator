@@ -52,6 +52,15 @@
     ],
     "ritual_drop_QSSGMaterialShaderGenerator__QSSGRhiShaderPipelinePtr": [
       "nothing", "address"
+    ],
+    "ritual_get_QSSGMaterialShaderGenerator__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGMaterialShaderGenerator__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGMaterialShaderGenerator__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

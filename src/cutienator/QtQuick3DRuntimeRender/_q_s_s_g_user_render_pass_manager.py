@@ -24,10 +24,11 @@ from ..occult import Rituals
 from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QRhiTexture
   from . import QSSGManagedRhiTexture, QSSGRenderUserPass
+  from . import QSSGRhiRenderableTextureV2
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,8 +51,9 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGUserRenderPassManager that has a ritual and that
-  Python can call so far, 12 names in all: 'scheduleUserPass',
-  'unscheduleUserPass', 'updateUserPassOrder', 'scheduledUserPasses',
+  Python can call so far, 15 names in all: 'create', 'scheduleUserPass',
+  'unscheduleUserPass', 'getOrCreateRenderableTexture',
+  'getUserPassTexureResult', 'updateUserPassOrder', 'scheduledUserPasses',
   'releaseAll', 'unregisterManagedTexture', 'registerManagedTexture',
   'maxUserPassSlots', 'acquireUserPassSlot', 'resetForFrame', 'derefTexture',
   'refTexture'. It can be made from Python, in 1 way; see '__init__'. The
@@ -64,23 +66,12 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGUserRenderPassManager::~QSSGUserRenderPassManager()': the
     destructor: Python never removes a C++ QSSGUserRenderPassManager.
-  - Qt's 'std::shared_ptr<QSSGUserRenderPassManager>
-    QSSGUserRenderPassManager::create()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QSSGRhiRenderableTextureV2Ptr
-    QSSGUserRenderPassManager::getOrCreateRenderableTexture(const
-    QSSGRenderUserPass &userPass)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QSSGRhiRenderableTextureV2Ptr
-    QSSGUserRenderPassManager::getUserPassTexureResult(const
-    QSSGRenderUserPass &userPass) const': gives a type Python has no way to
-    take yet.
   - Qt's 'bool QSSGUserRenderPassManager::derefTexture(const
-    std::unique_ptr<QRhiTexture> &texture)': names
-    'std::unique_ptr<QRhiTexture>', which has no cute class yet.
+    std::unique_ptr<QRhiTexture> &texture)': takes in Python what 'bool
+    QSSGUserRenderPassManager::derefTexture(QRhiTexture *texture)' takes.
   - Qt's 'void QSSGUserRenderPassManager::refTexture(const
-    std::unique_ptr<QRhiTexture> &texture)': names
-    'std::unique_ptr<QRhiTexture>', which has no cute class yet.
+    std::unique_ptr<QRhiTexture> &texture)': takes in Python what 'void
+    QSSGUserRenderPassManager::refTexture(QRhiTexture *texture)' takes.
 
   What has no ritual
   ------------------
@@ -98,10 +89,6 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGUserRenderPassManager.
-  - Each name of Qt's QSSGUserRenderPassManager that has no cute function
-    yet, 'create', 'getOrCreateRenderableTexture', 'getUserPassTexureResult',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QSSGUserRenderPassManager, each a class in
@@ -120,6 +107,34 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def create() -> Optional[QSSGUserRenderPassManager]:
+    """
+    Calls Qt's 'std::shared_ptr<QSSGUserRenderPassManager>
+    QSSGUserRenderPassManager::create()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssguserrenderpassmanager.html#create
+
+    Returns
+    -------
+
+    Optional[QSSGUserRenderPassManager]
+      The cute object the std::shared_ptr<QSSGUserRenderPassManager> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QSSGUserRenderPassManager>
+    #      QSSGUserRenderPassManager::create()
+    address = Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN25QSSGUserRenderPassManager6createEv',
+    )
+    return QSSGUserRenderPassManager._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGUserRenderPassManager__ssp_QSSGUserRenderPassManager')
 
   @staticmethod
   def maxUserPassSlots() -> int:
@@ -219,6 +234,48 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_25QSSGUserRenderPassManager15m_passlistDirty',
     )
+
+  @overload(QSSGRenderUserPass)
+  def getUserPassTexureResult(
+      self,
+      userPass: QSSGRenderUserPass,
+  ) -> Optional[QSSGRhiRenderableTextureV2]:
+    """
+    Calls Qt's 'QSSGRhiRenderableTextureV2Ptr
+    QSSGUserRenderPassManager::getUserPassTexureResult(const
+    QSSGRenderUserPass &userPass) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssguserrenderpassmanager.html
+
+    Parameters
+    ----------
+
+    userPass : QSSGRenderUserPass
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiRenderableTextureV2]
+      The cute object the std::shared_ptr<QSSGRhiRenderableTextureV2> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  QSSGRhiRenderableTextureV2Ptr
+    #      QSSGUserRenderPassManager::getUserPassTexureResult(const
+    #      QSSGRenderUserPass &userPass) const
+    address = self.uglySide.call(
+        'ritual_ZNK25QSSGUserRenderPassManager23getUserPassTexureResultERK1'
+        '8QSSGRenderUserPass',
+        self._addressOf(userPass),
+    )
+    from . import QSSGRhiRenderableTextureV2
+    return QSSGRhiRenderableTextureV2._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGUserRenderPassManager__ssp_QSSGRhiRenderableTextureV2')
 
   def scheduledUserPasses(self) -> QList[QSSGRenderUserPass]:
     """
@@ -431,6 +488,48 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
         self._addressOf(userPasses),
     )
 
+  @overload(QSSGRenderUserPass)
+  def getOrCreateRenderableTexture(
+      self,
+      userPass: QSSGRenderUserPass,
+  ) -> Optional[QSSGRhiRenderableTextureV2]:
+    """
+    Calls Qt's 'QSSGRhiRenderableTextureV2Ptr
+    QSSGUserRenderPassManager::getOrCreateRenderableTexture(const
+    QSSGRenderUserPass &userPass)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssguserrenderpassmanager.html
+
+    Parameters
+    ----------
+
+    userPass : QSSGRenderUserPass
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiRenderableTextureV2]
+      The cute object the std::shared_ptr<QSSGRhiRenderableTextureV2> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  QSSGRhiRenderableTextureV2Ptr
+    #      QSSGUserRenderPassManager::getOrCreateRenderableTexture(const
+    #      QSSGRenderUserPass &userPass)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGUserRenderPassManager28getOrCreateRenderableTexture'
+        'ERK18QSSGRenderUserPass',
+        self._addressOf(userPass),
+    )
+    from . import QSSGRhiRenderableTextureV2
+    return QSSGRhiRenderableTextureV2._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'QSSGUserRenderPassManager__ssp_QSSGRhiRenderableTextureV2')
+
   @overload()
   @overload(bool)
   def updateUserPassOrder(self, forceUpdate: bool = False) -> None:
@@ -590,46 +689,3 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QSSGUserRenderPassManager10refTextureEP11QRhiTexture',
         self._addressOf(texture),
     )
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QSSGUserRenderPassManager>
-    QSSGUserRenderPassManager::create()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGUserRenderPassManager.create' has no cute function yet. Qt's "
-        "'std::shared_ptr<QSSGUserRenderPassManager> "
-        "QSSGUserRenderPassManager::create()': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def getOrCreateRenderableTexture(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiRenderableTextureV2Ptr
-    QSSGUserRenderPassManager::getOrCreateRenderableTexture(const
-    QSSGRenderUserPass &userPass)': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGUserRenderPassManager.getOrCreateRenderableTexture' has no "
-        "cute function yet. Qt's 'QSSGRhiRenderableTextureV2Ptr "
-        "QSSGUserRenderPassManager::getOrCreateRenderableTexture(const "
-        "QSSGRenderUserPass &userPass)': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
-  def getUserPassTexureResult(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiRenderableTextureV2Ptr
-    QSSGUserRenderPassManager::getUserPassTexureResult(const
-    QSSGRenderUserPass &userPass) const': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGUserRenderPassManager.getUserPassTexureResult' has no cute "
-        "function yet. Qt's 'QSSGRhiRenderableTextureV2Ptr "
-        "QSSGUserRenderPassManager::getUserPassTexureResult(const "
-        "QSSGRenderUserPass &userPass) const': gives a type Python has no "
-        "way to take yet.")

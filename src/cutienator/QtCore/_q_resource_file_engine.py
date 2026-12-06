@@ -17,8 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from . import QAbstractFileEngine, QDirListing, QFileDevice, QIODeviceBase
-from . import QStringList
+from . import QAbstractFileEngine, QFileDevice, QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,7 +57,8 @@ class QResourceFileEngine(QAbstractFileEngine):
     Python never removes a C++ QResourceFileEngine.
   - Qt's 'IteratorUniquePtr QResourceFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
-    &filterNames)': gives a type Python has no way to take yet.
+    &filterNames)': names the enum 'QDirListing::IteratorFlag', whose class
+    cannot be named here.
 
   What has no ritual
   ------------------

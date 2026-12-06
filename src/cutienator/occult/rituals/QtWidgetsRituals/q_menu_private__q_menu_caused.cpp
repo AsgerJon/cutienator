@@ -44,3 +44,47 @@ QMenuPrivate::QMenuCaused *ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  reads the data member QPointer<QWidget> QMenuPrivate::QMenuCaused::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_12QMenuPrivate11QMenuCaused6widget(
+    QMenuPrivate::QMenuCaused *self) {
+  return (self->widget).data();
+}
+
+//  writes the data member QPointer<QWidget>
+//      QMenuPrivate::QMenuCaused::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate11QMenuCaused6widget(
+    QMenuPrivate::QMenuCaused *self,
+    QWidget *value) {
+  self->widget = QPointer<QWidget>(value);
+}
+
+//  reads the data member QPointer<QAction> QMenuPrivate::QMenuCaused::action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QMenuPrivate11QMenuCaused6action(
+    QMenuPrivate::QMenuCaused *self) {
+  return (self->action).data();
+}
+
+//  writes the data member QPointer<QAction>
+//      QMenuPrivate::QMenuCaused::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate11QMenuCaused6action(
+    QMenuPrivate::QMenuCaused *self,
+    QAction *value) {
+  self->action = QPointer<QAction>(value);
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

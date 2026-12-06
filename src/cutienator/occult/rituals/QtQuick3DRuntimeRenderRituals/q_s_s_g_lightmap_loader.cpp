@@ -149,3 +149,51 @@ void ritual_set_18QSSGLightmapLoader1d(
     struct QSSGLightmapIOPrivate *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qiodevice.h>
+
+//  a QSharedPointer<QSSGLightmapLoader> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGLightmapLoader *ritual_get_QSSGLightmapLoader__qsp_QSSGLightmapLoader(
+    QSharedPointer<QSSGLightmapLoader> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QSSGLightmapLoader> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QSSGLightmapLoader> *ritual_share_QSSGLightmapLoader__qsp_QSSGLightmapLoader(
+    QSSGLightmapLoader *self) {
+  return new QSharedPointer<QSSGLightmapLoader>(self);
+}
+
+//  a QSharedPointer<QSSGLightmapLoader> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGLightmapLoader__qsp_QSSGLightmapLoader(
+    QSharedPointer<QSSGLightmapLoader> *self) {
+  delete self;
+}
+
+//  a QSharedPointer<QIODevice> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_QSSGLightmapLoader__qsp_QIODevice(
+    QSharedPointer<QIODevice> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QIODevice> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QIODevice> *ritual_share_QSSGLightmapLoader__qsp_QIODevice(
+    QIODevice *self) {
+  return new QSharedPointer<QIODevice>(self);
+}
+
+//  a QSharedPointer<QIODevice> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGLightmapLoader__qsp_QIODevice(
+    QSharedPointer<QIODevice> *self) {
+  delete self;
+}

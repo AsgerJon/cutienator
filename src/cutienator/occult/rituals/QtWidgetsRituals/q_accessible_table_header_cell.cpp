@@ -461,3 +461,32 @@ void ritual_set_26QAccessibleTableHeaderCell11orientation(
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(accessibility) && QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility) && QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QPointer<QAbstractItemView>
+//      QAccessibleTableHeaderCell::view
+extern "C" Q_DECL_EXPORT
+QAbstractItemView *ritual_get_26QAccessibleTableHeaderCell4view(
+    QAccessibleTableHeaderCell *self) {
+  return (self->view).data();
+}
+
+//  writes the data member QPointer<QAbstractItemView>
+//      QAccessibleTableHeaderCell::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleTableHeaderCell4view(
+    QAccessibleTableHeaderCell *self,
+    QAbstractItemView *value) {
+  self->view = QPointer<QAbstractItemView>(value);
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(accessibility) && QT_CONFIG(itemviews)

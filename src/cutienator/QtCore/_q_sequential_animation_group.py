@@ -18,11 +18,10 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QAnimationGroup, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QEvent, QMetaObject, QPauseAnimation
   from . import QSequentialAnimationGroupPrivate
-  from . import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,11 +47,10 @@ class QSequentialAnimationGroup(QAnimationGroup):
   -----------
 
   Every function of Qt's QSequentialAnimationGroup that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'addPause',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'addPause',
   'insertPause', 'currentAnimation', 'duration', 'currentAnimationChanged',
-  'event', 'updateCurrentTime', 'updateState', 'updateDirection', 'd_func',
-  'bindableCurrentAnimation'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'event', 'updateCurrentTime', 'updateState', 'updateDirection', 'd_func'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +61,11 @@ class QSequentialAnimationGroup(QAnimationGroup):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QSequentialAnimationGroup::~QSequentialAnimationGroup()': the
     destructor: Python never removes a C++ QSequentialAnimationGroup.
+  - Qt's 'QBindable<QAbstractAnimation *>
+    QSequentialAnimationGroup::bindableCurrentAnimation() const': gives a
+    binding of Qt's properties, 'QBindable<QAbstractAnimation *>', which has
+    no cute class: the property is read and written by its own getter and
+    setter.
   - Qt's 'const QSequentialAnimationGroupPrivate
     *QSequentialAnimationGroup::d_func() const': takes in Python what
     'QSequentialAnimationGroupPrivate *QSequentialAnimationGroup::d_func()'
@@ -137,7 +140,8 @@ class QSequentialAnimationGroup(QAnimationGroup):
     #      int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN25QSequentialAnimationGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,7 +272,8 @@ class QSequentialAnimationGroup(QAnimationGroup):
     #  QSequentialAnimationGroup::QSequentialAnimationGroup(QObject *parent)
     self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN25QSequentialAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QSequentialAnimationGroupPrivate, QObject)
   @overload(QSequentialAnimationGroupPrivate, NoneType)
@@ -302,8 +307,9 @@ class QSequentialAnimationGroup(QAnimationGroup):
     self._noteCreation(QSequentialAnimationGroup, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN25QSequentialAnimationGroupC1ER32QSequentialAnimationGrou'
-        'pPrivateP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'pPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

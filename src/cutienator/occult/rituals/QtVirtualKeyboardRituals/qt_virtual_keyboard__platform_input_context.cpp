@@ -958,3 +958,80 @@ void ritual_set_17QtVirtualKeyboard20PlatformInputContext21m_desktopModeDisabled
     bool value) {
   self->m_desktopModeDisabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtVirtualKeyboard/qvirtualkeyboardinputcontext.h>
+#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/abstractinputpanel_p.h>
+#include <QtVirtualKeyboard/6.12.0/QtVirtualKeyboard/private/desktopinputselectioncontrol_p.h>
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointer<QVirtualKeyboardInputContext>
+//      QtVirtualKeyboard::PlatformInputContext::m_inputContext
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputContext *ritual_get_17QtVirtualKeyboard20PlatformInputContext14m_inputContext(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return (self->m_inputContext).data();
+}
+
+//  writes the data member QPointer<QVirtualKeyboardInputContext>
+//      QtVirtualKeyboard::PlatformInputContext::m_inputContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext14m_inputContext(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    QVirtualKeyboardInputContext *value) {
+  self->m_inputContext = QPointer<QVirtualKeyboardInputContext>(value);
+}
+
+//  reads the data member QPointer<AbstractInputPanel>
+//      QtVirtualKeyboard::PlatformInputContext::m_inputPanel
+extern "C" Q_DECL_EXPORT
+QtVirtualKeyboard::AbstractInputPanel *ritual_get_17QtVirtualKeyboard20PlatformInputContext12m_inputPanel(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return (self->m_inputPanel).data();
+}
+
+//  writes the data member QPointer<AbstractInputPanel>
+//      QtVirtualKeyboard::PlatformInputContext::m_inputPanel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext12m_inputPanel(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    QtVirtualKeyboard::AbstractInputPanel *value) {
+  self->m_inputPanel = QPointer<QtVirtualKeyboard::AbstractInputPanel>(value);
+}
+
+//  reads the data member QPointer<DesktopInputSelectionControl>
+//      QtVirtualKeyboard::PlatformInputContext::m_selectionControl
+extern "C" Q_DECL_EXPORT
+QtVirtualKeyboard::DesktopInputSelectionControl *ritual_get_17QtVirtualKeyboard20PlatformInputContext18m_selectionControl(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return (self->m_selectionControl).data();
+}
+
+//  writes the data member QPointer<DesktopInputSelectionControl>
+//      QtVirtualKeyboard::PlatformInputContext::m_selectionControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext18m_selectionControl(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    QtVirtualKeyboard::DesktopInputSelectionControl *value) {
+  self->m_selectionControl = QPointer<QtVirtualKeyboard::DesktopInputSelectionControl>(value);
+}
+
+//  reads the data member QPointer<QObject>
+//      QtVirtualKeyboard::PlatformInputContext::m_focusObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_17QtVirtualKeyboard20PlatformInputContext13m_focusObject(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return (self->m_focusObject).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QtVirtualKeyboard::PlatformInputContext::m_focusObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext13m_focusObject(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    QObject *value) {
+  self->m_focusObject = QPointer<QObject>(value);
+}

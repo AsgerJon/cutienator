@@ -201,6 +201,12 @@
     ],
     "ritual_own_ZN22QQmlTableInstanceModel15setWatchedRolesERK5QListI10QByteArrayE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QQmlTableInstanceModel12m_qmlContext": [
+      "address", "address"
+    ],
+    "ritual_set_22QQmlTableInstanceModel12m_qmlContext": [
+      "nothing", "address", "address"
     ]
   }
 }

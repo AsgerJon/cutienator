@@ -40,6 +40,18 @@
     ],
     "ritual_set_18qdesigner_internal16TabWidgetCommand10m_itemIcon": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16TabWidgetCommand11m_tabWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16TabWidgetCommand11m_tabWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16TabWidgetCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16TabWidgetCommand8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

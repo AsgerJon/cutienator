@@ -788,3 +788,24 @@ void ritual_set_20QQuick3DSceneManager15resourceLoaders(
     const QSet<QSSGRenderGraphObject *> *value) {
   self->resourceLoaders = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QPointer<QQuick3DWindowAttachment>
+//      QQuick3DSceneManager::wattached
+extern "C" Q_DECL_EXPORT
+QQuick3DWindowAttachment *ritual_get_20QQuick3DSceneManager9wattached(
+    QQuick3DSceneManager *self) {
+  return (self->wattached).data();
+}
+
+//  writes the data member QPointer<QQuick3DWindowAttachment>
+//      QQuick3DSceneManager::wattached
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager9wattached(
+    QQuick3DSceneManager *self,
+    QQuick3DWindowAttachment *value) {
+  self->wattached = QPointer<QQuick3DWindowAttachment>(value);
+}

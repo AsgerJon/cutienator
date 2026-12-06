@@ -56,14 +56,17 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
   'adjustedMenuPosition', 'resetLayoutItemMargins', 'popupPressed',
   'styleButtonState', 'dialogParent'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QPushButtonPrivate that Python can
-  read are attributes, 6 in all: 'autoDefault', 'defaultButton', 'flat',
-  'menuOpen', 'hovering', 'lastAutoDefault'; see the section 'NAMESPACE'.
+  read are attributes, 7 in all: 'menu', 'autoDefault', 'defaultButton',
+  'flat', 'menuOpen', 'hovering', 'lastAutoDefault'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QPushButton *QPushButtonPrivate::q_func() const': takes in
     Python what 'QPushButton *QPushButtonPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QMenu> QPushButtonPrivate::menu': a
+    data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -148,6 +151,7 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  menu = Field()
   autoDefault = Field()
   defaultButton = Field()
   flat = Field()
@@ -160,6 +164,16 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @menu.GET
+  def _getMenu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu> QPushButtonPrivate::menu'.
+    """
+    #  reads the data member QPointer<QMenu> QPushButtonPrivate::menu
+    address = self.uglySide.call('ritual_get_18QPushButtonPrivate4menu')
+    from . import QMenu
+    return QMenu._cuteAt(address)
 
   @autoDefault.GET
   def _getAutoDefault(self) -> int:

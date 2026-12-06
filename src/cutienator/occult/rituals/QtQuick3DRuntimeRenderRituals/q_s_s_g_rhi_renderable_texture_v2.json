@@ -53,6 +53,21 @@
     ],
     "ritual_set_26QSSGRhiRenderableTextureV25dirty": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QSSGRhiRenderableTextureV29m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGRhiRenderableTextureV29m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRhiRenderableTextureV2__ssp_QSSGUserRenderPassManager": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRhiRenderableTextureV2__ssp_QSSGUserRenderPassManager": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRhiRenderableTextureV2__ssp_QSSGUserRenderPassManager": [
+      "nothing", "address"
     ]
   }
 }

@@ -20,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from . import QAbstractFileEngineIterator, QDir, QDirListing, QStringList
+from . import QAbstractFileEngineIterator, QDir, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QFileInfo
@@ -40,13 +40,17 @@ class QResourceFileEngineIterator(QAbstractFileEngineIterator):
 
   Every function of Qt's QResourceFileEngineIterator that has a ritual and
   that Python can call so far, 3 names in all: 'advance', 'currentFileName',
-  'currentFileInfo'. It can be made from Python, in 2 ways; see '__init__'.
+  'currentFileInfo'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QResourceFileEngineIterator that Python can read
   are attributes, 2 in all: 'entries', 'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QResourceFileEngineIterator::QResourceFileEngineIterator(const
+    QString &path, QDirListing::IteratorFlags filters, const QStringList
+    &filterNames)': names the enum 'QDirListing::IteratorFlag', whose class
+    cannot be named here.
   - Qt's 'QResourceFileEngineIterator::~QResourceFileEngineIterator()': the
     destructor: Python never removes a C++ QResourceFileEngineIterator.
 
@@ -250,46 +254,6 @@ class QResourceFileEngineIterator(QAbstractFileEngineIterator):
         'QtCore',
         'ritual_ZN27QResourceFileEngineIteratorC1ERK7QString6QFlagsIN4QDir6'
         'FilterEERK5QListIS0_E',
-        path, filters.value, self._valueOf(filterNames),
-    ))
-
-  @overload(str, QDirListing.IteratorFlags, QStringList)
-  def __init__(
-      self,
-      path: str,
-      filters: QDirListing.IteratorFlags,
-      filterNames: QStringList,
-  ) -> None:
-    """
-    Notes what was given, for Qt's
-    'QResourceFileEngineIterator::QResourceFileEngineIterator(const QString
-    &path, QDirListing::IteratorFlags filters, const QStringList
-    &filterNames)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qresourcefileengineiterator.html
-
-    Parameters
-    ----------
-
-    path : str
-      Passed on as it is: a QString is made of it for the call.
-
-    filters : QDirListing.IteratorFlags
-      Passed on as its number.
-
-    filterNames : QStringList
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  QResourceFileEngineIterator::QResourceFileEngineIterator(const QString
-    #      &path, QDirListing::IteratorFlags filters, const QStringList
-    #      &filterNames)
-    self._noteCreation(QResourceFileEngineIterator, lambda: Rituals.callFrom(
-        'QtCore',
-        'ritual_ZN27QResourceFileEngineIteratorC1ERK7QString6QFlagsIN11QDir'
-        'Listing12IteratorFlagEERK5QListIS0_E',
         path, filters.value, self._valueOf(filterNames),
     ))
 

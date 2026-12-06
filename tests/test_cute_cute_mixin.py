@@ -393,6 +393,60 @@ class TestCuteCuteMixin(BaseTest):
       _ = broken.uglySide
     self.assertIsNone(Rituals.__dict__['__bytes_keeper__'])
 
+  def test_a_shared_pointer_given_is_held(self) -> None:
+    """A shared pointer Qt gives is the cute object it points at, which
+    holds the copy Python got: a second copy to the same object is
+    removed at once, the one held when the object goes. A pointer to no
+    object is None, and its copy removed."""
+    address = self._address()
+    self.calls.answers['ritual_get_X'] = lambda held: (
+        address if held in (11, 12) else None)
+    cute = _Value._cuteShared(11, 'QtFake', 'X')
+    self.assertIsInstance(cute, _Value)
+    self.assertEqual(cute.uglySide.getAddress(), address)
+    self.assertIs(cute.uglySide.isOwned(), False)
+    self.assertEqual(cute.__smart_holds__, {'X': 11})
+    again = _Value._cuteShared(
+        12, 'QtFake', 'X')
+    self.assertIs(again, cute)
+    self.assertIn(('ritual_drop_X', 12), self.calls.seen)
+    self.assertIsNone(_Value._cuteShared(
+        None, 'QtFake', 'X'))
+    self.assertIsNone(_Value._cuteShared(
+        13, 'QtFake', 'X'))
+    self.assertIn(('ritual_drop_X', 13), self.calls.seen)
+    del cute, again
+    gc.collect()
+    self.assertIn(('ritual_drop_X', 11), self.calls.seen)
+
+  def test_a_shared_pointer_taken(self) -> None:
+    """Handed where Qt takes a shared pointer, an object Python owns
+    alone gets a first copy, which takes it over, and passes it on each
+    time; one Qt holds is refused; None is no object."""
+    self.calls.answers['ritual_share_X'] = lambda address: 21
+    cute = self._made(_Value)
+    self.assertIs(cute.uglySide.isOwned(), True)
+    held = CuteMixin._sharedOf(
+        cute, 'QtFake', 'X')
+    self.assertEqual(held, 21)
+    self.assertIs(cute.uglySide.isOwned(), False)
+    self.assertEqual(CuteMixin._sharedOf(
+        cute, 'QtFake', 'X'), 21)
+    self.assertEqual(self.calls.names().count('ritual_share_X'), 1)
+    self.assertIsNone(CuteMixin._sharedOf(
+        None, 'QtFake', 'X'))
+    foreign = _Value._cuteAt(self._address())
+    with self.assertRaises(TypeError):
+      CuteMixin._sharedOf(
+          foreign, 'QtFake', 'X')
+
+  def test_a_unique_pointer_given_is_owned(self) -> None:
+    """The object Qt gives out of a unique pointer is Python's: a value
+    is removed when its cute object goes. None is no object."""
+    cute = _Value._cuteTaken(self._address())
+    self.assertIs(cute.uglySide.isOwned(), True)
+    self.assertIsNone(_Value._cuteTaken(None))
+
   def test_a_value_is_owned_and_a_qobject_watched(self) -> None:
     """The C++ object of a value is Python's; that of a QObject Qt
     watches."""

@@ -384,3 +384,26 @@ void ritual_set_22QSystemTrayIconPrivate11trayWatcher(
 }
 
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+
+//  reads the data member QPointer<QMenu> QSystemTrayIconPrivate::menu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_22QSystemTrayIconPrivate4menu(
+    QSystemTrayIconPrivate *self) {
+  return (self->menu).data();
+}
+
+//  writes the data member QPointer<QMenu> QSystemTrayIconPrivate::menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSystemTrayIconPrivate4menu(
+    QSystemTrayIconPrivate *self,
+    QMenu *value) {
+  self->menu = QPointer<QMenu>(value);
+}
+
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)

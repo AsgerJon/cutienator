@@ -65,12 +65,13 @@ class QMqttConnection(QObject):
   'isPendingUnsubscribe', 'findActiveSubscription'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QMqttConnection that Python can read are
-  attributes, 17 in all: 'm_transportType', 'm_transportIsSet',
-  'm_connectedTransport', 'm_clientPrivate', 'm_sslConfiguration',
-  'm_readBuffer', 'm_readPosition', 'm_missingData', 'm_currentPublish',
-  'm_currentPacket', 'm_pendingSubscriptionAck', 'm_pendingUnsubscriptions',
-  'm_activeSubscriptions', 'm_internalState', 'm_pingTimeout',
-  'm_receiveAliases', 'm_publishAliases'; see the section 'NAMESPACE'.
+  attributes, 18 in all: 'm_transport', 'm_transportType',
+  'm_transportIsSet', 'm_connectedTransport', 'm_clientPrivate',
+  'm_sslConfiguration', 'm_readBuffer', 'm_readPosition', 'm_missingData',
+  'm_currentPublish', 'm_currentPacket', 'm_pendingSubscriptionAck',
+  'm_pendingUnsubscriptions', 'm_activeSubscriptions', 'm_internalState',
+  'm_pingTimeout', 'm_receiveAliases', 'm_publishAliases'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +82,9 @@ class QMqttConnection(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMqttConnection::~QMqttConnection()': the destructor: Python never
     removes a C++ QMqttConnection.
+  - Qt's 'writes the data member std::shared_ptr<QIODevice>
+    QMqttConnection::m_transport': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -408,6 +412,7 @@ class QMqttConnection(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_transport = Field()
   m_transportType = Field()
   m_transportIsSet = Field()
   m_connectedTransport = Field()
@@ -431,6 +436,21 @@ class QMqttConnection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_transport.GET
+  def _getM_transport(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'std::shared_ptr<QIODevice>
+    QMqttConnection::m_transport'.
+    """
+    #  reads the data member std::shared_ptr<QIODevice>
+    #      QMqttConnection::m_transport
+    address = self.uglySide.call('ritual_get_15QMqttConnection11m_transport')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteShared(
+        address,
+        'QtMqtt',
+        'QMqttConnection__ssp_QIODevice')
 
   @m_transportType.GET
   def _getM_transportType(self) -> QMqttClient.TransportType:

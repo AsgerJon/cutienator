@@ -706,3 +706,26 @@ void ritual_set_14QGeoMapPrivate25m_minimumViewportLatitude(
     double value) {
   self->m_minimumViewportLatitude = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qgeomappingmanagerengine_p.h>
+
+//  reads the data member QPointer<QGeoMappingManagerEngine>
+//      QGeoMapPrivate::m_engine
+extern "C" Q_DECL_EXPORT
+QGeoMappingManagerEngine *ritual_get_14QGeoMapPrivate8m_engine(
+    QGeoMapPrivate *self) {
+  return (self->m_engine).data();
+}
+
+//  writes the data member QPointer<QGeoMappingManagerEngine>
+//      QGeoMapPrivate::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate8m_engine(
+    QGeoMapPrivate *self,
+    QGeoMappingManagerEngine *value) {
+  self->m_engine = QPointer<QGeoMappingManagerEngine>(value);
+}

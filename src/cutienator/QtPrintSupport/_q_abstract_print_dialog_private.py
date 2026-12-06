@@ -58,9 +58,9 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
   that Python can call so far, 3 names in all: 'q_func', 'setTabs',
   'setPrinter'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QAbstractPrintDialogPrivate that Python can read are
-  attributes, 7 in all: 'printer', 'pd', 'memberToDisconnectOnClose',
-  'options', 'minPage', 'maxPage', 'ownsPrinter'; see the section
-  'NAMESPACE'.
+  attributes, 8 in all: 'printer', 'pd', 'receiverToDisconnectOnClose',
+  'memberToDisconnectOnClose', 'options', 'minPage', 'maxPage',
+  'ownsPrinter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +68,9 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
   - Qt's 'const QAbstractPrintDialog *QAbstractPrintDialogPrivate::q_func()
     const': takes in Python what 'QAbstractPrintDialog
     *QAbstractPrintDialogPrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QObject>
+    QAbstractPrintDialogPrivate::receiverToDisconnectOnClose': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -125,6 +128,7 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
   #  be changed has no function writing it, and writing it is refused.
   printer = Field()
   pd = Field()
+  receiverToDisconnectOnClose = Field()
   memberToDisconnectOnClose = Field()
   options = Field()
   minPage = Field()
@@ -162,6 +166,21 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
     )
     from . import QPrinterPrivate
     return QPrinterPrivate._cuteAt(address)
+
+  @receiverToDisconnectOnClose.GET
+  def _getReceiverToDisconnectOnClose(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QAbstractPrintDialogPrivate::receiverToDisconnectOnClose'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QAbstractPrintDialogPrivate::receiverToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate27receiverToDisconnectOnCl'
+        'ose',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @memberToDisconnectOnClose.GET
   def _getMemberToDisconnectOnClose(self) -> QByteArray:

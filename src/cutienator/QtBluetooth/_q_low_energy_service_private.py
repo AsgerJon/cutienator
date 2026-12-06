@@ -55,9 +55,9 @@ class QLowEnergyServicePrivate(QObject):
   'characteristicWritten', 'descriptorRead', 'descriptorWritten'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QLowEnergyServicePrivate that Python can
-  read are attributes, 8 in all: 'startHandle', 'endHandle', 'uuid',
-  'includedServices', 'type', 'state', 'lastError', 'mode'; see the section
-  'NAMESPACE'.
+  read are attributes, 9 in all: 'startHandle', 'endHandle', 'uuid',
+  'includedServices', 'type', 'state', 'lastError', 'mode', 'controller'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +68,9 @@ class QLowEnergyServicePrivate(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QLowEnergyServicePrivate::~QLowEnergyServicePrivate()': the
     destructor: Python never removes a C++ QLowEnergyServicePrivate.
+  - Qt's 'writes the data member QPointer<QLowEnergyControllerPrivate>
+    QLowEnergyServicePrivate::controller': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -691,6 +694,7 @@ class QLowEnergyServicePrivate(QObject):
   state = Field()
   lastError = Field()
   mode = Field()
+  controller = Field()
 
   #  Virtual Variables
 
@@ -800,6 +804,20 @@ class QLowEnergyServicePrivate(QObject):
     return QLowEnergyService.DiscoveryMode(self.uglySide.call(
         'ritual_get_24QLowEnergyServicePrivate4mode',
     ))
+
+  @controller.GET
+  def _getController(self) -> Optional[QLowEnergyControllerPrivate]:
+    """
+    Reads Qt's data member 'QPointer<QLowEnergyControllerPrivate>
+    QLowEnergyServicePrivate::controller'.
+    """
+    #  reads the data member QPointer<QLowEnergyControllerPrivate>
+    #      QLowEnergyServicePrivate::controller
+    address = self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate10controller',
+    )
+    from . import QLowEnergyControllerPrivate
+    return QLowEnergyControllerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

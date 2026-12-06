@@ -56,12 +56,19 @@ class QSGSoftwareInternalImageNode(QSGInternalImageNode):
   'setHorizontalWrapMode', 'setVerticalWrapMode', 'update', 'preprocess',
   'rect'. None can be made from Python: one comes out of a function of
   another class that gives one back. The data members of Qt's
-  QSGSoftwareInternalImageNode that Python can read are attributes, 12 in
+  QSGSoftwareInternalImageNode that Python can read are attributes, 13 in
   all: 'm_targetRect', 'm_innerTargetRect', 'm_innerSourceRect',
-  'm_subSourceRect', 'm_cachedMirroredPixmap', 'm_mirrorHorizontally',
-  'm_mirrorVertically', 'm_textureIsLayer', 'm_smooth', 'm_tileHorizontal',
-  'm_tileVertical', 'm_cachedMirroredPixmapIsDirty'; see the section
-  'NAMESPACE'.
+  'm_subSourceRect', 'm_texture', 'm_cachedMirroredPixmap',
+  'm_mirrorHorizontally', 'm_mirrorVertically', 'm_textureIsLayer',
+  'm_smooth', 'm_tileHorizontal', 'm_tileVertical',
+  'm_cachedMirroredPixmapIsDirty'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QSGTexture>
+    QSGSoftwareInternalImageNode::m_texture': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -110,6 +117,7 @@ class QSGSoftwareInternalImageNode(QSGInternalImageNode):
   m_innerTargetRect = Field()
   m_innerSourceRect = Field()
   m_subSourceRect = Field()
+  m_texture = Field()
   m_cachedMirroredPixmap = Field()
   m_mirrorHorizontally = Field()
   m_mirrorVertically = Field()
@@ -192,6 +200,19 @@ class QSGSoftwareInternalImageNode(QSGInternalImageNode):
     )
     from ..QtCore import QRectF
     return QRectF._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGTexture]:
+    """
+    Reads Qt's data member 'QPointer<QSGTexture>
+    QSGSoftwareInternalImageNode::m_texture'.
+    """
+    #  reads the data member QPointer<QSGTexture>
+    #      QSGSoftwareInternalImageNode::m_texture
+    address = self.uglySide.call(
+        'ritual_get_28QSGSoftwareInternalImageNode9m_texture',
+    )
+    return QSGTexture._cuteAt(address)
 
   @m_cachedMirroredPixmap.GET
   def _getM_cachedMirroredPixmap(self) -> QPixmap:

@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +54,9 @@ class DockWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::DockWidgetCommand that has a
   ritual and that Python can call so far, 1 name in all: 'init'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::DockWidgetCommand that Python can read are attributes,
+  1 in all: 'm_dockWidget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +64,9 @@ class DockWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   - Qt's 'qdesigner_internal::DockWidgetCommand::~DockWidgetCommand()': the
     destructor: Python never removes a C++
     qdesigner_internal::DockWidgetCommand.
+  - Qt's 'writes the data member QPointer<QDockWidget>
+    qdesigner_internal::DockWidgetCommand::m_dockWidget': a data member of a
+    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -97,12 +103,33 @@ class DockWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::DockWidgetCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_dockWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dockWidget.GET
+  def _getM_dockWidget(self) -> Optional[QDockWidget]:
+    """
+    Reads Qt's data member 'QPointer<QDockWidget>
+    qdesigner_internal::DockWidgetCommand::m_dockWidget'.
+    """
+    #  reads the data member QPointer<QDockWidget>
+    #      qdesigner_internal::DockWidgetCommand::m_dockWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17DockWidgetCommand12m_dockWidget',
+    )
+    from ..QtWidgets import QDockWidget
+    return QDockWidget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

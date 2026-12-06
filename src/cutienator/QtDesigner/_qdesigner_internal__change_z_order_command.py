@@ -57,7 +57,18 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   'undo', 'reorderWidget', 'reorder'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
   Qt's qdesigner_internal::ChangeZOrderCommand that Python can read are
-  attributes, 1 in all: 'm_oldParentZOrder'; see the section 'NAMESPACE'.
+  attributes, 3 in all: 'm_widget', 'm_oldPreceding', 'm_oldParentZOrder';
+  see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ChangeZOrderCommand::m_widget': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::ChangeZOrderCommand::m_oldPreceding': a data member
+    of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -129,6 +140,8 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_widget = Field()
+  m_oldPreceding = Field()
   m_oldParentZOrder = Field()
 
   #  Virtual Variables
@@ -136,6 +149,35 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ChangeZOrderCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ChangeZOrderCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19ChangeZOrderCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_oldPreceding.GET
+  def _getM_oldPreceding(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::ChangeZOrderCommand::m_oldPreceding'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::ChangeZOrderCommand::m_oldPreceding
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19ChangeZOrderCommand14m_oldPrecedi'
+        'ng',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_oldParentZOrder.GET
   def _getM_oldParentZOrder(self) -> QList[QWidget]:

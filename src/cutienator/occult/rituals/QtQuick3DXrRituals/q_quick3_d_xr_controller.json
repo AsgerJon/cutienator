@@ -91,6 +91,12 @@
     "ritual_qset_at_QQuick3DXrController_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QQuick3DXrController_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QQuick3DXrController_ptr": ["nothing", "address"],
+    "ritual_get_20QQuick3DXrController14m_inputManager": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DXrController14m_inputManager": [
+      "nothing", "address", "address"
+    ]
   }
 }

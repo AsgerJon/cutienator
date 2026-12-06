@@ -35,6 +35,15 @@
     "ritual_ZNK20QAbstractGrpcChannel6d_funcEv": ["address", "address"],
     "ritual_drop_QAbstractGrpcChannel__std_shared_ptr_QAbstractProtobufSerializer": [
       "nothing", "address"
+    ],
+    "ritual_get_QAbstractGrpcChannel__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_share_QAbstractGrpcChannel__ssp_QAbstractProtobufSerializer": [
+      "address", "address"
+    ],
+    "ritual_drop_QAbstractGrpcChannel__ssp_QAbstractProtobufSerializer": [
+      "nothing", "address"
     ]
   }
 }

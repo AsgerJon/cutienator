@@ -20,8 +20,9 @@ from ..QtGraphs import QtGraphs3D
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QEvent, QLocale, QMetaObject, QPoint
+  from ..QtCore import QEvent, QLocale, QMetaObject, QPoint, QSize
   from ..QtGui import QColor, QEventPoint, QVector2D, QVector3D, QWheelEvent
+  from ..QtQuick import QQuickItemGrabResult
   from ..QtGraphs import Q3DScene, QAbstract3DAxis, QAbstract3DSeries
   from ..QtGraphs import QCustom3DItem, QGraphsTheme
   from ..QtQuickWidgets import QQuickWidget
@@ -40,6 +41,7 @@ else:
   QLocale = WAIT['QLocale']
   QPoint = WAIT['QPoint']
   QQuickWidget = WAIT['QQuickWidget']
+  QSize = WAIT['QSize']
   QVector2D = WAIT['QVector2D']
   QVector3D = WAIT['QVector3D']
   QWheelEvent = WAIT['QWheelEvent']
@@ -61,7 +63,7 @@ class Q3DGraphsWidgetItem(QObject):
   -----------
 
   Every function of Qt's Q3DGraphsWidgetItem that has a ritual and that
-  Python can call so far, 164 names in all: 'metaObject', 'tr', 'addTheme',
+  Python can call so far, 165 names in all: 'metaObject', 'tr', 'addTheme',
   'releaseTheme', 'activeTheme', 'themes', 'transparencyTechnique',
   'shadowQuality', 'selectionMode', 'scene', 'measureFps', 'currentFps',
   'isOrthoProjection', 'selectedElement', 'aspectRatio', 'optimizationHint',
@@ -70,8 +72,8 @@ class Q3DGraphsWidgetItem(QObject):
   'clearSelection', 'hasSeries', 'addCustomItem', 'removeCustomItems',
   'removeCustomItem', 'removeCustomItemAt', 'releaseCustomItem',
   'customItems', 'selectedLabelIndex', 'selectedAxis',
-  'selectedCustomItemIndex', 'selectedCustomItem', 'cameraPreset',
-  'cameraXRotation', 'cameraYRotation', 'minCameraXRotation',
+  'selectedCustomItemIndex', 'selectedCustomItem', 'renderToImage',
+  'cameraPreset', 'cameraXRotation', 'cameraYRotation', 'minCameraXRotation',
   'maxCameraXRotation', 'minCameraYRotation', 'maxCameraYRotation',
   'isZoomAtTargetEnabled', 'isZoomEnabled', 'isSelectionEnabled',
   'isRotationEnabled', 'isPanEnabled', 'dragMode', 'cameraZoomLevel',
@@ -123,9 +125,6 @@ class Q3DGraphsWidgetItem(QObject):
     Qt's own inner workings.
   - Qt's 'int Q3DGraphsWidgetItem::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QSharedPointer<QQuickItemGrabResult>
-    Q3DGraphsWidgetItem::renderToImage(QSize imageSize) const': gives a type
-    Python has no way to take yet.
   - Qt's 'Q3DGraphsWidgetItem::~Q3DGraphsWidgetItem()': the destructor:
     Python never removes a C++ Q3DGraphsWidgetItem.
   - Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const
@@ -161,9 +160,8 @@ class Q3DGraphsWidgetItem(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Q3DGraphsWidgetItem that has no cute function yet,
-    'renderToImage', 'setGridLineType', 'setSelectionMode',
-    'setShadowQuality', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'setGridLineType', 'setSelectionMode', 'setShadowQuality', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,6 +703,49 @@ class Q3DGraphsWidgetItem(QObject):
     )
     from ..QtGraphs import QCustom3DItem
     return QCustom3DItem._cuteAt(address)
+
+  @overload()
+  @overload(QSize)
+  def renderToImage(
+      self,
+      imageSize: Optional[QSize] = None,
+  ) -> Optional[QQuickItemGrabResult]:
+    """
+    Calls Qt's 'QSharedPointer<QQuickItemGrabResult>
+    Q3DGraphsWidgetItem::renderToImage(QSize imageSize) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q3dgraphswidgetitem.html#renderToImage
+
+    Parameters
+    ----------
+
+    imageSize : Optional[QSize]
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+      May be left out, as in Qt: a new 'QSize()' is then passed on.
+
+    Returns
+    -------
+
+    Optional[QQuickItemGrabResult]
+      The cute object the QSharedPointer<QQuickItemGrabResult> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QQuickItemGrabResult>
+    #      Q3DGraphsWidgetItem::renderToImage(QSize imageSize) const
+    if imageSize is None:
+      from ..QtCore import QSize
+      imageSize = QSize()
+    address = self.uglySide.call(
+        'ritual_ZNK19Q3DGraphsWidgetItem13renderToImageE5QSize',
+        self._valueOf(imageSize),
+    )
+    from ..QtQuick import QQuickItemGrabResult
+    return QQuickItemGrabResult._cuteShared(
+        address,
+        'QtGraphsWidgets',
+        'Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult')
 
   def cameraPreset(self) -> QtGraphs3D.CameraPreset:
     """
@@ -3345,19 +3386,6 @@ class Q3DGraphsWidgetItem(QObject):
     address = self.uglySide.call('ritual_ZN19Q3DGraphsWidgetItem6d_funcEv')
     from . import Q3DGraphsWidgetItemPrivate
     return Q3DGraphsWidgetItemPrivate._cuteAt(address)
-
-  @staticmethod
-  def renderToImage(*__, **_) -> Never:
-    """
-    Qt's 'QSharedPointer<QQuickItemGrabResult>
-    Q3DGraphsWidgetItem::renderToImage(QSize imageSize) const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Q3DGraphsWidgetItem.renderToImage' has no cute function yet. Qt's "
-        "'QSharedPointer<QQuickItemGrabResult> "
-        "Q3DGraphsWidgetItem::renderToImage(QSize imageSize) const': gives "
-        "a type Python has no way to take yet.")
 
   @staticmethod
   def setGridLineType(*__, **_) -> Never:

@@ -11,8 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QPlatformDialogHelper
@@ -21,6 +22,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QMessageDialogOptions
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMessageDialogOptions = WAIT['QMessageDialogOptions']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,9 +47,11 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
   -----------
 
   Every function of Qt's QPlatformMessageDialogHelper that has a ritual and
-  that Python can call so far, 4 names in all: 'metaObject', 'tr', 'clicked',
-  'checkBoxStateChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr', 'options',
+  'setOptions', 'clicked', 'checkBoxStateChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QPlatformMessageDialogHelper that Python can read
+  are attributes, 1 in all: 'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,12 +60,9 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
     one of Qt's own inner workings.
   - Qt's 'int QPlatformMessageDialogHelper::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSharedPointer<QMessageDialogOptions>
-    &QPlatformMessageDialogHelper::options() const': gives
-    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
-  - Qt's 'void QPlatformMessageDialogHelper::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': names
-    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
+  - Qt's 'writes the data member QSharedPointer<QMessageDialogOptions>
+    QPlatformMessageDialogHelper::m_options': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,8 +86,8 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformMessageDialogHelper that has no cute function
-    yet, '__init__', 'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,12 +155,35 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformMessageDialogHelper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QMessageDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QMessageDialogOptions>
+    QPlatformMessageDialogHelper::m_options'.
+    """
+    #  reads the data member QSharedPointer<QMessageDialogOptions>
+    #      QPlatformMessageDialogHelper::m_options
+    address = self.uglySide.call(
+        'ritual_get_28QPlatformMessageDialogHelper9m_options',
+    )
+    from . import QMessageDialogOptions
+    return QMessageDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QPlatformMessageDialogHelper__qsp_QMessageDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -178,9 +207,64 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def options(self) -> Optional[QMessageDialogOptions]:
+    """
+    Calls Qt's 'const QSharedPointer<QMessageDialogOptions>
+    &QPlatformMessageDialogHelper::options() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmessagedialoghelper.html#options
+
+    Returns
+    -------
+
+    Optional[QMessageDialogOptions]
+      The cute object the QSharedPointer<QMessageDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  const QSharedPointer<QMessageDialogOptions>
+    #      &QPlatformMessageDialogHelper::options() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QPlatformMessageDialogHelper7optionsEv',
+    )
+    from . import QMessageDialogOptions
+    return QMessageDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QPlatformMessageDialogHelper__qsp_QMessageDialogOptions')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QMessageDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QMessageDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QPlatformMessageDialogHelper::setOptions(const
+    QSharedPointer<QMessageDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmessagedialoghelper.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QMessageDialogOptions]
+      Passed on as a QSharedPointer<QMessageDialogOptions> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+    """
+    #  void QPlatformMessageDialogHelper::setOptions(const
+    #      QSharedPointer<QMessageDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN28QPlatformMessageDialogHelper10setOptionsERK14QSharedPoi'
+        'nterI21QMessageDialogOptionsE',
+        self._sharedOf(options, 'QtGui',
+        'QPlatformMessageDialogHelper__qsp_QMessageDialogOptions'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,31 +368,3 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
         '10CheckStateE',
         state.value,
     )
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'const QSharedPointer<QMessageDialogOptions>
-    &QPlatformMessageDialogHelper::options() const': gives
-    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMessageDialogHelper.options' has no cute function yet. "
-        "Qt's 'const QSharedPointer<QMessageDialogOptions> "
-        "&QPlatformMessageDialogHelper::options() const': gives "
-        "'QSharedPointer<QMessageDialogOptions>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformMessageDialogHelper::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': names
-    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMessageDialogHelper.setOptions' has no cute function "
-        "yet. Qt's 'void QPlatformMessageDialogHelper::setOptions(const "
-        "QSharedPointer<QMessageDialogOptions> &options)': names "
-        "'QSharedPointer<QMessageDialogOptions>', which has no cute class "
-        "yet.")

@@ -112,6 +112,21 @@
     ],
     "ritual_own_ZN31QQuickLabsPlatformMessageDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickLabsPlatformMessageDialog9m_options": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickLabsPlatformMessageDialog9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickLabsPlatformMessageDialog__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickLabsPlatformMessageDialog__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickLabsPlatformMessageDialog__qsp_QMessageDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

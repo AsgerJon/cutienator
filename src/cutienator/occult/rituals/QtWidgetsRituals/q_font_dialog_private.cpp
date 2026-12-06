@@ -1615,3 +1615,71 @@ void ritual_ZN18QFontDialogPrivate12updateSampleEv(
 
 #endif  // QT_CONFIG(fontdialog)
 #endif  // QT_CONFIG(fontdialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h>
+#include <QtCore/qobject.h>
+
+#if QT_CONFIG(fontdialog)
+#if QT_CONFIG(fontdialog)
+
+//  reads the data member QSharedPointer<QFontDialogOptions>
+//      QFontDialogPrivate::options
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_get_18QFontDialogPrivate7options(
+    QFontDialogPrivate *self) {
+  return new QSharedPointer<QFontDialogOptions>(self->options);
+}
+
+//  writes the data member QSharedPointer<QFontDialogOptions>
+//      QFontDialogPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate7options(
+    QFontDialogPrivate *self,
+    const QSharedPointer<QFontDialogOptions> *value) {
+  self->options = value ? *value : QSharedPointer<QFontDialogOptions>();
+}
+
+//  reads the data member QPointer<QObject>
+//      QFontDialogPrivate::receiverToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18QFontDialogPrivate27receiverToDisconnectOnClose(
+    QFontDialogPrivate *self) {
+  return (self->receiverToDisconnectOnClose).data();
+}
+
+//  writes the data member QPointer<QObject>
+//      QFontDialogPrivate::receiverToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate27receiverToDisconnectOnClose(
+    QFontDialogPrivate *self,
+    QObject *value) {
+  self->receiverToDisconnectOnClose = QPointer<QObject>(value);
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QFontDialogOptions *ritual_get_QFontDialogPrivate__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<QFontDialogOptions> *ritual_share_QFontDialogPrivate__qsp_QFontDialogOptions(
+    QFontDialogOptions *self) {
+  return new QSharedPointer<QFontDialogOptions>(self);
+}
+
+//  a QSharedPointer<QFontDialogOptions> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QFontDialogPrivate__qsp_QFontDialogOptions(
+    QSharedPointer<QFontDialogOptions> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(fontdialog)
+#endif  // QT_CONFIG(fontdialog)

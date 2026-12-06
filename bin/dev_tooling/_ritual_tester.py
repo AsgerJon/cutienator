@@ -520,10 +520,11 @@ class RitualTester:
     #  removing a held value Python got, and the one running just the
     #  class's own function, which is named after that function.
     apart = ('cast', 'take', 'own', 'list', 'map', 'drop',
-             'method list')
+             'method list', 'smart helper')
     for ritual in written:
       name, kind = ritual['ritualName'], ritual['kind']
-      if kind in ('cast', 'take', 'list', 'map', 'drop', 'method list'):
+      if kind in ('cast', 'take', 'list', 'map', 'drop', 'method list',
+                  'smart helper'):
         continue
       start = len('ritual_own') if kind == 'own' else len('ritual')
       if name[start:] not in compilerNames:

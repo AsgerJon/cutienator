@@ -16,11 +16,23 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
+from ..cute import WAIT
+from ..occult import Rituals
 from ..QtGui import QAccessible, QAccessibleInterface, QAccessibleObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from ..QtCore import QObject
+  from . import QQuickWebEngineView, QQuickWebEngineViewAccessible
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QObject = WAIT['QObject']
+  QQuickWebEngineView = WAIT['QQuickWebEngineView']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,16 +55,19 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
 
   Every function of Qt's
   QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible that has a
-  ritual and that Python can call so far, 9 names in all: 'isValid',
+  ritual and that Python can call so far, 10 names in all: 'isValid',
   'parent', 'text', 'role', 'state', 'focusChild', 'childCount', 'child',
-  'indexOfChild'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'indexOfChild', 'viewAccessible'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's
+  QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible that Python
+  can read are attributes, 1 in all: 'm_view'; see the section 'NAMESPACE'.
 
-  What has no ritual
-  ------------------
+  What has a ritual and is left out, and why
+  ------------------------------------------
 
-  2 of the 11 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  - Qt's 'writes the data member QPointer<QQuickWebEngineView>
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::m_view':
+    a data member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -67,10 +82,6 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     is as in C++.
   - Python never removes the C++
     QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible.
-  - Each name of Qt's
-    QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible that has
-    no cute function yet, '__init__', 'viewAccessible', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,12 +101,36 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_view = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QQuickWebEngineView]:
+    """
+    Reads Qt's data member 'QPointer<QQuickWebEngineView>
+    QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::m_view'.
+    """
+    #  reads the data member QPointer<QQuickWebEngineView>
+    #      QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
+    #      m_view
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickA'
+        'ccessible6m_view',
+    )
+    from . import QQuickWebEngineView
+    return QQuickWebEngineView._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -108,10 +143,14 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     """
     #  bool QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     #      isValid() const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
-        'cessible7isValidEv',
-    )
+        'cessible7isValidEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQ'
+          'uickAccessible7isValidEv')
+    return self.uglySide.call(ritual)
 
   def parent(self) -> Optional[QAccessibleInterface]:
     """
@@ -132,10 +171,14 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     #  QAccessibleInterface
     #      *QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     #      parent() const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
-        'cessible6parentEv',
-    )
+        'cessible6parentEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQ'
+          'uickAccessible6parentEv')
+    address = self.uglySide.call(ritual)
     return QAccessibleInterface._cuteAt(address)
 
   @overload(QAccessible.Text)
@@ -220,10 +263,14 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     #  QAccessible::State
     #      QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     #      state() const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
-        'cessible5stateEv',
-    )
+        'cessible5stateEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQ'
+          'uickAccessible5stateEv')
+    address = self.uglySide.call(ritual)
     return QAccessible.State._cuteOwning(address)
 
   def focusChild(self) -> Optional[QAccessibleInterface]:
@@ -245,10 +292,14 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     #  QAccessibleInterface
     #      *QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     #      focusChild() const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
-        'cessible10focusChildEv',
-    )
+        'cessible10focusChildEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQ'
+          'uickAccessible10focusChildEv')
+    address = self.uglySide.call(ritual)
     return QAccessibleInterface._cuteAt(address)
 
   def childCount(self) -> int:
@@ -262,10 +313,14 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     """
     #  int QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     #      childCount() const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
-        'cessible10childCountEv',
-    )
+        'cessible10childCountEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQ'
+          'uickAccessible10childCountEv')
+    return self.uglySide.call(ritual)
 
   @overload(int)
   def child(self, index: int) -> Optional[QAccessibleInterface]:
@@ -293,11 +348,14 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     #  QAccessibleInterface
     #      *QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     #      child(int index) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
-        'cessible5childEi',
-        index,
-    )
+        'cessible5childEi')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQ'
+          'uickAccessible5childEi')
+    address = self.uglySide.call(ritual, index)
     return QAccessibleInterface._cuteAt(address)
 
   @overload(QAccessibleInterface)
@@ -320,11 +378,42 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     """
     #  int QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     #      indexOfChild(const QAccessibleInterface *a0) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
-        'cessible12indexOfChildEPK20QAccessibleInterface',
-        self._addressOf(c, 'QAccessibleInterface'),
+        'cessible12indexOfChildEPK20QAccessibleInterface')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQ'
+          'uickAccessible12indexOfChildEPK20QAccessibleInterface')
+    return self.uglySide.call(
+        ritual, self._addressOf(c, 'QAccessibleInterface'),
     )
+
+  def viewAccessible(self) -> Optional[QQuickWebEngineViewAccessible]:
+    """
+    Calls Qt's 'QQuickWebEngineViewAccessible
+    *QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
+    viewAccessible() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwebenginecore-renderwidgethostviewqtdelegatequickaccessible.html
+
+    Returns
+    -------
+
+    Optional[QQuickWebEngineViewAccessible]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickWebEngineViewAccessible
+    #      *QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
+    #      viewAccessible() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
+        'cessible14viewAccessibleEv',
+    )
+    from . import QQuickWebEngineViewAccessible
+    return QQuickWebEngineViewAccessible._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,25 +431,46 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QObject, QQuickWebEngineView)
+  @overload(QObject, NoneType)
+  @overload(NoneType, QQuickWebEngineView)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      o: Optional[QObject],
+      view: Optional[QQuickWebEngineView],
+  ) -> None:
     """
-    Qt's 'QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
+    Notes what was given, for Qt's
+    'QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
     RenderWidgetHostViewQtDelegateQuickAccessible(QObject *o,
-    QQuickWebEngineView *view)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: no matching
-    constructor for initialization of 'QWeakPointer<QObjectType>' (aka
-    'QWeakPointer<QObject>').
+    QQuickWebEngineView *view)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwebenginecore-renderwidgethostviewqtdelegatequickaccessible.html
+
+    Parameters
+    ----------
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    view : Optional[QQuickWebEngineView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QtWebEngineCore.RenderWidgetHostViewQtDelegateQuickAccessible.__in"
-        "it__' has no cute function yet. Qt's "
-        "'QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::Re"
-        "nderWidgetHostViewQtDelegateQuickAccessible(QObject *o, "
-        "QQuickWebEngineView *view)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: no "
-        "matching constructor for initialization of "
-        "'QWeakPointer<QObjectType>' (aka 'QWeakPointer<QObject>').")
+    #  QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
+    #      RenderWidgetHostViewQtDelegateQuickAccessible(QObject *o,
+    #      QQuickWebEngineView *view)
+    self._noteCreation(
+        RenderWidgetHostViewQtDelegateQuickAccessible,
+        lambda: Rituals.callFrom(
+            'QtWebEngineQuick',
+            'ritual_ZN15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuic'
+            'kAccessibleC1EP7QObjectP19QQuickWebEngineView',
+            self._addressOf(o, 'QObject'), self._addressOf(view),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,22 +491,3 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def viewAccessible(*__, **_) -> Never:
-    """
-    Qt's 'QQuickWebEngineViewAccessible
-    *QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
-    viewAccessible() const': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: no viable conversion
-    from 'const QPointer<QQuickWebEngineView>' to 'QObject *'.
-    """
-    raise NotImplementedError(
-        "'QtWebEngineCore.RenderWidgetHostViewQtDelegateQuickAccessible.view"
-        "Accessible' has no cute function yet. Qt's "
-        "'QQuickWebEngineViewAccessible "
-        "*QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::vi"
-        "ewAccessible() const': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: no "
-        "viable conversion from 'const QPointer<QQuickWebEngineView>' to "
-        "'QObject *'.")

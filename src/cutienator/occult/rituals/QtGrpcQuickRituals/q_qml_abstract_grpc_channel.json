@@ -27,6 +27,15 @@
     "ritual_method_list_QQmlAbstractGrpcChannel": ["address"],
     "ritual_drop_QQmlAbstractGrpcChannel__std_shared_ptr_QAbstractGrpcChannel": [
       "nothing", "address"
+    ],
+    "ritual_get_QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel": [
+      "address", "address"
+    ],
+    "ritual_share_QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel": [
+      "address", "address"
+    ],
+    "ritual_drop_QQmlAbstractGrpcChannel__ssp_QAbstractGrpcChannel": [
+      "nothing", "address"
     ]
   }
 }

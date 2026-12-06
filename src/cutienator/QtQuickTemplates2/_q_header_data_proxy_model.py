@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QAbstractItemModel, QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
 else:
@@ -50,13 +50,14 @@ class QHeaderDataProxyModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QHeaderDataProxyModel that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr',
-  'setSourceModel', 'index', 'parent', 'sibling', 'rowCount', 'columnCount',
-  'data', 'setData', 'hasChildren', 'roleNames', 'variantValue',
-  'orientation', 'setOrientation', 'connectToModel', 'disconnectFromModel'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QHeaderDataProxyModel that Python can read are attributes, 2 in all:
-  'm_headerView', 'm_orientation'; see the section 'NAMESPACE'.
+  Python can call so far, 18 names in all: 'metaObject', 'tr',
+  'setSourceModel', 'sourceModel', 'index', 'parent', 'sibling', 'rowCount',
+  'columnCount', 'data', 'setData', 'hasChildren', 'roleNames',
+  'variantValue', 'orientation', 'setOrientation', 'connectToModel',
+  'disconnectFromModel'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QHeaderDataProxyModel that Python can
+  read are attributes, 3 in all: 'm_headerView', 'm_model', 'm_orientation';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +68,9 @@ class QHeaderDataProxyModel(QAbstractItemModel):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QHeaderDataProxyModel::~QHeaderDataProxyModel()': the destructor:
     Python never removes a C++ QHeaderDataProxyModel.
-  - Qt's 'QPointer<QAbstractItemModel> QHeaderDataProxyModel::sourceModel()
-    const': gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QPointer<QAbstractItemModel>
+    QHeaderDataProxyModel::m_model': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -89,9 +91,6 @@ class QHeaderDataProxyModel(QAbstractItemModel):
   - Qt tells when it has removed the C++ QHeaderDataProxyModel. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QHeaderDataProxyModel that has no cute function yet,
-    'sourceModel', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +164,7 @@ class QHeaderDataProxyModel(QAbstractItemModel):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_headerView = Field()
+  m_model = Field()
   m_orientation = Field()
 
   #  Virtual Variables
@@ -186,6 +186,19 @@ class QHeaderDataProxyModel(QAbstractItemModel):
     )
     from . import QQuickHeaderViewBase
     return QQuickHeaderViewBase._cuteAt(address)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QPointer<QAbstractItemModel>
+    QHeaderDataProxyModel::m_model'.
+    """
+    #  reads the data member QPointer<QAbstractItemModel>
+    #      QHeaderDataProxyModel::m_model
+    address = self.uglySide.call(
+        'ritual_get_21QHeaderDataProxyModel7m_model',
+    )
+    return QAbstractItemModel._cuteAt(address)
 
   @m_orientation.GET
   def _getM_orientation(self) -> Qt.Orientation:
@@ -220,6 +233,28 @@ class QHeaderDataProxyModel(QAbstractItemModel):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def sourceModel(self) -> Optional[QAbstractItemModel]:
+    """
+    Calls Qt's 'QPointer<QAbstractItemModel>
+    QHeaderDataProxyModel::sourceModel() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qheaderdataproxymodel.html#sourceModel
+
+    Returns
+    -------
+
+    Optional[QAbstractItemModel]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
+    """
+    #  QPointer<QAbstractItemModel> QHeaderDataProxyModel::sourceModel()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK21QHeaderDataProxyModel11sourceModelEv',
+    )
+    return QAbstractItemModel._cuteAt(address)
 
   @overload(int, int)
   @overload(int, int, QModelIndex)
@@ -725,14 +760,3 @@ class QHeaderDataProxyModel(QAbstractItemModel):
     self.uglySide.call(
         'ritual_ZN21QHeaderDataProxyModel19disconnectFromModelEv',
     )
-
-  @staticmethod
-  def sourceModel(*__, **_) -> Never:
-    """
-    Qt's 'QPointer<QAbstractItemModel> QHeaderDataProxyModel::sourceModel()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHeaderDataProxyModel.sourceModel' has no cute function yet. Qt's "
-        "'QPointer<QAbstractItemModel> QHeaderDataProxyModel::sourceModel() "
-        "const': gives a type Python has no way to take yet.")

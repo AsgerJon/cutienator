@@ -10,6 +10,15 @@
     ],
     "ritual_ZN26QQuick3DRenderLayerHelpersD1Ev": ["nothing", "address"],
     "ritual_ZN26QQuick3DRenderLayerHelpersC1Ev": ["address"],
-    "ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_": ["address", "address"]
+    "ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_": ["address", "address"],
+    "ritual_get_QQuick3DRenderLayerHelpers__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_share_QQuick3DRenderLayerHelpers__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuick3DRenderLayerHelpers__ssp_QSSGRenderContextInterface": [
+      "nothing", "address"
+    ]
   }
 }

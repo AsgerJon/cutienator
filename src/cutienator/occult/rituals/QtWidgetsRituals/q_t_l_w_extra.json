@@ -52,6 +52,8 @@
     ],
     "ritual_set_9QTLWExtra39explicitContentsMarginsRespectsSafeArea": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_get_9QTLWExtra13initialScreen": ["address", "address"],
+    "ritual_set_9QTLWExtra13initialScreen": ["nothing", "address", "address"]
   }
 }

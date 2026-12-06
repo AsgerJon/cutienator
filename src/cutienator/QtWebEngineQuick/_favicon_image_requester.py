@@ -26,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QIcon, QPixmap
+  from . import QQuickWebEngineView
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +47,10 @@ class FaviconImageRequester(QObject):
   -----------
 
   Every function of Qt's FaviconImageRequester that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'iconRequestDone',
-  'done'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  FaviconImageRequester that Python can read are attributes, 3 in all:
+  Python can call so far, 4 names in all: 'metaObject', 'iconRequestDone',
+  'done', 'getNextViewForProcessing'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's FaviconImageRequester that Python can read are attributes, 3 in all:
   'm_imageSource', 'm_requestedSize', 'm_isIconUrl'; see the section
   'NAMESPACE'.
 
@@ -60,9 +61,6 @@ class FaviconImageRequester(QObject):
     Qt's own inner workings.
   - Qt's 'int FaviconImageRequester::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QPointer<QQuickWebEngineView>
-    FaviconImageRequester::getNextViewForProcessing()': gives a type Python
-    has no way to take yet.
 
   What has no ritual
   ------------------
@@ -88,9 +86,8 @@ class FaviconImageRequester(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's FaviconImageRequester that has no cute function yet,
-    '__init__', 'getNextViewForProcessing', 'requestFaviconFromDatabase',
-    'start', 'tryNextView', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'requestFaviconFromDatabase', 'start', 'tryNextView', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,18 +323,28 @@ class FaviconImageRequester(QObject):
         self._valueOf(pixmap),
     )
 
-  @staticmethod
-  def getNextViewForProcessing(*__, **_) -> Never:
+  def getNextViewForProcessing(self) -> Optional[QQuickWebEngineView]:
     """
-    Qt's 'QPointer<QQuickWebEngineView>
-    FaviconImageRequester::getNextViewForProcessing()': gives a type Python
-    has no way to take yet.
+    Calls Qt's 'QPointer<QQuickWebEngineView>
+    FaviconImageRequester::getNextViewForProcessing()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/faviconimagerequester.html
+
+    Returns
+    -------
+
+    Optional[QQuickWebEngineView]
+      The cute object standing for the object Qt points at, which stays Qt's;
+      None when it points at none.
     """
-    raise NotImplementedError(
-        "'FaviconImageRequester.getNextViewForProcessing' has no cute "
-        "function yet. Qt's 'QPointer<QQuickWebEngineView> "
-        "FaviconImageRequester::getNextViewForProcessing()': gives a type "
-        "Python has no way to take yet.")
+    #  QPointer<QQuickWebEngineView>
+    #      FaviconImageRequester::getNextViewForProcessing()
+    address = self.uglySide.call(
+        'ritual_ZN21FaviconImageRequester24getNextViewForProcessingEv',
+    )
+    from . import QQuickWebEngineView
+    return QQuickWebEngineView._cuteAt(address)
 
   @staticmethod
   def requestFaviconFromDatabase(*__, **_) -> Never:

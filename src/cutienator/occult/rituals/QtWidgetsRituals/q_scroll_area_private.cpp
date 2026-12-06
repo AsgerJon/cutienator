@@ -705,3 +705,27 @@ void ritual_set_18QScrollAreaPrivate9alignment(
 
 #endif  // QT_CONFIG(scrollarea)
 #endif  // QT_CONFIG(scrollarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(scrollarea)
+#if QT_CONFIG(scrollarea)
+
+//  reads the data member QPointer<QWidget> QScrollAreaPrivate::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18QScrollAreaPrivate6widget(QScrollAreaPrivate *self) {
+  return (self->widget).data();
+}
+
+//  writes the data member QPointer<QWidget> QScrollAreaPrivate::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QScrollAreaPrivate6widget(
+    QScrollAreaPrivate *self,
+    QWidget *value) {
+  self->widget = QPointer<QWidget>(value);
+}
+
+#endif  // QT_CONFIG(scrollarea)
+#endif  // QT_CONFIG(scrollarea)

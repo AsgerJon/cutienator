@@ -59,9 +59,9 @@ class DeleteWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
   'undo'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's qdesigner_internal::DeleteWidgetCommand that Python can
-  read are attributes, 12 in all: 'm_geometry', 'm_layoutType',
-  'm_layoutHelper', 'm_flags', 'm_layoutPosition', 'm_splitterIndex',
-  'm_layoutSimplified', 'm_formItem', 'm_tabOrderIndex',
+  read are attributes, 14 in all: 'm_widget', 'm_parentWidget', 'm_geometry',
+  'm_layoutType', 'm_layoutHelper', 'm_flags', 'm_layoutPosition',
+  'm_splitterIndex', 'm_layoutSimplified', 'm_formItem', 'm_tabOrderIndex',
   'm_widgetOrderIndex', 'm_zOrderIndex', 'm_manageHelper'; see the section
   'NAMESPACE'.
 
@@ -71,6 +71,12 @@ class DeleteWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   - Qt's 'qdesigner_internal::DeleteWidgetCommand::~DeleteWidgetCommand()':
     the destructor: Python never removes a C++
     qdesigner_internal::DeleteWidgetCommand.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::DeleteWidgetCommand::m_widget': a data member of a
+    type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    qdesigner_internal::DeleteWidgetCommand::m_parentWidget': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -126,6 +132,8 @@ class DeleteWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_widget = Field()
+  m_parentWidget = Field()
   m_geometry = Field()
   m_layoutType = Field()
   m_layoutHelper = Field()
@@ -144,6 +152,35 @@ class DeleteWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::DeleteWidgetCommand::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::DeleteWidgetCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19DeleteWidgetCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_parentWidget.GET
+  def _getM_parentWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    qdesigner_internal::DeleteWidgetCommand::m_parentWidget'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      qdesigner_internal::DeleteWidgetCommand::m_parentWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19DeleteWidgetCommand14m_parentWidg'
+        'et',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
 
   @m_geometry.GET
   def _getM_geometry(self) -> QRect:

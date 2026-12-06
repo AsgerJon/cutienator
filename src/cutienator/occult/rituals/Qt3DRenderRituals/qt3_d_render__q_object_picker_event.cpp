@@ -50,3 +50,46 @@ void ritual_set_10Qt3DRender18QObjectPickerEvent14viewportNodeId(
     const Qt3DCore::QNodeId *value) {
   self->viewportNodeId = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/qpickevent.h>
+
+//  reads the data member QPickEventPtr Qt3DRender::QObjectPickerEvent::event
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QPickEvent> *ritual_get_10Qt3DRender18QObjectPickerEvent5event(
+    Qt3DRender::QObjectPickerEvent *self) {
+  return new QSharedPointer<Qt3DRender::QPickEvent>(self->event);
+}
+
+//  writes the data member QPickEventPtr
+//      Qt3DRender::QObjectPickerEvent::event
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QObjectPickerEvent5event(
+    Qt3DRender::QObjectPickerEvent *self,
+    const QSharedPointer<Qt3DRender::QPickEvent> *value) {
+  self->event = value ? *value : QSharedPointer<Qt3DRender::QPickEvent>();
+}
+
+//  a QSharedPointer<Qt3DRender::QPickEvent> Python holds (get)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QPickEvent *ritual_get_Qt3DRender_QObjectPickerEvent__qsp_Qt3DRender_QPickEvent(
+    QSharedPointer<Qt3DRender::QPickEvent> *self) {
+  return self->get();
+}
+
+//  a QSharedPointer<Qt3DRender::QPickEvent> Python holds (share)
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DRender::QPickEvent> *ritual_share_Qt3DRender_QObjectPickerEvent__qsp_Qt3DRender_QPickEvent(
+    Qt3DRender::QPickEvent *self) {
+  return new QSharedPointer<Qt3DRender::QPickEvent>(self);
+}
+
+//  a QSharedPointer<Qt3DRender::QPickEvent> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QObjectPickerEvent__qsp_Qt3DRender_QPickEvent(
+    QSharedPointer<Qt3DRender::QPickEvent> *self) {
+  delete self;
+}

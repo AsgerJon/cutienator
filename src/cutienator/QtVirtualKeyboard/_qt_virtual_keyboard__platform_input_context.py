@@ -68,8 +68,10 @@ class PlatformInputContext(QPlatformInputContext):
   'keyboardRectangleChanged', 'updateInputPanelVisible'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   QtVirtualKeyboard::PlatformInputContext that Python can read are
-  attributes, 5 in all: 'm_locale', 'm_inputDirection', 'm_filterEvent',
-  'm_visible', 'm_desktopModeDisabled'; see the section 'NAMESPACE'.
+  attributes, 9 in all: 'm_inputContext', 'm_inputPanel',
+  'm_selectionControl', 'm_focusObject', 'm_locale', 'm_inputDirection',
+  'm_filterEvent', 'm_visible', 'm_desktopModeDisabled'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +84,18 @@ class PlatformInputContext(QPlatformInputContext):
   - Qt's 'QtVirtualKeyboard::PlatformInputContext::~PlatformInputContext()':
     the destructor: Python never removes a C++
     QtVirtualKeyboard::PlatformInputContext.
+  - Qt's 'writes the data member QPointer<QVirtualKeyboardInputContext>
+    QtVirtualKeyboard::PlatformInputContext::m_inputContext': a data member
+    of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<AbstractInputPanel>
+    QtVirtualKeyboard::PlatformInputContext::m_inputPanel': a data member of
+    a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<DesktopInputSelectionControl>
+    QtVirtualKeyboard::PlatformInputContext::m_selectionControl': a data
+    member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QObject>
+    QtVirtualKeyboard::PlatformInputContext::m_focusObject': a data member of
+    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -182,6 +196,10 @@ class PlatformInputContext(QPlatformInputContext):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_inputContext = Field()
+  m_inputPanel = Field()
+  m_selectionControl = Field()
+  m_focusObject = Field()
   m_locale = Field()
   m_inputDirection = Field()
   m_filterEvent = Field()
@@ -193,6 +211,67 @@ class PlatformInputContext(QPlatformInputContext):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputContext.GET
+  def _getM_inputContext(self) -> Optional[QVirtualKeyboardInputContext]:
+    """
+    Reads Qt's data member 'QPointer<QVirtualKeyboardInputContext>
+    QtVirtualKeyboard::PlatformInputContext::m_inputContext'.
+    """
+    #  reads the data member QPointer<QVirtualKeyboardInputContext>
+    #      QtVirtualKeyboard::PlatformInputContext::m_inputContext
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext14m_inputConte'
+        'xt',
+    )
+    from . import QVirtualKeyboardInputContext
+    return QVirtualKeyboardInputContext._cuteAt(address)
+
+  @m_inputPanel.GET
+  def _getM_inputPanel(
+      self,
+  ) -> Optional[QtVirtualKeyboard.AbstractInputPanel]:
+    """
+    Reads Qt's data member 'QPointer<QtVirtualKeyboard::AbstractInputPanel>
+    QtVirtualKeyboard::PlatformInputContext::m_inputPanel'.
+    """
+    #  reads the data member QPointer<AbstractInputPanel>
+    #      QtVirtualKeyboard::PlatformInputContext::m_inputPanel
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext12m_inputPanel',
+    )
+    return QtVirtualKeyboard.AbstractInputPanel._cuteAt(address)
+
+  @m_selectionControl.GET
+  def _getM_selectionControl(
+      self,
+  ) -> Optional[QtVirtualKeyboard.DesktopInputSelectionControl]:
+    """
+    Reads Qt's data member
+    'QPointer<QtVirtualKeyboard::DesktopInputSelectionControl>
+    QtVirtualKeyboard::PlatformInputContext::m_selectionControl'.
+    """
+    #  reads the data member QPointer<DesktopInputSelectionControl>
+    #      QtVirtualKeyboard::PlatformInputContext::m_selectionControl
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext18m_selectionC'
+        'ontrol',
+    )
+    return QtVirtualKeyboard.DesktopInputSelectionControl._cuteAt(address)
+
+  @m_focusObject.GET
+  def _getM_focusObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QtVirtualKeyboard::PlatformInputContext::m_focusObject'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QtVirtualKeyboard::PlatformInputContext::m_focusObject
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext13m_focusObjec'
+        't',
+    )
+    return QObject._cuteAt(address)
 
   @m_locale.GET
   def _getM_locale(self) -> QLocale:

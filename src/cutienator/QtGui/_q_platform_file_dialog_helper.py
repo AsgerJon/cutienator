@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -21,10 +22,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QUrl
+  from . import QFileDialogOptions
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QFileDialogOptions = WAIT['QFileDialogOptions']
   QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,13 +48,16 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   -----------
 
   Every function of Qt's QPlatformFileDialogHelper that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr',
+  Python can call so far, 21 names in all: 'metaObject', 'tr',
   'defaultNameFilterDisables', 'setDirectory', 'directory', 'selectFile',
   'selectedFiles', 'setFilter', 'selectMimeTypeFilter', 'selectNameFilter',
   'selectedMimeTypeFilter', 'selectedNameFilter', 'isSupportedUrl',
-  'cleanFilterList', 'fileSelected', 'filesSelected', 'currentChanged',
-  'directoryEntered', 'filterSelected'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'options', 'setOptions', 'cleanFilterList', 'fileSelected',
+  'filesSelected', 'currentChanged', 'directoryEntered', 'filterSelected'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QPlatformFileDialogHelper
+  that Python can read are attributes, 1 in all: 'm_options'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,12 +66,9 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     of Qt's own inner workings.
   - Qt's 'int QPlatformFileDialogHelper::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSharedPointer<QFileDialogOptions>
-    &QPlatformFileDialogHelper::options() const': gives
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
-  - Qt's 'void QPlatformFileDialogHelper::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
+  - Qt's 'writes the data member QSharedPointer<QFileDialogOptions>
+    QPlatformFileDialogHelper::m_options': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -89,8 +92,8 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformFileDialogHelper that has no cute function
-    yet, '__init__', 'options', 'setOptions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,12 +266,35 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformFileDialogHelper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_options.GET
+  def _getM_options(self) -> Optional[QFileDialogOptions]:
+    """
+    Reads Qt's data member 'QSharedPointer<QFileDialogOptions>
+    QPlatformFileDialogHelper::m_options'.
+    """
+    #  reads the data member QSharedPointer<QFileDialogOptions>
+    #      QPlatformFileDialogHelper::m_options
+    address = self.uglySide.call(
+        'ritual_get_25QPlatformFileDialogHelper9m_options',
+    )
+    from . import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QPlatformFileDialogHelper__qsp_QFileDialogOptions')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -404,6 +430,33 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
           'l')
     return self.uglySide.call(ritual, self._valueOf(url))
 
+  def options(self) -> Optional[QFileDialogOptions]:
+    """
+    Calls Qt's 'const QSharedPointer<QFileDialogOptions>
+    &QPlatformFileDialogHelper::options() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#options
+
+    Returns
+    -------
+
+    Optional[QFileDialogOptions]
+      The cute object the QSharedPointer<QFileDialogOptions> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  const QSharedPointer<QFileDialogOptions>
+    #      &QPlatformFileDialogHelper::options() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QPlatformFileDialogHelper7optionsEv',
+    )
+    from . import QFileDialogOptions
+    return QFileDialogOptions._cuteShared(
+        address,
+        'QtGui',
+        'QPlatformFileDialogHelper__qsp_QFileDialogOptions')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,6 +492,33 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#setFilter
     """
+
+  @overload(QFileDialogOptions)
+  @overload(NoneType)
+  def setOptions(self, options: Optional[QFileDialogOptions]) -> None:
+    """
+    Calls Qt's 'void QPlatformFileDialogHelper::setOptions(const
+    QSharedPointer<QFileDialogOptions> &options)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#setOptions
+
+    Parameters
+    ----------
+
+    options : Optional[QFileDialogOptions]
+      Passed on as a QSharedPointer<QFileDialogOptions> Qt shares the object
+      by: the one the object holds, or, for an object Python owned alone, a
+      first one, which takes the object over. None is passed on as no object.
+    """
+    #  void QPlatformFileDialogHelper::setOptions(const
+    #      QSharedPointer<QFileDialogOptions> &options)
+    self.uglySide.call(
+        'ritual_ZN25QPlatformFileDialogHelper10setOptionsERK14QSharedPointe'
+        'rI18QFileDialogOptionsE',
+        self._sharedOf(options, 'QtGui',
+        'QPlatformFileDialogHelper__qsp_QFileDialogOptions'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,29 +738,3 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
         'ritual_ZN25QPlatformFileDialogHelper14filterSelectedERK7QString',
         filter,
     )
-
-  @staticmethod
-  def options(*__, **_) -> Never:
-    """
-    Qt's 'const QSharedPointer<QFileDialogOptions>
-    &QPlatformFileDialogHelper::options() const': gives
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformFileDialogHelper.options' has no cute function yet. Qt's "
-        "'const QSharedPointer<QFileDialogOptions> "
-        "&QPlatformFileDialogHelper::options() const': gives "
-        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")
-
-  @staticmethod
-  def setOptions(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformFileDialogHelper::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': names
-    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformFileDialogHelper.setOptions' has no cute function yet. "
-        "Qt's 'void QPlatformFileDialogHelper::setOptions(const "
-        "QSharedPointer<QFileDialogOptions> &options)': names "
-        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")

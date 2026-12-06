@@ -105,21 +105,22 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   'updateSections', 'itemGeometryChanged'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's QQuickItemViewPrivate that Python can read are attributes,
-  51 in all: 'itemCount', 'buffer', 'bufferMode', 'displayMarginBeginning',
-  'displayMarginEnd', 'layoutDirection', 'verticalLayoutDirection',
-  'visibleItems', 'firstVisibleItemPosition', 'visibleIndex', 'currentIndex',
-  'currentItem', 'trackedItem', 'unrequestedItems', 'requestedIndex',
-  'currentChanges', 'bufferedChanges', 'highlightComponent',
-  'highlightRange', 'highlightRangeStart', 'highlightRangeEnd',
-  'highlightMoveDuration', 'headerComponent', 'header', 'footerComponent',
-  'footer', 'reusableFlag', 'transitioner', 'releasePendingTransition',
-  'minExtent', 'maxExtent', 'ownModel', 'wrap', 'keyNavigationEnabled',
-  'explicitKeyNavigationEnabled', 'inLayout', 'inViewportMoved',
-  'forceLayout', 'currentIndexCleared', 'haveHighlightRange',
-  'autoHighlight', 'highlightRangeStartValid', 'highlightRangeEndValid',
-  'fillCacheBuffer', 'inRequest', 'runDelayedRemoveTransition',
-  'delegateValidated', 'isClearing', 'explicitDelegate',
-  'explicitDelegateModelAccess', 'inRefill'; see the section 'NAMESPACE'.
+  52 in all: 'model', 'itemCount', 'buffer', 'bufferMode',
+  'displayMarginBeginning', 'displayMarginEnd', 'layoutDirection',
+  'verticalLayoutDirection', 'visibleItems', 'firstVisibleItemPosition',
+  'visibleIndex', 'currentIndex', 'currentItem', 'trackedItem',
+  'unrequestedItems', 'requestedIndex', 'currentChanges', 'bufferedChanges',
+  'highlightComponent', 'highlightRange', 'highlightRangeStart',
+  'highlightRangeEnd', 'highlightMoveDuration', 'headerComponent', 'header',
+  'footerComponent', 'footer', 'reusableFlag', 'transitioner',
+  'releasePendingTransition', 'minExtent', 'maxExtent', 'ownModel', 'wrap',
+  'keyNavigationEnabled', 'explicitKeyNavigationEnabled', 'inLayout',
+  'inViewportMoved', 'forceLayout', 'currentIndexCleared',
+  'haveHighlightRange', 'autoHighlight', 'highlightRangeStartValid',
+  'highlightRangeEndValid', 'fillCacheBuffer', 'inRequest',
+  'runDelayedRemoveTransition', 'delegateValidated', 'isClearing',
+  'explicitDelegate', 'explicitDelegateModelAccess', 'inRefill'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,6 +129,9 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     in Python what 'QQuickItemView *QQuickItemViewPrivate::q_func()' takes.
   - Qt's 'QQuickItemViewPrivate::~QQuickItemViewPrivate()': the destructor:
     Python never removes a C++ QQuickItemViewPrivate.
+  - Qt's 'writes the data member QPointer<QQmlInstanceModel>
+    QQuickItemViewPrivate::model': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -1182,6 +1186,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  model = Field()
   itemCount = Field()
   buffer = Field()
   bufferMode = Field()
@@ -1239,6 +1244,17 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QPointer<QQmlInstanceModel>
+    QQuickItemViewPrivate::model'.
+    """
+    #  reads the data member QPointer<QQmlInstanceModel>
+    #      QQuickItemViewPrivate::model
+    address = self.uglySide.call('ritual_get_21QQuickItemViewPrivate5model')
+    return QQmlInstanceModel._cuteAt(address)
 
   @itemCount.GET
   def _getItemCount(self) -> int:

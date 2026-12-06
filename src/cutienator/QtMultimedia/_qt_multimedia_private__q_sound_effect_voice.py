@@ -15,15 +15,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from . import QtMultimediaPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QAudioFormat
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QAudioFormat = WAIT['QAudioFormat']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSoundEffectVoice(QtMultimediaPrivate.QRtAudioEngineVoice):
@@ -41,9 +52,9 @@ class QSoundEffectVoice(QtMultimediaPrivate.QRtAudioEngineVoice):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::QSoundEffectVoice that has a
-  ritual and that Python can call so far, 2 names in all: 'format',
-  'loopsRemaining'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
+  ritual and that Python can call so far, 3 names in all: 'format',
+  'loopsRemaining', 'clone'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
   QtMultimediaPrivate::QSoundEffectVoice that Python can read are attributes,
   5 in all: 'm_totalFrames', 'm_engineFormat', 'm_volume', 'm_muted',
   'm_currentFrame'; see the section 'NAMESPACE'.
@@ -54,9 +65,6 @@ class QSoundEffectVoice(QtMultimediaPrivate.QRtAudioEngineVoice):
   - Qt's 'QtMultimediaPrivate::QSoundEffectVoice::~QSoundEffectVoice()': the
     destructor: Python never removes a C++
     QtMultimediaPrivate::QSoundEffectVoice.
-  - Qt's 'std::shared_ptr<QSoundEffectVoice>
-    QtMultimediaPrivate::QSoundEffectVoice::clone(std::optional<QAudioFormat>
-    newEngineFormat) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -77,8 +85,8 @@ class QSoundEffectVoice(QtMultimediaPrivate.QRtAudioEngineVoice):
     is as in C++.
   - Python never removes the C++ QtMultimediaPrivate::QSoundEffectVoice.
   - Each name of Qt's QtMultimediaPrivate::QSoundEffectVoice that has no cute
-    function yet, '__init__', 'clone', 'playVoice', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'playVoice', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,6 +201,53 @@ class QSoundEffectVoice(QtMultimediaPrivate.QRtAudioEngineVoice):
         'ritual_ZNK19QtMultimediaPrivate17QSoundEffectVoice14loopsRemaining'
         'Ev',
     )
+
+  @overload()
+  @overload(QAudioFormat)
+  @overload(NoneType)
+  def clone(
+      self,
+      newEngineFormat: Optional[QAudioFormat] = None,
+  ) -> Optional[QSoundEffectVoice]:
+    """
+    Calls Qt's 'std::shared_ptr<QSoundEffectVoice>
+    QtMultimediaPrivate::QSoundEffectVoice::clone(std::optional<QAudioFormat>
+    newEngineFormat) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qsoundeffectvoice.html#clone
+
+    Parameters
+    ----------
+
+    newEngineFormat : Optional[QAudioFormat]
+      Passed on as a value: Qt reads the C++ QAudioFormat, which stays
+      Python's own. None is passed on as no value. May be left out, as in Qt:
+      it is then None.
+
+    Returns
+    -------
+
+    Optional[QSoundEffectVoice]
+      The cute object the
+      std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  std::shared_ptr<QSoundEffectVoice>
+    #      QtMultimediaPrivate::QSoundEffectVoice::clone(std::
+    #      optional<QAudioFormat> newEngineFormat) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QtMultimediaPrivate17QSoundEffectVoice5cloneESt8option'
+        'alI12QAudioFormatE',
+        None if newEngineFormat is None else self._valueOf(newEngineFormat),
+    )
+    return QSoundEffectVoice._cuteShared(
+        address,
+        'QtMultimedia',
+        (
+            'QtMultimediaPrivate_QSoundEffectVoice__ssp_QtMultimediaPrivat'
+            'e_QSoundEffectVoice'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,20 +370,6 @@ class QSoundEffectVoice(QtMultimediaPrivate.QRtAudioEngineVoice):
     )
     from . import QAudioFormat
     return QAudioFormat._cuteOwning(address)
-
-  @staticmethod
-  def clone(*__, **_) -> Never:
-    """
-    Qt's 'std::shared_ptr<QSoundEffectVoice>
-    QtMultimediaPrivate::QSoundEffectVoice::clone(std::optional<QAudioFormat>
-    newEngineFormat) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.QSoundEffectVoice.clone' has no cute function "
-        "yet. Qt's 'std::shared_ptr<QSoundEffectVoice> "
-        "QtMultimediaPrivate::QSoundEffectVoice::clone(std::optional<QAudioF"
-        "ormat> newEngineFormat) const': gives a type Python has no way to "
-        "take yet.")
 
   @staticmethod
   def playVoice(*__, **_) -> Never:

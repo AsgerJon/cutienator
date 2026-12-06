@@ -25,7 +25,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,21 +45,21 @@ class TextureImage(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::TextureImage that has a ritual
-  and that Python can call so far, 7 names in all: 'cleanup',
-  'syncFromFrontEnd', 'layer', 'mipLevel', 'face', 'isDirty', 'unsetDirty'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's Qt3DRender::Render::TextureImage that Python can read are attributes,
-  4 in all: 'm_dirty', 'm_layer', 'm_mipLevel', 'm_face'; see the section
-  'NAMESPACE'.
+  and that Python can call so far, 8 names in all: 'cleanup',
+  'syncFromFrontEnd', 'layer', 'mipLevel', 'face', 'dataGenerator',
+  'isDirty', 'unsetDirty'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's Qt3DRender::Render::TextureImage that
+  Python can read are attributes, 5 in all: 'm_dirty', 'm_layer',
+  'm_mipLevel', 'm_face', 'm_generator'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::TextureImage::~TextureImage()': the destructor:
     Python never removes a C++ Qt3DRender::Render::TextureImage.
-  - Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::Render::TextureImage::dataGenerator() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'writes the data member QTextureImageDataGeneratorPtr
+    Qt3DRender::Render::TextureImage::m_generator': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -72,9 +72,6 @@ class TextureImage(Qt3DRender.Render.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::TextureImage.
-  - Each name of Qt's Qt3DRender::Render::TextureImage that has no cute
-    function yet, 'dataGenerator', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +105,7 @@ class TextureImage(Qt3DRender.Render.BackendNode):
   m_layer = Field()
   m_mipLevel = Field()
   m_face = Field()
+  m_generator = Field()
 
   #  Virtual Variables
 
@@ -158,6 +156,26 @@ class TextureImage(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render12TextureImage6m_face',
     ))
 
+  @m_generator.GET
+  def _getM_generator(
+      self,
+  ) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTextureImageDataGeneratorPtr
+    Qt3DRender::Render::TextureImage::m_generator'.
+    """
+    #  reads the data member QTextureImageDataGeneratorPtr
+    #      Qt3DRender::Render::TextureImage::m_generator
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12TextureImage11m_generator',
+    )
+    return Qt3DRender.QTextureImageDataGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_Render_TextureImage__qsp_Qt3DRender_QTextureImageD'
+            'ataGenerator'))
+
   def layer(self) -> int:
     """
     Calls Qt's 'int Qt3DRender::Render::TextureImage::layer() const'.
@@ -203,6 +221,35 @@ class TextureImage(Qt3DRender.Render.BackendNode):
     return Qt3DRender.QAbstractTexture.CubeMapFace(self.uglySide.call(
         'ritual_ZNK10Qt3DRender6Render12TextureImage4faceEv',
     ))
+
+  def dataGenerator(self) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
+    """
+    Calls Qt's 'QTextureImageDataGeneratorPtr
+    Qt3DRender::Render::TextureImage::dataGenerator() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-textureimage.html#dataGenerator
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.QTextureImageDataGenerator]
+      The cute object the
+      QSharedPointer<Qt3DRender::QTextureImageDataGenerator> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QTextureImageDataGeneratorPtr
+    #      Qt3DRender::Render::TextureImage::dataGenerator() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render12TextureImage13dataGeneratorEv',
+    )
+    return Qt3DRender.QTextureImageDataGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        (
+            'Qt3DRender_Render_TextureImage__qsp_Qt3DRender_QTextureImageD'
+            'ataGenerator'))
 
   def isDirty(self) -> bool:
     """
@@ -385,16 +432,3 @@ class TextureImage(Qt3DRender.Render.BackendNode):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender6Render12TextureImage10unsetDirtyEv',
     )
-
-  @staticmethod
-  def dataGenerator(*__, **_) -> Never:
-    """
-    Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::Render::TextureImage::dataGenerator() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.TextureImage.dataGenerator' has no cute "
-        "function yet. Qt's 'QTextureImageDataGeneratorPtr "
-        "Qt3DRender::Render::TextureImage::dataGenerator() const': gives a "
-        "type Python has no way to take yet.")

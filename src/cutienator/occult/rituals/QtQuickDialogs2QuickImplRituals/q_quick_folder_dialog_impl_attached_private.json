@@ -14,6 +14,18 @@
     "ritual_ZN37QQuickFolderDialogImplAttachedPrivate39folderDialogListViewCurrentIndexChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN37QQuickFolderDialogImplAttachedPrivateC1Ev": ["address"]
+    "ritual_ZN37QQuickFolderDialogImplAttachedPrivateC1Ev": ["address"],
+    "ritual_get_37QQuickFolderDialogImplAttachedPrivate20folderDialogListView": [
+      "address", "address"
+    ],
+    "ritual_set_37QQuickFolderDialogImplAttachedPrivate20folderDialogListView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QQuickFolderDialogImplAttachedPrivate13breadcrumbBar": [
+      "address", "address"
+    ],
+    "ritual_set_37QQuickFolderDialogImplAttachedPrivate13breadcrumbBar": [
+      "nothing", "address", "address"
+    ]
   }
 }

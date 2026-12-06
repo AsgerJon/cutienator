@@ -22,7 +22,7 @@ from ..cute import WAIT
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QSSGLayerRenderData, QSSGRenderer
 else:
@@ -52,13 +52,17 @@ class DebugDrawPass(QSSGRenderPass):
   call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's DebugDrawPass that Python can
-  read are attributes, 1 in all: 'ps'; see the section 'NAMESPACE'.
+  read are attributes, 2 in all: 'debugObjectShader', 'ps'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'DebugDrawPass::~DebugDrawPass()': the destructor: Python removes
     its C++ DebugDrawPass by it, and has no other use for it.
+  - Qt's 'writes the data member QSSGRhiShaderPipelinePtr
+    DebugDrawPass::debugObjectShader': a data member of a type Python has no
+    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -111,6 +115,7 @@ class DebugDrawPass(QSSGRenderPass):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  debugObjectShader = Field()
   ps = Field()
 
   #  Virtual Variables
@@ -118,6 +123,23 @@ class DebugDrawPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @debugObjectShader.GET
+  def _getDebugObjectShader(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipelinePtr
+    DebugDrawPass::debugObjectShader'.
+    """
+    #  reads the data member QSSGRhiShaderPipelinePtr
+    #      DebugDrawPass::debugObjectShader
+    address = self.uglySide.call(
+        'ritual_get_13DebugDrawPass17debugObjectShader',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteShared(
+        address,
+        'QtQuick3DRuntimeRender',
+        'DebugDrawPass__ssp_QSSGRhiShaderPipeline')
 
   @ps.GET
   def _getPs(self) -> QSSGRhiGraphicsPipelineState:

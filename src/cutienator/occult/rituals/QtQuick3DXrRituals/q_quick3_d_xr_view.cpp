@@ -849,3 +849,26 @@ void ritual_set_14QQuick3DXrView10m_xrOrigin(
     QQuick3DXrOrigin *value) {
   self->m_xrOrigin = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dsceneenvironment_p.h>
+
+//  reads the data member QPointer<QQuick3DSceneEnvironment>
+//      QQuick3DXrView::m_pendingSceneEnvironment
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment *ritual_get_14QQuick3DXrView25m_pendingSceneEnvironment(
+    QQuick3DXrView *self) {
+  return (self->m_pendingSceneEnvironment).data();
+}
+
+//  writes the data member QPointer<QQuick3DSceneEnvironment>
+//      QQuick3DXrView::m_pendingSceneEnvironment
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DXrView25m_pendingSceneEnvironment(
+    QQuick3DXrView *self,
+    QQuick3DSceneEnvironment *value) {
+  self->m_pendingSceneEnvironment = QPointer<QQuick3DSceneEnvironment>(value);
+}

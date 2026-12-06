@@ -1499,3 +1499,24 @@ void ritual_list_drop_QDeclarativeGeoMapItemBase_ptr(
     QList<QDeclarativeGeoMapItemBase *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qgeomap_p.h>
+
+//  reads the data member QPointer<QGeoMap> QDeclarativeGeoMapItemBase::map_
+extern "C" Q_DECL_EXPORT
+QGeoMap *ritual_get_26QDeclarativeGeoMapItemBase4map_(
+    QDeclarativeGeoMapItemBase *self) {
+  return (self->map_).data();
+}
+
+//  writes the data member QPointer<QGeoMap> QDeclarativeGeoMapItemBase::map_
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase4map_(
+    QDeclarativeGeoMapItemBase *self,
+    QGeoMap *value) {
+  self->map_ = QPointer<QGeoMap>(value);
+}

@@ -392,3 +392,47 @@ void ritual_own_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates(
     QSvgExtraStates *states) {
   self->QSvgFillStyle::revert(p, *states);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtSvg/6.12.0/QtSvg/private/qsvgpaintserver_p.h>
+
+//  reads the data member QSvgPaintServerSharedPtr
+//      QSvgFillStyle::m_paintServer
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSvgPaintServer> *ritual_get_13QSvgFillStyle13m_paintServer(
+    QSvgFillStyle *self) {
+  return new std::shared_ptr<QSvgPaintServer>(self->m_paintServer);
+}
+
+//  writes the data member QSvgPaintServerSharedPtr
+//      QSvgFillStyle::m_paintServer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle13m_paintServer(
+    QSvgFillStyle *self,
+    const std::shared_ptr<QSvgPaintServer> *value) {
+  self->m_paintServer = value ? *value : std::shared_ptr<QSvgPaintServer>();
+}
+
+//  a std::shared_ptr<QSvgPaintServer> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSvgPaintServer *ritual_get_QSvgFillStyle__ssp_QSvgPaintServer(
+    std::shared_ptr<QSvgPaintServer> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSvgPaintServer> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSvgPaintServer> *ritual_share_QSvgFillStyle__ssp_QSvgPaintServer(
+    QSvgPaintServer *self) {
+  return new std::shared_ptr<QSvgPaintServer>(self);
+}
+
+//  a std::shared_ptr<QSvgPaintServer> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSvgFillStyle__ssp_QSvgPaintServer(
+    std::shared_ptr<QSvgPaintServer> *self) {
+  delete self;
+}

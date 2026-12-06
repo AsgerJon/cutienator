@@ -249,3 +249,46 @@ void ritual_set_29QQuick3DParticleModelParticle14m_initialScale(
     const QVector3D *value) {
   self->m_initialScale = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtQml/qqmlcomponent.h>
+#include <QtQuick3D/QtQuick3D>
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dnode_p.h>
+
+//  reads the data member QPointer<QQmlComponent>
+//      QQuick3DParticleModelParticle::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_29QQuick3DParticleModelParticle10m_delegate(
+    QQuick3DParticleModelParticle *self) {
+  return (self->m_delegate).data();
+}
+
+//  writes the data member QPointer<QQmlComponent>
+//      QQuick3DParticleModelParticle::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleModelParticle10m_delegate(
+    QQuick3DParticleModelParticle *self,
+    QQmlComponent *value) {
+  self->m_delegate = QPointer<QQmlComponent>(value);
+}
+
+//  reads the data member QPointer<QQuick3DNode>
+//      QQuick3DParticleModelParticle::m_node
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_29QQuick3DParticleModelParticle6m_node(
+    QQuick3DParticleModelParticle *self) {
+  return (self->m_node).data();
+}
+
+//  writes the data member QPointer<QQuick3DNode>
+//      QQuick3DParticleModelParticle::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleModelParticle6m_node(
+    QQuick3DParticleModelParticle *self,
+    QQuick3DNode *value) {
+  self->m_node = QPointer<QQuick3DNode>(value);
+}

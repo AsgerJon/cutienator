@@ -549,3 +549,88 @@ void ritual_set_25QSpatialAudioSoundPrivate8m_buffer(
     const QAudioBuffer *value) {
   self->m_buffer = value ? std::optional<QAudioBuffer>(*value) : std::optional<QAudioBuffer>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMultimedia/QtMultimedia>
+#include <QtMultimedia/6.12.0/QtMultimedia/private/qsamplecache_p.h>
+
+//  reads the data member SharedSamplePtr QSpatialAudioSoundPrivate::m_sample
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSample> *ritual_get_25QSpatialAudioSoundPrivate8m_sample(
+    QSpatialAudioSoundPrivate *self) {
+  return new std::shared_ptr<QSample>(self->m_sample);
+}
+
+//  writes the data member SharedSamplePtr
+//      QSpatialAudioSoundPrivate::m_sample
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate8m_sample(
+    QSpatialAudioSoundPrivate *self,
+    const std::shared_ptr<QSample> *value) {
+  self->m_sample = value ? *value : std::shared_ptr<QSample>();
+}
+
+//  reads the data member SharedPlaybackState
+//      QSpatialAudioSoundPrivate::m_playbackState
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *ritual_get_25QSpatialAudioSoundPrivate15m_playbackState(
+    QSpatialAudioSoundPrivate *self) {
+  return new std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>(self->m_playbackState);
+}
+
+//  writes the data member SharedPlaybackState
+//      QSpatialAudioSoundPrivate::m_playbackState
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate15m_playbackState(
+    QSpatialAudioSoundPrivate *self,
+    const std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *value) {
+  self->m_playbackState = value ? *value : std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>();
+}
+
+//  a std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>
+//      Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSpatialAudioPrivate::QSpatialAudioPlaybackState *ritual_get_QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState(
+    std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>
+//      Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *ritual_share_QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState(
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState *self) {
+  return new std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>(self);
+}
+
+//  a std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState>
+//      Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSpatialAudioSoundPrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState(
+    std::shared_ptr<QSpatialAudioPrivate::QSpatialAudioPlaybackState> *self) {
+  delete self;
+}
+
+//  a std::shared_ptr<QSample> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSample *ritual_get_QSpatialAudioSoundPrivate__ssp_QSample(
+    std::shared_ptr<QSample> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSample> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSample> *ritual_share_QSpatialAudioSoundPrivate__ssp_QSample(
+    QSample *self) {
+  return new std::shared_ptr<QSample>(self);
+}
+
+//  a std::shared_ptr<QSample> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSpatialAudioSoundPrivate__ssp_QSample(
+    std::shared_ptr<QSample> *self) {
+  delete self;
+}

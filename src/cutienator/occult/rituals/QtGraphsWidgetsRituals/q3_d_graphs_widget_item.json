@@ -482,6 +482,15 @@
     ],
     "ritual_drop_Q3DGraphsWidgetItem__QSharedPointer_QQuickItemGrabResult": [
       "nothing", "address"
+    ],
+    "ritual_get_Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult": [
+      "address", "address"
+    ],
+    "ritual_share_Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult": [
+      "address", "address"
+    ],
+    "ritual_drop_Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult": [
+      "nothing", "address"
     ]
   }
 }

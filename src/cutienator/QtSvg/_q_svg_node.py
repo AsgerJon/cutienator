@@ -26,7 +26,7 @@ from ..QtCore import QHash, QList, QStringList
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLatin1String, QRect, QRectF
   from ..QtGui import QImage, QPainter, QPainterPath
@@ -57,10 +57,10 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgNode that has a ritual and that Python can call
-  so far, 66 names in all: 'draw', 'separateFillStroke', 'drawCommand',
+  so far, 67 names in all: 'draw', 'separateFillStroke', 'drawCommand',
   'fillThenStroke', 'drawIntoBuffer', 'applyMaskToBuffer', 'drawWithMask',
-  'applyBufferToCanvas', 'parent', 'isDescendantOf', 'applyStyle',
-  'applyStyleRecursive', 'revertStyle', 'revertStyleRecursive',
+  'applyBufferToCanvas', 'parent', 'isDescendantOf', 'appendStyleProperty',
+  'applyStyle', 'applyStyleRecursive', 'revertStyle', 'revertStyleRecursive',
   'applyAnimatedStyle', 'revertAnimatedStyle', 'styleProperty', 'document',
   'type', 'typeName', 'internalFastBounds', 'internalBounds', 'bounds',
   'decoratedInternalBounds', 'decoratedBounds', 'setRequiredFeatures',
@@ -91,8 +91,7 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 72 functions Qt declares: 2 forbidden; 1 the compiler refuses its
-  ritual as it would be written here.
+  2 of the 72 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -104,9 +103,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgNode.
-  - Each name of Qt's QSvgNode that has no cute function yet,
-    'appendStyleProperty', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSvgNode, each a class in here as in C++, and
@@ -2097,6 +2093,30 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         self._addressOf(p), self._valueOf(proxy),
     )
 
+  @overload(QSvgStyleProperty)
+  @overload(NoneType)
+  def appendStyleProperty(self, prop: Optional[QSvgStyleProperty]) -> None:
+    """
+    Calls Qt's 'void QSvgNode::appendStyleProperty(QSvgStylePropertyPtr
+    prop)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#appendStyleProperty
+
+    Parameters
+    ----------
+
+    prop : Optional[QSvgStyleProperty]
+      Handed over to Qt, which owns the object from here on, as a
+      std::unique_ptr<QSvgStyleProperty> of C++; Python must have owned it
+      alone. None is passed on as no object.
+    """
+    #  void QSvgNode::appendStyleProperty(QSvgStylePropertyPtr prop)
+    self.uglySide.call(
+        'ritual_ZN8QSvgNode19appendStylePropertyESt10unique_ptrI17QSvgStyle'
+        'PropertySt14default_deleteIS1_EE',
+        self._addressOf(prop),
+    )
+
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
   def applyStyle(
@@ -2284,21 +2304,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         'tes',
         self._addressOf(p), self._addressOf(states),
     )
-
-  @staticmethod
-  def appendStyleProperty(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::appendStyleProperty(QSvgStylePropertyPtr prop)': the
-    compiler refuses its ritual as it would be written here: call to deleted
-    constructor of 'QSvgStylePropertyPtr' (aka
-    'std::unique_ptr<QSvgStyleProperty>').
-    """
-    raise NotImplementedError(
-        "'QSvgNode.appendStyleProperty' has no cute function yet. Qt's "
-        "'void QSvgNode::appendStyleProperty(QSvgStylePropertyPtr prop)': "
-        "the compiler refuses its ritual as it would be written here: call "
-        "to deleted constructor of 'QSvgStylePropertyPtr' (aka "
-        "'std::unique_ptr<QSvgStyleProperty>').")
 
 
 #  Qt's 'QList<QSvgNode *>': the list of QSvgNode, which 'QList[QSvgNode]'

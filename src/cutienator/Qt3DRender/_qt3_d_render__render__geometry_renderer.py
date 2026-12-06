@@ -25,7 +25,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,19 +45,20 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::GeometryRenderer that has a
-  ritual and that Python can call so far, 19 names in all: 'cleanup',
+  ritual and that Python can call so far, 20 names in all: 'cleanup',
   'setManager', 'syncFromFrontEnd', 'executeFunctor', 'geometryId',
   'instanceCount', 'vertexCount', 'indexOffset', 'firstInstance',
   'firstVertex', 'indexBufferByteOffset', 'restartIndexValue',
   'verticesPerPatch', 'primitiveRestartEnabled', 'primitiveType', 'isDirty',
-  'unsetDirty', 'hasView', 'sortIndex'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's
+  'geometryFactory', 'unsetDirty', 'hasView', 'sortIndex'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
   Qt3DRender::Render::GeometryRenderer that Python can read are attributes,
-  15 in all: 'm_geometryId', 'm_instanceCount', 'm_vertexCount',
+  16 in all: 'm_geometryId', 'm_instanceCount', 'm_vertexCount',
   'm_indexOffset', 'm_firstInstance', 'm_firstVertex',
   'm_indexBufferByteOffset', 'm_restartIndexValue', 'm_verticesPerPatch',
   'm_primitiveRestartEnabled', 'm_primitiveType', 'm_dirty', 'm_hasView',
-  'm_manager', 'm_sortIndex'; see the section 'NAMESPACE'.
+  'm_geometryFactory', 'm_manager', 'm_sortIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +66,9 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
   - Qt's 'Qt3DRender::Render::GeometryRenderer::~GeometryRenderer()': the
     destructor: Python never removes a C++
     Qt3DRender::Render::GeometryRenderer.
-  - Qt's 'Qt3DCore::QGeometryFactoryPtr
-    Qt3DRender::Render::GeometryRenderer::geometryFactory() const': gives a
-    type Python has no way to take yet.
+  - Qt's 'writes the data member Qt3DCore::QGeometryFactoryPtr
+    Qt3DRender::Render::GeometryRenderer::m_geometryFactory': a data member
+    of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -80,9 +81,6 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::GeometryRenderer.
-  - Each name of Qt's Qt3DRender::Render::GeometryRenderer that has no cute
-    function yet, 'geometryFactory', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +123,7 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
   m_primitiveType = Field()
   m_dirty = Field()
   m_hasView = Field()
+  m_geometryFactory = Field()
   m_manager = Field()
   m_sortIndex = Field()
 
@@ -299,6 +298,23 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
     return self.uglySide.call(
         'ritual_get_10Qt3DRender6Render16GeometryRenderer9m_hasView',
     )
+
+  @m_geometryFactory.GET
+  def _getM_geometryFactory(self) -> Optional[Qt3DCore.QGeometryFactory]:
+    """
+    Reads Qt's data member 'Qt3DCore::QGeometryFactoryPtr
+    Qt3DRender::Render::GeometryRenderer::m_geometryFactory'.
+    """
+    #  reads the data member Qt3DCore::QGeometryFactoryPtr
+    #      Qt3DRender::Render::GeometryRenderer::m_geometryFactory
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16GeometryRenderer17m_geometryFactor'
+        'y',
+    )
+    return Qt3DCore.QGeometryFactory._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory')
 
   @m_manager.GET
   def _getM_manager(
@@ -505,6 +521,32 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
     return self.uglySide.call(
         'ritual_ZNK10Qt3DRender6Render16GeometryRenderer7isDirtyEv',
     )
+
+  def geometryFactory(self) -> Optional[Qt3DCore.QGeometryFactory]:
+    """
+    Calls Qt's 'Qt3DCore::QGeometryFactoryPtr
+    Qt3DRender::Render::GeometryRenderer::geometryFactory() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-geometryrenderer.html
+
+    Returns
+    -------
+
+    Optional[Qt3DCore.QGeometryFactory]
+      The cute object the QSharedPointer<Qt3DCore::QGeometryFactory> Qt gave
+      back points at, which holds a copy of it, so the object lives as long
+      as Python holds it; None when it points at none.
+    """
+    #  Qt3DCore::QGeometryFactoryPtr
+    #      Qt3DRender::Render::GeometryRenderer::geometryFactory() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render16GeometryRenderer15geometryFactoryEv',
+    )
+    return Qt3DCore.QGeometryFactory._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory')
 
   def hasView(self) -> bool:
     """
@@ -942,16 +984,3 @@ class GeometryRenderer(Qt3DRender.Render.BackendNode):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender6Render16GeometryRenderer10unsetDirtyEv',
     )
-
-  @staticmethod
-  def geometryFactory(*__, **_) -> Never:
-    """
-    Qt's 'Qt3DCore::QGeometryFactoryPtr
-    Qt3DRender::Render::GeometryRenderer::geometryFactory() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.GeometryRenderer.geometryFactory' has no cute "
-        "function yet. Qt's 'Qt3DCore::QGeometryFactoryPtr "
-        "Qt3DRender::Render::GeometryRenderer::geometryFactory() const': "
-        "gives a type Python has no way to take yet.")

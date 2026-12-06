@@ -52,8 +52,8 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
   that Python can call so far, 7 names in all: 'metaObject', 'tr', 'key',
   'setKey', 'classBegin', 'componentComplete', 'keyChanged'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QObjectRegistryAttachedType that Python can read are attributes, 2 in all:
-  'm_key', 'm_qmlSetupInProgress'; see the section 'NAMESPACE'.
+  QObjectRegistryAttachedType that Python can read are attributes, 3 in all:
+  'm_key', 'm_qmlSetupInProgress', 'm_registry'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +66,9 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
     Qt's own inner workings.
   - Qt's 'QObjectRegistryAttachedType::~QObjectRegistryAttachedType()': the
     destructor: Python never removes a C++ QObjectRegistryAttachedType.
+  - Qt's 'writes the data member QPointer<QObjectRegistrySingleton>
+    QObjectRegistryAttachedType::m_registry': a data member of a type Python
+    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -195,6 +198,7 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
   #  be changed has no function writing it, and writing it is refused.
   m_key = Field()
   m_qmlSetupInProgress = Field()
+  m_registry = Field()
 
   #  Virtual Variables
 
@@ -223,6 +227,20 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
     return self.uglySide.call(
         'ritual_get_27QObjectRegistryAttachedType20m_qmlSetupInProgress',
     )
+
+  @m_registry.GET
+  def _getM_registry(self) -> Optional[QObjectRegistrySingleton]:
+    """
+    Reads Qt's data member 'QPointer<QObjectRegistrySingleton>
+    QObjectRegistryAttachedType::m_registry'.
+    """
+    #  reads the data member QPointer<QObjectRegistrySingleton>
+    #      QObjectRegistryAttachedType::m_registry
+    address = self.uglySide.call(
+        'ritual_get_27QObjectRegistryAttachedType10m_registry',
+    )
+    from . import QObjectRegistrySingleton
+    return QObjectRegistrySingleton._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

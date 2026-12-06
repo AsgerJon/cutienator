@@ -73,6 +73,19 @@
     ],
     "ritual_set_19QQuickMessageDialog25m_roleOfLastButtonPressed": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickMessageDialog9m_options": ["address", "address"],
+    "ritual_set_19QQuickMessageDialog9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuickMessageDialog__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_share_QQuickMessageDialog__qsp_QMessageDialogOptions": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuickMessageDialog__qsp_QMessageDialogOptions": [
+      "nothing", "address"
     ]
   }
 }

@@ -60,8 +60,9 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   'fromHttpDate', 'toHttpDate', 'toInt', 'fromCookieList',
   'invalidateHeaderCache', 'setCookedFromHttp', 'parseAndSetHeader'. It can
   be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QNetworkHeadersPrivate that Python can read are attributes, 2 in all:
-  'httpHeaders', 'attributes'; see the section 'NAMESPACE'.
+  QNetworkHeadersPrivate that Python can read are attributes, 3 in all:
+  'httpHeaders', 'attributes', 'originatingObject'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +90,9 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     QNetworkHeadersPrivate::cookedHeaders': a map of
     'QHash<QNetworkRequest::KnownHeaders, QVariant>', whose class has no
     rituals of that map, so its cute class makes no kind of map of it.
+  - Qt's 'writes the data member QPointer<QObject>
+    QNetworkHeadersPrivate::originatingObject': a data member of a type
+    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -276,6 +280,7 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   httpHeaders = Field()
   attributes = Field()
+  originatingObject = Field()
 
   #  Virtual Variables
 
@@ -314,6 +319,21 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QHash[QNetworkRequest.Attribute, QVariant]._cuteInside(address, self)
+
+  @originatingObject.GET
+  def _getOriginatingObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QNetworkHeadersPrivate::originatingObject'.
+    """
+    #  reads the data member QPointer<QObject>
+    #      QNetworkHeadersPrivate::originatingObject
+    address = self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_get_22QNetworkHeadersPrivate17originatingObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def rawHeadersKeys(self) -> QList[QByteArray]:
     """

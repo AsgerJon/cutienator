@@ -44,9 +44,9 @@ class QQStyleKitLayout(CuteMixin, metaclass=MetaCute):
   'implicitHeightChanged', 'enabledChanged', 'updatePolish'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QQStyleKitLayout that Python can read are
-  attributes, 8 in all: 'm_layoutItems', 'm_contentMargins', 'm_padding',
-  'm_spacing', 'm_implicitWidth', 'm_implicitHeight', 'm_mirrored',
-  'm_enabled'; see the section 'NAMESPACE'.
+  attributes, 9 in all: 'm_container', 'm_layoutItems', 'm_contentMargins',
+  'm_padding', 'm_spacing', 'm_implicitWidth', 'm_implicitHeight',
+  'm_mirrored', 'm_enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +55,9 @@ class QQStyleKitLayout(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QQStyleKitLayout::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQStyleKitLayout::m_container': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -114,6 +117,7 @@ class QQStyleKitLayout(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_container = Field()
   m_layoutItems = Field()
   m_contentMargins = Field()
   m_padding = Field()
@@ -128,6 +132,20 @@ class QQStyleKitLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_container.GET
+  def _getM_container(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem>
+    QQStyleKitLayout::m_container'.
+    """
+    #  reads the data member QPointer<QQuickItem>
+    #      QQStyleKitLayout::m_container
+    address = self.uglySide.call(
+        'ritual_get_16QQStyleKitLayout11m_container',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @m_layoutItems.GET
   def _getM_layoutItems(self) -> QList[QQStyleKitLayoutItem]:

@@ -2503,3 +2503,49 @@ void ritual_set_22QQuickTextInputPrivate17selectByTouchDrag(
   self->selectByTouchDrag = value;
 }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtQml/qqmlcomponent.h>
+#include <QtGui/qvalidator.h>
+
+//  reads the data member QPointer<QQmlComponent>
+//      QQuickTextInputPrivate::cursorComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_22QQuickTextInputPrivate15cursorComponent(
+    QQuickTextInputPrivate *self) {
+  return (self->cursorComponent).data();
+}
+
+//  writes the data member QPointer<QQmlComponent>
+//      QQuickTextInputPrivate::cursorComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate15cursorComponent(
+    QQuickTextInputPrivate *self,
+    QQmlComponent *value) {
+  self->cursorComponent = QPointer<QQmlComponent>(value);
+}
+
+#if QT_CONFIG(validator)
+//  reads the data member QPointer<QValidator>
+//      QQuickTextInputPrivate::m_validator
+extern "C" Q_DECL_EXPORT
+QValidator *ritual_get_22QQuickTextInputPrivate11m_validator(
+    QQuickTextInputPrivate *self) {
+  return (self->m_validator).data();
+}
+#endif  // QT_CONFIG(validator)
+
+#if QT_CONFIG(validator)
+//  writes the data member QPointer<QValidator>
+//      QQuickTextInputPrivate::m_validator
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTextInputPrivate11m_validator(
+    QQuickTextInputPrivate *self,
+    QValidator *value) {
+  self->m_validator = QPointer<QValidator>(value);
+}
+#endif  // QT_CONFIG(validator)

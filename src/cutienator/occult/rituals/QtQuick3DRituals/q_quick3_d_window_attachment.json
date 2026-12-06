@@ -108,6 +108,23 @@
     ],
     "ritual_set_24QQuick3DWindowAttachment20resourceCleanupQueue": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DWindowAttachment8m_window": ["address", "address"],
+    "ritual_set_24QQuick3DWindowAttachment8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DWindowAttachment5m_rci": ["address", "address"],
+    "ritual_set_24QQuick3DWindowAttachment5m_rci": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_share_QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface": [
+      "address", "address"
+    ],
+    "ritual_drop_QQuick3DWindowAttachment__ssp_QSSGRenderContextInterface": [
+      "nothing", "address"
     ]
   }
 }

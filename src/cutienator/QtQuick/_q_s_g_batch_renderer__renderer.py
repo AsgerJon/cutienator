@@ -259,16 +259,17 @@ class Renderer(QSGRenderer):
       return QSGBatchRenderer.Batch._cuteAt(address)
 
     @sms.GET
-    def _getSms(self) -> Optional[int]:
+    def _getSms(self) -> Optional[QSGBatchRenderer.ShaderManagerShader]:
       """
       Reads Qt's data member 'QSGBatchRenderer::ShaderManager::Shader *
       QSGBatchRenderer::Renderer::PreparedRenderBatch::sms'.
       """
       #  reads the data member ShaderManager::Shader *
       #      QSGBatchRenderer::Renderer::PreparedRenderBatch::sms
-      return self.uglySide.call(
+      address = self.uglySide.call(
           'ritual_get_16QSGBatchRenderer8Renderer19PreparedRenderBatch3sms',
       )
+      return QSGBatchRenderer.ShaderManagerShader._cuteAt(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1530,16 +1531,19 @@ class Renderer(QSGRenderer):
     return QSGMaterialShader._cuteAt(address)
 
   @m_currentShader.GET
-  def _getM_currentShader(self) -> Optional[int]:
+  def _getM_currentShader(
+      self,
+  ) -> Optional[QSGBatchRenderer.ShaderManagerShader]:
     """
     Reads Qt's data member 'QSGBatchRenderer::ShaderManager::Shader *
     QSGBatchRenderer::Renderer::m_currentShader'.
     """
     #  reads the data member ShaderManager::Shader *
     #      QSGBatchRenderer::Renderer::m_currentShader
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_get_16QSGBatchRenderer8Renderer15m_currentShader',
     )
+    return QSGBatchRenderer.ShaderManagerShader._cuteAt(address)
 
   @m_currentClipState.GET
   def _getM_currentClipState(self) -> QSGBatchRenderer.ClipState:

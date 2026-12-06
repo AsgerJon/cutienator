@@ -52,8 +52,9 @@ class Texture(Qt3DRender.Render.BackendNode):
   'properties', 'parameters', 'textureImageIds', 'sharedTextureId',
   'isValid'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's Qt3DRender::Render::Texture that Python can read are
-  attributes, 5 in all: 'm_dirty', 'm_properties', 'm_parameters',
-  'm_sharedTextureId', 'm_textureImageIds'; see the section 'NAMESPACE'.
+  attributes, 6 in all: 'm_dirty', 'm_properties', 'm_parameters',
+  'm_sharedTextureId', 'm_dataFunctor', 'm_textureImageIds'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +71,9 @@ class Texture(Qt3DRender.Render.BackendNode):
   - Qt's 'void Qt3DRender::Render::Texture::setDataGenerator(const
     QTextureGeneratorPtr &generator)': names
     'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.
+  - Qt's 'writes the data member QTextureGeneratorPtr
+    Qt3DRender::Render::Texture::m_dataFunctor': a data member of a type
+    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -426,6 +430,7 @@ class Texture(Qt3DRender.Render.BackendNode):
   m_properties = Field()
   m_parameters = Field()
   m_sharedTextureId = Field()
+  m_dataFunctor = Field()
   m_textureImageIds = Field()
 
   #  Virtual Variables
@@ -486,6 +491,22 @@ class Texture(Qt3DRender.Render.BackendNode):
     return self.uglySide.call(
         'ritual_get_10Qt3DRender6Render7Texture17m_sharedTextureId',
     )
+
+  @m_dataFunctor.GET
+  def _getM_dataFunctor(self) -> Optional[Qt3DRender.QTextureGenerator]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTextureGeneratorPtr
+    Qt3DRender::Render::Texture::m_dataFunctor'.
+    """
+    #  reads the data member QTextureGeneratorPtr
+    #      Qt3DRender::Render::Texture::m_dataFunctor
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render7Texture13m_dataFunctor',
+    )
+    return Qt3DRender.QTextureGenerator._cuteShared(
+        address,
+        'Qt3DRender',
+        'Qt3DRender_Render_Texture__qsp_Qt3DRender_QTextureGenerator')
 
   @m_textureImageIds.GET
   def _getM_textureImageIds(self) -> QList[Qt3DCore.QNodeId]:

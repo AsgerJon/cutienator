@@ -24,11 +24,12 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QSize
   from ..QtGui import QMatrix4x4
-  from . import QSSGRenderContextInterface, QSSGRenderInstanceTable
-  from . import QSSGRenderTextureData
+  from . import QSSGRenderContextInterface, QSSGRenderImageTexture
+  from . import QSSGRenderInstanceTable, QSSGRenderTextureData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,6 +38,7 @@ else:
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderInstanceTable = WAIT['QSSGRenderInstanceTable']
   QSSGRenderTextureData = WAIT['QSSGRenderTextureData']
+  QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,22 +54,18 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderMotionVectorMap that has a ritual and that
-  Python can call so far, 5 names in all: 'endFrame', 'trackMotionData',
-  'releaseCachedResources', 'cleanupStaleEntries', 'releaseEntryResources'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QSSGRenderMotionVectorMap that Python can read are attributes, 1 in
-  all: 'm_context'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'endFrame', 'trackMotionData',
+  'releaseCachedResources', 'cleanupStaleEntries', 'releaseEntryResources',
+  'loadAndReleaseIfNeeded'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSSGRenderMotionVectorMap that Python
+  can read are attributes, 1 in all: 'm_context'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderMotionVectorMap::~QSSGRenderMotionVectorMap()': the
     destructor: Python never removes a C++ QSSGRenderMotionVectorMap.
-  - Qt's 'QSSGRenderImageTexture
-    QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const
-    std::shared_ptr<QSSGRenderTextureData> &textureData, QSize lastSize)':
-    names 'std::shared_ptr<QSSGRenderTextureData>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -85,9 +83,6 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderMotionVectorMap.
-  - Each name of Qt's QSSGRenderMotionVectorMap that has no cute function
-    yet, 'loadAndReleaseIfNeeded', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGRenderMotionVectorMap, each a class in
@@ -566,9 +561,11 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     No function of Qt's QSSGRenderMotionVectorMap::MotionStoreData yet. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's QSSGRenderMotionVectorMap::MotionStoreData that Python can read are
-    attributes, 9 in all: 'prevModelViewProjection', 'prevInstanceLocal',
-    'prevInstanceGlobal', 'lastPrevBoneTextureDataSize',
-    'lastPrevInstanceTextureDataSize', 'lastPrevMorphWeightTextureDataSize',
+    attributes, 13 in all: 'prevModelViewProjection', 'prevInstanceLocal',
+    'prevInstanceGlobal', 'prevBoneTextureData', 'prevInstanceTextureData',
+    'currentMorphWeightTextureData', 'prevMorphWeightTextureData',
+    'lastPrevBoneTextureDataSize', 'lastPrevInstanceTextureDataSize',
+    'lastPrevMorphWeightTextureDataSize',
     'lastCurrentMorphWeightTextureDataSize', 'frameAge', 'visitedThisFrame';
     see the section 'NAMESPACE'.
 
@@ -579,6 +576,20 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QSSGRenderMotionVectorMap::MotionStoreData by it, and has no other use
       for it.
+    - Qt's 'writes the data member std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::prevBoneTextureData': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceTextureData': a
+      data member of a type Python has no way to hand over yet.
+    - Qt's 'writes the data member std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::
+      currentMorphWeightTextureData': a data member of a type Python has no
+      way to hand over yet.
+    - Qt's 'writes the data member std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::
+      prevMorphWeightTextureData': a data member of a type Python has no way
+      to hand over yet.
     - Qt's 'reads the data member MotionResultData
       QSSGRenderMotionVectorMap::MotionStoreData::cachedResult': names
       'QSSGRenderMotionVectorMap::MotionResultData', which stands beside this
@@ -632,6 +643,10 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     prevModelViewProjection = Field()
     prevInstanceLocal = Field()
     prevInstanceGlobal = Field()
+    prevBoneTextureData = Field()
+    prevInstanceTextureData = Field()
+    currentMorphWeightTextureData = Field()
+    prevMorphWeightTextureData = Field()
     lastPrevBoneTextureDataSize = Field()
     lastPrevInstanceTextureDataSize = Field()
     lastPrevMorphWeightTextureDataSize = Field()
@@ -699,6 +714,93 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
       )
       from ..QtGui import QMatrix4x4
       return QMatrix4x4._cuteInside(address, self)
+
+    @prevBoneTextureData.GET
+    def _getPrevBoneTextureData(self) -> Optional[QSSGRenderTextureData]:
+      """
+      Reads Qt's data member 'std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::prevBoneTextureData'.
+      """
+      #  reads the data member std::shared_ptr<QSSGRenderTextureData>
+      #      QSSGRenderMotionVectorMap::MotionStoreData::prevBoneTextureData
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData19prevBon'
+          'eTextureData',
+      )
+      from . import QSSGRenderTextureData
+      return QSSGRenderTextureData._cuteShared(
+          address,
+          'QtQuick3DRuntimeRender',
+          (
+              'QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTe'
+              'xtureData'))
+
+    @prevInstanceTextureData.GET
+    def _getPrevInstanceTextureData(self) -> Optional[QSSGRenderTextureData]:
+      """
+      Reads Qt's data member 'std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceTextureData'.
+      """
+      #  reads the data member std::shared_ptr<QSSGRenderTextureData>
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      prevInstanceTextureData
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData23prevIns'
+          'tanceTextureData',
+      )
+      from . import QSSGRenderTextureData
+      return QSSGRenderTextureData._cuteShared(
+          address,
+          'QtQuick3DRuntimeRender',
+          (
+              'QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTe'
+              'xtureData'))
+
+    @currentMorphWeightTextureData.GET
+    def _getCurrentMorphWeightTextureData(
+        self,
+    ) -> Optional[QSSGRenderTextureData]:
+      """
+      Reads Qt's data member 'std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::currentMorphWeightTextureData'.
+      """
+      #  reads the data member std::shared_ptr<QSSGRenderTextureData>
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      currentMorphWeightTextureData
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData29current'
+          'MorphWeightTextureData',
+      )
+      from . import QSSGRenderTextureData
+      return QSSGRenderTextureData._cuteShared(
+          address,
+          'QtQuick3DRuntimeRender',
+          (
+              'QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTe'
+              'xtureData'))
+
+    @prevMorphWeightTextureData.GET
+    def _getPrevMorphWeightTextureData(
+        self,
+    ) -> Optional[QSSGRenderTextureData]:
+      """
+      Reads Qt's data member 'std::shared_ptr<QSSGRenderTextureData>
+      QSSGRenderMotionVectorMap::MotionStoreData::prevMorphWeightTextureData'.
+      """
+      #  reads the data member std::shared_ptr<QSSGRenderTextureData>
+      #      QSSGRenderMotionVectorMap::MotionStoreData::
+      #      prevMorphWeightTextureData
+      address = self.uglySide.call(
+          'ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData26prevMor'
+          'phWeightTextureData',
+      )
+      from . import QSSGRenderTextureData
+      return QSSGRenderTextureData._cuteShared(
+          address,
+          'QtQuick3DRuntimeRender',
+          (
+              'QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTe'
+              'xtureData'))
 
     @lastPrevBoneTextureDataSize.GET
     def _getLastPrevBoneTextureDataSize(self) -> QSize:
@@ -1332,19 +1434,50 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
         self._addressOf(entry),
     )
 
-  @staticmethod
-  def loadAndReleaseIfNeeded(*__, **_) -> Never:
+  @overload(QSSGRenderTextureData, QSize)
+  @overload(NoneType, QSize)
+  def loadAndReleaseIfNeeded(
+      self,
+      textureData: Optional[QSSGRenderTextureData],
+      lastSize: QSize,
+  ) -> QSSGRenderImageTexture:
     """
-    Qt's 'QSSGRenderImageTexture
+    Calls Qt's 'QSSGRenderImageTexture
     QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const
-    std::shared_ptr<QSSGRenderTextureData> &textureData, QSize lastSize)':
-    names 'std::shared_ptr<QSSGRenderTextureData>', which has no cute class
-    yet.
+    std::shared_ptr<QSSGRenderTextureData> &textureData, QSize lastSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendermotionvectormap.html
+
+    Parameters
+    ----------
+
+    textureData : Optional[QSSGRenderTextureData]
+      Passed on as a std::shared_ptr<QSSGRenderTextureData> Qt shares the
+      object by: the one the object holds, or, for an object Python owned
+      alone, a first one, which takes the object over. None is passed on as
+      no object.
+
+    lastSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Returns
+    -------
+
+    QSSGRenderImageTexture
+      A new cute QSSGRenderImageTexture around the copy Qt gave back. Python
+      owns it.
     """
-    raise NotImplementedError(
-        "'QSSGRenderMotionVectorMap.loadAndReleaseIfNeeded' has no cute "
-        "function yet. Qt's 'QSSGRenderImageTexture "
-        "QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const "
-        "std::shared_ptr<QSSGRenderTextureData> &textureData, QSize "
-        "lastSize)': names 'std::shared_ptr<QSSGRenderTextureData>', which "
-        "has no cute class yet.")
+    #  QSSGRenderImageTexture
+    #      QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const
+    #      std::shared_ptr<QSSGRenderTextureData> &textureData, QSize
+    #      lastSize)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGRenderMotionVectorMap22loadAndReleaseIfNeededERKSt1'
+        '0shared_ptrI21QSSGRenderTextureDataE5QSize',
+        self._sharedOf(textureData, 'QtQuick3DRuntimeRender',
+        'QSSGRenderMotionVectorMap__ssp_QSSGRenderTextureData'),
+        self._valueOf(lastSize),
+    )
+    from . import QSSGRenderImageTexture
+    return QSSGRenderImageTexture._cuteOwning(address)

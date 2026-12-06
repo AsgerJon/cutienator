@@ -16,6 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -78,7 +79,9 @@ class QWidgetWindow(QWindow):
   'handleTabletEvent', 'handleGestureEvent', 'updateObjectName',
   'updateSize', 'updateMargins', 'updateNormalGeometry'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QWidgetWindow that Python can read are
+  attributes, 3 in all: 'm_widget', 'm_implicit_mouse_grabber',
+  'm_dragTarget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +94,14 @@ class QWidgetWindow(QWindow):
     in Python what 'QWidgetWindowPrivate *QWidgetWindow::d_func()' takes.
   - Qt's 'QWidgetWindow::~QWidgetWindow()': the destructor: Python never
     removes a C++ QWidgetWindow.
+  - Qt's 'writes the data member QPointer<QWidget> QWidgetWindow::m_widget':
+    a data member of a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QWidgetWindow::m_implicit_mouse_grabber': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QPointer<QWidget>
+    QWidgetWindow::m_dragTarget': a data member of a type Python has no way
+    to hand over yet.
 
   What has no ritual
   ------------------
@@ -186,12 +197,54 @@ class QWidgetWindow(QWindow):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetWindow, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_widget = Field()
+  m_implicit_mouse_grabber = Field()
+  m_dragTarget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QWidgetWindow::m_widget'.
+    """
+    #  reads the data member QPointer<QWidget> QWidgetWindow::m_widget
+    address = self.uglySide.call('ritual_get_13QWidgetWindow8m_widget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_implicit_mouse_grabber.GET
+  def _getM_implicit_mouse_grabber(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget>
+    QWidgetWindow::m_implicit_mouse_grabber'.
+    """
+    #  reads the data member QPointer<QWidget>
+    #      QWidgetWindow::m_implicit_mouse_grabber
+    address = self.uglySide.call(
+        'ritual_get_13QWidgetWindow24m_implicit_mouse_grabber',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_dragTarget.GET
+  def _getM_dragTarget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QPointer<QWidget> QWidgetWindow::m_dragTarget'.
+    """
+    #  reads the data member QPointer<QWidget> QWidgetWindow::m_dragTarget
+    address = self.uglySide.call('ritual_get_13QWidgetWindow12m_dragTarget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

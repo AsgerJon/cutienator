@@ -113,6 +113,10 @@
     "ritual_set_16QMenuSloppyState18m_use_reset_action": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN16QMenuSloppyState7timeoutEv": ["nothing", "address"]
+    "ritual_ZN16QMenuSloppyState7timeoutEv": ["nothing", "address"],
+    "ritual_get_16QMenuSloppyState10m_sub_menu": ["address", "address"],
+    "ritual_set_16QMenuSloppyState10m_sub_menu": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -57,7 +57,7 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
   'prepareTransition', 'startTransition', 'position', 'endPosition', 'size',
   'sectionSize', 'contains'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickItemViewFxItem that Python can
-  read are attributes, 7 in all: 'm_selfDeletable', 'changeListener',
+  read are attributes, 8 in all: 'm_selfDeletable', 'item', 'changeListener',
   'transitionableItem', 'index', 'ownItem', 'releaseAfterTransition',
   'trackGeom'; see the section 'NAMESPACE'.
 
@@ -66,6 +66,9 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQuickItemViewFxItem::~QQuickItemViewFxItem()': the destructor:
     Python never removes a C++ QQuickItemViewFxItem.
+  - Qt's 'writes the data member QPointer<QQuickItem>
+    QQuickItemViewFxItem::item': a data member of a type Python has no way to
+    hand over yet.
 
   What to expect
   --------------
@@ -143,6 +146,7 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_selfDeletable = Field()
+  item = Field()
   changeListener = Field()
   transitionableItem = Field()
   index = Field()
@@ -171,6 +175,16 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
     )
     from ..QtQml import SelfDeletable
     return SelfDeletable._cuteInside(address, self)
+
+  @item.GET
+  def _getItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QPointer<QQuickItem> QQuickItemViewFxItem::item'.
+    """
+    #  reads the data member QPointer<QQuickItem> QQuickItemViewFxItem::item
+    address = self.uglySide.call('ritual_get_20QQuickItemViewFxItem4item')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @changeListener.GET
   def _getChangeListener(self) -> Optional[QQuickItemChangeListener]:

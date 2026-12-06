@@ -137,6 +137,15 @@
     ],
     "ritual_set_24QGeoTiledMapScenePrivate14m_visibleTiles": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_QGeoTiledMapScenePrivate__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_share_QGeoTiledMapScenePrivate__qsp_QGeoTileTexture": [
+      "address", "address"
+    ],
+    "ritual_drop_QGeoTiledMapScenePrivate__qsp_QGeoTileTexture": [
+      "nothing", "address"
     ]
   }
 }

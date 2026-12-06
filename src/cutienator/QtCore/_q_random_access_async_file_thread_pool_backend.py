@@ -58,7 +58,8 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
   can be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's
   QRandomAccessAsyncFileThreadPoolBackend that Python can read are
-  attributes, 1 in all: 'numProcessedBuffers'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'm_currentOperation', 'numProcessedBuffers'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +83,9 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
     *QRandomAccessAsyncFileThreadPoolBackend::writeFrom(qint64 offset,
     QSpan<const QSpan<const std::byte>> buffers)': takes a type Python has no
     way to hand over yet.
+  - Qt's 'writes the data member QPointer<QIOOperation>
+    QRandomAccessAsyncFileThreadPoolBackend::m_currentOperation': a data
+    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -393,6 +397,7 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
   #  itself, so a change made through it changes this object, as in C++. One
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
+  m_currentOperation = Field()
   numProcessedBuffers = Field()
 
   #  Virtual Variables
@@ -400,6 +405,21 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentOperation.GET
+  def _getM_currentOperation(self) -> Optional[QIOOperation]:
+    """
+    Reads Qt's data member 'QPointer<QIOOperation>
+    QRandomAccessAsyncFileThreadPoolBackend::m_currentOperation'.
+    """
+    #  reads the data member QPointer<QIOOperation>
+    #      QRandomAccessAsyncFileThreadPoolBackend::m_currentOperation
+    address = self.uglySide.call(
+        'ritual_get_39QRandomAccessAsyncFileThreadPoolBackend18m_currentOpe'
+        'ration',
+    )
+    from . import QIOOperation
+    return QIOOperation._cuteAt(address)
 
   @numProcessedBuffers.GET
   def _getNumProcessedBuffers(self) -> int:

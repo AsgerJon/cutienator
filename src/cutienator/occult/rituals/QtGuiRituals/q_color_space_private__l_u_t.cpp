@@ -63,3 +63,30 @@ void ritual_set_18QColorSpacePrivate3LUT9generated(
     const QAtomicInt *value) {
   self->generated = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/private/qcolortrclut_p.h>
+
+//  a std::shared_ptr<QColorTrcLut> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QColorTrcLut *ritual_get_QColorSpacePrivate_LUT__ssp_QColorTrcLut(
+    std::shared_ptr<QColorTrcLut> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QColorTrcLut> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QColorTrcLut> *ritual_share_QColorSpacePrivate_LUT__ssp_QColorTrcLut(
+    QColorTrcLut *self) {
+  return new std::shared_ptr<QColorTrcLut>(self);
+}
+
+//  a std::shared_ptr<QColorTrcLut> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QColorSpacePrivate_LUT__ssp_QColorTrcLut(
+    std::shared_ptr<QColorTrcLut> *self) {
+  delete self;
+}

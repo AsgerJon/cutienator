@@ -109,3 +109,30 @@ const QSSGRenderContextInterface *ritual_get_25QSSGRenderMotionVectorMap9m_conte
     QSSGRenderMotionVectorMap *self) {
   return &(self->m_context);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendertexturedata_p.h>
+
+//  a std::shared_ptr<QSSGRenderTextureData> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureData *ritual_get_QSSGRenderMotionVectorMap__ssp_QSSGRenderTextureData(
+    std::shared_ptr<QSSGRenderTextureData> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderTextureData> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderTextureData> *ritual_share_QSSGRenderMotionVectorMap__ssp_QSSGRenderTextureData(
+    QSSGRenderTextureData *self) {
+  return new std::shared_ptr<QSSGRenderTextureData>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderTextureData> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRenderMotionVectorMap__ssp_QSSGRenderTextureData(
+    std::shared_ptr<QSSGRenderTextureData> *self) {
+  delete self;
+}

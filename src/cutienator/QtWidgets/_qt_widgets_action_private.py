@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +51,8 @@ class QtWidgetsActionPrivate(QActionPrivate):
   Every function of Qt's QtWidgetsActionPrivate that has a ritual and that
   Python can call so far, 5 names in all: 'q_func', 'destroy',
   'contextMatcher', 'menu', 'setMenu'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QtWidgetsActionPrivate that Python
+  can read are attributes, 1 in all: 'm_menu'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +61,9 @@ class QtWidgetsActionPrivate(QActionPrivate):
     Python what 'QAction *QtWidgetsActionPrivate::q_func()' takes.
   - Qt's 'QtWidgetsActionPrivate::~QtWidgetsActionPrivate()': the destructor:
     Python never removes a C++ QtWidgetsActionPrivate.
+  - Qt's 'writes the data member QPointer<QMenu>
+    QtWidgetsActionPrivate::m_menu': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -95,12 +100,30 @@ class QtWidgetsActionPrivate(QActionPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWidgetsActionPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_menu = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_menu.GET
+  def _getM_menu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QPointer<QMenu> QtWidgetsActionPrivate::m_menu'.
+    """
+    #  reads the data member QPointer<QMenu> QtWidgetsActionPrivate::m_menu
+    address = self.uglySide.call(
+        'ritual_get_22QtWidgetsActionPrivate6m_menu',
+    )
+    from . import QMenu
+    return QMenu._cuteAt(address)
 
   def contextMatcher(self) -> Optional[int]:
     """

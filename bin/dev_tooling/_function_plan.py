@@ -542,6 +542,8 @@ class FunctionPlan:
       )
     if kind == 'optional':
       return self._planOptional(argument, record, helper)
+    if kind == 'smart':
+      return self._planSmart(passing, record, helper)
     if kind == 'map':
       found = viewer._findMap(passing['mapped'])
       if isinstance(found, str):
@@ -754,6 +756,85 @@ class FunctionPlan:
     planned['memory'] = '%s._memoryOf(None if %s is None else [%s], %s)' % (
         helper, name, number, 'ctypes.%s' % maker)
     return planned
+
+  def _planSmart(self, passing: Record, record: Record, helper: str) -> Any:
+    """
+    Says how a smart pointer to an object of a cute class looks in
+    Python, as 'QSharedPointer<QFileDialogOptions>': the cute object
+    itself, or None for none; see 'SmartPointerExpert'. A shared or weak
+    one is passed on as the copy of the pointer the object holds,
+    'CuteMixin._sharedOf'; a unique one hands the object over to Qt, as
+    an address does, 'CuteMixin._addressOf'; a guarded one is passed on
+    as the address.
+    """
+    viewer = self.getViewer()
+    inner, how, name = passing['inner'], passing['how'], record['name']
+    found = viewer.getCuteName(inner).findClassEntry()
+    if isinstance(found, str):
+      return found
+    if found is None:
+      return "names '%s', which has no cute class yet" % inner
+    if how in ('shared', 'weak'):
+      passed = '%s._sharedOf(%s, %r, %r)' % (
+          helper, name, viewer.getPartName(), passing['tag'])
+      infoSpec = """Passed on as a %s Qt shares the object by: the one
+      the object holds, or, for an object Python owned alone, a first
+      one, which takes the object over."""
+      words = infoSpec % passing['className']
+    elif how == 'unique':
+      passed = '%s._addressOf(%s)' % (helper, name)
+      infoSpec = """Handed over to Qt, which owns the object from here
+      on, as a %s<%s> of C++; Python must have owned it alone."""
+      words = infoSpec % (passing['template'], inner)
+    else:
+      passed = '%s._addressOf(%s)' % (helper, name)
+      words = 'Passed on as the address of its C++ object.'
+    return dict(
+        record, entry=found['entry'], annotation=found['name'],
+        passed=passed, words=' '.join(words.split()), late=found['late'],
+        className=inner, bring=found['bring'], hint=found['hint'],
+        holder=found['holder'], key='class %s' % inner, nullable=True,
+    )
+
+  def _planGivenSmart(self, giving: Record) -> Any:
+    """
+    Says how a smart pointer Qt gives looks in Python: the cute object
+    it points at, or None for none. Of a shared or weak one, the object
+    holds the copy of the pointer the ritual made, so Qt keeps it as
+    long as Python does, 'CuteMixin._cuteShared'; the object of a
+    unique one given by value is Python's, 'CuteMixin._cuteTaken'; any
+    other is Qt's, 'CuteMixin._cuteAt'.
+    """
+    viewer = self.getViewer()
+    inner, how = giving['inner'], giving['how']
+    found = viewer.getCuteName(inner).findClassEntry()
+    if isinstance(found, str):
+      return found.replace('names', 'gives', 1)
+    if found is None:
+      return "gives '%s', which has no cute class yet" % inner
+    viewer._note('typing', 'Optional')
+    if how in ('shared', 'weak'):
+      maker = '_cuteShared'
+      making = (viewer.getPartName(), giving['tag'])
+      infoSpec = """The cute object the %s Qt gave back points at, which
+      holds a copy of it, so the object lives as long as Python holds
+      it; None when it points at none."""
+      words = infoSpec % giving['className']
+    elif how == 'unique' and not giving['reference']:
+      maker, making = '_cuteTaken', ()
+      words = """The object Qt gave out of its %s<%s>, which Python owns
+      from here on; None when there was none."""
+      words = words % (giving['template'], inner)
+    else:
+      maker, making = '_cuteAt', ()
+      words = """The cute object standing for the object Qt points at,
+      which stays Qt's; None when it points at none."""
+    return dict(
+        kind='smart', annotation='Optional[%s]' % found['name'],
+        name=found['name'], words=' '.join(words.split()),
+        late=found['late'], bring=found['bring'], hint=found['hint'],
+        holder=found['holder'], maker=maker, making=making,
+    )
 
   @staticmethod
   def _planHandle(record: Record, pointed: str) -> Record:
@@ -1089,6 +1170,8 @@ class FunctionPlan:
       )
     if kind == 'reference':
       return self._planGivenReference(giving)
+    if kind == 'smart':
+      return self._planGivenSmart(giving)
     return self._findHeldReason(giving, 'gives')
 
   def _findHeldReason(self, passing: Record, how: str) -> str:

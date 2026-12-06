@@ -40,6 +40,25 @@
     ],
     "ritual_ZN20QSSGRenderItem2DData16updateItem2DDataER12QSSGDataViewIP16QSSGRenderItem2DEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderItem2DData5m_gnd": ["address", "address"],
+    "ritual_set_20QSSGRenderItem2DData5m_gnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderItem2DData19item2DRenderContext": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderItem2DData19item2DRenderContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_QSSGRenderItem2DData__ssp_QSSGGlobalRenderNodeData": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGRenderItem2DData__ssp_QSSGGlobalRenderNodeData": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGRenderItem2DData__ssp_QSSGGlobalRenderNodeData": [
+      "nothing", "address"
     ]
   }
 }

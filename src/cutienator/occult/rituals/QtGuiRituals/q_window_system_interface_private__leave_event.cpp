@@ -32,3 +32,26 @@ QWindowSystemInterfacePrivate::LeaveEvent *ritual_ZN29QWindowSystemInterfacePriv
     const QWindowSystemInterfacePrivate::LeaveEvent *other) {
   return new QWindowSystemInterfacePrivate::LeaveEvent(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qwindow.h>
+
+//  reads the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::LeaveEvent::leave
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_29QWindowSystemInterfacePrivate10LeaveEvent5leave(
+    QWindowSystemInterfacePrivate::LeaveEvent *self) {
+  return (self->leave).data();
+}
+
+//  writes the data member QPointer<QWindow>
+//      QWindowSystemInterfacePrivate::LeaveEvent::leave
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10LeaveEvent5leave(
+    QWindowSystemInterfacePrivate::LeaveEvent *self,
+    QWindow *value) {
+  self->leave = QPointer<QWindow>(value);
+}

@@ -29,6 +29,64 @@
     ],
     "ritual_set_27QMediaCaptureSessionPrivate11audioOutput": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate16audioBufferInput": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate16audioBufferInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate6camera": ["address", "address"],
+    "ritual_set_27QMediaCaptureSessionPrivate6camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate17nativeVideoSource": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate17nativeVideoSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate13screenCapture": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate13screenCapture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate13windowCapture": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate13windowCapture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate15videoFrameInput": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate15videoFrameInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate12imageCapture": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate12imageCapture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate8recorder": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate8recorder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate9videoSink": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate9videoSink": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate11videoOutput": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate11videoOutput": [
+      "nothing", "address", "address"
     ]
   }
 }

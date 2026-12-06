@@ -116,6 +116,12 @@
     ],
     "ritual_set_21QTabWidgetEventFilter23m_pagePromotionTaskMenu": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_21QTabWidgetEventFilter14m_cachedTabBar": [
+      "address", "address"
+    ],
+    "ritual_set_21QTabWidgetEventFilter14m_cachedTabBar": [
+      "nothing", "address", "address"
     ]
   }
 }

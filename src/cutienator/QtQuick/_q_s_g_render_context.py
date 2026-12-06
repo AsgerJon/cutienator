@@ -77,7 +77,7 @@ class QSGRenderContext(QObject):
   'initialized', 'invalidated', 'releaseCachedResourcesRequested',
   'textureFactoryDestroyed'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSGRenderContext that Python can read
-  are attributes, 4 in all: 'm_textures', 'm_texturesToDelete',
+  are attributes, 5 in all: 'm_sg', 'm_textures', 'm_texturesToDelete',
   'm_staleGlyphCaches', 'm_fontEnginesToClean'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -92,6 +92,9 @@ class QSGRenderContext(QObject):
   - Qt's 'bool operator==(const QSGRenderContext::FontKey &f1, const
     QSGRenderContext::FontKey &f2)': an operator between other classes,
     written inside this one.
+  - Qt's 'writes the data member QPointer<QSGContext>
+    QSGRenderContext::m_sg': a data member of a type Python has no way to
+    hand over yet.
   - Qt's 'reads the data member QHash<FontKey, QSGDistanceFieldGlyphCache *>
     QSGRenderContext::m_glyphCaches': a map of
     'QHash<QSGRenderContext::FontKey, QSGDistanceFieldGlyphCache *>', whose
@@ -839,6 +842,7 @@ class QSGRenderContext(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_sg = Field()
   m_textures = Field()
   m_texturesToDelete = Field()
   m_staleGlyphCaches = Field()
@@ -849,6 +853,16 @@ class QSGRenderContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sg.GET
+  def _getM_sg(self) -> Optional[QSGContext]:
+    """
+    Reads Qt's data member 'QPointer<QSGContext> QSGRenderContext::m_sg'.
+    """
+    #  reads the data member QPointer<QSGContext> QSGRenderContext::m_sg
+    address = self.uglySide.call('ritual_get_16QSGRenderContext4m_sg')
+    from . import QSGContext
+    return QSGContext._cuteAt(address)
 
   @m_textures.GET
   def _getM_textures(self) -> QHash[QObject, QSGTexture]:

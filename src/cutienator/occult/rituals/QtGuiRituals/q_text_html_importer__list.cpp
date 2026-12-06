@@ -108,3 +108,28 @@ void ritual_ZN17QTextHtmlImporter4ListD1Ev(QTextHtmlImporter::List *self) {
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qtextlist.h>
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  reads the data member QPointer<QTextList> QTextHtmlImporter::List::list
+extern "C" Q_DECL_EXPORT
+QTextList *ritual_get_17QTextHtmlImporter4List4list(
+    QTextHtmlImporter::List *self) {
+  return (self->list).data();
+}
+
+//  writes the data member QPointer<QTextList> QTextHtmlImporter::List::list
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter4List4list(
+    QTextHtmlImporter::List *self,
+    QTextList *value) {
+  self->list = QPointer<QTextList>(value);
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

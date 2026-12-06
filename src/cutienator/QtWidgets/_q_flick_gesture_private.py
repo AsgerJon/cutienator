@@ -46,8 +46,8 @@ class QFlickGesturePrivate(QGesturePrivate):
   Every function of Qt's QFlickGesturePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QFlickGesturePrivate that Python can read are attributes, 3 in all:
-  'receiverScroller', 'button', 'macIgnoreWheel'; see the section
+  QFlickGesturePrivate that Python can read are attributes, 4 in all:
+  'receiver', 'receiverScroller', 'button', 'macIgnoreWheel'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -55,6 +55,9 @@ class QFlickGesturePrivate(QGesturePrivate):
 
   - Qt's 'const QFlickGesture *QFlickGesturePrivate::q_func() const': takes
     in Python what 'QFlickGesture *QFlickGesturePrivate::q_func()' takes.
+  - Qt's 'writes the data member QPointer<QObject>
+    QFlickGesturePrivate::receiver': a data member of a type Python has no
+    way to hand over yet.
 
   What to expect
   --------------
@@ -96,6 +99,7 @@ class QFlickGesturePrivate(QGesturePrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  receiver = Field()
   receiverScroller = Field()
   button = Field()
   macIgnoreWheel = Field()
@@ -105,6 +109,19 @@ class QFlickGesturePrivate(QGesturePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @receiver.GET
+  def _getReceiver(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QPointer<QObject>
+    QFlickGesturePrivate::receiver'.
+    """
+    #  reads the data member QPointer<QObject> QFlickGesturePrivate::receiver
+    address = self.uglySide.call(
+        'ritual_get_20QFlickGesturePrivate8receiver',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   @receiverScroller.GET
   def _getReceiverScroller(self) -> Optional[QScroller]:

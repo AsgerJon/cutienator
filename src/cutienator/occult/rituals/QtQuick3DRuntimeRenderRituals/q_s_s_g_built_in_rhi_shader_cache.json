@@ -90,6 +90,15 @@
     "ritual_ZN25QSSGBuiltInRhiShaderCacheC1ERKS_": ["address", "address"],
     "ritual_get_25QSSGBuiltInRhiShaderCache13m_shaderCache": [
       "address", "address"
+    ],
+    "ritual_get_QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_share_QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_drop_QSSGBuiltInRhiShaderCache__ssp_QSSGRhiShaderPipeline": [
+      "nothing", "address"
     ]
   }
 }

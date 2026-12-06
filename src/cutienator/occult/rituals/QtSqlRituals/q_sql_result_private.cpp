@@ -371,3 +371,24 @@ void ritual_set_17QSqlResultPrivate24positionalBindingEnabled(
     bool value) {
   self->positionalBindingEnabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtSql/qsqldriver.h>
+
+//  reads the data member QPointer<QSqlDriver> QSqlResultPrivate::sqldriver
+extern "C" Q_DECL_EXPORT
+QSqlDriver *ritual_get_17QSqlResultPrivate9sqldriver(
+    QSqlResultPrivate *self) {
+  return (self->sqldriver).data();
+}
+
+//  writes the data member QPointer<QSqlDriver> QSqlResultPrivate::sqldriver
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSqlResultPrivate9sqldriver(
+    QSqlResultPrivate *self,
+    QSqlDriver *value) {
+  self->sqldriver = QPointer<QSqlDriver>(value);
+}

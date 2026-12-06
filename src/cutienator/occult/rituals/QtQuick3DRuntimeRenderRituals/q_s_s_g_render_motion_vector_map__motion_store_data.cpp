@@ -197,3 +197,102 @@ void ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataD1Ev(
     QSSGRenderMotionVectorMap::MotionStoreData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendertexturedata_p.h>
+
+//  reads the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::prevBoneTextureData
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderTextureData> *ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData19prevBoneTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self) {
+  return new std::shared_ptr<QSSGRenderTextureData>(self->prevBoneTextureData);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::prevBoneTextureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData19prevBoneTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self,
+    const std::shared_ptr<QSSGRenderTextureData> *value) {
+  self->prevBoneTextureData = value ? *value : std::shared_ptr<QSSGRenderTextureData>();
+}
+
+//  reads the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceTextureData
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderTextureData> *ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData23prevInstanceTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self) {
+  return new std::shared_ptr<QSSGRenderTextureData>(self->prevInstanceTextureData);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::prevInstanceTextureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData23prevInstanceTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self,
+    const std::shared_ptr<QSSGRenderTextureData> *value) {
+  self->prevInstanceTextureData = value ? *value : std::shared_ptr<QSSGRenderTextureData>();
+}
+
+//  reads the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::currentMorphWeightTexture
+//      Data
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderTextureData> *ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData29currentMorphWeightTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self) {
+  return new std::shared_ptr<QSSGRenderTextureData>(self->currentMorphWeightTextureData);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::currentMorphWeightTexture
+//      Data
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData29currentMorphWeightTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self,
+    const std::shared_ptr<QSSGRenderTextureData> *value) {
+  self->currentMorphWeightTextureData = value ? *value : std::shared_ptr<QSSGRenderTextureData>();
+}
+
+//  reads the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::prevMorphWeightTextureDat
+//      a
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderTextureData> *ritual_get_25QSSGRenderMotionVectorMap15MotionStoreData26prevMorphWeightTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self) {
+  return new std::shared_ptr<QSSGRenderTextureData>(self->prevMorphWeightTextureData);
+}
+
+//  writes the data member std::shared_ptr<QSSGRenderTextureData>
+//      QSSGRenderMotionVectorMap::MotionStoreData::prevMorphWeightTextureDat
+//      a
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData26prevMorphWeightTextureData(
+    QSSGRenderMotionVectorMap::MotionStoreData *self,
+    const std::shared_ptr<QSSGRenderTextureData> *value) {
+  self->prevMorphWeightTextureData = value ? *value : std::shared_ptr<QSSGRenderTextureData>();
+}
+
+//  a std::shared_ptr<QSSGRenderTextureData> Python holds (get)
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureData *ritual_get_QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTextureData(
+    std::shared_ptr<QSSGRenderTextureData> *self) {
+  return self->get();
+}
+
+//  a std::shared_ptr<QSSGRenderTextureData> Python holds (share)
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QSSGRenderTextureData> *ritual_share_QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTextureData(
+    QSSGRenderTextureData *self) {
+  return new std::shared_ptr<QSSGRenderTextureData>(self);
+}
+
+//  a std::shared_ptr<QSSGRenderTextureData> Python holds (drop)
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTextureData(
+    std::shared_ptr<QSSGRenderTextureData> *self) {
+  delete self;
+}

@@ -81,7 +81,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVariant that has a ritual and that Python can call
-  so far, 70 names in all: 'swap', 'userType', 'typeId', 'typeName',
+  so far, 71 names in all: 'swap', 'userType', 'typeId', 'typeName',
   'metaType', 'canConvert', 'convert', 'canView', 'isValid', 'isNull',
   'clear', 'detach', 'isDetached', 'toInt', 'toUInt', 'toLongLong',
   'toULongLong', 'toBool', 'toDouble', 'toFloat', 'toReal', 'toByteArray',
@@ -93,9 +93,10 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   'toPersistentModelIndex', 'load', 'save', 'type', 'typeToName',
   'nameToType', 'data', 'constData', 'setValue', 'fromMetaType', 'compare',
   '__eq__', '__ne__', 'qdebugHelper', 'moveConstruct', 'copyConstruct',
-  'create', 'view', 'equals', 'prepareForEmplace'. It can be made from
-  Python, in 39 ways; see '__init__'. The data members of Qt's QVariant that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'create', 'view', 'equals', 'prepareForEmplace', 'data_ptr'. It can be made
+  from Python, in 39 ways; see '__init__'. The data members of Qt's QVariant
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,10 +157,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QVariant::QVariant(std::in_place_t a0, QMetaType type)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'DataPtr &QVariant::data_ptr()': gives 'Private', which has no cute
-    class yet.
-  - Qt's 'const DataPtr &QVariant::data_ptr() const': gives 'Private', which
-    has no cute class yet.
+  - Qt's 'const DataPtr &QVariant::data_ptr() const': takes in Python what
+    'DataPtr &QVariant::data_ptr()' takes.
 
   What has no ritual
   ------------------
@@ -178,9 +177,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   - A function giving a QVariant back gives a copy the ritual made for
     Python, in a new cute QVariant.
   - Each name of Qt's QVariant that has no cute function yet,
-    'canGetTypeFromVariant', 'data_ptr', 'emplace', 'emplaceImpl',
-    'fromStdVariant', 'fromStdVariantImpl', 'fromValue', 'typedData',
-    'value', 'verifySuitableForEmplace', holds a function that raises
+    'canGetTypeFromVariant', 'emplace', 'emplaceImpl', 'fromStdVariant',
+    'fromStdVariantImpl', 'fromValue', 'typedData', 'value',
+    'verifySuitableForEmplace', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -3467,6 +3466,23 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         self._valueOf(type),
     )
 
+  def data_ptr(self) -> Optional[Private]:
+    """
+    Calls Qt's 'DataPtr &QVariant::data_ptr()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#data_ptr
+
+    Returns
+    -------
+
+    Optional[Private]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  DataPtr &QVariant::data_ptr()
+    address = self.uglySide.call('ritual_ZN8QVariant8data_ptrEv')
+    return QVariant.Private._cuteAt(address)
+
   @staticmethod
   def canGetTypeFromVariant(*__, **_) -> Never:
     """
@@ -3477,20 +3493,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "'QVariant.canGetTypeFromVariant' has no cute function yet. Qt's "
         "'QVariant::canGetTypeFromVariant': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def data_ptr(*__, **_) -> Never:
-    """
-    - Qt's 'DataPtr &QVariant::data_ptr()': gives 'Private', which has no
-      cute class yet.
-    - Qt's 'const DataPtr &QVariant::data_ptr() const': gives 'Private',
-      which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QVariant::data_ptr()': gives 'Private', which has no cute class "
-        "yet. Qt's 'const DataPtr &QVariant::data_ptr() const': gives "
-        "'Private', which has no cute class yet.")
 
   @staticmethod
   def emplace(*__, **_) -> Never:

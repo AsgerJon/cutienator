@@ -49,6 +49,12 @@
     ],
     "ritual_own_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi": [
       "int", "address", "address", "address"
+    ],
+    "ritual_get_23QPdfPageSelectorSpinBox10m_document": [
+      "address", "address"
+    ],
+    "ritual_set_23QPdfPageSelectorSpinBox10m_document": [
+      "nothing", "address", "address"
     ]
   }
 }
