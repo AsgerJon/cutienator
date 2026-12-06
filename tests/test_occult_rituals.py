@@ -853,6 +853,33 @@ class TestOccultRituals(BaseTest):
       Rituals._findPart('ritual_bar', None)
     self.assertIn('QtCharts and QtGraphs', str(caught.exception))
 
+  def test_bytes_kept_while_an_object_is_made(self) -> None:
+    """While a keeper is set, 'callFrom' puts every bytes or bytearray
+    it hands a ritual into it as well, and nothing else; 'keepBytesIn'
+    gives back the keeper set before, and refuses what is no list."""
+    handed = []
+    with mock.patch.object(
+        Rituals, '_findPart', lambda name, part: part), \
+        mock.patch.object(
+            Rituals, '_runIn',
+            lambda part, name, args: handed.append(args) or 7):
+      kept = []
+      self.assertIsNone(Rituals.keepBytesIn(kept))
+      try:
+        text, letters = b'delta', bytearray(b'abc')
+        self.assertEqual(
+            Rituals.callFrom('QtCore', 'ritual_x', 3, text, letters, 'q'),
+            7)
+      finally:
+        self.assertIs(Rituals.keepBytesIn(None), kept)
+      self.assertEqual(len(kept), 2)
+      self.assertIs(kept[0], text)
+      self.assertIs(kept[1], letters)
+      Rituals.callFrom('QtCore', 'ritual_x', b'later')
+      self.assertEqual(len(kept), 2)
+    with self.assertRaises(TypeException):
+      Rituals.keepBytesIn(('not', 'a', 'list'))
+
   def test_no_file_runs_a_ritual_by_its_name_alone(self) -> None:
     """No file of the package runs a ritual without its part: each
     names it, as 'Rituals.callFrom('QtCore', ...)', or runs it through

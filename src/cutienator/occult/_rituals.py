@@ -213,6 +213,11 @@ class Rituals:
   #  What a Python function called by Qt gave back last. See 'keepGiven'.
   __kept_given__ = None  # type: Any
 
+  #  Where the bytes go that rituals are handed while a cute object
+  #  makes its C++ object, so that they live as long as that object; or
+  #  None while no cute object is making one. See 'keepBytesIn'.
+  __bytes_keeper__ = None  # type: Optional[List[Any]]
+
   #  The sigils of the sigil files of each part, under the name of each
   #  ritual, or None until they are read; the parts whose sigil files
   #  list each ritual; and what the sigil files of each part say under
@@ -1853,4 +1858,42 @@ class Rituals:
     """
     if not isinstance(partName, str):
       raise TypeException('partName', partName, str)
+    keeper = Rituals.__bytes_keeper__
+    if keeper is not None:
+      keeper.extend(
+          arg for arg in args if isinstance(arg, (bytes, bytearray)))
     return cls._runIn(cls._findPart(name, partName), name, args)
+
+  @classmethod
+  def keepBytesIn(cls, keeper: Optional[List[Any]]) -> Optional[List[Any]]:
+    """
+    Has every 'bytes' or 'bytearray' that 'callFrom' hands a ritual go
+    into 'keeper' as well, until it is called again, and gives the list
+    that was there before, so that the caller can put it back.
+
+    Text as C has it, 'const char *', crosses as bytes Python makes for
+    the call. Qt's QLatin1String, QLoggingCategory, QMessageLogger and
+    others keep the address of such text, not a copy, as C++ does with
+    text written in the program, which lives as long as the program.
+    Python frees bytes made for one call when the call returns, and
+    such an object would then read freed memory. A cute object keeps
+    the bytes its constructor ritual was handed, for as long as it
+    lives; see 'CuteMixin._createUglySide'.
+
+    Parameters
+    ----------
+
+    keeper : Optional[List[Any]]
+      The list the bytes go into, or None for nowhere.
+
+    Returns
+    -------
+
+    Optional[List[Any]]
+      The list the bytes went into before, or None.
+    """
+    if keeper is not None and not isinstance(keeper, list):
+      raise TypeException('keeper', keeper, list)
+    before = Rituals.__bytes_keeper__
+    Rituals.__bytes_keeper__ = keeper
+    return before

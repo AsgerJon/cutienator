@@ -91,7 +91,7 @@ REASONS = (
      r'does not compile apart from its file'),
     ('The compiler refuses the ritual as written',
      r'^the compiler refuses'),
-    ('Template functions: a pattern, no single function',
+    ('Function Templates: a pattern, no single function',
      r'^a template: a pattern'),
     ('Abstract classes whose abstract methods cannot all be handed over:'
      ' no constructor', r'^the class is abstract'),

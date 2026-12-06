@@ -363,6 +363,36 @@ class TestCuteCuteMixin(BaseTest):
     self.assertIs(ugly.isOwned(), False)
     self.assertIs(ugly.isWatched(), False)
 
+  def test_bytes_of_the_creation_kept(self) -> None:
+    """The bytes the rituals making the C++ object were handed live as
+    long as the cute object, as Qt may keep their address, as a
+    QLatin1String does; after the creation no keeper is set, also when
+    the creation raised."""
+    text = b'delta'
+    address = self._address()
+
+    def creation() -> int:
+      Rituals.__dict__['__bytes_keeper__'].append(text)
+      return address
+
+    cute = _Base()
+    cute._noteCreation(_Base, creation)
+    self.assertEqual(cute.uglySide.getAddress(), address)
+    self.assertEqual(cute.__kept_bytes__, (text,))
+    self.assertIs(cute.__kept_bytes__[0], text)
+    self.assertIsNone(Rituals.__dict__['__bytes_keeper__'])
+    plain = self._made(_Base)
+    self.assertIsNone(plain.__kept_bytes__)
+
+    def failing() -> int:
+      raise RuntimeError('refused')
+
+    broken = _Base()
+    broken._noteCreation(_Base, failing)
+    with self.assertRaises(RuntimeError):
+      _ = broken.uglySide
+    self.assertIsNone(Rituals.__dict__['__bytes_keeper__'])
+
   def test_a_value_is_owned_and_a_qobject_watched(self) -> None:
     """The C++ object of a value is Python's; that of a QObject Qt
     watches."""

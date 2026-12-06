@@ -46,7 +46,7 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | ...Ptr)                                            |        |         |       |              |             |       |
 | 5  | Not exported by Qt's library, and no code of it    |     66 |     524 |   590 |           66 |         593 | open  |
 |    | can be copied                                      |        |         |       |              |             |       |
-| 6  | Template functions: a pattern, no single function  |    218 |     294 |   512 |          221 |         516 | open  |
+| 6  | Function Templates: a pattern, no single function  |    218 |     294 |   512 |          221 |         516 | open  |
 | 7  | Other classes with no cute class yet               |     72 |     243 |   315 |           70 |         333 | open  |
 | 8  | Other templates with no cute class (QMatrix3x3,    |     11 |     248 |   259 |           13 |         261 | open  |
 |    | ...)                                               |        |         |       |              |             |       |
@@ -81,8 +81,10 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | Total                                              |  1,191 |   7,007 | 8,198 |        1,658 |       9,241 |       |
 
 Row 14 (QBindable) is done by hand; its count above is what the
-sorter still finds by its words (none). Row 24 grew from 36 to 83
-since 2026-12-02; why is not looked at yet. Row 12: 49 public sort
+sorter still finds by its words (none). Row 24 did not grow: the
+sorter was given a wider rule on 2026-12-03 (a '&&' anywhere in the
+type, as inside a list); the count of 2026-12-02 sorted by today's
+sorter gives 90 (28 public), so the row went 90 -> 83. Row 12: 49 public sort
 as iterators and 25 more (reverse iterators and key-value ranges
 whose stubs now give Python's way) sort as unsorted.
 
@@ -258,10 +260,16 @@ here and the gcloud step run again from where it failed.
       'QAssociativeIterable::const_iterator' a 'using') without
       following it to the class, and then refuses everything named
       '...iterator' (_findHeldReason). So QCborMap.insert(key, value)
-      is a stub only because it gives back an iterator. Fix: HAND (about
-      12 class files) or CLASSGENERATOR (FunctionPlan follows the name
-      through RitualGenerator._followAliases first); a sample run on
-      gcheap shows the exact count.
+      is a stub only because it gives back an iterator. Done by hand in
+      the public files (2026-12-05). The cause, found with clang's own
+      record: 'typedef Iterator iterator' is recorded as 'Iterator' alone,
+      as written, so the second name led to no class. Fixed in the
+      tooling 2026-12-05 (his order): RitualGenerator._findInScope looks
+      the type up from inside the scope of the second name, innermost
+      first, as C++ does; takes effect at the next class run. Not
+      covered: QAssociativeIterable's and QSequentialIterable's
+      const_iterator are QTaggedIterator<...>, a class template, and
+      QDirListing::const_iterator cannot be copied (done by hand).
   (b) about 60: rbegin/rend/crbegin/crend and the iterators of text
       and bytes: 'std::reverse_iterator<...>' or a plain pointer
       ('QString::iterator' is 'QChar *'). No C++ class to give a cute
@@ -347,6 +355,40 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-06: (1) Text Qt keeps the address of, not a copy: a cute
+  object now keeps the bytes the rituals making its C++ object were
+  handed, as long as it lives (Rituals.keepBytesIn, CuteMixin.
+  _createUglySide). QLatin1String('delta') held other bytes before.
+  Constructors of some 40 class files hand such bytes; Qt keeps the
+  address in QLatin1String, QLoggingCategory, QMessageLogger,
+  QMessageLogContext, QHashedCStringRef, QGenericArgument and the
+  QSSGShaderKey classes. Not covered: a copy of such an object made in
+  C++ outlives the bytes when the first cute object goes first; a
+  function (not a constructor) after which Qt keeps the address.
+  (2) RitualGenerator._findInScope checked on gcheap over all 148
+  parts: 222 second names now lead to a type (213 to a class with a
+  cute class, among them the iterators of QCborMap, QCborArray,
+  QDomNodeList, QJsonArray's and QJsonObject's capitalized names, and
+  many of QV4's private 'SuperClass' names; also enums, as
+  QLocale::Territory, QMessageBox::Button). Sample written there:
+  QCborMap 15 -> 5 stubs (the key-value ones left), QCborArray 7 -> 0,
+  QDomNodeList 10 -> 4 (the reverse ones left). The rest shows at the
+  next class run. (3) Row 6 renamed "Function Templates" (his word).
+  Suite here 750, 1 failure (test_cute_d_bus_receiver, as before).
+
+- 2026-12-05, short four horsemen of 521fee706 (20261205-1737): all
+  green, target files Linux 19, macOS and Intel Mac 20, Windows 21 (of
+  21), the bridges' tests 185 OK on each, Linux's real D-Bus programs
+  27 of 27. The two WebEngine rituals that ask the compiler now build on
+  every system. Left out besides the method lists of private classes
+  (S1): only the 5 known gaps. Why the version check had failed
+  (horsemen/webengine.txt): Qt WebEngine 6.12.0's own version header
+  says 'QTWEBENGINECORE_VERSION 0x0601200' (and the same for Quick),
+  the minor 12 written in decimal digits into a hexadecimal number, so
+  it compares above any QT_VERSION_CHECK of Qt 6; never trust that
+  macro. The deleted overload of runJavaScript was QJSValue's
+  constructor from a pointer.
 
 - 2026-12-05, gap category 12 (C++ iterators), by hand (his pick; his
   decision: Python's way where C++ has no class). A workflow, one fixer

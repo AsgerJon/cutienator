@@ -20,7 +20,7 @@ from ._event_classes import EventClasses
 from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Any, Callable, Dict, Tuple
+  from typing import Optional, Any, Callable, Dict, List, Tuple
 
 
 class CuteMixin(BaseObject):
@@ -560,6 +560,10 @@ class CuteMixin(BaseObject):
   #  What makes the C++ object, noted by the '__init__' that was called
   #  and kept until the first use. None when nothing was noted.
   __creation_call__: Optional[Callable] = None
+  #  The bytes the rituals making the C++ object were handed, kept as
+  #  long as this object lives: Qt may keep their address, as a
+  #  QLatin1String does. See 'Rituals.keepBytesIn'.
+  __kept_bytes__: Optional[Tuple[Any, ...]] = None
   #  For an object that lives inside another, as a data member of a
   #  struct read in place: the object it lives inside, held so that the
   #  C++ object holding the member lives as long as this one. See
@@ -875,7 +879,15 @@ class CuteMixin(BaseObject):
       raise TypeError(' '.join(info.split()))
     self._refuseLeftOut()
     ugly = self._createUgly()
-    ugly.setAddress(creationCall())
+    kept = []  # type: List[Any]
+    before = Rituals.keepBytesIn(kept)
+    try:
+      address = creationCall()
+    finally:
+      Rituals.keepBytesIn(before)
+    if kept:
+      self.__kept_bytes__ = (*kept,)
+    ugly.setAddress(address)
     #  A QObject is removed by Qt alone, by 'deleteLater' or its parent;
     #  see 'Ugly.letGo'. A destructor ritual it has from a base that is
     #  no QObject, as 'QIODeviceBase' of every QIODevice, would remove

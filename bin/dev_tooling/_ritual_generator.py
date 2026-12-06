@@ -979,13 +979,36 @@ class RitualGenerator:
     while cppType not in seen:
       seen.add(cppType)
       if cppType in aliases:
-        cppType = aliases[cppType]
+        cppType = self._findInScope(aliases[cppType], cppType)
         continue
       inherited = self._findInheritedName(cppType)
       if inherited is None:
         break
       cppType = inherited
     return self.__system_numbers__.get(cppType, cppType)
+
+  def _findInScope(self, target: str, aliasName: str) -> str:
+    """
+    Gives the full name of the type a second name stands for, where the
+    second name is declared inside a class or namespace and the type is
+    written there as C++ finds it from inside: Qt's 'typedef Iterator
+    iterator' in QCborMap is 'QCborMap::Iterator', which is how C++
+    looks the name up, from the innermost scope outwards. The record of
+    the second name holds only 'Iterator', as written. A type no scope
+    of the second name holds is given as it is, and so is one written
+    with more than a name (const, '*', a template).
+    """
+    if not re.fullmatch(r'[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*', target):
+      return target
+    tables = self._getTypeTables()
+    known = (tables['enums'], tables['classes'], tables['aliases'])
+    scope = aliasName.rpartition('::')[0]
+    while scope:
+      found = '%s::%s' % (scope, target)
+      if any(found in table for table in known):
+        return found
+      scope = scope.rpartition('::')[0]
+    return target
 
   def _findInheritedName(self, cppType: str) -> Optional[str]:
     """
