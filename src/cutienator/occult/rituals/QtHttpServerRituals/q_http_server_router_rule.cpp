@@ -1,11 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtHttpServer/qhttpserverrouterrule.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-06: ritual_cute_http_rule_create_path_regexp,
+//  for QHttpServerRouterRule.createPathRegexp.
 #include <QtHttpServer/qhttpserverrouterrule.h>
 #include <QtCore/qstring.h>
 #include <QtHttpServer/qhttpserverrequest.h>
 #include <cstring>
 #include <QtCore/QMetaType>
+#include <QtCore/qhash.h>
+#include <array>
+#include <cstddef>
+#include <utility>
 
 //  Only a class built on QHttpServerRouterRule may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -154,4 +160,72 @@ bool ritual_own_ZNK21QHttpServerRouterRule7matchesERK18QHttpServerRequestP23QReg
   return static_cast<const OwnQHttpServerRouterRule *>(self)->OwnQHttpServerRouterRule::matches(
       *request,
       match);
+}
+
+//  QHttpServerRouterRule::createPathRegexp(std::initializer_list<QMetaType>
+//  metaTypes, const QHash<QMetaType, QString> &converters), written by hand
+//  on 2026-12-06, for QHttpServerRouterRule.createPathRegexp. Python hands
+//  the addresses of 'count' QMetaType objects and the map of converters;
+//  Qt's own function runs with them as they are and gives its answer.
+//
+//  Qt takes the types as a std::initializer_list, which C++ makes only of a
+//  list written out in the code, of a length the compiler knows. So the
+//  compiler writes the call out once for each length from 0 to
+//  cuteMostPathTypes, and the ritual picks the one of 'count', as the
+//  ritual of QHttpServerRouter.addRuleHelper does for Qt's 'addRuleImpl'.
+//  Python refuses a longer list before the call
+//  (QHttpServerRouterRule.createPathRegexp says the same number); called
+//  with one all the same, nothing is done and false is given, as Qt gives
+//  for a list it cannot use.
+namespace {
+
+constexpr std::size_t cuteMostPathTypes = 64;
+
+typedef bool (*CutePathRegexp)(
+    QHttpServerRouterRule *,
+    const QMetaType *const *,
+    const QHash<QMetaType, QString> *);
+
+//  Qt's 'createPathRegexp' with the list of the types at the places I,
+//  written out.
+template <std::size_t... I>
+bool cutePathRegexpOf(
+    QHttpServerRouterRule *self,
+    const QMetaType *const *types,
+    const QHash<QMetaType, QString> *converters,
+    std::index_sequence<I...>) {
+  Q_UNUSED(types);
+  return self->createPathRegexp({*types[I]...}, *converters);
+}
+
+//  The same for the first N types.
+template <std::size_t N>
+bool cutePathRegexp(
+    QHttpServerRouterRule *self,
+    const QMetaType *const *types,
+    const QHash<QMetaType, QString> *converters) {
+  return cutePathRegexpOf(
+      self, types, converters, std::make_index_sequence<N>{});
+}
+
+//  One such function for each length, at the place of its length.
+template <std::size_t... N>
+constexpr std::array<CutePathRegexp, sizeof...(N)> cutePathRegexps(
+    std::index_sequence<N...>) {
+  return {{&cutePathRegexp<N>...}};
+}
+
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_http_rule_create_path_regexp(
+    QHttpServerRouterRule *self,
+    const QMetaType *const *types,
+    qsizetype count,
+    const QHash<QMetaType, QString> *converters) {
+  static constexpr auto regexps =
+      cutePathRegexps(std::make_index_sequence<cuteMostPathTypes + 1>{});
+  if (count < 0 || static_cast<std::size_t>(count) > cuteMostPathTypes)
+    return false;
+  return regexps[static_cast<std::size_t>(count)](self, types, converters);
 }

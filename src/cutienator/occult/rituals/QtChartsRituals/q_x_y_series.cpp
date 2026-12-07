@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qxyseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qxyseries.h, Qt 6.12.0. Changes made here are lost, save the 8
+//  rituals of the map QXYSeries::PointsConfigurationHash,
+//  ritual_map_make_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant
+//  and its 7 neighbours at the end of the file, written by hand on
+//  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCharts/qxyseries.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
@@ -1264,5 +1268,82 @@ QVariant *ritual_map_get_QHash_QXYSeries__PointConfiguration_QVariant(
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QXYSeries__PointConfiguration_QVariant(
     QHash<QXYSeries::PointConfiguration, QVariant> *self) {
+  delete self;
+}
+
+//  Written by hand on 2026-12-07: the rituals of the map
+//  QXYSeries::PointsConfigurationHash, Qt's name for QHash<int,
+//  QHash<QXYSeries::PointConfiguration, QVariant>>, which the cute class's
+//  'pointsConfiguration' gives and 'setPointsConfiguration' and
+//  'pointsConfigurationChanged' take (its 'QHash[int,
+//  QHash[QXYSeries.PointConfiguration, QVariant]]'). Written as
+//  RitualGenerator's MapExpert writes those of other maps; a value is a map
+//  of Qt, handed over and given back as a copy, as MapExpert hands a value
+//  of a class.
+
+//  PointsConfigurationHash: QHash()
+extern "C" Q_DECL_EXPORT
+QXYSeries::PointsConfigurationHash *
+ritual_map_make_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant() {
+  return new QXYSeries::PointsConfigurationHash();
+}
+
+//  PointsConfigurationHash: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant(
+    QXYSeries::PointsConfigurationHash *self,
+    int key,
+    const QHash<QXYSeries::PointConfiguration, QVariant> *value) {
+  self->insert(key, *value);
+}
+
+//  PointsConfigurationHash: size() const
+extern "C" Q_DECL_EXPORT
+long long
+ritual_map_size_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant(
+    const QXYSeries::PointsConfigurationHash *self) {
+  return self->size();
+}
+
+//  PointsConfigurationHash: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant(
+    const QXYSeries::PointsConfigurationHash *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  PointsConfigurationHash: the value at a place
+extern "C" Q_DECL_EXPORT
+QHash<QXYSeries::PointConfiguration, QVariant> *
+ritual_map_value_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant(
+    const QXYSeries::PointsConfigurationHash *self,
+    long long index) {
+  return new QHash<QXYSeries::PointConfiguration, QVariant>(
+      *std::next(self->constBegin(), index));
+}
+
+//  PointsConfigurationHash: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant(
+    const QXYSeries::PointsConfigurationHash *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  PointsConfigurationHash: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QHash<QXYSeries::PointConfiguration, QVariant> *
+ritual_map_get_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant(
+    const QXYSeries::PointsConfigurationHash *self,
+    int key) {
+  return new QHash<QXYSeries::PointConfiguration, QVariant>(
+      self->value(key));
+}
+
+//  PointsConfigurationHash: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QHash_QXYSeries__PointConfiguration_QVariant(
+    QXYSeries::PointsConfigurationHash *self) {
   delete self;
 }

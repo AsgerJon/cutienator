@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtOpcUa/qopcuanode.h, Qt 6.12.0. Changes made here are lost.
+//  QtOpcUa/qopcuanode.h, Qt 6.12.0. Changes made here are lost, save
+//  what was added by hand on 2026-12-07, at the end of the file:
+//  ritual_cute_typed_variant_list_make, _add and _drop, the list
+//  'QList<QOpcUa::TypedVariant>' for QOpcUaNode.callMethod.
 #include <QtOpcUa/qopcuanode.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -709,4 +712,36 @@ bool ritual_take_QOpcUaNode(QOpcUaNode *self, const char *key, void *call) {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QOpcUaNode() {
   return &QOpcUaNode::staticMetaObject;
+}
+
+//  Added by hand on 2026-12-07, for QOpcUaNode.callMethod: the rituals
+//  that make Qt's 'QList<QOpcUa::TypedVariant>' of the pairs Python hands
+//  over. Qt's TypedVariant is 'std::pair<QVariant, QOpcUa::Types>', which
+//  has no cute class: Python hands a pair as a tuple, so the list is made
+//  here, handed to 'callMethod' and dropped, and never reaches Python. A
+//  member of QOpcUa::Types crosses as its number, an 'unsigned int': Qt's
+//  'Undefined' is 0xFFFFFFFF.
+
+//  QList<QOpcUa::TypedVariant>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QOpcUa::TypedVariant> *ritual_cute_typed_variant_list_make() {
+  return new QList<QOpcUa::TypedVariant>();
+}
+
+//  void QList<QOpcUa::TypedVariant>::append(const QOpcUa::TypedVariant
+//      &value), the pair made of a QVariant and a member of QOpcUa::Types
+extern "C" Q_DECL_EXPORT
+void ritual_cute_typed_variant_list_add(
+    QList<QOpcUa::TypedVariant> *self,
+    const QVariant *value,
+    unsigned int type) {
+  self->append(QOpcUa::TypedVariant(
+      *value, static_cast<QOpcUa::Types>(type)));
+}
+
+//  QList<QOpcUa::TypedVariant>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_typed_variant_list_drop(
+    QList<QOpcUa::TypedVariant> *self) {
+  delete self;
 }

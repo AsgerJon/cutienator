@@ -5,7 +5,10 @@ QWebEngineProfile binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebengineprofile.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_checkCallback', '_keepForQt', 'requestIconForIconURL',
+#  'requestIconForPageURL', 'setCryptoModulePasswordFunction',
+#  'setNotificationPresenter', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +22,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QWebEnginePermission
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject, QUrl
   from ..QtNetwork import QSslCertificate
@@ -55,7 +58,7 @@ class QWebEngineProfile(QObject):
   -----------
 
   Every function of Qt's QWebEngineProfile that has a ritual and that Python
-  can call so far, 53 names in all: 'metaObject', 'tr', 'storageName',
+  can call so far, 57 names in all: 'metaObject', 'tr', 'storageName',
   'isOffTheRecord', 'persistentStoragePath', 'setPersistentStoragePath',
   'cachePath', 'setCachePath', 'httpUserAgent', 'setHttpUserAgent',
   'httpCacheType', 'setHttpCacheType', 'setHttpAcceptLanguage',
@@ -73,8 +76,10 @@ class QWebEngineProfile(QObject):
   'additionalTrustedCertificates', 'queryPermission', 'listAllPermissions',
   'listPermissionsForOrigin', 'listPermissionsForPermissionType',
   'extensionManager', 'defaultProfile', 'downloadRequested',
-  'clearHttpCacheCompleted', 'd_func'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'clearHttpCacheCompleted', 'd_func', 'requestIconForIconURL',
+  'requestIconForPageURL', 'setCryptoModulePasswordFunction',
+  'setNotificationPresenter'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,21 +90,6 @@ class QWebEngineProfile(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineProfile::~QWebEngineProfile()': the destructor: Python
     never removes a C++ QWebEngineProfile.
-  - Qt's 'void QWebEngineProfile::setNotificationPresenter(std::function<void
-    (std::unique_ptr<QWebEngineNotification>)> notificationPresenter)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QWebEngineProfile::requestIconForPageURL(const QUrl &url, int
-    desiredSizeInPixel, std::function<void (const QIcon &, const QUrl &,
-    const QUrl &)> iconAvailableCallback) const': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QWebEngineProfile::requestIconForIconURL(const QUrl &url, int
-    desiredSizeInPixel, std::function<void (const QIcon &, const QUrl &)>
-    iconAvailableCallback) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void
-    QWebEngineProfile::setCryptoModulePasswordFunction(std::function<std::
-    string (std::string, std::string, bool)> passwordFunction)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QWebEngineProfilePrivate *QWebEngineProfile::d_func() const':
     takes in Python what 'QWebEngineProfilePrivate
     *QWebEngineProfile::d_func()' takes.
@@ -127,10 +117,18 @@ class QWebEngineProfile(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWebEngineProfile that has no cute function yet,
-    'notificationPresenter', 'requestIconForIconURL',
-    'requestIconForPageURL', 'setCryptoModulePasswordFunction',
-    'setNotificationPresenter', holds a function that raises
+    'notificationPresenter', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's functions taking a function of C++ (std::function),
+    'requestIconForIconURL', 'requestIconForPageURL',
+    'setCryptoModulePasswordFunction', 'setNotificationPresenter', are
+    written by hand, each on a ritual written by hand: any function of
+    Python is taken, as 'profile.requestIconForIconURL(url, 32, lambda
+    icon, iconUrl: ...)', and one Qt could not call with what it hands
+    over is refused with 'TypeError' before C++. Python holds it exactly
+    as long as Qt keeps it, and what it raises is raised where Python was,
+    by 'Rituals.keepException'. Where Qt keeps the function, None is the
+    empty function, which C++ writes as nullptr.
   """
 
   #  The enums Qt writes inside QWebEngineProfile, each a class in here as in
@@ -1109,6 +1107,172 @@ class QWebEngineProfile(QObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _checkCallback(
+      function: Any,
+      name: str,
+      count: int,
+      qtName: str,
+  ) -> None:
+    """
+    Refuses, before C++, a function Qt could not call with the arguments
+    it hands over. Written by hand, for the functions of QtWebEngineCore
+    that take a function of C++ (std::function): 'requestIconForPageURL',
+    'requestIconForIconURL', 'setCryptoModulePasswordFunction' and
+    'setNotificationPresenter' here, 'findText', 'toHtml' and
+    'toPlainText' of QWebEnginePage, and 'setCookieFilter' of
+    QWebEngineCookieStore.
+
+    Any callable of Python is taken that can be called with 'count'
+    arguments. One whose parameters Python cannot read is taken as it is.
+
+    Parameters
+    ----------
+
+    function : Any
+      What the program gave.
+
+    name : str
+      The name of the argument, for the message.
+
+    count : int
+      How many arguments Qt hands the function.
+
+    qtName : str
+      Qt's function, for the message, as 'QWebEnginePage::toHtml'.
+
+    Raises
+    ------
+
+    TypeException
+      'function' cannot be called.
+
+    TypeError
+      'function' cannot be called with 'count' arguments, which the C++
+      compiler refuses for a functor of C++.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import inspect
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    if not callable(function):
+      raise TypeException(name, function, Callable)
+    try:
+      signature = inspect.signature(function)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      return
+    try:
+      signature.bind(*range(count))
+    except TypeError as typeError:
+      infoSpec = """Qt's '%s' calls the function with %d arguments, and
+      %r cannot be called so: %s."""
+      info = infoSpec % (qtName, count, function, typeError)
+      raise TypeError(' '.join(info.split())) from typeError
+
+  @staticmethod
+  def _keepForQt(
+      function: Callable,
+      failing: Any,
+      shape: Tuple[Any, ...],
+      run: Callable,
+  ) -> Any:
+    """
+    Hands Qt a function of Python to keep, through a ritual written by
+    hand that 'run' calls, and gives what 'run' gives. Written by hand,
+    for the functions of QtWebEngineCore that take a function of C++
+    (std::function); see '_checkCallback'.
+
+    'run' is called with three numbers, which it hands its ritual: the
+    address of a function of C that calls 'function', the address of one
+    that lets go of it, and a key. The ritual puts them into a functor of
+    C++, which Qt keeps and copies as it sees fit. Qt calling a copy calls
+    'function' with what the functor hands over after the key. When the
+    last copy goes, 'function' is let go: Python holds it exactly as long
+    as Qt may call it. What it raises is kept by 'Rituals.keepException',
+    which raises it where Python was, and Qt is told 'failing'. While an
+    exception is kept that is still to be raised, 'function' is not
+    called, and Qt is told 'failing' at once.
+
+    Parameters
+    ----------
+
+    function : Callable
+      What Qt is to call, with the numbers and addresses the functor
+      hands over, which it turns into what the function of the program
+      takes.
+
+    failing : Any
+      What Qt is told where the function raised: False, or None for a
+      functor giving nothing.
+
+    shape : Tuple[Any, ...]
+      The types of C of the function, as ctypes names them: what it gives,
+      None for nothing, then what the functor hands it after the key.
+
+    run : Callable
+      Calls the ritual with the three numbers.
+
+    Raises
+    ------
+
+    NotImplementedError
+      This machine has no such ritual. Nothing is kept then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import itertools
+    state = globals().get('__kept_for_qt__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  each function by its key, with what Qt is told where it raises;
+      #  the function of Python every functor calls; the function of C
+      #  every functor lets go by; a function of C around the first for
+      #  each shape; and the next key.
+      waiting = dict()
+
+      def call(key: int, *handed: Any) -> Any:
+        """Calls the function kept under a key, for Qt."""
+        kept, told = waiting[key]
+        if Rituals.hasKeptException():
+          return told
+        try:
+          return kept(*handed)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+          return told
+
+      def drop(key: int) -> None:
+        """Lets go of the function kept under a key, for Qt."""
+        waiting.pop(key, None)
+
+      state = (
+          waiting, call, ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
+          dict(), itertools.count(1),
+      )
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__kept_for_qt__', state)
+    waiting, call, drop, shapes, keys = state
+    if shape not in shapes:
+      shapes.setdefault(shape, ctypes.CFUNCTYPE(
+          shape[0], ctypes.c_void_p, *shape[1:])(call))
+    key = next(keys)
+    waiting[key] = (function, failing)
+    try:
+      return run(
+          ctypes.cast(shapes[shape], ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it. Such a
+      #  ritual calls no function of Python while it runs, so nothing else
+      #  raises this. Anything else raised once the ritual ran leaves the
+      #  function kept: Qt holds the functor.
+      waiting.pop(key, None)
+      raise
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1484,62 +1648,317 @@ class QWebEngineProfile(QObject):
         "QWebEngineProfile::notificationPresenter()': gives a type Python "
         "has no way to take yet.")
 
-  @staticmethod
-  def requestIconForIconURL(*__, **_) -> Never:
+  @overload(QUrl, int, object)
+  def requestIconForIconURL(
+      self,
+      url: QUrl,
+      desiredSizeInPixel: int,
+      iconAvailableCallback: Callable,
+  ) -> None:
     """
-    Qt's 'void QWebEngineProfile::requestIconForIconURL(const QUrl &url, int
-    desiredSizeInPixel, std::function<void (const QIcon &, const QUrl &)>
-    iconAvailableCallback) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfile.requestIconForIconURL' has no cute function "
-        "yet. Qt's 'void QWebEngineProfile::requestIconForIconURL(const "
-        "QUrl &url, int desiredSizeInPixel, std::function<void (const QIcon "
-        "&, const QUrl &)> iconAvailableCallback) const': takes a type "
-        "Python has no way to hand over yet.")
+    Calls Qt's 'void QWebEngineProfile::requestIconForIconURL(const QUrl
+    &url, int desiredSizeInPixel, std::function<void (const QIcon &, const
+    QUrl &)> iconAvailableCallback) const' with a function of Python for
+    the callback: 'profile.requestIconForIconURL(url, 32, lambda icon,
+    iconUrl: ...)'. Written by hand, on the hand ritual
+    'ritual_cute_profile_request_icon_for_icon_url'.
 
-  @staticmethod
-  def requestIconForPageURL(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEngineProfile::requestIconForPageURL(const QUrl &url, int
-    desiredSizeInPixel, std::function<void (const QIcon &, const QUrl &,
-    const QUrl &)> iconAvailableCallback) const': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfile.requestIconForPageURL' has no cute function "
-        "yet. Qt's 'void QWebEngineProfile::requestIconForPageURL(const "
-        "QUrl &url, int desiredSizeInPixel, std::function<void (const QIcon "
-        "&, const QUrl &, const QUrl &)> iconAvailableCallback) const': "
-        "takes a type Python has no way to hand over yet.")
+    Qt calls the callback once it has looked the icon up, with the icon
+    (an empty one where it has none) and the URL Qt hands with it, each a
+    copy Python owns. Python holds the callback until Qt lets go of it,
+    after that call. What it raises is kept by 'Rituals.keepException' and
+    raised where Python was.
 
-  @staticmethod
-  def setCryptoModulePasswordFunction(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofile.html#requestIconForIconURL
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's
+      own.
+
+    desiredSizeInPixel : int
+      Passed on as C++'s 'int'.
+
+    iconAvailableCallback : Callable
+      Called with a QIcon and a QUrl.
+
+    Raises
+    ------
+
+    OverflowError
+      'desiredSizeInPixel' does not fit C++'s 'int'.
+
+    TypeException
+      'iconAvailableCallback' cannot be called.
+
+    TypeError
+      'iconAvailableCallback' cannot be called with two arguments, which
+      the C++ compiler refuses. Nothing reaches C++ then.
     """
-    Qt's 'void
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from ..QtCore import QUrl
+    from ..QtGui import QIcon
+    QWebEngineProfile._checkCallback(
+        iconAvailableCallback, 'iconAvailableCallback', 2,
+        'QWebEngineProfile::requestIconForIconURL')
+    if not -2 ** 31 <= desiredSizeInPixel < 2 ** 31:
+      infoSpec = """'desiredSizeInPixel' is C++'s 'int', from -2**31 to
+      2**31 - 1, and %d does not fit."""
+      raise OverflowError(' '.join((infoSpec % desiredSizeInPixel).split()))
+    address = self._valueOf(self)
+
+    def handed(icon: int, iconUrl: int) -> None:
+      """Hands the callback copies of what Qt hands the functor."""
+      iconAvailableCallback(
+          QIcon._cuteOwning(Rituals.callFrom(
+              'QtGui', 'ritual_ZN5QIconC1ERKS_', icon)),
+          QUrl._cuteOwning(Rituals.callFrom(
+              'QtCore', 'ritual_ZN4QUrlC1ERKS_', iconUrl)))
+
+    QWebEngineProfile._keepForQt(
+        handed, None, (None, ctypes.c_void_p, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_cute_profile_request_icon_for_icon_url', address,
+            self._valueOf(url), desiredSizeInPixel, call, drop, key))
+
+  @overload(QUrl, int, object)
+  def requestIconForPageURL(
+      self,
+      url: QUrl,
+      desiredSizeInPixel: int,
+      iconAvailableCallback: Callable,
+  ) -> None:
+    """
+    Calls Qt's 'void QWebEngineProfile::requestIconForPageURL(const QUrl
+    &url, int desiredSizeInPixel, std::function<void (const QIcon &, const
+    QUrl &, const QUrl &)> iconAvailableCallback) const' with a function
+    of Python for the callback: 'profile.requestIconForPageURL(url, 32,
+    lambda icon, iconUrl, pageUrl: ...)'. Written by hand, on the hand
+    ritual 'ritual_cute_profile_request_icon_for_page_url'.
+
+    Qt calls the callback once it has looked the icon up, with the icon
+    (an empty one where it has none) and the two URLs Qt hands with it, in
+    Qt's order, each a copy Python owns. Python holds the callback until
+    Qt lets go of it, after that call. What it raises is kept by
+    'Rituals.keepException' and raised where Python was.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofile.html#requestIconForPageURL
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's
+      own.
+
+    desiredSizeInPixel : int
+      Passed on as C++'s 'int'.
+
+    iconAvailableCallback : Callable
+      Called with a QIcon and two QUrl.
+
+    Raises
+    ------
+
+    OverflowError
+      'desiredSizeInPixel' does not fit C++'s 'int'.
+
+    TypeException
+      'iconAvailableCallback' cannot be called.
+
+    TypeError
+      'iconAvailableCallback' cannot be called with three arguments,
+      which the C++ compiler refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from ..QtCore import QUrl
+    from ..QtGui import QIcon
+    QWebEngineProfile._checkCallback(
+        iconAvailableCallback, 'iconAvailableCallback', 3,
+        'QWebEngineProfile::requestIconForPageURL')
+    if not -2 ** 31 <= desiredSizeInPixel < 2 ** 31:
+      infoSpec = """'desiredSizeInPixel' is C++'s 'int', from -2**31 to
+      2**31 - 1, and %d does not fit."""
+      raise OverflowError(' '.join((infoSpec % desiredSizeInPixel).split()))
+    address = self._valueOf(self)
+
+    def handed(icon: int, firstUrl: int, secondUrl: int) -> None:
+      """Hands the callback copies of what Qt hands the functor."""
+      iconAvailableCallback(
+          QIcon._cuteOwning(Rituals.callFrom(
+              'QtGui', 'ritual_ZN5QIconC1ERKS_', icon)),
+          QUrl._cuteOwning(Rituals.callFrom(
+              'QtCore', 'ritual_ZN4QUrlC1ERKS_', firstUrl)),
+          QUrl._cuteOwning(Rituals.callFrom(
+              'QtCore', 'ritual_ZN4QUrlC1ERKS_', secondUrl)))
+
+    QWebEngineProfile._keepForQt(
+        handed, None,
+        (None, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_cute_profile_request_icon_for_page_url', address,
+            self._valueOf(url), desiredSizeInPixel, call, drop, key))
+
+  @overload(NoneType)
+  @overload(object)
+  def setCryptoModulePasswordFunction(
+      self,
+      passwordFunction: Optional[Callable],
+  ) -> None:
+    """
+    Calls Qt's 'void
     QWebEngineProfile::setCryptoModulePasswordFunction(std::function<std::
-    string (std::string, std::string, bool)> passwordFunction)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfile.setCryptoModulePasswordFunction' has no cute "
-        "function yet. Qt's 'void "
-        "QWebEngineProfile::setCryptoModulePasswordFunction(std::function<st"
-        "d::string (std::string, std::string, bool)> passwordFunction)': "
-        "takes a type Python has no way to hand over yet.")
+    string (std::string, std::string, bool)> passwordFunction)' with a
+    function of Python: 'profile.setCryptoModulePasswordFunction(lambda
+    first, second, flag: b"secret")'. Written by hand, on the hand rituals
+    'ritual_cute_profile_set_crypto_module_password_function' and
+    'ritual_cute_profile_crypto_module_password_answer'.
 
-  @staticmethod
-  def setNotificationPresenter(*__, **_) -> Never:
+    Qt calls the function when a crypto module (a PKCS#11 token, as a
+    smart card) wants its password, with the two texts and the bool Qt
+    hands over, each text as bytes, which C++'s std::string is, and takes
+    the bytes the function gives as the password. Anything but bytes
+    given is kept as 'TypeError' by 'Rituals.keepException', as is what
+    the function raises, and raised where Python was; Qt is then given an
+    empty text. Python holds the function as long as Qt keeps it: until
+    another is set, or None, or the profile goes. None is C++'s nullptr,
+    the empty function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofile.html
+
+    Parameters
+    ----------
+
+    passwordFunction : Optional[Callable]
+      Called with bytes, bytes and a bool; gives bytes. None for none.
+
+    Raises
+    ------
+
+    TypeException
+      'passwordFunction' cannot be called.
+
+    TypeError
+      'passwordFunction' cannot be called with three arguments, which the
+      C++ compiler refuses. Nothing reaches C++ then.
     """
-    Qt's 'void QWebEngineProfile::setNotificationPresenter(std::function<void
-    (std::unique_ptr<QWebEngineNotification>)> notificationPresenter)': takes
-    a type Python has no way to hand over yet.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    ritual = 'ritual_cute_profile_set_crypto_module_password_function'
+    address = self._valueOf(self)
+    if passwordFunction is None:
+      Rituals.callFrom('QtWebEngineCore', ritual, address, None, None, None)
+      return
+    QWebEngineProfile._checkCallback(
+        passwordFunction, 'passwordFunction', 3,
+        'QWebEngineProfile::setCryptoModulePasswordFunction')
+
+    def handed(
+        first: Optional[int],
+        firstSize: int,
+        second: Optional[int],
+        secondSize: int,
+        flag: bool,
+        answer: int,
+    ) -> None:
+      """Reads the two texts Qt hands the functor, calls the function and
+      writes the bytes it gives where Qt takes the password."""
+      given = passwordFunction(
+          ctypes.string_at(first, firstSize) if firstSize else b'',
+          ctypes.string_at(second, secondSize) if secondSize else b'',
+          flag)
+      if not isinstance(given, bytes):
+        infoSpec = """The function of 'setCryptoModulePasswordFunction'
+        gives the password as bytes, C++'s std::string, not %r."""
+        raise TypeError(' '.join((infoSpec % (given,)).split()))
+      Rituals.callFrom(
+          'QtWebEngineCore',
+          'ritual_cute_profile_crypto_module_password_answer', answer,
+          given, len(given))
+
+    QWebEngineProfile._keepForQt(
+        handed, None, (
+            None, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p,
+            ctypes.c_size_t, ctypes.c_bool, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', ritual, address, call, drop, key))
+
+  @overload(NoneType)
+  @overload(object)
+  def setNotificationPresenter(
+      self,
+      notificationPresenter: Optional[Callable],
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QWebEngineProfile.setNotificationPresenter' has no cute function "
-        "yet. Qt's 'void "
-        "QWebEngineProfile::setNotificationPresenter(std::function<void "
-        "(std::unique_ptr<QWebEngineNotification>)> "
-        "notificationPresenter)': takes a type Python has no way to hand "
-        "over yet.")
+    Calls Qt's 'void QWebEngineProfile::setNotificationPresenter(
+    std::function<void (std::unique_ptr<QWebEngineNotification>)>
+    notificationPresenter)' with a function of Python:
+    'profile.setNotificationPresenter(lambda notification: ...)'. Written
+    by hand, on the hand rituals
+    'ritual_cute_profile_set_notification_presenter' and
+    'ritual_cute_profile_notification_take'.
+
+    Qt calls the presenter with each notification a page shows, a
+    QWebEngineNotification that Python owns from then on, as C++ hands it
+    over in a std::unique_ptr: it is removed by Qt's 'deleteLater' when
+    the program lets go of it, so a presenter keeps the notification for
+    as long as it shows it. What the presenter raises is kept by
+    'Rituals.keepException' and raised where Python was. Python holds the
+    presenter as long as Qt keeps it: until another is set, or None, or
+    the profile goes. None is C++'s nullptr, the empty function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofile.html#setNotificationPresenter
+
+    Parameters
+    ----------
+
+    notificationPresenter : Optional[Callable]
+      Called with a QWebEngineNotification. None for none.
+
+    Raises
+    ------
+
+    TypeException
+      'notificationPresenter' cannot be called.
+
+    TypeError
+      'notificationPresenter' cannot be called with one argument, which
+      the C++ compiler refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QWebEngineNotification
+    ritual = 'ritual_cute_profile_set_notification_presenter'
+    address = self._valueOf(self)
+    if notificationPresenter is None:
+      Rituals.callFrom('QtWebEngineCore', ritual, address, None, None, None)
+      return
+    QWebEngineProfile._checkCallback(
+        notificationPresenter, 'notificationPresenter', 1,
+        'QWebEngineProfile::setNotificationPresenter')
+
+    def handed(held: int) -> None:
+      """Takes the notification out of the std::unique_ptr Qt hands the
+      functor, for Python to own, and hands it to the presenter."""
+      taken = Rituals.callFrom(
+          'QtWebEngineCore', 'ritual_cute_profile_notification_take', held)
+      notificationPresenter(QWebEngineNotification._cuteTaken(taken))
+
+    QWebEngineProfile._keepForQt(
+        handed, None, (None, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', ritual, address, call, drop, key))

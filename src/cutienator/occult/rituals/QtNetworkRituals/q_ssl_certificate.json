@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtNetwork/qsslcertificate.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN15QSslCertificateC1EP9QIODeviceN4QSsl14EncodingFormatE": [
@@ -84,6 +84,18 @@
     "ritual_list_drop_QSslCertificate": ["nothing", "address"],
     "ritual_drop_QSslCertificate__QMultiMap_QSsl_AlternativeNameEntryType_QString": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_alternative_names_make": ["address"],
+    "ritual_cute_alternative_names_put": [
+      "nothing", "address", "int", "text"
+    ],
+    "ritual_cute_alternative_names_size": ["long long", "address"],
+    "ritual_cute_alternative_names_key": ["int", "address", "long long"],
+    "ritual_cute_alternative_names_value": [
+      "text", "address", "long long"
+    ],
+    "ritual_cute_alternative_names_has": ["bool", "address", "int"],
+    "ritual_cute_alternative_names_get": ["text", "address", "int"],
+    "ritual_cute_alternative_names_drop": ["nothing", "address"]
   }
 }

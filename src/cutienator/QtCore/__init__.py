@@ -23,6 +23,7 @@ __all__ = (
     'QHash',
     'QMultiMap',
     'QMultiHash',
+    'QFuture',
     'CalculateGrowingBlockSizeResult',
     'DecodedArchRequirements',
     'ProcessOpenModeResult',
@@ -566,6 +567,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_hash import QHash
   from ._q_multi_map import QMultiMap
   from ._q_multi_hash import QMultiHash
+  from ._q_future import QFuture
   from ._calculate_growing_block_size_result import CalculateGrowingBlockSizeResult
   from ._decoded_arch_requirements import DecodedArchRequirements
   from ._process_open_mode_result import ProcessOpenModeResult
@@ -1108,6 +1110,7 @@ else:
       'QHash': '_q_hash',
       'QMultiMap': '_q_multi_map',
       'QMultiHash': '_q_multi_hash',
+      'QFuture': '_q_future',
       'CalculateGrowingBlockSizeResult': '_calculate_growing_block_size_result',
       'DecodedArchRequirements': '_decoded_arch_requirements',
       'ProcessOpenModeResult': '_process_open_mode_result',

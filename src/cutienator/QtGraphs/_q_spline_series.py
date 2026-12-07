@@ -4,7 +4,9 @@ QSplineSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qsplineseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qsplineseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'getControlPoints', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from . import QAbstractSeries, QXYSeries
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QList, QMetaObject, QPointF
   from ..QtCharts import QSplineSeriesPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -44,10 +46,11 @@ class QSplineSeries(QXYSeries):
   -----------
 
   Every function of Qt's QSplineSeries that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'type', 'width',
+  call so far, 15 names in all: 'metaObject', 'tr', 'type', 'width',
   'setWidth', 'capStyle', 'setCapStyle', 'isOptimized', 'setOptimized',
   'widthChanged', 'capStyleChanged', 'optimizedChanged', 'componentComplete',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func', 'getControlPoints'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +61,6 @@ class QSplineSeries(QXYSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSplineSeries::~QSplineSeries()': the destructor: Python never
     removes a C++ QSplineSeries.
-  - Qt's 'QList<QPointF> &QSplineSeries::getControlPoints()': gives
-    'QList<QPointF>', which has no cute class yet.
   - Qt's 'const QSplineSeriesPrivate *QSplineSeries::d_func() const': takes
     in Python what 'QSplineSeriesPrivate *QSplineSeries::d_func()' takes.
 
@@ -82,9 +83,9 @@ class QSplineSeries(QXYSeries):
   - Qt tells when it has removed the C++ QSplineSeries. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSplineSeries that has no cute function yet,
-    'getControlPoints', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - 'getControlPoints' is written by hand: it gives the list of control
+    points of the series itself, a 'QList[QPointF]' standing for it in
+    place, not a copy.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -458,13 +459,33 @@ class QSplineSeries(QXYSeries):
     from ..QtCharts import QSplineSeriesPrivate
     return QSplineSeriesPrivate._cuteAt(address)
 
-  @staticmethod
-  def getControlPoints(*__, **_) -> Never:
+  def getControlPoints(self) -> QList[QPointF]:
     """
-    Qt's 'QList<QPointF> &QSplineSeries::getControlPoints()': gives
-    'QList<QPointF>', which has no cute class yet.
+    Calls Qt's 'QList<QPointF> &QSplineSeries::getControlPoints()', which
+    gives the control points of the Bezier curves of the spline: two for
+    each stretch between two points of the series. Written by hand on
+    2026-12-07: Qt gives the list by reference, the very list the series
+    keeps, so what comes back is the cute 'QList[QPointF]' standing for
+    that list in place, as for a data member read in place: a change made
+    through it changes the list of the series, as in C++.
+
+    Qt computes the control points again, into the same list, when the
+    series is completed for QML ('componentComplete') and when
+    'setOptimized' changes how; after 'componentComplete', also as points
+    are added, removed or replaced.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsplineseries.html#getControlPoints
+
+    Returns
+    -------
+
+    QList[QPointF]
+      The list of the series itself, not a copy. Python does not own it,
+      and it keeps this QSplineSeries alive while it is held.
     """
-    raise NotImplementedError(
-        "'QSplineSeries.getControlPoints' has no cute function yet. Qt's "
-        "'QList<QPointF> &QSplineSeries::getControlPoints()': gives "
-        "'QList<QPointF>', which has no cute class yet.")
+    from ..QtCore import QList, QPointF
+    #  QList<QPointF> &QSplineSeries::getControlPoints()
+    address = self.uglySide.call(
+        'ritual_ZN13QSplineSeries16getControlPointsEv')
+    return QList[QPointF]._cuteInside(address, self)

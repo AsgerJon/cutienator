@@ -120,6 +120,7 @@
     "ritual_get_11QQuaternion2yp": ["float", "address"],
     "ritual_set_11QQuaternion2yp": ["nothing", "address", "float"],
     "ritual_get_11QQuaternion2zp": ["float", "address"],
-    "ritual_set_11QQuaternion2zp": ["nothing", "address", "float"]
+    "ritual_set_11QQuaternion2zp": ["nothing", "address", "float"],
+    "ritual_cute_quaternion_euler_angles": ["nothing", "address", "address"]
   }
 }

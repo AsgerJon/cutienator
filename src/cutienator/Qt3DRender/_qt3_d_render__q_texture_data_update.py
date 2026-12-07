@@ -4,7 +4,9 @@ Qt3DRender::QTextureDataUpdate binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qtexturedataupdate.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qtexturedataupdate.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setData', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -35,10 +37,10 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureDataUpdate that has a ritual and
-  that Python can call so far, 16 names in all: 'swap', 'x', 'y', 'z',
+  that Python can call so far, 17 names in all: 'swap', 'x', 'y', 'z',
   'layer', 'mipLevel', 'face', 'data', 'setX', 'setY', 'setZ', 'setLayer',
-  'setMipLevel', 'setFace', '__eq__', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'setMipLevel', 'setFace', 'setData', '__eq__', 'd_func'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,9 +54,6 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::QTextureDataUpdate::~QTextureDataUpdate()': the
     destructor: Python removes its C++ Qt3DRender::QTextureDataUpdate by it,
     and has no other use for it.
-  - Qt's 'void Qt3DRender::QTextureDataUpdate::setData(const
-    QTextureImageDataPtr &data)': names 'Qt3DRender::QTextureImageDataPtr',
-    which has no cute class yet.
   - Qt's 'const QTextureDataUpdatePrivate
     *Qt3DRender::QTextureDataUpdate::d_func() const': takes in Python what
     'QTextureDataUpdatePrivate *Qt3DRender::QTextureDataUpdate::d_func()'
@@ -72,9 +71,9 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt3DRender::QTextureDataUpdate back gives a copy the
     ritual made for Python, in a new cute Qt3DRender::QTextureDataUpdate.
-  - Each name of Qt's Qt3DRender::QTextureDataUpdate that has no cute
-    function yet, 'setData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'setData' is written by hand: Qt's QTextureImageDataPtr is the cute
+    image data itself, as 'setData(data)', and Qt shares it with Python,
+    as 'data()' gives it back.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -490,18 +489,47 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DRender.QTextureDataUpdatePrivate._cuteAt(address)
 
-  @staticmethod
-  def setData(*__, **_) -> Never:
+  @overload(Qt3DRender.QTextureImageData)
+  @overload(type(None))
+  def setData(self, data: Optional[Qt3DRender.QTextureImageData]) -> None:
     """
-    Qt's 'void Qt3DRender::QTextureDataUpdate::setData(const
-    QTextureImageDataPtr &data)': names 'Qt3DRender::QTextureImageDataPtr',
-    which has no cute class yet.
+    Sets the image data of the update, Qt's 'void
+    Qt3DRender::QTextureDataUpdate::setData(const QTextureImageDataPtr
+    &data)'. Written by hand: Qt's QTextureImageDataPtr, a
+    QSharedPointer<QTextureImageData>, is the cute image data itself, as
+    'data()' gives it back.
+
+    Qt keeps the pointer, so the image data is shared with Qt, not
+    copied: 'data()' then gives the very cute object, and a change made
+    through it is seen by Qt. Image data Python made is handed over to
+    that pointer the first time, and from then on lives as long as Python
+    or Qt holds it; see 'CuteMixin._sharedOf'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturedataupdate.html#setData
+
+    Parameters
+    ----------
+
+    data : Optional[Qt3DRender.QTextureImageData]
+      The image data. None is passed on as a pointer to none, as C++ may
+      pass one: the update then has none, as a new one has. Qt's renderers
+      read the data of an update without asking whether it is there, as
+      in C++.
+
+    Raises
+    ------
+
+    TypeError
+      The image data is not Python's alone: Qt holds it by its address,
+      and a shared pointer would remove it a second time.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QTextureDataUpdate.setData' has no cute function yet. "
-        "Qt's 'void Qt3DRender::QTextureDataUpdate::setData(const "
-        "QTextureImageDataPtr &data)': names "
-        "'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.")
+    held = self._sharedOf(
+        data, 'Qt3DRender',
+        'Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData')
+    #  void Qt3DRender::QTextureDataUpdate::setData(const
+    #      QTextureImageDataPtr &data)
+    self.uglySide.call('ritual_cute_texture_data_update_set_data', held)
 
 
 #  Qt's 'QList<Qt3DRender::QTextureDataUpdate>': the list of

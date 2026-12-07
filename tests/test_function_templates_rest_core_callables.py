@@ -911,10 +911,9 @@ class TestFunctionTemplatesRestCoreCallables(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_templates_over_a_future_stay_stubs(self) -> None:
-    """Qt's templates over a QFuture, which has no cute class yet, say
-    so when called."""
-    from cutienator.QtCore import QFutureInterfaceBase, QtPrivate
-    with self.assertRaises(NotImplementedError):
-      QFutureInterfaceBase.get(None)
+    """Qt's template over a QFuture of a QFuture, which no function of
+    Qt gives, says so when called. (QFutureInterfaceBase.get was here
+    until QFuture was written by hand on 2026-12-07.)"""
+    from cutienator.QtCore import QtPrivate
     with self.assertRaises(NotImplementedError):
       QtPrivate.UnwrapHandler.unwrapImpl(None)

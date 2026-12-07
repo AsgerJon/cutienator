@@ -61,8 +61,6 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QJsonValue QJsonValueConstRef::operator QJsonValue() const': an
-    operator Python has no name for.
   - Qt's 'bool operator==(const QJsonValue &lhs, const QJsonValueConstRef
     &rhs)': takes in Python what 'bool operator==(const QJsonValueConstRef
     &lhs, const QJsonValue &rhs)' takes.
@@ -89,6 +87,10 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJsonValueConstRef back gives a copy the ritual made
     for Python, in a new cute QJsonValueConstRef.
+  - Qt's 'QJsonValue QJsonValueConstRef::operator QJsonValue() const' is
+    'QJsonValue(ref)', a copy of the value made at once, and every function
+    taking a QJsonValue takes a QJsonValueConstRef as well, as in C++; see
+    'QJsonValue.__init__'. Written by hand on 2026-12-07.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

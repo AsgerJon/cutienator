@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qfiledialog.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qfiledialog.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_file_dialog_get_open_file_content, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
@@ -10,6 +12,7 @@
 #include <QtCore/qdir.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qbytearray.h>
+#include <memory>
 #if QT_CONFIG(filedialog)
 #include <QtWidgets/QtWidgets>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -1790,6 +1793,33 @@ void ritual_ZN11QFileDialog18getOpenFileContentERK7QStringRKSt8functionIFvS2_RK1
     const std::function<void (const QString &, const QByteArray &)> *fileContentsReady,
     QWidget *parent) {
   QFileDialog::getOpenFileContent(*nameFilter, *fileContentsReady, parent);
+}
+
+//  Written by hand on 2026-12-06, for QFileDialog.getOpenFileContent: Qt's
+//  function with a functor of C++ around two functions of C that Python
+//  hands over. Qt calls the functor with the name of the file chosen and its
+//  content; it calls 'call' with 'key', the address of the name, which
+//  Python reads and leaves, and that of the content, which Python copies for
+//  its function and leaves; while Python keeps an exception, it calls no
+//  function and makes no copy. Qt keeps the functor with the dialog it
+//  opens, which it removes as it closes, and Python its function as long:
+//  'drop' is called with 'key' when the last copy of the functor goes; the
+//  shared pointer counts the copies, as C++ copies the functor on its way
+//  in.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_file_dialog_get_open_file_content(
+    const QString *nameFilter,
+    void (*call)(void *, const QString *, const QByteArray *),
+    void (*drop)(void *),
+    void *key,
+    QWidget *parent) {
+  std::shared_ptr<void> held(key, drop);
+  QFileDialog::getOpenFileContent(
+      *nameFilter,
+      [call, held](const QString &fileName, const QByteArray &content) {
+        call(held.get(), &fileName, &content);
+      },
+      parent);
 }
 
 //  void QFileDialog::saveFileContent(const QByteArray &fileContent, const

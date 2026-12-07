@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDesigner/layoutdecoration.h, Qt 6.12.0. Changes made here are lost.
+//  QtDesigner/layoutdecoration.h, Qt 6.12.0. Changes made here are lost,
+//  save 'ritual_cute_layout_insert_widget', written by hand on 2026-12-06
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDesigner/layoutdecoration.h>
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qrect.h>
@@ -394,4 +396,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QDesignerLayoutDecorationExtension__QPair_int_int(
     QPair<int, int> *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-06, for
+//  QDesignerLayoutDecorationExtension.insertWidget: Qt's 'void
+//  QDesignerLayoutDecorationExtension::insertWidget(QWidget *widget, const
+//  QPair<int, int> &cell)' with the cell as its two numbers, the row and the
+//  column. Python has no C++ QPair to hand over, so the QPair Qt takes is
+//  made here of the two; the function is virtual, so Qt runs that of the
+//  extension Qt Designer made.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_layout_insert_widget(
+    QDesignerLayoutDecorationExtension *self,
+    QWidget *widget,
+    int row,
+    int column) {
+  self->insertWidget(widget, QPair<int, int>(row, column));
 }

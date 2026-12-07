@@ -5,8 +5,8 @@ QtTaskTree::QParallelTaskTreeRunner binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktreerunner.h, Qt 6.12.0. Changes made here are lost, save
-#  'start', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'start', 'startImpl', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,9 +29,9 @@ class QParallelTaskTreeRunner(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::QParallelTaskTreeRunner that has a
-  ritual and that Python can call so far, 4 names in all: 'isRunning',
-  'cancel', 'reset', 'start'. It can be made from Python, in 1 way; see
-  '__init__'.
+  ritual and that Python can call so far, 5 names in all: 'isRunning',
+  'cancel', 'reset', 'start', 'startImpl'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,10 +39,6 @@ class QParallelTaskTreeRunner(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtTaskTree::QParallelTaskTreeRunner::~QParallelTaskTreeRunner()':
     the destructor: Python never removes a C++
     QtTaskTree::QParallelTaskTreeRunner.
-  - Qt's 'void QtTaskTree::QParallelTaskTreeRunner::startImpl(const Group
-    &recipe, const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    &doneHandler, CallDone callDone)': names 'QtTaskTree::TreeSetupHandler',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -64,8 +60,9 @@ class QParallelTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::QParallelTaskTreeRunner.
   - Each name of Qt's QtTaskTree::QParallelTaskTreeRunner that has no cute
-    function yet, 'd_func', 'startImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'd_func', holds a function that raises
+    'NotImplementedError', and its docstring says why. 'd_func' gives the
+    private data of the runner, the inside of the class: it stays so.
   - Qt's template taking handlers, 'start', is written by hand: any
     callable of Python is taken, as 'runner.start(recipe, setupHandler,
     doneHandler, callDone)', and None, or leaving it out, is no handler, as
@@ -79,6 +76,14 @@ class QParallelTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     until the task tree has started, the done handler until Qt removes the
     task tree. What a handler raises is raised where Python next comes back
     from Qt.
+  - Qt's private inner step of 'start', 'startImpl', is written by hand, as
+    'runner.startImpl(recipe, setupHandler, doneHandler, callDone)', all
+    four given, as C++ gives its arguments no defaults. Its handlers are
+    Qt's std::function types as they are: the setup handler is called with
+    the task tree, the done handler with the task tree and the
+    'QtTaskTree.DoneWith', and what either gives is let go. None is the
+    empty handler. A function that cannot be called so is refused with
+    'TypeError' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,18 +325,77 @@ class QParallelTaskTreeRunner(CuteMixin, metaclass=MetaCute):
         'agsINS_12CallDoneFlagEE',
         recipe, setupHandler, doneHandler, callDone)
 
-  @staticmethod
-  def startImpl(*__, **_) -> Never:
+  @overload(WAIT['QtTaskTree.Group'], object, object, object)
+  def startImpl(
+      self,
+      recipe: Any,
+      setupHandler: Optional[Callable],
+      doneHandler: Optional[Callable],
+      callDone: Any,
+  ) -> None:
     """
-    Qt's 'void QtTaskTree::QParallelTaskTreeRunner::startImpl(const Group
-    &recipe, const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    &doneHandler, CallDone callDone)': names 'QtTaskTree::TreeSetupHandler',
-    which has no cute class yet.
+    Calls Qt's private 'void
+    QtTaskTree::QParallelTaskTreeRunner::startImpl(const Group &recipe,
+    const TreeSetupHandler &setupHandler, const TreeDoneHandler
+    &doneHandler, CallDone callDone)', the inner step of 'start': a new
+    task tree is made of the recipe, beside those running, the setup
+    handler is called with it, and it is started; when it is done, the done
+    handler is called where 'callDone' says so. Written by hand, on the
+    ritual of 'startImpl' and the rituals written by hand for 'start' of
+    QtTaskTree::QSingleTaskTreeRunner; see
+    'QtTaskTree.QSingleTaskTreeRunner._implHandlers' and
+    'QtTaskTree.QSingleTaskTreeRunner._startForQt'.
+
+    Python holds the setup handler until the task tree has started, and
+    the done handler until Qt removes the task tree, done or reset. What a
+    handler raises is raised where Python was, by
+    'Rituals.keepException'; Qt goes on as after a handler that gave
+    nothing.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qparalleltasktreerunner.html
+
+    Parameters
+    ----------
+
+    recipe : QtTaskTree.Group
+      Passed on as a value: Qt reads the C++ QtTaskTree::Group, which stays
+      Python's own.
+
+    setupHandler : Optional[Callable]
+      A function Qt calls with the QtTaskTree::QTaskTree about to start;
+      what it gives is let go. None is the empty handler.
+
+    doneHandler : Optional[Callable]
+      A function Qt calls with the QtTaskTree::QTaskTree that is done and
+      the 'QtTaskTree.DoneWith'; what it gives is let go. None is the
+      empty handler.
+
+    callDone : QtTaskTree.CallDone
+      Passed on as its number.
+
+    Raises
+    ------
+
+    TypeException
+      'callDone' is no 'QtTaskTree.CallDone', or a handler is neither None
+      nor something that can be called. Nothing reaches C++ then.
+
+    TypeError
+      A handler cannot be called with what Qt hands it, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.QParallelTaskTreeRunner.startImpl' has no cute "
-        "function yet. Qt's 'void "
-        "QtTaskTree::QParallelTaskTreeRunner::startImpl(const Group "
-        "&recipe, const TreeSetupHandler &setupHandler, const "
-        "TreeDoneHandler &doneHandler, CallDone callDone)': names "
-        "'QtTaskTree::TreeSetupHandler', which has no cute class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from . import QtTaskTree
+    Runner = QtTaskTree.QSingleTaskTreeRunner
+    setup, done = Runner._implHandlers(setupHandler, doneHandler)
+    #  void QtTaskTree::QParallelTaskTreeRunner::startImpl(const Group
+    #      &recipe, const TreeSetupHandler &setupHandler, const
+    #      TreeDoneHandler &doneHandler, CallDone callDone)
+    Runner._startForQt(
+        self,
+        'ritual_ZN10QtTaskTree23QParallelTaskTreeRunner9startImplERKNS_5Grou'
+        'pERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFl'
+        'agsINS_12CallDoneFlagEE',
+        recipe, setup, done, callDone)

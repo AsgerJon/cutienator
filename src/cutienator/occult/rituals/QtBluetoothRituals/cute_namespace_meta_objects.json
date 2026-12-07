@@ -1,10 +1,9 @@
 {
   "about": [
-    "Written by hand: the meta-object of each namespace of QtBluetooth Qt",
-    "marks Q_NAMESPACE. See cute_namespace_meta_objects.cpp."
+    "Written by hand: the meta-object of the namespace of QtBluetooth Qt",
+    "marks Q_NAMESPACE and offers (QBluetooth). See cute_namespace_meta_objects.cpp."
   ],
   "sigils": {
-    "ritual_method_list_QBluetooth": ["address"],
-    "ritual_method_list_QBluezConst": ["address"]
+    "ritual_method_list_QBluetooth": ["address"]
   }
 }

@@ -5,7 +5,8 @@ QDesignerPromotionInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractpromotioninterface.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_createPromotedClassList', 'promotedClasses', written by hand
+#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,21 +45,17 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDesignerPromotionInterface that has a ritual and
-  that Python can call so far, 6 names in all:
+  that Python can call so far, 7 names in all:
   'referencedPromotedClassNames', 'addPromotedClass', 'removePromotedClass',
   'changePromotedClassName', 'setPromotedClassIncludeFile',
-  'promotionBaseClasses'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'promotionBaseClasses', 'promotedClasses'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDesignerPromotionInterface::~QDesignerPromotionInterface()': the
     destructor: Python never removes a C++ QDesignerPromotionInterface.
-  - Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
-    const': gives a list of 'QDesignerPromotionInterface::PromotedClass',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
 
   What has no ritual
   ------------------
@@ -76,9 +73,12 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerPromotionInterface.
-  - Each name of Qt's QDesignerPromotionInterface that has no cute function
-    yet, 'promotedClasses', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'promotedClasses' is written by hand, as the other abstract methods are
+    written: a class built on QDesignerPromotionInterface writes it, giving
+    a 'QList[QDesignerPromotionInterface.PromotedClass]' (or a list or tuple
+    of PromotedClass, made into one), and Qt calls what it wrote. That list
+    of Qt, Qt's 'PromotedClasses', is completed at the end of this file by
+    '_createPromotedClassList', on rituals written by hand on 2026-12-07.
   """
 
   #  The classes Qt writes inside QDesignerPromotionInterface, each a class
@@ -356,22 +356,16 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QDesignerPromotionInterface'
 
   #  The functions Qt calls itself that QDesignerPromotionInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'promotedClasses': (
-          'PromotedClasses QDesignerPromotionInterface::promotedClasses() '
-          'const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QDesignerPromotionInterface is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'promotedClasses': (
+          ('_ZNK27QDesignerPromotionInterface15promotedClassesEv',
+           ('address', 'list',
+            'QList|QtDesigner:QDesignerPromotionInterface.PromotedClass'),
+           ()),
+      ),
       'referencedPromotedClassNames': (
           ('_ZNK27QDesignerPromotionInterface28referencedPromotedClassNames'
            'Ev',
@@ -523,6 +517,27 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _createPromotedClassList() -> type:
+    """
+    Completes and gives the class of Qt's
+    'QList<QDesignerPromotionInterface::PromotedClass>', Qt's
+    'QDesignerPromotionInterface::PromotedClasses', which
+    'QList[QDesignerPromotionInterface.PromotedClass]' gives, on the
+    rituals written by hand on 2026-12-07 in 'q_list_of_promoted_classes.cpp'
+    of QtDesigner: RitualGenerator's ListExpert wrote none in the ritual
+    file of PromotedClass. A PromotedClass crosses as a value. Called at
+    the end of this file; completing it again changes nothing.
+    """
+    return QList.createSpecialization(
+        QDesignerPromotionInterface.PromotedClass, 'value',
+        make='ritual_cute_promoted_class_list_make',
+        add='ritual_cute_promoted_class_list_add',
+        size='ritual_cute_promoted_class_list_size',
+        at='ritual_cute_promoted_class_list_at',
+        drop='ritual_cute_promoted_class_list_drop',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,18 +678,32 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       object.
     """
 
-  @staticmethod
-  def promotedClasses(*__, **_) -> Never:
+  @abstract
+  def promotedClasses(
+      self,
+  ) -> QList[QDesignerPromotionInterface.PromotedClass]:
     """
     Qt's 'PromotedClasses QDesignerPromotionInterface::promotedClasses()
-    const': gives a list of 'QDesignerPromotionInterface::PromotedClass',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
+    const', an abstract method: a class built on QDesignerPromotionInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten. Written by hand on
+    2026-12-07, as the other abstract methods of the class are written,
+    once Qt's list of promoted classes had rituals; see
+    '_createPromotedClassList'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerpromotioninterface.html#promotedClasses
+
+    Returns
+    -------
+
+    QList[QDesignerPromotionInterface.PromotedClass]
+      The list Qt is handed, Qt's 'PromotedClasses'. A list or tuple of
+      PromotedClass is made into one; anything else is refused with
+      'TypeError' where Qt calls the function.
     """
-    raise NotImplementedError(
-        "'QDesignerPromotionInterface.promotedClasses' has no cute function "
-        "yet. Qt's 'PromotedClasses "
-        "QDesignerPromotionInterface::promotedClasses() const': gives a "
-        "list of 'QDesignerPromotionInterface::PromotedClass', whose class "
-        "has no rituals of that list, so its cute class makes no kind of "
-        "list of it.")
+
+
+#  Qt's 'QList<QDesignerPromotionInterface::PromotedClass>', completed by
+#  hand on 2026-12-07; see '_createPromotedClassList'.
+QDesignerPromotionInterface._createPromotedClassList()

@@ -1,5 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost, save
+//  cuteVulkanHandleNumber, ritual_cute_vulkan_error_code,
+//  ritual_cute_vulkan_vk_instance, ritual_cute_vulkan_surface_for_window,
+//  ritual_cute_vulkan_instance_proc_addr, ritual_cute_vulkan_layer_count,
+//  ritual_cute_vulkan_layer_at, ritual_cute_vulkan_extension_count and
+//  ritual_cute_vulkan_extension_at, written by hand on 2026-12-06 and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(vulkan)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
@@ -306,6 +312,100 @@ void ritual_drop_QVulkanInstance__PFN_vkVoidFunction(
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QVulkanInstance__VkSurfaceKHR(VkSurfaceKHR *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, as are the rituals below it: a handle of
+//  Vulkan crosses to Python as its whole number. A dispatchable handle, as
+//  VkInstance, is a pointer on every system; a non-dispatchable one, as
+//  VkSurfaceKHR, is a pointer where addresses have 64 bits and a uint64_t
+//  where they have 32. The first form gives the number of a pointer, the
+//  second that of a uint64_t; the compiler picks the one the system has.
+//  VK_NULL_HANDLE is 0 either way.
+template <typename T>
+static unsigned long long cuteVulkanHandleNumber(T *handle) {
+  return static_cast<unsigned long long>(
+      reinterpret_cast<quintptr>(handle));
+}
+
+static unsigned long long cuteVulkanHandleNumber(uint64_t handle) {
+  return static_cast<unsigned long long>(handle);
+}
+
+//  VkResult QVulkanInstance::errorCode() const, written by hand on
+//  2026-12-06: VkResult is an enum of Vulkan, and crosses as its number
+//  (VK_SUCCESS is 0, an error is below 0), where the ritual written for it
+//  above gives the address of a copy Python has no way to read.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_vulkan_error_code(const QVulkanInstance *self) {
+  return static_cast<int>(self->errorCode());
+}
+
+//  VkInstance QVulkanInstance::vkInstance() const, written by hand on
+//  2026-12-06: the handle crosses as its whole number, 0 for no instance.
+extern "C" Q_DECL_EXPORT
+unsigned long long ritual_cute_vulkan_vk_instance(
+    const QVulkanInstance *self) {
+  return cuteVulkanHandleNumber(self->vkInstance());
+}
+
+//  VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window), static,
+//  written by hand on 2026-12-06: the handle crosses as its whole number,
+//  0 where the window has no Vulkan surface.
+extern "C" Q_DECL_EXPORT
+unsigned long long ritual_cute_vulkan_surface_for_window(QWindow *window) {
+  return cuteVulkanHandleNumber(QVulkanInstance::surfaceForWindow(window));
+}
+
+//  PFN_vkVoidFunction QVulkanInstance::getInstanceProcAddr(const char
+//  *name), written by hand on 2026-12-06: the function Qt finds crosses as
+//  its address, as QOpenGLContext::getProcAddress does, where the ritual
+//  written for it above gives the address of a copy of the pointer.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_vulkan_instance_proc_addr(
+    QVulkanInstance *self,
+    const char *name) {
+  return reinterpret_cast<void *>(self->getInstanceProcAddr(name));
+}
+
+//  How many layers a QVulkanInfoVector<QVulkanLayer> holds, written by hand
+//  on 2026-12-06: Python reads the list QVulkanInstance::supportedLayers()
+//  gave, by its ritual above, into a list of Python, element by element.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_vulkan_layer_count(
+    const QVulkanInfoVector<QVulkanLayer> *layers) {
+  return static_cast<long long>(layers->size());
+}
+
+//  A copy of one layer of a QVulkanInfoVector<QVulkanLayer>, made for
+//  Python, written by hand on 2026-12-06; see the ritual above. Python
+//  owns the copy, and removes it by the destructor's ritual of QVulkanLayer.
+extern "C" Q_DECL_EXPORT
+QVulkanLayer *ritual_cute_vulkan_layer_at(
+    const QVulkanInfoVector<QVulkanLayer> *layers,
+    long long index) {
+  return new QVulkanLayer(layers->at(static_cast<qsizetype>(index)));
+}
+
+//  How many extensions a QVulkanInfoVector<QVulkanExtension> holds, written
+//  by hand on 2026-12-06: Python reads the list
+//  QVulkanInstance::supportedExtensions() gave, by its ritual above, into a
+//  list of Python, element by element.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_vulkan_extension_count(
+    const QVulkanInfoVector<QVulkanExtension> *extensions) {
+  return static_cast<long long>(extensions->size());
+}
+
+//  A copy of one extension of a QVulkanInfoVector<QVulkanExtension>, made
+//  for Python, written by hand on 2026-12-06; see the ritual above. Python
+//  owns the copy, and removes it by the destructor's ritual of
+//  QVulkanExtension.
+extern "C" Q_DECL_EXPORT
+QVulkanExtension *ritual_cute_vulkan_extension_at(
+    const QVulkanInfoVector<QVulkanExtension> *extensions,
+    long long index) {
+  return new QVulkanExtension(
+      extensions->at(static_cast<qsizetype>(index)));
 }
 
 #endif  // __has_include(<vulkan/vulkan.h>) || defined(Q_QDOC)

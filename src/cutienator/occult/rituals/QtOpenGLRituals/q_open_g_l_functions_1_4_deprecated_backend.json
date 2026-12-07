@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN38QOpenGLFunctions_1_4_DeprecatedBackend13versionStatusEv": [
@@ -13,6 +13,9 @@
     ],
     "ritual_ZN38QOpenGLFunctions_1_4_DeprecatedBackendC1ERKS_": [
       "address", "address"
+    ],
+    "ritual_cute_functions_1_4_deprecated_backend_init": [
+      "bool", "address"
     ]
   }
 }

@@ -21,6 +21,9 @@
     ],
     "ritual_ZNK41QOpcUaX509ExtensionSubjectAlternativeName7entriesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_cute_opc_ua_san_entry_count": ["long long", "address"],
+    "ritual_cute_opc_ua_san_entry_type": ["int", "address", "long long"],
+    "ritual_cute_opc_ua_san_entry_value": ["text", "address", "long long"]
   }
 }

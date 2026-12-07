@@ -4,7 +4,9 @@ QPieSlice binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qpieslice.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qpieslice.h, Qt 6.12.0. Changes made here are lost, save
+#  'sliceChildren', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -47,7 +49,7 @@ class QPieSlice(QObject):
   -----------
 
   Every function of Qt's QPieSlice that has a ritual and that Python can call
-  so far, 69 names in all: 'metaObject', 'tr', 'setLabel', 'label',
+  so far, 70 names in all: 'metaObject', 'tr', 'setLabel', 'label',
   'setLabelVisible', 'isLabelVisible', 'setLabelPosition', 'labelPosition',
   'setLabelColor', 'labelColor', 'setLabelFont', 'labelFont',
   'setLabelArmLengthFactor', 'labelArmLengthFactor', 'setColor', 'color',
@@ -65,7 +67,8 @@ class QPieSlice(QObject):
   'colorChanged', 'borderColorChanged', 'borderWidthChanged',
   'subSlicesAdded', 'subSlicesRemoved', 'subSlicesReplaced',
   'subSlicesCountChanged', 'subSlicesSumChanged', 'subSlicesRatioChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func', 'sliceChildren'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +79,6 @@ class QPieSlice(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSlice::~QPieSlice()': the destructor: Python never removes a
     C++ QPieSlice.
-  - Qt's 'QQmlListProperty<QPieSlice> QPieSlice::sliceChildren()': gives a
-    type Python has no way to take yet.
   - Qt's 'const QPieSlicePrivate *QPieSlice::d_func() const': takes in Python
     what 'QPieSlicePrivate *QPieSlice::d_func()' takes.
 
@@ -99,9 +100,9 @@ class QPieSlice(QObject):
   - Qt tells when it has removed the C++ QPieSlice. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QPieSlice that has no cute function yet,
-    'sliceChildren', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - 'sliceChildren' is written by hand: it gives a cute 'QQmlListProperty'
+    of QPieSlice, which reads as a sequence of Python and holds the slice
+    alive; see 'QQmlListProperty'.
   """
 
   #  The enums Qt writes inside QPieSlice, each a class in here as in C++,
@@ -1394,16 +1395,27 @@ class QPieSlice(QObject):
     from . import QPieSlicePrivate
     return QPieSlicePrivate._cuteAt(address)
 
-  @staticmethod
-  def sliceChildren(*__, **_) -> Never:
+  def sliceChildren(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QPieSlice> QPieSlice::sliceChildren()': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QPieSlice> QPieSlice::sliceChildren()'.
+    Written by hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpieslice.html#sliceChildren
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QPieSlice, of QtGraphs, around the
+      copy Qt gave back, which Python owns. It holds this slice alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QPieSlice.sliceChildren' has no cute function yet. Qt's "
-        "'QQmlListProperty<QPieSlice> QPieSlice::sliceChildren()': gives a "
-        "type Python has no way to take yet.")
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QPieSlice> QPieSlice::sliceChildren()
+    address = self.uglySide.call('ritual_ZN9QPieSlice13sliceChildrenEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QPieSlice, 'QtGraphs',
+        'ritual_drop_QPieSlice__QQmlListProperty_QPieSlice')
 
 
 #  Qt's 'QList<QPieSlice *>': the list of QPieSlice, which 'QList[QPieSlice]'

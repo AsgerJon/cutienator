@@ -16,6 +16,10 @@
     "ritual_drop_QSequentialIterator__QVariantPointer_QSequentialIterator": [
       "nothing", "address"
     ],
-    "ritual_ZN19QSequentialIteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSequentialIteratorD1Ev": ["nothing", "address"],
+    "ritual_cute_sequential_iterator_from_iterator": ["address", "address"],
+    "ritual_cute_sequential_iterator_from_meta_iterator": [
+      "address", "address"
+    ]
   }
 }

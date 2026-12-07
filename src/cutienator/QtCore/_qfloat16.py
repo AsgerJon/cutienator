@@ -4,7 +4,9 @@ qfloat16 binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qfloat16.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qfloat16.h, Qt 6.12.0. Changes made here are lost, save
+#  '__float__', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -43,19 +45,18 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qfloat16 that has a ritual and that Python can call
-  so far, 31 names in all: 'isInf', 'isNaN', 'isFinite', 'fpClassify',
+  so far, 32 names in all: 'isInf', 'isNaN', 'isFinite', 'fpClassify',
   'copySign', '_limit_epsilon', '_limit_min', '_limit_denorm_min',
   '_limit_max', '_limit_lowest', '_limit_infinity', '_limit_quiet_NaN',
   '_limit_signaling_NaN', 'isNormal', '__pos__', '__neg__', '__add__',
   '__sub__', '__mul__', '__truediv__', '__radd__', '__rsub__', '__rmul__',
   '__rtruediv__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'.
+  '__rlshift__', '__float__'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'float qfloat16::operator float() const': an operator Python has no
-    name for.
   - Qt's 'qfloat16 qfloat16::operator++(int a0)': an operator Python has no
     name for.
   - Qt's 'qfloat16 &qfloat16::operator++()': an operator Python has no name
@@ -611,6 +612,10 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a qfloat16 back gives a copy the ritual made for
     Python, in a new cute qfloat16.
+  - Qt's 'operator float()', which C++ calls by itself wherever a float is
+    taken, is written by hand, on a hand ritual: 'float(number)' gives the
+    number as a float, without loss, on every system, and so does every use
+    of a float in Python, as 'math.isclose(number, 1.5)'.
   """
 
   #  The classes Qt writes inside qfloat16, each a class in here as in C++.
@@ -1067,6 +1072,21 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> qfloat16:
     """As '__copy__': C++ copies a qfloat16 whole."""
     return qfloat16(self)
+
+  def __float__(self) -> float:
+    """
+    Calls Qt's 'float qfloat16::operator float() const', which C++ calls by
+    itself wherever a float is taken: 'float(number)'. Written by hand, on
+    the hand ritual 'ritual_cute_qfloat16_to_float': Qt declares 'operator
+    float()' only where the compiler has no 16-bit float of its own, and
+    'operator NativeType()' where it has one; the hand ritual converts by
+    whichever Qt declares, so this works on every system. Every qfloat16,
+    the infinities and NaN with them, is a float without loss.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator float
+    """
+    #  float qfloat16::operator float() const
+    return self.uglySide.call('ritual_cute_qfloat16_to_float')
 
   def __pos__(self) -> qfloat16:
     """

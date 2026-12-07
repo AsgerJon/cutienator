@@ -4,7 +4,9 @@ QWebEnginePage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebEngineCore/qwebenginepage.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebEngineCore/qwebenginepage.h, Qt 6.12.0. Changes made here are lost,
+#  save 'findText', 'toHtml', 'toPlainText', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtCore import QObject, QStringList, QtPrivate
 from . import QWebEngineDownloadRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QByteArray, QEvent, QMetaObject, QPointF, QRect
   from ..QtCore import QSizeF, QString, QUrl
@@ -90,7 +92,7 @@ class QWebEnginePage(QObject):
   -----------
 
   Every function of Qt's QWebEnginePage that has a ritual and that Python can
-  call so far, 105 names in all: 'metaObject', 'tr', 'history',
+  call so far, 108 names in all: 'metaObject', 'tr', 'history',
   'hasSelection', 'selectedText', 'profile', 'action', 'triggerAction',
   'replaceMisspelledWord', 'event', 'setFeaturePermission', 'isLoading',
   'load', 'download', 'setHtml', 'setContent', 'title', 'setUrl', 'url',
@@ -119,8 +121,9 @@ class QWebEnginePage(QObject):
   'recommendedStateChanged', 'findTextFinished', '_q_aboutToDelete',
   'webAuthUxRequested', 'createWindow', 'chooseFiles', 'javaScriptAlert',
   'javaScriptConfirm', 'javaScriptPrompt', 'javaScriptConsoleMessage',
-  'acceptNavigationRequest', 'd_func', 'runJavaScriptImpl', 'printToPdfImpl'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'acceptNavigationRequest', 'd_func', 'runJavaScriptImpl', 'printToPdfImpl',
+  'findText', 'toHtml', 'toPlainText'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,16 +134,6 @@ class QWebEnginePage(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEnginePage::~QWebEnginePage()': the destructor: Python never
     removes a C++ QWebEnginePage.
-  - Qt's 'void QWebEnginePage::findText(const QString &subString, FindFlags
-    options, const std::function<void (const QWebEngineFindTextResult &)>
-    &resultCallback)': names 'std::function<void (const
-    QWebEngineFindTextResult &)>', which has no cute class yet.
-  - Qt's 'void QWebEnginePage::toHtml(const std::function<void (const QString
-    &)> &resultCallback) const': names 'std::function<void (const QString
-    &)>', which has no cute class yet.
-  - Qt's 'void QWebEnginePage::toPlainText(const std::function<void (const
-    QString &)> &resultCallback) const': names 'std::function<void (const
-    QString &)>', which has no cute class yet.
   - Qt's 'void QWebEnginePage::runJavaScript(const QString &script,
     std::nullptr_t a1)': takes in Python what 'void
     QWebEnginePage::runJavaScript(const QString &scriptSource, quint32
@@ -171,9 +164,15 @@ class QWebEnginePage(QObject):
   - Qt tells when it has removed the C++ QWebEnginePage. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEnginePage that has no cute function yet,
-    'findText', 'toHtml', 'toPlainText', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's functions taking a function of C++ (std::function), 'findText',
+    'toHtml', 'toPlainText', are written by hand, each on a ritual written
+    by hand: any function of Python is taken, as 'page.toHtml(lambda html:
+    ...)', and one Qt could not call with what it hands over is refused
+    with 'TypeError' before C++. Python holds it until Qt lets go of it,
+    after Qt called it, and what it raises is raised where Python was, by
+    'Rituals.keepException'. None is refused where Qt calls the function
+    it is given ('toHtml', 'toPlainText'), and is Qt's default, the empty
+    function, for 'findText'.
   """
 
   #  The enums Qt writes inside QWebEnginePage, each a class in here as in
@@ -3005,43 +3004,183 @@ class QWebEnginePage(QObject):
         self._valueOf(layout), self._valueOf(ranges),
     )
 
-  @staticmethod
-  def findText(*__, **_) -> Never:
+  @overload(str)
+  @overload(str, FindFlags)
+  @overload(str, FindFlags, NoneType)
+  @overload(str, FindFlags, object)
+  def findText(
+      self,
+      subString: str,
+      options: Optional[FindFlags] = None,
+      resultCallback: Optional[Callable] = None,
+  ) -> None:
     """
-    Qt's 'void QWebEnginePage::findText(const QString &subString, FindFlags
-    options, const std::function<void (const QWebEngineFindTextResult &)>
-    &resultCallback)': names 'std::function<void (const
-    QWebEngineFindTextResult &)>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePage.findText' has no cute function yet. Qt's 'void "
-        "QWebEnginePage::findText(const QString &subString, FindFlags "
-        "options, const std::function<void (const QWebEngineFindTextResult "
-        "&)> &resultCallback)': names 'std::function<void (const "
-        "QWebEngineFindTextResult &)>', which has no cute class yet.")
+    Calls Qt's 'void QWebEnginePage::findText(const QString &subString,
+    FindFlags options, const std::function<void (const
+    QWebEngineFindTextResult &)> &resultCallback)' with a function of
+    Python for the callback: 'page.findText("word",
+    QWebEnginePage.FindFlags(), lambda result: ...)'. Written by hand, on
+    the hand ritual 'ritual_cute_page_find_text'.
 
-  @staticmethod
-  def toHtml(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEnginePage::toHtml(const std::function<void (const QString
-    &)> &resultCallback) const': names 'std::function<void (const QString
-    &)>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePage.toHtml' has no cute function yet. Qt's 'void "
-        "QWebEnginePage::toHtml(const std::function<void (const QString &)> "
-        "&resultCallback) const': names 'std::function<void (const QString "
-        "&)>', which has no cute class yet.")
+    Qt calls the callback once the search is done, with a copy of the
+    result, a QWebEngineFindTextResult that Python owns, as it sends
+    'findTextFinished'. Python holds the callback until Qt lets go of it,
+    after that call. What it raises is kept by 'Rituals.keepException'
+    and raised where Python was.
 
-  @staticmethod
-  def toPlainText(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#findText
+
+    Parameters
+    ----------
+
+    subString : str
+      Passed on as it is: a QString is made of it for the call. The empty
+      text clears what was found, as in Qt.
+
+    options : Optional[FindFlags]
+      Passed on as its number. May be left out, as in Qt: it is then
+      QWebEnginePage.FindFlags().
+
+    resultCallback : Optional[Callable]
+      Called with a QWebEngineFindTextResult. May be left out, as in Qt,
+      or None: it is then the empty function, Qt's default, and nothing
+      is called.
+
+    Raises
+    ------
+
+    TypeException
+      'resultCallback' cannot be called.
+
+    TypeError
+      'resultCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    Qt's 'void QWebEnginePage::toPlainText(const std::function<void (const
-    QString &)> &resultCallback) const': names 'std::function<void (const
-    QString &)>', which has no cute class yet.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QWebEngineFindTextResult, QWebEngineProfile
+    if options is None:
+      options = QWebEnginePage.FindFlags()
+    ritual = 'ritual_cute_page_find_text'
+    address = self._valueOf(self)
+    if resultCallback is None:
+      Rituals.callFrom(
+          'QtWebEngineCore', ritual, address, subString, options.value,
+          None, None, None)
+      return
+    QWebEngineProfile._checkCallback(
+        resultCallback, 'resultCallback', 1, 'QWebEnginePage::findText')
+
+    def handed(result: int) -> None:
+      """Hands the callback a copy of the result Qt hands the functor."""
+      resultCallback(QWebEngineFindTextResult._cuteOwning(Rituals.callFrom(
+          'QtWebEngineCore', 'ritual_ZN24QWebEngineFindTextResultC1ERKS_',
+          result)))
+
+    QWebEngineProfile._keepForQt(
+        handed, None, (None, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', ritual, address, subString, options.value,
+            call, drop, key))
+
+  @overload(object)
+  def toHtml(self, resultCallback: Callable) -> None:
     """
-    raise NotImplementedError(
-        "'QWebEnginePage.toPlainText' has no cute function yet. Qt's 'void "
-        "QWebEnginePage::toPlainText(const std::function<void (const "
-        "QString &)> &resultCallback) const': names 'std::function<void "
-        "(const QString &)>', which has no cute class yet.")
+    Calls Qt's 'void QWebEnginePage::toHtml(const std::function<void (const
+    QString &)> &resultCallback) const' with a function of Python for the
+    callback: 'page.toHtml(lambda html: ...)'. Written by hand, on the
+    hand ritual 'ritual_cute_page_to_html'.
+
+    Qt calls the callback once, when the page has given its HTML, with
+    the text, a str. Python holds the callback until Qt lets go of it,
+    after that call. What it raises is kept by 'Rituals.keepException'
+    and raised where Python was. Qt calls the function it is given, so
+    None, the empty function, is refused.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#toHtml
+
+    Parameters
+    ----------
+
+    resultCallback : Callable
+      Called with a str.
+
+    Raises
+    ------
+
+    TypeException
+      'resultCallback' cannot be called, None among such.
+
+    TypeError
+      'resultCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkCallback(
+        resultCallback, 'resultCallback', 1, 'QWebEnginePage::toHtml')
+    address = self._valueOf(self)
+
+    def handed(text: int) -> None:
+      """Hands the callback the text Qt hands the functor, as a str."""
+      resultCallback(Rituals.takeText(text))
+
+    QWebEngineProfile._keepForQt(
+        handed, None, (None, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', 'ritual_cute_page_to_html', address, call,
+            drop, key))
+
+  @overload(object)
+  def toPlainText(self, resultCallback: Callable) -> None:
+    """
+    Calls Qt's 'void QWebEnginePage::toPlainText(const std::function<void
+    (const QString &)> &resultCallback) const' with a function of Python
+    for the callback: 'page.toPlainText(lambda text: ...)'. Written by
+    hand, on the hand ritual 'ritual_cute_page_to_plain_text'.
+
+    Qt calls the callback once, when the page has given its text, with
+    the text, a str. Python holds the callback until Qt lets go of it,
+    after that call. What it raises is kept by 'Rituals.keepException'
+    and raised where Python was. Qt calls the function it is given, so
+    None, the empty function, is refused.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepage.html#toPlainText
+
+    Parameters
+    ----------
+
+    resultCallback : Callable
+      Called with a str.
+
+    Raises
+    ------
+
+    TypeException
+      'resultCallback' cannot be called, None among such.
+
+    TypeError
+      'resultCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkCallback(
+        resultCallback, 'resultCallback', 1, 'QWebEnginePage::toPlainText')
+    address = self._valueOf(self)
+
+    def handed(text: int) -> None:
+      """Hands the callback the text Qt hands the functor, as a str."""
+      resultCallback(Rituals.takeText(text))
+
+    QWebEngineProfile._keepForQt(
+        handed, None, (None, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', 'ritual_cute_page_to_plain_text', address,
+            call, drop, key))

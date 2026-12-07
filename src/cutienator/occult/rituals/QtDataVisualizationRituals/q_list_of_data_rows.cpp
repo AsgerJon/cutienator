@@ -1,0 +1,159 @@
+//  Written by hand on 2026-12-07, whole: the rituals of the rows of
+//  QtDataVisualization and of the arrays of their addresses, which no
+//  ritual file of a class holds. Qt writes 'QBarDataRow' for
+//  'QList<QBarDataItem>' and 'QBarDataArray' for 'QList<QBarDataRow *>',
+//  and the same of QSurfaceDataItem. ListExpert writes the rituals of a
+//  list only for a list a function of Qt takes or gives as a value, and
+//  the functions of this part take a row by its address alone. The
+//  cute classes of the four lists are completed by
+//  'QBarDataProxy._barDataKinds' and 'QSurfaceDataProxy._surfaceDataKinds'.
+//  A row crosses as a value does, by the address of its C++ list; an
+//  array holds the addresses of rows, as 'QList<QAction *>' does of
+//  actions, and Qt takes each row of an array handed to a proxy for its
+//  own.
+#include <QtDataVisualization/qbardataproxy.h>
+#include <QtDataVisualization/qbardataitem.h>
+#include <QtDataVisualization/qsurfacedataproxy.h>
+#include <QtDataVisualization/qsurfacedataitem.h>
+#include <QtCore/qlist.h>
+
+//  QList<QBarDataItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QBarDataItem> *ritual_list_make_QBarDataItem() {
+  return new QList<QBarDataItem>();
+}
+
+//  void QList<QBarDataItem>::append(const QBarDataItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QBarDataItem(
+    QList<QBarDataItem> *self,
+    const QBarDataItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QBarDataItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QBarDataItem(const QList<QBarDataItem> *self) {
+  return self->size();
+}
+
+//  const QBarDataItem &QList<QBarDataItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QBarDataItem *ritual_list_at_QBarDataItem(
+    const QList<QBarDataItem> *self,
+    long long index) {
+  return new QBarDataItem(self->at(index));
+}
+
+//  QList<QBarDataItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QBarDataItem(QList<QBarDataItem> *self) {
+  delete self;
+}
+
+//  QList<QBarDataRow *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QBarDataRow *> *ritual_list_make_QList_QBarDataItem_ptr() {
+  return new QList<QBarDataRow *>();
+}
+
+//  void QList<QBarDataRow *>::append(QBarDataRow *const &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QBarDataItem_ptr(
+    QList<QBarDataRow *> *self,
+    QBarDataRow *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QBarDataRow *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QBarDataItem_ptr(
+    const QList<QBarDataRow *> *self) {
+  return self->size();
+}
+
+//  QBarDataRow *const &QList<QBarDataRow *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QBarDataRow *ritual_list_at_QList_QBarDataItem_ptr(
+    const QList<QBarDataRow *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QBarDataRow *>::~QList(), which leaves the rows as they are
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QBarDataItem_ptr(QList<QBarDataRow *> *self) {
+  delete self;
+}
+
+//  QList<QSurfaceDataItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSurfaceDataItem> *ritual_list_make_QSurfaceDataItem() {
+  return new QList<QSurfaceDataItem>();
+}
+
+//  void QList<QSurfaceDataItem>::append(const QSurfaceDataItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSurfaceDataItem(
+    QList<QSurfaceDataItem> *self,
+    const QSurfaceDataItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSurfaceDataItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSurfaceDataItem(
+    const QList<QSurfaceDataItem> *self) {
+  return self->size();
+}
+
+//  const QSurfaceDataItem &QList<QSurfaceDataItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSurfaceDataItem *ritual_list_at_QSurfaceDataItem(
+    const QList<QSurfaceDataItem> *self,
+    long long index) {
+  return new QSurfaceDataItem(self->at(index));
+}
+
+//  QList<QSurfaceDataItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSurfaceDataItem(QList<QSurfaceDataItem> *self) {
+  delete self;
+}
+
+//  QList<QSurfaceDataRow *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSurfaceDataRow *> *ritual_list_make_QList_QSurfaceDataItem_ptr() {
+  return new QList<QSurfaceDataRow *>();
+}
+
+//  void QList<QSurfaceDataRow *>::append(QSurfaceDataRow *const &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QSurfaceDataItem_ptr(
+    QList<QSurfaceDataRow *> *self,
+    QSurfaceDataRow *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSurfaceDataRow *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QSurfaceDataItem_ptr(
+    const QList<QSurfaceDataRow *> *self) {
+  return self->size();
+}
+
+//  QSurfaceDataRow *const &QList<QSurfaceDataRow *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSurfaceDataRow *ritual_list_at_QList_QSurfaceDataItem_ptr(
+    const QList<QSurfaceDataRow *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSurfaceDataRow *>::~QList(), which leaves the rows as they are
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QSurfaceDataItem_ptr(
+    QList<QSurfaceDataRow *> *self) {
+  delete self;
+}

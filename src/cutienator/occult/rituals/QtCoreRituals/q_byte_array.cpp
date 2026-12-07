@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost. Edited by
 //  hand on 2026-12-06, at the end of the file:
-//  ritual_cute_byte_array_remove_if, for QByteArray.removeIf_helper.
+//  ritual_cute_byte_array_remove_if, for QByteArray.removeIf_helper, and
+//  ritual_cute_byte_array_std_string_make, _data and _size, for
+//  QByteArray.fromStdString and QByteArray.toStdString.
 #include <QtCore/qset.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qbytearrayview.h>
@@ -2845,4 +2847,36 @@ qsizetype ritual_cute_byte_array_remove_if(
     return 0;
   self->swap(work);
   return removed;
+}
+
+//  Added by hand on 2026-12-06, for QByteArray.fromStdString: makes the
+//  C++ std::string the ritual of Qt's 'QByteArray
+//  QByteArray::fromStdString(const std::string &s)' reads, of 'size'
+//  bytes from 'data', zero bytes too, which Python gives as 'bytes'. The
+//  ritual 'ritual_drop_QByteArray__std_string' removes it.
+extern "C" Q_DECL_EXPORT
+std::string *ritual_cute_byte_array_std_string_make(
+    const char *data,
+    qsizetype size) {
+  if (size <= 0)
+    return new std::string();
+  return new std::string(data, static_cast<std::size_t>(size));
+}
+
+//  Added by hand on 2026-12-06, for QByteArray.toStdString: where the
+//  bytes of the std::string the ritual of Qt's 'std::string
+//  QByteArray::toStdString() const' gave begin. Python reads them for as
+//  many bytes as 'ritual_cute_byte_array_std_string_size' says, zero
+//  bytes too, before the std::string is removed.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_byte_array_std_string_data(const std::string *self) {
+  return self->data();
+}
+
+//  Added by hand on 2026-12-06, for QByteArray.toStdString: how many bytes
+//  the std::string the ritual of Qt's 'std::string
+//  QByteArray::toStdString() const' gave holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_byte_array_std_string_size(const std::string *self) {
+  return static_cast<qsizetype>(self->size());
 }

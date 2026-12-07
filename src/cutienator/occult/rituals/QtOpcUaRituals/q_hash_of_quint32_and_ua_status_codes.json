@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole: the rituals of Qt's map",
+    "QHash<quint32, QOpcUa::UaStatusCode>. See",
+    "q_hash_of_quint32_and_ua_status_codes.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_ua_status_code_hash_make": ["address"],
+    "ritual_cute_ua_status_code_hash_put": [
+      "nothing", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_ua_status_code_hash_size": ["long long", "address"],
+    "ritual_cute_ua_status_code_hash_key": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_cute_ua_status_code_hash_value": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_cute_ua_status_code_hash_has": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_cute_ua_status_code_hash_get": [
+      "unsigned int", "address", "unsigned int"
+    ],
+    "ritual_cute_ua_status_code_hash_drop": ["nothing", "address"]
+  }
+}

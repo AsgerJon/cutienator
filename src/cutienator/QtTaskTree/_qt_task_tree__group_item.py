@@ -4,7 +4,10 @@ QtTaskTree::GroupItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+#  'groupHandler', written by hand on 2026-12-06, and 'addChildren',
+#  written by hand on 2026-12-07, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +24,7 @@ from ..occult import Rituals
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
 
 class GroupItem(CuteMixin, metaclass=MetaCute):
@@ -33,27 +36,23 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::GroupItem that has a ritual and that
-  Python can call so far, 2 names in all: 'swap', 'taskHandler'. It can be
-  made from Python, in 7 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'swap', 'taskHandler',
+  'groupHandler', 'addChildren'. It can be made from Python, in 7 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::GroupItem::GroupItem(const GroupItems &children)':
-    names a list of 'QtTaskTree::GroupItem', whose class has no rituals of
-    that list, so its cute class makes no kind of list of it.
+    names a list of 'QtTaskTree::GroupItem', 'QList[GroupItem]', whose
+    rituals are written by hand since 2026-12-07; this constructor is not
+    written on it yet.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'GroupItem &QtTaskTree::GroupItem::operator=(const GroupItem
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(GroupItem &&other)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'void QtTaskTree::GroupItem::addChildren(const GroupItems
-    &children)': names a list of 'QtTaskTree::GroupItem', whose class has no
-    rituals of that list, so its cute class makes no kind of list of it.
-  - Qt's 'GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler
-    &handler)': gives a value of 'QtTaskTree::GroupItem', which Python cannot
-    own: no ritual removes one.
 
   What has no ritual
   ------------------
@@ -72,10 +71,19 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QtTaskTree::GroupItem.
-  - Each name of Qt's QtTaskTree::GroupItem that has no cute function yet,
-    'addChildren', 'groupHandler', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Every C++ QtTaskTree::GroupItem behind a cute one that Python made, or
+    that a ritual made as a copy for Python, is Python's own: it is
+    removed, by the ritual named in '__delete_ritual__', written by hand on
+    2026-12-07, when the cute object goes.
+  - Qt's protected 'addChildren' is written by hand, as
+    'item.addChildren([first, second])': the list is
+    'QList[QtTaskTree.GroupItem]', Qt's 'GroupItems', or a list or tuple
+    of Python made into one, whose rituals are written by hand in the
+    ritual file of QtTaskTree::GroupItem.
+  - Qt's static 'groupHandler' is written by hand, as
+    'GroupItem.groupHandler(handler)': the QtTaskTree::GroupItem it gives
+    is Python's own, removed by the ritual QtTaskTree::Group has for the
+    items of 'Group.onGroupSetup' and 'Group.onGroupDone'.
   """
 
   #  The enums Qt writes inside QtTaskTree::GroupItem, each a class in here
@@ -706,6 +714,15 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::GroupItem'
 
+  #  Written by hand on 2026-12-07: Qt's '~QtTaskTree::GroupItem()', which
+  #  RitualGenerator wrote no ritual of, by the ritual written by hand for
+  #  it in the ritual file of QtTaskTree::Group. Naming it makes this a
+  #  value class: Python owns every C++ QtTaskTree::GroupItem behind a cute
+  #  one it made, or a ritual made for it, as the elements of
+  #  'QList[GroupItem]', and removes it by this ritual. Each class built on
+  #  this one names its own.
+  __delete_ritual__ = 'ritual_cute_group_item_drop'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -940,29 +957,124 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QtTaskTree9GroupItem4swapERS0_', self._addressOf(other),
     )
 
-  @staticmethod
-  def addChildren(*__, **_) -> Never:
+  def addChildren(self, children: Any) -> None:
     """
-    Qt's 'void QtTaskTree::GroupItem::addChildren(const GroupItems
-    &children)': names a list of 'QtTaskTree::GroupItem', whose class has no
-    rituals of that list, so its cute class makes no kind of list of it.
+    Adds items to this one, as Qt's protected 'void
+    QtTaskTree::GroupItem::addChildren(const GroupItems &children)' does:
+    'group.addChildren([first, second])'. Written by hand on 2026-12-07,
+    on the generated ritual of the function and on 'QList[GroupItem]',
+    Qt's 'GroupItems', whose rituals are written by hand in the ritual
+    file of QtTaskTree::GroupItem.
+
+    Qt's own function says what becomes of each child: a group or a task
+    is added, the items of a list are added one by one, and what a group
+    item holds of the group, its handlers, its execution mode or its
+    policy, is taken by this one. Only a group or a list takes children:
+    any other item Qt warns of and leaves as it is.
+
+    Qt's own words: Qt documents no protected function.
+
+    Parameters
+    ----------
+
+    children : QList[GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays
+      Python's own. A list or tuple of Python is made into one first, and
+      refused when an element is no QtTaskTree::GroupItem.
+
+    Raises
+    ------
+
+    TypeException
+      'children' is neither a 'QList[GroupItem]' nor a list or tuple.
+      Nothing reaches C++ then.
+
+    TypeError
+      An element of the list or tuple is no QtTaskTree::GroupItem.
+      Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.GroupItem.addChildren' has no cute function yet. Qt's "
-        "'void QtTaskTree::GroupItem::addChildren(const GroupItems "
-        "&children)': names a list of 'QtTaskTree::GroupItem', whose class "
-        "has no rituals of that list, so its cute class makes no kind of "
-        "list of it.")
+    #  void QtTaskTree::GroupItem::addChildren(const GroupItems &children)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from ..QtCore import QList
+    #  The list is completed here as well as at the end of this file: a
+    #  class run drops the line at the end, which ClassGenerator does not
+    #  write for a list whose rituals are written by hand, and keeps this
+    #  function. Completing it again changes nothing.
+    specialization = QList.createSpecialization(
+        GroupItem, 'value',
+        make='ritual_list_make_QtTaskTree__GroupItem',
+        add='ritual_list_add_QtTaskTree__GroupItem',
+        size='ritual_list_size_QtTaskTree__GroupItem',
+        at='ritual_list_at_QtTaskTree__GroupItem',
+        drop='ritual_list_drop_QtTaskTree__GroupItem',
+    )
+    if isinstance(children, (list, tuple)):
+      children = specialization(children)
+    elif not isinstance(children, specialization):
+      raise TypeException(
+          'children', children, specialization, list, tuple)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree9GroupItem11addChildrenERK5QListIS0_E',
+        self._valueOf(children),
+    )
 
   @staticmethod
-  def groupHandler(*__, **_) -> Never:
+  @overload(GroupHandler)
+  def groupHandler(handler: GroupHandler) -> GroupItem:
     """
-    Qt's 'GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler
-    &handler)': gives a value of 'QtTaskTree::GroupItem', which Python cannot
-    own: no ritual removes one.
+    Calls Qt's static 'GroupItem QtTaskTree::GroupItem::groupHandler(const
+    GroupHandler &handler)': gives the item that holds the handlers of its
+    group, as Qt's templates 'Group::onGroupSetup' and
+    'Group::onGroupDone' make it. Written by hand: the generated function
+    was left out because QtTaskTree::GroupItem names no ritual removing
+    one, so Python could not own what Qt gives; it is owned here as the
+    items of 'Group.onGroupSetup' and 'Group.onGroupDone' are, see
+    'QtTaskTree.Group._ownGroupItem'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-groupitem.html#groupHandler
+
+    Parameters
+    ----------
+
+    handler : GroupHandler
+      Passed on as a value: Qt reads the C++
+      QtTaskTree::GroupItem::GroupHandler, which stays Python's own.
+
+    Returns
+    -------
+
+    GroupItem
+      A new cute QtTaskTree::GroupItem around the copy Qt gave back. Python
+      owns it.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.GroupItem.groupHandler' has no cute function yet. Qt's "
-        "'GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler "
-        "&handler)': gives a value of 'QtTaskTree::GroupItem', which Python "
-        "cannot own: no ritual removes one.")
+    #  GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler
+    #      &handler)
+    address = Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTree9GroupItem12groupHandlerERKNS0_12Group'
+        'HandlerE',
+        CuteMixin._valueOf(handler),
+    )
+    return QtTaskTree.Group._ownGroupItem(address)
+
+
+#  Qt's 'QList<QtTaskTree::GroupItem>', which QtTaskTree names
+#  'GroupItems': the list of GroupItem, which 'QList[GroupItem]' gives.
+#  Written by hand on 2026-12-07, with its import, on the rituals written
+#  by hand in the ritual file of QtTaskTree::GroupItem: RitualGenerator's
+#  ListExpert wrote none for this list, so ClassGenerator writes no such
+#  line here, and a class run drops this one ('addChildren' completes the
+#  list as well). It is made here, so that there is one as soon as there
+#  can be a GroupItem.
+from ..QtCore import QList  # noqa: E402
+
+QList.createSpecialization(
+    GroupItem, 'value',
+    make='ritual_list_make_QtTaskTree__GroupItem',
+    add='ritual_list_add_QtTaskTree__GroupItem',
+    size='ritual_list_size_QtTaskTree__GroupItem',
+    at='ritual_list_at_QtTaskTree__GroupItem',
+    drop='ritual_list_drop_QtTaskTree__GroupItem',
+)

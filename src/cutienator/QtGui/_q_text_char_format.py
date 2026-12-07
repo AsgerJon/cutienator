@@ -4,7 +4,10 @@ QTextCharFormat binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteTagMap', '_cuteTagMapOf', 'fontFeatures', 'fontVariableAxes',
+#  'setFontFeatures', 'setFontVariableAxes', written by hand on 2026-12-07
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +22,7 @@ from ..QtCore import QList, QMap, QStringList
 from . import QFont, QTextFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from ..QtCore import QDataStream, QVariant
   from . import QColor, QPen
@@ -48,7 +51,7 @@ class QTextCharFormat(QTextFormat):
   -----------
 
   Every function of Qt's QTextCharFormat that has a ritual and that Python
-  can call so far, 68 names in all: 'isValid', 'setFont', 'font',
+  can call so far, 72 names in all: 'isValid', 'setFont', 'font',
   'setFontFamily', 'fontFamily', 'setFontFamilies', 'fontFamilies',
   'setFontStyleName', 'fontStyleName', 'setFontPointSize', 'fontPointSize',
   'setFontWeight', 'fontWeight', 'setFontItalic', 'fontItalic',
@@ -67,22 +70,13 @@ class QTextCharFormat(QTextFormat):
   'setBaselineOffset', 'baselineOffset', 'setAnchor', 'isAnchor',
   'setAnchorHref', 'anchorHref', 'setAnchorNames', 'anchorNames',
   'setTableCellRowSpan', 'tableCellRowSpan', 'setTableCellColumnSpan',
-  'tableCellColumnSpan', '__rlshift__'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'tableCellColumnSpan', 'setFontFeatures', 'fontFeatures',
+  'setFontVariableAxes', 'fontVariableAxes', '__rlshift__'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QTextCharFormat::setFontFeatures(const QMap<QFont::Tag,
-    quint32> &fontFeatures)': names 'QMap<QFont::Tag, quint32>', which has no
-    cute class yet.
-  - Qt's 'QMap<QFont::Tag, quint32> QTextCharFormat::fontFeatures() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QTextCharFormat::setFontVariableAxes(const QMap<QFont::Tag,
-    float> &fontVariableAxes)': names 'QMap<QFont::Tag, float>', which has no
-    cute class yet.
-  - Qt's 'QMap<QFont::Tag, float> QTextCharFormat::fontVariableAxes() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QTextCharFormat &a1)': an
     operator between other classes, written inside this one.
   - Qt's 'QTextCharFormat::~QTextCharFormat()': the destructor: Python
@@ -100,10 +94,9 @@ class QTextCharFormat(QTextFormat):
     is as in C++.
   - A function giving a QTextCharFormat back gives a copy the ritual made for
     Python, in a new cute QTextCharFormat.
-  - Each name of Qt's QTextCharFormat that has no cute function yet,
-    'fontFeatures', 'fontVariableAxes', 'setFontFeatures',
-    'setFontVariableAxes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'fontFeatures' and 'fontVariableAxes' give a cute "QMap[QFont.Tag,
+    'quint32']" and "QMap[QFont.Tag, 'float']", and their setters take
+    such a map or a list of pairs, each a QFont.Tag and its number.
   """
 
   #  The enums Qt writes inside QTextCharFormat, each a class in here as in
@@ -1501,53 +1494,237 @@ class QTextCharFormat(QTextFormat):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def fontFeatures(*__, **_) -> Never:
+  def fontFeatures(self) -> QMap[QFont.Tag, 'quint32']:
     """
-    Qt's 'QMap<QFont::Tag, quint32> QTextCharFormat::fontFeatures() const':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'QMap<QFont::Tag, quint32> QTextCharFormat::fontFeatures()
+    const': the typographic features of the font, each tag with its
+    value. Written by hand: the cute map "QMap[QFont.Tag, 'quint32']" is
+    completed with rituals written by hand (see '_cuteTagMap').
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcharformat.html#fontFeatures
+
+    Returns
+    -------
+
+    QMap[QFont.Tag, 'quint32']
+      A new cute map around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QTextCharFormat.fontFeatures' has no cute function yet. Qt's "
-        "'QMap<QFont::Tag, quint32> QTextCharFormat::fontFeatures() const': "
-        "gives a type Python has no way to take yet.")
+    kind = QTextCharFormat._cuteTagMap('quint32')
+    #  QMap<QFont::Tag, quint32> QTextCharFormat::fontFeatures() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QTextCharFormat12fontFeaturesEv',
+    )
+    return kind._cuteOwning(address)
+
+  def fontVariableAxes(self) -> QMap[QFont.Tag, 'float']:
+    """
+    Calls Qt's 'QMap<QFont::Tag, float> QTextCharFormat::fontVariableAxes()
+    const': the variable axes of the font, each tag with its value. Written
+    by hand: the cute map "QMap[QFont.Tag, 'float']" is completed with
+    rituals written by hand (see '_cuteTagMap').
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcharformat.html#fontVariableAxes
+
+    Returns
+    -------
+
+    QMap[QFont.Tag, 'float']
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    kind = QTextCharFormat._cuteTagMap('float')
+    #  QMap<QFont::Tag, float> QTextCharFormat::fontVariableAxes() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QTextCharFormat16fontVariableAxesEv',
+    )
+    return kind._cuteOwning(address)
+
+  def setFontFeatures(
+      self,
+      fontFeatures: QMap[QFont.Tag, 'quint32'],
+  ) -> None:
+    """
+    Calls Qt's 'void QTextCharFormat::setFontFeatures(const QMap<QFont::Tag,
+    quint32> &fontFeatures)':
+    'format.setFontFeatures([(QFont.Tag.fromString("liga"), 0)])'. Written by
+    hand: the cute map "QMap[QFont.Tag, 'quint32']" is completed with
+    rituals written by hand (see '_cuteTagMap').
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcharformat.html#setFontFeatures
+
+    Parameters
+    ----------
+
+    fontFeatures : QMap[QFont.Tag, 'quint32']
+      Passed on as a value: Qt reads the C++ map, which stays Python's own.
+      A list or tuple of pairs, each a QFont.Tag and an int, or a mapping
+      of such, is taken as well: the cute map is made of it. (A QFont.Tag
+      is no key of a dict: it has '==' and no hash.)
+
+    Raises
+    ------
+
+    TypeException
+      'fontFeatures' is no such map, no list or tuple, and no mapping.
+
+    TypeError
+      An entry is no pair, a key is no QFont.Tag, or a value is no int (a
+      bool is no int here).
+
+    OverflowError
+      A value does not fit in Qt's 'quint32', from 0 to 4294967295.
+
+    Nothing reaches C++ when one of these is raised.
+    """
+    features = QTextCharFormat._cuteTagMapOf(
+        'fontFeatures', fontFeatures, 'quint32')
+    #  void QTextCharFormat::setFontFeatures(const QMap<QFont::Tag,
+    #      quint32> &fontFeatures)
+    self.uglySide.call(
+        'ritual_ZN15QTextCharFormat15setFontFeaturesERK4QMapIN5QFont3TagEjE',
+        self._valueOf(features),
+    )
+
+  def setFontVariableAxes(
+      self,
+      fontVariableAxes: QMap[QFont.Tag, 'float'],
+  ) -> None:
+    """
+    Calls Qt's 'void QTextCharFormat::setFontVariableAxes(const
+    QMap<QFont::Tag, float> &fontVariableAxes)':
+    'format.setFontVariableAxes([(QFont.Tag.fromString("wght"), 650.0)])'.
+    Written by hand: the cute map "QMap[QFont.Tag, 'float']" is completed
+    with rituals written by hand (see '_cuteTagMap').
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcharformat.html#setFontVariableAxes
+
+    Parameters
+    ----------
+
+    fontVariableAxes : QMap[QFont.Tag, 'float']
+      Passed on as a value: Qt reads the C++ map, which stays Python's own.
+      A list or tuple of pairs, each a QFont.Tag and a float or int, or a
+      mapping of such, is taken as well: the cute map is made of it. (A
+      QFont.Tag is no key of a dict: it has '==' and no hash.)
+
+    Raises
+    ------
+
+    TypeException
+      'fontVariableAxes' is no such map, no list or tuple, and no mapping.
+
+    TypeError
+      An entry is no pair, a key is no QFont.Tag, or a value is no float
+      or int (a bool is no number here).
+
+    OverflowError
+      A value is a finite number too large for C++'s 'float'.
+
+    Nothing reaches C++ when one of these is raised.
+    """
+    axes = QTextCharFormat._cuteTagMapOf(
+        'fontVariableAxes', fontVariableAxes, 'float')
+    #  void QTextCharFormat::setFontVariableAxes(const QMap<QFont::Tag,
+    #      float> &fontVariableAxes)
+    self.uglySide.call(
+        'ritual_ZN15QTextCharFormat19setFontVariableAxesERK4QMapIN5QFont3Tag'
+        'EfE',
+        self._valueOf(axes),
+    )
 
   @staticmethod
-  def fontVariableAxes(*__, **_) -> Never:
+  def _cuteTagMap(valueName: str) -> type:
     """
-    Qt's 'QMap<QFont::Tag, float> QTextCharFormat::fontVariableAxes() const':
-    gives a type Python has no way to take yet.
+    Gives the cute "QMap[QFont.Tag, 'quint32']" or "QMap[QFont.Tag,
+    'float']", as 'valueName' says, Qt's QMap<QFont::Tag, quint32> or
+    QMap<QFont::Tag, float>, completing it first with its rituals, written
+    by hand on 2026-12-07 in the ritual file of QTextCharFormat:
+    RitualGenerator's MapExpert writes none for a key of a class Qt writes
+    inside another. A key crosses as a copy, a value as its number. Called
+    at the end of this file, and by the four functions of the maps, so
+    that the maps are complete wherever the end of the file is not there.
     """
-    raise NotImplementedError(
-        "'QTextCharFormat.fontVariableAxes' has no cute function yet. Qt's "
-        "'QMap<QFont::Tag, float> QTextCharFormat::fontVariableAxes() "
-        "const': gives a type Python has no way to take yet.")
+    tag = 'QMap_QFont__Tag_%s' % valueName
+    roles = ('make', 'put', 'size', 'key', 'value', 'has', 'get', 'drop')
+    rituals = {
+        role: 'ritual_cute_map_%s_%s' % (role, tag) for role in roles}
+    return QMap.createSpecialization(
+        QFont.Tag, valueName, 'number', keyCrossing='value', **rituals)
 
   @staticmethod
-  def setFontFeatures(*__, **_) -> Never:
+  def _cuteTagMapOf(name: str, given: Any, valueName: str) -> Any:
     """
-    Qt's 'void QTextCharFormat::setFontFeatures(const QMap<QFont::Tag,
-    quint32> &fontFeatures)': names 'QMap<QFont::Tag, quint32>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextCharFormat.setFontFeatures' has no cute function yet. Qt's "
-        "'void QTextCharFormat::setFontFeatures(const QMap<QFont::Tag, "
-        "quint32> &fontFeatures)': names 'QMap<QFont::Tag, quint32>', which "
-        "has no cute class yet.")
+    Gives the cute map of QFont.Tag to 'quint32' or 'float', as
+    'valueName' says, that a setter hands Qt for its argument 'given',
+    named 'name': the map itself, or one made of a list or tuple of
+    pairs, each a QFont.Tag and its value, or of a mapping of Python,
+    each value checked here, as Qt's number takes it. A QFont.Tag is no
+    key of a dict (it has '==' and no hash, as in C++), so the pairs are
+    the usual way.
 
-  @staticmethod
-  def setFontVariableAxes(*__, **_) -> Never:
+    Raises
+    ------
+
+    TypeException
+      'given' is no such map, no list or tuple, and no mapping.
+
+    TypeError
+      An entry is no pair, a key is no QFont.Tag, or a value is no number
+      of the type.
+
+    OverflowError
+      A value does not fit in Qt's number.
     """
-    Qt's 'void QTextCharFormat::setFontVariableAxes(const QMap<QFont::Tag,
-    float> &fontVariableAxes)': names 'QMap<QFont::Tag, float>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextCharFormat.setFontVariableAxes' has no cute function yet. "
-        "Qt's 'void QTextCharFormat::setFontVariableAxes(const "
-        "QMap<QFont::Tag, float> &fontVariableAxes)': names "
-        "'QMap<QFont::Tag, float>', which has no cute class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import struct
+    from collections.abc import Mapping as MappingType
+    from worktoy.waitaminute import TypeException
+    kind = QTextCharFormat._cuteTagMap(valueName)
+    if isinstance(given, kind):
+      return given
+    if isinstance(given, MappingType):
+      pairs = [*given.items()]
+    elif isinstance(given, (list, tuple)):
+      pairs = [*given]
+    else:
+      raise TypeException(name, given, kind)
+    whole = valueName == 'quint32'
+    wanted = (int,) if whole else (float, int)
+    shown = name[0].upper() + name[1:]
+    for pair in pairs:
+      if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+        infoSpec = """Qt's 'QTextCharFormat::set%s' takes pairs, each a
+        QFont.Tag and its value: %r is none."""
+        raise TypeError(' '.join((infoSpec % (shown, pair)).split()))
+      value = pair[1]
+      if isinstance(value, bool) or not isinstance(value, wanted):
+        infoSpec = """Qt's 'QTextCharFormat::set%s' takes a %s for each
+        tag, not a '%s' (%r)."""
+        info = infoSpec % (
+            shown, 'whole number' if whole else 'number',
+            type(value).__name__, value)
+        raise TypeError(' '.join(info.split()))
+      if whole and not 0 <= value < 2 ** 32:
+        infoSpec = """Qt's 'QTextCharFormat::set%s' takes a 'quint32' for
+        each tag, from 0 to 4294967295, which %d is not."""
+        info = infoSpec % (shown, value)
+        raise OverflowError(' '.join(info.split()))
+      if not whole:
+        try:
+          #  Python's own test of a finite number C++'s 'float' cannot
+          #  hold, on the float the value is: 'struct' raises its own
+          #  error, no OverflowError, for an int too large for a float.
+          struct.pack('f', float(value))
+        except OverflowError as overflow:
+          infoSpec = """Qt's 'QTextCharFormat::set%s' takes a 'float' for
+          each tag, which does not hold %r."""
+          info = infoSpec % (shown, value)
+          raise OverflowError(' '.join(info.split())) from overflow
+    return kind(pairs)
 
 
 #  Qt's 'QList<QTextCharFormat>': the list of QTextCharFormat, which
@@ -1579,3 +1756,10 @@ QMap.createSpecialization(
     get='ritual_map_get_QMap_QDate_QTextCharFormat',
     drop='ritual_map_drop_QMap_QDate_QTextCharFormat',
 )
+
+#  Qt's 'QMap<QFont::Tag, quint32>' and 'QMap<QFont::Tag, float>', which
+#  "QMap[QFont.Tag, 'quint32']" and "QMap[QFont.Tag, 'float']" give. They
+#  are completed here, by hand on 2026-12-07, in the file of the class
+#  whose ritual file has their rituals.
+QTextCharFormat._cuteTagMap('quint32')
+QTextCharFormat._cuteTagMap('float')

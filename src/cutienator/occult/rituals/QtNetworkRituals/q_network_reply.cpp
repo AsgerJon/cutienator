@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qnetworkreply.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qnetworkreply.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_network_reply_raw_header_pairs, written by hand on
+//  2026-12-07 and kept by hand, at the end of the file; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qnetworkreply.h>
 #include <QtCore/qstring.h>
 #include <QtNetwork/qnetworkrequest.h>
@@ -1169,3 +1172,24 @@ void ritual_own_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5QListI9QSslE
       *a0);
 }
 #endif  // QT_CONFIG(ssl)
+
+//  const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() const,
+//  written by hand on 2026-12-07, for QNetworkReply.rawHeaderPairs: a copy
+//  of Qt's pairs as one QList<QByteArray>, each name followed by its
+//  value, as a list of std::pair has no cute class and a QByteArrayList
+//  has (as QHttpHeaders.toListOfPairs has them). Qt gives a reference to
+//  pairs the reply keeps and changes; the copy is Python's own. Python
+//  reads it as a cute QByteArrayList, pairs the arrays up again, and
+//  removes it.
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_cute_network_reply_raw_header_pairs(
+    const QNetworkReply *self) {
+  const QList<QNetworkReply::RawHeaderPair> &pairs = self->rawHeaderPairs();
+  QList<QByteArray> *flat = new QList<QByteArray>();
+  flat->reserve(pairs.size() * 2);
+  for (const QNetworkReply::RawHeaderPair &pair : pairs) {
+    flat->append(pair.first);
+    flat->append(pair.second);
+  }
+  return flat;
+}

@@ -5,8 +5,9 @@ QVariantAnimation binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qvariantanimation.h, Qt 6.12.0. Changes made here are lost, save
-#  'bindableDuration', 'bindableEasingCurve', written by hand on 2026-12-04
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'bindableDuration', 'bindableEasingCurve', written by hand on 2026-12-04,
+#  and 'keyValues', 'setKeyValues', written by hand on 2026-12-07 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Iterable, List, Optional, Sequence, Tuple
 
   from . import QEasingCurve, QEvent, QMetaObject, QVariant
   from . import QVariantAnimationPrivate
@@ -49,13 +50,13 @@ class QVariantAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's QVariantAnimation that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'startValue',
+  can call so far, 25 names in all: 'metaObject', 'tr', 'startValue',
   'setStartValue', 'endValue', 'setEndValue', 'keyValueAt', 'setKeyValueAt',
   'currentValue', 'duration', 'setDuration', 'easingCurve', 'setEasingCurve',
   'valueChanged', 'event', 'updateCurrentTime', 'updateState',
   'updateCurrentValue', 'interpolated', 'registerInterpolator', 'd_func',
-  'bindableDuration', 'bindableEasingCurve'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'bindableDuration', 'bindableEasingCurve', 'keyValues', 'setKeyValues'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +67,6 @@ class QVariantAnimation(QAbstractAnimation):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QVariantAnimation::~QVariantAnimation()': the destructor: Python
     never removes a C++ QVariantAnimation.
-  - Qt's 'KeyValues QVariantAnimation::keyValues() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QVariantAnimation::setKeyValues(const KeyValues &values)':
-    names 'QVariantAnimation::KeyValues', which has no cute class yet.
   - Qt's 'const QVariantAnimationPrivate *QVariantAnimation::d_func() const':
     takes in Python what 'QVariantAnimationPrivate
     *QVariantAnimation::d_func()' takes.
@@ -93,10 +90,13 @@ class QVariantAnimation(QAbstractAnimation):
   - Qt tells when it has removed the C++ QVariantAnimation. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QVariantAnimation that has no cute function yet,
-    'bindableDuration', 'bindableEasingCurve', 'keyValues', 'setKeyValues',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's 'bindableDuration' and 'bindableEasingCurve' are written by hand:
+    each gives the 'QBindable' of its property.
+  - Qt's 'keyValues' and 'setKeyValues' are written by hand, on rituals
+    written by hand reading and making Qt's list of pairs: the pairs are a
+    list of Python of tuples, each a step and the value at it, as
+    '[(0.0, QVariant(0)), (1.0, QVariant(10))]'; 'setKeyValues' takes any
+    value a QVariant is made of, as 'setKeyValueAt' does.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -765,24 +765,138 @@ class QVariantAnimation(QAbstractAnimation):
     from . import QBindable
     return QBindable(self, 'easingCurve')
 
-  @staticmethod
-  def keyValues(*__, **_) -> Never:
+  def keyValues(self) -> List[Tuple[float, QVariant]]:
     """
-    Qt's 'KeyValues QVariantAnimation::keyValues() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVariantAnimation.keyValues' has no cute function yet. Qt's "
-        "'KeyValues QVariantAnimation::keyValues() const': gives a type "
-        "Python has no way to take yet.")
+    Gives the key values of the animation, each step with the value at it,
+    in the order of the steps, as Qt's 'KeyValues
+    QVariantAnimation::keyValues() const' gives them:
+    '[(0.0, QVariant(0)), (1.0, QVariant(10))]'. Written by hand: Qt's
+    'KeyValues' is a 'QList<std::pair<qreal, QVariant>>', a list of pairs,
+    which no cute class stands for, so rituals written by hand read Qt's
+    list pair by pair.
 
-  @staticmethod
-  def setKeyValues(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qvariantanimation.html#keyValues
+
+    Returns
+    -------
+
+    List[Tuple[float, QVariant]]
+      A list of Python, of one tuple for each pair: the step, a float, and a
+      new cute QVariant around a copy of the value, which Python owns. The
+      list is Python's own: nothing of it stands for Qt's.
     """
-    Qt's 'void QVariantAnimation::setKeyValues(const KeyValues &values)':
-    names 'QVariantAnimation::KeyValues', which has no cute class yet.
+    from . import QVariant
+    #  KeyValues QVariantAnimation::keyValues() const
+    address = self.uglySide.call('ritual_ZNK17QVariantAnimation9keyValuesEv')
+    try:
+      count = Rituals.callFrom(
+          'QtCore', 'ritual_cute_variant_animation_key_count', address)
+      pairs = []
+      for index in range(count):
+        step = Rituals.callFrom(
+            'QtCore', 'ritual_cute_variant_animation_key_step',
+            address, index)
+        value = QVariant._cuteOwning(Rituals.callFrom(
+            'QtCore', 'ritual_cute_variant_animation_key_value',
+            address, index))
+        pairs.append((step, value))
+    finally:
+      #  The list Qt gave is Python's to remove, read or not.
+      Rituals.callFrom(
+          'QtCore',
+          'ritual_drop_QVariantAnimation__QVariantAnimation_KeyValues',
+          address)
+    return pairs
+
+  @overload(object)
+  def setKeyValues(self, values: Iterable[Sequence[Any]]) -> None:
     """
-    raise NotImplementedError(
-        "'QVariantAnimation.setKeyValues' has no cute function yet. Qt's "
-        "'void QVariantAnimation::setKeyValues(const KeyValues &values)': "
-        "names 'QVariantAnimation::KeyValues', which has no cute class yet.")
+    Sets the key values of the animation to the pairs given, each a step
+    and the value at it, as Qt's 'void QVariantAnimation::setKeyValues(const
+    KeyValues &values)' does: 'a.setKeyValues([(0.0, 0), (1.0, 10)])'. The
+    key values set before go; Qt puts the pairs in the order of their steps.
+    Written by hand: Qt's 'KeyValues' is a 'QList<std::pair<qreal,
+    QVariant>>', a list of pairs, which no cute class stands for, so the
+    pairs go to a ritual written by hand as an array of steps and an array
+    of QVariant objects, of which it makes Qt's list.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvariantanimation.html#setKeyValues
+
+    Parameters
+    ----------
+
+    values : Iterable[Sequence[Any]]
+      The pairs: any iterable, of which each element is any sequence of
+      two, as a tuple or a list: the step, an int or a float from 0 to 1,
+      passed on as C++'s 'qreal'; and the value, a QVariant, or anything a
+      QVariant is made of where Qt takes one, as a number, a str or a
+      QColor, of which a QVariant is made as 'setKeyValueAt' makes one.
+
+    Raises
+    ------
+
+    TypeError
+      'values' is no iterable; or an element is no sequence of two (a str
+      or bytes included, which C++ takes for no pair). Nothing reaches C++
+      then, and the key values stay as they were.
+
+    TypeException
+      A step is no int or float (a bool included), or a value is nothing a
+      QVariant is made of. Nothing reaches C++ then, and the key values
+      stay as they were.
+
+    ValueError
+      A step is not from 0 to 1 (NaN included): Qt says the steps must be,
+      and sorts the pairs by them, which a NaN makes no order of. Nothing
+      reaches C++ then, and the key values stay as they were.
+
+    OverflowError
+      A step is a whole number too large for a 'qreal'.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from collections.abc import Sequence as SequenceType
+    from worktoy.waitaminute import TypeException
+    from . import QVariant
+    try:
+      pairs = iter(values)
+    except TypeError as typeError:
+      infoSpec = """Qt's 'QVariantAnimation::setKeyValues' takes a list of
+      pairs of a step and a value, and a '%s' is none."""
+      info = infoSpec % type(values).__name__
+      raise TypeError(' '.join(info.split())) from typeError
+    steps = []
+    held = []
+    for index, pair in enumerate(pairs):
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QVariantAnimation::setKeyValues' takes pairs,
+        each a sequence of a step and a value: %r, at place %d, is none."""
+        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
+      step, value = pair
+      if isinstance(step, bool) or not isinstance(step, (int, float)):
+        raise TypeException('values[%d][0]' % index, step, float, int)
+      if not 0.0 <= float(step) <= 1.0:
+        infoSpec = """Qt's 'QVariantAnimation::setKeyValues' takes steps
+        from 0 to 1, as Qt says: %r, at place %d, is none."""
+        raise ValueError(' '.join((infoSpec % (step, index)).split()))
+      if not isinstance(value, QVariant):
+        made = QVariant.__cast_as__(value)
+        if made is NotImplemented:
+          raise TypeException('values[%d][1]' % index, value, QVariant)
+        value = made
+      steps.append(float(step))
+      #  Held by a name until the ritual has run: a QVariant made here
+      #  would go, and take its C++ QVariant with it, before Qt reads it.
+      held.append(value)
+    count = len(steps)
+    stepArray = (ctypes.c_double * count)(*steps)
+    valueArray = (ctypes.c_void_p * count)(
+        *(CuteMixin._valueOf(value) for value in held))
+    #  void QVariantAnimation::setKeyValues(const KeyValues &values)
+    self.uglySide.call(
+        'ritual_cute_variant_animation_set_key_values',
+        ctypes.addressof(stepArray), ctypes.addressof(valueArray), count,
+    )

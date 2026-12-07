@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qbrush.h, Qt 6.12.0. Changes made here are lost."
+    "QtGui/qbrush.h, Qt 6.12.0. Edited by hand on 2026-12-07: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN9QGradientC1Ev": ["address"],
@@ -47,6 +48,12 @@
     "ritual_get_9QGradient19m_interpolationMode": ["int", "address"],
     "ritual_set_9QGradient19m_interpolationMode": [
       "nothing", "address", "int"
+    ],
+    "ritual_cute_gradient_stops": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_gradient_set_stops": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

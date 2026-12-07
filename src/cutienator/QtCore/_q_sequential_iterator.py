@@ -4,7 +4,9 @@ QSequentialIterator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qsequentialiterable.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qsequentialiterable.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,14 +25,12 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSequentialIterator yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QSequentialIterator yet. It can be made from Python, in
+  1 way, written by hand; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSequentialIterator::QSequentialIterator(QIterator<QMetaSequence>
-    &&it)': takes a type Python has no way to hand over yet.
   - Qt's 'QVariantRef<QSequentialIterator> QSequentialIterator::operator*()
     const': an operator Python has no name for.
   - Qt's 'QVariantPointer<QSequentialIterator>
@@ -40,17 +40,23 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSequentialIterator is created at the first use, not by
-    'QSequentialIterator(...)'.
+  - Qt's constructor
+    'QSequentialIterator::QSequentialIterator(QIterator<QMetaSequence>
+    &&it)' is written by hand, on rituals of its own:
+    'QSequentialIterator(it)' takes a QSequentialIterator or a
+    QtMetaContainerPrivate.SequentialIterator, the classes of Qt built on
+    QIterator<QMetaSequence>, and hands Qt a copy where C++ moves 'it' in,
+    so 'it' stays as it was. The C++ QSequentialIterator is made at once,
+    by 'QSequentialIterator(it)'; anything else is refused with
+    'TypeException'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QSequentialIterator.
-  - Each name of Qt's QSequentialIterator that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Python never removes a C++ QSequentialIterator a function of another
+    class hands it by its address. One 'QSequentialIterator(it)' makes is
+    Python's own, removed by Qt's destructor when the cute object goes.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,16 +99,65 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  def __init__(self, it: object) -> None:
     """
-    Qt's 'QSequentialIterator::QSequentialIterator(QIterator<QMetaSequence>
-    &&it)': takes a type Python has no way to hand over yet.
+    Makes a QSequentialIterator standing where another iterator of a
+    sequential container stands, as Qt's
+    'QSequentialIterator::QSequentialIterator(QIterator<QMetaSequence>
+    &&it)': 'QSequentialIterator(it)'. Written by hand, on the rituals
+    'ritual_cute_sequential_iterator_from_iterator' and
+    'ritual_cute_sequential_iterator_from_meta_iterator'.
+
+    C++ takes any iterator built on QIterator<QMetaSequence>, and so does
+    Python: a QSequentialIterator or a
+    QtMetaContainerPrivate.SequentialIterator. Where C++ moves 'it' in and
+    leaves it empty, Python hands Qt a copy, made by Qt's copy constructor
+    of QIterator<QMetaSequence>, and 'it' stays as it was.
+
+    The C++ QSequentialIterator is made here, at once, of 'it' as it
+    stands at the call. It is Python's own, removed by Qt's destructor
+    when the cute object goes. It stands in the container 'it' stands in,
+    which has to outlive it, as in C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialiterator.html#QSequentialIterator
+
+    Parameters
+    ----------
+
+    it : object
+      A QSequentialIterator or a QtMetaContainerPrivate.SequentialIterator.
+      Qt reads a copy of it, and the C++ object stays Python's own.
+
+    Raises
+    ------
+
+    TypeException
+      'it' is neither: C++ takes no other class for
+      QIterator<QMetaSequence>.
     """
-    raise NotImplementedError(
-        "'QSequentialIterator.__init__' has no cute function yet. Qt's "
-        "'QSequentialIterator::QSequentialIterator(QIterator<QMetaSequence> "
-        "&&it)': takes a type Python has no way to hand over yet.")
+    #  QSequentialIterator::QSequentialIterator(QIterator<QMetaSequence>
+    #      &&it)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from worktoy.waitaminute import TypeException
+    from ..occult import Rituals
+    from . import QtMetaContainerPrivate
+    metaIterator = QtMetaContainerPrivate.SequentialIterator
+    if isinstance(it, QSequentialIterator):
+      ritual = 'ritual_cute_sequential_iterator_from_iterator'
+    elif isinstance(it, metaIterator):
+      ritual = 'ritual_cute_sequential_iterator_from_meta_iterator'
+    else:
+      raise TypeException('it', it, QSequentialIterator, metaIterator)
+    self._noteCreation(QSequentialIterator, lambda: Rituals.callFrom(
+        'QtCore', ritual, self._valueOf(it),
+    ))
+    #  Made at once, so that the copy is of 'it' as it stands now, and made
+    #  Python's own here: the class names no '__delete_ritual__', since a
+    #  C++ QSequentialIterator another class hands out by its address is
+    #  not Python's to remove.
+    self.uglySide.setDeleteRitual('ritual_ZN19QSequentialIteratorD1Ev')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost."
+    "QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN10QtTaskTree3ForC1ERKNS_8IteratorE": ["address", "address"],
@@ -12,6 +13,8 @@
     "ritual_ZN10QtTaskTree3For4swapERS0_": ["nothing", "address", "address"],
     "ritual_ZN10QtTaskTreersERKNS_3ForERKNS_2DoE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_for_iterator": ["address", "address"],
+    "ritual_cute_for_iterator_drop": ["nothing", "address"]
   }
 }

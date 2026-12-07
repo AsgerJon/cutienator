@@ -1,0 +1,19 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole: the rituals of Qt's list",
+    "of promoted classes,",
+    "QList<QDesignerPromotionInterface::PromotedClass>. See",
+    "q_list_of_promoted_classes.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_promoted_class_list_make": ["address"],
+    "ritual_cute_promoted_class_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_promoted_class_list_size": ["long long", "address"],
+    "ritual_cute_promoted_class_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_promoted_class_list_drop": ["nothing", "address"]
+  }
+}

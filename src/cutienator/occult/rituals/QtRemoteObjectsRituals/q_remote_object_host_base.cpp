@@ -4,6 +4,9 @@
 //  xyERK4QUrlS2_St8functionIFb11QStringViewS4_EE', 'ritual_callback_ZN21QRem
 //  oteObjectHostBase12reverseProxyESt8functionIFb11QStringViewS1_EE'. Kept
 //  as it is when the generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_host_proxy, for
+//  QRemoteObjectHostBase.proxy, and ritual_cute_host_reverse_proxy, for
+//  QRemoteObjectHostBase.reverseProxy.
 #include <QtRemoteObjects/qremoteobjectnode.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -13,6 +16,8 @@
 #include <QtCore/QList>
 #include <QtCore/QUrl>
 #include <QtRemoteObjects/QRemoteObjectHostBase>
+#include <functional>
+#include <memory>
 
 //  Only a class built on QRemoteObjectHostBase may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -539,4 +544,63 @@ bool ritual_callback_ZN21QRemoteObjectHostBase12reverseProxyESt8functionIFb11QSt
     return function(context, &first, &second);
   };
   return self->reverseProxy(filter);
+}
+
+//  The name filter of ritual_cute_host_proxy and
+//  ritual_cute_host_reverse_proxy, written by hand on 2026-12-06: a
+//  functor of C++ calling 'call' with 'key' and a copy, as a QString, of
+//  each of the two texts Qt hands it (the name of the object and the name
+//  of its type), and giving Qt what that gives. Qt copies the filter as it
+//  sees fit; 'drop' is called with 'key' when the last copy goes, which
+//  the shared pointer counts, so Python holds its function exactly as
+//  long as Qt may call it.
+namespace {
+QRemoteObjectHostBase::RemoteObjectNameFilter cuteNameFilter(
+    bool (*call)(void *, const QString *, const QString *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return [call, held](QStringView name, QStringView typeName) {
+    const QString first = name.toString();
+    const QString second = typeName.toString();
+    return call(held.get(), &first, &second);
+  };
+}
+}  // namespace
+
+//  bool QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const QUrl
+//      &hostUrl, RemoteObjectNameFilter filter), written by hand on
+//  2026-12-06, for QRemoteObjectHostBase.proxy: the filter is the functor
+//  of cuteNameFilter. Qt keeps it in its proxy until the node goes, and
+//  lets go of it at once where it refuses to proxy. Without 'call', Qt's
+//  own default filter runs, taking every object, as when the filter is
+//  left out in C++; nothing is kept then.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_host_proxy(
+    QRemoteObjectHostBase *self,
+    bool (*call)(void *, const QString *, const QString *),
+    void (*drop)(void *),
+    void *key,
+    const QUrl *registryUrl,
+    const QUrl *hostUrl) {
+  if (!call)
+    return self->proxy(*registryUrl, *hostUrl);
+  return self->proxy(
+      *registryUrl, *hostUrl, cuteNameFilter(call, drop, key));
+}
+
+//  bool QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter
+//      filter), written by hand on 2026-12-06, for
+//  QRemoteObjectHostBase.reverseProxy: the filter is the functor of
+//  cuteNameFilter, kept and let go as for ritual_cute_host_proxy. Without
+//  'call', Qt's own default filter runs, taking every object.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_host_reverse_proxy(
+    QRemoteObjectHostBase *self,
+    bool (*call)(void *, const QString *, const QString *),
+    void (*drop)(void *),
+    void *key) {
+  if (!call)
+    return self->reverseProxy();
+  return self->reverseProxy(cuteNameFilter(call, drop, key));
 }

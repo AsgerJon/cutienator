@@ -4,7 +4,9 @@ QArrayData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qarraydata.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qarraydata.h, Qt 6.12.0. Changes made here are lost, save
+#  'reallocateUnaligned', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -20,7 +22,7 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -36,20 +38,13 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QArrayData that has a ritual and that Python can
-  call so far, 11 names in all: 'allocatedCapacity',
+  call so far, 12 names in all: 'allocatedCapacity',
   'constAllocatedCapacity', 'ref', 'deref', 'isShared', 'needsDetach',
-  'detachCapacity', 'allocate', 'allocate1', 'allocate2', 'deallocate'. It
+  'detachCapacity', 'allocate', 'allocate1', 'allocate2',
+  'reallocateUnaligned', 'deallocate'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QArrayData that Python can read are attributes, 2 in all: 'flags', 'alloc';
   see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'std::pair<QArrayData *, void *>
-    QArrayData::reallocateUnaligned(QArrayData *data, void *dataPointer,
-    qsizetype objectSize, qsizetype newCapacity, AllocationOption option)':
-    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -61,9 +56,10 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QArrayData.
-  - Each name of Qt's QArrayData that has no cute function yet,
-    'reallocateUnaligned', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's function giving a std::pair, 'reallocateUnaligned', is written
+    by hand, on its ritual of 2026-11-25: the pair is a tuple, of the
+    header, a cute QArrayData, and the address where the elements begin,
+    a number as 'allocate' gives it.
   """
 
   #  The enums Qt writes inside QArrayData, each a class in here as in C++,
@@ -479,17 +475,133 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZN10QArrayData11needsDetachEv')
 
   @staticmethod
-  def reallocateUnaligned(*__, **_) -> Never:
+  @overload(THIS, int, int, int, AllocationOption)
+  @overload(THIS, NoneType, int, int, AllocationOption)
+  @overload(NoneType, NoneType, int, int, AllocationOption)
+  def reallocateUnaligned(
+      data: Optional[QArrayData],
+      dataPointer: Optional[int],
+      objectSize: int,
+      newCapacity: int,
+      option: AllocationOption,
+  ) -> Tuple[Optional[QArrayData], Optional[int]]:
     """
-    Qt's 'std::pair<QArrayData *, void *>
+    Makes the block of a header room for 'newCapacity' elements, moving
+    it where it has to, as Qt's 'std::pair<QArrayData *, void *>
     QArrayData::reallocateUnaligned(QArrayData *data, void *dataPointer,
-    qsizetype objectSize, qsizetype newCapacity, AllocationOption option)':
-    gives a type Python has no way to take yet.
+    qsizetype objectSize, qsizetype newCapacity, AllocationOption
+    option)' does: 'header, begin = QArrayData.reallocateUnaligned(header,
+    begin, 4, 100, QArrayData.AllocationOption.Grow)'. Written by hand,
+    on the ritual of 2026-11-25, which gives the pair as a new C++ pair:
+    Python reads its two addresses, which lie in a pair as in any struct
+    of two pointers on every system, and removes it by the ritual of
+    2026-11-25 that removes such a pair.
+
+    'data' is a header Qt's 'allocate', 'allocate1', 'allocate2' or this
+    function gave, or None for a new block; 'dataPointer' where the
+    elements begin in it, as 'allocate' gives it, or None for right
+    after the header. Qt hands the block to C's 'realloc', as C++
+    callers do: after the call the old header and the old address are
+    no more, unless they are the ones given back.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qarraydata.html#reallocateUnaligned
+
+    Parameters
+    ----------
+
+    data : Optional[QArrayData]
+      The header, held once, as Qt asserts: its count is 1 ('isShared'
+      gives False), as for a header 'allocate' made; or None for a new
+      block. A header this function made of None has the count 0, and
+      is counted once by 'ref' before it is handed back here.
+
+    dataPointer : Optional[int]
+      The address where the elements begin in the block of 'data', a
+      number as 'allocate' gives it, past the header; or None for right
+      after the header. None where 'data' is None.
+
+    objectSize : int
+      The size of one element, in bytes; not 0.
+
+    newCapacity : int
+      How many elements the block makes room for.
+
+    option : AllocationOption
+      Passed on as its number: 'Grow' makes room for more, as Qt does
+      for a list that grows.
+
+    Returns
+    -------
+
+    Tuple[Optional[QArrayData], Optional[int]]
+      The header and where the elements begin, as Qt gave them: a cute
+      QArrayData standing for the header, which Python never removes
+      (Qt's 'deallocate' does), and the address as a number. (None, None)
+      where Qt could not make the room: the block given then stays as it
+      was.
+
+    Raises
+    ------
+
+    ValueError
+      What Qt asserts is not so: 'data' is shared, 'dataPointer' does
+      not lie past the header of 'data', or 'objectSize' is 0. Nothing
+      reaches C++ then. A 'dataPointer' without a 'data' is refused
+      with 'DispatchException', a TypeError.
+
+    OverflowError
+      'objectSize' or 'newCapacity' is too large for C++'s 'qsizetype',
+      or 'dataPointer' is no address of this machine: below 0, or too
+      large. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QArrayData.reallocateUnaligned' has no cute function yet. Qt's "
-        "'std::pair<QArrayData *, void *> "
-        "QArrayData::reallocateUnaligned(QArrayData *data, void "
-        "*dataPointer, qsizetype objectSize, qsizetype newCapacity, "
-        "AllocationOption option)': gives a type Python has no way to take "
-        "yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    for name, number in (
+        ('objectSize', objectSize), ('newCapacity', newCapacity)):
+      if not -(1 << 63) <= number < (1 << 63):
+        infoSpec = """Qt's 'QArrayData::reallocateUnaligned' takes
+        '%s' as a 'qsizetype', and %d does not fit one."""
+        raise OverflowError(' '.join((infoSpec % (name, number)).split()))
+    if dataPointer is not None and dataPointer >> (
+        8 * ctypes.sizeof(ctypes.c_void_p)):
+      #  Below 0 or too large: ctypes would cut it to the bits of an
+      #  address without a word.
+      infoSpec = """Qt's 'QArrayData::reallocateUnaligned' takes
+      'dataPointer' as an address, and %d does not fit one on this
+      machine."""
+      raise OverflowError(' '.join((infoSpec % dataPointer).split()))
+    if not objectSize:
+      infoSpec = """Qt's 'QArrayData::reallocateUnaligned' asserts that
+      'objectSize' is not 0."""
+      raise ValueError(' '.join(infoSpec.split()))
+    header = CuteMixin._valueOf(data) if data is not None else None
+    if data is not None and data.isShared():
+      infoSpec = """Qt's 'QArrayData::reallocateUnaligned' asserts that
+      the header 'data' is not shared, and this one is."""
+      raise ValueError(' '.join(infoSpec.split()))
+    if dataPointer is not None and dataPointer <= header:
+      infoSpec = """Qt's 'QArrayData::reallocateUnaligned' asserts that
+      'dataPointer' lies past the header 'data' in its block: %#x does
+      not lie past the header at %#x."""
+      info = infoSpec % (dataPointer, header)
+      raise ValueError(' '.join(info.split()))
+    #  std::pair<QArrayData *, void *>
+    #      QArrayData::reallocateUnaligned(QArrayData *data, void
+    #      *dataPointer, qsizetype objectSize, qsizetype newCapacity,
+    #      AllocationOption option)
+    address = Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN10QArrayData19reallocateUnalignedEPS_PvxxNS_16Allocati'
+        'onOptionE',
+        header, dataPointer, objectSize, newCapacity, option.value,
+    )
+    try:
+      made = (ctypes.c_void_p * 2).from_address(address)
+      first, second = made[0], made[1]
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_drop_QArrayData__std_pair_QArrayData_void',
+          address)
+    return QArrayData._cuteAt(first), second

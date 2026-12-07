@@ -4,7 +4,9 @@ QtTaskTree::QThreadFunctionBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qthreadfunctiontask.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qthreadfunctiontask.h, Qt 6.12.0. Changes made here are lost,
+#  save 'storeFuture', 'd_func', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -38,25 +40,25 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::QThreadFunctionBase that has a ritual
-  and that Python can call so far, 7 names in all: 'setThreadPool',
+  and that Python can call so far, 9 names in all: 'setThreadPool',
   'threadPool', 'setAutoDelayedSync', 'isAutoDelayedSync', 'setSyncSkipped',
-  'isSyncSkipped', 'syncAll'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'isSyncSkipped', 'syncAll', 'storeFuture', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::QThreadFunctionBase::~QThreadFunctionBase()': the
     destructor: Python never removes a C++ QtTaskTree::QThreadFunctionBase.
-  - Qt's 'void QtTaskTree::QThreadFunctionBase::storeFuture(const
-    QFuture<void> &future)': names 'QFuture<void>', which has no cute class
-    yet.
+  - Qt's 'const QThreadFunctionBasePrivate
+    *QtTaskTree::QThreadFunctionBase::d_func() const': takes in Python what
+    'QThreadFunctionBasePrivate *QtTaskTree::QThreadFunctionBase::d_func()'
+    takes.
 
   What has no ritual
   ------------------
 
-  6 of the 16 functions Qt declares: 4 forbidden; 2 the compiler refuses its
-  ritual as it would be written here.
+  4 of the 16 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -69,9 +71,11 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtTaskTree::QThreadFunctionBase.
-  - Each name of Qt's QtTaskTree::QThreadFunctionBase that has no cute
-    function yet, 'd_func', 'storeFuture', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'storeFuture', written by hand, takes a cute 'QFuture' of any type,
+    as C++ makes the QFuture<void> it takes of any QFuture by itself.
+  - 'd_func', written by hand, gives the address of Qt's private data of
+    the object as a number: its class, QThreadFunctionBasePrivate, is
+    defined in Qt's .cpp alone and has no cute class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,42 +278,57 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
+  def d_func(self) -> Optional[int]:
     """
-    - Qt's 'QThreadFunctionBasePrivate
-      *QtTaskTree::QThreadFunctionBase::d_func()': the compiler refuses its
-      ritual as it would be written here: unknown type name
-      'QThreadFunctionBasePrivate'; did you mean
-      'QtTaskTree::QThreadFunctionBasePrivate'?.
-    - Qt's 'const QThreadFunctionBasePrivate
-      *QtTaskTree::QThreadFunctionBase::d_func() const': the compiler refuses
-      its ritual as it would be written here: unknown type name
-      'QThreadFunctionBasePrivate'; did you mean
-      'QtTaskTree::QThreadFunctionBasePrivate'?.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.QThreadFunctionBase.d_func' has no cute function yet. "
-        "Qt's 'QThreadFunctionBasePrivate "
-        "*QtTaskTree::QThreadFunctionBase::d_func()': the compiler refuses "
-        "its ritual as it would be written here: unknown type name "
-        "'QThreadFunctionBasePrivate'; did you mean "
-        "'QtTaskTree::QThreadFunctionBasePrivate'?. Qt's 'const "
-        "QThreadFunctionBasePrivate "
-        "*QtTaskTree::QThreadFunctionBase::d_func() const': the compiler "
-        "refuses its ritual as it would be written here: unknown type name "
-        "'QThreadFunctionBasePrivate'; did you mean "
-        "'QtTaskTree::QThreadFunctionBasePrivate'?.")
+    Calls Qt's 'QThreadFunctionBasePrivate
+    *QtTaskTree::QThreadFunctionBase::d_func()'. Written by hand on
+    2026-12-07, on the ritual the hand edit of 2026-11-25 made compile:
+    'QtTaskTree::QThreadFunctionBasePrivate' is defined in Qt's
+    qthreadfunctiontask.cpp alone (line 61) and has no cute class, so its
+    address is given as a number, as every 'd_func' of such a class is.
 
-  @staticmethod
-  def storeFuture(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qthreadfunctionbase.html#d_func
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QThreadFunctionBasePrivate *', as a
+      number; None when Qt gave back no address.
     """
-    Qt's 'void QtTaskTree::QThreadFunctionBase::storeFuture(const
-    QFuture<void> &future)': names 'QFuture<void>', which has no cute class
-    yet.
+    #  QThreadFunctionBasePrivate *QtTaskTree::QThreadFunctionBase::d_func()
+    return self.uglySide.call(
+        'ritual_ZN10QtTaskTree19QThreadFunctionBase6d_funcEv',
+    )
+
+  @overload(WAIT['QFuture'])
+  def storeFuture(self, future: QFuture) -> None:
     """
-    raise NotImplementedError(
-        "'QtTaskTree.QThreadFunctionBase.storeFuture' has no cute function "
-        "yet. Qt's 'void QtTaskTree::QThreadFunctionBase::storeFuture(const "
-        "QFuture<void> &future)': names 'QFuture<void>', which has no cute "
-        "class yet.")
+    Calls Qt's 'void QtTaskTree::QThreadFunctionBase::storeFuture(const
+    QFuture<void> &future)', a protected function in C++, which
+    'QThreadFunctionTaskAdapter' calls as the task starts: the object
+    keeps the future, and its destructor cancels it and waits for it, or
+    hands it to 'syncAll'. Written by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qthreadfunctionbase.html#storeFuture
+
+    Parameters
+    ----------
+
+    future : QFuture
+      A QFuture of any type. Qt takes a QFuture<void>, which C++ makes of
+      any QFuture by itself: so is it made here, as 'QFuture(future)'
+      makes it, sharing the state of 'future', and handed over by its
+      address. Qt keeps a copy of it.
+    """
+    #  void QtTaskTree::QThreadFunctionBase::storeFuture(const
+    #      QFuture<void> &future)
+    from ..QtCore import QFuture
+    shared = QFuture(future)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree19QThreadFunctionBase11storeFutureERK7QFutu'
+        'reIvE',
+        shared.uglySide.getAddress(),
+    )

@@ -97,6 +97,9 @@
     ],
     "ritual_ZNK14QOpenGLContext15nativeInterfaceIN16QNativeInterface11QEGLContextENS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v": [
       "address", "address"
+    ],
+    "ritual_cute_open_g_l_context_set_texture_functions": [
+      "nothing", "address", "address", "address", "address", "address"
     ]
   }
 }

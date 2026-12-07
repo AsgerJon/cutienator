@@ -4,7 +4,9 @@ QRhiScissor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'scissor', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,14 +34,12 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiScissor that has a ritual and that Python can
-  call so far, 3 names in all: 'setScissor', '__eq__', '__ne__'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  call so far, 4 names in all: 'setScissor', '__eq__', '__ne__', 'scissor'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::array<int, 4> QRhiScissor::scissor() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QRhiScissor::~QRhiScissor()': the destructor: Python removes its
     C++ QRhiScissor by it, and has no other use for it.
 
@@ -55,9 +55,9 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRhiScissor back gives a copy the ritual made for
     Python, in a new cute QRhiScissor.
-  - Each name of Qt's QRhiScissor that has no cute function yet, 'scissor',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's 'scissor', which gives a std::array of four numbers, is written by
+    hand: it gives a list of Python's own, as 'x, y, w, h =
+    scissor.scissor()'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,13 +279,31 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def scissor(*__, **_) -> Never:
+  def scissor(self) -> list:
     """
-    Qt's 'std::array<int, 4> QRhiScissor::scissor() const': gives a type
-    Python has no way to take yet.
+    Gives the rectangle of the scissor, as Qt's 'std::array<int, 4>
+    QRhiScissor::scissor() const': the four numbers Qt gives, x, y, width
+    and height, as a list, as 'x, y, w, h = scissor.scissor()'. Written by
+    hand, on two rituals RitualGenerator writes: the one of the function,
+    which gives the std::array as a new C++ one, and the one that removes
+    it once its numbers are read.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiscissor.html#scissor
+
+    Returns
+    -------
+
+    list
+      '[x, y, w, h]', four ints, a list of Python's own.
     """
-    raise NotImplementedError(
-        "'QRhiScissor.scissor' has no cute function yet. Qt's "
-        "'std::array<int, 4> QRhiScissor::scissor() const': gives a type "
-        "Python has no way to take yet.")
+    import ctypes
+    #  std::array<int, 4> QRhiScissor::scissor() const
+    address = self.uglySide.call('ritual_ZNK11QRhiScissor7scissorEv')
+    try:
+      #  A std::array<int, 4> is four of C's 'int' one after another, with
+      #  nothing before or between them.
+      numbers = list((ctypes.c_int * 4).from_address(address))
+    finally:
+      Rituals.callFrom(
+          'QtGui', 'ritual_drop_QRhiScissor__std_array_int_4', address)
+    return numbers

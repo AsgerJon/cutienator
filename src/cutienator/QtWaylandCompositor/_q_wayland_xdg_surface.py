@@ -5,7 +5,8 @@ QWaylandXdgSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandxdgshell.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'data', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,14 +50,14 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandXdgSurface that has a ritual and that Python
-  can call so far, 25 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 26 names in all: 'metaObject', 'tr', 'd_func',
   'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
   'initialize', 'windowType', 'shell', 'surface', 'toplevel', 'popup',
   'windowGeometry', 'interface', 'interfaceName', 'fromResource',
   'createIntegration', 'shellChanged', 'surfaceChanged', 'toplevelCreated',
   'popupCreated', 'windowGeometryChanged', 'handleSurfaceSizeChanged',
-  'handleBufferScaleChanged'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QWaylandXdgSurface that Python can
+  'handleBufferScaleChanged', 'data'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QWaylandXdgSurface that Python can
   read are attributes, 1 in all: 'm_children'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -69,8 +70,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()
     const': takes in Python what 'QWaylandXdgSurfacePrivate
     *QWaylandXdgSurface::d_func()' takes.
-  - Qt's 'QQmlListProperty<QObject> QWaylandXdgSurface::data()': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -88,9 +87,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandXdgSurface.
-  - Each name of Qt's QWaylandXdgSurface that has no cute function yet,
-    'data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the surface
+    alive; see 'QQmlListProperty'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -850,13 +849,27 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QWaylandXdgSurface24handleBufferScaleChangedEv',
     )
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  def data(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QWaylandXdgSurface::data()': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject> QWaylandXdgSurface::data()': the
+    children QML declares inside the surface, which Qt's 'appendFunction',
+    'countFunction', 'atFunction' and 'clearFunction' keep. Written by
+    hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgsurface.html#data
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this surface alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QWaylandXdgSurface.data' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QWaylandXdgSurface::data()': gives a "
-        "type Python has no way to take yet.")
+    from ..QtCore import QObject
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QWaylandXdgSurface::data()
+    address = self.uglySide.call('ritual_ZN18QWaylandXdgSurface4dataEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtWaylandCompositor',
+        'ritual_drop_QWaylandXdgSurface__QQmlListProperty_QObject')

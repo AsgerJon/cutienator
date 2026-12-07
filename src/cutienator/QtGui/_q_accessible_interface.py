@@ -4,7 +4,9 @@ QAccessibleInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
+#  'relations', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import builtins
@@ -44,23 +46,21 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAccessibleInterface that has a ritual and that
-  Python can call so far, 29 names in all: 'isValid', 'object', 'window',
+  Python can call so far, 30 names in all: 'isValid', 'object', 'window',
   'focusChild', 'childAt', 'parent', 'child', 'childCount', 'indexOfChild',
   'text', 'setText', 'rect', 'role', 'state', 'foregroundColor',
   'backgroundColor', 'textInterface', 'editableTextInterface',
   'valueInterface', 'actionInterface', 'imageInterface', 'tableInterface',
   'tableCellInterface', 'hyperlinkInterface', 'selectionInterface',
   'attributesInterface', 'viewportInterface', 'virtual_hook',
-  'interface_cast'. It can be made from Python, in 1 way; see '__init__'.
+  'interface_cast', 'relations'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleInterface::~QAccessibleInterface()': the destructor:
     Python never removes a C++ QAccessibleInterface.
-  - Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
-    QAccessibleInterface::relations(QAccessible::Relation match) const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -78,9 +78,11 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleInterface.
-  - Each name of Qt's QAccessibleInterface that has no cute function yet,
-    'relations', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'relations', which gives a QList of std::pair, is written by
+    hand: it gives a list of Python of tuples, each the cute interface and
+    the relation, as 'for other, relation in interface.relations(): ...'.
+    A class of a program cannot write it anew yet; see
+    '__virtual_left_out__'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -921,18 +923,75 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
           'le13InterfaceTypeE')
     return self._callAs('QAccessibleInterface', ritual, a0.value)
 
-  @staticmethod
-  def relations(*__, **_) -> Never:
+  @overload()
+  @overload(QAccessible.Relation)
+  def relations(
+      self,
+      match: QAccessible.Relation = QAccessible.AllRelations,
+  ) -> list:
     """
-    Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
-    QAccessibleInterface::relations(QAccessible::Relation match) const':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'QList<std::pair<QAccessibleInterface *,
+    QAccessible::Relation>> QAccessibleInterface::relations(
+    QAccessible::Relation match) const': the interfaces this one stands in
+    a relation to, each with the relation, as a list of tuples: 'for
+    other, relation in interface.relations(QAccessible.Labelled): ...'.
+    Written by hand: Python reads the list Qt gave back pair by pair, by
+    two rituals written by hand, and removes it. A list of Python, as no
+    cute QList holds a pair.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleinterface.html#relations
+
+    Parameters
+    ----------
+
+    match : QAccessible.Relation
+      The relations asked for, a member or a join of members of
+      'QAccessible.RelationFlag', passed on as its number. May be left
+      out, as in Qt: it is then 'QAccessible.AllRelations'.
+
+    Returns
+    -------
+
+    list
+      For each pair Qt gave, in its order, a tuple of the cute object
+      standing for the interface and the relation, a
+      'QAccessible.Relation'. An empty list where there is none.
     """
-    raise NotImplementedError(
-        "'QAccessibleInterface.relations' has no cute function yet. Qt's "
-        "'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> "
-        "QAccessibleInterface::relations(QAccessible::Relation match) "
-        "const': gives a type Python has no way to take yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    #  QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
+    #      QAccessibleInterface::relations(QAccessible::Relation match)
+    #      const
+    ritual = (
+        'ritual_ZNK20QAccessibleInterface9relationsE6QFlagsIN11QAccessible1'
+        '2RelationFlagEE')
+    #  The ritual takes the flags as C++'s 'int', and Qt's 'unsigned int'
+    #  of them, as 'AllRelations', 0xffffffff, crosses as its bits.
+    number = match.value & 0xFFFFFFFF
+    if number >= 2 ** 31:
+      number -= 2 ** 32
+    address = self._callAs('QAccessibleInterface', ritual, number)
+    found = []
+    try:
+      count = Rituals.callFrom(
+          'QtGui', 'ritual_cute_accessible_relations_size', address)
+      relation = ctypes.c_uint(0)
+      for index in range(count):
+        other = Rituals.callFrom(
+            'QtGui', 'ritual_cute_accessible_relation_at', address, index,
+            ctypes.addressof(relation))
+        found.append((
+            QAccessibleInterface._cuteAt(other),
+            QAccessible.Relation(relation.value)))
+    finally:
+      Rituals.callFrom(
+          'QtGui',
+          'ritual_drop_QAccessibleInterface__QList_std_pair_QAccessibleInt'
+          'erface_QAccessible_Relation',
+          address)
+    return found
 
 
 #  Qt's 'QList<QAccessibleInterface *>': the list of QAccessibleInterface,

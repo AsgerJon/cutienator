@@ -3,10 +3,14 @@
 //  Edited by hand on 2026-11-25: 'd_func' gives the private class as
 //  QtTaskTree::<Class>Private, as the compiler needs it written.
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_setup_storage_handler, for
+//  QTaskTree.setupStorageHandler.
 #include <QtTaskTree/qtasktree.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <functional>
+#include <memory>
 
 //  Only a class built on QtTaskTree::QTaskTree may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -477,4 +481,40 @@ void ritual_ZN10QtTaskTree9QTaskTree19setupStorageHandlerERKNS_11StorageBaseERKS
     const QtTaskTree::StorageBase::StorageHandler *setupHandler,
     const QtTaskTree::StorageBase::StorageHandler *doneHandler) {
   self->setupStorageHandler(*storage, *setupHandler, *doneHandler);
+}
+
+//  void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
+//      &storage, const StorageBase::StorageHandler &setupHandler, const
+//      StorageBase::StorageHandler &doneHandler), written by hand on
+//  2026-12-06, for QTaskTree.setupStorageHandler. One handler a call:
+//  'which' says where it goes (0 the setup handler, 1 the done handler)
+//  and the other place is the empty std::function, which Qt passes over,
+//  so two calls do what one call with both does. The handler is a functor
+//  of C++ calling 'call' with 'key' and the address of the storage struct
+//  Qt hands it. Qt keeps it in the task tree until the tree goes or
+//  another handler of the storage takes its place, and Python its
+//  function as long: 'drop' is called with 'key' when the last copy goes,
+//  which the shared pointer counts; each handler has a key of its own, so
+//  one let go is let go at once. Without 'call', Qt is handed two empty
+//  functions, as C++ handing it no handler.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_setup_storage_handler(
+    void (*call)(void *, void *),
+    void (*drop)(void *),
+    void *key,
+    QtTaskTree::QTaskTree *self,
+    const QtTaskTree::StorageBase *storage,
+    int which) {
+  const QtTaskTree::StorageBase::StorageHandler none;
+  if (!call) {
+    self->setupStorageHandler(*storage, none, none);
+    return;
+  }
+  std::shared_ptr<void> held(key, drop);
+  const QtTaskTree::StorageBase::StorageHandler handler =
+      [call, held](void *data) { call(held.get(), data); };
+  if (which == 0)
+    self->setupStorageHandler(*storage, handler, none);
+  else
+    self->setupStorageHandler(*storage, none, handler);
 }

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qobjectdefs_impl.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qobjectdefs_impl.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_slot_obj_shared_ptr_get, for SlotObjSharedPtr.get, written
+//  by hand on 2026-12-06 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qobjectdefs.h>
 
 //  QtPrivate::SlotObjSharedPtr::SlotObjSharedPtr()
@@ -67,4 +70,15 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK9QtPrivate16SlotObjSharedPtrcvbEv(
     const QtPrivate::SlotObjSharedPtr *self) {
   return self->operator bool();
+}
+
+//  Added by hand on 2026-12-06, for SlotObjSharedPtr.get: Qt's 'auto
+//  QtPrivate::SlotObjSharedPtr::get() const', whose type C++ works out
+//  from its body, 'obj.get()' of the SlotObjUniquePtr inside: a
+//  'QtPrivate::QSlotObjectBase *', which the ritual names as it is. The
+//  slot object stays the pointer's; nullptr where it holds none.
+extern "C" Q_DECL_EXPORT
+QtPrivate::QSlotObjectBase *ritual_cute_slot_obj_shared_ptr_get(
+    const QtPrivate::SlotObjSharedPtr *self) {
+  return self->get();
 }

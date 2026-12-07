@@ -4,7 +4,10 @@ Qt3DRender::QTextureData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qtexturedata.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qtexturedata.h, Qt 6.12.0. Changes made here are lost, save
+#  'addImageData', 'imageData', written by hand on 2026-12-06, and
+#  'd_func', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +20,7 @@ from ..occult import Rituals
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QTextureData(CuteMixin, metaclass=MetaCute):
@@ -33,7 +36,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureData that has a ritual and that
-  Python can call so far, 30 names in all: 'target', 'setTarget', 'format',
+  Python can call so far, 33 names in all: 'target', 'setTarget', 'format',
   'setFormat', 'width', 'setWidth', 'height', 'setHeight', 'depth',
   'setDepth', 'layers', 'setLayers', 'isAutoMipMapGenerationEnabled',
   'setAutoMipMapGenerationEnabled', 'maximumAnisotropy',
@@ -41,7 +44,8 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   'magnificationFilter', 'setMagnificationFilter', 'wrapModeX',
   'setWrapModeX', 'wrapModeY', 'setWrapModeY', 'wrapModeZ', 'setWrapModeZ',
   'comparisonFunction', 'setComparisonFunction', 'comparisonMode',
-  'setComparisonMode'. It can be made from Python, in 2 ways; see '__init__'.
+  'setComparisonMode', 'imageData', 'addImageData', 'd_func'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,17 +53,15 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::QTextureData::~QTextureData()': the destructor: Python
     removes its C++ Qt3DRender::QTextureData by it, and has no other use for
     it.
-  - Qt's 'QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void Qt3DRender::QTextureData::addImageData(const
-    QTextureImageDataPtr &imageData)': names
-    'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.
+  - Qt's 'const QTextureDataPrivate *Qt3DRender::QTextureData::d_func()
+    const': takes in Python what 'QTextureDataPrivate
+    *Qt3DRender::QTextureData::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 37 functions Qt declares: 2 the compiler refuses its ritual as it
-  would be written here.
+  None of the 37 functions Qt declares: the compiler refused the two rituals
+  of 'd_func' as RitualGenerator wrote them, and they are written by hand.
 
   What to expect
   --------------
@@ -73,9 +75,12 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt3DRender::QTextureData back gives a copy the ritual
     made for Python, in a new cute Qt3DRender::QTextureData.
-  - Each name of Qt's Qt3DRender::QTextureData that has no cute function yet,
-    'addImageData', 'd_func', 'imageData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'd_func' is written by hand: it gives the address of the
+    QTextureDataPrivate, a class with no cute class, as a number.
+  - 'addImageData' and 'imageData' are written by hand: Qt's
+    QTextureImageDataPtr is the cute image data itself, as
+    'addImageData(data)', and the QList of them 'imageData()' gives is a
+    list of cute image data.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,49 +826,117 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def addImageData(*__, **_) -> Never:
+  @overload(Qt3DRender.QTextureImageData)
+  @overload(type(None))
+  def addImageData(
+      self,
+      imageData: Optional[Qt3DRender.QTextureImageData],
+  ) -> None:
     """
-    Qt's 'void Qt3DRender::QTextureData::addImageData(const
-    QTextureImageDataPtr &imageData)': names
-    'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTextureData.addImageData' has no cute function yet. "
-        "Qt's 'void Qt3DRender::QTextureData::addImageData(const "
-        "QTextureImageDataPtr &imageData)': names "
-        "'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.")
+    Adds image data to the texture data, Qt's 'void
+    Qt3DRender::QTextureData::addImageData(const QTextureImageDataPtr
+    &imageData)'. Written by hand: Qt's QTextureImageDataPtr, a
+    QSharedPointer<QTextureImageData>, is the cute image data itself.
 
-  @staticmethod
-  def d_func(*__, **_) -> Never:
-    """
-    - Qt's 'QTextureDataPrivate *Qt3DRender::QTextureData::d_func()': the
-      compiler refuses its ritual as it would be written here: unknown type
-      name 'QTextureDataPrivate'; did you mean
-      'Qt3DRender::QTextureDataPrivate'?.
-    - Qt's 'const QTextureDataPrivate *Qt3DRender::QTextureData::d_func()
-      const': the compiler refuses its ritual as it would be written here:
-      unknown type name 'QTextureDataPrivate'; did you mean
-      'Qt3DRender::QTextureDataPrivate'?.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTextureData.d_func' has no cute function yet. Qt's "
-        "'QTextureDataPrivate *Qt3DRender::QTextureData::d_func()': the "
-        "compiler refuses its ritual as it would be written here: unknown "
-        "type name 'QTextureDataPrivate'; did you mean "
-        "'Qt3DRender::QTextureDataPrivate'?. Qt's 'const "
-        "QTextureDataPrivate *Qt3DRender::QTextureData::d_func() const': "
-        "the compiler refuses its ritual as it would be written here: "
-        "unknown type name 'QTextureDataPrivate'; did you mean "
-        "'Qt3DRender::QTextureDataPrivate'?.")
+    Qt keeps the pointer, so the image data is shared with Qt, not
+    copied: a change made through the cute object later is seen by Qt.
+    Image data Python made is handed over to that pointer the first time,
+    and from then on lives as long as Python or Qt holds it; see
+    'CuteMixin._sharedOf'.
 
-  @staticmethod
-  def imageData(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturedata.html#addImageData
+
+    Parameters
+    ----------
+
+    imageData : Optional[Qt3DRender.QTextureImageData]
+      The image data. None is passed on as a pointer to none, as C++ may
+      pass one: Qt keeps it in the list, and its renderers read each of
+      the list without asking whether it is there, as in C++.
+
+    Raises
+    ------
+
+    TypeError
+      The image data is not Python's alone: Qt holds it by its address,
+      and a shared pointer would remove it a second time.
     """
-    Qt's 'QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData()
-    const': gives a type Python has no way to take yet.
+    #  Qt3DRender::QTextureImageDataPtr, by the rituals of the one tag of
+    #  that pointer, which QTextureDataUpdate's file has.
+    held = self._sharedOf(
+        imageData, 'Qt3DRender',
+        'Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData')
+    #  void Qt3DRender::QTextureData::addImageData(const
+    #      QTextureImageDataPtr &imageData)
+    self.uglySide.call('ritual_cute_texture_data_add_image_data', held)
+
+  def d_func(self) -> Optional[int]:
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QTextureData.imageData' has no cute function yet. Qt's "
-        "'QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData() "
-        "const': gives a type Python has no way to take yet.")
+    Calls Qt's 'QTextureDataPrivate *Qt3DRender::QTextureData::d_func()',
+    which gives the inside of the texture data: where its
+    QTextureDataPrivate is. Written by hand on 2026-12-07. The compiler
+    refused the ritual as RitualGenerator first wrote it, as it named
+    'QTextureDataPrivate' without its namespace; the ritual file names it
+    'Qt3DRender::QTextureDataPrivate' since 2026-11-25, and this calls
+    that ritual. QTextureDataPrivate is a class Qt writes in
+    qtexturedata.cpp alone, and has no cute class: what Python gets is its
+    address, as a number, as for every 'd_func' whose class has none.
+    Qt's 'const' form, 'd_func() const', gives the same address; Python
+    has no const objects, so this one name stands for both.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qtexturedata.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'QTextureDataPrivate *', as a number;
+      None when Qt gave back no address. A QTextureData made by Python
+      always has one, from its constructor on.
+    """
+    #  QTextureDataPrivate *Qt3DRender::QTextureData::d_func()
+    return self.uglySide.call(
+        'ritual_ZN10Qt3DRender12QTextureData6d_funcEv')
+
+  def imageData(self) -> list:
+    """
+    Gives the image data of the texture data, Qt's
+    'QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData()
+    const'. Written by hand: the QList of C++ is a Python list, made anew
+    at each call, and each QTextureImageDataPtr of it the cute image data
+    it points at, or None where it points at none.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturedata.html#imageData
+
+    Returns
+    -------
+
+    list
+      A list of Qt3DRender.QTextureImageData and None, in Qt's order. Each
+      holds a QSharedPointer of its own, so the image data lives as long
+      as Python holds it; image data that was handed to Qt is the very
+      cute object that was.
+    """
+    #  QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData()
+    #      const
+    images = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender12QTextureData9imageDataEv')
+    tag = 'Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData'
+    try:
+      count = Rituals.callFrom(
+          'Qt3DRender', 'ritual_cute_texture_image_data_list_size', images)
+      found = []
+      for index in range(count):
+        held = Rituals.callFrom(
+            'Qt3DRender', 'ritual_cute_texture_image_data_list_at', images,
+            index)
+        found.append(Qt3DRender.QTextureImageData._cuteShared(
+            held, 'Qt3DRender', tag))
+    finally:
+      Rituals.callFrom(
+          'Qt3DRender',
+          'ritual_drop_Qt3DRender_QTextureData__QList_Qt3DRender_QTextureIm'
+          'ageDataPtr', images)
+    return found

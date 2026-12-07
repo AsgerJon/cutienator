@@ -4,7 +4,9 @@ QOpenGLFunctionsPrivate binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qopenglfunctions.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qopenglfunctions.h, Qt 6.12.0. Changes made here are lost, save
+#  'init', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,7 +34,8 @@ class QOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QOpenGLFunctionsPrivate yet. It can be made from
+  Every function of Qt's QOpenGLFunctionsPrivate that has a ritual and that
+  Python can call so far, 1 name in all: 'init'. It can be made from
   Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -45,7 +48,7 @@ class QOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -60,9 +63,11 @@ class QOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLFunctionsPrivate back gives a copy the ritual
     made for Python, in a new cute QOpenGLFunctionsPrivate.
-  - Each name of Qt's QOpenGLFunctionsPrivate that has no cute function yet,
-    'init', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'init', which Qt's library has no name for, is written by hand on
+    a copy of Qt's code: 'functions.init(context)' fills the functions of
+    the C++ object from the context, as Qt's does. It takes a
+    QOpenGLContext only, and refuses anything else, None among them, with
+    'TypeException': Qt asks the context for every function.
   """
 
   #  The classes Qt writes inside QOpenGLFunctionsPrivate, each a class in
@@ -2741,17 +2746,41 @@ class QOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def init(*__, **_) -> Never:
+  def init(self, context: QOpenGLContext) -> None:
     """
-    Qt's 'void QOpenGLFunctionsPrivate::init(QOpenGLContext *context)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: expected '(' for function-style cast or type
-    construction.
+    Fills the functions of OpenGL this object holds from a context, each
+    found by its name, or by its name with one of the common extensions
+    after it, and nothing where the context has none, as Qt's 'void
+    QOpenGLFunctionsPrivate::init(QOpenGLContext *context)'. Written by
+    hand, on the hand ritual 'ritual_cute_open_gl_functions_private_init':
+    Qt's library has no name for the function, and its code, a macro of
+    qopenglfunctions.cpp on a static helper of that file, does not compile
+    apart from it, so the ritual holds a copy of both.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctionsprivate.html
+
+    Parameters
+    ----------
+
+    context : QOpenGLContext
+      Passed on as the address of its C++ object. Qt asks it for each
+      function while the call runs and keeps nothing of it, so a context
+      Python owns stays Python's. A context that is not created yet gives
+      no function at all.
+
+    Raises
+    ------
+
+    TypeException
+      'context' is no QOpenGLContext, None among them: Qt asks the context
+      for every function, and C++ would end the program on no context.
     """
-    raise NotImplementedError(
-        "'QOpenGLFunctionsPrivate.init' has no cute function yet. Qt's "
-        "'void QOpenGLFunctionsPrivate::init(QOpenGLContext *context)': "
-        "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: expected '(' for function-style "
-        "cast or type construction.")
+    from worktoy.waitaminute import TypeException
+    from . import QOpenGLContext
+    if not isinstance(context, QOpenGLContext):
+      raise TypeException('context', context, QOpenGLContext)
+    #  void QOpenGLFunctionsPrivate::init(QOpenGLContext *context)
+    self.uglySide.call(
+        'ritual_cute_open_gl_functions_private_init',
+        CuteMixin._valueOf(context))

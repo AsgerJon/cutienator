@@ -4,7 +4,9 @@ QtSharedPointer::ExternalRefCountData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qsharedpointer_impl.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qsharedpointer_impl.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,13 +14,13 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT, CuteNum
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QObject
+  from . import Qt, QObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -40,11 +42,10 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtSharedPointer::ExternalRefCountData that has a
   ritual and that Python can call so far, 4 names in all: 'destroy',
-  'getAndRef', 'setQObjectShared', 'checkQObjectShared'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QtSharedPointer::ExternalRefCountData that
-  Python can read are attributes, 1 in all: 'destroyer'; see the section
-  'NAMESPACE'.
+  'getAndRef', 'setQObjectShared', 'checkQObjectShared'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtSharedPointer::ExternalRefCountData that Python can read are
+  attributes, 1 in all: 'destroyer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,8 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 2 the class keeps 'new' to itself, so no
-  ritual can make one; 2 takes any number of arguments; 1 forbidden.
+  3 of the 13 functions Qt declares: 2 takes any number of arguments; 1
+  forbidden.
 
   What to expect
   --------------
@@ -78,10 +79,15 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QtSharedPointer::ExternalRefCountData.
-  - Each name of Qt's QtSharedPointer::ExternalRefCountData that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Python never removes the C++ QtSharedPointer::ExternalRefCountData,
+    one it makes included. In C++ the last QSharedPointer or QWeakPointer
+    holding one removes it, by its counts; Python has none to hand it to,
+    so one Python makes stays until the program ends. Removing it while
+    its counts are not 0 would fail Qt's own checks.
+  - Its constructors are written by hand: the class keeps 'new' to
+    itself, and the rituals make one as Qt's own 'getAndRef' does, by
+    the global 'operator new' and Qt's placement 'new'. A destroyer is
+    the address of a function of C, as 'destroyer' reads it, or None.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,25 +215,100 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(int)
+  @overload(NoneType)
+  def __init__(self, d: Optional[int]) -> None:
     """
-    - Qt's 'QtSharedPointer::ExternalRefCountData::ExternalRefCountData(
-      DestroyerFn d)': the class keeps 'new' to itself, so no ritual can make
-      one.
-    - Qt's 'QtSharedPointer::ExternalRefCountData::ExternalRefCountData(Qt::
-      Initialization a0)': the class keeps 'new' to itself, so no ritual can
-      make one.
+    Notes what was given, for Qt's
+    'QtSharedPointer::ExternalRefCountData::ExternalRefCountData(DestroyerFn
+    d)', which is called at the first use: both counts are 1, and 'destroy'
+    calls 'd' with the address of this C++ object. Written by hand on
+    2026-12-07: the class keeps 'new' to itself, so the ritual makes one by
+    the global 'operator new' and Qt's placement 'new', as Qt's own
+    'getAndRef' does.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtsharedpointer-externalrefcountdata.html
+
+    Parameters
+    ----------
+
+    d : Optional[int]
+      The address of a function of C taking the address of an
+      ExternalRefCountData and giving nothing, as 'destroyer' reads it, or
+      as 'ctypes.cast(function, ctypes.c_void_p).value' gives it for a
+      function 'ctypes.CFUNCTYPE' makes; that function is to be kept by
+      the program as long as this object may call it. None, or 0, is
+      passed on as no function, as C++ takes 'nullptr': 'destroy' then
+      crashes, as in C++.
+
+    Raises
+    ------
+
+    TypeException
+      'd' is a bool: Qt takes no truth value as a function.
+
+    OverflowError
+      'd' is below 0 or above the largest address of the machine.
     """
-    raise NotImplementedError(
-        "'QtSharedPointer.ExternalRefCountData.__init__' has no cute "
-        "function yet. Qt's "
-        "'QtSharedPointer::ExternalRefCountData::ExternalRefCountData(Destro"
-        "yerFn d)': the class keeps 'new' to itself, so no ritual can make "
-        "one. Qt's "
-        "'QtSharedPointer::ExternalRefCountData::ExternalRefCountData(Qt::In"
-        "itialization a0)': the class keeps 'new' to itself, so no ritual "
-        "can make one.")
+    import ctypes
+    from worktoy.waitaminute import TypeException
+    if isinstance(d, bool):
+      raise TypeException('d', d, int, NoneType)
+    if d is not None and not 0 <= d < 2 ** (8 * ctypes.sizeof(
+        ctypes.c_void_p)):
+      infoSpec = """An address is a whole number from 0 to %d, but
+      received %d."""
+      info = infoSpec % (2 ** (8 * ctypes.sizeof(ctypes.c_void_p)) - 1, d)
+      raise OverflowError(' '.join(info.split()))
+    #  QtSharedPointer::ExternalRefCountData::ExternalRefCountData(
+    #      DestroyerFn d)
+    self._noteCreation(ExternalRefCountData, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN15QtSharedPointer20ExternalRefCountDataC2EPFvPS0_E',
+        d or None,
+    ))
+
+  @overload(CuteNum)
+  def __init__(self, a0: Qt.Initialization) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtSharedPointer::ExternalRefCountData::ExternalRefCountData(Qt::
+    Initialization a0)', which is called at the first use: Qt sets
+    nothing, so the counts and 'destroyer' hold what the memory held.
+    Written by hand on 2026-12-07: the class keeps 'new' to itself, so the
+    ritual makes one by the global 'operator new' and Qt's placement
+    'new', as Qt's own 'getAndRef' does. The signature names every enum,
+    as the file brings in no 'Qt' of its own; any other enum than
+    'Qt.Initialization' is refused here, as C++ refuses it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtsharedpointer-externalrefcountdata.html
+
+    Parameters
+    ----------
+
+    a0 : Qt.Initialization
+      'Qt.Initialization.Uninitialized', passed on as its number.
+
+    Raises
+    ------
+
+    TypeException
+      'a0' is a member of another enum than 'Qt.Initialization'.
+    """
+    from worktoy.waitaminute import TypeException
+    from . import Qt
+    if not isinstance(a0, Qt.Initialization):
+      raise TypeException('a0', a0, Qt.Initialization)
+    #  QtSharedPointer::ExternalRefCountData::ExternalRefCountData(Qt::
+    #      Initialization a0)
+    self._noteCreation(ExternalRefCountData, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN15QtSharedPointer20ExternalRefCountDataC2EN2Qt14Initiali'
+        'zationE',
+        a0.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

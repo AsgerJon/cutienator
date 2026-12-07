@@ -4,7 +4,9 @@ QOpenGLTexture binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopengltexture.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopengltexture.h, Qt 6.12.0. Changes made here are lost, save
+#  'levelOfDetailRange', 'minMagFilters', 'mipLevelRange', written by hand
+#  on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtGui import QColor, QImage
   from . import QOpenGLPixelTransferOptions, QOpenGLTexturePrivate
@@ -43,7 +45,7 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTexture that has a ritual and that Python can
-  call so far, 67 names in all: 'target', 'create', 'destroy', 'isCreated',
+  call so far, 70 names in all: 'target', 'create', 'destroy', 'isCreated',
   'textureId', 'bind', 'release', 'isBound', 'boundTextureId', 'setFormat',
   'format', 'setSize', 'width', 'height', 'depth', 'setMipLevels',
   'mipLevels', 'maximumMipLevels', 'setLayers', 'layers', 'faces',
@@ -61,17 +63,14 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   'setBorderColor', 'borderColor', 'setMinimumLevelOfDetail',
   'minimumLevelOfDetail', 'setMaximumLevelOfDetail', 'maximumLevelOfDetail',
   'setLevelOfDetailRange', 'setLevelofDetailBias', 'levelofDetailBias',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func', 'levelOfDetailRange', 'minMagFilters', 'mipLevelRange'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOpenGLTexture::~QOpenGLTexture()': the destructor: Python never
     removes a C++ QOpenGLTexture.
-  - Qt's 'std::pair<int, int> QOpenGLTexture::mipLevelRange() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'std::pair<Filter, Filter> QOpenGLTexture::minMagFilters() const':
-    gives a type Python has no way to take yet.
   - Qt's 'void QOpenGLTexture::setBorderColor(uint r, uint g, uint b, uint
     a)': takes in Python what 'void QOpenGLTexture::setBorderColor(int r, int
     g, int b, int a)' takes.
@@ -81,8 +80,6 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     Python what 'QColor QOpenGLTexture::borderColor() const' takes.
   - Qt's 'void QOpenGLTexture::borderColor(unsigned int *border) const':
     takes in Python what 'QColor QOpenGLTexture::borderColor() const' takes.
-  - Qt's 'std::pair<float, float> QOpenGLTexture::levelOfDetailRange()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug dbg, const QOpenGLTexture *t)': an
     operator between other classes, written inside this one.
   - Qt's 'const QOpenGLTexturePrivate *QOpenGLTexture::d_func() const': takes
@@ -104,9 +101,10 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLTexture.
-  - Each name of Qt's QOpenGLTexture that has no cute function yet,
-    'levelOfDetailRange', 'minMagFilters', 'mipLevelRange', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's functions giving a std::pair, 'levelOfDetailRange',
+    'minMagFilters', 'mipLevelRange', are written by hand, on hand rituals
+    writing the two members to two numbers Python hands over: each gives a
+    tuple of two, as 'texture.mipLevelRange()' gives '(0, 1000)'.
   """
 
   #  The enums Qt writes inside QOpenGLTexture, each a class in here as in
@@ -3027,39 +3025,97 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     from . import QOpenGLTexturePrivate
     return QOpenGLTexturePrivate._cuteAt(address)
 
-  @staticmethod
-  def levelOfDetailRange(*__, **_) -> Never:
+  def levelOfDetailRange(self) -> Tuple[float, float]:
     """
-    Qt's 'std::pair<float, float> QOpenGLTexture::levelOfDetailRange()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexture.levelOfDetailRange' has no cute function yet. Qt's "
-        "'std::pair<float, float> QOpenGLTexture::levelOfDetailRange() "
-        "const': gives a type Python has no way to take yet.")
+    Calls Qt's 'std::pair<float, float> QOpenGLTexture::levelOfDetailRange()
+    const': the least and the greatest level of detail, as
+    'minimumLevelOfDetail' and 'maximumLevelOfDetail' give them. Written by
+    hand, on the hand ritual 'ritual_cute_texture_level_of_detail_range',
+    which writes the two members of Qt's pair to two numbers Python hands
+    over.
 
-  @staticmethod
-  def minMagFilters(*__, **_) -> Never:
-    """
-    Qt's 'std::pair<Filter, Filter> QOpenGLTexture::minMagFilters() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexture.minMagFilters' has no cute function yet. Qt's "
-        "'std::pair<Filter, Filter> QOpenGLTexture::minMagFilters() const': "
-        "gives a type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#levelOfDetailRange
 
-  @staticmethod
-  def mipLevelRange(*__, **_) -> Never:
-    """
-    Qt's 'std::pair<int, int> QOpenGLTexture::mipLevelRange() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTexture.mipLevelRange' has no cute function yet. Qt's "
-        "'std::pair<int, int> QOpenGLTexture::mipLevelRange() const': gives "
-        "a type Python has no way to take yet.")
+    Returns
+    -------
 
+    Tuple[float, float]
+      Qt's pair as a tuple: its 'first', the least level of detail, then its
+      'second', the greatest; each a float of C as Qt keeps it.
+    """
+    #  std::pair<float, float> QOpenGLTexture::levelOfDetailRange() const
+    import ctypes
+    minimum = ctypes.c_float()
+    maximum = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_cute_texture_level_of_detail_range',
+        ctypes.addressof(minimum), ctypes.addressof(maximum),
+    )
+    return (minimum.value, maximum.value)
+
+  def minMagFilters(self) -> Tuple[Filter, Filter]:
+    """
+    Calls Qt's 'std::pair<Filter, Filter> QOpenGLTexture::minMagFilters()
+    const': the minification and the magnification filter, as
+    'minificationFilter' and 'magnificationFilter' give them. Written by
+    hand, on the hand ritual 'ritual_cute_texture_min_mag_filters', which
+    writes the two members of Qt's pair, as numbers, to two numbers Python
+    hands over.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#minMagFilters
+
+    Returns
+    -------
+
+    Tuple[Filter, Filter]
+      Qt's pair as a tuple: its 'first', the minification filter, then its
+      'second', the magnification filter; each the member standing for the
+      number Qt gave back, or for a number Qt gives no name the member
+      without a name that 'Filter(number)' gives.
+    """
+    #  std::pair<Filter, Filter> QOpenGLTexture::minMagFilters() const
+    import ctypes
+    minificationFilter = ctypes.c_int()
+    magnificationFilter = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_cute_texture_min_mag_filters',
+        ctypes.addressof(minificationFilter),
+        ctypes.addressof(magnificationFilter),
+    )
+    return (
+        QOpenGLTexture.Filter(minificationFilter.value),
+        QOpenGLTexture.Filter(magnificationFilter.value),
+    )
+
+  def mipLevelRange(self) -> Tuple[int, int]:
+    """
+    Calls Qt's 'std::pair<int, int> QOpenGLTexture::mipLevelRange() const':
+    the base and the greatest mipmap level, as 'mipBaseLevel' and
+    'mipMaxLevel' give them. Written by hand, on the hand ritual
+    'ritual_cute_texture_mip_level_range', which writes the two members of
+    Qt's pair to two numbers Python hands over.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexture.html#mipLevelRange
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      Qt's pair as a tuple: its 'first', the base level, then its 'second',
+      the greatest level.
+    """
+    #  std::pair<int, int> QOpenGLTexture::mipLevelRange() const
+    import ctypes
+    baseLevel = ctypes.c_int()
+    maxLevel = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_cute_texture_mip_level_range',
+        ctypes.addressof(baseLevel), ctypes.addressof(maxLevel),
+    )
+    return (baseLevel.value, maxLevel.value)
 
 #  Qt's 'QMultiHash<QOpenGLContext *, QOpenGLTexture *>', which
 #  'QMultiHash[QOpenGLContext, QOpenGLTexture]' gives. It is completed here,

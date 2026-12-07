@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h, Qt 6.12.0. Changes made here
-//  are lost. Edited by hand on 2026-12-06: ritual_cute_surface_role.
+//  are lost, save 'ritual_cute_surface_role',
+//  'ritual_cute_surface_role_held', written by hand on 2026-12-06 and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(wayland)
@@ -560,6 +562,50 @@ void *ritual_cute_surface_role(
     return self->surfaceRole<zwp_fullscreen_shell_v1>();
   if (wanted == "wl_shell_surface")
     return self->surfaceRole<wl_shell_surface>();
+  return nullptr;
+}
+
+//  Written by hand on 2026-12-06, for _surfaceRole: the address the
+//  std::any of Qt's 'std::any
+//  QNativeInterface::Private::QWaylandWindow::_surfaceRole() const' holds.
+//  Qt's own Wayland code puts in it the address of a Wayland object of
+//  one of the structs below, that of the window's subsurface or the role
+//  its shell integration gives (qwaylandwindow.cpp and the shell
+//  integrations of qtbase and qtwayland), or nothing. A std::any gives
+//  what it holds only to one who names its type, so each is tried by
+//  name. 'held' is set to 1 where it holds one of them, 0 where it holds
+//  nothing, and -1 where it holds a type none of them is, as a shell
+//  integration Qt did not write may give: Python refuses that one.
+struct ivi_surface;
+struct zqt_shell_surface_v1;
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_surface_role_held(
+    const QNativeInterface::Private::QWaylandWindow *self,
+    int *held) {
+  const std::any role = self->_surfaceRole();
+  *held = 1;
+  if (!role.has_value()) {
+    *held = 0;
+    return nullptr;
+  }
+  if (wl_subsurface *const *found = std::any_cast<wl_subsurface *>(&role))
+    return *found;
+  if (xdg_toplevel *const *found = std::any_cast<xdg_toplevel *>(&role))
+    return *found;
+  if (xdg_popup *const *found = std::any_cast<xdg_popup *>(&role))
+    return *found;
+  if (zwp_fullscreen_shell_v1 *const *found =
+          std::any_cast<zwp_fullscreen_shell_v1 *>(&role))
+    return *found;
+  if (wl_shell_surface *const *found =
+          std::any_cast<wl_shell_surface *>(&role))
+    return *found;
+  if (ivi_surface *const *found = std::any_cast<ivi_surface *>(&role))
+    return *found;
+  if (zqt_shell_surface_v1 *const *found =
+          std::any_cast<zqt_shell_surface_v1 *>(&role))
+    return *found;
+  *held = -1;
   return nullptr;
 }
 

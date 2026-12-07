@@ -1,11 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qcryptographichash.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qcryptographichash.h, Qt 6.12.0. Edited by hand on 2026-12-06:
+//  ritual_cute_hash_into and ritual_cute_hash_into_parts, for
+//  QCryptographicHash.hashInto. Kept as it is when the generator runs
+//  again.
 #include <QtCore/qcryptographichash.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/QByteArrayView>
 #include <QtCore/QSpan>
 #include <cstddef>
+#include <vector>
 
 //  QCryptographicHash::QCryptographicHash(Algorithm method)
 extern "C" Q_DECL_EXPORT
@@ -203,6 +207,71 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QCryptographicHash17supportsAlgorithmENS_9AlgorithmE(
     QCryptographicHash::Algorithm method) {
   return QCryptographicHash::supportsAlgorithm(method);
+}
+
+//  Added by hand on 2026-12-06, for QCryptographicHash.hashInto: Qt's
+//  'QByteArrayView QCryptographicHash::hashInto(QSpan<char> buffer,
+//  QByteArrayView data, Algorithm method)' and the same with
+//  'QSpan<uchar> buffer'. Python has no QSpan: it hands over where its
+//  memory begins and its size, of which the span is made here, and
+//  'elements' says what the memory holds, 'char' (0) or 'uchar' (1), as
+//  C++ picks the form by the type of the span. The view Qt gives back
+//  shows the hash in 'buffer', or is a null one where 'buffer' is too
+//  small; Python owns it.
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_cute_hash_into(
+    void *buffer,
+    qsizetype size,
+    int elements,
+    const QByteArrayView *data,
+    QCryptographicHash::Algorithm method) {
+  if (elements == 1) {
+    return new QByteArrayView(
+        QCryptographicHash::hashInto(
+            QSpan<uchar>(static_cast<uchar *>(buffer), size),
+            *data,
+            method));
+  }
+  return new QByteArrayView(
+      QCryptographicHash::hashInto(
+          QSpan<char>(static_cast<char *>(buffer), size),
+          *data,
+          method));
+}
+
+//  Added by hand on 2026-12-06, for QCryptographicHash.hashInto: Qt's
+//  'QByteArrayView QCryptographicHash::hashInto(QSpan<char> buffer,
+//  QSpan<const QByteArrayView> data, Algorithm method)' and the same with
+//  'QSpan<uchar> buffer'. The memory as for ritual_cute_hash_into; the
+//  views to hash come as an array of their addresses and its count, as
+//  Python holds each view in a cute object of its own: they are copied
+//  into one row here, of which the span of views is made.
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_cute_hash_into_parts(
+    void *buffer,
+    qsizetype size,
+    int elements,
+    const QByteArrayView *const *data,
+    qsizetype count,
+    QCryptographicHash::Algorithm method) {
+  std::vector<QByteArrayView> parts;
+  parts.reserve(static_cast<std::size_t>(count));
+  for (qsizetype index = 0; index < count; ++index)
+    parts.push_back(*data[index]);
+  const QSpan<const QByteArrayView> views(
+      parts.data(), static_cast<qsizetype>(parts.size()));
+  if (elements == 1) {
+    return new QByteArrayView(
+        QCryptographicHash::hashInto(
+            QSpan<uchar>(static_cast<uchar *>(buffer), size),
+            views,
+            method));
+  }
+  return new QByteArrayView(
+      QCryptographicHash::hashInto(
+          QSpan<char>(static_cast<char *>(buffer), size),
+          views,
+          method));
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

@@ -4,7 +4,9 @@ Qt3DInput::QWheelEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DInput/qmouseevent.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DInput/qmouseevent.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -40,8 +42,7 @@ class QWheelEvent(QObject):
   Every function of Qt's Qt3DInput::QWheelEvent that has a ritual and that
   Python can call so far, 10 names in all: 'metaObject', 'tr', 'x', 'y',
   'angleDelta', 'buttons', 'modifiers', 'isAccepted', 'setAccepted', 'type'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +57,7 @@ class QWheelEvent(QObject):
   What has no ritual
   ------------------
 
-  3 of the 16 functions Qt declares: 2 not a gap; 1 the compiler refuses its
-  ritual as it would be written here.
+  2 of the 16 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -73,9 +73,9 @@ class QWheelEvent(QObject):
   - Qt tells when it has removed the C++ Qt3DInput::QWheelEvent. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QWheelEvent that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - '__init__' is written by hand: the compiler refused the ritual as
+    RitualGenerator wrote it, and a hand ritual makes the event, of a
+    QWheelEvent of QtGui, as 'Qt3DInput.QWheelEvent(event)'.
   """
 
   #  The enums Qt writes inside Qt3DInput::QWheelEvent, each a class in here
@@ -333,19 +333,48 @@ class QWheelEvent(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QEvent)
+  def __init__(self, e: QEvent) -> None:
     """
-    Qt's 'Qt3DInput::QWheelEvent::QWheelEvent(const ::QWheelEvent &e)': the
-    compiler refuses its ritual as it would be written here: no matching
-    constructor for initialization of 'CuteQt3DInput_QWheelEvent'.
+    Notes what was given, for Qt's
+    'Qt3DInput::QWheelEvent::QWheelEvent(const ::QWheelEvent &e)', which is
+    called at the first use. Written by hand, on the hand ritual
+    'ritual_cute_input_wheel_event': the compiler refused the ritual
+    RitualGenerator wrote, which named Qt's '::QWheelEvent', the event of
+    QtGui, by the name of this class.
+
+    Qt keeps a copy of the event, so the event given stays Python's own,
+    and a change made to it later is not seen here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qwheelevent.html#QWheelEvent
+
+    Parameters
+    ----------
+
+    e : QEvent
+      The event, a QWheelEvent of QtGui ('cutienator.QtGui.QWheelEvent'),
+      passed on as a value: Qt reads the C++ event, which stays Python's
+      own.
+
+    Raises
+    ------
+
+    TypeException
+      'e' is an event, but no QWheelEvent of QtGui. Nothing reaches C++
+      then.
     """
-    raise NotImplementedError(
-        "'Qt3DInput.QWheelEvent.__init__' has no cute function yet. Qt's "
-        "'Qt3DInput::QWheelEvent::QWheelEvent(const ::QWheelEvent &e)': the "
-        "compiler refuses its ritual as it would be written here: no "
-        "matching constructor for initialization of "
-        "'CuteQt3DInput_QWheelEvent'.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in. The event of
+    #  QtGui has the name of this class, so it is read through its part.
+    from worktoy.waitaminute import TypeException
+    from .. import QtGui
+    if not isinstance(e, QtGui.QWheelEvent):
+      raise TypeException('e', e, QtGui.QWheelEvent)
+    #  Qt3DInput::QWheelEvent::QWheelEvent(const ::QWheelEvent &e)
+    self._noteCreation(QWheelEvent, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_cute_input_wheel_event', self._valueOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

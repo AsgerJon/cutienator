@@ -2,7 +2,9 @@
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: ritual_cute_on_group_setup, for
 //  Group.onGroupSetup, ritual_cute_on_group_done, for Group.onGroupDone,
-//  and ritual_cute_group_item_drop, for the item the two give.
+//  and ritual_cute_group_item_drop, for the item the two give. Edited
+//  by hand on 2026-12-07: the comment of ritual_cute_group_item_drop
+//  says that GroupItem names it now.
 #include <QtTaskTree/qtasktree.h>
 #include <QtTaskTree/QtTaskTree>
 #include <memory>
@@ -85,9 +87,11 @@ QtTaskTree::GroupItem *ritual_cute_on_group_done(
 //  A QtTaskTree::GroupItem that ritual_cute_on_group_setup or
 //  ritual_cute_on_group_done gave, written by hand on 2026-12-06: removes
 //  it, when its cute object goes. The ritual file of GroupItem has no
-//  ritual of '~GroupItem()', so a cute GroupItem names none and Python
-//  removes none of its own making; the copy these two make for Python is
-//  Python's own, and with it goes its copy of the functor.
+//  ritual of '~GroupItem()'; the copy these two make for Python is
+//  Python's own, and with it goes its copy of the functor. Since
+//  2026-12-07 (by hand) the cute GroupItem names this ritual as its own,
+//  so it removes as well every GroupItem Python makes, and the copies
+//  the list of GroupItem gives.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_group_item_drop(QtTaskTree::GroupItem *self) {
   delete self;

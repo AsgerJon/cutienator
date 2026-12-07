@@ -88,6 +88,13 @@
     ],
     "ritual_drop_Qt3DRender_QTextureData__QList_Qt3DRender_QTextureImageDataPtr": [
       "nothing", "address"
+    ],
+    "ritual_cute_texture_data_add_image_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_texture_image_data_list_size": ["long long", "address"],
+    "ritual_cute_texture_image_data_list_at": [
+      "address", "address", "long long"
     ]
   }
 }

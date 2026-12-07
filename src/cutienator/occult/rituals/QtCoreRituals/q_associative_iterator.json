@@ -18,6 +18,12 @@
     "ritual_drop_QAssociativeIterator__QVariantPointer_QAssociativeIterator": [
       "nothing", "address"
     ],
-    "ritual_ZN20QAssociativeIteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN20QAssociativeIteratorD1Ev": ["nothing", "address"],
+    "ritual_cute_associative_iterator_from_iterator": [
+      "address", "address"
+    ],
+    "ritual_cute_associative_iterator_from_meta_iterator": [
+      "address", "address"
+    ]
   }
 }

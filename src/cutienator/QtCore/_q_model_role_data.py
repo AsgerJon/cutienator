@@ -5,8 +5,9 @@ QModelRoleData binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  '_refuseWide', 'setData', written by hand on 2026-12-06 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '_refuseWide', 'setData', written by hand on 2026-12-06, and '__init__',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +17,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, CuteNum
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -67,6 +68,10 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     by hand: the type is that of the value given, as C++ takes it, so
     'setData(5)' is 'setData<int>(5)'. It stands on the ritual of Qt's own
     'setData<QVariant>'.
+  - 'QModelRoleData(role)' takes a member of 'Qt.ItemDataRole', as
+    'Qt.ToolTipRole', where Qt declares an 'int', as C++ does, and a plain
+    number for a role of a program's own, as 'Qt.UserRole + 1'. Written by
+    hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,11 +192,39 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(CuteNum)
+  def __init__(self, role: CuteNum) -> None:
+    """
+    Notes what was given, for Qt's 'QModelRoleData::QModelRoleData(int
+    role)' with a role Qt names, as 'QModelRoleData(Qt.ToolTipRole)',
+    which is called at the first use. Written by hand on 2026-12-07: Qt
+    declares an 'int' where its callers pass a member of
+    'Qt::ItemDataRole', and C++ makes the number of the member unasked,
+    as it makes one of a member of any enum Qt declares without
+    'class'. This form takes a member of any enum, as the 'int' forms of
+    cute functions do: the signature names every enum, as the file
+    brings in no 'Qt' of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelroledata.html#QModelRoleData
+
+    Parameters
+    ----------
+
+    role : CuteNum
+      A member of 'Qt.ItemDataRole', as 'Qt.ToolTipRole'. Passed on as its
+      number.
+    """
+    #  QModelRoleData::QModelRoleData(int role)
+    self._noteCreation(QModelRoleData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QModelRoleDataC1Ei', role.value,
+    ))
+
   @overload(int)
   def __init__(self, role: int) -> None:
     """
     Notes what was given, for Qt's 'QModelRoleData::QModelRoleData(int
-    role)', which is called at the first use.
+    role)', which is called at the first use, with a role given by its
+    number, as a role of a program's own, 'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodelroledata.html#QModelRoleData
 

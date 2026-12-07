@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_rhi_add_cleanup_callback and
+//  ritual_cute_rhi_add_keyed_cleanup_callback, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -10,6 +13,8 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
 #include <QtCore/QList>
+#include <functional>
+#include <memory>
 
 //  QRhi::~QRhi()
 extern "C" Q_DECL_EXPORT
@@ -124,6 +129,48 @@ void ritual_ZN4QRhi18addCleanupCallbackEPKvRKSt8functionIFvPS_EE(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN4QRhi21removeCleanupCallbackEPKv(QRhi *self, const void *key) {
   self->removeCleanupCallback(key);
+}
+
+//  Written by hand on 2026-12-06, for QRhi.addCleanupCallback: a
+//  QRhi::CleanupCallback around two functions of C that Python hands
+//  over. 'call' is called with 'number' and the QRhi when Qt calls it;
+//  'drop' with 'number' when the last copy of it goes, so Python holds
+//  its function exactly as long. The shared pointer counts the copies, as
+//  C++ copies the std::function on its way in.
+static QRhi::CleanupCallback cuteRhiCleanupCallback(
+    void (*call)(void *, QRhi *),
+    void (*drop)(void *),
+    void *number) {
+  std::shared_ptr<void> held(number, drop);
+  return [call, held](QRhi *rhi) { call(held.get(), rhi); };
+}
+
+//  Written by hand on 2026-12-06, for QRhi.addCleanupCallback: Qt's
+//  'addCleanupCallback(callback)' with a function of Python. Qt keeps it
+//  until the QRhi is removed, calls it then, and lets go of it.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_add_cleanup_callback(
+    QRhi *self,
+    void (*call)(void *, QRhi *),
+    void (*drop)(void *),
+    void *number) {
+  self->addCleanupCallback(cuteRhiCleanupCallback(call, drop, number));
+}
+
+//  Written by hand on 2026-12-06, for QRhi.addCleanupCallback: Qt's
+//  'addCleanupCallback(key, callback)' with a function of Python. Qt keeps
+//  it under 'key' until the QRhi is removed, which calls it, or until
+//  'removeCleanupCallback(key)' or another function under the same key,
+//  which do not; it lets go of it then.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rhi_add_keyed_cleanup_callback(
+    QRhi *self,
+    const void *key,
+    void (*call)(void *, QRhi *),
+    void (*drop)(void *),
+    void *number) {
+  self->addCleanupCallback(
+      key, cuteRhiCleanupCallback(call, drop, number));
 }
 
 //  QRhiGraphicsPipeline *QRhi::newGraphicsPipeline()

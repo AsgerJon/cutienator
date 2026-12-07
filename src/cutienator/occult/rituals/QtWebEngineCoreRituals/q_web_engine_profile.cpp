@@ -1,6 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineCore/qwebengineprofile.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost. Edited by hand on 2026-12-06:
+//  ritual_cute_profile_request_icon_for_page_url,
+//  ritual_cute_profile_request_icon_for_icon_url,
+//  ritual_cute_profile_set_crypto_module_password_function,
+//  ritual_cute_profile_crypto_module_password_answer,
+//  ritual_cute_profile_set_notification_presenter and
+//  ritual_cute_profile_notification_take, for
+//  QWebEngineProfile.requestIconForPageURL, requestIconForIconURL,
+//  setCryptoModulePasswordFunction and setNotificationPresenter.
 #include <QtWebEngineCore/qwebengineprofile.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -655,6 +663,53 @@ void ritual_ZNK17QWebEngineProfile21requestIconForIconURLERK4QUrliSt8functionIFv
       *iconAvailableCallback);
 }
 
+//  QWebEngineProfile::requestIconForPageURL(const QUrl &url, int
+//      desiredSizeInPixel, std::function<void (const QIcon &, const QUrl &,
+//      const QUrl &)> iconAvailableCallback) const and
+//  QWebEngineProfile::requestIconForIconURL(const QUrl &url, int
+//      desiredSizeInPixel, std::function<void (const QIcon &, const QUrl &)>
+//      iconAvailableCallback) const, written by hand on 2026-12-06, for
+//  QWebEngineProfile.requestIconForPageURL and requestIconForIconURL: the
+//  callback is a functor of C++ around two functions of C that Python hands
+//  over. Qt calling a copy of it calls 'call' with 'key' and the addresses
+//  of the icon and the URLs. Qt keeps the functor until the icon comes, and
+//  Python its function as long: 'drop' is called with 'key' when the last
+//  copy goes; the shared pointer counts the copies.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_profile_request_icon_for_page_url(
+    const QWebEngineProfile *self,
+    const QUrl *url,
+    int desiredSizeInPixel,
+    void (*call)(void *, const QIcon *, const QUrl *, const QUrl *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->requestIconForPageURL(
+      *url,
+      desiredSizeInPixel,
+      [call, held](const QIcon &icon, const QUrl &iconUrl,
+                   const QUrl &pageUrl) {
+        call(held.get(), &icon, &iconUrl, &pageUrl);
+      });
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_profile_request_icon_for_icon_url(
+    const QWebEngineProfile *self,
+    const QUrl *url,
+    int desiredSizeInPixel,
+    void (*call)(void *, const QIcon *, const QUrl *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->requestIconForIconURL(
+      *url,
+      desiredSizeInPixel,
+      [call, held](const QIcon &icon, const QUrl &iconUrl) {
+        call(held.get(), &icon, &iconUrl);
+      });
+}
+
 //  QWebEnginePermission QWebEngineProfile::queryPermission(const QUrl
 //      &securityOrigin, QWebEnginePermission::PermissionType permissionType)
 //      const
@@ -713,6 +768,92 @@ void ritual_ZN17QWebEngineProfile31setCryptoModulePasswordFunctionESt8functionIF
     QWebEngineProfile *self,
     const std::function<std::string (std::string, std::string, bool)> *passwordFunction) {
   self->setCryptoModulePasswordFunction(*passwordFunction);
+}
+
+//  QWebEngineProfile::setCryptoModulePasswordFunction(std::function<std::
+//      string (std::string, std::string, bool)> passwordFunction), written
+//  by hand on 2026-12-06, for QWebEngineProfile.setCryptoModulePassword
+//  Function: the function Qt keeps is a functor of C++ around two functions
+//  of C that Python hands over. Qt calling a copy of it calls 'call' with
+//  'key', the bytes and size of each text, the bool, and the address of the
+//  text to give back, which Python writes by
+//  ritual_cute_profile_crypto_module_password_answer while it is called; a
+//  text Python does not write stays empty. Qt keeps the functor until
+//  another is set or the profile goes, and Python its function as long:
+//  'drop' is called with 'key' when the last copy goes; the shared pointer
+//  counts the copies. No 'call' is the empty function, which C++ writes as
+//  nullptr.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_profile_set_crypto_module_password_function(
+    QWebEngineProfile *self,
+    void (*call)(void *, const char *, size_t, const char *, size_t, bool,
+                 void *),
+    void (*drop)(void *),
+    void *key) {
+  std::function<std::string (std::string, std::string, bool)> function;
+  if (call) {
+    std::shared_ptr<void> held(key, drop);
+    function = [call, held](std::string first, std::string second,
+                            bool flag) {
+      std::string answer;
+      call(held.get(), first.data(), first.size(), second.data(),
+           second.size(), flag, &answer);
+      return answer;
+    };
+  }
+  self->setCryptoModulePasswordFunction(std::move(function));
+}
+
+//  Written by hand on 2026-12-06, for QWebEngineProfile.setCrypto
+//  ModulePasswordFunction: writes the text the function of Python gave into
+//  the std::string the functor above gives back to Qt; 'size' bytes, zero
+//  bytes among them.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_profile_crypto_module_password_answer(
+    void *answer,
+    const char *data,
+    size_t size) {
+  static_cast<std::string *>(answer)->assign(data, size);
+}
+
+//  QWebEngineProfile::setNotificationPresenter(std::function<void
+//      (std::unique_ptr<QWebEngineNotification>)> notificationPresenter),
+//  written by hand on 2026-12-06, for QWebEngineProfile.setNotification
+//  Presenter: the presenter Qt keeps is a functor of C++ around two
+//  functions of C that Python hands over. Qt calling a copy of it calls
+//  'call' with 'key' and the address of the std::unique_ptr holding the
+//  notification, which Python takes out of it by
+//  ritual_cute_profile_notification_take; one Python does not take is
+//  removed by the std::unique_ptr as the call ends, as in C++. Qt keeps the
+//  functor until another is set or the profile goes, and Python its
+//  function as long: 'drop' is called with 'key' when the last copy goes;
+//  the shared pointer counts the copies. No 'call' is the empty function,
+//  which C++ writes as nullptr.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_profile_set_notification_presenter(
+    QWebEngineProfile *self,
+    void (*call)(void *, void *),
+    void (*drop)(void *),
+    void *key) {
+  std::function<void (std::unique_ptr<QWebEngineNotification>)> presenter;
+  if (call) {
+    std::shared_ptr<void> held(key, drop);
+    presenter = [call, held](
+        std::unique_ptr<QWebEngineNotification> notification) {
+      call(held.get(), &notification);
+    };
+  }
+  self->setNotificationPresenter(std::move(presenter));
+}
+
+//  Written by hand on 2026-12-06, for QWebEngineProfile.setNotification
+//  Presenter: takes the notification out of the std::unique_ptr Qt hands
+//  the presenter above, for Python to own.
+extern "C" Q_DECL_EXPORT
+QWebEngineNotification *ritual_cute_profile_notification_take(
+    void *notification) {
+  return static_cast<std::unique_ptr<QWebEngineNotification> *>(
+      notification)->release();
 }
 
 //  QWebEngineProfile *QWebEngineProfile::defaultProfile()

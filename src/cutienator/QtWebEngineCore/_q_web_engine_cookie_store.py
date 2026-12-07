@@ -5,7 +5,8 @@ QWebEngineCookieStore binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginecookiestore.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setCookieFilter', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtNetwork import QNetworkCookie
@@ -49,10 +50,10 @@ class QWebEngineCookieStore(QObject):
   -----------
 
   Every function of Qt's QWebEngineCookieStore that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'setCookie',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setCookie',
   'deleteCookie', 'deleteSessionCookies', 'deleteAllCookies',
-  'loadAllCookies', 'cookieAdded', 'cookieRemoved', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'loadAllCookies', 'cookieAdded', 'cookieRemoved', 'd_func',
+  'setCookieFilter'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +64,6 @@ class QWebEngineCookieStore(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineCookieStore::~QWebEngineCookieStore()': the destructor:
     Python never removes a C++ QWebEngineCookieStore.
-  - Qt's 'void QWebEngineCookieStore::setCookieFilter(const
-    std::function<bool (const FilterRequest &)> &filterCallback)': names
-    'std::function<bool (const QWebEngineCookieStore::FilterRequest &)>',
-    which has no cute class yet.
-  - Qt's 'void QWebEngineCookieStore::setCookieFilter(std::function<bool
-    (const FilterRequest &)> &&filterCallback)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QWebEngineCookieStorePrivate *QWebEngineCookieStore::d_func()
     const': takes in Python what 'QWebEngineCookieStorePrivate
     *QWebEngineCookieStore::d_func()' takes.
@@ -93,9 +87,14 @@ class QWebEngineCookieStore(QObject):
   - Qt tells when it has removed the C++ QWebEngineCookieStore. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineCookieStore that has no cute function yet,
-    'setCookieFilter', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'setCookieFilter', which takes a function of C++
+    (std::function), both forms, is written by hand, on a ritual written
+    by hand: any function of Python is taken, as
+    'store.setCookieFilter(lambda request: not request.thirdParty)', and
+    one Qt could not call with the request is refused with 'TypeError'
+    before C++. Python holds it exactly as long as Qt keeps it, and what
+    it raises is raised where Python was, by 'Rituals.keepException'. None
+    is the empty function, which C++ writes as nullptr: no filter.
   """
 
   #  The classes Qt writes inside QWebEngineCookieStore, each a class in here
@@ -756,24 +755,80 @@ class QWebEngineCookieStore(QObject):
     from . import QWebEngineCookieStorePrivate
     return QWebEngineCookieStorePrivate._cuteAt(address)
 
-  @staticmethod
-  def setCookieFilter(*__, **_) -> Never:
+  @overload(NoneType)
+  @overload(object)
+  def setCookieFilter(self, filterCallback: Optional[Callable]) -> None:
     """
-    - Qt's 'void QWebEngineCookieStore::setCookieFilter(const
-      std::function<bool (const FilterRequest &)> &filterCallback)': names
-      'std::function<bool (const QWebEngineCookieStore::FilterRequest &)>',
-      which has no cute class yet.
-    - Qt's 'void QWebEngineCookieStore::setCookieFilter(std::function<bool
-      (const FilterRequest &)> &&filterCallback)': takes a type Python has no
-      way to hand over yet.
+    Calls Qt's 'void QWebEngineCookieStore::setCookieFilter(const
+    std::function<bool (const FilterRequest &)> &filterCallback)' and
+    'void QWebEngineCookieStore::setCookieFilter(std::function<bool (const
+    FilterRequest &)> &&filterCallback)', one in Python, with a function
+    of Python for the filter: 'store.setCookieFilter(lambda request: not
+    request.thirdParty)'. Written by hand, on the hand ritual
+    'ritual_cute_cookie_store_set_cookie_filter'.
+
+    Qt calls the filter for each use of cookies a page asks for, with a
+    copy of the request, a QWebEngineCookieStore.FilterRequest that Python
+    owns, and lets the page use them where it gives True. Anything but
+    True or False given is kept as 'TypeError' by
+    'Rituals.keepException', as is what the filter raises, and raised
+    where Python was; Qt is then told False, and the page does not use
+    them. Python holds the filter as long as Qt keeps it: until another is
+    set, or None, or the cookie store goes. None is C++'s nullptr, the
+    empty function: no filter.
+
+    Where C++ moves the function in ('&&') and leaves its own empty, the
+    function stays Python's own and as it was: Qt keeps a functor of C++
+    that calls it, as the form taking 'const &' copies one.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginecookiestore.html#setCookieFilter
+
+    Parameters
+    ----------
+
+    filterCallback : Optional[Callable]
+      Called with a QWebEngineCookieStore.FilterRequest; gives True or
+      False. None for no filter.
+
+    Raises
+    ------
+
+    TypeException
+      'filterCallback' cannot be called.
+
+    TypeError
+      'filterCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QWebEngineCookieStore.setCookieFilter' has no cute function yet. "
-        "Qt's 'void QWebEngineCookieStore::setCookieFilter(const "
-        "std::function<bool (const FilterRequest &)> &filterCallback)': "
-        "names 'std::function<bool (const "
-        "QWebEngineCookieStore::FilterRequest &)>', which has no cute class "
-        "yet. Qt's 'void "
-        "QWebEngineCookieStore::setCookieFilter(std::function<bool (const "
-        "FilterRequest &)> &&filterCallback)': takes a type Python has no "
-        "way to hand over yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QWebEngineProfile
+    ritual = 'ritual_cute_cookie_store_set_cookie_filter'
+    address = self._valueOf(self)
+    if filterCallback is None:
+      Rituals.callFrom('QtWebEngineCore', ritual, address, None, None, None)
+      return
+    QWebEngineProfile._checkCallback(
+        filterCallback, 'filterCallback', 1,
+        'QWebEngineCookieStore::setCookieFilter')
+
+    def handed(request: int) -> bool:
+      """Hands the filter a copy of the request Qt hands the functor, and
+      gives what it answers, which must be True or False."""
+      given = filterCallback(QWebEngineCookieStore.FilterRequest._cuteOwning(
+          Rituals.callFrom(
+              'QtWebEngineCore',
+              'ritual_ZN21QWebEngineCookieStore13FilterRequestC1ERKS0_',
+              request)))
+      if not isinstance(given, bool):
+        infoSpec = """The filter of 'setCookieFilter' gives True or False,
+        C++'s bool, not %r."""
+        raise TypeError(' '.join((infoSpec % (given,)).split()))
+      return given
+
+    QWebEngineProfile._keepForQt(
+        handed, False, (ctypes.c_bool, ctypes.c_void_p),
+        lambda call, drop, key: Rituals.callFrom(
+            'QtWebEngineCore', ritual, address, call, drop, key))

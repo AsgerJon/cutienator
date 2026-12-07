@@ -1,7 +1,7 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qregion.h, Qt 6.12.0. Changes made here are lost."
+    "QtGui/qregion.h, Qt 6.12.0. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN7QRegionC1Ev": ["address"],
@@ -96,6 +96,7 @@
     ],
     "ritual_drop_QRegion__QSpan_const_QRect": ["nothing", "address"],
     "ritual_get_7QRegion1d": ["address", "address"],
-    "ritual_set_7QRegion1d": ["nothing", "address", "address"]
+    "ritual_set_7QRegion1d": ["nothing", "address", "address"],
+    "ritual_cute_region_rect_at": ["address", "address", "long long"]
   }
 }

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_alternative_names_make, _put, _size, _key, _value,
+//  _has, _get and _drop, written by hand on 2026-12-07 and kept by hand,
+//  at the end of the file; see bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qsslcertificate.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
@@ -389,6 +392,84 @@ void ritual_list_drop_QSslCertificate(QList<QSslCertificate> *self) {
 //      QSslCertificate gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QSslCertificate__QMultiMap_QSsl_AlternativeNameEntryType_QString(
+    QMultiMap<QSsl::AlternativeNameEntryType, QString> *self) {
+  delete self;
+}
+
+//  Written by hand on 2026-12-07, for QSslCertificate.
+//  subjectAlternativeNames: the rituals of Qt's
+//  'QMultiMap<QSsl::AlternativeNameEntryType, QString>', the map from an
+//  enum Qt declares in its namespace 'QSsl' and no class, so that no
+//  class's ritual file has them: MapExpert writes the rituals of a map
+//  into the ritual file of the class declaring its values, or for text its
+//  keys. These are its rituals in that shape, here beside the function of
+//  QtNetwork giving such a map (QSslCertificate's own ritual above gives
+//  it). A key crosses as its number, an 'int', which C++ keeps a
+//  QSsl::AlternativeNameEntryType in; a value as text.
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: QMultiMap()
+extern "C" Q_DECL_EXPORT
+QMultiMap<QSsl::AlternativeNameEntryType, QString> *
+ritual_cute_alternative_names_make() {
+  return new QMultiMap<QSsl::AlternativeNameEntryType, QString>();
+}
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_alternative_names_put(
+    QMultiMap<QSsl::AlternativeNameEntryType, QString> *self,
+    int key,
+    const QString *value) {
+  self->insert(static_cast<QSsl::AlternativeNameEntryType>(key), *value);
+}
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_alternative_names_size(
+    const QMultiMap<QSsl::AlternativeNameEntryType, QString> *self) {
+  return self->size();
+}
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_cute_alternative_names_key(
+    const QMultiMap<QSsl::AlternativeNameEntryType, QString> *self,
+    long long index) {
+  return static_cast<int>(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_alternative_names_value(
+    const QMultiMap<QSsl::AlternativeNameEntryType, QString> *self,
+    long long index) {
+  return new QString(*std::next(self->constBegin(), index));
+}
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_alternative_names_has(
+    const QMultiMap<QSsl::AlternativeNameEntryType, QString> *self,
+    int key) {
+  return self->contains(static_cast<QSsl::AlternativeNameEntryType>(key));
+}
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_alternative_names_get(
+    const QMultiMap<QSsl::AlternativeNameEntryType, QString> *self,
+    int key) {
+  return new QString(
+      self->value(static_cast<QSsl::AlternativeNameEntryType>(key)));
+}
+
+//  QMultiMap<QSsl::AlternativeNameEntryType, QString>: ~QMultiMap()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_alternative_names_drop(
     QMultiMap<QSsl::AlternativeNameEntryType, QString> *self) {
   delete self;
 }

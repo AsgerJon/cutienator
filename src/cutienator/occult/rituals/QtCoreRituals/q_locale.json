@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qlocale.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZN7QLocaleC1Ev": ["address"],
@@ -350,6 +351,11 @@
     "ritual_list_at_QLocale__Country": [
       "unsigned short", "address", "long long"
     ],
-    "ritual_list_drop_QLocale__Country": ["nothing", "address"]
+    "ritual_list_drop_QLocale__Country": ["nothing", "address"],
+    "ritual_cute_day_of_week_list_make": ["address"],
+    "ritual_cute_day_of_week_list_add": ["nothing", "address", "int"],
+    "ritual_cute_day_of_week_list_size": ["long long", "address"],
+    "ritual_cute_day_of_week_list_at": ["int", "address", "long long"],
+    "ritual_cute_day_of_week_list_drop": ["nothing", "address"]
   }
 }

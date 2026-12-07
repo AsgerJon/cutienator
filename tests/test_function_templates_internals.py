@@ -460,11 +460,9 @@ class TestFunctionTemplatesInternals(BaseTest):
 
   def test_what_stays_a_stub(self) -> None:
     """Where cutienator has no form of the type Qt takes, the function
-    still says so: QFuture, and QJSList of QtQml."""
-    from cutienator.QtCore import QFutureInterfaceBase
+    still says so: QJSList of QtQml. (QFutureInterfaceBase.get was here
+    until QFuture was written by hand on 2026-12-07.)"""
     from cutienator.QtQml import QJSListForInIterator, QJSListForOfIterator
-    with self.assertRaises(NotImplementedError):
-      QFutureInterfaceBase.get(None)
     with self.assertRaises(NotImplementedError):
       QJSListForInIterator.init(None)
     with self.assertRaises(NotImplementedError):

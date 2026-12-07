@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_exception_store_exception, for ExceptionStore.exception,
+//  written by hand on 2026-12-06 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(future)
 #if QT_CONFIG(future)
@@ -92,4 +95,41 @@ QtPrivate::ExceptionStore *ritual_ZN9QtPrivate14ExceptionStoreC1ERKS0_(
 
 #endif  // !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
 #endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)
+
+//  Added by hand on 2026-12-06, for ExceptionStore.exception: Qt's
+//  'std::exception_ptr QtPrivate::ExceptionStore::exception() const'.
+//  A std::exception_ptr is opened only by throwing it again, so it is
+//  thrown here and caught at once: a QException is given as the copy
+//  its 'clone' makes, of its own class, and any other exception in a
+//  new QUnhandledException holding it, as Qt's QtConcurrent wraps an
+//  exception that is no QException; nullptr where none is stored.
+//  '*unhandled' says whether the address is of a QUnhandledException.
+
+#if QT_CONFIG(future)
+#if !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
+
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_exception_store_exception(
+    const QtPrivate::ExceptionStore *self,
+    bool *unhandled) {
+  *unhandled = false;
+  const std::exception_ptr held = self->exception();
+  if (!held)
+    return nullptr;
+  try {
+    std::rethrow_exception(held);
+  } catch (const QUnhandledException &stored) {
+    *unhandled = true;
+    return static_cast<void *>(stored.clone());
+  } catch (const QException &stored) {
+    return static_cast<void *>(stored.clone());
+  } catch (...) {
+    *unhandled = true;
+    return static_cast<void *>(new QUnhandledException(held));
+  }
+  return nullptr;
+}
+
+#endif  // !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
 #endif  // QT_CONFIG(future)

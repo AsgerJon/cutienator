@@ -6,7 +6,8 @@ QtTaskTree::Group binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  '_ownGroupItem', 'onGroupDone', 'onGroupSetup', 'wrapGroupDone',
-#  'wrapGroupSetup', written by hand on 2026-12-06 and kept by hand; see
+#  'wrapGroupSetup', written by hand on 2026-12-06, and '__init__',
+#  written by hand on 2026-12-07, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -41,14 +42,15 @@ class Group(QtTaskTree.ExecutableItem):
 
   Every function of Qt's QtTaskTree::Group that has a ritual and that Python
   can call so far, 2 names in all: 'onGroupSetup', 'onGroupDone'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::Group::Group(const GroupItems &children)': names a list
-    of 'QtTaskTree::GroupItem', whose class has no rituals of that list, so
-    its cute class makes no kind of list of it.
+    of 'QtTaskTree::GroupItem', 'QList[QtTaskTree.GroupItem]', whose rituals
+    are written by hand since 2026-12-07; this constructor is not written
+    on it yet.
   - Qt's 'QtTaskTree::Group::Group(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'QtTaskTree::Group::~Group()': the destructor: Python removes its
@@ -91,6 +93,11 @@ class Group(QtTaskTree.ExecutableItem):
     Python owns: it is removed when its cute object goes.
   - 'wrapGroupSetup' and 'wrapGroupDone', their inner steps, give the
     function of Python that calls the handler as Qt's own wrapping does.
+  - Qt's 'Group QtTaskTree::Forever::operator Group() const' is
+    'QtTaskTree.Group(forever)', the group a QtTaskTree::Forever stands
+    for, made at once, and every function taking a QtTaskTree::Group takes
+    a QtTaskTree::Forever as well, as in C++; see '__init__'. Written by
+    hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +111,12 @@ class Group(QtTaskTree.ExecutableItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::Group'
+
+  #  What C++ makes a QtTaskTree::Group of, unasked, where one is taken:
+  #  written by hand on 2026-12-07, a QtTaskTree::Forever, whose 'operator
+  #  Group()' C++ calls unasked. A call given one where a QtTaskTree::Group
+  #  is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QtTaskTree::Forever',)
 
   #  Qt's '~QtTaskTree::Group()'. Naming it makes this a value class: Python
   #  owns every C++ QtTaskTree::Group behind a cute one, and removes it by
@@ -139,9 +152,10 @@ class Group(QtTaskTree.ExecutableItem):
     """
     Gives a new cute QtTaskTree::GroupItem around the copy a ritual of
     'onGroupSetup' or 'onGroupDone' made with 'new', which Python owns and
-    removes by the ritual of QtTaskTree::Group for it. Written by hand:
-    QtTaskTree::GroupItem names no '__delete_ritual__', so its '_cuteOwning'
-    refuses to own one.
+    removes by the ritual of QtTaskTree::Group for it. Written by hand,
+    when QtTaskTree::GroupItem named no '__delete_ritual__'; since
+    2026-12-07 it names this ritual, written by hand there too, so this
+    gives what 'GroupItem._cuteOwning' gives.
     """
     item = QtTaskTree.GroupItem._cuteAnew(address)
     item.uglySide.setDeleteRitual('ritual_cute_group_item_drop')
@@ -183,6 +197,34 @@ class Group(QtTaskTree.ExecutableItem):
         'QtTaskTree', 'ritual_ZN10QtTaskTree5GroupC1ERKS0_',
         self._valueOf(other),
     ))
+
+  @overload(QtTaskTree.Forever)
+  def __init__(self, forever: QtTaskTree.Forever) -> None:
+    """
+    Makes the group a loop forever stands for, as C++ makes it with Qt's
+    'Group QtTaskTree::Forever::operator Group() const':
+    'QtTaskTree.Group(forever)', a group holding the loop. Written by hand
+    on 2026-12-07, on the ritual of the operator in the ritual file of
+    QtTaskTree::Forever.
+
+    The group is made at once, not at the first use, as C++ makes it where
+    it is asked for.
+
+    Qt's own words: Qt documents the class, not its operator:
+    https://doc.qt.io/qt-6/qttasktree-forever.html
+
+    Parameters
+    ----------
+
+    forever : QtTaskTree.Forever
+      Qt reads the C++ QtTaskTree::Forever, which stays Python's own.
+    """
+    #  Group QtTaskTree::Forever::operator Group() const
+    self._noteCreation(Group, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZNK10QtTaskTree7ForevercvNS_5GroupEEv',
+        self._valueOf(forever),
+    ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

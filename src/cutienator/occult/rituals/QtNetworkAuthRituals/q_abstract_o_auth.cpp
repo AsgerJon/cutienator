@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Changes made here are lost,
+//  save CuteModifyParametersFunction, ritual_cute_set_modify_parameters,
+//  ritual_cute_modify_parameters_key and ritual_cute_modify_parameters_call,
+//  written by hand on 2026-12-06 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtNetworkAuth/qoauthglobal.h>
 #if !defined(QT_NO_HTTP)
 #include <QtNetworkAuth/qabstractoauth.h>
@@ -851,6 +855,97 @@ QAbstractOAuth *ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject(
     QAbstractOAuthPrivate *a0,
     QObject *parent) {
   return new CuteQAbstractOAuth(*a0, parent);
+}
+
+#endif  // !defined(QT_NO_HTTP)
+
+//  Written by hand on 2026-12-06, for
+//  QAbstractOAuth.setModifyParametersFunction and
+//  QAbstractOAuth.modifyParametersFunction: Qt's ModifyParametersFunction
+//  is a std::function, which has no cute class, so Python hands over a
+//  function of Python as two functions of C and a key, and these rituals
+//  make the std::function of them, tell it again by its key, and call one
+//  that C++ made.
+
+#if !defined(QT_NO_HTTP)
+
+#include <memory>
+
+namespace {
+
+//  The ModifyParametersFunction Python sets: a functor of C++ around two
+//  functions of C that Python hands over. Qt calls it with the stage and
+//  its own map of the parameters, and it calls 'call' with the key, the
+//  number of the stage and the address of the map. The shared pointer
+//  counts the copies, as std::function copies its functor: 'drop' is
+//  called with the key when the last copy goes, which is when another
+//  function is set or Qt removes the QAbstractOAuth.
+struct CuteModifyParametersFunction {
+  void (*call)(void *, int, QMultiMap<QString, QVariant> *);
+  std::shared_ptr<void> held;
+
+  void operator()(QAbstractOAuth::Stage stage,
+                  QMultiMap<QString, QVariant> *parameters) const {
+    call(held.get(), static_cast<int>(stage), parameters);
+  }
+};
+
+}  // namespace
+
+//  void QAbstractOAuth::setModifyParametersFunction(const
+//      ModifyParametersFunction &modifyParametersFunction), written by hand
+//  on 2026-12-06, for QAbstractOAuth.setModifyParametersFunction: Qt's
+//  function with a CuteModifyParametersFunction around 'call', 'drop' and
+//  'key'; with no 'call', with an empty ModifyParametersFunction, which
+//  is Qt's own for no function, as C++ passes 'nullptr'. 'drop' is called
+//  with 'key' should the shared pointer fail to be made.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_set_modify_parameters(
+    QAbstractOAuth *self,
+    void (*call)(void *, int, QMultiMap<QString, QVariant> *),
+    void (*drop)(void *),
+    void *key) {
+  if (!call) {
+    self->setModifyParametersFunction(
+        QAbstractOAuth::ModifyParametersFunction());
+    return;
+  }
+  self->setModifyParametersFunction(
+      CuteModifyParametersFunction{call, std::shared_ptr<void>(key, drop)});
+}
+
+//  Written by hand on 2026-12-06, for
+//  QAbstractOAuth.modifyParametersFunction: what a ModifyParametersFunction
+//  a ritual gave holds, by a number: 0 for none, the key Python handed
+//  over for a CuteModifyParametersFunction, and -1 for a function C++
+//  made, which Python calls by ritual_cute_modify_parameters_call. Python
+//  makes its keys counting up from 1.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_modify_parameters_key(
+    const QAbstractOAuth::ModifyParametersFunction *function) {
+  if (!*function)
+    return 0;
+  const CuteModifyParametersFunction *ours =
+      function->target<CuteModifyParametersFunction>();
+  if (!ours)
+    return -1;
+  return static_cast<long long>(
+      reinterpret_cast<quintptr>(ours->held.get()));
+}
+
+//  Written by hand on 2026-12-06, for
+//  QAbstractOAuth.modifyParametersFunction: calls a ModifyParametersFunction
+//  a ritual gave, with the stage by its number and the map of the
+//  parameters, which the function may change, as Qt calls it. An empty
+//  one is not called, where C++ would throw std::bad_function_call, which
+//  cannot travel up through a function of C.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_modify_parameters_call(
+    const QAbstractOAuth::ModifyParametersFunction *function,
+    int stage,
+    QMultiMap<QString, QVariant> *parameters) {
+  if (*function)
+    (*function)(static_cast<QAbstractOAuth::Stage>(stage), parameters);
 }
 
 #endif  // !defined(QT_NO_HTTP)

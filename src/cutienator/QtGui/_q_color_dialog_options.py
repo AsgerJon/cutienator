@@ -5,7 +5,8 @@ QColorDialogOptions binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/qpa/qplatformdialoghelper.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'customColors', 'standardColors', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +18,7 @@ from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -33,10 +34,11 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorDialogOptions that has a ritual and that
-  Python can call so far, 13 names in all: 'create', 'clone', 'windowTitle',
+  Python can call so far, 15 names in all: 'create', 'clone', 'windowTitle',
   'setWindowTitle', 'setOption', 'testOption', 'setOptions', 'options',
   'customColorCount', 'customColor', 'setCustomColor', 'standardColor',
-  'setStandardColor'. It can be made from Python, in 1 way; see '__init__'.
+  'setStandardColor', 'customColors', 'standardColors'. It can be made from
+  Python, in 1 way; see '__init__'.
   The data members of Qt's QColorDialogOptions that Python can read are
   attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
@@ -52,8 +54,9 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 22 functions Qt declares: 3 not a gap; 2 forbidden; 2 takes or
-  gives a type that cannot be passed yet.
+  5 of the 22 functions Qt declares: 3 not a gap; 2 forbidden. Two more
+  had none, 'customColors' and 'standardColors', and have the rituals
+  written by hand on 2026-11-25.
 
   What to expect
   --------------
@@ -66,9 +69,10 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QColorDialogOptions.
-  - Each name of Qt's QColorDialogOptions that has no cute function yet,
-    'customColors', 'standardColors', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'customColors' and 'standardColors', which give the address of
+    Qt's own colors, are written by hand: each gives a 'ctypes' array of
+    the colors standing there, which reads and writes them in place, as
+    'QColorDialogOptions.customColors()[0] = 0xff00ff00'.
   """
 
   #  The enums Qt writes inside QColorDialogOptions, each a class in here as
@@ -464,23 +468,71 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def customColors(*__, **_) -> Never:
+  def customColors() -> Any:
     """
-    Qt's 'QRgb *QColorDialogOptions::customColors()': takes or gives a type
-    that cannot be passed yet: QRgb *.
+    Calls Qt's 'QRgb *QColorDialogOptions::customColors()': the custom
+    colors every color dialog of the program offers, in place, as a
+    'ctypes' array of 'customColorCount()' numbers standing at the address
+    Qt gave back: 'colors = QColorDialogOptions.customColors()', then
+    'colors[0]' reads the first color and 'colors[0] = 0xff00ff00' writes
+    it, as through the pointer in C++. Written by hand.
+
+    Qt keeps the colors in data of its own that lives as long as the
+    program, so the array is good as long as the program runs. Each color
+    is a QRgb, an unsigned whole number of 32 bits, '0xAARRGGBB'. A
+    number written through the array is written by 'ctypes', which keeps
+    its 32 lowest bits without a word, as C++ would: -1 is 0xffffffff,
+    and a number of more than 32 bits is cut; a float raises TypeError.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolordialogoptions.html#customColors
+
+    Returns
+    -------
+
+    Any
+      A 'ctypes.c_uint32' array of 'customColorCount()' elements.
     """
-    raise NotImplementedError(
-        "'QColorDialogOptions.customColors' has no cute function yet. Qt's "
-        "'QRgb *QColorDialogOptions::customColors()': takes or gives a type "
-        "that cannot be passed yet: QRgb *.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    #  static QRgb *QColorDialogOptions::customColors()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions12customColorsEv',
+    )
+    count = QColorDialogOptions.customColorCount()
+    return (ctypes.c_uint32 * count).from_address(address)
 
   @staticmethod
-  def standardColors(*__, **_) -> Never:
+  def standardColors() -> Any:
     """
-    Qt's 'QRgb *QColorDialogOptions::standardColors()': takes or gives a type
-    that cannot be passed yet: QRgb *.
+    Calls Qt's 'QRgb *QColorDialogOptions::standardColors()': the
+    standard colors every color dialog of the program offers, in place, as
+    a 'ctypes' array of the 48 numbers standing at the address Qt gave
+    back, as 'customColors' gives the custom ones. Written by hand.
+
+    Qt keeps 48 standard colors, 6 rows of 8, and 'standardColor' takes
+    the same indexes, 0 to 47; Qt names that count in its source alone,
+    with no function giving it. The colors live as long as the program,
+    and the array is good as long. A number written through it is cut to
+    its 32 lowest bits, as 'customColors' says.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolordialogoptions.html#standardColors
+
+    Returns
+    -------
+
+    Any
+      A 'ctypes.c_uint32' array of 48 elements.
     """
-    raise NotImplementedError(
-        "'QColorDialogOptions.standardColors' has no cute function yet. "
-        "Qt's 'QRgb *QColorDialogOptions::standardColors()': takes or gives "
-        "a type that cannot be passed yet: QRgb *.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    #  static QRgb *QColorDialogOptions::standardColors()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN19QColorDialogOptions14standardColorsEv',
+    )
+    #  'QColorDialogStaticData::StandardColorCount' of qplatformdialoghelper
+    #  .cpp, 6 * 8: Qt's 'standardColor' refuses an index past it.
+    return (ctypes.c_uint32 * (6 * 8)).from_address(address)

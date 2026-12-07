@@ -5,7 +5,9 @@ Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor binding of th
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumeutils_p.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save 'computeHits', written by hand
+#  on 2026-12-06, and 'pick', 'sortHits', '_takeCollisionHits', written by
+#  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means
 #  Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor to be
@@ -24,7 +26,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,7 +45,8 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's
   Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor that has
-  a ritual and that Python can call so far, 1 name in all: 'rayHitsEntity'.
+  a ritual and that Python can call so far, 4 names in all: 'computeHits',
+  'pick', 'rayHitsEntity', 'sortHits'.
   None can be made from Python: one comes out of a function of another class
   that gives one back. The data members of Qt's
   Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor that
@@ -60,20 +63,8 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor.
   - Qt's 'HitList
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::
-    computeHits(const std::vector<Entity *> &entities,
-    Qt3DRender::QPickingSettings::PickResultMode mode)': names
-    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
-  - Qt's 'HitList
-    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::
     operator()(const Entity *entity) const': gives a type Python has no way
     to take yet.
-  - Qt's 'HitList
-    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::pick(
-    const Entity *entity) const': gives a type Python has no way to take yet.
-  - Qt's 'void
-    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::
-    sortHits(HitList &results)': names
-    'Qt3DRender::Render::PickingUtils::HitList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -99,9 +90,17 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor.
   - Each name of Qt's
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor that
-    has no cute function yet, '__init__', 'computeHits', 'pick', 'sortHits',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    has no cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
+  - 'computeHits' is written by hand: the std::vector of entities is any
+    iterable of Python, as 'computeHits([entity], mode)', and the HitList
+    Qt gives back a list of
+    Qt3DRender.RayCasting.QCollisionQueryResult.Hit.
+  - 'pick' and 'sortHits' are written by hand: 'pick(entity)' gives the
+    HitList as a list of hits, as 'computeHits' does, and refuses None,
+    which every gatherer of Qt would read; 'sortHits(hits)' sorts a Python
+    list of hits in place, nearest first, by Qt's code, as C++ sorts the
+    std::vector it hands over by reference.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,50 +341,234 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def computeHits(*__, **_) -> Never:
+  def computeHits(
+      self,
+      entities: Any,
+      mode: Qt3DRender.QPickingSettings.PickResultMode,
+  ) -> list:
     """
-    Qt's 'HitList
+    Gives the hits of the ray of the gatherer on entities, Qt's 'HitList
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::
     computeHits(const std::vector<Entity *> &entities,
-    Qt3DRender::QPickingSettings::PickResultMode mode)': names
-    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.PickingUtils.AbstractCollisionGathererFunctor.co"
-        "mputeHits' has no cute function yet. Qt's 'HitList "
-        "Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor:"
-        ":computeHits(const std::vector<Entity *> &entities, "
-        "Qt3DRender::QPickingSettings::PickResultMode mode)': names "
-        "'std::vector<Qt3DRender::Render::Entity *>', which has no cute "
-        "class yet.")
+    Qt3DRender::QPickingSettings::PickResultMode mode)'. Written by hand:
+    the std::vector of C++ is any iterable of Python, as
+    'computeHits([first, second], mode)', and the HitList Qt gives back, a
+    std::vector of hits, is a Python list. A hand ritual makes the vector
+    of the addresses of the entities, calls Qt's function, and copies out
+    each hit.
 
-  @staticmethod
-  def pick(*__, **_) -> Never:
+    Qt's function is abstract here: the gatherers built on this class
+    write it, each in its way, as
+    'Qt3DRender.Render.PickingUtils.EntityCollisionGathererFunctor'.
+    Each reads the ray, 'm_ray', and the bounding volumes of the entities,
+    which the backend of an aspect engine fills in.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-abstractcollisiongathererfunctor.html
+
+    Parameters
+    ----------
+
+    entities : Iterable[Optional[Qt3DRender.Render.Entity]]
+      A list, a tuple, a generator or any other iterable of Python,
+      holding Qt3DRender.Render.Entity objects, each passed on by its
+      address. None is passed on as no entity, as C++ may pass one: Qt's
+      gatherers read each entity without asking whether it is there, as
+      in C++. An empty one gives no hits.
+
+    mode : Qt3DRender.QPickingSettings.PickResultMode
+      Which hits Qt keeps: the nearest, all, or the nearest of the highest
+      priority.
+
+    Returns
+    -------
+
+    list
+      A list of Qt3DRender.RayCasting.QCollisionQueryResult.Hit, each a
+      copy Python owns, in Qt's order.
+
+    Raises
+    ------
+
+    TypeException
+      'entities' is no iterable, or holds something that is no
+      Qt3DRender.Render.Entity nor None, or 'mode' is no PickResultMode.
+      Nothing reaches C++ then.
     """
-    Qt's 'HitList
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in.
+    import ctypes
+    from collections.abc import Iterable
+    from ..occult import Rituals
+    entityClass = Qt3DRender.Render.Entity
+    modeClass = Qt3DRender.QPickingSettings.PickResultMode
+    if not isinstance(mode, modeClass):
+      raise TypeException('mode', mode, modeClass)
+    try:
+      iterator = iter(entities)
+    except TypeError as typeError:
+      raise TypeException('entities', entities, Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, (entityClass, NoneType)):
+        raise TypeException(
+            'entities[%d]' % index, item, entityClass, NoneType)
+    #  The ritual takes the addresses of the entities, as an array, and
+    #  their count. 'items' holds the entities until it has run.
+    addresses = [self._addressOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    hits = self.uglySide.call(
+        'ritual_cute_collision_gatherer_compute_hits',
+        ctypes.addressof(array), len(items), mode.value,
+    )
+    hitClass = Qt3DRender.RayCasting.QCollisionQueryResult.Hit
+    try:
+      count = Rituals.callFrom(
+          'Qt3DRender', 'ritual_cute_collision_hit_list_size', hits)
+      found = []
+      for index in range(count):
+        address = Rituals.callFrom(
+            'Qt3DRender', 'ritual_cute_collision_hit_list_at', hits, index)
+        found.append(hitClass._cuteOwning(address))
+    finally:
+      Rituals.callFrom(
+          'Qt3DRender',
+          'ritual_drop_Qt3DRender_Render_PickingUtils_AbstractCollisionGath'
+          'ererFunctor__Qt3DRender_Render_PickingUtils_HitList', hits)
+    return found
+
+  def pick(self, entity: Qt3DRender.Render.Entity) -> list:
+    """
+    Gives the hits of the ray of the gatherer on one entity, Qt's 'HitList
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::pick(
-    const Entity *entity) const': gives a type Python has no way to take yet.
+    const Entity *entity) const'. Written by hand on 2026-12-07: the
+    HitList Qt gives back, a std::vector of hits, is a Python list, as
+    'computeHits' gives it. The ritual RitualGenerator wrote for the
+    function gives the list as a new C++ HitList; the hits are copied out
+    of it by the hand rituals of 'computeHits', and it is removed.
+
+    Qt's function is abstract here: the gatherers built on this class
+    write it, each in its way, as
+    'Qt3DRender.Render.PickingUtils.EntityCollisionGathererFunctor', which
+    gives the one hit of the ray on the bounding sphere of the entity in
+    the world, or none.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-abstractcollisiongathererfunctor.html
+
+    Parameters
+    ----------
+
+    entity : Qt3DRender.Render.Entity
+      Passed on as the address of its C++ object. Each gatherer of Qt reads
+      the entity without asking whether it is there, so None is refused
+      here: C++ handed no entity would read what is not there.
+
+    Returns
+    -------
+
+    list
+      A list of Qt3DRender.RayCasting.QCollisionQueryResult.Hit, each a
+      copy Python owns, in Qt's order: nearest first where the gatherer
+      sorts them.
+
+    Raises
+    ------
+
+    TypeException
+      'entity' is no Qt3DRender.Render.Entity. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.PickingUtils.AbstractCollisionGathererFunctor.pi"
-        "ck' has no cute function yet. Qt's 'HitList "
-        "Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor:"
-        ":pick(const Entity *entity) const': gives a type Python has no way "
-        "to take yet.")
+    entityClass = Qt3DRender.Render.Entity
+    if not isinstance(entity, entityClass):
+      raise TypeException('entity', entity, entityClass)
+    #  HitList Qt3DRender::Render::PickingUtils::
+    #      AbstractCollisionGathererFunctor::pick(const Entity *entity)
+    #      const
+    hits = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render12PickingUtils32AbstractCollisionGath'
+        'ererFunctor4pickEPKNS0_6EntityE',
+        self._addressOf(entity),
+    )
+    return AbstractCollisionGathererFunctor._takeCollisionHits(hits)
 
   @staticmethod
-  def sortHits(*__, **_) -> Never:
+  def sortHits(results: list) -> None:
     """
-    Qt's 'void
+    Sorts hits, nearest first, as Qt's 'static void
     Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::
-    sortHits(HitList &results)': names
-    'Qt3DRender::Render::PickingUtils::HitList', which has no cute class yet.
+    sortHits(HitList &results)' does: Qt orders them by 'm_distance'.
+    Written by hand on 2026-12-07. C++ hands over the std::vector by
+    reference and Qt sorts it in place; here the Python list is sorted in
+    place, as 'list.sort' does, and the function gives back None. A hand
+    ritual makes a HitList of copies of the hits, has Qt's code sort it,
+    and the list is then filled with the sorted hits, each a new copy
+    Python owns. The hits that were in the list are not changed.
+
+    Qt sorts with 'std::sort', which keeps no order among hits of one
+    distance, so neither does this.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-abstractcollisiongathererfunctor.html
+
+    Parameters
+    ----------
+
+    results : list
+      A Python list of Qt3DRender.RayCasting.QCollisionQueryResult.Hit,
+      as 'computeHits' and 'pick' give. An empty list stays empty.
+
+    Raises
+    ------
+
+    TypeException
+      'results' is no list, or holds something that is no
+      QCollisionQueryResult.Hit. Nothing reaches C++ then, and the list
+      is left as it was.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.PickingUtils.AbstractCollisionGathererFunctor.so"
-        "rtHits' has no cute function yet. Qt's 'void "
-        "Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor:"
-        ":sortHits(HitList &results)': names "
-        "'Qt3DRender::Render::PickingUtils::HitList', which has no cute "
-        "class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in.
+    import ctypes
+    from ..occult import Rituals
+    hitClass = Qt3DRender.RayCasting.QCollisionQueryResult.Hit
+    if not isinstance(results, list):
+      raise TypeException('results', results, list)
+    for index, item in enumerate(results):
+      if not isinstance(item, hitClass):
+        raise TypeException('results[%d]' % index, item, hitClass)
+    #  The ritual takes the addresses of the hits, as an array, and their
+    #  count. 'held' holds the hits until it has run.
+    held = [*results]
+    addresses = [CuteMixin._addressOf(item) for item in held]
+    array = (ctypes.c_void_p * len(held))(*addresses)
+    #  void Qt3DRender::Render::PickingUtils::
+    #      AbstractCollisionGathererFunctor::sortHits(HitList &results)
+    hits = Rituals.callFrom(
+        'Qt3DRender', 'ritual_cute_collision_hit_list_sorted',
+        ctypes.addressof(array), len(held),
+    )
+    results[:] = AbstractCollisionGathererFunctor._takeCollisionHits(hits)
+
+  @staticmethod
+  def _takeCollisionHits(hits: int) -> list:
+    """
+    Gives the hits of a C++ HitList a ritual made for Python, as a Python
+    list of Qt3DRender.RayCasting.QCollisionQueryResult.Hit, each a copy
+    Python owns, and removes the HitList. Written by hand on 2026-12-07,
+    for 'pick' and 'sortHits'.
+    """
+    from ..occult import Rituals
+    hitClass = Qt3DRender.RayCasting.QCollisionQueryResult.Hit
+    try:
+      count = Rituals.callFrom(
+          'Qt3DRender', 'ritual_cute_collision_hit_list_size', hits)
+      found = []
+      for index in range(count):
+        address = Rituals.callFrom(
+            'Qt3DRender', 'ritual_cute_collision_hit_list_at', hits, index)
+        found.append(hitClass._cuteOwning(address))
+    finally:
+      Rituals.callFrom(
+          'Qt3DRender',
+          'ritual_drop_Qt3DRender_Render_PickingUtils_AbstractCollisionGath'
+          'ererFunctor__Qt3DRender_Render_PickingUtils_HitList', hits)
+    return found

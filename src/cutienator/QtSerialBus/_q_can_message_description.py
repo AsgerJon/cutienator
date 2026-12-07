@@ -5,7 +5,8 @@ QCanMessageDescription binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSerialBus/qcanmessagedescription.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_cuteUniqueIdNumber', 'setUniqueId', 'uniqueId', written by
+#  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -43,12 +44,12 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanMessageDescription that has a ritual and that
-  Python can call so far, 17 names in all: 'swap', 'isValid', 'name',
-  'setName', 'size', 'setSize', 'transmitter', 'setTransmitter', 'comment',
-  'setComment', 'signalDescriptions', 'signalDescriptionForName',
-  'clearSignalDescriptions', 'addSignalDescription', 'setSignalDescriptions',
-  '__rlshift__', 'debugStreaming'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 19 names in all: 'swap', 'isValid', 'uniqueId',
+  'setUniqueId', 'name', 'setName', 'size', 'setSize', 'transmitter',
+  'setTransmitter', 'comment', 'setComment', 'signalDescriptions',
+  'signalDescriptionForName', 'clearSignalDescriptions',
+  'addSignalDescription', 'setSignalDescriptions', '__rlshift__',
+  'debugStreaming'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +66,6 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCanMessageDescription
     &QCanMessageDescription::operator=(QCanMessageDescription &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QtCanBus::UniqueId QCanMessageDescription::uniqueId() const': gives
-    the enum 'QtCanBus::UniqueId', whose class cannot be named here.
-  - Qt's 'void QCanMessageDescription::setUniqueId(QtCanBus::UniqueId id)':
-    names the enum 'QtCanBus::UniqueId', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -87,9 +84,12 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanMessageDescription back gives a copy the ritual
     made for Python, in a new cute QCanMessageDescription.
-  - Each name of Qt's QCanMessageDescription that has no cute function yet,
-    'setUniqueId', 'uniqueId', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - A unique identifier of a message, Qt's 'QtCanBus::UniqueId', an enum
+    with no names that only holds a number of 32 bits without a sign, is
+    that number, an int: 'uniqueId' gives one and 'setUniqueId' takes one,
+    as 'description.setUniqueId(0x123)'. A number out of the range 0 to
+    2 ** 32 - 1 is refused with 'OverflowError', and a bool or a member of
+    an enum with 'TypeError', as C++ refuses them. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,29 +570,94 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
         self._valueOf(description),
     )
 
-  @staticmethod
-  def setUniqueId(*__, **_) -> Never:
+  @overload(int)
+  def setUniqueId(self, id: int) -> None:
     """
-    Qt's 'void QCanMessageDescription::setUniqueId(QtCanBus::UniqueId id)':
-    names the enum 'QtCanBus::UniqueId', whose class cannot be named here.
+    Calls Qt's 'void QCanMessageDescription::setUniqueId(QtCanBus::UniqueId
+    id)'. Written by hand on 2026-12-07: Qt's 'QtCanBus::UniqueId' is an
+    enum with no names, a number of 32 bits without a sign, and is an int
+    here; see '_cuteUniqueIdNumber'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanmessagedescription.html#setUniqueId
+
+    Parameters
+    ----------
+
+    id : int
+      The unique identifier of the message, from 0 to 2 ** 32 - 1.
+
+    Raises
+    ------
+
+    TypeError
+      'id' is a bool or a member of an enum.
+
+    OverflowError
+      'id' is out of the range 0 to 2 ** 32 - 1.
     """
-    raise NotImplementedError(
-        "'QCanMessageDescription.setUniqueId' has no cute function yet. "
-        "Qt's 'void QCanMessageDescription::setUniqueId(QtCanBus::UniqueId "
-        "id)': names the enum 'QtCanBus::UniqueId', whose class cannot be "
-        "named here.")
+    number = QCanMessageDescription._cuteUniqueIdNumber(
+        'QCanMessageDescription::setUniqueId', id)
+    #  void QCanMessageDescription::setUniqueId(QtCanBus::UniqueId id)
+    self.uglySide.call(
+        'ritual_ZN22QCanMessageDescription11setUniqueIdEN8QtCanBus8UniqueI'
+        'dE',
+        number,
+    )
+
+  def uniqueId(self) -> int:
+    """
+    Calls Qt's 'QtCanBus::UniqueId QCanMessageDescription::uniqueId()
+    const'. Written by hand on 2026-12-07: Qt's 'QtCanBus::UniqueId' is an
+    enum with no names, a number of 32 bits without a sign, and is an int
+    here.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanmessagedescription.html#uniqueId
+
+    Returns
+    -------
+
+    int
+      The unique identifier of the message, from 0 to 2 ** 32 - 1.
+    """
+    #  QtCanBus::UniqueId QCanMessageDescription::uniqueId() const
+    return self.uglySide.call(
+        'ritual_ZNK22QCanMessageDescription8uniqueIdEv',
+    )
 
   @staticmethod
-  def uniqueId(*__, **_) -> Never:
+  def _cuteUniqueIdNumber(taker: str, uniqueId: int) -> int:
+    """Gives a unique identifier of a message of CAN as the plain number of
+    32 bits without a sign the rituals pass on as Qt's 'QtCanBus::UniqueId',
+    for the function of Qt named 'taker'. Written by hand on 2026-12-07:
+    'QtCanBus::UniqueId' is an enum with no names, which C++ makes of no
+    bool, no member of another enum and no plain number unasked, and whose
+    number Python's 'ctypes' would cut to 32 bits without a word.
+    QCanFrameProcessor's 'prepareFrame' asks it too.
+
+    Raises
+    ------
+
+    TypeError
+      'uniqueId' is a bool, or a member of an enum, which came in as its
+      number.
+
+    OverflowError
+      'uniqueId' is out of the range 0 to 2 ** 32 - 1.
     """
-    Qt's 'QtCanBus::UniqueId QCanMessageDescription::uniqueId() const': gives
-    the enum 'QtCanBus::UniqueId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCanMessageDescription.uniqueId' has no cute function yet. Qt's "
-        "'QtCanBus::UniqueId QCanMessageDescription::uniqueId() const': "
-        "gives the enum 'QtCanBus::UniqueId', whose class cannot be named "
-        "here.")
+    from ..cute import DoorNumber
+    if isinstance(uniqueId, bool) or isinstance(uniqueId, DoorNumber):
+      infoSpec = """Qt's '%s' takes a unique identifier of a message,
+      'QtCanBus::UniqueId', here a whole number from 0 to 2 ** 32 - 1, not
+      a bool or a member of an enum: give its number, as 'member.value'."""
+      raise TypeError(' '.join((infoSpec % taker).split()))
+    if not 0 <= uniqueId <= 2 ** 32 - 1:
+      infoSpec = """Qt's '%s' takes a unique identifier of a message,
+      'QtCanBus::UniqueId', of 32 bits without a sign, from 0 to
+      2 ** 32 - 1, not %d."""
+      raise OverflowError(' '.join((infoSpec % (taker, uniqueId)).split()))
+    return int(uniqueId)
 
 
 #  Qt's 'QList<QCanMessageDescription>': the list of QCanMessageDescription,

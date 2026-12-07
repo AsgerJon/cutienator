@@ -41,8 +41,6 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QXmlString &QtPrivate::QXmlString::operator=(QString &&s)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QStringView QtPrivate::QXmlString::operator QStringView() const':
-    an operator Python has no name for.
   - Qt's 'QtPrivate::QXmlString::~QXmlString()': the destructor: Python
     removes its C++ QtPrivate::QXmlString by it, and has no other use for it.
 
@@ -58,6 +56,12 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::QXmlString back gives a copy the ritual
     made for Python, in a new cute QtPrivate::QXmlString.
+  - Qt's conversion operator 'operator QStringView()', which C++ calls by
+    itself wherever a QStringView is taken, is written by hand, on the
+    side of QStringView: 'QStringView(x)' makes a view of the letters,
+    which keeps the QXmlString for as long as it lives. Where Qt takes a
+    QStringView, a cute function takes a str today and refuses a
+    QXmlString: give it 'str(QStringView(x))' there.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

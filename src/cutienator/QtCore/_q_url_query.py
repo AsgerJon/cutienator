@@ -4,7 +4,9 @@ QUrlQuery binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qurlquery.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qurlquery.h, Qt 6.12.0. Changes made here are lost, save
+#  'queryItems', 'setQueryItems', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from . import QStringList, QUrl
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Iterable, List, Never, Sequence, Tuple
 
   from . import QChar
 else:
@@ -40,12 +42,13 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUrlQuery that has a ritual and that Python can call
-  so far, 20 names in all: 'swap', 'isEmpty', 'isDetached', 'clear', 'query',
+  so far, 22 names in all: 'swap', 'isEmpty', 'isDetached', 'clear', 'query',
   'setQuery', 'toString', 'setQueryDelimiters', 'queryValueDelimiter',
-  'queryPairDelimiter', 'hasQueryItem', 'addQueryItem', 'removeQueryItem',
-  'queryItemValue', 'allQueryItemValues', 'removeAllQueryItems',
-  'defaultQueryValueDelimiter', 'defaultQueryPairDelimiter', '__eq__',
-  '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
+  'queryPairDelimiter', 'setQueryItems', 'queryItems', 'hasQueryItem',
+  'addQueryItem', 'removeQueryItem', 'queryItemValue', 'allQueryItemValues',
+  'removeAllQueryItems', 'defaultQueryValueDelimiter',
+  'defaultQueryPairDelimiter', '__eq__', '__ne__'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,12 +63,6 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QUrlQuery::~QUrlQuery()': the destructor: Python removes its C++
     QUrlQuery by it, and has no other use for it.
-  - Qt's 'void QUrlQuery::setQueryItems(const QList<std::pair<QString,
-    QString>> &query)': names 'QList<std::pair<QString, QString>>', which has
-    no cute class yet.
-  - Qt's 'QList<std::pair<QString, QString>>
-    QUrlQuery::queryItems(QUrl::ComponentFormattingOptions encoding) const':
-    gives a type Python has no way to take yet.
   - Qt's 'DataPtr &QUrlQuery::data_ptr()': gives
     'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class yet.
 
@@ -80,9 +77,14 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QUrlQuery back gives a copy the ritual made for
     Python, in a new cute QUrlQuery.
+  - Qt's functions over a list of std::pair, 'queryItems' and
+    'setQueryItems', are written by hand, on rituals written by hand that
+    hand the pairs over as one QStringList: each pair is a tuple of two
+    str, as 'q.setQueryItems([("a", "1"), ("b", "2")])', given in a list
+    of Python and taken from any iterable.
   - Each name of Qt's QUrlQuery that has no cute function yet, 'data_ptr',
-    'queryItems', 'setQueryItems', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -678,28 +680,104 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
         "'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class "
         "yet.")
 
-  @staticmethod
-  def queryItems(*__, **_) -> Never:
+  @overload()
+  @overload(QUrl.ComponentFormattingOptions)
+  def queryItems(
+      self,
+      encoding: QUrl.ComponentFormattingOptions = (
+          QUrl.ComponentFormattingOptions.PrettyDecoded),
+  ) -> List[Tuple[str, str]]:
     """
-    Qt's 'QList<std::pair<QString, QString>>
-    QUrlQuery::queryItems(QUrl::ComponentFormattingOptions encoding) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QUrlQuery.queryItems' has no cute function yet. Qt's "
-        "'QList<std::pair<QString, QString>> "
-        "QUrlQuery::queryItems(QUrl::ComponentFormattingOptions encoding) "
-        "const': gives a type Python has no way to take yet.")
+    Gives the pairs of the query, each key with its value, in their
+    order, as Qt's 'QList<std::pair<QString, QString>>
+    QUrlQuery::queryItems(QUrl::ComponentFormattingOptions encoding)
+    const' gives them: 'QUrlQuery("a=1&b=2").queryItems()' is '[("a",
+    "1"), ("b", "2")]'. Written by hand: a list of std::pair has no cute
+    class, so a ritual written by hand gives the pairs as one QStringList,
+    each key followed by its value, which Python pairs up again.
 
-  @staticmethod
-  def setQueryItems(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qurlquery.html#queryItems
+
+    Parameters
+    ----------
+
+    encoding : QUrl.ComponentFormattingOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      QUrl.ComponentFormattingOptions.PrettyDecoded.
+
+    Returns
+    -------
+
+    List[Tuple[str, str]]
+      A list of Python, of one tuple for each pair: the key and the
+      value, each a str. Python's own: nothing of it stands for Qt's.
     """
-    Qt's 'void QUrlQuery::setQueryItems(const QList<std::pair<QString,
-    QString>> &query)': names 'QList<std::pair<QString, QString>>', which has
-    no cute class yet.
+    #  QList<std::pair<QString, QString>>
+    #      QUrlQuery::queryItems(QUrl::ComponentFormattingOptions encoding)
+    #      const
+    address = self.uglySide.call(
+        'ritual_cute_url_query_items', encoding.value,
+    )
+    flat = list(QStringList._cuteOwning(address))
+    return list(zip(flat[0::2], flat[1::2]))
+
+  @overload(object)
+  def setQueryItems(self, query: Iterable[Sequence[str]]) -> None:
     """
-    raise NotImplementedError(
-        "'QUrlQuery.setQueryItems' has no cute function yet. Qt's 'void "
-        "QUrlQuery::setQueryItems(const QList<std::pair<QString, QString>> "
-        "&query)': names 'QList<std::pair<QString, QString>>', which has no "
-        "cute class yet.")
+    Sets the query to the pairs given, each key with its value, in their
+    order, as Qt's 'void QUrlQuery::setQueryItems(const
+    QList<std::pair<QString, QString>> &query)' does:
+    'q.setQueryItems([("a", "1"), ("b", "2")])'. Written by hand: a list
+    of std::pair has no cute class, so the pairs go to a ritual written
+    by hand as one QStringList, each key followed by its value, of which
+    it makes Qt's list of pairs.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurlquery.html#setQueryItems
+
+    Parameters
+    ----------
+
+    query : Iterable[Sequence[str]]
+      The pairs: any iterable, of which each element is any sequence of
+      two str, a key and its value, as a tuple or a list.
+
+    Raises
+    ------
+
+    TypeError
+      'query' is no iterable; or an element is no sequence of two (a str
+      or bytes included, which C++ takes for no pair); or a key or a value
+      is no str. Nothing reaches C++ then, and the query stays as it was.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Sequence as SequenceType
+    try:
+      pairs = iter(query)
+    except TypeError as typeError:
+      infoSpec = """Qt's 'QUrlQuery::setQueryItems' takes a list of
+      pairs of texts, and a '%s' is none."""
+      info = infoSpec % type(query).__name__
+      raise TypeError(' '.join(info.split())) from typeError
+    flat = []
+    for index, pair in enumerate(pairs):
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QUrlQuery::setQueryItems' takes pairs, each
+        a sequence of a key and its value: %r, at place %d, is none."""
+        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
+      for text in pair:
+        if not isinstance(text, str):
+          infoSpec = """Qt's 'QUrlQuery::setQueryItems' takes a key and a
+          value as text, a str, not a '%s', at place %d."""
+          info = infoSpec % (type(text).__name__, index)
+          raise TypeError(' '.join(info.split()))
+        flat.append(text)
+    #  Held by a name until the ritual has run: a list made in the call
+    #  would go, and take its C++ list with it, before Qt reads it.
+    texts = QStringList(flat)
+    #  void QUrlQuery::setQueryItems(const QList<std::pair<QString,
+    #      QString>> &query)
+    self.uglySide.call(
+        'ritual_cute_url_query_set_items', self._valueOf(texts),
+    )

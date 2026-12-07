@@ -4,7 +4,9 @@ QIncompatibleFlag binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qflags.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,15 +32,15 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QIncompatibleFlag yet. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QIncompatibleFlag that
-  Python can read are attributes, 1 in all: 'i'; see the section 'NAMESPACE'.
+  Every function of Qt's QIncompatibleFlag that has a ritual and that Python
+  can call so far, 2 names in all: '__int__', '__index__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QIncompatibleFlag that Python can read are attributes, 1 in all: 'i'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QIncompatibleFlag::operator int() const': an operator Python
-    has no name for.
   - Qt's 'QIncompatibleFlag::~QIncompatibleFlag()': the destructor: Python
     removes its C++ QIncompatibleFlag by it, and has no other use for it.
 
@@ -54,6 +56,9 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QIncompatibleFlag back gives a copy the ritual made
     for Python, in a new cute QIncompatibleFlag.
+  - Qt's 'operator int()', which C++ calls by itself wherever an int is
+    taken, is written by hand: 'int(flag)', and every use of a whole number
+    in Python, as 'hex(flag)', give the number of the flag.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +138,26 @@ class QIncompatibleFlag(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QIncompatibleFlag:
     """As '__copy__': C++ copies a QIncompatibleFlag whole."""
     return QIncompatibleFlag(self)
+
+  def __int__(self) -> int:
+    """
+    Calls Qt's 'int QIncompatibleFlag::operator int() const', which C++
+    calls by itself wherever an int is taken: 'int(flag)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qincompatibleflag.html#operator int
+    """
+    #  int QIncompatibleFlag::operator int() const
+    return self.uglySide.call('ritual_ZNK17QIncompatibleFlagcviEv')
+
+  def __index__(self) -> int:
+    """
+    As '__int__', Qt's 'int QIncompatibleFlag::operator int() const': a
+    QIncompatibleFlag is taken wherever Python takes a whole number, as
+    'hex(flag)'. Written by hand.
+    """
+    #  int QIncompatibleFlag::operator int() const
+    return self.uglySide.call('ritual_ZNK17QIncompatibleFlagcviEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

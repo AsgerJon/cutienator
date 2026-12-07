@@ -10,7 +10,8 @@ QSortFilterProxyModel binding of the Qt C++
 #  'bindableFilterRegularExpression', 'bindableFilterRole',
 #  'bindableIsSortLocaleAware', 'bindableRecursiveFilteringEnabled',
 #  'bindableSortCaseSensitivity', 'bindableSortRole', written by hand on
-#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-04, and 'setFilterRole', 'setSortRole', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -117,13 +118,10 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   - Qt tells when it has removed the C++ QSortFilterProxyModel. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSortFilterProxyModel that has no cute function yet,
-    'bindableAutoAcceptChildRows', 'bindableDynamicSortFilter',
-    'bindableFilterCaseSensitivity', 'bindableFilterKeyColumn',
-    'bindableFilterRegularExpression', 'bindableFilterRole',
-    'bindableIsSortLocaleAware', 'bindableRecursiveFilteringEnabled',
-    'bindableSortCaseSensitivity', 'bindableSortRole', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - 'setSortRole' and 'setFilterRole' take a member of 'Qt.ItemDataRole',
+    as 'Qt.EditRole', where Qt declares an 'int', as C++ does, and a plain
+    number for a role of a program's own, as 'Qt.UserRole + 1'. Written by
+    hand.
   """
 
   #  The enums Qt writes inside QSortFilterProxyModel, each a class in here
@@ -1446,10 +1444,35 @@ class QSortFilterProxyModel(QAbstractProxyModel):
         'ritual_ZN21QSortFilterProxyModel20setDynamicSortFilterEb', enable,
     )
 
+  @overload(Qt.ItemDataRole)
+  def setSortRole(self, role: Qt.ItemDataRole) -> None:
+    """
+    Calls Qt's 'void QSortFilterProxyModel::setSortRole(int role)' with a
+    role Qt names, as 'proxy.setSortRole(Qt.EditRole)'. Written by hand
+    on 2026-12-07: Qt declares an 'int' where its callers pass a member
+    of 'Qt::ItemDataRole', and C++ makes the number of the member
+    unasked.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsortfilterproxymodel.html#setSortRole
+
+    Parameters
+    ----------
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+    """
+    #  void QSortFilterProxyModel::setSortRole(int role)
+    self.uglySide.call(
+        'ritual_ZN21QSortFilterProxyModel11setSortRoleEi', role.value,
+    )
+
   @overload(int)
   def setSortRole(self, role: int) -> None:
     """
-    Calls Qt's 'void QSortFilterProxyModel::setSortRole(int role)'.
+    Calls Qt's 'void QSortFilterProxyModel::setSortRole(int role)' with a
+    role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsortfilterproxymodel.html#setSortRole
@@ -1465,10 +1488,35 @@ class QSortFilterProxyModel(QAbstractProxyModel):
         'ritual_ZN21QSortFilterProxyModel11setSortRoleEi', role,
     )
 
+  @overload(Qt.ItemDataRole)
+  def setFilterRole(self, role: Qt.ItemDataRole) -> None:
+    """
+    Calls Qt's 'void QSortFilterProxyModel::setFilterRole(int role)' with a
+    role Qt names, as 'proxy.setFilterRole(Qt.EditRole)'. Written by hand
+    on 2026-12-07: Qt declares an 'int' where its callers pass a member
+    of 'Qt::ItemDataRole', and C++ makes the number of the member
+    unasked.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsortfilterproxymodel.html#setFilterRole
+
+    Parameters
+    ----------
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+    """
+    #  void QSortFilterProxyModel::setFilterRole(int role)
+    self.uglySide.call(
+        'ritual_ZN21QSortFilterProxyModel13setFilterRoleEi', role.value,
+    )
+
   @overload(int)
   def setFilterRole(self, role: int) -> None:
     """
-    Calls Qt's 'void QSortFilterProxyModel::setFilterRole(int role)'.
+    Calls Qt's 'void QSortFilterProxyModel::setFilterRole(int role)' with a
+    role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsortfilterproxymodel.html#setFilterRole

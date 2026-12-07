@@ -72,8 +72,6 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCanvasImagePattern::~QCanvasImagePattern()': the destructor:
     Python removes its C++ QCanvasImagePattern by it, and has no other use
     for it.
-  - Qt's 'QCanvasBrush QCanvasImagePattern::operator QCanvasBrush() const':
-    an operator Python has no name for.
   - Qt's 'QVariant QCanvasImagePattern::operator QVariant() const': an
     operator Python has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasImagePattern &a1)':
@@ -91,6 +89,10 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasImagePattern back gives a copy the ritual made
     for Python, in a new cute QCanvasImagePattern.
+  - Qt's 'QCanvasBrush QCanvasImagePattern::operator QCanvasBrush() const'
+    is 'QCanvasBrush(pattern)', the brush made at once, and every function
+    taking a QCanvasBrush takes a QCanvasImagePattern as well, as in C++;
+    see 'QCanvasBrush.__init__'. Written by hand on 2026-12-07.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

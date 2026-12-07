@@ -5,8 +5,8 @@ QOpenGLContext binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost, save
-#  'nativeInterface', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'nativeInterface', 'setTextureFunctions', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Any, Callable, Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QOpenGLContextGroup, QOpenGLContextPrivate
@@ -53,7 +53,7 @@ class QOpenGLContext(QObject):
   -----------
 
   Every function of Qt's QOpenGLContext that has a ritual and that Python can
-  call so far, 35 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
+  call so far, 36 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
   'setShareContext', 'setScreen', 'create', 'isValid', 'format',
   'shareContext', 'shareGroup', 'screen', 'defaultFramebufferObject',
   'makeCurrent', 'doneCurrent', 'swapBuffers', 'getProcAddress', 'surface',
@@ -61,7 +61,8 @@ class QOpenGLContext(QObject):
   'extraFunctions', 'extensions', 'hasExtension', 'openGLModuleType',
   'isOpenGLES', 'supportsThreadedOpenGL', 'globalShareContext',
   'resolveInterface', 'aboutToBeDestroyed', 'textureFunctions', 'destroy',
-  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
+  'nativeInterface', 'setTextureFunctions'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +75,6 @@ class QOpenGLContext(QObject):
     in Python what 'QOpenGLContextPrivate *QOpenGLContext::d_func()' takes.
   - Qt's 'QOpenGLContext::~QOpenGLContext()': the destructor: Python never
     removes a C++ QOpenGLContext.
-  - Qt's 'void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
-    *textureFuncs, std::function<void ()> destroyCallback)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -97,9 +95,10 @@ class QOpenGLContext(QObject):
   - Qt tells when it has removed the C++ QOpenGLContext. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOpenGLContext that has no cute function yet,
-    'setTextureFunctions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'setTextureFunctions', which takes a std::function, is written
+    by hand: it takes any function of Python, called with nothing, or
+    None, as 'context.setTextureFunctions(helper, lambda: ...)'. Python
+    holds the function as long as Qt keeps it; see 'setTextureFunctions'.
   - Qt's templates choosing a type at the call, 'nativeInterface', are
     written by hand: the type is an argument, as
     'nativeInterface<QNativeInterface::QEGLContext>()' is
@@ -970,19 +969,124 @@ class QOpenGLContext(QObject):
     address = self.uglySide.call(rituals[name])
     return cls._cuteAt(address)
 
-  @staticmethod
-  def setTextureFunctions(*__, **_) -> Never:
+  @overload(WAIT['QOpenGLTextureHelper'], object)
+  @overload(NoneType, object)
+  def setTextureFunctions(
+      self,
+      textureFuncs: Optional[QOpenGLTextureHelper],
+      destroyCallback: Optional[Callable],
+  ) -> None:
     """
-    Qt's 'void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
-    *textureFuncs, std::function<void ()> destroyCallback)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QOpenGLContext::setTextureFunctions(
+    QOpenGLTextureHelper *textureFuncs, std::function<void ()>
+    destroyCallback)': hands the context the helper its textures use,
+    and a function Qt calls when the context is destroyed, as
+    'context.setTextureFunctions(helper, lambda: ...)'. Written by hand: a
+    ritual written by hand hands Qt a std::function that calls the
+    function of Python.
+
+    Qt keeps the function with the context, and Python holds it exactly
+    as long: Qt calls it once, at 'destroy', which removing the context
+    calls too, and lets go of it then; it lets go of it uncalled when the
+    context is handed another. What it raises is kept by
+    'Rituals.keepException' and raised where Python next comes back from
+    Qt, as from 'destroy'; while an exception is kept, it is not called.
+
+    Qt's own words: Qt documents no internal function; see
+    https://doc.qt.io/qt-6/qopenglcontext.html
+
+    Parameters
+    ----------
+
+    textureFuncs : Optional[QOpenGLTextureHelper]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. Python does not keep it alive: it is to live as long as the
+      context holds it, as in C++.
+
+    destroyCallback : Optional[Callable]
+      Called with nothing. None is passed on as an empty std::function,
+      which Qt does not call.
+
+    Raises
+    ------
+
+    TypeException
+      'destroyCallback' is neither None nor anything Python can call.
+
+    TypeError
+      'destroyCallback' cannot be called with nothing, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QOpenGLContext.setTextureFunctions' has no cute function yet. "
-        "Qt's 'void "
-        "QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper "
-        "*textureFuncs, std::function<void ()> destroyCallback)': takes a "
-        "type Python has no way to hand over yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    import itertools
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    if destroyCallback is None:
+      #  void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
+      #      *textureFuncs, std::function<void ()> destroyCallback)
+      self.uglySide.call(
+          'ritual_cute_open_g_l_context_set_texture_functions',
+          self._addressOf(textureFuncs), None, None, None)
+      return
+    if not callable(destroyCallback):
+      raise TypeException('destroyCallback', destroyCallback, Callable)
+    try:
+      signature = inspect.signature(destroyCallback)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind()
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QOpenGLContext::setTextureFunctions' takes a
+        function it calls with nothing, and %r cannot be called so: %s."""
+        info = infoSpec % (destroyCallback, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__texture_callbacks__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  each function by its key, the two functions of C every such
+      #  std::function calls, and the next key.
+      waiting = dict()
+
+      def call(key: int) -> None:
+        """Runs a function Qt calls at 'destroy' of a context."""
+        try:
+          #  As 'keepException' says: while one is kept, Qt asks no
+          #  function of Python.
+          if not Rituals.hasKeptException():
+            waiting[key]()
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of a function Qt lets go of."""
+        waiting.pop(key, None)
+
+      shape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (waiting, shape(call), shape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__texture_callbacks__', state)
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = destroyCallback
+    try:
+      #  void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
+      #      *textureFuncs, std::function<void ()> destroyCallback)
+      self.uglySide.call(
+          'ritual_cute_open_g_l_context_set_texture_functions',
+          self._addressOf(textureFuncs),
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(key, None)
+      raise
 
 
 #  Qt's 'QList<QOpenGLContext *>': the list of QOpenGLContext, which

@@ -8,8 +8,13 @@ QString binding of the Qt C++
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written
 #  by hand on 2026-12-05, and '_findWholeArg', 'arg', '_findChar8',
 #  '_nextTokens', '_walkTokens', 'assign_helper_char8', 'removeIf',
-#  'removeIf_helper', 'tokenize', written by hand on 2026-12-06 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  'removeIf_helper', 'tokenize', '_cutPrintf', '_printfKind',
+#  '_printfArgs', 'asprintf', '_stdTextEncoding', '_fromStdText',
+#  '_toStdText' (changed by hand again on 2026-12-07), 'fromStdString',
+#  'fromStdU16String', 'fromStdU32String', 'fromStdWString',
+#  'toStdString', 'toStdU16String', 'toStdU32String', 'toStdWString',
+#  written by hand on 2026-12-06, and '__str__', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -55,7 +60,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QString that has a ritual and that Python can call
-  so far, 132 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
+  so far, 142 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
   'isEmpty', 'resize', 'resizeForOverwrite', 'fill', 'truncate', 'chop',
   'slice', 'capacity', 'reserve', 'squeeze', 'unicode', 'data', 'constData',
   'detach', 'isDetached', 'isSharedWith', 'clear', 'at', '__getitem__',
@@ -80,8 +85,10 @@ class QString(CuteMixin, metaclass=MetaCute):
   'trimmed_helper', 'simplified_helper', 'toLatin1_helper',
   'toLatin1_helper_inplace', 'toUtf8_helper', 'toLocal8Bit_helper',
   'toUcs4_helper', 'toIntegral_helper', 'verify', 'arg',
-  'assign_helper_char8', 'removeIf_helper', 'tokenize'. It can be made from
-  Python, in 7 ways; see '__init__'.
+  'assign_helper_char8', 'removeIf_helper', 'tokenize', 'asprintf',
+  'fromStdString', 'fromStdU16String', 'fromStdU32String', 'fromStdWString',
+  'toStdString', 'toStdU16String', 'toStdU32String', 'toStdWString',
+  '__str__'. It can be made from Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -412,24 +419,6 @@ class QString(CuteMixin, metaclass=MetaCute):
   - Qt's 'const_reverse_iterator QString::crend() const': gives an iterator
     of C++, 'QString::const_reverse_iterator', which has no cute class:
     Python goes through it backwards with reversed(x).
-  - Qt's 'QString QString::fromStdString(const std::string &s)': names
-    'std::string', which has no cute class yet.
-  - Qt's 'std::string QString::toStdString() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'QString QString::fromStdWString(const std::wstring &s)': names
-    'std::wstring', which has no cute class yet.
-  - Qt's 'std::wstring QString::toStdWString() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString QString::fromStdU16String(const std::u16string &s)': names
-    'std::u16string', which has no cute class yet.
-  - Qt's 'std::u16string QString::toStdU16String() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString QString::fromStdU32String(const std::u32string &s)': names
-    'std::u32string', which has no cute class yet.
-  - Qt's 'std::u32string QString::toStdU32String() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'std::u16string_view QString::operator basic_string_view() const':
-    an operator Python has no name for.
   - Qt's 'QString::QString(DataPointer &&dd)': takes a type Python has no way
     to hand over yet.
   - Qt's 'QString QString::toLower_helper(QString &str)': takes in Python
@@ -455,8 +444,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  32 of the 417 functions Qt declares: 14 a template; 17 not a gap; 1 takes
-  any number of arguments.
+  31 of the 417 functions Qt declares: 14 a template; 17 not a gap.
 
   What to expect
   --------------
@@ -469,11 +457,19 @@ class QString(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QString back gives a copy the ritual made for Python,
     in a new cute QString.
-  - Each name of Qt's QString that has no cute function yet, 'asprintf',
-    'crbegin', 'crend', 'data_ptr', 'fromStdString', 'fromStdU16String',
-    'fromStdU32String', 'fromStdWString', 'rbegin', 'rend', 'toStdString',
-    'toStdU16String', 'toStdU32String', 'toStdWString', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QString that has no cute function yet, 'crbegin',
+    'crend', 'data_ptr', 'rbegin', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
+  - Qt's function taking any number of arguments, 'asprintf', is written
+    by hand: the values come after the format, as in C, as
+    'QString.asprintf(b"%d of %s", 3, b"four")', and each is checked
+    against what its escape reads before Qt is called. Qt formats the
+    format one escape at a time, and the text is the one C++ gives; where
+    the format holds '%n', a tuple of the text and the numbers Qt writes.
+  - Qt's functions taking or giving a text of C++'s standard library are
+    written by hand: a std::string is bytes, as
+    'QString.fromStdString(b"abc")', and a std::wstring, std::u16string
+    or std::u32string is a str, as 'QString("abc").toStdU16String()'.
   - Qt's templates taking a function, 'removeIf' and its inner step
     'removeIf_helper', are written by hand: any callable of Python is
     taken, as 'removeIf(lambda c: c.isDigit())'. Qt calls it with each
@@ -497,6 +493,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     'arg', for a number with a fraction, for text and for several texts,
     have no cute function yet: 'arg' with a 'float' or with one 'str' raises
     'NotImplementedError'.
+  - Qt's conversion operator 'operator std::u16string_view()', which C++
+    calls by itself wherever a std::u16string_view is taken, is '__str__',
+    written by hand: 'str(QString("abc"))' gives 'abc', every letter.
   """
 
   #  The enums Qt writes inside QString, each a class in here as in C++, and
@@ -4110,6 +4109,315 @@ class QString(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _cutPrintf(format: bytes) -> Tuple[Tuple[Any, ...], ...]:
+    """
+    Cuts a format of 'asprintf' into pieces, each the text before one
+    escape and the escape, where Qt's 'QString::vasprintf' ends that
+    escape as it reads the format, and the last piece the text after the
+    last escape. Written by hand, as Qt's reading of the format: '%%' and
+    a '%' at the end are text and end no piece; an escape whose letter
+    Qt does not know ends before that letter, which is text again; one
+    the format ends in the middle of, as '%5', is text, after Qt has read
+    a number for each of its '*'; and so is one whose width or precision
+    has more digits than a 'qulonglong' holds, which Qt leaves where they
+    stand.
+
+    Returns
+    -------
+
+    Tuple[Tuple[Any, ...], ...]
+      For each piece: where it ends in the format; how many numbers Qt
+      reads for its '*'; the letter of its escape, or '' where it is
+      text or has none; the length, as 'll', or ''; the width and the
+      precision Qt reads in the format, -1 for none and None for a '*'.
+    """
+    flags, digits = b"#0- +'", b'0123456789'
+    size = len(format)
+    pieces = []
+
+    def readNumber(at: int) -> Tuple[Optional[int], int]:
+      """Gives the number written in digits from 'at', as Qt's
+      'parse_field_width' takes it, and where the digits end: None for
+      more than a 'qulonglong' holds, which Qt refuses."""
+      after = at
+      while after < size and format[after] in digits:
+        after += 1
+      found = int(format[at:after])
+      if found > 2 ** 64 - 1:
+        return None, at
+      return (found if found < 2 ** 31 - 1 else 0), after
+
+    place = 0
+    while True:
+      cut = format.find(b'%', place)
+      if cut < 0 or cut + 1 == size:
+        break
+      at = cut + 1
+      if format[at] == 0x25:
+        place = at + 1
+        continue
+      while at < size and format[at] in flags:
+        at += 1
+      stars, width, precision = 0, -1, -1  # type: Any
+      if at < size and format[at] in digits:
+        width, after = readNumber(at)
+        if width is None:
+          pieces.append((at, 0, '', '', 0, -1))
+          place = at
+          continue
+        at = after
+      elif at < size and format[at] == 0x2a:
+        stars, width, at = 1, None, at + 1
+      if at < size and format[at] == 0x2e:
+        at, precision = at + 1, 0
+        if at < size and format[at] in digits:
+          precision, after = readNumber(at)
+          if precision is None:
+            pieces.append((at, stars, '', '', width, 0))
+            place = at
+            continue
+          at = after
+        elif at < size and format[at] == 0x2a:
+          stars, precision, at = stars + 1, None, at + 1
+      length = ''
+      if format[at:at + 2] in (b'hh', b'll'):
+        length, at = format[at:at + 2].decode(), at + 2
+      elif at < size and format[at] in b'hlLjzZt':
+        length, at = chr(format[at]), at + 1
+      if at >= size:
+        pieces.append((size, stars, '', length, width, precision))
+        break
+      conversion = chr(format[at])
+      if conversion in 'diouxXeEfFgGaAcspn':
+        at += 1
+      else:
+        conversion = ''
+      pieces.append((at, stars, conversion, length, width, precision))
+      place = at
+    if not pieces or pieces[-1][0] < size:
+      pieces.append((size, 0, '', '', -1, -1))
+    return tuple(pieces)
+
+  @staticmethod
+  def _printfKind(conversion: str, length: str) -> int:
+    """
+    Gives the number by which 'ritual_cute_string_asprintf' knows the
+    type of C++ Qt's 'QString::vasprintf' reads the value of an escape as:
+    0 none; 1 'int'; 2 'long'; 3 'qint64'; 4 'qsizetype'; 5 'uint'; 6
+    'ulong'; 7 'quint64'; 8 'size_t'; 9 'double'; 10 'long double'; 11
+    text as C has it; 12 text of 'char16_t'; 13 an address; and for '%n',
+    which takes the address of the number it writes, 14 'signed char', 15
+    'short', 16 'long', 17 'qint64', 18 'int'. Written by hand, as the
+    switch of Qt's 'QString::vasprintf'.
+    """
+    if conversion in ('d', 'i'):
+      return {'': 1, 'hh': 1, 'h': 1, 'l': 2, 'j': 2, 'll': 3,
+              'z': 4, 'Z': 4, 't': 4}.get(length, 0)
+    if conversion in ('o', 'u', 'x', 'X'):
+      return {'': 5, 'hh': 5, 'h': 5, 'l': 6, 'll': 7,
+              'z': 8, 'Z': 8, 't': 8}.get(length, 0)
+    if conversion and conversion in 'eEfFgGaA':
+      return 10 if length == 'L' else 9
+    if conversion == 'c':
+      return 1
+    if conversion == 's':
+      return 12 if length == 'l' else 11
+    if conversion == 'p':
+      return 13
+    if conversion == 'n':
+      return {'hh': 14, 'h': 15, 'l': 16, 'll': 17}.get(length, 18)
+    return 0
+
+  @staticmethod
+  def _printfArgs(
+      kind: int,
+      conversion: str,
+      length: str,
+      value: Any,
+      precision: int,
+      index: int,
+  ) -> Tuple[Any, ...]:
+    """
+    Gives the arguments 'ritual_cute_string_asprintf' takes for the value
+    of one escape of 'asprintf', of the type 'kind' says, see
+    '_printfKind': the whole number, the one without a sign, the number
+    with a fraction, the text as C has it, the address, and what Python
+    holds for as long as Qt reads the address. Written by hand.
+
+    Raises
+    ------
+
+    TypeError
+      'value', given at place 'index', is of a type the escape does not
+      take ('TypeException').
+
+    OverflowError
+      'value' does not fit the type of C++ Qt reads it as.
+
+    ValueError
+      'value' is a str for 'c' that is not one letter, or is a letter
+      beyond what Qt reads; or None for 'ls' with a precision other than
+      0.
+    """
+    import sys
+    from worktoy.waitaminute import TypeException
+    name = 'args[%d]' % index
+    whole, natural, real = 0, 0, 0.0
+    chars, address, keep = None, None, None  # type: Any
+    if conversion == 'c':
+      most = 0xffff if length == 'l' else 0xff
+      if isinstance(value, str):
+        if len(value) != 1 or ord(value) > most:
+          infoSpec = """Qt's 'QString::asprintf' takes for '%%%sc' one
+          letter up to U+%04X, not %r, given at place %d."""
+          info = infoSpec % (length, most, value, index)
+          raise ValueError(' '.join(info.split()))
+        return ord(value), natural, real, chars, address, keep
+      if not isinstance(value, int):
+        raise TypeException(name, value, str, int)
+      if not 0 <= value <= most:
+        infoSpec = """Qt's 'QString::asprintf' takes for '%%%sc' the
+        number of a letter, from 0 to %d, not %d, given at place %d."""
+        info = infoSpec % (length, most, value, index)
+        raise OverflowError(' '.join(info.split()))
+      return int(value), natural, real, chars, address, keep
+    if kind <= 8:
+      bits = {
+          1: 32, 2: 8 * ctypes.sizeof(ctypes.c_long), 3: 64, 4: 64,
+          5: 32, 6: 8 * ctypes.sizeof(ctypes.c_ulong), 7: 64,
+          8: 8 * ctypes.sizeof(ctypes.c_size_t),
+      }[kind]
+      if kind <= 4:
+        least, most = -2 ** (bits - 1), 2 ** (bits - 1) - 1
+      else:
+        least, most = 0, 2 ** bits - 1
+      if not isinstance(value, int):
+        raise TypeException(name, value, int)
+      if not least <= value <= most:
+        infoSpec = """Qt's 'QString::asprintf' reads the value for
+        '%%%s%s' as a whole number from %d to %d, not %d, given at place
+        %d."""
+        info = infoSpec % (length, conversion, least, most, value, index)
+        raise OverflowError(' '.join(info.split()))
+      if kind <= 4:
+        return int(value), natural, real, chars, address, keep
+      return whole, int(value), real, chars, address, keep
+    if kind <= 10:
+      if not isinstance(value, (int, float)):
+        raise TypeException(name, value, float, int)
+      return whole, natural, float(value), chars, address, keep
+    if kind == 11:
+      if isinstance(value, str):
+        chars = value.encode('utf-8')
+      elif isinstance(value, (bytes, bytearray)):
+        chars = bytes(value)
+      elif value is not None:
+        raise TypeException(name, value, bytes, str, NoneType)
+      return whole, natural, real, chars, address, keep
+    if kind == 12:
+      if value is None:
+        if precision != 0:
+          infoSpec = """Qt's 'QString::asprintf' reads the text for
+          '%%ls' unless its precision is 0, and None, given at place %d,
+          is no text."""
+          raise ValueError(' '.join((infoSpec % index).split()))
+        return whole, natural, real, chars, address, keep
+      if not isinstance(value, str):
+        raise TypeException(name, value, str, NoneType)
+      encoding = 'utf-16-le' if sys.byteorder == 'little' else 'utf-16-be'
+      letters = value.encode(encoding, 'surrogatepass') + b'\0\0'
+      keep = (ctypes.c_uint16 * (len(letters) // 2)).from_buffer_copy(
+          letters)
+      return whole, natural, real, chars, ctypes.addressof(keep), keep
+    if value is None:
+      return whole, natural, real, chars, address, keep
+    if not isinstance(value, int):
+      raise TypeException(name, value, int, NoneType)
+    most = 2 ** (8 * ctypes.sizeof(ctypes.c_void_p)) - 1
+    if not 0 <= value <= most:
+      infoSpec = """Qt's 'QString::asprintf' takes for '%%p' an address,
+      from 0 to %d, not %d, given at place %d."""
+      info = infoSpec % (most, value, index)
+      raise OverflowError(' '.join(info.split()))
+    return whole, natural, real, chars, int(value), keep
+
+  @staticmethod
+  def _stdTextEncoding(unit: int) -> str:
+    """Gives the name of the encoding of Python in which a C++ text of
+    units of 'unit' bytes keeps its letters on this machine: 'utf-16-le'
+    for C++'s 'char16_t' where the machine keeps the low byte first, and
+    'utf-32-le' for 'char32_t'. Written by hand."""
+    import sys
+    order = 'le' if sys.byteorder == 'little' else 'be'
+    return 'utf-%d-%s' % (8 * unit, order)
+
+  @staticmethod
+  def _fromStdText(stem: str, data: bytes, unit: int, ritual: str) -> str:
+    """Gives the text the ritual of one of Qt's 'QString::fromStd...',
+    named 'ritual', makes of a C++ std::basic_string of the bytes 'data',
+    in units of 'unit' bytes: the ritual written by hand
+    'ritual_cute_string_<stem>_make' makes it, and Qt's ritual
+    'ritual_drop_QString__<stem>' removes it again, also where Qt's
+    ritual raises. Written by hand."""
+    string = Rituals.callFrom(
+        'QtCore', 'ritual_cute_string_%s_make' % stem, data,
+        len(data) // unit)
+    try:
+      return Rituals.callFrom('QtCore', ritual, string)
+    finally:
+      Rituals.callFrom('QtCore', 'ritual_drop_QString__%s' % stem, string)
+
+  def _toStdText(self, stem: str, unit: int, ritual: str) -> bytes:
+    """Gives the bytes of the C++ std::basic_string, in units of 'unit'
+    bytes, that the ritual of one of Qt's 'QString::toStd...', named
+    'ritual', makes of this text: the rituals written by hand
+    'ritual_cute_string_<stem>_size' and '_data' say how many units it
+    holds and where they begin, Python copies them, and Qt's ritual
+    'ritual_drop_QString__<stem>' removes the std::basic_string again.
+    Written by hand."""
+    string = self.uglySide.call(ritual)
+    try:
+      size = Rituals.callFrom(
+          'QtCore', 'ritual_cute_string_%s_size' % stem, string)
+      if not size:
+        return b''
+      data = Rituals.callFrom(
+          'QtCore', 'ritual_cute_string_%s_data' % stem, string)
+      #  Not 'ctypes.string_at', which takes the size as a C 'int' and
+      #  cuts a size of 2 GiB and more without a word. Changed by hand on
+      #  2026-12-07.
+      return (ctypes.c_char * (size * unit)).from_address(data).raw
+    finally:
+      Rituals.callFrom('QtCore', 'ritual_drop_QString__%s' % stem, string)
+
+  def __str__(self) -> str:
+    """
+    Gives the text as a str of Python, as 'str(QString("abc"))' gives
+    'abc': Qt's 'std::u16string_view QString::operator basic_string_view()
+    const', which C++ calls by itself wherever a std::u16string_view is
+    taken, and a std::u16string_view is a str. Written by hand: the ritual
+    of the operator gives the C++ std::u16string_view, two rituals written
+    by hand say where its units begin and how many there are, Python
+    reads them, and the std::u16string_view is removed again.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstring.html#operator-std-u16string_view
+
+    Returns
+    -------
+
+    str
+      The text, every letter of it, '' for an empty or a null QString;
+      half of a pair of surrogates the text holds stays as it is.
+    """
+    #  std::u16string_view QString::operator basic_string_view() const
+    data = self._toStdText(
+        'std_u16string_view', 2,
+        'ritual_ZNK7QStringcvSt17basic_string_viewIDsSt11char_traitsIDsEEE'
+        'v')
+    return data.decode(QString._stdTextEncoding(2), 'surrogatepass')
+
   def __iter__(self) -> Iterator[QChar]:
     """
     Gives each element in turn, as 'at' gives it, from the first up to the
@@ -6389,15 +6697,152 @@ class QString(CuteMixin, metaclass=MetaCute):
     raise OverflowError(' '.join((infoSpec % number).split()))
 
   @staticmethod
-  def asprintf(*__, **_) -> Never:
+  def asprintf(format: Any, *args: Any) -> Any:
     """
-    Qt's 'QString QString::asprintf(const char *format)': takes any number of
-    arguments.
+    Calls Qt's 'QString QString::asprintf(const char *format, ...)': the
+    text a format of C's 'printf' gives with the values after it, as
+    'QString.asprintf(b"%d of %s", 3, b"four")'. Written by hand: C's
+    '...' takes any number of values of any type, which no ritual of
+    fixed shape hands on. So the format is cut into pieces, one escape
+    each, where Qt's own reading of the format ends that escape, and a
+    ritual written by hand has Qt's 'asprintf' format each piece with
+    what its escape reads, as the type of C++ Qt reads it as. Qt formats
+    each escape by itself, so the pieces joined are the text the whole
+    format gives in C++. Every value is checked before the first piece
+    goes to Qt.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#asprintf
+
+    Parameters
+    ----------
+
+    format : Any
+      The format, text as C has it: bytes, read as UTF-8 up to the first
+      zero byte, as Qt reads it, or a str, which is written in UTF-8
+      first. None or an empty format gives an empty text, as in Qt.
+
+    *args : Any
+      What the escapes read, in their order, as Qt reads them: first an
+      int for each '*' of a width or a precision, which Qt reads as C's
+      'int', then the value, by the letter of the escape:
+
+      - 'd', 'i': an int, which Qt reads as C's 'int', or with 'l' or
+        'j' as 'long', with 'll' as 'qint64', with 'z' or 't' as
+        'qsizetype'.
+      - 'o', 'u', 'x', 'X': an int from 0, which Qt reads as C's 'uint',
+        or with 'l' as 'ulong', with 'll' as 'quint64', with 'z' or 't'
+        as 'size_t'.
+      - 'e', 'E', 'f', 'F', 'g', 'G', 'a', 'A': a float or an int.
+      - 'c': a str of one letter or its number, up to U+00FF, a letter
+        of Latin-1, or with 'l' up to U+FFFF.
+      - 's': bytes, which Qt reads as UTF-8 up to the first zero byte or
+        for as many bytes as the precision says, a str, written in UTF-8
+        first, or None for no text. With 'l', a str, handed to Qt in
+        UTF-16 and read up to its first U+0000; None only with the
+        precision 0, where Qt reads none of it.
+      - 'p': an address, an int, or None for no address.
+      - 'n': nothing: see Returns.
+
+      Qt's 'd' and 'i' with 'L', and 'o', 'u', 'x' and 'X' with 'j' or
+      'L', read no value and write 0, and take none here either. An
+      escape Qt does not know is text, as in Qt, and takes nothing but
+      an int for each of its '*'.
+
+    Returns
+    -------
+
+    Any
+      The text, a str. Where the format holds '%n', at which Qt writes
+      into a number how many letters, units of UTF-16, it wrote so far:
+      a tuple of the text and those numbers, in their order, each as the
+      type of C++ Qt writes it as: with 'hh' a 'signed char', with 'h' a
+      'short', with 'l' a 'long', with 'll' a 'qint64', else an 'int'.
+
+    Raises
+    ------
+
+    TypeError
+      'format' is no bytes, str or None ('TypeException'), more or fewer
+      values are given than the format reads, or a value is of a type its
+      escape does not take.
+
+    OverflowError
+      A whole number does not fit the type of C++ its escape reads it as.
+
+    ValueError
+      A str for 'c' is not one letter, or is a letter beyond what Qt
+      reads; or None is given for 'ls' with a precision other than 0.
     """
-    raise NotImplementedError(
-        "'QString.asprintf' has no cute function yet. Qt's 'QString "
-        "QString::asprintf(const char *format)': takes any number of "
-        "arguments.")
+    from worktoy.waitaminute import TypeException
+    if isinstance(format, str):
+      format = format.encode('utf-8')
+    elif isinstance(format, (bytes, bytearray)):
+      format = bytes(format)
+    elif format is not None:
+      raise TypeException('format', format, bytes, str, NoneType)
+    if format is None or not format.split(b'\0', 1)[0]:
+      return ''
+    format = format.split(b'\0', 1)[0]
+    pieces = QString._cutPrintf(format)
+    needed = sum(
+        stars + (1 if 0 < QString._printfKind(conversion, length) < 14
+                 else 0)
+        for _, stars, conversion, length, _, _ in pieces)
+    if len(args) != needed:
+      infoSpec = """The format handed to Qt's 'QString::asprintf' reads
+      %d values after it, a number for each '*' and a value for each
+      escape but '%%n', and %d were given."""
+      raise TypeError(' '.join((infoSpec % (needed, len(args))).split()))
+    calls = []
+    index, start = 0, 0
+    for end, stars, conversion, length, width, precision in pieces:
+      numbers = []
+      for _ in range(stars):
+        star = args[index]
+        if not isinstance(star, int):
+          raise TypeException('*', star, int)
+        if not -2 ** 31 <= star <= 2 ** 31 - 1:
+          infoSpec = """Qt's 'QString::asprintf' reads the number for a
+          '*' as C's 'int', from -2147483648 to 2147483647, not %d."""
+          raise OverflowError(' '.join((infoSpec % star).split()))
+        numbers.append(int(star))
+        index += 1
+      if width is None:
+        width = max(numbers[0], -1)
+      if precision is None:
+        precision = max(numbers[-1], -1)
+      kind = QString._printfKind(conversion, length)
+      given = (0, 0, 0.0, None, None, None)  # type: Tuple[Any, ...]
+      if 0 < kind < 14:
+        given = QString._printfArgs(
+            kind, conversion, length, args[index], precision, index)
+        index += 1
+      numbers += [0] * (2 - len(numbers))
+      calls.append(
+          (format[start:end], stars, numbers, kind, width, given))
+      start = end
+    texts, written = [], []
+    units = 0
+    for piece, stars, numbers, kind, width, given in calls:
+      whole, natural, real, chars, address, keep = given
+      #  QString QString::asprintf(const char *format, ...)
+      text = Rituals.callFrom(
+          'QtCore', 'ritual_cute_string_asprintf', piece, stars,
+          numbers[0], numbers[1], kind, whole, natural, real, chars,
+          address)
+      size = len(text.encode('utf-16-le', 'surrogatepass')) // 2
+      if kind >= 14:
+        #  Qt writes the size of the text so far, before it pads the
+        #  empty text of '%n' out to the width, into the type of C++ of
+        #  the length: 14 'hh', 15 'h', 16 'l', 17 'll', 18 any other.
+        cls = (ctypes.c_byte, ctypes.c_short, ctypes.c_long,
+               ctypes.c_longlong, ctypes.c_int)[kind - 14]
+        written.append(cls(units + size - max(width, 0)).value)
+      units += size
+      texts.append(text)
+    if written:
+      return (''.join(texts), *written)
+    return ''.join(texts)
 
   def assign_helper_char8(self, first: Any) -> None:
     """
@@ -6555,48 +7000,151 @@ class QString(CuteMixin, metaclass=MetaCute):
         "which has no cute class yet.")
 
   @staticmethod
-  def fromStdString(*__, **_) -> Never:
+  @overload(bytes)
+  def fromStdString(s: bytes) -> str:
     """
-    Qt's 'QString QString::fromStdString(const std::string &s)': names
-    'std::string', which has no cute class yet.
+    Calls Qt's 'QString QString::fromStdString(const std::string &s)':
+    C++'s std::string holds bytes, and is 'bytes' in Python, which Qt
+    reads as UTF-8, as 'QString.fromStdString(b"abc")'. Written by hand:
+    a ritual written by hand makes the C++ std::string of the bytes, the
+    ritual of Qt's function reads it, and the std::string is removed
+    again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromStdString
+
+    Parameters
+    ----------
+
+    s : bytes
+      The bytes, every one of them, zero bytes too. What worktoy's
+      'overload' casts to bytes is taken as that: a 'bytearray', and a
+      'str' in UTF-8. Anything else is refused with 'DispatchException'.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back. Bytes that are no UTF-8 give U+FFFD, and
+      Qt reads a byte order mark at the start, b'\\xef\\xbb\\xbf', as
+      such and leaves it out.
     """
-    raise NotImplementedError(
-        "'QString.fromStdString' has no cute function yet. Qt's 'QString "
-        "QString::fromStdString(const std::string &s)': names "
-        "'std::string', which has no cute class yet.")
+    #  QString QString::fromStdString(const std::string &s)
+    return QString._fromStdText(
+        'std_string', s, 1,
+        'ritual_ZN7QString13fromStdStringERKNSt7__cxx1112basic_stringIc'
+        'St11char_traitsIcESaIcEEE')
 
   @staticmethod
-  def fromStdU16String(*__, **_) -> Never:
+  @overload(str)
+  def fromStdU16String(s: str) -> str:
     """
-    Qt's 'QString QString::fromStdU16String(const std::u16string &s)': names
-    'std::u16string', which has no cute class yet.
+    Calls Qt's 'QString QString::fromStdU16String(const std::u16string
+    &s)': C++'s std::u16string holds text in UTF-16, and is a 'str' in
+    Python, as 'QString.fromStdU16String("abc")'. Written by hand: a
+    ritual written by hand makes the C++ std::u16string of the letters,
+    the ritual of Qt's function reads it, and the std::u16string is
+    removed again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromStdU16String
+
+    Parameters
+    ----------
+
+    s : str
+      The text, every letter of it, U+0000 too. Half of a pair of
+      surrogates is handed on as it is, as a std::u16string may hold it.
+      What worktoy's 'overload' casts to a str is taken as that: bytes
+      and a 'bytearray' in UTF-8. Anything else is refused with
+      'DispatchException'.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back. Qt reads a byte order mark at the start,
+      U+FEFF, as such and leaves it out.
     """
-    raise NotImplementedError(
-        "'QString.fromStdU16String' has no cute function yet. Qt's 'QString "
-        "QString::fromStdU16String(const std::u16string &s)': names "
-        "'std::u16string', which has no cute class yet.")
+    #  QString QString::fromStdU16String(const std::u16string &s)
+    data = s.encode(QString._stdTextEncoding(2), 'surrogatepass')
+    return QString._fromStdText(
+        'std_u16string', data, 2,
+        'ritual_ZN7QString16fromStdU16StringERKNSt7__cxx1112basic_string'
+        'IDsSt11char_traitsIDsESaIDsEEE')
 
   @staticmethod
-  def fromStdU32String(*__, **_) -> Never:
+  @overload(str)
+  def fromStdU32String(s: str) -> str:
     """
-    Qt's 'QString QString::fromStdU32String(const std::u32string &s)': names
-    'std::u32string', which has no cute class yet.
+    Calls Qt's 'QString QString::fromStdU32String(const std::u32string
+    &s)': C++'s std::u32string holds text in UTF-32, a unit for each
+    letter, and is a 'str' in Python, as 'QString.fromStdU32String("abc")'.
+    Written by hand: a ritual written by hand makes the C++
+    std::u32string of the letters, the ritual of Qt's function reads it,
+    and the std::u32string is removed again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromStdU32String
+
+    Parameters
+    ----------
+
+    s : str
+      The text, every letter of it, U+0000 too. Half of a pair of
+      surrogates is handed on as the unit it is, and Qt reads it as Qt's
+      'fromUcs4' does. What worktoy's 'overload' casts to a str is taken
+      as that: bytes and a 'bytearray' in UTF-8. Anything else is refused
+      with 'DispatchException'.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back. Qt reads a byte order mark at the start,
+      U+FEFF, as such and leaves it out.
     """
-    raise NotImplementedError(
-        "'QString.fromStdU32String' has no cute function yet. Qt's 'QString "
-        "QString::fromStdU32String(const std::u32string &s)': names "
-        "'std::u32string', which has no cute class yet.")
+    #  QString QString::fromStdU32String(const std::u32string &s)
+    data = s.encode(QString._stdTextEncoding(4), 'surrogatepass')
+    return QString._fromStdText(
+        'std_u32string', data, 4,
+        'ritual_ZN7QString16fromStdU32StringERKNSt7__cxx1112basic_string'
+        'IDiSt11char_traitsIDiESaIDiEEE')
 
   @staticmethod
-  def fromStdWString(*__, **_) -> Never:
+  @overload(str)
+  def fromStdWString(s: str) -> str:
     """
-    Qt's 'QString QString::fromStdWString(const std::wstring &s)': names
-    'std::wstring', which has no cute class yet.
+    Calls Qt's 'QString QString::fromStdWString(const std::wstring &s)':
+    C++'s std::wstring holds text in units of C++'s 'wchar_t', and is a
+    'str' in Python, as 'QString.fromStdWString("abc")'. A 'wchar_t' is
+    two bytes on Windows, where the text is UTF-16, and four elsewhere,
+    where it is UTF-32, and Qt reads it so. Written by hand: a ritual
+    written by hand makes the C++ std::wstring of the letters, the ritual
+    of Qt's function reads it, and the std::wstring is removed again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromStdWString
+
+    Parameters
+    ----------
+
+    s : str
+      The text, every letter of it, U+0000 too. Half of a pair of
+      surrogates is handed on as the unit it is. What worktoy's
+      'overload' casts to a str is taken as that: bytes and a 'bytearray'
+      in UTF-8. Anything else is refused with 'DispatchException'.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back. Qt reads a byte order mark at the start,
+      U+FEFF, as such and leaves it out.
     """
-    raise NotImplementedError(
-        "'QString.fromStdWString' has no cute function yet. Qt's 'QString "
-        "QString::fromStdWString(const std::wstring &s)': names "
-        "'std::wstring', which has no cute class yet.")
+    #  QString QString::fromStdWString(const std::wstring &s)
+    unit = ctypes.sizeof(ctypes.c_wchar)
+    data = s.encode(QString._stdTextEncoding(unit), 'surrogatepass')
+    return QString._fromStdText(
+        'std_wstring', data, unit,
+        'ritual_ZN7QString14fromStdWStringERKNSt7__cxx1112basic_stringIw'
+        'St11char_traitsIwESaIwEEE')
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
@@ -6736,49 +7284,98 @@ class QString(CuteMixin, metaclass=MetaCute):
         "of C++, 'QString::const_reverse_iterator', which has no cute "
         "class: Python goes through it backwards with reversed(x).")
 
-  @staticmethod
-  def toStdString(*__, **_) -> Never:
+  def toStdString(self) -> bytes:
     """
-    Qt's 'std::string QString::toStdString() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.toStdString' has no cute function yet. Qt's 'std::string "
-        "QString::toStdString() const': gives a type Python has no way to "
-        "take yet.")
+    Calls Qt's 'std::string QString::toStdString() const': C++'s
+    std::string holds bytes, here the text in UTF-8, and is 'bytes' in
+    Python. Written by hand: the ritual of Qt's function gives the C++
+    std::string, two rituals written by hand say where its bytes are and
+    how many, Python copies them, and the std::string is removed again.
 
-  @staticmethod
-  def toStdU16String(*__, **_) -> Never:
-    """
-    Qt's 'std::u16string QString::toStdU16String() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.toStdU16String' has no cute function yet. Qt's "
-        "'std::u16string QString::toStdU16String() const': gives a type "
-        "Python has no way to take yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toStdString
 
-  @staticmethod
-  def toStdU32String(*__, **_) -> Never:
-    """
-    Qt's 'std::u32string QString::toStdU32String() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.toStdU32String' has no cute function yet. Qt's "
-        "'std::u32string QString::toStdU32String() const': gives a type "
-        "Python has no way to take yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def toStdWString(*__, **_) -> Never:
+    bytes
+      The text in UTF-8, every byte of it: a copy of Python's own. Half
+      of a pair of surrogates the text holds is left out, as Qt's
+      'toUtf8' leaves it out.
     """
-    Qt's 'std::wstring QString::toStdWString() const': gives a type Python
-    has no way to take yet.
+    #  std::string QString::toStdString() const
+    return self._toStdText(
+        'std_string', 1, 'ritual_ZNK7QString11toStdStringB5cxx11Ev')
+
+  def toStdU16String(self) -> str:
     """
-    raise NotImplementedError(
-        "'QString.toStdWString' has no cute function yet. Qt's "
-        "'std::wstring QString::toStdWString() const': gives a type Python "
-        "has no way to take yet.")
+    Calls Qt's 'std::u16string QString::toStdU16String() const': C++'s
+    std::u16string holds text in UTF-16, and is a 'str' in Python.
+    Written by hand: the ritual of Qt's function gives the C++
+    std::u16string, two rituals written by hand say where its units are
+    and how many, Python reads them, and the std::u16string is removed
+    again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toStdU16String
+
+    Returns
+    -------
+
+    str
+      The text, every letter of it; half of a pair of surrogates the
+      text holds stays as it is.
+    """
+    #  std::u16string QString::toStdU16String() const
+    data = self._toStdText(
+        'std_u16string', 2, 'ritual_ZNK7QString14toStdU16StringB5cxx11Ev')
+    return data.decode(QString._stdTextEncoding(2), 'surrogatepass')
+
+  def toStdU32String(self) -> str:
+    """
+    Calls Qt's 'std::u32string QString::toStdU32String() const': C++'s
+    std::u32string holds text in UTF-32, a unit for each letter, and is a
+    'str' in Python. Written by hand: the ritual of Qt's function gives
+    the C++ std::u32string, two rituals written by hand say where its
+    units are and how many, Python reads them, and the std::u32string is
+    removed again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toStdU32String
+
+    Returns
+    -------
+
+    str
+      The text, every letter of it, as Qt's 'toUcs4' gives it: half of a
+      pair of surrogates is U+FFFD.
+    """
+    #  std::u32string QString::toStdU32String() const
+    data = self._toStdText(
+        'std_u32string', 4, 'ritual_ZNK7QString14toStdU32StringB5cxx11Ev')
+    return data.decode(QString._stdTextEncoding(4), 'surrogatepass')
+
+  def toStdWString(self) -> str:
+    """
+    Calls Qt's 'std::wstring QString::toStdWString() const': C++'s
+    std::wstring holds text in units of C++'s 'wchar_t', UTF-16 on
+    Windows and UTF-32 elsewhere, and is a 'str' in Python. Written by
+    hand: the ritual of Qt's function gives the C++ std::wstring, two
+    rituals written by hand say where its units are and how many, Python
+    reads them, and the std::wstring is removed again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toStdWString
+
+    Returns
+    -------
+
+    str
+      The text, every letter of it. Half of a pair of surrogates the
+      text holds stays as it is on Windows, and is U+FFFD elsewhere, as
+      Qt's 'toUcs4' gives it.
+    """
+    #  std::wstring QString::toStdWString() const
+    unit = ctypes.sizeof(ctypes.c_wchar)
+    data = self._toStdText(
+        'std_wstring', unit, 'ritual_ZNK7QString12toStdWStringB5cxx11Ev')
+    return data.decode(QString._stdTextEncoding(unit), 'surrogatepass')
 
   @overload(str)
   @overload(str, Qt.SplitBehavior)

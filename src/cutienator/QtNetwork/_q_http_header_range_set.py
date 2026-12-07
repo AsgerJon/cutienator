@@ -4,7 +4,9 @@ QHttpHeaderRangeSet binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost, save
+#  'ranges', 'setRanges', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,9 +18,10 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Iterable, List, Never, Optional
 
   from ..QtCore import QDebug
+  from . import QHttpHeaderRangeSpec
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,8 +42,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaderRangeSet that has a ritual and that
-  Python can call so far, 5 names in all: 'd_func', 'swap', '__rlshift__',
-  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 7 names in all: 'd_func', 'swap', '__rlshift__',
+  '__eq__', '__ne__', 'ranges', 'setRanges'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,11 +69,6 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpHeaderRangeSet::~QHttpHeaderRangeSet()': the destructor:
     Python removes its C++ QHttpHeaderRangeSet by it, and has no other use
     for it.
-  - Qt's 'QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QHttpHeaderRangeSet::setRanges(QSpan<const
-    QHttpHeaderRangeSpec> r)': takes a type Python has no way to hand over
-    yet.
 
   What to expect
   --------------
@@ -83,9 +82,11 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHttpHeaderRangeSet back gives a copy the ritual made
     for Python, in a new cute QHttpHeaderRangeSet.
-  - Each name of Qt's QHttpHeaderRangeSet that has no cute function yet,
-    'ranges', 'setRanges', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's functions over a QSpan, 'ranges' and 'setRanges', are written by
+    hand, on rituals written by hand: the span is a list of Python of
+    copies of the ranges when given, and any iterable of
+    QHttpHeaderRangeSpec objects when taken, as 'ranges.setRanges([first,
+    second])'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,26 +343,83 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QHttpHeaderRangeSet4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def ranges(*__, **_) -> Never:
+  def ranges(self) -> List[QHttpHeaderRangeSpec]:
     """
-    Qt's 'QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaderRangeSet.ranges' has no cute function yet. Qt's "
-        "'QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges() "
-        "const': gives a type Python has no way to take yet.")
+    Gives the ranges of the set, in their order, as Qt's
+    'QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges()
+    const' gives a view of them: '[(r.start, r.end) for r in
+    headers.rangeValues().ranges()]'. Written by hand: the span is a view
+    into the set, so each range is copied at once, by rituals written by
+    hand, while the set lives.
 
-  @staticmethod
-  def setRanges(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaderrangeset.html#ranges
+
+    Returns
+    -------
+
+    List[QHttpHeaderRangeSpec]
+      A list of Python, of a new cute QHttpHeaderRangeSpec for each range,
+      each a copy Python owns: a change of the set later leaves them as
+      they are, and a change of them leaves the set as it is.
     """
-    Qt's 'void QHttpHeaderRangeSet::setRanges(QSpan<const
-    QHttpHeaderRangeSpec> r)': takes a type Python has no way to hand over
-    yet.
+    #  QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges()
+    #      const
+    from . import QHttpHeaderRangeSpec
+    size = self.uglySide.call('ritual_cute_http_ranges_size')
+    return [
+        QHttpHeaderRangeSpec._cuteOwning(
+            self.uglySide.call('ritual_cute_http_range_at', index))
+        for index in range(size)
+    ]
+
+  def setRanges(self, r: Iterable[QHttpHeaderRangeSpec]) -> None:
     """
-    raise NotImplementedError(
-        "'QHttpHeaderRangeSet.setRanges' has no cute function yet. Qt's "
-        "'void QHttpHeaderRangeSet::setRanges(QSpan<const "
-        "QHttpHeaderRangeSpec> r)': takes a type Python has no way to hand "
-        "over yet.")
+    Sets the ranges of the set, in their order, as Qt's 'void
+    QHttpHeaderRangeSet::setRanges(QSpan<const QHttpHeaderRangeSpec> r)'
+    does: 'ranges.setRanges([first, second])'. Written by hand: the span
+    of C++ is one iterable of Python, which a ritual written by hand hands
+    Qt as a span of copies; Qt keeps a copy of each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaderrangeset.html#setRanges
+
+    Parameters
+    ----------
+
+    r : Iterable[QHttpHeaderRangeSpec]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QHttpHeaderRangeSpec objects and nothing else. An empty one leaves
+      the set without ranges.
+
+    Raises
+    ------
+
+    TypeException
+      'r' is no iterable, or holds something that is no
+      QHttpHeaderRangeSpec. Nothing reaches C++ then, and the set keeps
+      what it had.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from collections.abc import Iterable as IterableType
+    from worktoy.waitaminute import TypeException
+    from . import QHttpHeaderRangeSpec
+    try:
+      iterator = iter(r)
+    except TypeError as typeError:
+      raise TypeException('r', r, IterableType) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QHttpHeaderRangeSpec):
+        raise TypeException('r[%d]' % index, item, QHttpHeaderRangeSpec)
+    #  The ritual takes the addresses of the objects, as an array, and
+    #  their count. 'items' holds the objects until it has run.
+    addresses = [self._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    #  void QHttpHeaderRangeSet::setRanges(QSpan<const
+    #      QHttpHeaderRangeSpec> r)
+    self.uglySide.call(
+        'ritual_cute_http_set_ranges', ctypes.addressof(array), len(items),
+    )

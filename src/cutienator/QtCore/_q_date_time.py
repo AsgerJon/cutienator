@@ -4,7 +4,9 @@ QDateTime binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qdatetime.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qdatetime.h, Qt 6.12.0. Changes made here are lost, save
+#  'fromStdTimePoint', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -52,7 +54,7 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDateTime that has a ritual and that Python can call
-  so far, 55 names in all: 'swap', 'isNull', 'isValid', 'date', 'time',
+  so far, 56 names in all: 'swap', 'isNull', 'isValid', 'date', 'time',
   'timeSpec', 'offsetFromUtc', 'timeRepresentation', 'timeZone',
   'timeZoneAbbreviation', 'isDaylightTime', 'toMSecsSinceEpoch',
   'toSecsSinceEpoch', 'setDate', 'setTime', 'setTimeSpec',
@@ -62,11 +64,11 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   'toOffsetFromUtc', 'toTimeZone', 'daysTo', 'secsTo', 'msecsTo',
   'currentDateTime', 'currentDateTimeUtc', 'fromString',
   'fromMSecsSinceEpoch', 'fromSecsSinceEpoch', 'currentMSecsSinceEpoch',
-  'currentSecsSinceEpoch', '__sub__', '__add__', '__radd__', '__iadd__',
-  '__isub__', 'equals', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', '__rlshift__'. It can be made from Python, in 5 ways; see
-  '__init__'. The data members of Qt's QDateTime that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'currentSecsSinceEpoch', 'fromStdTimePoint', '__sub__', '__add__',
+  '__radd__', '__iadd__', '__isub__', 'equals', '__eq__', '__ne__', '__lt__',
+  '__gt__', '__le__', '__ge__', '__rlshift__'. It can be made from Python, in
+  5 ways; see '__init__'. The data members of Qt's QDateTime that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,10 +114,6 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     QString &format, int baseYear, QCalendar cal)': takes in Python what
     'QDateTime QDateTime::fromString(QStringView string, QStringView format,
     int baseYear, QCalendar cal)' takes.
-  - Qt's 'QDateTime
-    QDateTime::fromStdTimePoint(std::chrono::time_point<std::chrono::
-    system_clock, std::chrono::milliseconds> time)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QDateTime &a1)': an
     operator between other classes, written inside this one.
 
@@ -130,9 +128,13 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDateTime back gives a copy the ritual made for
     Python, in a new cute QDateTime.
-  - Each name of Qt's QDateTime that has no cute function yet,
-    'fromStdTimePoint', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'fromStdTimePoint' is written by hand: C++'s point in time is
+    Python's 'datetime.datetime', as 'fromStdTimePoint(datetime(2024, 5, 6,
+    tzinfo=timezone.utc))'; a naive one is the local time of this machine,
+    as Python counts. A ritual written by hand makes the C++ time_point of
+    its milliseconds from the start of 1970 in UTC. A point holding a part
+    of a millisecond is refused with 'ValueError', anything but a datetime
+    with 'TypeException'.
   """
 
   #  The enums Qt writes inside QDateTime, each a class in here as in C++,
@@ -2586,16 +2588,68 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def fromStdTimePoint(*__, **_) -> Never:
+  def fromStdTimePoint(time: datetime) -> QDateTime:
     """
-    Qt's 'QDateTime
-    QDateTime::fromStdTimePoint(std::chrono::time_point<std::chrono::
-    system_clock, std::chrono::milliseconds> time)': takes a type Python has
-    no way to hand over yet.
+    Calls Qt's 'QDateTime QDateTime::fromStdTimePoint(
+    std::chrono::time_point<std::chrono::system_clock,
+    std::chrono::milliseconds> time)': C++'s point in time is Python's
+    'datetime.datetime', as 'fromStdTimePoint(datetime(2024, 5, 6,
+    tzinfo=timezone.utc))'. Written by hand: a ritual written by hand
+    makes the C++ time_point of the milliseconds from the start of 1970
+    in UTC, where C++'s system_clock counts from, and calls Qt's
+    function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdatetime.html#fromStdTimePoint
+
+    Parameters
+    ----------
+
+    time : datetime
+      The point in time. One with a time zone is the moment it names. A
+      naive one, with no time zone, is the local time of this machine,
+      as Python counts with naive datetimes: 'time.astimezone()' tells
+      the moment, and refuses what it refuses, as a point far from now
+      on some systems. It must be a whole number of milliseconds, as the
+      milliseconds of Qt's time_point: C++ does not take a point of
+      finer counts without a cast, and Python refuses one here rather
+      than cut it.
+
+    Returns
+    -------
+
+    QDateTime
+      A new cute QDateTime around the copy Qt gave back, in UTC, as Qt
+      gives it. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      'time' is no datetime. A whole number of milliseconds is taken by
+      'fromMSecsSinceEpoch'.
+
+    ValueError
+      'time' holds a part of a millisecond: its microseconds are no
+      whole number of thousands. 'time.replace(microsecond=1000 *
+      (time.microsecond // 1000))' cuts it, as C++'s
+      'std::chrono::floor<std::chrono::milliseconds>' does. So is a time
+      zone whose offset from UTC holds a part of a millisecond.
     """
-    raise NotImplementedError(
-        "'QDateTime.fromStdTimePoint' has no cute function yet. Qt's "
-        "'QDateTime "
-        "QDateTime::fromStdTimePoint(std::chrono::time_point<std::chrono::sy"
-        "stem_clock, std::chrono::milliseconds> time)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QDateTime QDateTime::fromStdTimePoint(std::chrono::time_point<
+    #      std::chrono::system_clock, std::chrono::milliseconds> time)
+    from datetime import datetime, timedelta, timezone
+    if not isinstance(time, datetime):
+      raise TypeException('time', time, datetime)
+    moment = time
+    if time.utcoffset() is None:
+      moment = time.astimezone()
+    since = moment - datetime(1970, 1, 1, tzinfo=timezone.utc)
+    msecs, rest = divmod(since, timedelta(milliseconds=1))
+    if rest:
+      infoSpec = """Qt's 'QDateTime::fromStdTimePoint' takes a point in
+      time of whole milliseconds, not one %d microseconds past one."""
+      raise ValueError(' '.join((infoSpec % rest.microseconds).split()))
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_date_time_from_std_time_point', msecs)
+    return QDateTime._cuteOwning(address)

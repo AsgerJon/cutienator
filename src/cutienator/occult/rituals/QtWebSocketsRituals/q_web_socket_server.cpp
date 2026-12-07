@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWebSockets/qwebsocketserver.h, Qt 6.12.0. Changes made here are lost.
+//  QtWebSockets/qwebsocketserver.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_list_make_QWebSocketProtocol__Version,
+//  ritual_cute_list_add_QWebSocketProtocol__Version,
+//  ritual_cute_list_size_QWebSocketProtocol__Version and
+//  ritual_cute_list_at_QWebSocketProtocol__Version, written by hand on
+//  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWebSockets/qwebsocketserver.h>
 #include <QtCore/qstring.h>
 #include <QtNetwork/qhostaddress.h>
@@ -717,4 +722,46 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QWebSocketServer__QList_QWebSocketProtocol_Version(
     QList<QWebSocketProtocol::Version> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-07: the rituals of Qt's
+//  QList<QWebSocketProtocol::Version>, for the cute
+//  'QList[QWebSocketProtocol.Version]' that 'supportedVersions' gives.
+//  RitualGenerator's ListExpert writes the rituals of a list of an enum in
+//  the ritual file of the class that declares the enum, and
+//  QWebSocketProtocol is a namespace, with no class and no ritual file:
+//  so they are here, beside the one function of the class giving such a
+//  list. A member crosses as its number; the list is removed by
+//  ritual_drop_QWebSocketServer__QList_QWebSocketProtocol_Version above.
+
+//  QList<QWebSocketProtocol::Version>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QWebSocketProtocol::Version> *
+ritual_cute_list_make_QWebSocketProtocol__Version() {
+  return new QList<QWebSocketProtocol::Version>();
+}
+
+//  void QList<QWebSocketProtocol::Version>::append(
+//      const QWebSocketProtocol::Version &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_list_add_QWebSocketProtocol__Version(
+    QList<QWebSocketProtocol::Version> *self,
+    QWebSocketProtocol::Version element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QWebSocketProtocol::Version>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_list_size_QWebSocketProtocol__Version(
+    const QList<QWebSocketProtocol::Version> *self) {
+  return self->size();
+}
+
+//  const QWebSocketProtocol::Version &QList<
+//      QWebSocketProtocol::Version>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::Version ritual_cute_list_at_QWebSocketProtocol__Version(
+    const QList<QWebSocketProtocol::Version> *self,
+    long long index) {
+  return self->at(index);
 }

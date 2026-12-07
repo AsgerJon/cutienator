@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: Qt's 'For::iterator' copied by hand,
+//  ritual_cute_for_iterator, for For.iterator,
+//  and ritual_cute_for_iterator_drop, for the Iterator it gives.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qtasktree.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -52,6 +55,17 @@ using namespace std::chrono;
 using namespace Qt::StringLiterals;
 inline For &For::operator=(const For &other) = default;
 }  // namespace QtTaskTree
+//  from ../qttasktree/src/tasktree/qtasktree.cpp, line 1892, as
+//  _ZNK10QtTaskTree3For8iteratorEv, copied by hand on 2026-12-06: the copy
+//  RitualGenerator made was refused, ForPrivate being incomplete where the
+//  compiler read it; here it follows the copy of ForPrivate above, which
+//  holds what it reads.
+namespace QtTaskTree {
+inline Iterator For::iterator() const
+{
+    return d->m_iterator;
+}
+}  // namespace QtTaskTree
 //  -----------------------------------------------------------------------
 
 //  QtTaskTree::For::For(const Iterator &loop)
@@ -102,4 +116,22 @@ QtTaskTree::Group *ritual_ZN10QtTaskTreersERKNS_3ForERKNS_2DoE(
     const QtTaskTree::For *forItem,
     const QtTaskTree::Do *doItem) {
   return new QtTaskTree::Group(operator>>(*forItem, *doItem));
+}
+
+//  Iterator QtTaskTree::For::iterator() const, written by hand on
+//  2026-12-06, for For.iterator: Qt's library has no name for it, so the
+//  copy of Qt's code above is called. Gives a copy made with 'new', which
+//  Python owns and removes by ritual_cute_for_iterator_drop.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::Iterator *ritual_cute_for_iterator(
+    const QtTaskTree::For *self) {
+  return new QtTaskTree::Iterator(self->iterator());
+}
+
+//  Removes the Iterator ritual_cute_for_iterator gives, written by
+//  hand on 2026-12-06, for For.iterator: the cute Iterator names no
+//  destructor, and this copy is Python's own.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_for_iterator_drop(QtTaskTree::Iterator *self) {
+  delete self;
 }

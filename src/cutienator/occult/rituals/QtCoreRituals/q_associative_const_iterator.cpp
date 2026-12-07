@@ -3,9 +3,13 @@
 //  the ritual of the destructor the compiler writes for the class, which its
 //  cute class calls to remove what Python holds, and which the generator no
 //  longer writes for it. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_associative_const_iterator_of
+//  and ritual_cute_associative_const_iterator_of_meta, for
+//  QAssociativeConstIterator.__init__.
 #include <QtCore/qglobal.h>
 #if QT_DEPRECATED_SINCE(6, 15)
 #include <QtCore/qassociativeiterable.h>
+#include <QtCore/qmetaassociation.h>
 #include <QtCore/qvariant.h>
 
 //  QAssociativeConstIterator::QAssociativeConstIterator(QConstIterator<QMeta
@@ -64,6 +68,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QAssociativeConstIterator__QVariantConstPointer(
     QVariantConstPointer *self) {
   delete self;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 15)
+
+//  Added by hand on 2026-12-06, for QAssociativeConstIterator.__init__:
+//  Qt's 'QAssociativeConstIterator::QAssociativeConstIterator(
+//  QConstIterator<QMetaAssociation> &&it)', for each class Python has of
+//  a QConstIterator<QMetaAssociation>: QAssociativeConstIterator and
+//  QtMetaContainerPrivate::AssociativeConstIterator. C++ empties the
+//  iterator it moves from; Python keeps its own valid, so Qt moves from
+//  a copy made here by Qt's copy constructor, which copies the position
+//  through the iterable's QMetaAssociation.
+
+#if QT_DEPRECATED_SINCE(6, 15)
+
+extern "C" Q_DECL_EXPORT
+QAssociativeConstIterator *ritual_cute_associative_const_iterator_of(
+    const QAssociativeConstIterator *it) {
+  QConstIterator<QMetaAssociation> copy(*it);
+  return new QAssociativeConstIterator(std::move(copy));
+}
+
+extern "C" Q_DECL_EXPORT
+QAssociativeConstIterator *ritual_cute_associative_const_iterator_of_meta(
+    const QtMetaContainerPrivate::AssociativeConstIterator *it) {
+  QConstIterator<QMetaAssociation> copy(*it);
+  return new QAssociativeConstIterator(std::move(copy));
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)

@@ -1,5 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qcborstreamreader.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qcborstreamreader.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_cbor_read_string, ritual_cute_cbor_read_utf8_string,
+//  ritual_cute_cbor_read_byte_array, ritual_cute_cbor_read_string_helper,
+//  ritual_cute_cbor_read_utf8_string_helper,
+//  ritual_cute_cbor_read_byte_array_helper,
+//  ritual_cute_cbor_read_string_chunk and ritual_cute_cbor_preparse (with
+//  CuteCborParser, CuteCborValue, CuteCborStreamReaderPrivate and
+//  cuteCborPreparse), written by hand on 2026-12-06 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(cborstreamreader)
 #if QT_CONFIG(cborstreamreader)
@@ -8,6 +16,9 @@
 #include <QtCore/qcborcommon.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qstring.h>
+#include <QtCore/qendian.h>
+#include <QtCore/qiodevice.h>
+#include <QtCore/qstack.h>
 
 //  QCborStreamReader::QCborStreamReader()
 extern "C" Q_DECL_EXPORT
@@ -517,4 +528,215 @@ void ritual_set_17QCborStreamReader5type_(
 }
 
 #endif  // QT_CONFIG(cborstreamreader)
+#endif  // QT_CONFIG(cborstreamreader)
+
+//  Added by hand on 2026-12-06, for QCborStreamReader.readString,
+//  readUtf8String, readByteArray, their three '_helper' functions and
+//  readStringChunk. Each gives Qt's struct template
+//  'QCborStreamReader::StringResult<Container>', which the generated
+//  ritual named without the class it is declared in. These name it in
+//  full and hand its two members over apart: 'data' is moved into the
+//  object at 'data' (a QString or a QByteArray Python made) or, for
+//  readStringChunk, given back, and 'status' is given back or written
+//  at 'status'. Each calls the very function of Qt.
+
+#if QT_CONFIG(cborstreamreader)
+
+extern "C" Q_DECL_EXPORT
+int ritual_cute_cbor_read_string(QCborStreamReader *self, QString *data) {
+  QCborStreamReader::StringResult<QString> result = self->readString();
+  *data = std::move(result.data);
+  return int(result.status);
+}
+
+extern "C" Q_DECL_EXPORT
+int ritual_cute_cbor_read_utf8_string(
+    QCborStreamReader *self,
+    QByteArray *data) {
+  QCborStreamReader::StringResult<QByteArray> result =
+      self->readUtf8String();
+  *data = std::move(result.data);
+  return int(result.status);
+}
+
+extern "C" Q_DECL_EXPORT
+int ritual_cute_cbor_read_byte_array(
+    QCborStreamReader *self,
+    QByteArray *data) {
+  QCborStreamReader::StringResult<QByteArray> result =
+      self->readByteArray();
+  *data = std::move(result.data);
+  return int(result.status);
+}
+
+extern "C" Q_DECL_EXPORT
+int ritual_cute_cbor_read_string_helper(
+    QCborStreamReader *self,
+    QString *data) {
+  QCborStreamReader::StringResult<QString> result =
+      self->_readString_helper();
+  *data = std::move(result.data);
+  return int(result.status);
+}
+
+extern "C" Q_DECL_EXPORT
+int ritual_cute_cbor_read_utf8_string_helper(
+    QCborStreamReader *self,
+    QByteArray *data) {
+  QCborStreamReader::StringResult<QByteArray> result =
+      self->_readUtf8String_helper();
+  *data = std::move(result.data);
+  return int(result.status);
+}
+
+extern "C" Q_DECL_EXPORT
+int ritual_cute_cbor_read_byte_array_helper(
+    QCborStreamReader *self,
+    QByteArray *data) {
+  QCborStreamReader::StringResult<QByteArray> result =
+      self->_readByteArray_helper();
+  *data = std::move(result.data);
+  return int(result.status);
+}
+
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_cbor_read_string_chunk(
+    QCborStreamReader *self,
+    char *ptr,
+    qsizetype maxlen,
+    int *status) {
+  QCborStreamReader::StringResult<qsizetype> result =
+      self->readStringChunk(ptr, maxlen);
+  *status = int(result.status);
+  return result.data;
+}
+
+#endif  // QT_CONFIG(cborstreamreader)
+
+//  Added by hand on 2026-12-06, for QCborStreamReader.preparse: Qt's
+//  'void QCborStreamReader::preparse()', which Qt's source defines
+//  'inline' in qcborstreamreader.cpp, so Qt's library has no name for
+//  it. Its code reads the reader's private data, the class
+//  QCborStreamReaderPrivate, which that file declares and no header
+//  has, and the parser of TinyCBOR inside it, whose header cbor.h Qt
+//  does not ship ('cbor_value_get_type' was undeclared). So the three
+//  are declared here once more, member for member as qcborstreamreader.cpp
+//  and Qt's 3rdparty/tinycbor/src/cbor.h declare them, which gives them
+//  the layout the compiler gave Qt's, on each system: CuteCborParser
+//  for CborParser, CuteCborValue for CborValue and
+//  CuteCborStreamReaderPrivate for QCborStreamReaderPrivate. Then
+//  cuteCborPreparse is Qt's preparse line for line, with TinyCBOR's
+//  inline functions written out: cbor_value_get_type is the member
+//  'type'; cbor_value_is_negative_integer an integer with the flag
+//  CborIteratorFlag_NegativeInteger (0x04); _cbor_value_extract_int64_helper
+//  the member 'extra', or, with the flag
+//  CborIteratorFlag_IntegerValueTooLarge (0x02), the 4 bytes, or with
+//  CborIteratorFlag_IntegerValueIs64Bit (0x01) the 8 bytes, after the
+//  first, big-endian, read where Qt's reader reads them
+//  (qt_cbor_decoder_read: the buffer from bufferStart on). The numbers
+//  of TinyCBOR's CborType: CborIntegerType 0x00, CborSimpleType 0xe0,
+//  CborBooleanType 0xf5, CborNullType 0xf6, CborUndefinedType 0xf7,
+//  CborInvalidType 0xff.
+
+#if QT_CONFIG(cborstreamreader)
+
+namespace {
+
+struct CuteCborParser {
+  union {
+    const uchar *end;
+    const void *ops;
+  } source;
+  int flags;
+};
+
+struct CuteCborValue {
+  const CuteCborParser *parser;
+  union {
+    const uchar *ptr;
+    void *token;
+  } source;
+  quint32 remaining;
+  quint16 extra;
+  quint8 type;
+  quint8 flags;
+};
+
+struct CuteCborStreamReaderPrivate {
+  QIODevice *device;
+  QByteArray buffer;
+  QStack<CuteCborValue> containerStack;
+  CuteCborParser parser;
+  CuteCborValue currentElement;
+  QCborError lastError;
+  QByteArray::size_type bufferStart;
+  bool corrupt;
+};
+
+//  Gives false, and changes nothing, where Qt's lines would read bytes
+//  the reader's buffer does not hold, which Qt's reader asserts they do
+//  (Q_ASSERT in qt_cbor_decoder_read and QByteArray::at): only where
+//  preparse is called in the middle of a string, where Qt never calls
+//  it, as after one chunk of a string longer than 65535 bytes.
+bool cuteCborPreparse(QCborStreamReader *self) {
+  auto *d = reinterpret_cast<CuteCborStreamReaderPrivate *>(self->d.get());
+  if (self->lastError() == QCborError::NoError) {
+    const CuteCborValue &element = d->currentElement;
+    QByteArray::size_type need = 0;
+    if (element.type == 0xf5 || element.type == 0xf6
+        || element.type == 0xf7)
+      need = 1;
+    else if (element.type != 0xff && (element.flags & 0x02))
+      need = (element.flags & 0x01) ? 9 : 5;
+    if (need && d->buffer.size() - d->bufferStart < need)
+      return false;
+
+    self->type_ = d->currentElement.type;
+
+    if (self->type_ == 0xff) {
+      // We may have reached the end.
+      if (d->device && d->containerStack.isEmpty()) {
+        d->buffer.clear();
+        if (d->bufferStart)
+          d->device->skip(d->bufferStart);
+        d->bufferStart = 0;
+      }
+    } else {
+      d->lastError = {};
+      // Undo the type mapping that TinyCBOR does (we have an explicit
+      // type for negative integer and we don't have separate types for
+      // Boolean, Null and Undefined).
+      if (self->type_ == 0xf5 || self->type_ == 0xf6
+          || self->type_ == 0xf7) {
+        self->type_ = 0xe0;
+        self->value64 = quint8(d->buffer.at(d->bufferStart)) - 0xe0;
+      } else {
+        const CuteCborValue &it = d->currentElement;
+        if (!(it.flags & 0x02)) {
+          self->value64 = it.extra;
+        } else {
+          const char *at = d->buffer.constBegin() + d->bufferStart + 1;
+          if (it.flags & 0x01)
+            self->value64 = qFromBigEndian<quint64>(at);
+          else
+            self->value64 = qFromBigEndian<quint32>(at);
+        }
+
+        if (it.type == 0x00 && (it.flags & 0x04))
+          self->type_ = quint8(QCborStreamReader::NegativeInteger);
+      }
+    }
+  } else {
+    self->type_ = QCborStreamReader::Invalid;
+  }
+  return true;
+}
+
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_cbor_preparse(QCborStreamReader *self) {
+  return cuteCborPreparse(self);
+}
+
 #endif  // QT_CONFIG(cborstreamreader)

@@ -5,7 +5,10 @@ QSSGFrameData binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrenderextensions.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '_createNodeIdList',
+#  '_cuteLayerMask', '_cuteTypeMask', '_cuteNeedsContext',
+#  'getLayerNodes', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +24,7 @@ from ..occult import Rituals
 from ..QtQuick3DUtils import QSSGCameraId, QSSGResourceId
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional, Union
 
   from . import QSSGLayerRenderData, QSSGRenderContextInterface
   from . import QSSGRhiGraphicsPipelineState
@@ -49,21 +52,16 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGFrameData that has a ritual and that Python can
-  call so far, 8 names in all: 'scheduleRenderResults', 'getRenderResult',
+  call so far, 9 names in all: 'scheduleRenderResults', 'getRenderResult',
   'getAttachmentCount', 'getPipelineState', 'activeCamera',
-  'contextInterface', 'clear', 'getCurrent'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QSSGFrameData that Python
-  can read are attributes, 1 in all: 'm_ctx'; see the section 'NAMESPACE'.
+  'contextInterface', 'getLayerNodes', 'clear', 'getCurrent'. It can be made
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSSGFrameData that Python can read are attributes, 1 in all: 'm_ctx'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask,
-    TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
-    no class declares, so no class has the rituals of its list.
-  - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId cameraId,
-    TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
-    no class declares, so no class has the rituals of its list.
   - Qt's 'QSSGFrameData::~QSSGFrameData()': the destructor: Python removes
     its C++ QSSGFrameData by it, and has no other use for it.
 
@@ -79,9 +77,12 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGFrameData back gives a copy the ritual made for
     Python, in a new cute QSSGFrameData.
-  - Each name of Qt's QSSGFrameData that has no cute function yet,
-    'getLayerNodes', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's 'getLayerNodes' is written by hand: it gives a cute
+    'QList[QSSGNodeId]', Qt's 'QSSGNodeIdList', whose rituals are written by
+    hand in QtQuick3DUtils, since Qt declares the enum 'QSSGNodeId' in no
+    class; see '_createNodeIdList'. Its 'TypeMask' takes a member of
+    'QSSGRenderGraphObject.BaseType', a join of such members, or a whole
+    number, as C++ does.
   """
 
   #  The enums Qt writes inside QSSGFrameData, each a class in here as in
@@ -722,22 +723,228 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN13QSSGFrameData5clearEv')
 
   @staticmethod
-  def getLayerNodes(*__, **_) -> Never:
+  def _createNodeIdList() -> type:
     """
-    - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask,
-      TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
-      no class declares, so no class has the rituals of its list.
-    - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId
-      cameraId, TypeMask typeMask) const': gives a list of the enum
-      'QSSGNodeId', which no class declares, so no class has the rituals of
-      its list.
+    Completes and gives the class of Qt's 'QList<QSSGNodeId>', Qt's
+    'QSSGNodeIdList', which 'QList[QSSGNodeId]' gives, on the rituals
+    written by hand on 2026-12-07 in 'q_list_of_ids.cpp' of QtQuick3DUtils.
+    Qt declares the enum 'QSSGNodeId' in no class, so no class file
+    completes this list as the class files complete the lists of their own
+    enums. Called at the end of this file, by 'getLayerNodes' and by
+    'QSSGRenderHelpers.createRenderables'; completing it again changes
+    nothing.
     """
-    raise NotImplementedError(
-        "'QSSGFrameData.getLayerNodes' has no cute function yet. Qt's "
-        "'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask, "
-        "TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', "
-        "which no class declares, so no class has the rituals of its list. "
-        "Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId "
-        "cameraId, TypeMask typeMask) const': gives a list of the enum "
-        "'QSSGNodeId', which no class declares, so no class has the rituals "
-        "of its list.")
+    from ..QtCore import QList
+    from ..QtQuick3DUtils import QSSGNodeId
+    return QList.createSpecialization(
+        QSSGNodeId, 'enum',
+        make='ritual_cute_node_id_list_make',
+        add='ritual_cute_node_id_list_add',
+        size='ritual_cute_node_id_list_size',
+        at='ritual_cute_node_id_list_at',
+        drop='ritual_cute_node_id_list_drop',
+    )
+
+  @staticmethod
+  def _cuteLayerMask(layerMask: int) -> int:
+    """
+    Gives the number Qt's 'quint32 layerMask' takes: a whole number in
+    the 32 bits of a 'quint32'. Written by hand for 'getLayerNodes'.
+
+    Raises
+    ------
+
+    TypeException
+      'layerMask' is a 'bool', which is no mask of layers.
+
+    OverflowError
+      The number is below 0 or does not fit in 32 bits.
+    """
+    if isinstance(layerMask, bool):
+      raise TypeException('layerMask', layerMask, int)
+    if not 0 <= layerMask <= 0xFFFFFFFF:
+      infoSpec = """Qt keeps a 'layerMask' in the 32 bits of a 'quint32',
+      which do not hold the number %d."""
+      raise OverflowError(' '.join((infoSpec % layerMask).split()))
+    return layerMask
+
+  @staticmethod
+  def _cuteTypeMask(typeMask: Any) -> int:
+    """
+    Gives the number Qt's 'TypeMask' takes, 'QSSGRenderGraphObject::TypeT',
+    the 32 bits that the members of 'QSSGRenderGraphObject::BaseType' are
+    bits of: the number of a member of 'QSSGRenderGraphObject.BaseType', of
+    a join of members, as 'BaseType.Node | BaseType.Light', or a whole
+    number, as C++ takes each. Written by hand for 'getLayerNodes'.
+
+    Raises
+    ------
+
+    TypeException
+      'typeMask' is none of these, as a member of
+      'QSSGRenderGraphObject.Type', which C++ does not take for a
+      'TypeMask' either, or a 'bool'.
+
+    OverflowError
+      The number is below 0 or does not fit in 32 bits.
+    """
+    from ..cute import CuteJoin
+    from . import QSSGRenderGraphObject
+    baseType = QSSGRenderGraphObject.BaseType
+    if isinstance(typeMask, (baseType, CuteJoin)):
+      number = typeMask.value
+    elif isinstance(typeMask, int) and not isinstance(typeMask, bool):
+      number = typeMask
+    else:
+      raise TypeException('typeMask', typeMask, baseType, CuteJoin, int)
+    if not 0 <= number <= 0xFFFFFFFF:
+      infoSpec = """Qt keeps a 'TypeMask' in the 32 bits of a 'quint32',
+      which do not hold the number %d."""
+      raise OverflowError(' '.join((infoSpec % number).split()))
+    return number
+
+  def _cuteNeedsContext(self, taker: str) -> None:
+    """
+    Refuses, for the function of Qt named 'taker', a QSSGFrameData with no
+    context or a context with no renderer. Qt's 'setModelMaterials' and
+    'createRenderables' read 'frameData.contextInterface()->renderer()'
+    with no check, so C++ would read through nothing and end the program.
+    Written by hand on 2026-12-07 for 'QSSGModelHelpers.setModelMaterials'
+    and 'QSSGRenderHelpers.createRenderables'.
+
+    Raises
+    ------
+
+    ValueError
+      This QSSGFrameData has no context, as 'QSSGFrameData()' has none, or
+      its context has no renderer.
+    """
+    context = self.contextInterface()
+    if context is not None and context.renderer() is not None:
+      return
+    infoSpec = """Qt's '%s' reads the renderer of the context of its
+    QSSGFrameData, and this QSSGFrameData has none: give one Qt gave, as
+    in 'QSSGRenderExtension.prepareData', or one made of a
+    QSSGRenderContextInterface."""
+    raise ValueError(' '.join((infoSpec % taker).split()))
+
+  @overload(int)
+  @overload(int, object)
+  def getLayerNodes(
+      self,
+      layerMask: int,
+      typeMask: Union[int, QSSGRenderGraphObject.BaseType, CuteJoin] = 4096,
+  ) -> QList[QSSGNodeId]:
+    """
+    Calls Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32
+    layerMask, TypeMask typeMask) const': the nodes of the current layer
+    in the layers of 'layerMask' whose type has a bit of 'typeMask'.
+    Written by hand: the list Qt gives has rituals written by hand; see
+    '_createNodeIdList'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgframedata.html#getLayerNodes
+
+    Parameters
+    ----------
+
+    layerMask : int
+      The layers, a bit for each, passed on as a 'quint32'.
+
+    typeMask : Union[int, QSSGRenderGraphObject.BaseType, CuteJoin]
+      The types, as 'QSSGRenderGraphObject.BaseType.Renderable', a join of
+      such members, or a whole number; passed on as its number. May be
+      left out, as in Qt: it is then Qt's 'NodeMask',
+      'QSSGRenderGraphObject.BaseType.Node', 0x1000.
+
+    Returns
+    -------
+
+    QList[QSSGNodeId]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element is the member of 'QSSGNodeId' of the number Qt gave: an id
+      Qt gives no name is a member without a name. Empty where this
+      QSSGFrameData has no context or the context no current layer.
+
+    Raises
+    ------
+
+    TypeException
+      'layerMask' is a 'bool', or 'typeMask' is no mask of types; see
+      '_cuteTypeMask'.
+
+    OverflowError
+      A mask does not fit in the 32 bits of a 'quint32'.
+    """
+    specialization = QSSGFrameData._createNodeIdList()
+    #  QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask,
+    #      TypeMask typeMask) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QSSGFrameData13getLayerNodesEjj',
+        QSSGFrameData._cuteLayerMask(layerMask),
+        QSSGFrameData._cuteTypeMask(typeMask),
+    )
+    return specialization._cuteOwning(address)
+
+  @overload(QSSGCameraId)
+  @overload(QSSGCameraId, object)
+  def getLayerNodes(
+      self,
+      cameraId: QSSGCameraId,
+      typeMask: Union[int, QSSGRenderGraphObject.BaseType, CuteJoin] = 4096,
+  ) -> QList[QSSGNodeId]:
+    """
+    Calls Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId
+    cameraId, TypeMask typeMask) const': the nodes of the current layer in
+    the layers the camera sees, whose type has a bit of 'typeMask'.
+    Written by hand: the list Qt gives has rituals written by hand; see
+    '_createNodeIdList'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgframedata.html#getLayerNodes
+
+    Parameters
+    ----------
+
+    cameraId : QSSGCameraId
+      Passed on as its number. Qt reads the camera at it, so it is an id
+      Qt gave, as 'activeCamera()' gives, or 'QSSGCameraId.Invalid'.
+
+    typeMask : Union[int, QSSGRenderGraphObject.BaseType, CuteJoin]
+      The types, as for the other form; passed on as its number. May be
+      left out, as in Qt: it is then Qt's 'NodeMask',
+      'QSSGRenderGraphObject.BaseType.Node', 0x1000.
+
+    Returns
+    -------
+
+    QList[QSSGNodeId]
+      A new cute list around the copy Qt gave back. Python owns it. Empty
+      for 'QSSGCameraId.Invalid' and for a camera that sees no layer.
+
+    Raises
+    ------
+
+    TypeException
+      'typeMask' is no mask of types; see '_cuteTypeMask'.
+
+    OverflowError
+      The id has a number the 64 bits of Qt's enum do not hold, or the mask
+      does not fit in 32 bits.
+    """
+    if not 0 <= cameraId.value <= 0xFFFFFFFFFFFFFFFF:
+      infoSpec = """Qt keeps a 'QSSGCameraId' in 64 bits, which do not hold
+      the number %d."""
+      raise OverflowError(' '.join((infoSpec % cameraId.value).split()))
+    specialization = QSSGFrameData._createNodeIdList()
+    #  QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId cameraId,
+    #      TypeMask typeMask) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QSSGFrameData13getLayerNodesE12QSSGCameraIdj',
+        cameraId.value, QSSGFrameData._cuteTypeMask(typeMask),
+    )
+    return specialization._cuteOwning(address)
+
+
+#  Qt's 'QList<QSSGNodeId>', its 'QSSGNodeIdList', which 'QList[QSSGNodeId]'
+#  gives, completed here, beside the function giving it (by hand,
+#  2026-12-07).
+QSSGFrameData._createNodeIdList()

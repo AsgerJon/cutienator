@@ -25,13 +25,18 @@ class TestQtGuiWindowSystemInterface(BaseTest):
 
   def _call(self, function: str, *args: object) -> tuple:
     """Calls a function of the class with 'Rituals.callFrom' replaced;
-    gives what came back and what 'callFrom' was handed."""
+    gives what came back and what 'callFrom' was handed for the class.
+    A cute object of an earlier test that Python removes meanwhile may
+    ask Qt whether its QObject is gone, through 'callFrom' too: such a
+    call is not the class's, and is left out."""
     from cutienator.QtGui import QWindowSystemInterface
     with mock.patch.object(Rituals, 'callFrom', return_value=True) as call:
       with mock.patch.object(CuteMixin, '_valueOf', return_value=64):
         back = getattr(QWindowSystemInterface, function)(*args)
-    self.assertEqual(call.call_count, 1)
-    return back, call.call_args[0]
+    own = [one[0] for one in call.call_args_list
+           if one[0][1].startswith(PREFIX)]
+    self.assertEqual(len(own), 1, call.call_args_list)
+    return back, own[0]
 
   def test_close_event(self) -> None:
     """The DefaultDelivery instance, the window by its address."""

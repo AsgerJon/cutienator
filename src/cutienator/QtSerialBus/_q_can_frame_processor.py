@@ -4,7 +4,9 @@ QCanFrameProcessor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSerialBus/qcanframeprocessor.h, Qt 6.12.0. Changes made here are lost.
+#  QtSerialBus/qcanframeprocessor.h, Qt 6.12.0. Changes made here are lost,
+#  save 'prepareFrame', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,8 +43,8 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanFrameProcessor that has a ritual and that Python
-  can call so far, 10 names in all: 'parseFrame', 'error', 'errorString',
-  'warnings', 'messageDescriptions', 'addMessageDescriptions',
+  can call so far, 11 names in all: 'prepareFrame', 'parseFrame', 'error',
+  'errorString', 'warnings', 'messageDescriptions', 'addMessageDescriptions',
   'setMessageDescriptions', 'clearMessageDescriptions',
   'uniqueIdDescription', 'setUniqueIdDescription'. It can be made from
   Python, in 1 way; see '__init__'.
@@ -52,9 +54,6 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QCanFrameProcessor::~QCanFrameProcessor()': the destructor: Python
     never removes a C++ QCanFrameProcessor.
-  - Qt's 'QCanBusFrame QCanFrameProcessor::prepareFrame(QtCanBus::UniqueId
-    uniqueId, const QVariantMap &signalValues)': names the enum
-    'QtCanBus::UniqueId', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -72,9 +71,12 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCanFrameProcessor.
-  - Each name of Qt's QCanFrameProcessor that has no cute function yet,
-    'prepareFrame', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - A unique identifier of a message, Qt's 'QtCanBus::UniqueId', an enum
+    with no names that only holds a number of 32 bits without a sign, is
+    that number, an int: 'prepareFrame' takes one, as
+    'processor.prepareFrame(0x123, {...})'. A number out of the range 0 to
+    2 ** 32 - 1 is refused with 'OverflowError', and a bool or a member of
+    an enum with 'TypeError', as C++ refuses them. Written by hand.
   """
 
   #  The enums Qt writes inside QCanFrameProcessor, each a class in here as
@@ -599,15 +601,59 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QCanFrameProcessor24clearMessageDescriptionsEv',
     )
 
-  @staticmethod
-  def prepareFrame(*__, **_) -> Never:
+  @overload(int, QMap[str, WAIT['QVariant']])
+  def prepareFrame(
+      self,
+      uniqueId: int,
+      signalValues: QMap[str, QVariant],
+  ) -> QCanBusFrame:
     """
-    Qt's 'QCanBusFrame QCanFrameProcessor::prepareFrame(QtCanBus::UniqueId
-    uniqueId, const QVariantMap &signalValues)': names the enum
-    'QtCanBus::UniqueId', whose class cannot be named here.
+    Calls Qt's 'QCanBusFrame QCanFrameProcessor::prepareFrame(
+    QtCanBus::UniqueId uniqueId, const QVariantMap &signalValues)'. Written
+    by hand on 2026-12-07: Qt's 'QtCanBus::UniqueId' is an enum with no
+    names, a number of 32 bits without a sign, and is an int here; see
+    QCanMessageDescription's '_cuteUniqueIdNumber'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanframeprocessor.html#prepareFrame
+
+    Parameters
+    ----------
+
+    uniqueId : int
+      The unique identifier of the message to encode, from 0 to
+      2 ** 32 - 1, as 'QCanMessageDescription.uniqueId' gives it.
+
+    signalValues : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key
+      or a value does not fit: each value a QVariant.
+
+    Returns
+    -------
+
+    QCanBusFrame
+      A new cute QCanBusFrame around the copy Qt gave back. Python owns it.
+      Where Qt could not encode the frame it is an invalid frame, and
+      'error' and 'errorString' say why, as in Qt.
+
+    Raises
+    ------
+
+    TypeError
+      'uniqueId' is a bool or a member of an enum.
+
+    OverflowError
+      'uniqueId' is out of the range 0 to 2 ** 32 - 1.
     """
-    raise NotImplementedError(
-        "'QCanFrameProcessor.prepareFrame' has no cute function yet. Qt's "
-        "'QCanBusFrame QCanFrameProcessor::prepareFrame(QtCanBus::UniqueId "
-        "uniqueId, const QVariantMap &signalValues)': names the enum "
-        "'QtCanBus::UniqueId', whose class cannot be named here.")
+    from . import QCanBusFrame, QCanMessageDescription
+    number = QCanMessageDescription._cuteUniqueIdNumber(
+        'QCanFrameProcessor::prepareFrame', uniqueId)
+    #  QCanBusFrame QCanFrameProcessor::prepareFrame(QtCanBus::UniqueId
+    #      uniqueId, const QVariantMap &signalValues)
+    address = self.uglySide.call(
+        'ritual_ZN18QCanFrameProcessor12prepareFrameEN8QtCanBus8UniqueIdERK4'
+        'QMapI7QString8QVariantE',
+        number, self._valueOf(signalValues),
+    )
+    return QCanBusFrame._cuteOwning(address)

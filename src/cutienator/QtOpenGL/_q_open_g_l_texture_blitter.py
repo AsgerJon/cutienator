@@ -4,7 +4,9 @@ QOpenGLTextureBlitter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopengltextureblitter.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopengltextureblitter.h, Qt 6.12.0. Changes made here are
+#  lost, save 'blit', 'sourceTransform', written by hand on 2026-12-07 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -38,22 +40,16 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTextureBlitter that has a ritual and that
-  Python can call so far, 12 names in all: 'create', 'isCreated', 'destroy',
+  Python can call so far, 13 names in all: 'create', 'isCreated', 'destroy',
   'supportsExternalOESTarget', 'supportsRectangleTarget', 'bind', 'release',
-  'setRedBlueSwizzle', 'setOpacity', 'blit', 'targetTransform', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'setRedBlueSwizzle', 'setOpacity', 'blit', 'targetTransform', 'd_func',
+  'sourceTransform'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOpenGLTextureBlitter::~QOpenGLTextureBlitter()': the destructor:
     Python never removes a C++ QOpenGLTextureBlitter.
-  - Qt's 'void QOpenGLTextureBlitter::blit(GLuint texture, const QMatrix4x4
-    &targetTransform, const QMatrix3x3 &sourceTransform)': names
-    'QMatrix3x3', which has no cute class yet.
-  - Qt's 'QMatrix3x3 QOpenGLTextureBlitter::sourceTransform(const QRectF
-    &subTexture, const QSize &textureSize, Origin origin)': gives a type
-    Python has no way to take yet.
   - Qt's 'const QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()
     const': takes in Python what 'QOpenGLTextureBlitterPrivate
     *QOpenGLTextureBlitter::d_func()' takes.
@@ -74,9 +70,9 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLTextureBlitter.
-  - Each name of Qt's QOpenGLTextureBlitter that has no cute function yet,
-    'sourceTransform', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'sourceTransform' gives a cute QMatrix3x3, a class written by
+    hand for Qt's QGenericMatrix<3, 3, float>, and the form of 'blit'
+    taking one, written by hand too, takes it.
   """
 
   #  The enums Qt writes inside QOpenGLTextureBlitter, each a class in here
@@ -355,6 +351,55 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
         texture, self._valueOf(targetTransform), sourceOrigin.value,
     )
 
+  @overload(int, QMatrix4x4, WAIT['QMatrix3x3'])
+  def blit(
+      self,
+      texture: int,
+      targetTransform: QMatrix4x4,
+      sourceTransform: QMatrix3x3,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTextureBlitter::blit(GLuint texture, const
+    QMatrix4x4 &targetTransform, const QMatrix3x3 &sourceTransform)'.
+    Written by hand on 2026-12-07: QMatrix3x3, Qt's name for
+    QGenericMatrix<3, 3, float>, has a cute class written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengltextureblitter.html#blit
+
+    Parameters
+    ----------
+
+    texture : int
+      The name OpenGL gave the texture, a GLuint of 32 bits without a
+      sign: 0 to 4294967295.
+
+    targetTransform : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    sourceTransform : QMatrix3x3
+      Passed on as a value: Qt reads the C++ QMatrix3x3, which stays Python's
+      own.
+
+    Raises
+    ------
+
+    OverflowError
+      'texture' is below 0 or above 4294967295: a GLuint cannot hold it.
+    """
+    #  void QOpenGLTextureBlitter::blit(GLuint texture, const QMatrix4x4
+    #      &targetTransform, const QMatrix3x3 &sourceTransform)
+    if not 0 <= texture <= 0xFFFFFFFF:
+      infoSpec = """Qt's 'GLuint texture' holds 0 to 4294967295, not
+      %d."""
+      raise OverflowError(' '.join((infoSpec % texture).split()))
+    self.uglySide.call(
+        'ritual_ZN21QOpenGLTextureBlitter4blitEjRK10QMatrix4x4RK14QGeneri'
+        'cMatrixILi3ELi3EfE',
+        texture, self._valueOf(targetTransform),
+        self._valueOf(sourceTransform),
+    )
+
   def d_func(self) -> Optional[int]:
     """
     Calls Qt's 'QOpenGLTextureBlitterPrivate
@@ -373,14 +418,49 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZN21QOpenGLTextureBlitter6d_funcEv')
 
   @staticmethod
-  def sourceTransform(*__, **_) -> Never:
+  @overload(QRectF, WAIT['QSize'], Origin)
+  def sourceTransform(
+      subTexture: QRectF,
+      textureSize: QSize,
+      origin: Origin,
+  ) -> QMatrix3x3:
     """
-    Qt's 'QMatrix3x3 QOpenGLTextureBlitter::sourceTransform(const QRectF
-    &subTexture, const QSize &textureSize, Origin origin)': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QMatrix3x3 QOpenGLTextureBlitter::sourceTransform(const
+    QRectF &subTexture, const QSize &textureSize, Origin origin)'. Written
+    by hand on 2026-12-07: QMatrix3x3, Qt's name for QGenericMatrix<3, 3,
+    float>, has a cute class written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltextureblitter.html#sourceTransform
+
+    Parameters
+    ----------
+
+    subTexture : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    textureSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's
+      own.
+
+    origin : Origin
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QMatrix3x3
+      A new cute QMatrix3x3 around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QOpenGLTextureBlitter.sourceTransform' has no cute function yet. "
-        "Qt's 'QMatrix3x3 QOpenGLTextureBlitter::sourceTransform(const "
-        "QRectF &subTexture, const QSize &textureSize, Origin origin)': "
-        "gives a type Python has no way to take yet.")
+    #  QMatrix3x3 QOpenGLTextureBlitter::sourceTransform(const QRectF
+    #      &subTexture, const QSize &textureSize, Origin origin)
+    address = Rituals.callFrom(
+        'QtOpenGL',
+        'ritual_ZN21QOpenGLTextureBlitter15sourceTransformERK6QRectFRK5QSiz'
+        'eNS_6OriginE',
+        CuteMixin._valueOf(subTexture), CuteMixin._valueOf(textureSize),
+        origin.value,
+    )
+    from ..QtGui import QMatrix3x3
+    return QMatrix3x3._cuteOwning(address)

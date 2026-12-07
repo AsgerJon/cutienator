@@ -4,7 +4,9 @@ Qt::partial_ordering binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -33,7 +35,7 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt::partial_ordering that has a ritual and that
   Python can call so far, 7 names in all: '__eq__', '__ne__', '__lt__',
-  '__le__', '__gt__', '__ge__', 'isOrdered'. It can be made from Python, in 3
+  '__le__', '__gt__', '__ge__', 'isOrdered'. It can be made from Python, in 6
   ways; see '__init__'. The data members of Qt's Qt::partial_ordering that
   Python can read are attributes, 1 in all: 'm_order'; see the section
   'NAMESPACE'.
@@ -80,6 +82,11 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt::partial_ordering back gives a copy the ritual
     made for Python, in a new cute Qt::partial_ordering.
+  - The conversion operators of Qt::strong_ordering, Qt::weak_ordering and
+    QPartialOrdering giving a Qt::partial_ordering, which C++ calls by
+    itself, are written by hand: 'Qt.partial_ordering(ordering)' makes one
+    of any of the three, by the operator of its class, and a call taking a
+    Qt.partial_ordering takes any of the three in its place.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +100,15 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt::partial_ordering'
+
+  #  What C++ makes a Qt::partial_ordering of, unasked, where a
+  #  Qt::partial_ordering is taken: the classes of Qt whose conversion
+  #  operator gives one. A call given one of these where a
+  #  Qt::partial_ordering is taken makes one of it; see 'CuteSpace'.
+  #  Written by hand on 2026-12-07, with the '__init__' taking each.
+  __implicit_from__ = (
+      'Qt::strong_ordering', 'Qt::weak_ordering', 'QPartialOrdering',
+  )
 
   #  Qt's '~Qt::partial_ordering()'. Naming it makes this a value class:
   #  Python owns every C++ Qt::partial_ordering behind a cute one, and
@@ -487,6 +503,85 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(partial_ordering, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN2Qt16partial_orderingC1ERKS0_',
+        self._valueOf(other),
+    ))
+
+  @overload(WAIT['Qt.strong_ordering'])
+  def __init__(self, other: Qt.strong_ordering) -> None:
+    """
+    Notes what was given, for Qt's 'partial_ordering
+    Qt::strong_ordering::operator partial_ordering() const', which is called
+    at the first use. Written by hand: C++ calls the operator by itself
+    wherever a Qt::partial_ordering is taken, and so a Qt.strong_ordering is
+    taken wherever a Qt.partial_ordering is; see '__implicit_from__'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt-strong_ordering.html#operator partial_ordering
+
+    Parameters
+    ----------
+
+    other : Qt.strong_ordering
+      Passed on as a value: Qt reads the C++ Qt::strong_ordering, which
+      stays Python's own.
+    """
+    #  partial_ordering Qt::strong_ordering::operator partial_ordering()
+    #      const
+    self._noteCreation(partial_ordering, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZNK2Qt15strong_orderingcvNS_16partial_orderingEEv',
+        self._valueOf(other),
+    ))
+
+  @overload(WAIT['Qt.weak_ordering'])
+  def __init__(self, other: Qt.weak_ordering) -> None:
+    """
+    Notes what was given, for Qt's 'partial_ordering
+    Qt::weak_ordering::operator partial_ordering() const', which is called
+    at the first use. Written by hand: C++ calls the operator by itself
+    wherever a Qt::partial_ordering is taken, and so a Qt.weak_ordering is
+    taken wherever a Qt.partial_ordering is; see '__implicit_from__'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt-weak_ordering.html#operator partial_ordering
+
+    Parameters
+    ----------
+
+    other : Qt.weak_ordering
+      Passed on as a value: Qt reads the C++ Qt::weak_ordering, which stays
+      Python's own.
+    """
+    #  partial_ordering Qt::weak_ordering::operator partial_ordering() const
+    self._noteCreation(partial_ordering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZNK2Qt13weak_orderingcvNS_16partial_orderingEEv',
+        self._valueOf(other),
+    ))
+
+  @overload(WAIT['QPartialOrdering'])
+  def __init__(self, other: QPartialOrdering) -> None:
+    """
+    Notes what was given, for Qt's 'Qt::partial_ordering
+    QPartialOrdering::operator partial_ordering() const', which is called at
+    the first use. Written by hand: C++ calls the operator by itself
+    wherever a Qt::partial_ordering is taken, and so a QPartialOrdering is
+    taken wherever a Qt.partial_ordering is; see '__implicit_from__'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpartialordering.html#operator partial_ordering
+
+    Parameters
+    ----------
+
+    other : QPartialOrdering
+      Passed on as a value: Qt reads the C++ QPartialOrdering, which stays
+      Python's own.
+    """
+    #  Qt::partial_ordering QPartialOrdering::operator partial_ordering()
+    #      const
+    self._noteCreation(partial_ordering, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZNK16QPartialOrderingcvN2Qt16partial_orderingEEv',
         self._valueOf(other),
     ))
 

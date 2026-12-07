@@ -4,7 +4,9 @@ QFileSystemModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qfilesystemmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qfilesystemmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'data', 'myComputer', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -100,6 +102,11 @@ class QFileSystemModel(QAbstractItemModel):
   - Qt tells when it has removed the C++ QFileSystemModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Where Qt declares 'int role', 'data' and 'myComputer' take a member of
+    'Qt.ItemDataRole' or of 'QFileSystemModel.Roles', as 'model.data(index,
+    QFileSystemModel.FilePathRole)', and a whole number, as a role of a
+    program's own: written by hand on 2026-12-07. A number out of the range
+    of Qt's 'int' raises 'OverflowError'.
   """
 
   #  The enums Qt writes inside QFileSystemModel, each a class in here as in
@@ -477,18 +484,27 @@ class QFileSystemModel(QAbstractItemModel):
     return self.uglySide.call(ritual, self._valueOf(parent))
 
   @overload()
-  @overload(int)
-  def myComputer(self, role: int = 0) -> QVariant:
+  @overload(Qt.ItemDataRole)
+  @overload(Roles)
+  def myComputer(
+      self,
+      role: Union[Qt.ItemDataRole, Roles] = Qt.ItemDataRole.DisplayRole,
+  ) -> QVariant:
     """
-    Calls Qt's 'QVariant QFileSystemModel::myComputer(int role) const'.
+    Calls Qt's 'QVariant QFileSystemModel::myComputer(int role) const'
+    with a role Qt names, as 'model.myComputer(Qt.DecorationRole)'.
+    Written by hand on 2026-12-07: Qt declares an 'int' where its callers
+    pass a member of 'Qt::ItemDataRole' or of 'QFileSystemModel::Roles',
+    and C++ makes the number of the member unasked.
 
     Qt's own words: https://doc.qt.io/qt-6/qfilesystemmodel.html#myComputer
 
     Parameters
     ----------
 
-    role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+    role : Union[Qt.ItemDataRole, Roles]
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.DisplayRole.
 
     Returns
     -------
@@ -496,6 +512,51 @@ class QFileSystemModel(QAbstractItemModel):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
+    if not isinstance(role, (Qt.ItemDataRole, QFileSystemModel.Roles)):
+      #  A role given by its keyword reaches here as it is, since the
+      #  dispatcher sorts the arguments given by position only: sorted
+      #  again, by position, a whole number goes to the form of the
+      #  number, and what no form takes is refused.
+      return QFileSystemModel.myComputer(self, role)
+    #  QVariant QFileSystemModel::myComputer(int role) const
+    address = self.uglySide.call(
+        'ritual_ZNK16QFileSystemModel10myComputerEi', role.value,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(int)
+  def myComputer(self, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QFileSystemModel::myComputer(int role) const' with
+    a role given by its number.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfilesystemmodel.html#myComputer
+
+    Parameters
+    ----------
+
+    role : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
+    """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QFileSystemModel::myComputer' takes a role in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  QVariant QFileSystemModel::myComputer(int role) const
     address = self.uglySide.call(
         'ritual_ZNK16QFileSystemModel10myComputerEi', role,
@@ -504,11 +565,63 @@ class QFileSystemModel(QAbstractItemModel):
     return QVariant._cuteOwning(address)
 
   @overload(QModelIndex)
-  @overload(QModelIndex, int)
-  def data(self, index: QModelIndex, role: int = 0) -> QVariant:
+  @overload(QModelIndex, Qt.ItemDataRole)
+  @overload(QModelIndex, Roles)
+  def data(
+      self,
+      index: QModelIndex,
+      role: Union[Qt.ItemDataRole, Roles] = Qt.ItemDataRole.DisplayRole,
+  ) -> QVariant:
     """
     Calls Qt's 'QVariant QFileSystemModel::data(const QModelIndex &index, int
-    role) const'.
+    role) const' with a role Qt names, as 'model.data(index,
+    QFileSystemModel.FilePathRole)'. Written by hand on 2026-12-07: Qt
+    declares an 'int' where its callers pass a member of 'Qt::ItemDataRole'
+    or of 'QFileSystemModel::Roles', and C++ makes the number of the member
+    unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfilesystemmodel.html#data
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : Union[Qt.ItemDataRole, Roles]
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.DisplayRole.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    if not isinstance(role, (Qt.ItemDataRole, QFileSystemModel.Roles)):
+      #  A role given by its keyword reaches here as it is, since the
+      #  dispatcher sorts the arguments given by position only: sorted
+      #  again, by position, a whole number goes to the form of the
+      #  number, and what no form takes is refused.
+      return QFileSystemModel.data(self, index, role)
+    #  QVariant QFileSystemModel::data(const QModelIndex &index, int role)
+    #      const
+    ritual = 'ritual_ZNK16QFileSystemModel4dataERK11QModelIndexi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QFileSystemModel4dataERK11QModelIndexi'
+    address = self.uglySide.call(
+        ritual, self._valueOf(index), role.value,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QModelIndex, int)
+  def data(self, index: QModelIndex, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QFileSystemModel::data(const QModelIndex &index, int
+    role) const' with a role given by its number, as a role of a program's
+    own, 'Qt.UserRole + 10'.
 
     Qt's own words: https://doc.qt.io/qt-6/qfilesystemmodel.html#data
 
@@ -520,14 +633,26 @@ class QFileSystemModel(QAbstractItemModel):
       Python's own.
 
     role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is, a number of 32 bits with a sign.
 
     Returns
     -------
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
     """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QFileSystemModel::data' takes a role in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  QVariant QFileSystemModel::data(const QModelIndex &index, int role)
     #      const
     ritual = 'ritual_ZNK16QFileSystemModel4dataERK11QModelIndexi'

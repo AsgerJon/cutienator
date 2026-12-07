@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Edited by hand on",
+    "2026-12-06: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN4QRhiD1Ev": ["nothing", "address"],
@@ -117,6 +117,12 @@
     "ritual_ZN4QRhiC1Ev": ["address"],
     "ritual_drop_QRhi__QList_int": ["nothing", "address"],
     "ritual_get_4QRhi1d": ["address", "address"],
-    "ritual_set_4QRhi1d": ["nothing", "address", "address"]
+    "ritual_set_4QRhi1d": ["nothing", "address", "address"],
+    "ritual_cute_rhi_add_cleanup_callback": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_add_keyed_cleanup_callback": [
+      "nothing", "address", "address", "address", "address", "address"
+    ]
   }
 }

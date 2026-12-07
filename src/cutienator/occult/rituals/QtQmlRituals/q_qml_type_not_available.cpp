@@ -7,7 +7,9 @@
 //  carries moc's output, drafted by a copy of the generator that lets those
 //  names through. A copy of a meta-object is a second one: 'qobject_cast'
 //  between it and Qt's own does not match. Kept as it is when the generator
-//  runs again.
+//  runs again. Edited by hand on 2026-12-07:
+//  ritual_cute_qml_type_not_available_new added, written by hand on
+//  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #include <QtQml/qqml.h>
@@ -149,4 +151,17 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQmlTypeNotAvailable24qt_qmlMarker_uncreatableEv(
     QQmlTypeNotAvailable *self) {
   self->qt_qmlMarker_uncreatable();
+}
+
+//  QQmlTypeNotAvailable::QQmlTypeNotAvailable(), the constructor C++ writes
+//  itself. Written by hand on 2026-12-07: RitualGenerator took it to lean
+//  on the vtable of QQmlTypeNotAvailable, which Qt's library keeps to
+//  itself. But moc's output pasted in above defines 'metaObject()', the
+//  first function the class declares that C++ calls through its vtable:
+//  so the compiler writes the vtable, and the type of the class, in this
+//  file, and the constructor needs nothing of Qt's library but QObject's.
+//  The object made is of QQmlTypeNotAvailable itself, with no parent.
+extern "C" Q_DECL_EXPORT
+QQmlTypeNotAvailable *ritual_cute_qml_type_not_available_new() {
+  return new QQmlTypeNotAvailable();
 }

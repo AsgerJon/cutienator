@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_host_address_parse_subnet, written by hand on 2026-12-06
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qhostaddress.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -383,4 +385,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QHostAddress__std_pair_QHostAddress_int(
     std::pair<QHostAddress, int> *self) {
   delete self;
+}
+
+//  std::pair<QHostAddress, int> QHostAddress::parseSubnet(const QString
+//      &subnet), written by hand on 2026-12-06, for
+//  QHostAddress.parseSubnet: the pair Qt gives is split here, its first
+//  member, the address, given as a new QHostAddress Python owns, its
+//  second, the length of the netmask, written where 'netmask' points, as
+//  Python reads a std::pair as two values of its own.
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_cute_host_address_parse_subnet(
+    const QString *subnet,
+    int *netmask) {
+  const std::pair<QHostAddress, int> found =
+      QHostAddress::parseSubnet(*subnet);
+  *netmask = found.second;
+  return new QHostAddress(found.first);
 }

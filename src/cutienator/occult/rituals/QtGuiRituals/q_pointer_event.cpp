@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qevent.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qevent.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_cute_pointer_event_passive_grabbers', written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qevent.h>
 #include <QtGui/qeventpoint.h>
 #include <QtCore/qlist.h>
@@ -402,4 +404,23 @@ void ritual_set_13QPointerEvent8m_points(
     QPointerEvent *self,
     const QList<QEventPoint> *value) {
   self->m_points = *value;
+}
+
+//  Written by hand on 2026-12-06, for QPointerEvent.passiveGrabbers: Qt's
+//  'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
+//  QEventPoint &point) const' given as a new QList<QObject *>, which
+//  Python owns and gives as QList[QObject]. In Python every name already
+//  is what a QPointer is in C++, so each QPointer is read here for the
+//  object it points to, or nullptr where that object is gone, which
+//  Python gives as None.
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_cute_pointer_event_passive_grabbers(
+    const QPointerEvent *self,
+    const QEventPoint *point) {
+  const QList<QPointer<QObject>> grabbers = self->passiveGrabbers(*point);
+  QList<QObject *> *objects = new QList<QObject *>();
+  objects->reserve(grabbers.size());
+  for (const QPointer<QObject> &grabber : grabbers)
+    objects->append(grabber.data());
+  return objects;
 }

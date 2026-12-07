@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qxmlstream.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qxmlstream.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_xml_string_string_view, at the end of the file, for
+//  QStringView.__init__, written by hand on 2026-12-07 and kept by hand;
+//  see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(xmlstream)
 #if QT_CONFIG(xmlstream)
@@ -112,4 +115,20 @@ QtPrivate::QXmlString *ritual_ZN9QtPrivate10QXmlStringC1ERKS0_(
 }
 
 #endif  // QT_CONFIG(xmlstream)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+
+//  Added by hand on 2026-12-07, for QStringView.__init__: the QStringView
+//  Qt's 'QStringView QtPrivate::QXmlString::operator QStringView() const'
+//  gives, which C++ makes by itself wherever a QStringView is taken. It
+//  reads the letters the QXmlString holds, where they are, so the cute
+//  QStringView keeps the cute QXmlString for as long as it lives. The
+//  generated ritual of the operator gives a copy of the text instead.
+extern "C" Q_DECL_EXPORT
+QStringView *ritual_cute_xml_string_string_view(
+    const QtPrivate::QXmlString *self) {
+  return new QStringView(self->operator QStringView());
+}
+
 #endif  // QT_CONFIG(xmlstream)

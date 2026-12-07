@@ -5,7 +5,9 @@ QSSGRenderHelpers binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrenderhelpers.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '_cuteNodeIdList',
+#  'createRenderables', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +22,7 @@ from . import QSSGPrepContextId, QSSGPrepResultId, QSSGRenderablesFilters
 from . import QSSGRenderablesId
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional, Union
 
   from ..QtGui import QRhiRenderPassDescriptor
   from . import QSSGFrameData, QSSGRenderExtension
@@ -52,17 +54,13 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderHelpers that has a ritual and that Python
-  can call so far, 4 names in all: 'prepareForRender', 'commit',
-  'prepareRenderables', 'renderRenderables'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 5 names in all: 'createRenderables', 'prepareForRender',
+  'commit', 'prepareRenderables', 'renderRenderables'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
-    QSSGFrameData &frameData, QSSGPrepContextId prepId, const QSSGNodeIdList
-    &nodes, CreateFlags flags)': names a list of the enum 'QSSGNodeId', which
-    no class declares, so no class has the rituals of its list.
   - Qt's 'QSSGRenderHelpers::~QSSGRenderHelpers()': the destructor: Python
     removes its C++ QSSGRenderHelpers by it, and has no other use for it.
 
@@ -78,9 +76,13 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGRenderHelpers back gives a copy the ritual made
     for Python, in a new cute QSSGRenderHelpers.
-  - Each name of Qt's QSSGRenderHelpers that has no cute function yet,
-    'createRenderables', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'createRenderables' is written by hand: its 'QSSGNodeIdList' is a
+    cute 'QList[QSSGNodeId]', or a list or tuple of Python of 'QSSGNodeId'
+    members, whose rituals are written by hand in QtQuick3DUtils, since Qt
+    declares the enum 'QSSGNodeId' in no class; see
+    'QSSGFrameData._createNodeIdList'. For a list that is not empty, a
+    QSSGFrameData with no context is refused with 'ValueError', since Qt
+    reads through its context with no check.
   """
 
   #  The enums Qt writes inside QSSGRenderHelpers, each a class in here as in
@@ -420,17 +422,128 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def createRenderables(*__, **_) -> Never:
+  def _cuteNodeIdList(nodes: Any) -> QList[QSSGNodeId]:
     """
-    Qt's 'QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
+    Gives the cute 'QList[QSSGNodeId]' Qt's 'QSSGNodeIdList' takes: the
+    list itself, or a new one made of a list or tuple of Python of
+    'QSSGNodeId' members, as 'QSSGFrameData.getLayerNodes' and
+    'QQuick3DExtensionHelpers.getNodeId' give them. The class of the list
+    is completed by 'QSSGFrameData._createNodeIdList'. Written by hand for
+    'createRenderables'.
+
+    Raises
+    ------
+
+    TypeException
+      'nodes' is no such list, nor a list or tuple of Python.
+
+    TypeError
+      An element of a list or tuple of Python is no 'QSSGNodeId'.
+
+    OverflowError
+      An element has a number the 64 bits of Qt's enum do not hold.
+    """
+    from worktoy.waitaminute import TypeException
+    from ..QtQuick3DUtils import QSSGNodeId
+    from . import QSSGFrameData
+    specialization = QSSGFrameData._createNodeIdList()
+    if isinstance(nodes, specialization):
+      return nodes
+    if not isinstance(nodes, (list, tuple)):
+      raise TypeException('nodes', nodes, specialization, list, tuple)
+    for node in nodes:
+      #  An element of another class is refused by the list, with
+      #  'TypeError'; the number of a member is checked here, since the
+      #  64 bits of the ritual would cut it silently.
+      if not isinstance(node, QSSGNodeId):
+        continue
+      if not 0 <= node.value <= 2 ** 64 - 1:
+        infoSpec = """Qt keeps a 'QSSGNodeId' in 64 bits, which do not hold
+        the number %d."""
+        raise OverflowError(' '.join((infoSpec % node.value).split()))
+    return specialization(list(nodes))
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGPrepContextId, list)
+  @overload(QSSGFrameData, QSSGPrepContextId, tuple)
+  @overload(QSSGFrameData, QSSGPrepContextId, CuteMixin)
+  @overload(QSSGFrameData, QSSGPrepContextId, list, CreateFlags)
+  @overload(QSSGFrameData, QSSGPrepContextId, tuple, CreateFlags)
+  @overload(QSSGFrameData, QSSGPrepContextId, CuteMixin, CreateFlags)
+  def createRenderables(
+      frameData: QSSGFrameData,
+      prepId: QSSGPrepContextId,
+      nodes: Union[QList[QSSGNodeId], list, tuple],
+      flags: CreateFlags = CreateFlag.NULL,
+  ) -> QSSGRenderablesId:
+    """
+    Calls Qt's 'QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
     QSSGFrameData &frameData, QSSGPrepContextId prepId, const QSSGNodeIdList
-    &nodes, CreateFlags flags)': names a list of the enum 'QSSGNodeId', which
-    no class declares, so no class has the rituals of its list.
+    &nodes, CreateFlags flags)': makes the renderables of the nodes, for
+    the preparation context 'prepId'. Written by hand: Qt's
+    'QSSGNodeIdList' is a cute 'QList[QSSGNodeId]', whose rituals are
+    written by hand; see 'QSSGFrameData._createNodeIdList'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderhelpers.html#createRenderables
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own. For a list that is not empty Qt reads the current layer
+      of its context, so it is one Qt gave, as in
+      'QSSGRenderExtension.prepareData'; one with no context is then
+      refused here, since Qt reads through it with no check.
+
+    prepId : QSSGPrepContextId
+      Passed on as its number.
+
+    nodes : Union[QList[QSSGNodeId], list, tuple]
+      A cute 'QList[QSSGNodeId]', or a list or tuple of Python of
+      'QSSGNodeId' members it is made of; passed on as the address of the
+      C++ list, which Qt reads.
+
+    flags : CreateFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      CreateFlag.NULL, Qt's 'CreateFlag::None'.
+
+    Returns
+    -------
+
+    QSSGRenderablesId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGRenderablesId(number)' gives. 'QSSGRenderablesId.Invalid' for an
+      empty list.
+
+    Raises
+    ------
+
+    TypeException
+      'nodes' is no list; see '_cuteNodeIdList'.
+
+    TypeError
+      An element of 'nodes' is no 'QSSGNodeId'.
+
+    OverflowError
+      An element has a number the 64 bits of Qt's enum do not hold.
+
+    ValueError
+      The list is not empty and 'frameData' has no context, or its context
+      no renderer; see 'QSSGFrameData._cuteNeedsContext'.
     """
-    raise NotImplementedError(
-        "'QSSGRenderHelpers.createRenderables' has no cute function yet. "
-        "Qt's 'QSSGRenderablesId QSSGRenderHelpers::createRenderables(const "
-        "QSSGFrameData &frameData, QSSGPrepContextId prepId, const "
-        "QSSGNodeIdList &nodes, CreateFlags flags)': names a list of the "
-        "enum 'QSSGNodeId', which no class declares, so no class has the "
-        "rituals of its list.")
+    held = QSSGRenderHelpers._cuteNodeIdList(nodes)
+    if len(held) > 0:
+      frameData._cuteNeedsContext('QSSGRenderHelpers::createRenderables')
+    #  QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
+    #      QSSGFrameData &frameData, QSSGPrepContextId prepId, const
+    #      QSSGNodeIdList &nodes, CreateFlags flags)
+    return QSSGRenderablesId(Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGRenderHelpers17createRenderablesERK13QSSGFrameData17'
+        'QSSGPrepContextIdRK5QListI10QSSGNodeIdE6QFlagsINS_10CreateFlagEE',
+        CuteMixin._valueOf(frameData), prepId.value,
+        CuteMixin._valueOf(held), flags.value,
+    ))

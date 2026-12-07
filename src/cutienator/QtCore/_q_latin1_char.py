@@ -4,7 +4,9 @@ QLatin1Char binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qchar.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,10 +32,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLatin1Char that has a ritual and that Python can
-  call so far, 8 names in all: 'toLatin1', 'unicode', '__eq__', '__ne__',
-  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QLatin1Char that Python can
-  read are attributes, 1 in all: 'ch'; see the section 'NAMESPACE'.
+  call so far, 10 names in all: 'toLatin1', 'unicode', '__eq__', '__ne__',
+  '__lt__', '__gt__', '__le__', '__ge__', '__int__', '__index__'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QLatin1Char that Python can read are attributes, 1 in all: 'ch'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +59,6 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator>=(const char &lhs, const QLatin1Char &rhs)': takes in
     Python what 'bool operator<=(const QLatin1Char &lhs, const char &rhs)'
     takes.
-  - Qt's 'char16_t QLatin1Char::operator char16_t() const': an operator
-    Python has no name for.
   - Qt's 'QLatin1Char::~QLatin1Char()': the destructor: Python removes its
     C++ QLatin1Char by it, and has no other use for it.
   - Qt's 'writes the data member char QLatin1Char::ch': a data member of a
@@ -75,6 +76,11 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLatin1Char back gives a copy the ritual made for
     Python, in a new cute QLatin1Char.
+  - Qt's conversion operator 'operator char16_t()', which C++ calls by
+    itself wherever a char16_t is taken, is written by hand: it is
+    '__int__' and '__index__', as 'int(QLatin1Char("a"))' gives 97, the
+    number Qt's 'unicode' gives. Python takes the letter wherever a whole
+    number is taken, as C++ takes it where a char16_t is.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +173,33 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QLatin1Char:
     """As '__copy__': C++ copies a QLatin1Char whole."""
     return QLatin1Char(self)
+
+  def __int__(self) -> int:
+    """
+    Calls Qt's 'char16_t QLatin1Char::operator char16_t() const', which C++
+    calls by itself wherever a char16_t is taken: the number of the letter
+    in UTF-16, as 'int(QLatin1Char("a"))' gives 97. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html
+
+    Returns
+    -------
+
+    int
+      The number, from 0 to 255: a letter of Latin-1 has the same number
+      in UTF-16.
+    """
+    #  char16_t QLatin1Char::operator char16_t() const
+    return self.uglySide.call('ritual_ZNK11QLatin1CharcvDsEv')
+
+  def __index__(self) -> int:
+    """
+    As '__int__', for Python's places taking a whole number and nothing
+    else, as 'hex(QLatin1Char("a"))' or 'range(QLatin1Char("a"))': C++
+    takes the letter wherever a char16_t is taken. Written by hand.
+    """
+    #  char16_t QLatin1Char::operator char16_t() const
+    return self.uglySide.call('ritual_ZNK11QLatin1CharcvDsEv')
 
   @overload(THIS)
   def __eq__(self, rhs: QLatin1Char) -> bool:

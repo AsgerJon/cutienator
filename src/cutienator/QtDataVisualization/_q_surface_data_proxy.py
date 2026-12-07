@@ -5,7 +5,9 @@ QSurfaceDataProxy binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qsurfacedataproxy.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_refuseSurfaceRowPlace', '_surfaceDataArrayOf',
+#  '_surfaceDataKinds', 'addRows', 'insertRows', 'setRows', written by hand
+#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,9 +20,9 @@ from ..QtCore import QObject
 from . import QAbstractDataProxy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional, Tuple, Union
 
-  from ..QtCore import QMetaObject, QPoint
+  from ..QtCore import QList, QMetaObject, QPoint
   from . import QSurface3DSeries, QSurfaceDataItem, QSurfaceDataProxyPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -48,12 +50,12 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QSurfaceDataProxy that has a ritual and that Python
-  can call so far, 24 names in all: 'metaObject', 'tr', 'series', 'rowCount',
-  'columnCount', 'array', 'itemAt', 'resetArray', 'setRow', 'setItem',
-  'addRow', 'insertRow', 'removeRows', 'arrayReset', 'rowsAdded',
-  'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
-  'rowCountChanged', 'columnCountChanged', 'seriesChanged', 'dptr', 'dptrc'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 27 names in all: 'metaObject', 'tr', 'series', 'rowCount',
+  'columnCount', 'array', 'itemAt', 'resetArray', 'setRow', 'setRows',
+  'setItem', 'addRow', 'addRows', 'insertRow', 'insertRows', 'removeRows',
+  'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted',
+  'itemChanged', 'rowCountChanged', 'columnCountChanged', 'seriesChanged',
+  'dptr', 'dptrc'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +66,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QSurfaceDataProxy::~QSurfaceDataProxy()': the destructor: Python
     never removes a C++ QSurfaceDataProxy.
-  - Qt's 'void QSurfaceDataProxy::setRows(int rowIndex, const
-    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
-    class yet.
-  - Qt's 'int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)':
-    names 'QSurfaceDataArray', which has no cute class yet.
-  - Qt's 'void QSurfaceDataProxy::insertRows(int rowIndex, const
-    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
@@ -92,9 +86,14 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   - Qt tells when it has removed the C++ QSurfaceDataProxy. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSurfaceDataProxy that has no cute function yet,
-    'addRows', 'insertRows', 'setRows', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'addRows', 'insertRows' and 'setRows' take Qt's QSurfaceDataArray,
+    which Python names 'QList[QList[QSurfaceDataItem]]', or a list or tuple
+    of rows, each a QSurfaceDataRow, 'QList[QSurfaceDataItem]', or a list
+    or tuple of QSurfaceDataItem. Qt takes each row for its own, as in
+    C++. A row handed twice, one the proxy holds already, or one of another
+    length than the rows of the proxy is refused with 'ValueError', and a
+    place with no room for the rows with 'IndexError', where Qt only
+    asserts.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,6 +430,190 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _surfaceDataKinds() -> Tuple[type, type]:
+    """
+    Gives the cute classes of Qt's 'QSurfaceDataRow', its
+    'QList<QSurfaceDataItem>', and of its 'QSurfaceDataArray', its
+    'QList<QSurfaceDataRow *>', completing them at the first call. Python
+    names them 'QList[QSurfaceDataItem]' and
+    'QList[QList[QSurfaceDataItem]]', with the QSurfaceDataItem of
+    QtDataVisualization. Their rituals are written by hand in
+    'q_list_of_data_rows.cpp'. Written by hand on 2026-12-07: no class
+    file of the part completes them, as the file of QSurfaceDataItem
+    completes the lists of other classes.
+
+    Raises
+    ------
+
+    TypeError
+      'QList[QList[QSurfaceDataItem]]' was completed elsewhere as a list
+      of rows by value, which is not Qt's QSurfaceDataArray.
+    """
+    from ..QtCore import QList
+    from . import QSurfaceDataItem
+    try:
+      rowKind = QList[QSurfaceDataItem]
+    except TypeError:
+      rowKind = QList.createSpecialization(
+          QSurfaceDataItem, 'value',
+          name='QSurfaceDataRow',
+          make='ritual_list_make_QSurfaceDataItem',
+          add='ritual_list_add_QSurfaceDataItem',
+          size='ritual_list_size_QSurfaceDataItem',
+          at='ritual_list_at_QSurfaceDataItem',
+          drop='ritual_list_drop_QSurfaceDataItem',
+      )
+    try:
+      arrayKind = QList[rowKind]
+    except TypeError:
+      arrayKind = QList.createSpecialization(
+          rowKind, 'address',
+          name='QSurfaceDataArray',
+          make='ritual_list_make_QList_QSurfaceDataItem_ptr',
+          add='ritual_list_add_QList_QSurfaceDataItem_ptr',
+          size='ritual_list_size_QList_QSurfaceDataItem_ptr',
+          at='ritual_list_at_QList_QSurfaceDataItem_ptr',
+          drop='ritual_list_drop_QList_QSurfaceDataItem_ptr',
+      )
+    if arrayKind.__element_crossing__ != 'address':
+      infoSpec = """'%s' holds rows by value, but Qt's QSurfaceDataArray
+      holds the addresses of rows."""
+      raise TypeError(' '.join((infoSpec % arrayKind.__name__).split()))
+    return rowKind, arrayKind
+
+  def _surfaceDataArrayOf(
+      self,
+      rows: Any,
+      rowIndex: Optional[int] = None,
+      setting: bool = False,
+  ) -> Any:
+    """
+    Gives the QSurfaceDataArray to hand Qt for 'rows', checked, and for
+    'insertRows' and 'setRows' checks the place; see
+    '_refuseSurfaceRowPlace'. Written by hand on 2026-12-07.
+
+    Qt takes each row of the array for its own and removes it when the
+    row leaves the proxy. So a row handed twice, or a row the proxy holds
+    already, would be removed twice, and is refused here. A row of
+    'setRows' set to the very place the proxy holds it is taken, as Qt
+    then leaves it as it is.
+
+    Every row of a surface is as long as every other: Qt asserts it, and
+    a build of Qt without assertions draws from outside a shorter row. So
+    a row of another length than the rows the proxy holds, or, in an
+    empty proxy, than the first row handed, is refused here.
+
+    Parameters
+    ----------
+
+    rows : Any
+      What the cute function was handed: a QSurfaceDataArray, or a list or
+      tuple whose every element is a QSurfaceDataRow, or a list or tuple
+      of QSurfaceDataItem, which a QSurfaceDataRow is made of.
+
+    rowIndex : Optional[int]
+      For 'insertRows' and 'setRows', the place of the first row. None
+      for 'addRows'.
+
+    setting : bool
+      True for 'setRows', False for the others.
+
+    Raises
+    ------
+
+    TypeException
+      'rows', or one row in it, is of another type.
+
+    TypeError
+      A row of Python holds something else than QSurfaceDataItem.
+
+    ValueError
+      A row is handed twice, or the proxy holds it already, or a row is
+      of another length than the others.
+
+    IndexError
+      The place has no room for the rows; see '_refuseSurfaceRowPlace'.
+    """
+    from worktoy.waitaminute import TypeException
+    rowKind, arrayKind = self._surfaceDataKinds()
+    if isinstance(rows, arrayKind):
+      given = list(rows)
+    elif isinstance(rows, (list, tuple)):
+      given = []
+      for row in rows:
+        if isinstance(row, (list, tuple)):
+          row = rowKind(row)
+        if not isinstance(row, rowKind):
+          raise TypeException('row', row, rowKind, list, tuple)
+        given.append(row)
+    else:
+      raise TypeException('rows', rows, arrayKind, list, tuple)
+    if rowIndex is not None:
+      self._refuseSurfaceRowPlace(rowIndex, len(given), not setting)
+    width = self.columnCount() if self.rowCount() else None
+    for index, row in enumerate(given):
+      if width is None:
+        width = len(row)
+      if len(row) != width:
+        infoSpec = """The row at place %d holds %d items, but every row
+        of the surface holds %d."""
+        info = infoSpec % (index, len(row), width)
+        raise ValueError(' '.join(info.split()))
+    held = arrayKind._cuteAt(self.array())
+    heldAddresses = [] if held is None else [
+        None if row is None else self._valueOf(row) for row in held]
+    seen = set()
+    for index, row in enumerate(given):
+      address = self._valueOf(row)
+      if address in seen:
+        infoSpec = """The row at place %d is handed twice: Qt takes each
+        row for its own, and would remove it twice."""
+        raise ValueError(' '.join((infoSpec % index).split()))
+      seen.add(address)
+      if address not in heldAddresses:
+        continue
+      if setting and heldAddresses[rowIndex + index] == address:
+        continue
+      infoSpec = """The row at place %d is held by the proxy already, at
+      place %d: Qt takes each row for its own, and would remove it
+      twice."""
+      info = infoSpec % (index, heldAddresses.index(address))
+      raise ValueError(' '.join(info.split()))
+    if isinstance(rows, arrayKind):
+      return rows
+    return arrayKind(given)
+
+  def _refuseSurfaceRowPlace(
+      self,
+      rowIndex: int,
+      count: int,
+      inserting: bool,
+  ) -> None:
+    """
+    Refuses a place Qt's 'insertRows' or 'setRows' has no room at, where
+    Qt only asserts, and a build of Qt without assertions writes outside
+    its array. Written by hand on 2026-12-07.
+
+    Raises
+    ------
+
+    IndexError
+      'insertRows' is given a place before the first row or after the
+      last, or 'setRows' a place where the rows run past the last row.
+    """
+    rowCount = self.rowCount()
+    if inserting and not 0 <= rowIndex <= rowCount:
+      infoSpec = """The proxy has %d rows, and rows are inserted at a
+      place from 0 to %d, but the place given is %d."""
+      info = infoSpec % (rowCount, rowCount, rowIndex)
+      raise IndexError(' '.join(info.split()))
+    if not inserting and not 0 <= rowIndex <= rowCount - count:
+      infoSpec = """The proxy has %d rows, and %d rows set from place %d
+      run past the last."""
+      info = infoSpec % (rowCount, count, rowIndex)
+      raise IndexError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -812,38 +995,162 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     from . import QSurfaceDataProxyPrivate
     return QSurfaceDataProxyPrivate._cuteAt(address)
 
-  @staticmethod
-  def addRows(*__, **_) -> Never:
+  @overload(list)
+  @overload(tuple)
+  @overload(CuteMixin)
+  def addRows(self, rows: Union[QList, list, tuple]) -> int:
     """
-    Qt's 'int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)':
-    names 'QSurfaceDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.addRows' has no cute function yet. Qt's 'int "
-        "QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)': names "
-        "'QSurfaceDataArray', which has no cute class yet.")
+    Calls Qt's 'int QSurfaceDataProxy::addRows(const QSurfaceDataArray
+    &rows)'.
 
-  @staticmethod
-  def insertRows(*__, **_) -> Never:
-    """
-    Qt's 'void QSurfaceDataProxy::insertRows(int rowIndex, const
-    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.insertRows' has no cute function yet. Qt's "
-        "'void QSurfaceDataProxy::insertRows(int rowIndex, const "
-        "QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no "
-        "cute class yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#addRows
 
-  @staticmethod
-  def setRows(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    rows : Union[QList, list, tuple]
+      The rows: a QSurfaceDataArray, 'QList[QList[QSurfaceDataItem]]', or
+      a list or tuple whose every element is a QSurfaceDataRow,
+      'QList[QSurfaceDataItem]', or a list or tuple of QSurfaceDataItem,
+      which a QSurfaceDataRow is made of. Every row is as long as the rows
+      of the proxy. Qt takes each row for its own, as in C++: a
+      QSurfaceDataRow handed over stands at the row Qt holds from then on,
+      and is not to be used once Qt removed the row.
+
+    Returns
+    -------
+
+    int
+      The place of the first row added.
+
+    Raises
+    ------
+
+    TypeException
+      'rows', or one row in it, is of another type.
+
+    TypeError
+      A row of Python holds something else than QSurfaceDataItem.
+
+    ValueError
+      A row is handed twice, or the proxy holds it already: Qt would
+      remove it twice. Or a row is of another length than the rows of the
+      proxy, or, in an empty proxy, than the first row.
     """
-    Qt's 'void QSurfaceDataProxy::setRows(int rowIndex, const
-    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
-    class yet.
+    #  int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)
+    array = self._surfaceDataArrayOf(rows)
+    return self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy7addRowsERK5QListIPS0_I16QSurfaceDataI'
+        'temEE',
+        self._valueOf(array),
+    )
+
+  @overload(int, list)
+  @overload(int, tuple)
+  @overload(int, CuteMixin)
+  def insertRows(
+      self,
+      rowIndex: int,
+      rows: Union[QList, list, tuple],
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.setRows' has no cute function yet. Qt's 'void "
-        "QSurfaceDataProxy::setRows(int rowIndex, const QSurfaceDataArray "
-        "&rows)': names 'QSurfaceDataArray', which has no cute class yet.")
+    Calls Qt's 'void QSurfaceDataProxy::insertRows(int rowIndex, const
+    QSurfaceDataArray &rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#insertRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : Union[QList, list, tuple]
+      The rows: a QSurfaceDataArray, 'QList[QList[QSurfaceDataItem]]', or
+      a list or tuple whose every element is a QSurfaceDataRow,
+      'QList[QSurfaceDataItem]', or a list or tuple of QSurfaceDataItem,
+      which a QSurfaceDataRow is made of. Every row is as long as the rows
+      of the proxy. Qt takes each row for its own, as in C++: a
+      QSurfaceDataRow handed over stands at the row Qt holds from then on,
+      and is not to be used once Qt removed the row.
+
+    Raises
+    ------
+
+    TypeException
+      'rows', or one row in it, is of another type.
+
+    TypeError
+      A row of Python holds something else than QSurfaceDataItem.
+
+    ValueError
+      A row is handed twice, or the proxy holds it already: Qt would
+      remove it twice. Or a row is of another length than the rows of the
+      proxy, or, in an empty proxy, than the first row.
+
+    IndexError
+      'rowIndex' is before the first row or after the last.
+    """
+    #  void QSurfaceDataProxy::insertRows(int rowIndex, const
+    #      QSurfaceDataArray &rows)
+    array = self._surfaceDataArrayOf(rows, rowIndex, False)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy10insertRowsEiRK5QListIPS0_I16QSur'
+        'faceDataItemEE',
+        rowIndex, self._valueOf(array),
+    )
+
+  @overload(int, list)
+  @overload(int, tuple)
+  @overload(int, CuteMixin)
+  def setRows(
+      self,
+      rowIndex: int,
+      rows: Union[QList, list, tuple],
+  ) -> None:
+    """
+    Calls Qt's 'void QSurfaceDataProxy::setRows(int rowIndex, const
+    QSurfaceDataArray &rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#setRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : Union[QList, list, tuple]
+      The rows: a QSurfaceDataArray, 'QList[QList[QSurfaceDataItem]]', or
+      a list or tuple whose every element is a QSurfaceDataRow,
+      'QList[QSurfaceDataItem]', or a list or tuple of QSurfaceDataItem,
+      which a QSurfaceDataRow is made of. Every row is as long as the rows
+      of the proxy. Qt takes each row for its own, as in C++: a
+      QSurfaceDataRow handed over stands at the row Qt holds from then on,
+      and is not to be used once Qt removed the row.
+
+    Raises
+    ------
+
+    TypeException
+      'rows', or one row in it, is of another type.
+
+    TypeError
+      A row of Python holds something else than QSurfaceDataItem.
+
+    ValueError
+      A row is handed twice, or the proxy holds it already: Qt would
+      remove it twice. Or a row is of another length than the rows of the
+      proxy, or, in an empty proxy, than the first row.
+
+    IndexError
+      The rows set from 'rowIndex' run past the last row.
+    """
+    #  void QSurfaceDataProxy::setRows(int rowIndex, const
+    #      QSurfaceDataArray &rows)
+    array = self._surfaceDataArrayOf(rows, rowIndex, True)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy7setRowsEiRK5QListIPS0_I16QSurfaceD'
+        'ataItemEE',
+        rowIndex, self._valueOf(array),
+    )

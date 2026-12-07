@@ -4,7 +4,9 @@ QProcess binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost, save
+#  'setChildProcessModifier', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +23,7 @@ from ..occult import Rituals
 from . import QIODevice, QIODeviceBase, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Any, Callable, Never, Optional, Tuple
 
   from . import QByteArray, QMetaObject, QProcessEnvironment, QProcessPrivate
 else:
@@ -47,16 +49,17 @@ class QProcess(QIODevice):
   -----------
 
   Every function of Qt's QProcess that has a ritual and that Python can call
-  so far, 62 names in all: 'metaObject', 'tr', 'start', 'startCommand',
+  so far, 63 names in all: 'metaObject', 'tr', 'start', 'startCommand',
   'startDetached', 'open', 'program', 'setProgram', 'arguments',
   'setArguments', 'processChannelMode', 'setProcessChannelMode',
   'inputChannelMode', 'setInputChannelMode', 'readChannel', 'setReadChannel',
   'closeReadChannel', 'closeWriteChannel', 'setStandardInputFile',
   'setStandardOutputFile', 'setStandardErrorFile',
-  'setStandardOutputProcess', 'failChildProcessModifier',
-  'unixProcessParameters', 'setUnixProcessParameters', 'workingDirectory',
-  'setWorkingDirectory', 'setEnvironment', 'environment',
-  'setProcessEnvironment', 'processEnvironment', 'error', 'state',
+  'setStandardOutputProcess', 'setChildProcessModifier',
+  'failChildProcessModifier', 'unixProcessParameters',
+  'setUnixProcessParameters', 'workingDirectory', 'setWorkingDirectory',
+  'setEnvironment', 'environment', 'setProcessEnvironment',
+  'processEnvironment', 'error', 'state',
   'processId', 'waitForStarted', 'waitForReadyRead', 'waitForBytesWritten',
   'waitForFinished', 'readAllStandardOutput', 'readAllStandardError',
   'exitCode', 'exitStatus', 'bytesToWrite', 'isSequential', 'close',
@@ -77,8 +80,6 @@ class QProcess(QIODevice):
     QProcess.
   - Qt's 'std::function<void ()> QProcess::childProcessModifier() const':
     gives a type Python has no way to take yet.
-  - Qt's 'void QProcess::setChildProcessModifier(const std::function<void ()>
-    &modifier)': names 'std::function<void ()>', which has no cute class yet.
   - Qt's 'const QProcessPrivate *QProcess::d_func() const': takes in Python
     what 'QProcessPrivate *QProcess::d_func()' takes.
 
@@ -100,9 +101,13 @@ class QProcess(QIODevice):
   - Qt tells when it has removed the C++ QProcess. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - Qt's function taking a callback, 'setChildProcessModifier', is written
+    by hand, on a ritual written by hand: any callable of Python, called
+    in the child process; what it raises fails the start, with its text in
+    'errorString'.
   - Each name of Qt's QProcess that has no cute function yet,
-    'childProcessModifier', 'setChildProcessModifier', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'childProcessModifier', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QProcess, each a class in here as in C++, and
@@ -2002,14 +2007,121 @@ class QProcess(QIODevice):
         "'std::function<void ()> QProcess::childProcessModifier() const': "
         "gives a type Python has no way to take yet.")
 
-  @staticmethod
-  def setChildProcessModifier(*__, **_) -> Never:
+  @overload(object)
+  def setChildProcessModifier(
+      self,
+      modifier: Optional[Callable[[], Any]],
+  ) -> None:
     """
-    Qt's 'void QProcess::setChildProcessModifier(const std::function<void ()>
-    &modifier)': names 'std::function<void ()>', which has no cute class yet.
+    Has a function of Python run in the child process before the program
+    starts, as Qt's 'void QProcess::setChildProcessModifier(const
+    std::function<void ()> &modifier)' does with a function of C++:
+    'process.setChildProcessModifier(os.setsid)'; None takes it away.
+    Written by hand: a ritual written by hand hands Qt a functor of C++
+    that calls the function of Python. Qt has this on Linux and macOS
+    only; elsewhere the call raises 'NotImplementedError', as the ritual
+    is not there.
+
+    Qt calls the function with nothing, in the child, after fork() and
+    before the program is started (by exec), as Python's 'subprocess'
+    calls its 'preexec_fn', and with the same care: the child is a copy
+    of this process with only the thread that started it, so a thread of
+    Python holding Python's lock at that moment leaves the child waiting
+    for ever; and with 'UnixProcessFlag.UseVFork' the child would share
+    the memory of this process, where no Python may run, so that flag
+    is not to be set with a function of Python. What the function
+    changes stays in the child: what it gives back is not used.
+
+    What it raises cannot come back as itself, as it is raised in the
+    other process. Its name and text are handed to Qt's
+    'failChildProcessModifier', which Qt offers a modifier that fails:
+    the program is not started, and this process hears of it as the
+    process failing to start, 'ProcessError.FailedToStart', with
+    "Child process modifier reported error: ValueError: ..." in
+    'errorString'.
+
+    Qt keeps the function's functor until another function or None is
+    set or the C++ QProcess goes, and Python holds the function exactly
+    as long.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprocess.html#setChildProcessModifier
+
+    Parameters
+    ----------
+
+    modifier : Optional[Callable[[], Any]]
+      The function, called with nothing; or None for none, C++'s empty
+      std::function.
+
+    Raises
+    ------
+
+    TypeException
+      'modifier' is neither None nor a callable. Nothing reaches C++
+      then.
     """
-    raise NotImplementedError(
-        "'QProcess.setChildProcessModifier' has no cute function yet. Qt's "
-        "'void QProcess::setChildProcessModifier(const std::function<void "
-        "()> &modifier)': names 'std::function<void ()>', which has no cute "
-        "class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import itertools
+    from collections.abc import Callable as CallableType
+    if modifier is not None and not callable(modifier):
+      raise TypeException('modifier', modifier, CallableType)
+    state = globals().get('__child_process_modifiers__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  the function of each functor Qt keeps, by its key, the two
+      #  functions of C every such functor calls, and the next key.
+      waiting = dict()
+
+      def call(key: int, what: int, room: int) -> bool:
+        """Runs the function under 'key', for Qt, in the child process.
+        What it raises is written at 'what', at most 'room' bytes of
+        UTF-8, and True given back: Qt is to report it."""
+        try:
+          waiting[key]()
+          return False
+        except BaseException as exception:
+          try:
+            text = '%s: %s' % (type(exception).__name__, exception)
+          except BaseException:
+            text = type(exception).__name__
+          told = text.encode('utf-8', 'replace')[:room]
+          ctypes.memmove(what, told, len(told))
+          return True
+
+      def drop(key: int) -> None:
+        """Lets go of the function of a functor Qt removes."""
+        waiting.pop(key, None)
+
+      callShape = ctypes.CFUNCTYPE(
+          ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (waiting, callShape(call), dropShape(drop),
+               itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__child_process_modifiers__', state)
+    waiting, call, drop, keys = state
+    if modifier is None:
+      #  void QProcess::setChildProcessModifier(const std::function<void
+      #      ()> &modifier), with the empty std::function
+      self.uglySide.call(
+          'ritual_cute_process_set_child_process_modifier',
+          None, None, None,
+      )
+      return
+    key = next(keys)
+    waiting[key] = modifier
+    try:
+      #  void QProcess::setChildProcessModifier(const std::function<void
+      #      ()> &modifier)
+      self.uglySide.call(
+          'ritual_cute_process_set_child_process_modifier',
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key,
+      )
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(key, None)
+      raise

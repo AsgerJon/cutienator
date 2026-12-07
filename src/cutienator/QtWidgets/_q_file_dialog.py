@@ -4,7 +4,9 @@ QFileDialog binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qfiledialog.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qfiledialog.h, Qt 6.12.0. Changes made here are lost, save
+#  'getOpenFileContent', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..QtCore import Qt, QDir, QList, QObject, QStringList
 from . import QDialog, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QAbstractProxyModel, QByteArray, QEvent, QMetaObject
   from ..QtCore import QString, QUrl
@@ -54,7 +56,7 @@ class QFileDialog(QDialog):
   -----------
 
   Every function of Qt's QFileDialog that has a ritual and that Python can
-  call so far, 73 names in all: 'metaObject', 'tr', 'setDirectory',
+  call so far, 74 names in all: 'metaObject', 'tr', 'setDirectory',
   'directory', 'setDirectoryUrl', 'directoryUrl', 'selectFile',
   'selectedFiles', 'selectUrl', 'selectedUrls', 'setNameFilter',
   'setNameFilters', 'nameFilters', 'selectNameFilter',
@@ -72,7 +74,8 @@ class QFileDialog(QDialog):
   'getOpenFileName', 'getOpenFileUrl', 'getSaveFileName', 'getSaveFileUrl',
   'getExistingDirectory', 'getExistingDirectoryUrl', 'getOpenFileNames',
   'getOpenFileUrls', 'saveFileContent', 'done', 'accept', 'changeEvent',
-  'd_func'. It can be made from Python, in 3 ways; see '__init__'.
+  'd_func', 'getOpenFileContent'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,10 +86,6 @@ class QFileDialog(QDialog):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QFileDialog::~QFileDialog()': the destructor: Python never removes
     a C++ QFileDialog.
-  - Qt's 'void QFileDialog::getOpenFileContent(const QString &nameFilter,
-    const std::function<void (const QString &, const QByteArray &)>
-    &fileContentsReady, QWidget *parent)': names 'std::function<void (const
-    QString &, const QByteArray &)>', which has no cute class yet.
   - Qt's 'const QFileDialogPrivate *QFileDialog::d_func() const': takes in
     Python what 'QFileDialogPrivate *QFileDialog::d_func()' takes.
 
@@ -109,9 +108,10 @@ class QFileDialog(QDialog):
   - Qt tells when it has removed the C++ QFileDialog. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QFileDialog that has no cute function yet,
-    'getOpenFileContent', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'getOpenFileContent', taking a std::function, is written by hand:
+    it takes any function of Python, called with the name and the content
+    of the file chosen, as 'QFileDialog.getOpenFileContent("*.txt",
+    ready)', and Python holds it as long as Qt keeps it.
   """
 
   #  The enums Qt writes inside QFileDialog, each a class in here as in C++,
@@ -2302,17 +2302,134 @@ class QFileDialog(QDialog):
     return QFileDialogPrivate._cuteAt(address)
 
   @staticmethod
-  def getOpenFileContent(*__, **_) -> Never:
+  @overload(str, object)
+  @overload(str, object, QWidget)
+  @overload(str, object, NoneType)
+  def getOpenFileContent(
+      nameFilter: str,
+      fileContentsReady: Callable,
+      parent: Optional[QWidget] = None,
+  ) -> None:
     """
-    Qt's 'void QFileDialog::getOpenFileContent(const QString &nameFilter,
-    const std::function<void (const QString &, const QByteArray &)>
-    &fileContentsReady, QWidget *parent)': names 'std::function<void (const
-    QString &, const QByteArray &)>', which has no cute class yet.
+    Opens a dialog asking for a file to open, and hands a function of
+    Python the name and the content of the file chosen, as Qt's 'void
+    QFileDialog::getOpenFileContent(const QString &nameFilter, const
+    std::function<void (const QString &, const QByteArray &)>
+    &fileContentsReady, QWidget *parent)' does with a function of C++:
+    'QFileDialog.getOpenFileContent("Images (*.png)", ready)'. Written by
+    hand: a ritual written by hand runs Qt's function with a functor of
+    C++ that calls the function of Python.
+
+    Qt returns at once: the dialog is opened with 'open', and the
+    function is called once a file is chosen, with the name, a str, and
+    Python's own copy of the content, a QByteArray, empty where Qt could
+    not read the file. Nothing is called where the dialog is closed
+    without a file. What the function raises is kept by
+    'Rituals.keepException' and raised where Python next comes back from
+    Qt; while an exception is kept, the function is not called. Qt keeps
+    the function with the dialog, which it removes as it closes, and
+    Python holds it exactly as long.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfiledialog.html#getOpenFileContent
+
+    Parameters
+    ----------
+
+    nameFilter : str
+      Passed on as it is: a QString is made of it for the call.
+
+    fileContentsReady : Callable
+      Called with the name and the content of the file chosen.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    TypeException
+      'fileContentsReady' cannot be called. Qt calls it without asking,
+      so None is refused too, where C++ would end the program
+      ('std::bad_function_call').
+
+    TypeError
+      'fileContentsReady' cannot be called with two arguments, which the
+      C++ compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QFileDialog.getOpenFileContent' has no cute function yet. Qt's "
-        "'void QFileDialog::getOpenFileContent(const QString &nameFilter, "
-        "const std::function<void (const QString &, const QByteArray &)> "
-        "&fileContentsReady, QWidget *parent)': names 'std::function<void "
-        "(const QString &, const QByteArray &)>', which has no cute class "
-        "yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    import itertools
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    if not callable(fileContentsReady):
+      raise TypeException('fileContentsReady', fileContentsReady, Callable)
+    try:
+      signature = inspect.signature(fileContentsReady)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind('', None)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QFileDialog::getOpenFileContent' takes a
+        function it calls with the name and the content of a file, and %r
+        cannot be called so: %s."""
+        info = infoSpec % (fileContentsReady, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__file_content_functions__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  the function of each call by its key, the two functions of C
+      #  every such functor calls, and the next key.
+      waiting = dict()
+
+      def call(key: int, fileName: int, content: int) -> None:
+        """Hands a function of Python the file chosen, for Qt."""
+        from ..QtCore import QByteArray
+        try:
+          if Rituals.hasKeptException():
+            #  No copy either: removing one would raise the exception.
+            return
+          #  QByteArray::QByteArray(const QByteArray &other)
+          given = QByteArray._cuteOwning(Rituals.callFrom(
+              'QtCore', 'ritual_ZN10QByteArrayC1ERKS_', content))
+          waiting[key](Rituals.takeText(fileName), given)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of the function of a dialog Qt removes."""
+        waiting.pop(key, None)
+
+      callShape = ctypes.CFUNCTYPE(
+          None, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (
+          waiting, callShape(call), dropShape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__file_content_functions__', state)
+    #  Asked before the function is held: asking runs a ritual, which
+    #  raises 'RuntimeError' for a parent Qt removed, or an exception
+    #  kept, and Qt then takes nothing.
+    parentAddress = CuteMixin._addressOf(parent)
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = fileContentsReady
+    try:
+      #  void QFileDialog::getOpenFileContent(const QString &nameFilter,
+      #      const std::function<void (const QString &, const QByteArray &)>
+      #      &fileContentsReady, QWidget *parent)
+      Rituals.callFrom(
+          'QtWidgets', 'ritual_cute_file_dialog_get_open_file_content',
+          nameFilter, ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key, parentAddress)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(key, None)
+      raise

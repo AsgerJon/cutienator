@@ -4,7 +4,9 @@ QSqlQueryModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSql/qsqlquerymodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtSql/qsqlquerymodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'data', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -91,6 +93,11 @@ class QSqlQueryModel(QAbstractTableModel):
   - Qt tells when it has removed the C++ QSqlQueryModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Where Qt declares 'int role', 'data' takes a member of
+    'Qt.ItemDataRole', as 'model.data(index, Qt.EditRole)', and a whole
+    number, as a role of a program's own, 'Qt.UserRole + 1': written by
+    hand on 2026-12-07. A number Qt's 'int' cannot hold is refused with
+    'OverflowError', not cut to another role.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,12 +314,48 @@ class QSqlQueryModel(QAbstractTableModel):
     from . import QSqlRecord
     return QSqlRecord._cuteOwning(address)
 
+  @overload(QModelIndex, Qt.ItemDataRole)
+  def data(self, item: QModelIndex, role: Qt.ItemDataRole) -> QVariant:
+    """
+    Calls Qt's 'QVariant QSqlQueryModel::data(const QModelIndex &item, int
+    role) const' with a role Qt names, as 'model.data(item,
+    Qt.EditRole)'. Written by hand on 2026-12-07: Qt declares an 'int'
+    where its callers pass a member of 'Qt::ItemDataRole', and C++ makes
+    the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlquerymodel.html#data
+
+    Parameters
+    ----------
+
+    item : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QSqlQueryModel::data(const QModelIndex &item, int role) const
+    ritual = 'ritual_ZNK14QSqlQueryModel4dataERK11QModelIndexi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK14QSqlQueryModel4dataERK11QModelIndexi'
+    address = self.uglySide.call(ritual, self._valueOf(item), role.value)
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
   @overload(QModelIndex)
   @overload(QModelIndex, int)
   def data(self, item: QModelIndex, role: int = 0) -> QVariant:
     """
     Calls Qt's 'QVariant QSqlQueryModel::data(const QModelIndex &item, int
-    role) const'.
+    role) const' with a role given by its number, as a role of a program's
+    own, 'Qt.UserRole + 1', or with none.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquerymodel.html#data
 
@@ -324,14 +367,28 @@ class QSqlQueryModel(QAbstractTableModel):
       Python's own.
 
     role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is, a number of 32 bits with a sign. May be left
+      out, as in Qt: it is then 0, the number of Qt.DisplayRole.
 
     Returns
     -------
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role. Written by hand on
+      2026-12-07.
     """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QSqlQueryModel::data' takes a role in an 'int',
+      from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  QVariant QSqlQueryModel::data(const QModelIndex &item, int role) const
     ritual = 'ritual_ZNK14QSqlQueryModel4dataERK11QModelIndexi'
     if self.uglySide.isOurs():

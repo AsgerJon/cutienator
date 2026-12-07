@@ -4,7 +4,9 @@ QRgba64 binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qrgba64.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,20 +34,19 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRgba64 that has a ritual and that Python can call
-  so far, 26 names in all: 'fromRgba64', 'fromRgba', 'fromArgb32',
+  so far, 28 names in all: 'fromRgba64', 'fromRgba', 'fromArgb32',
   'isOpaque', 'isTransparent', 'red', 'green', 'blue', 'alpha', 'setRed',
   'setGreen', 'setBlue', 'setAlpha', 'red8', 'green8', 'blue8', 'alpha8',
   'toArgb32', 'toRgb16', 'premultiplied', 'unpremultiplied', 'alphaMask',
   'div_257_floor', 'div_257', 'unpremultiplied_32bit',
-  'unpremultiplied_64bit'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QRgba64 that Python can read are
-  attributes, 1 in all: 'rgba'; see the section 'NAMESPACE'.
+  'unpremultiplied_64bit', '__int__', '__index__'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's QRgba64 that
+  Python can read are attributes, 1 in all: 'rgba'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'quint64 QRgba64::operator unsigned long long() const': an operator
-    Python has no name for.
   - Qt's 'QRgba64 &QRgba64::operator=(quint64 _rgba)': assignment: Python
     binds a name and has no operator for it.
   - Qt's 'QRgba64::~QRgba64()': the destructor: Python removes its C++
@@ -62,6 +63,10 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRgba64 back gives a copy the ritual made for Python,
     in a new cute QRgba64.
+  - Qt's 'operator quint64()', which C++ calls by itself wherever a quint64
+    is taken, is written by hand: 'int(color)', and every use of a whole
+    number in Python, as 'hex(color)', give the color as one number from 0
+    to 2**64 - 1, each channel at the bit 'QRgba64.Shifts' names for it.
   """
 
   #  The enums Qt writes inside QRgba64, each a class in here as in C++, and
@@ -559,6 +564,27 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QRgba64:
     """As '__copy__': C++ copies a QRgba64 whole."""
     return QRgba64(self)
+
+  def __int__(self) -> int:
+    """
+    Calls Qt's 'quint64 QRgba64::operator quint64() const', which C++ calls
+    by itself wherever a quint64 is taken: 'int(color)' gives the four
+    16-bit channels in one number, as 'QRgba64.fromRgba64' takes it.
+    Written by hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrgba64.html#operator-quint64
+    """
+    #  quint64 QRgba64::operator unsigned long long() const
+    return self.uglySide.call('ritual_ZNK7QRgba64cvyEv')
+
+  def __index__(self) -> int:
+    """
+    As '__int__', Qt's 'quint64 QRgba64::operator quint64() const': a
+    QRgba64 is taken wherever Python takes a whole number, as
+    'hex(color)'. Written by hand on 2026-12-07.
+    """
+    #  quint64 QRgba64::operator unsigned long long() const
+    return self.uglySide.call('ritual_ZNK7QRgba64cvyEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

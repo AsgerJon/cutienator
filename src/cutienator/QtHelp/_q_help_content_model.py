@@ -4,7 +4,9 @@ QHelpContentModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtHelp/qhelpcontentwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtHelp/qhelpcontentwidget.h, Qt 6.12.0. Changes made here are lost,
+#  save 'data', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtCore import QAbstractItemModel
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QModelIndex, QVariant
+  from ..QtCore import Qt, QMetaObject, QModelIndex, QVariant
   from . import QHelpContentItem, QHelpEngineCore
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -82,6 +84,9 @@ class QHelpContentModel(QAbstractItemModel):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHelpContentModel.
+  - 'data' is written by hand: it takes a member of 'Qt.ItemDataRole' for
+    the role, as 'model.data(index, Qt.DisplayRole)', and a number as
+    well.
   - Qt tells when it has removed the C++ QHelpContentModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
@@ -233,6 +238,53 @@ class QHelpContentModel(QAbstractItemModel):
     )
     from . import QHelpContentItem
     return QHelpContentItem._cuteAt(address)
+
+  @overload(QModelIndex, __import__('cutienator').QtCore.Qt.ItemDataRole)
+  def data(self, index: QModelIndex, role: Qt.ItemDataRole) -> QVariant:
+    """
+    Calls Qt's 'QVariant QHelpContentModel::data(const QModelIndex &index,
+    int role) const' with a role Qt names, as 'model.data(index,
+    Qt.DisplayRole)'. Written by hand on 2026-12-07: Qt declares an 'int'
+    where its callers pass a member of 'Qt::ItemDataRole', and C++ makes
+    the number of the member unasked. The form taking an 'int' stays, for
+    the roles a program numbers itself.
+
+    Of the roles, QHelpContentModel answers Qt.DisplayRole alone, with
+    the title of the item of the contents at the index, and gives an
+    invalid QVariant for every other role. Unlike QAbstractItemModel, it
+    gives the role no default, so C++ calling it on a QHelpContentModel
+    names one, and so does Python.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpcontentmodel.html#data
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  Qt::ItemDataRole is reached on the line of '@overload' above, on one
+    #  line: ClassGenerator keeps a function written by hand with the
+    #  decorators of one line each, and not a line at the top of the file
+    #  bringing in. The file of the class brings in QtCore at its top.
+    #  QVariant QHelpContentModel::data(const QModelIndex &index, int role)
+    #      const
+    ritual = 'ritual_ZNK17QHelpContentModel4dataERK11QModelIndexi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QHelpContentModel4dataERK11QModelIndexi'
+    address = self.uglySide.call(ritual, self._valueOf(index), role.value)
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   @overload(QModelIndex, int)
   def data(self, index: QModelIndex, role: int) -> QVariant:

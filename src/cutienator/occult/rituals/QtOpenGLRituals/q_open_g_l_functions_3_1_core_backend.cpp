@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost. Edited by hand on 2026-12-06:
+//  ritual_cute_functions_3_1_core_backend_init.
 #include <QtGui/qtguiglobal.h>
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL)
@@ -19,6 +20,36 @@ void ritual_ZN32QOpenGLFunctions_3_1_CoreBackendD1Ev(
     QOpenGLFunctions_3_1_CoreBackend *self) {
   delete self;
 }
+
+//  void QOpenGLFunctions_3_1_CoreBackend::init(), written by hand on
+//  2026-12-06. Qt's library has no name for it: Qt writes it in
+//  qopenglversionfunctions.cpp by the macro QT_OPENGL_IMPLEMENT, which that
+//  file alone defines, and the class is not exported. These are the lines
+//  that macro writes: the address of each function of OpenGL 3.1 the class
+//  declares, in the order QT_OPENGL_3_1_FUNCTIONS names them, is asked of
+//  the backend's context by its name ("gl" and the name) and kept in the
+//  array 'functions'; both are public members. Where the backend has no
+//  context it gives false and asks nothing: Qt would read through a null
+//  address.
+#include <QtGui/qopenglcontext.h>
+#include <cstring>
+#define CUTE_GL_FUNCTION_NAME(ret, name, args) "gl" #name "\0"
+#define CUTE_GL_FUNCTION_COUNT(ret, name, args) +1
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_functions_3_1_core_backend_init(
+    QOpenGLFunctions_3_1_CoreBackend *self) {
+  if (self->context == nullptr)
+    return false;
+  const char *name = QT_OPENGL_3_1_FUNCTIONS(CUTE_GL_FUNCTION_NAME);
+  const int count = QT_OPENGL_3_1_FUNCTIONS(CUTE_GL_FUNCTION_COUNT);
+  for (int i = 0; i < count; ++i) {
+    self->functions[i] = self->context->getProcAddress(name);
+    name += std::strlen(name) + 1;
+  }
+  return true;
+}
+#undef CUTE_GL_FUNCTION_NAME
+#undef CUTE_GL_FUNCTION_COUNT
 
 #endif  // !QT_CONFIG(opengles2)
 #endif  // !defined(QT_NO_OPENGL)

@@ -5,7 +5,9 @@ QSSGModelHelpers binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrenderhelpers.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '_createResourceIdList',
+#  '_cuteMaterialList', 'setModelMaterials', written by hand on 2026-12-07
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtQuick3DUtils import QSSGNodeId
 from . import QSSGPrepContextId, QSSGRenderablesId
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any, Never, Union
 
   from ..QtGui import QMatrix4x4
   from . import QSSGFrameData
@@ -44,21 +46,14 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGModelHelpers that has a ritual and that Python
-  can call so far, 6 names in all: 'getGlobalTransform', 'getLocalTransform',
-  'getGlobalOpacity', 'getLocalOpacity', 'setGlobalTransform',
-  'setGlobalOpacity'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'setModelMaterials', 'getGlobalTransform',
+  'getLocalTransform', 'getGlobalOpacity', 'getLocalOpacity',
+  'setGlobalTransform', 'setGlobalOpacity'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
-    &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
-    MaterialList materials)': names a list of the enum 'QSSGResourceId',
-    which no class declares, so no class has the rituals of its list.
-  - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
-    &frameData, QSSGRenderablesId renderablesId, MaterialList materials)':
-    names a list of the enum 'QSSGResourceId', which no class declares, so no
-    class has the rituals of its list.
   - Qt's 'QSSGModelHelpers::~QSSGModelHelpers()': the destructor: Python
     removes its C++ QSSGModelHelpers by it, and has no other use for it.
 
@@ -79,9 +74,13 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGModelHelpers back gives a copy the ritual made
     for Python, in a new cute QSSGModelHelpers.
-  - Each name of Qt's QSSGModelHelpers that has no cute function yet,
-    'setModelMaterials', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'setModelMaterials' is written by hand: its 'MaterialList' is a
+    cute 'QList[QSSGResourceId]', or a list or tuple of Python of
+    'QSSGResourceId' members, whose rituals are written by hand in
+    QtQuick3DUtils, since Qt declares the enum 'QSSGResourceId' in no
+    class; see '_createResourceIdList'. A QSSGFrameData with no context is
+    refused there with 'ValueError', since Qt reads through its context
+    with no check.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,25 +448,206 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def setModelMaterials(*__, **_) -> Never:
+  def _createResourceIdList() -> type:
     """
-    - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
-      &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
-      MaterialList materials)': names a list of the enum 'QSSGResourceId',
-      which no class declares, so no class has the rituals of its list.
-    - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
-      &frameData, QSSGRenderablesId renderablesId, MaterialList materials)':
-      names a list of the enum 'QSSGResourceId', which no class declares, so
-      no class has the rituals of its list.
+    Completes and gives the class of Qt's 'QList<QSSGResourceId>', Qt's
+    'QSSGModelHelpers::MaterialList', which 'QList[QSSGResourceId]' gives,
+    on the rituals written by hand on 2026-12-07 in 'q_list_of_ids.cpp' of
+    QtQuick3DUtils. Qt declares the enum 'QSSGResourceId' in no class, so
+    no class file completes this list as the class files complete the
+    lists of their own enums. Called at the end of this file, and by
+    'setModelMaterials'; completing it again changes nothing.
     """
-    raise NotImplementedError(
-        "'QSSGModelHelpers.setModelMaterials' has no cute function yet. "
-        "Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData "
-        "&frameData, QSSGRenderablesId renderablesId, QSSGNodeId model, "
-        "MaterialList materials)': names a list of the enum "
-        "'QSSGResourceId', which no class declares, so no class has the "
-        "rituals of its list. Qt's 'void "
-        "QSSGModelHelpers::setModelMaterials(const QSSGFrameData "
-        "&frameData, QSSGRenderablesId renderablesId, MaterialList "
-        "materials)': names a list of the enum 'QSSGResourceId', which no "
-        "class declares, so no class has the rituals of its list.")
+    from ..QtCore import QList
+    from ..QtQuick3DUtils import QSSGResourceId
+    return QList.createSpecialization(
+        QSSGResourceId, 'enum',
+        make='ritual_cute_resource_id_list_make',
+        add='ritual_cute_resource_id_list_add',
+        size='ritual_cute_resource_id_list_size',
+        at='ritual_cute_resource_id_list_at',
+        drop='ritual_cute_resource_id_list_drop',
+    )
+
+  @staticmethod
+  def _cuteMaterialList(materials: Any) -> QList[QSSGResourceId]:
+    """
+    Gives the cute 'QList[QSSGResourceId]' Qt's 'MaterialList' takes: the
+    list itself, or a new one made of a list or tuple of Python of
+    'QSSGResourceId' members, as 'QSSGFrameData' and
+    'QQuick3DExtensionHelpers.getResourceId' give them. Written by hand
+    for 'setModelMaterials'.
+
+    Raises
+    ------
+
+    TypeException
+      'materials' is no such list, nor a list or tuple of Python.
+
+    TypeError
+      An element of a list or tuple of Python is no 'QSSGResourceId'.
+
+    OverflowError
+      An element has a number the 64 bits of Qt's enum do not hold.
+    """
+    from worktoy.waitaminute import TypeException
+    from ..QtQuick3DUtils import QSSGResourceId
+    specialization = QSSGModelHelpers._createResourceIdList()
+    if isinstance(materials, specialization):
+      return materials
+    if not isinstance(materials, (list, tuple)):
+      raise TypeException(
+          'materials', materials, specialization, list, tuple)
+    for material in materials:
+      #  An element of another class is refused by the list, with
+      #  'TypeError'; the number of a member is checked here, since the
+      #  64 bits of the ritual would cut it silently.
+      if not isinstance(material, QSSGResourceId):
+        continue
+      number = material.value
+      if not 0 <= number <= 2 ** 64 - 1:
+        infoSpec = """Qt keeps a 'QSSGResourceId' in 64 bits, which do not
+        hold the number %d."""
+        raise OverflowError(' '.join((infoSpec % number).split()))
+    return specialization(list(materials))
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGRenderablesId, QSSGNodeId, list)
+  @overload(QSSGFrameData, QSSGRenderablesId, QSSGNodeId, tuple)
+  @overload(QSSGFrameData, QSSGRenderablesId, QSSGNodeId, CuteMixin)
+  def setModelMaterials(
+      frameData: QSSGFrameData,
+      renderablesId: QSSGRenderablesId,
+      model: QSSGNodeId,
+      materials: Union[QList[QSSGResourceId], list, tuple],
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
+    &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
+    MaterialList materials)': gives the model the materials, in the
+    renderables of 'renderablesId'. Written by hand: Qt's 'MaterialList' is
+    'QList<QSSGResourceId>', whose rituals are written by hand; see
+    '_createResourceIdList'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#setModelMaterials
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own. Qt reads the current layer of its context, so it is
+      one Qt gave, as in 'QSSGRenderExtension.prepareData'. One with no
+      context is refused here, since Qt reads through it with no check.
+
+    renderablesId : QSSGRenderablesId
+      Passed on as its number.
+
+    model : QSSGNodeId
+      Passed on as its number. Qt reads the model at it, so it is an id Qt
+      gave, as 'QQuick3DExtensionHelpers.getNodeId' gives.
+
+    materials : Union[QList[QSSGResourceId], list, tuple]
+      A cute 'QList[QSSGResourceId]', or a list or tuple of Python of
+      'QSSGResourceId' members it is made of; passed on as a value, which
+      Qt copies.
+
+    Raises
+    ------
+
+    TypeException
+      'materials' is no list; see '_cuteMaterialList'.
+
+    TypeError
+      An element of 'materials' is no 'QSSGResourceId'.
+
+    OverflowError
+      An element has a number the 64 bits of Qt's enum do not hold.
+
+    ValueError
+      'frameData' has no context, or its context no renderer; see
+      'QSSGFrameData._cuteNeedsContext'.
+    """
+    held = QSSGModelHelpers._cuteMaterialList(materials)
+    frameData._cuteNeedsContext('QSSGModelHelpers::setModelMaterials')
+    #  void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
+    #      &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
+    #      MaterialList materials)
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN16QSSGModelHelpers17setModelMaterialsERK13QSSGFrameData17Q'
+        'SSGRenderablesId10QSSGNodeId5QListI14QSSGResourceIdE',
+        CuteMixin._valueOf(frameData), renderablesId.value, model.value,
+        CuteMixin._valueOf(held),
+    )
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGRenderablesId, list)
+  @overload(QSSGFrameData, QSSGRenderablesId, tuple)
+  @overload(QSSGFrameData, QSSGRenderablesId, CuteMixin)
+  def setModelMaterials(
+      frameData: QSSGFrameData,
+      renderablesId: QSSGRenderablesId,
+      materials: Union[QList[QSSGResourceId], list, tuple],
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
+    &frameData, QSSGRenderablesId renderablesId, MaterialList materials)':
+    gives every model in the renderables of 'renderablesId' the materials.
+    Written by hand, as the other form.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#setModelMaterials
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own. Qt reads the current layer of its context, so it is
+      one Qt gave, as in 'QSSGRenderExtension.prepareData'. One with no
+      context is refused here, since Qt reads through it with no check.
+
+    renderablesId : QSSGRenderablesId
+      Passed on as its number.
+
+    materials : Union[QList[QSSGResourceId], list, tuple]
+      A cute 'QList[QSSGResourceId]', or a list or tuple of Python of
+      'QSSGResourceId' members it is made of; passed on as a value, which
+      Qt copies.
+
+    Raises
+    ------
+
+    TypeException
+      'materials' is no list; see '_cuteMaterialList'.
+
+    TypeError
+      An element of 'materials' is no 'QSSGResourceId'.
+
+    OverflowError
+      An element has a number the 64 bits of Qt's enum do not hold.
+
+    ValueError
+      'frameData' has no context, or its context no renderer; see
+      'QSSGFrameData._cuteNeedsContext'.
+    """
+    held = QSSGModelHelpers._cuteMaterialList(materials)
+    frameData._cuteNeedsContext('QSSGModelHelpers::setModelMaterials')
+    #  void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
+    #      &frameData, QSSGRenderablesId renderablesId, MaterialList
+    #      materials)
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN16QSSGModelHelpers17setModelMaterialsERK13QSSGFrameData17Q'
+        'SSGRenderablesId5QListI14QSSGResourceIdE',
+        CuteMixin._valueOf(frameData), renderablesId.value,
+        CuteMixin._valueOf(held),
+    )
+
+
+#  Qt's 'QList<QSSGResourceId>', its 'QSSGModelHelpers::MaterialList',
+#  which 'QList[QSSGResourceId]' gives, completed here, beside the function
+#  taking it (by hand, 2026-12-07).
+QSSGModelHelpers._createResourceIdList()

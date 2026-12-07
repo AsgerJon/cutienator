@@ -4,7 +4,9 @@ QFileDevice binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qfiledevice.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qfiledevice.h, Qt 6.12.0. Changes made here are lost, save
+#  '_holdMappedFile', 'map', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -45,11 +47,12 @@ class QFileDevice(QIODevice):
   -----------
 
   Every function of Qt's QFileDevice that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'd_func', 'error',
+  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'error',
   'unsetError', 'close', 'isSequential', 'handle', 'fileName', 'pos', 'seek',
   'atEnd', 'flush', 'size', 'resize', 'permissions', 'setPermissions',
   'unmap', 'fileTime', 'setFileTime', 'readData', 'writeData',
-  'readLineData'. It can be made from Python, in 3 ways; see '__init__'.
+  'readLineData', 'map'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +69,7 @@ class QFileDevice(QIODevice):
   What has no ritual
   ------------------
 
-  5 of the 35 functions Qt declares: 2 not a gap; 2 forbidden; 1 takes or
-  gives a type that cannot be passed yet.
+  4 of the 35 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -83,8 +85,12 @@ class QFileDevice(QIODevice):
   - Qt tells when it has removed the C++ QFileDevice. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QFileDevice that has no cute function yet, 'map', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'map', which gives the address of the memory a part of the file is
+    mapped into, is written by hand, on the ritual written by hand on
+    2026-11-25: 'file.map(offset, size)' gives a memoryview of the 'size'
+    bytes, which can be written where Qt maps them for writing, and None
+    where Qt gives no address. It holds the file, and is good until the
+    memory is unmapped, by 'close' or as the file is removed, as in C++.
   """
 
   #  The enums Qt writes inside QFileDevice, each a class in here as in C++,
@@ -762,13 +768,104 @@ class QFileDevice(QIODevice):
       ritual = 'ritual_own_ZN11QFileDevice12readLineDataEPcx'
     return self.uglySide.call(ritual, data[0], maxlen)
 
+  @overload(int, int)
+  @overload(int, int, MemoryMapFlags)
+  def map(
+      self,
+      offset: int,
+      size: int,
+      flags: QFileDevice.MemoryMapFlags = MemoryMapFlag.NoOptions,
+  ) -> Optional[memoryview]:
+    """
+    Maps 'size' bytes of the file, from 'offset', into memory, as Qt's
+    'uchar *QFileDevice::map(qint64 offset, qint64 size, MemoryMapFlags
+    flags)': 'view = file.map(0, file.size())'. Written by hand, on the
+    ritual of 2026-11-25: Qt gives the address of the first byte, and
+    states how many there are, so Python gives a memoryview of them.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#map
+
+    Parameters
+    ----------
+
+    offset : int
+      Where in the file the memory begins, in bytes.
+
+    size : int
+      How many bytes. Qt refuses no more than C++ does: a size of 0 or
+      less gives None, and so does a part beyond the end of the file
+      where the system refuses it. Where the system maps such a part, as
+      Linux does, reading a page past the end of the file ends the whole
+      program, as in C++.
+
+    flags : QFileDevice.MemoryMapFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      QFileDevice.MemoryMapFlags.NoOptions. With 'MapPrivateOption' what
+      is written in the memory is the memory's own and never reaches the
+      file.
+
+    Returns
+    -------
+
+    Optional[memoryview]
+      A memoryview of the 'size' bytes, of the format 'B', each a number
+      from 0 to 255, where Python reads, and writes, the memory itself: a
+      change shows in the file, unless 'MapPrivateOption' was given. It can
+      be written where the file is open for writing or 'MapPrivateOption'
+      was given, as Qt maps it; else it is read only, as writing would end
+      the whole program. It holds the cute file, but it is good only until
+      the memory is unmapped, when the file is closed or removed, as in
+      C++: reading it after that ends the whole program. The cute 'unmap'
+      takes no address yet, so it cannot unmap this memory.
+      None where Qt gave no address, as for a file that is not open; then
+      'error' says why.
+
+    Raises
+    ------
+
+    OverflowError
+      'offset' or 'size' is a number that no 'qint64' holds. Nothing
+      reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in.
+    import weakref
+    for name, number in (('offset', offset), ('size', size)):
+      if not -2 ** 63 <= number <= 2 ** 63 - 1:
+        infoSpec = """Qt's 'QFileDevice::map' takes '%s' as a 'qint64',
+        from -2**63 to 2**63 - 1, not %d."""
+        info = infoSpec % (name, number)
+        raise OverflowError(' '.join(info.split()))
+    #  uchar *QFileDevice::map(qint64 offset, qint64 size, MemoryMapFlags
+    #      flags)
+    address = self.uglySide.call(
+        'ritual_ZN11QFileDevice3mapExx6QFlagsINS_13MemoryMapFlagEE',
+        int(offset), int(size), flags.value,
+    )
+    if not address:
+      return None
+    #  Qt maps the memory so it can be written where the file is open for
+    #  writing or a private map is asked for, else for reading only, on
+    #  each system and for a file of Qt's resources too.
+    private = flags.value & QFileDevice.MemoryMapFlag.MapPrivateOption.value
+    writable = bool(private) or self.isWritable()
+    #  Python's own C function making a memoryview of memory at an
+    #  address: 0x200 asks for one that can be written, 0x100 for one
+    #  that is read only, as Python names them PyBUF_WRITE and PyBUF_READ.
+    making = ctypes.pythonapi.PyMemoryView_FromMemory
+    making.restype = ctypes.py_object
+    making.argtypes = (ctypes.c_void_p, ctypes.c_ssize_t, ctypes.c_int)
+    view = making(address, int(size), 0x200 if writable else 0x100)
+    #  The view holds the cute file for as long as it lives, so the file is
+    #  not removed, and its memory unmapped, under it.
+    holding = weakref.finalize(view, QFileDevice._holdMappedFile, self)
+    holding.atexit = False
+    return view
+
   @staticmethod
-  def map(*__, **_) -> Never:
+  def _holdMappedFile(file: QFileDevice) -> None:
     """
-    Qt's 'uchar *QFileDevice::map(qint64 offset, qint64 size, MemoryMapFlags
-    flags)': takes or gives a type that cannot be passed yet: uchar *.
+    Does nothing: 'map' hands it the cute file as the call made when a
+    memoryview of the file's memory goes, so the file lives as long as the
+    view, and is let go then. Written by hand.
     """
-    raise NotImplementedError(
-        "'QFileDevice.map' has no cute function yet. Qt's 'uchar "
-        "*QFileDevice::map(qint64 offset, qint64 size, MemoryMapFlags "
-        "flags)': takes or gives a type that cannot be passed yet: uchar *.")

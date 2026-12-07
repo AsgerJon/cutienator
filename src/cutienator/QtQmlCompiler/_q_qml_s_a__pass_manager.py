@@ -4,7 +4,9 @@ QQmlSA::PassManager binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
+#  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost, save
+#  'bindingsByLocation', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,9 +34,10 @@ class PassManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::PassManager that has a ritual and that
-  Python can call so far, 6 names in all: 'd_func', 'registerElementPass',
+  Python can call so far, 7 names in all: 'd_func', 'registerElementPass',
   'registerPropertyPass', 'analyze', 'hasImportedModule',
-  'isCategoryEnabled'. It can be made from Python, in 1 way; see '__init__'.
+  'isCategoryEnabled', 'bindingsByLocation'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,9 +45,6 @@ class PassManager(CuteMixin, metaclass=MetaCute):
   - Qt's 'const PassManagerPrivate *QQmlSA::PassManager::d_func() const':
     takes in Python what 'PassManagerPrivate *QQmlSA::PassManager::d_func()'
     takes.
-  - Qt's 'std::unordered_map<quint32, Binding>
-    QQmlSA::PassManager::bindingsByLocation() const': gives a type Python has
-    no way to take yet.
   - Qt's 'QQmlSA::PassManager::~PassManager()': the destructor: Python never
     removes a C++ QQmlSA::PassManager.
 
@@ -64,9 +64,9 @@ class PassManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlSA::PassManager.
-  - Each name of Qt's QQmlSA::PassManager that has no cute function yet,
-    'bindingsByLocation', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - 'bindingsByLocation' is written by hand: Qt's std::unordered_map is
+    given as a dict, int keys and a new cute QQmlSA.Binding, Python's own
+    copy, for each value.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,15 +309,63 @@ class PassManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(root),
     )
 
-  @staticmethod
-  def bindingsByLocation(*__, **_) -> Never:
+  def bindingsByLocation(self) -> dict:
     """
-    Qt's 'std::unordered_map<quint32, Binding>
-    QQmlSA::PassManager::bindingsByLocation() const': gives a type Python has
-    no way to take yet.
+    Calls Qt's 'std::unordered_map<quint32, Binding>
+    QQmlSA::PassManager::bindingsByLocation() const', and gives the map as
+    a dict of Python. Written by hand: two rituals written by hand read the
+    map Qt gave, and Python owns a copy of each binding.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-passmanager.html#bindingsByLocation
+
+    Returns
+    -------
+
+    dict
+      The bindings the analysis met, each under the offset in the file of
+      the place it stands, as Qt keys them: int keys, QQmlSA.Binding
+      values, each value a copy the ritual made for Python, in a new cute
+      QQmlSA.Binding. In no order, as Qt's map has none. Empty before
+      'analyze'.
+
+    Raises
+    ------
+
+    RuntimeError
+      The pass manager has no private part, as one Python made by
+      'QQmlSA.PassManager()' has none: Qt's function would read through a
+      null pointer. A pass manager that works is one Qt hands to a lint
+      plugin, or one 'QQmlSA.PassManagerPrivate.createPassManager' made.
     """
-    raise NotImplementedError(
-        "'QQmlSA.PassManager.bindingsByLocation' has no cute function yet. "
-        "Qt's 'std::unordered_map<quint32, Binding> "
-        "QQmlSA::PassManager::bindingsByLocation() const': gives a type "
-        "Python has no way to take yet.")
+    import ctypes
+    if self.d_func() is None:
+      infoSpec = """This QQmlSA.PassManager has no private part, so Qt's
+      'bindingsByLocation' would read through a null pointer. A pass
+      manager made by Qt, as one handed to a lint plugin, or by
+      'QQmlSA.PassManagerPrivate.createPassManager', has one."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    #  std::unordered_map<quint32, Binding>
+    #      QQmlSA::PassManager::bindingsByLocation() const
+    held = self.uglySide.call(
+        'ritual_ZNK6QQmlSA11PassManager18bindingsByLocationEv')
+    try:
+      count = Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_cute_pass_manager_bindings_count', held,
+      )
+      keys = (ctypes.c_uint32 * count)()
+      addresses = (ctypes.c_void_p * count)()
+      Rituals.callFrom(
+          'QtQmlCompiler', 'ritual_cute_pass_manager_bindings_take', held,
+          ctypes.addressof(keys), ctypes.addressof(addresses),
+      )
+    finally:
+      Rituals.callFrom(
+          'QtQmlCompiler',
+          'ritual_drop_QQmlSA_PassManager__std_unordered_map_quint32_QQmlSA_'
+          'Binding', held,
+      )
+    return {
+        int(key): QQmlSA.Binding._cuteOwning(address)
+        for key, address in zip(keys, addresses)
+    }

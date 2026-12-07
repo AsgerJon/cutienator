@@ -4,7 +4,9 @@ QProtobufMessage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost.
+#  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost,
+#  save 'constructByName', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -50,18 +52,17 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufMessage that has a ritual and that Python
-  can call so far, 12 names in all: 'property', 'setProperty',
+  can call so far, 13 names in all: 'property', 'setProperty',
   'unknownFieldNumbers', 'unknownFieldData', 'serialize', 'deserialize',
-  'propertyOrdering', 'swap', 'metaObject', '__eq__', '__ne__', 'd_func'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  'propertyOrdering', 'swap', 'metaObject', '__eq__', '__ne__', 'd_func',
+  'constructByName'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'bool QProtobufMessage::setProperty(QAnyStringView propertyName,
     QVariant &&value)': takes a type Python has no way to hand over yet.
-  - Qt's 'QProtobufMessagePointer QProtobufMessage::constructByName(const
-    QString &messageType)': gives a type Python has no way to take yet.
   - Qt's 'QProtobufMessage::~QProtobufMessage()': the destructor: Python
     removes its C++ QProtobufMessage by it, and has no other use for it.
   - Qt's 'QProtobufMessage &QProtobufMessage::operator=(const
@@ -92,9 +93,10 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QProtobufMessage back gives a copy the ritual made
     for Python, in a new cute QProtobufMessage.
-  - Each name of Qt's QProtobufMessage that has no cute function yet,
-    'constructByName', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - 'constructByName' is written by hand: Qt's std::unique_ptr of the
+    message is held by the cute QProtobufMessage it gives, so the message
+    lives as long as that cute object, and goes as Qt's
+    QProtobufMessageDeleter removes it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,13 +576,52 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     return QProtobufMessagePrivate._cuteAt(address)
 
   @staticmethod
-  def constructByName(*__, **_) -> Never:
+  @overload(str)
+  def constructByName(messageType: str) -> Optional[QProtobufMessage]:
     """
-    Qt's 'QProtobufMessagePointer QProtobufMessage::constructByName(const
-    QString &messageType)': gives a type Python has no way to take yet.
+    Calls Qt's 'QProtobufMessagePointer
+    QProtobufMessage::constructByName(const QString &messageType)', and
+    gives the message Qt made as a cute QProtobufMessage, which owns it.
+    Written by hand: Qt gives a std::unique_ptr, and in Python the cute
+    object itself is what that pointer is in C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessage.html#constructByName
+
+    Parameters
+    ----------
+
+    messageType : str
+      The full name of a message type the program registered: the name
+      the .proto file gives it, after the name of its package, as
+      'google.protobuf.Timestamp'. Passed on as it is: a QString is made
+      of it for the call.
+
+    Returns
+    -------
+
+    Optional[QProtobufMessage]
+      A new cute QProtobufMessage standing for the message Qt made, of the
+      class the protobuf generator wrote for 'messageType'. It holds Qt's
+      pointer, so the message lives exactly as long as the cute object,
+      and is removed then as Qt's QProtobufMessageDeleter removes it, by
+      the QMetaType of its own class. None where Qt knows no message of
+      that name; Qt then writes a warning, as in C++.
     """
-    raise NotImplementedError(
-        "'QProtobufMessage.constructByName' has no cute function yet. Qt's "
-        "'QProtobufMessagePointer QProtobufMessage::constructByName(const "
-        "QString &messageType)': gives a type Python has no way to take yet."
+    #  QProtobufMessagePointer QProtobufMessage::constructByName(const
+    #      QString &messageType)
+    held = Rituals.callFrom(
+        'QtProtobuf',
+        'ritual_ZN16QProtobufMessage15constructByNameERK7QString',
+        messageType,
     )
+    tag = 'QProtobufMessage__QProtobufMessagePointer'
+    address = Rituals.callFrom(
+        'QtProtobuf', 'ritual_cute_protobuf_message_pointer_get', held,
+    )
+    if address is None:
+      Rituals.callFrom('QtProtobuf', 'ritual_drop_%s' % tag, held)
+      return None
+    cuteSide = QProtobufMessage._cuteAt(address)
+    cuteSide._holdShared('QtProtobuf', tag, held)
+    return cuteSide

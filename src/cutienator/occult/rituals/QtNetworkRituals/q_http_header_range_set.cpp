@@ -1,7 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_http_ranges_size, ritual_cute_http_range_at and
+//  ritual_cute_http_set_ranges, written by hand on 2026-12-06 and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qhttpheaders.h>
 #include <QtCore/qdebug.h>
+#include <QtCore/qlist.h>
 #include <QtCore/QSpan>
 #include <QtNetwork/QHttpHeaderRangeSpec>
 
@@ -136,4 +140,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QHttpHeaderRangeSet__QSpan_const_QHttpHeaderRangeSpec(
     QSpan<const QHttpHeaderRangeSpec> *self) {
   delete self;
+}
+
+//  QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges() const,
+//  written by hand on 2026-12-06, for QHttpHeaderRangeSet.ranges: the
+//  number of ranges the span holds. The span is a view into the set, so
+//  Python asks the set itself each time and copies each range at once,
+//  with 'ritual_cute_http_range_at', while the set lives.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_http_ranges_size(const QHttpHeaderRangeSet *self) {
+  return static_cast<long long>(self->ranges().size());
+}
+
+//  QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges() const,
+//  written by hand on 2026-12-06, for QHttpHeaderRangeSet.ranges: a copy
+//  of the range at 'index' of the span, a new QHttpHeaderRangeSpec Python
+//  owns. Python asks only for a place below the size the ritual above
+//  gave.
+extern "C" Q_DECL_EXPORT
+QHttpHeaderRangeSpec *ritual_cute_http_range_at(
+    const QHttpHeaderRangeSet *self,
+    long long index) {
+  return new QHttpHeaderRangeSpec(
+      self->ranges()[static_cast<qsizetype>(index)]);
+}
+
+//  void QHttpHeaderRangeSet::setRanges(QSpan<const QHttpHeaderRangeSpec>
+//  r), written by hand on 2026-12-06, for QHttpHeaderRangeSet.setRanges:
+//  Python hands the addresses of the objects of one iterable and their
+//  count; they are copied into a list here, of which Qt is handed a span,
+//  and Qt copies them again into the set, so Python keeps its own.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_http_set_ranges(
+    QHttpHeaderRangeSet *self,
+    const QHttpHeaderRangeSpec *const *items,
+    long long count) {
+  QList<QHttpHeaderRangeSpec> copies;
+  copies.reserve(static_cast<qsizetype>(count));
+  for (long long i = 0; i < count; ++i)
+    copies.append(*items[i]);
+  self->setRanges(QSpan<const QHttpHeaderRangeSpec>(copies));
 }

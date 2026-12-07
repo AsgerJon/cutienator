@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "Qt3DCore/qaspectjob.h, Qt 6.12.0. Changes made here are lost."
+    "Qt3DCore/qaspectjob.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN8Qt3DCore10QAspectJobC1Ev": ["address"],
@@ -44,6 +45,12 @@
     ],
     "ritual_drop_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob": [
       "nothing", "address"
+    ],
+    "ritual_cute_share_aspect_job": ["address", "address", "address"],
+    "ritual_cute_copy_aspect_job_pointer": ["address", "address"],
+    "ritual_cute_aspect_job_dependency_count": ["long long", "address"],
+    "ritual_cute_aspect_job_dependency_at": [
+      "address", "address", "long long"
     ]
   }
 }

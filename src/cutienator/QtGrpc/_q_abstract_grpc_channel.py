@@ -4,7 +4,9 @@ QAbstractGrpcChannel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qabstractgrpcchannel.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qabstractgrpcchannel.h, Qt 6.12.0. Changes made here are lost,
+#  save 'bidiStream', 'call', 'clientStream', 'serverStream', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -35,9 +37,10 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractGrpcChannel that has a ritual and that
-  Python can call so far, 5 names in all: 'serializer', 'channelOptions',
-  'setChannelOptions', 'interceptorChain', 'd_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 9 names in all: 'serializer', 'channelOptions',
+  'setChannelOptions', 'interceptorChain', 'd_func', 'bidiStream', 'call',
+  'clientStream', 'serverStream'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,18 +49,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ QAbstractGrpcChannel.
   - Qt's 'void QAbstractGrpcChannel::setChannelOptions(QGrpcChannelOptions
     &&options)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QAbstractGrpcChannel::call(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QAbstractGrpcChannel::serverStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QAbstractGrpcChannel::clientStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QAbstractGrpcChannel::bidiStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QAbstractGrpcChannelPrivate *QAbstractGrpcChannel::d_func()
     const': takes in Python what 'QAbstractGrpcChannelPrivate
     *QAbstractGrpcChannel::d_func()' takes.
@@ -81,8 +72,13 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractGrpcChannel.
   - Each name of Qt's QAbstractGrpcChannel that has no cute function yet,
-    '__init__', 'bidiStream', 'call', 'clientStream', 'serverStream', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
+  - Qt's 'call', 'serverStream', 'clientStream' and 'bidiStream', which
+    take the message as 'QByteArray &&', are written by hand:
+    'channel.call(context, data)' hands Qt a copy of 'data', which stays
+    Python's own and unchanged, where C++ would move it into the channel.
+    The context is the one 'QGrpcOperation.context' gives; None is refused.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,54 +326,149 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     from . import QAbstractGrpcChannelPrivate
     return QAbstractGrpcChannelPrivate._cuteAt(address)
 
-  @staticmethod
-  def bidiStream(*__, **_) -> Never:
+  @overload(WAIT['QGrpcOperationContext'], WAIT['QByteArray'])
+  def bidiStream(
+      self,
+      operationContext: QGrpcOperationContext,
+      messageData: QByteArray,
+  ) -> None:
     """
-    Qt's 'void QAbstractGrpcChannel::bidiStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractGrpcChannel.bidiStream' has no cute function yet. Qt's "
-        "'void QAbstractGrpcChannel::bidiStream(QGrpcOperationContext "
-        "*operationContext, QByteArray &&messageData)': takes a type Python "
-        "has no way to hand over yet.")
+    Calls Qt's 'void QAbstractGrpcChannel::bidiStream(QGrpcOperationContext
+    *operationContext, QByteArray &&messageData)'.
 
-  @staticmethod
-  def call(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractGrpcChannel::call(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractGrpcChannel.call' has no cute function yet. Qt's 'void "
-        "QAbstractGrpcChannel::call(QGrpcOperationContext "
-        "*operationContext, QByteArray &&messageData)': takes a type Python "
-        "has no way to hand over yet.")
+    Starts on the channel a stream both ways: the first of many messages out,
+    many back, as Qt's clients do. Written by hand: where C++ moves the
+    message into the channel, Python hands Qt a copy and keeps its own
+    QByteArray as it was.
 
-  @staticmethod
-  def clientStream(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractGrpcChannel::clientStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractGrpcChannel.clientStream' has no cute function yet. Qt's "
-        "'void QAbstractGrpcChannel::clientStream(QGrpcOperationContext "
-        "*operationContext, QByteArray &&messageData)': takes a type Python "
-        "has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractgrpcchannel.html#bidiStream
 
-  @staticmethod
-  def serverStream(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    operationContext : QGrpcOperationContext
+      Passed on as the address of its C++ object: the context of the
+      operation started, as 'QGrpcOperation.context' gives it. None is
+      refused: Qt's channels read the context at once.
+
+    messageData : QByteArray
+      The message, as the serializer of the channel wrote it. Qt is handed
+      a copy; the C++ QByteArray stays Python's own, unchanged.
     """
-    Qt's 'void QAbstractGrpcChannel::serverStream(QGrpcOperationContext
-    *operationContext, QByteArray &&messageData)': takes a type Python has no
-    way to hand over yet.
+    #  void QAbstractGrpcChannel::bidiStream(QGrpcOperationContext
+    #      *operationContext, QByteArray &&messageData)
+    self.uglySide.call(
+        'ritual_cute_grpc_channel_bidi_stream',
+        self._addressOf(operationContext), self._valueOf(messageData),
+    )
+
+  @overload(WAIT['QGrpcOperationContext'], WAIT['QByteArray'])
+  def call(
+      self,
+      operationContext: QGrpcOperationContext,
+      messageData: QByteArray,
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QAbstractGrpcChannel.serverStream' has no cute function yet. Qt's "
-        "'void QAbstractGrpcChannel::serverStream(QGrpcOperationContext "
-        "*operationContext, QByteArray &&messageData)': takes a type Python "
-        "has no way to hand over yet.")
+    Calls Qt's 'void QAbstractGrpcChannel::call(QGrpcOperationContext
+    *operationContext, QByteArray &&messageData)'.
+
+    Starts on the channel a unary call: one message out, one answer back, as
+    Qt's clients do. Written by hand: where C++ moves the message into the
+    channel, Python hands Qt a copy and keeps its own QByteArray as it was.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractgrpcchannel.html#call
+
+    Parameters
+    ----------
+
+    operationContext : QGrpcOperationContext
+      Passed on as the address of its C++ object: the context of the
+      operation started, as 'QGrpcOperation.context' gives it. None is
+      refused: Qt's channels read the context at once.
+
+    messageData : QByteArray
+      The message, as the serializer of the channel wrote it. Qt is handed
+      a copy; the C++ QByteArray stays Python's own, unchanged.
+    """
+    #  void QAbstractGrpcChannel::call(QGrpcOperationContext
+    #      *operationContext, QByteArray &&messageData)
+    self.uglySide.call(
+        'ritual_cute_grpc_channel_call',
+        self._addressOf(operationContext), self._valueOf(messageData),
+    )
+
+  @overload(WAIT['QGrpcOperationContext'], WAIT['QByteArray'])
+  def clientStream(
+      self,
+      operationContext: QGrpcOperationContext,
+      messageData: QByteArray,
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractGrpcChannel::clientStream(QGrpcOperationContext
+    *operationContext, QByteArray &&messageData)'.
+
+    Starts on the channel a stream from the client: the first of many
+    messages out, one answer back, as Qt's clients do. Written by hand: where
+    C++ moves the message into the channel, Python hands Qt a copy and keeps
+    its own QByteArray as it was.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractgrpcchannel.html#clientStream
+
+    Parameters
+    ----------
+
+    operationContext : QGrpcOperationContext
+      Passed on as the address of its C++ object: the context of the
+      operation started, as 'QGrpcOperation.context' gives it. None is
+      refused: Qt's channels read the context at once.
+
+    messageData : QByteArray
+      The message, as the serializer of the channel wrote it. Qt is handed
+      a copy; the C++ QByteArray stays Python's own, unchanged.
+    """
+    #  void QAbstractGrpcChannel::clientStream(QGrpcOperationContext
+    #      *operationContext, QByteArray &&messageData)
+    self.uglySide.call(
+        'ritual_cute_grpc_channel_client_stream',
+        self._addressOf(operationContext), self._valueOf(messageData),
+    )
+
+  @overload(WAIT['QGrpcOperationContext'], WAIT['QByteArray'])
+  def serverStream(
+      self,
+      operationContext: QGrpcOperationContext,
+      messageData: QByteArray,
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractGrpcChannel::serverStream(QGrpcOperationContext
+    *operationContext, QByteArray &&messageData)'.
+
+    Starts on the channel a stream from the server: one message out, many
+    back, as Qt's clients do. Written by hand: where C++ moves the message
+    into the channel, Python hands Qt a copy and keeps its own QByteArray as
+    it was.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractgrpcchannel.html#serverStream
+
+    Parameters
+    ----------
+
+    operationContext : QGrpcOperationContext
+      Passed on as the address of its C++ object: the context of the
+      operation started, as 'QGrpcOperation.context' gives it. None is
+      refused: Qt's channels read the context at once.
+
+    messageData : QByteArray
+      The message, as the serializer of the channel wrote it. Qt is handed
+      a copy; the C++ QByteArray stays Python's own, unchanged.
+    """
+    #  void QAbstractGrpcChannel::serverStream(QGrpcOperationContext
+    #      *operationContext, QByteArray &&messageData)
+    self.uglySide.call(
+        'ritual_cute_grpc_channel_server_stream',
+        self._addressOf(operationContext), self._valueOf(messageData),
+    )

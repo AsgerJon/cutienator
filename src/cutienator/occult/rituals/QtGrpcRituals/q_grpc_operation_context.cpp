@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Changes made here are lost.
+//  QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_operation_context_serializer,
+//  ritual_cute_operation_context_set_server_initial_metadata and
+//  ritual_cute_operation_context_set_server_trailing_metadata, written by
+//  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGrpc/qgrpcoperationcontext.h>
 #include <QtCore/qstring.h>
 #include <QtGrpc/qtgrpcnamespace.h>
@@ -319,4 +323,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QGrpcOperationContext__ssp_QAbstractProtobufSerializer(
     std::shared_ptr<QAbstractProtobufSerializer> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06. Qt's two setters of the metadata the
+//  server sent take the map as 'QMultiHash<QByteArray, QByteArray> &&',
+//  which C++ may empty. Python keeps its own map valid, so each ritual
+//  hands Qt a copy of it and leaves the one Python gave as it was.
+#include <QtCore/qhash.h>
+#include <utility>
+
+//  void QGrpcOperationContext::setServerInitialMetadata(
+//      QMultiHash<QByteArray, QByteArray> &&metadata), on a copy of the map
+extern "C" Q_DECL_EXPORT
+void ritual_cute_operation_context_set_server_initial_metadata(
+    QGrpcOperationContext *self,
+    const QMultiHash<QByteArray, QByteArray> *metadata) {
+  QMultiHash<QByteArray, QByteArray> copy(*metadata);
+  self->setServerInitialMetadata(std::move(copy));
+}
+
+//  void QGrpcOperationContext::setServerTrailingMetadata(
+//      QMultiHash<QByteArray, QByteArray> &&metadata), on a copy of the map
+extern "C" Q_DECL_EXPORT
+void ritual_cute_operation_context_set_server_trailing_metadata(
+    QGrpcOperationContext *self,
+    const QMultiHash<QByteArray, QByteArray> *metadata) {
+  QMultiHash<QByteArray, QByteArray> copy(*metadata);
+  self->setServerTrailingMetadata(std::move(copy));
+}
+
+//  Written by hand on 2026-12-06. Qt's serializer() gives a
+//  'std::shared_ptr<const QAbstractProtobufSerializer>'. Python has no
+//  const, and holds the serializer of a channel by the pointer without
+//  const (QAbstractGrpcChannel::serializer() gives that one, to the same
+//  object), so this ritual gives a new copy of the pointer Qt gave, as
+//  that type: it shares the count of Qt's own, and the rituals
+//  ritual_get_QGrpcOperationContext__ssp_QAbstractProtobufSerializer and
+//  ritual_drop_QGrpcOperationContext__ssp_QAbstractProtobufSerializer
+//  above read it and let go of it. A pointer to none gives a pointer to
+//  none.
+//  std::shared_ptr<const QAbstractProtobufSerializer>
+//      QGrpcOperationContext::serializer() const
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QAbstractProtobufSerializer> *
+ritual_cute_operation_context_serializer(
+    const QGrpcOperationContext *self) {
+  return new std::shared_ptr<QAbstractProtobufSerializer>(
+      std::const_pointer_cast<QAbstractProtobufSerializer>(
+          self->serializer()));
 }

@@ -5,7 +5,9 @@ QWaylandOutput binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandoutput.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'physicalSizeFollowsSize', 'setPhysicalSizeFollowsSize',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -93,8 +95,9 @@ class QWaylandOutput(QWaylandObject):
   What has no ritual
   ------------------
 
-  4 of the 66 functions Qt declares: 2 not a gap; 2 cannot be called and
-  cannot be called through the meta-object and cannot be copied.
+  4 of the 66 functions Qt declares: 2 not a gap; 2 declared in Qt's
+  header and defined nowhere in Qt's source, 'physicalSizeFollowsSize' and
+  'setPhysicalSizeFollowsSize'.
 
   What to expect
   --------------
@@ -1172,45 +1175,40 @@ class QWaylandOutput(QWaylandObject):
   @staticmethod
   def physicalSizeFollowsSize(*__, **_) -> Never:
     """
-    Qt's 'bool QWaylandOutput::physicalSizeFollowsSize() const': cannot be
-    called and cannot be called through the meta-object and cannot be copied:
-    no header file has its code, Qt's source does not mark it or its class
-    for use from outside Qt or writes it 'inline' or nowhere, and it is no
-    signal, slot or invokable function giving back nothing, of a class built
-    on QObject, and Qt's source has no code for it that could be told from
-    the rest.
+    Qt's 'bool QWaylandOutput::physicalSizeFollowsSize() const': Qt's header
+    declares it (qtwayland/src/compositor/compositor_api/qwaylandoutput.h,
+    line 119), and Qt's source defines it nowhere: no file of Qt 6.12.0's
+    source but that header names it, and Qt's library has no such function
+    (it has only the signal 'physicalSizeFollowsSizeChanged', which moc
+    writes). There is no code to call or to copy. Looked at by hand on
+    2026-12-07.
     """
     raise NotImplementedError(
         "'QWaylandOutput.physicalSizeFollowsSize' has no cute function yet. "
-        "Qt's 'bool QWaylandOutput::physicalSizeFollowsSize() const': "
-        "cannot be called and cannot be called through the meta-object and "
-        "cannot be copied: no header file has its code, Qt's source does "
-        "not mark it or its class for use from outside Qt or writes it "
-        "'inline' or nowhere, and it is no signal, slot or invokable "
-        "function giving back nothing, of a class built on QObject, and "
-        "Qt's source has no code for it that could be told from the rest.")
+        "Qt's 'bool QWaylandOutput::physicalSizeFollowsSize() const': Qt's "
+        "header declares it (qwaylandoutput.h, line 119), and Qt's source "
+        "defines it nowhere: no file of Qt 6.12.0's source but that header "
+        "names it, and Qt's library has no such function. There is no code "
+        "to call or to copy.")
 
   @staticmethod
   def setPhysicalSizeFollowsSize(*__, **_) -> Never:
     """
     Qt's 'void QWaylandOutput::setPhysicalSizeFollowsSize(bool follow)':
-    cannot be called and cannot be called through the meta-object and cannot
-    be copied: no header file has its code, Qt's source does not mark it or
-    its class for use from outside Qt or writes it 'inline' or nowhere, and
-    it is no signal, slot or invokable function giving back nothing, of a
-    class built on QObject, and Qt's source has no code for it that could be
-    told from the rest.
+    Qt's header declares it
+    (qtwayland/src/compositor/compositor_api/qwaylandoutput.h, line 120),
+    and Qt's source defines it nowhere: no file of Qt 6.12.0's source but
+    that header names it, and Qt's library has no such function (it has
+    only the signal 'physicalSizeFollowsSizeChanged', which moc writes).
+    There is no code to call or to copy. Looked at by hand on 2026-12-07.
     """
     raise NotImplementedError(
         "'QWaylandOutput.setPhysicalSizeFollowsSize' has no cute function "
         "yet. Qt's 'void QWaylandOutput::setPhysicalSizeFollowsSize(bool "
-        "follow)': cannot be called and cannot be called through the "
-        "meta-object and cannot be copied: no header file has its code, "
-        "Qt's source does not mark it or its class for use from outside Qt "
-        "or writes it 'inline' or nowhere, and it is no signal, slot or "
-        "invokable function giving back nothing, of a class built on "
-        "QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
+        "follow)': Qt's header declares it (qwaylandoutput.h, line 120), "
+        "and Qt's source defines it nowhere: no file of Qt 6.12.0's source "
+        "but that header names it, and Qt's library has no such function. "
+        "There is no code to call or to copy.")
 
   @staticmethod
   def setSubpixel(*__, **_) -> Never:

@@ -4,7 +4,9 @@ QSslCertificate binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are lost,
+#  save '_createAlternativeNameMap', 'subjectAlternativeNames', written by
+#  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,14 +51,14 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslCertificate that has a ritual and that Python
-  can call so far, 30 names in all: 'swap', '__eq__', '__ne__', 'isNull',
+  can call so far, 31 names in all: 'swap', '__eq__', '__ne__', 'isNull',
   'isBlacklisted', 'isSelfSigned', 'clear', 'version', 'serialNumber',
   'digest', 'issuerInfo', 'subjectInfo', 'issuerDisplayName',
   'subjectDisplayName', 'subjectInfoAttributes', 'issuerInfoAttributes',
   'effectiveDate', 'expiryDate', 'publicKey', 'extensions', 'toPem', 'toDer',
   'toText', 'fromPath', 'fromDevice', 'fromData', 'fromFile', 'verify',
-  'importPkcs12', 'handle'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'importPkcs12', 'handle', 'subjectAlternativeNames'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +71,6 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QSslCertificate &QSslCertificate::operator=(const QSslCertificate
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>
-    QSslCertificate::subjectAlternativeNames() const': gives a type Python
-    has no way to take yet.
 
   What to expect
   --------------
@@ -85,9 +84,11 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslCertificate back gives a copy the ritual made for
     Python, in a new cute QSslCertificate.
-  - Each name of Qt's QSslCertificate that has no cute function yet,
-    'subjectAlternativeNames', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's function giving a map from an enum Qt declares in its namespace
+    'QSsl', 'subjectAlternativeNames', is written by hand, on the rituals
+    of the map written by hand: it gives a cute
+    'QMultiMap[QSsl.AlternativeNameEntryType, str]', which is the class of
+    that map as soon as this file is brought in.
   """
 
   #  The enums Qt writes inside QSslCertificate, each a class in here as in
@@ -887,6 +888,34 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _createAlternativeNameMap() -> type:
+    """
+    Completes and gives the class of Qt's
+    'QMultiMap<QSsl::AlternativeNameEntryType, QString>', which
+    'QMultiMap[QSsl.AlternativeNameEntryType, str]' gives, on the rituals
+    written by hand on 2026-12-07 in this class's ritual file. Qt declares
+    the enum in its namespace 'QSsl' and in no class, so no class file
+    completes this map as the class files complete the maps of their own
+    enums. Called at the end of this file, and by
+    'subjectAlternativeNames', which needs it; completing it again changes
+    nothing. Written by hand.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from ..QtCore import QMultiMap
+    return QMultiMap.createSpecialization(
+        QSsl.AlternativeNameEntryType, str, 'text',
+        make='ritual_cute_alternative_names_make',
+        put='ritual_cute_alternative_names_put',
+        size='ritual_cute_alternative_names_size',
+        key='ritual_cute_alternative_names_key',
+        value='ritual_cute_alternative_names_value',
+        has='ritual_cute_alternative_names_has',
+        get='ritual_cute_alternative_names_get',
+        drop='ritual_cute_alternative_names_drop',
+    )
+
   def __copy__(self) -> QSslCertificate:
     """
     Gives a new QSslCertificate made by Qt's copy constructor: a C++
@@ -1105,18 +1134,37 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     #  void QSslCertificate::clear()
     self.uglySide.call('ritual_ZN15QSslCertificate5clearEv')
 
-  @staticmethod
-  def subjectAlternativeNames(*__, **_) -> Never:
+  def subjectAlternativeNames(
+      self) -> QMultiMap[QSsl.AlternativeNameEntryType, str]:
     """
-    Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>
-    QSslCertificate::subjectAlternativeNames() const': gives a type Python
-    has no way to take yet.
+    Calls Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>
+    QSslCertificate::subjectAlternativeNames() const': the other names the
+    certificate is for, each under its type, in the order of the types,
+    the last value Qt put first: '[(EmailEntry, "bjarne@foobar.org"),
+    (EmailEntry, "arne@foobar.org"), (DnsEntry, "www.foobar.org")]' is
+    what 'items()' gives for a certificate naming 'arne@foobar.org',
+    'www.foobar.org' and 'bjarne@foobar.org'. Written by hand: the map from
+    an enum Qt declares in its namespace 'QSsl' and in no class has
+    rituals written by hand; see '_createAlternativeNameMap'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslcertificate.html#subjectAlternativeNames
+
+    Returns
+    -------
+
+    QMultiMap[QSsl.AlternativeNameEntryType, str]
+      A new cute map around the copy Qt gave back. Python owns it. Each key
+      is the member of 'QSsl.AlternativeNameEntryType' of the number Qt
+      gave, each value a str; a key is there once for each of its values.
     """
-    raise NotImplementedError(
-        "'QSslCertificate.subjectAlternativeNames' has no cute function "
-        "yet. Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString> "
-        "QSslCertificate::subjectAlternativeNames() const': gives a type "
-        "Python has no way to take yet.")
+    kind = QSslCertificate._createAlternativeNameMap()
+    #  QMultiMap<QSsl::AlternativeNameEntryType, QString>
+    #      QSslCertificate::subjectAlternativeNames() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QSslCertificate23subjectAlternativeNamesEv',
+    )
+    return kind._cuteOwning(address)
 
 
 #  Qt's 'QList<QSslCertificate>': the list of QSslCertificate, which
@@ -1130,3 +1178,10 @@ QList.createSpecialization(
     at='ritual_list_at_QSslCertificate',
     drop='ritual_list_drop_QSslCertificate',
 )
+
+
+#  Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>', which
+#  'QMultiMap[QSsl.AlternativeNameEntryType, str]' gives, completed here,
+#  beside the one public function of QtNetwork giving it (by hand,
+#  2026-12-07).
+QSslCertificate._createAlternativeNameMap()

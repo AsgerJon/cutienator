@@ -4,7 +4,9 @@ QOpcUaArgument binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpcUa/qopcuaargument.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpcUa/qopcuaargument.h, Qt 6.12.0. Changes made here are lost, save
+#  'arrayDimensionsRef', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,8 +19,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QOpcUaLocalizedText
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,10 +40,11 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaArgument that has a ritual and that Python can
-  call so far, 11 names in all: '__eq__', 'name', 'setName', 'dataTypeId',
+  call so far, 12 names in all: '__eq__', 'name', 'setName', 'dataTypeId',
   'setDataTypeId', 'valueRank', 'setValueRank', 'arrayDimensions',
-  'setArrayDimensions', 'description', 'setDescription'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'setArrayDimensions', 'description', 'setDescription',
+  'arrayDimensionsRef'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +55,6 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     Python has no name for.
   - Qt's 'QOpcUaArgument::~QOpcUaArgument()': the destructor: Python removes
     its C++ QOpcUaArgument by it, and has no other use for it.
-  - Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives
-    'QList<quint32>', which has no cute class yet.
 
   What to expect
   --------------
@@ -69,9 +68,14 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaArgument back gives a copy the ritual made for
     Python, in a new cute QOpcUaArgument.
-  - Each name of Qt's QOpcUaArgument that has no cute function yet,
-    'arrayDimensionsRef', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'arrayDimensionsRef' is written by hand: it gives the cute
+    "QList['quint32']" standing for the list this object holds, not a
+    copy, and a change made through it changes this object, as C++'s
+    reference does. As in C++, it is the list this object holds at the
+    call: Qt shares what a copy of this object holds until one of the two
+    is changed, so a list asked for before this object was copied and then
+    changed stands for what the copy holds, and must not be used once the
+    copy is gone.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,13 +441,26 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def arrayDimensionsRef(*__, **_) -> Never:
+  def arrayDimensionsRef(self) -> QList['quint32']:
     """
-    Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives
-    'QList<quint32>', which has no cute class yet.
+    Calls Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()'.
+    Written by hand on 2026-12-07: Qt gives the list this object holds, not
+    a copy, and so does this function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaargument.html#arrayDimensionsRef
+
+    Returns
+    -------
+
+    QList['quint32']
+      The cute list standing for the list this QOpcUaArgument holds itself:
+      a change made through it, as 'append', changes this QOpcUaArgument, as
+      in C++. It keeps this object alive while it is held, and Python never
+      removes the C++ list.
     """
-    raise NotImplementedError(
-        "'QOpcUaArgument.arrayDimensionsRef' has no cute function yet. Qt's "
-        "'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives "
-        "'QList<quint32>', which has no cute class yet.")
+    #  QList<quint32> &QOpcUaArgument::arrayDimensionsRef()
+    address = self.uglySide.call(
+        'ritual_ZN14QOpcUaArgument18arrayDimensionsRefEv',
+    )
+    return QList['quint32']._cuteInside(address, self)

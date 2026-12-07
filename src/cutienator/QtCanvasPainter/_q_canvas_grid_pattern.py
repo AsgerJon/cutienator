@@ -71,8 +71,6 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QCanvasGridPattern::~QCanvasGridPattern()': the destructor: Python
     removes its C++ QCanvasGridPattern by it, and has no other use for it.
-  - Qt's 'QCanvasBrush QCanvasGridPattern::operator QCanvasBrush() const': an
-    operator Python has no name for.
   - Qt's 'QVariant QCanvasGridPattern::operator QVariant() const': an
     operator Python has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasGridPattern &a1)':
@@ -90,6 +88,10 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasGridPattern back gives a copy the ritual made
     for Python, in a new cute QCanvasGridPattern.
+  - Qt's 'QCanvasBrush QCanvasGridPattern::operator QCanvasBrush() const' is
+    'QCanvasBrush(pattern)', the brush made at once, and every function
+    taking a QCanvasBrush takes a QCanvasGridPattern as well, as in C++; see
+    'QCanvasBrush.__init__'. Written by hand on 2026-12-07.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

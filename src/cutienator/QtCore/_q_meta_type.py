@@ -9,8 +9,8 @@ QMetaType binding of the Qt C++
 #  'registerMutableView', '_findPlace', '_viewForQt',
 #  'unregisterConverterFunction', 'unregisterMutableViewFunction',
 #  'registerConverterImpl', 'registerMutableViewImpl', '_createImplCall',
-#  written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06, and 'registerNormalizedTypedef', written
+#  by hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import builtins
@@ -59,7 +59,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaType that has a ritual and that Python can call
-  so far, 47 names in all: 'type', 'typeName', 'sizeOf', 'typeFlags',
+  so far, 48 names in all: 'type', 'typeName', 'sizeOf', 'typeFlags',
   'metaObjectForType', 'create', 'destroy', 'construct', 'destruct',
   'isRegistered', 'isValid', 'registerType', 'id', 'rawId', 'alignOf',
   'flags', 'metaObject', 'name', 'compare', 'equals',
@@ -70,17 +70,14 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   'convert', 'canConvert', 'view', 'canView',
   'hasRegisteredConverterFunction', 'hasRegisteredMutableViewFunction',
   'unregisterConverterFunction', 'unregisterMutableViewFunction',
-  'unregisterMetaType', 'iface', 'registerHelper'. It can be made from
-  Python, in 4 ways; see '__init__'. The data members of Qt's QMetaType that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'unregisterMetaType', 'iface', 'registerHelper',
+  'registerNormalizedTypedef'. It can be made from Python, in 4 ways; see
+  '__init__'. The data members of Qt's QMetaType that Python can read are
+  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray
-    &normalizedTypeName, QMetaType type)': names '::QByteArray', which has no
-    cute class yet.
   - Qt's 'int QMetaType::type(const ::QByteArray &typeName)': names
     '::QByteArray', which has no cute class yet.
   - Qt's 'bool QMetaType::registerConverterFunction(const ConverterFunction
@@ -112,9 +109,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   - A function giving a QMetaType back gives a copy the ritual made for
     Python, in a new cute QMetaType.
   - Each name of Qt's QMetaType that has no cute function yet,
-    'registerConverterFunction', 'registerMutableViewFunction',
-    'registerNormalizedTypedef', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'registerConverterFunction', 'registerMutableViewFunction', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'registerNormalizedTypedef' is written by hand: its
+    '::QByteArray' is the cute 'QByteArray'.
   - Qt's templates choosing a type at the call, 'fromType',
     'registerConverter', are written by hand: the type is an argument, as
     'fromType<QColor>()' is 'fromType(QColor)'.
@@ -2708,17 +2706,56 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return True
 
   @staticmethod
-  def registerNormalizedTypedef(*__, **_) -> Never:
+  @overload(object, THIS)
+  def registerNormalizedTypedef(
+      normalizedTypeName: QByteArray,
+      type: QMetaType,
+  ) -> None:
     """
-    Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray
-    &normalizedTypeName, QMetaType type)': names '::QByteArray', which has no
-    cute class yet.
+    Calls Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray
+    &normalizedTypeName, QMetaType type)': teaches Qt a second name for the
+    type, so that 'fromName' of that name gives it. Qt keeps the first type
+    given a name, and does nothing for a type that is not valid. Written by
+    hand: '::QByteArray' is Qt's QByteArray, the cute 'QByteArray', named
+    from outside every namespace, which RitualGenerator took for a class of
+    its own.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetatype.html#registerNormalizedTypedef
+
+    Parameters
+    ----------
+
+    normalizedTypeName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays
+      Python's own. Qt takes it as it is, so it is to be written as
+      'QMetaObject.normalizedType' writes a name.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+
+    Raises
+    ------
+
+    TypeException
+      'normalizedTypeName' is no QByteArray, bytes included, as C++ takes
+      none for a '::QByteArray' here. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QMetaType.registerNormalizedTypedef' has no cute function yet. "
-        "Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray "
-        "&normalizedTypeName, QMetaType type)': names '::QByteArray', which "
-        "has no cute class yet.")
+    #  Brought in here, and the name checked here: QMetaType has a member
+    #  'QByteArray' of its enum 'Type', so its class body cannot name the
+    #  class QByteArray in '@overload' (by hand, 2026-12-07).
+    from . import QByteArray
+    if not isinstance(normalizedTypeName, QByteArray):
+      raise TypeException(
+          'normalizedTypeName', normalizedTypeName, QByteArray)
+    #  void QMetaType::registerNormalizedTypedef(const ::QByteArray
+    #      &normalizedTypeName, QMetaType type)
+    Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN9QMetaType25registerNormalizedTypedefERK10QByteArrayS_',
+        CuteMixin._valueOf(normalizedTypeName), CuteMixin._valueOf(type),
+    )
 
 
 #  Qt's 'QList<QMetaType>': the list of QMetaType, which 'QList[QMetaType]'

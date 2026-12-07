@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qinputdevice.h, Qt 6.12.0. Changes made here are lost."
+    "QtGui/qinputdevice.h, Qt 6.12.0. Edited by hand on 2026-12-07: see",
+    "the ritual file."
   ],
   "sigils": {
     "ritual_ZNK12QInputDevice10metaObjectEv": ["address", "address"],
@@ -49,6 +50,18 @@
     "ritual_method_list_QInputDevice": ["address"],
     "ritual_drop_QInputDevice__QList_const_QInputDevice": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_list_make_const_QInputDevice_ptr": ["address"],
+    "ritual_cute_list_add_const_QInputDevice_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_list_size_const_QInputDevice_ptr": [
+      "long long", "address"
+    ],
+    "ritual_cute_list_at_const_QInputDevice_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_list_meta_type_const_QInputDevice_ptr": ["address"],
+    "ritual_cute_list_meta_sequence_const_QInputDevice_ptr": ["address"]
   }
 }

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_accessible_relations_size and
+//  ritual_cute_accessible_relation_at, written by hand on 2026-12-06 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(accessibility)
 #include <QtGui/qaccessible.h>
@@ -769,6 +772,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QAccessibleInterface__QList_std_pair_QAccessibleInterface_QAccessible_Relation(
     QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, for QAccessibleInterface.relations: the
+//  number of pairs in the list 'relations' gave. Python reads the list
+//  pair by pair, as no cute QList holds a std::pair.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_accessible_relations_size(
+    const QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
+        *list) {
+  return list->size();
+}
+
+//  Written by hand on 2026-12-06, for QAccessibleInterface.relations: the
+//  pair at 'index' of the list 'relations' gave, its interface given back
+//  and its relation, the flags as their number, written at 'relation'.
+extern "C" Q_DECL_EXPORT
+QAccessibleInterface *ritual_cute_accessible_relation_at(
+    const QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
+        *list,
+    long long index,
+    unsigned int *relation) {
+  const std::pair<QAccessibleInterface *, QAccessible::Relation> &pair =
+      list->at(index);
+  *relation = static_cast<unsigned int>(pair.second.toInt());
+  return pair.first;
 }
 
 #endif  // QT_CONFIG(accessibility)

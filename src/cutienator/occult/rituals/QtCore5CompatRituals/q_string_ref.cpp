@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore5Compat/qstringref.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore5Compat/qstringref.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_string_ref_string_view, for QStringView.__init__, and
+//  ritual_cute_string_ref_any_string_view, for QAnyStringView.__init__, at
+//  the end of the file, written by hand on 2026-12-07 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore5Compat/qstringref.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
@@ -1070,4 +1074,26 @@ int ritual_get_10QStringRef6m_size(QStringRef *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_10QStringRef6m_size(QStringRef *self, int value) {
   self->m_size = value;
+}
+
+//  Added by hand on 2026-12-07, for QStringView.__init__: the QStringView
+//  Qt's 'QStringView QStringRef::operator QStringView() const' gives,
+//  which C++ makes by itself wherever a QStringView is taken: a view of
+//  the letters of the QString the QStringRef reads, where they are, or the
+//  null view for a null QStringRef. The generated ritual of the operator
+//  gives a copy of the text instead.
+extern "C" Q_DECL_EXPORT
+QStringView *ritual_cute_string_ref_string_view(const QStringRef *self) {
+  return new QStringView(self->operator QStringView());
+}
+
+//  Added by hand on 2026-12-07, for QAnyStringView.__init__: the
+//  QAnyStringView Qt's 'QAnyStringView QStringRef::operator
+//  QAnyStringView() const' gives, which C++ makes by itself wherever a
+//  QAnyStringView is taken: a view of UTF-16 letters, read where they are,
+//  as by the operator above.
+extern "C" Q_DECL_EXPORT
+QAnyStringView *ritual_cute_string_ref_any_string_view(
+    const QStringRef *self) {
+  return new QAnyStringView(self->operator QAnyStringView());
 }

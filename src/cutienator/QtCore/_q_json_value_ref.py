@@ -62,8 +62,6 @@ class QJsonValueRef(QJsonValueConstRef):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QJsonValueRef &QJsonValueRef::operator=(const QJsonValueRef &val)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QJsonValue QJsonValueRef::operator QJsonValue() const': an operator
-    Python has no name for.
   - Qt's 'bool operator==(const QJsonValueConstRef &lhs, const QJsonValueRef
     &rhs)': takes in Python what 'bool operator==(const QJsonValueRef &lhs,
     const QJsonValueConstRef &rhs)' takes.
@@ -85,6 +83,10 @@ class QJsonValueRef(QJsonValueConstRef):
     is as in C++.
   - A function giving a QJsonValueRef back gives a copy the ritual made for
     Python, in a new cute QJsonValueRef.
+  - Qt's 'QJsonValue QJsonValueRef::operator QJsonValue() const' is
+    'QJsonValue(ref)', a copy of the value made at once, and every function
+    taking a QJsonValue takes a QJsonValueRef as well, as in C++; see
+    'QJsonValue.__init__'. Written by hand on 2026-12-07.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

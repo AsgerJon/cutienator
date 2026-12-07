@@ -5,10 +5,11 @@ QByteArray binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost,
-#  save '__bytes__', written by hand on 2026-11-29, '__reversed__',
-#  'crbegin', 'crend', 'rbegin', 'rend', written by hand on 2026-12-05,
-#  and 'removeIf', 'removeIf_helper', written by hand on 2026-12-06 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save '__bytes__', written by hand on 2026-11-29 and again on
+#  2026-12-07, '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend',
+#  written by hand on 2026-12-05, and 'fromStdString', 'removeIf',
+#  'removeIf_helper', 'toStdString', written by hand on 2026-12-06 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -53,7 +54,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArray that has a ritual and that Python can
-  call so far, 111 names in all: 'swap', 'isEmpty', 'resize',
+  call so far, 114 names in all: 'swap', 'isEmpty', 'resize',
   'resizeForOverwrite', 'fill', 'capacity', 'reserve', 'squeeze', 'data',
   'constData', 'detach', 'isDetached', 'isSharedWith', 'clear', 'at',
   '__getitem__', 'front', 'back', 'indexOf', 'lastIndexOf', 'contains',
@@ -68,12 +69,12 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   'number', 'fromRawData', 'fromBase64Encoding', 'fromBase64', 'fromHex',
   'fromPercentEncoding', 'begin', 'cbegin', 'constBegin', 'end', 'cend',
   'constEnd', 'push_back', 'push_front', 'shrink_to_fit', 'erase',
-  'max_size', 'maxSize', 'size', 'length', 'isNull', 'nullTerminated',
-  'nullTerminate', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', 'reallocData', 'reallocGrowData', 'expand', 'verify',
-  'sliced_helper', 'toLower_helper', 'toUpper_helper', 'trimmed_helper',
-  'simplified_helper', 'removeIf_helper'. It can be made from Python, in 6
-  ways; see '__init__'.
+  'max_size', 'fromStdString', 'toStdString', 'maxSize', 'size', 'length',
+  'isNull', 'nullTerminated', 'nullTerminate', '__eq__', '__ne__', '__lt__',
+  '__gt__', '__le__', '__ge__', 'reallocData', 'reallocGrowData', 'expand',
+  'verify', 'sliced_helper', 'toLower_helper', 'toUpper_helper',
+  'trimmed_helper', 'simplified_helper', 'removeIf_helper', '__bytes__'.
+  It can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +89,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QByteArray &QByteArray::operator=(QByteArray &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'const char *QByteArray::operator const char *() const': an operator
-    Python has no name for.
-  - Qt's 'const void *QByteArray::operator const void *() const': an operator
-    Python has no name for.
-  - Qt's 'std::string_view QByteArray::operator basic_string_view() const':
-    an operator Python has no name for.
+  - Qt's 'const void *QByteArray::operator const void *() const': the
+    address of the bytes with no type, which C++ takes where any address
+    is taken: Python has no such place, reads the bytes with 'bytes(a)'
+    and has their address from 'constData'.
   - Qt's 'char *QByteArray::data()': takes in Python what 'const char
     *QByteArray::data() const' takes.
   - Qt's 'char &QByteArray::operator[](qsizetype i)': gives 'char', which has
@@ -159,10 +158,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'const_reverse_iterator QByteArray::crend() const': gives an
     iterator of C++, 'QByteArray::const_reverse_iterator', which has no cute
     class: Python goes through it backwards with reversed(x).
-  - Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': names
-    'std::string', which has no cute class yet.
-  - Qt's 'std::string QByteArray::toStdString() const': gives a type Python
-    has no way to take yet.
   - Qt's 'const DataPointer &QByteArray::data_ptr() const': gives
     'QArrayDataPointer<char>', which has no cute class yet.
   - Qt's 'DataPointer &QByteArray::data_ptr()': gives
@@ -303,9 +298,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   - A function giving a QByteArray back gives a copy the ritual made for
     Python, in a new cute QByteArray.
   - Each name of Qt's QByteArray that has no cute function yet, 'crbegin',
-    'crend', 'data_ptr', 'fromStdString', 'rbegin', 'rend', 'toStdString',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'crend', 'data_ptr', 'rbegin', 'rend', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   - Qt's templates taking a function, 'removeIf' and its inner step
     'removeIf_helper', are written by hand: any callable of Python is
     taken, as 'removeIf(lambda c: c == " ")'. Qt calls it with each byte, a
@@ -313,6 +307,16 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     is raised by the call, and the array then stays as it was. 'removeIf'
     is Qt's own two lines in Python, on 'removeIf_helper', and has no
     ritual of its own.
+  - Qt's 'fromStdString' and 'toStdString' are written by hand: C++'s
+    std::string is 'bytes' in Python, every byte, zero bytes too, as
+    'fromStdString(b"abc")' and 'toStdString()'. Rituals written by hand
+    make the C++ std::string of the bytes and read its bytes, beside the
+    rituals of Qt's functions.
+  - Qt's conversion operators to text of C and to a view of bytes,
+    'operator const char *()' and 'operator std::string_view()', which
+    C++ calls by itself wherever such text is taken, are '__bytes__',
+    written by hand: 'bytes(a)' gives every byte the array holds, zero
+    bytes too, as the std::string_view has them.
   """
 
   #  The enums Qt writes inside QByteArray, each a class in here as in C++,
@@ -2595,15 +2599,29 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   def __bytes__(self) -> bytes:
     """
     Gives every byte the array holds, zero bytes too, as Python's
-    'bytes'. Written by hand: 'data' gives the bytes as a text of C,
-    which ends at the first zero byte. Here the address of the bytes is
-    read for as many bytes as 'size' says.
+    'bytes', as 'bytes(QByteArray(b"a\\0b"))' gives b'a\\0b': what C++
+    reads through Qt's 'const char *QByteArray::operator const char *()
+    const' and 'std::string_view QByteArray::operator basic_string_view()
+    const', which it calls by itself wherever text of C or a
+    std::string_view is taken. Written by hand on 2026-11-29, and on
+    2026-12-07 on the ritual of the first operator: it gives where the
+    bytes begin, as Qt's 'constData', and leaves the array as it is,
+    where 'data' makes it a copy of its own when it shares its bytes.
+    Python reads as many bytes as 'size' says, the std::string_view of
+    the second operator, not up to the first zero byte, where text of C
+    ends.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbytearray.html#operator-const-char-2a
     """
     size = self.size()
     if not size:
       return b''
-    address = self.uglySide.call('ritual_ZN10QByteArray4dataEv')
-    return ctypes.string_at(address, size)
+    #  const char *QByteArray::operator const char *() const
+    address = self.uglySide.call('ritual_ZNK10QByteArraycvPKcEv')
+    #  Not 'ctypes.string_at', which takes the size as a C 'int' and cuts
+    #  a size of 2 GiB and more without a word.
+    return (ctypes.c_char * size).from_address(address).raw
 
   def __copy__(self) -> QByteArray:
     """
@@ -4851,15 +4869,44 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "'QArrayDataPointer<char>', which has no cute class yet.")
 
   @staticmethod
-  def fromStdString(*__, **_) -> Never:
+  @overload(bytes)
+  def fromStdString(s: bytes) -> QByteArray:
     """
-    Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': names
-    'std::string', which has no cute class yet.
+    Calls Qt's 'QByteArray QByteArray::fromStdString(const std::string
+    &s)': C++'s std::string holds bytes, and is 'bytes' in Python, as
+    'fromStdString(b"abc")'. Written by hand: a ritual written by hand
+    makes the C++ std::string of the bytes, the ritual of Qt's function
+    reads it, and the std::string is removed again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#fromStdString
+
+    Parameters
+    ----------
+
+    s : bytes
+      The bytes, every one of them, zero bytes too. What worktoy's
+      'overload' casts to bytes is taken as that: a 'bytearray', and a
+      'str' in UTF-8. Anything else is refused with 'DispatchException'.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QByteArray.fromStdString' has no cute function yet. Qt's "
-        "'QByteArray QByteArray::fromStdString(const std::string &s)': "
-        "names 'std::string', which has no cute class yet.")
+    #  QByteArray QByteArray::fromStdString(const std::string &s)
+    string = Rituals.callFrom(
+        'QtCore', 'ritual_cute_byte_array_std_string_make', s, len(s))
+    try:
+      address = Rituals.callFrom(
+          'QtCore',
+          'ritual_ZN10QByteArray13fromStdStringERKNSt7__cxx1112basic_'
+          'stringIcSt11char_traitsIcESaIcEEE',
+          string)
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_drop_QByteArray__std_string', string)
+    return QByteArray._cuteOwning(address)
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
@@ -5002,16 +5049,38 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "no cute class: Python goes through it backwards with "
         "reversed(x).")
 
-  @staticmethod
-  def toStdString(*__, **_) -> Never:
+  def toStdString(self) -> bytes:
     """
-    Qt's 'std::string QByteArray::toStdString() const': gives a type Python
-    has no way to take yet.
+    Calls Qt's 'std::string QByteArray::toStdString() const': C++'s
+    std::string holds bytes, and is 'bytes' in Python. Written by hand:
+    the ritual of Qt's function gives the C++ std::string, two rituals
+    written by hand say where its bytes are and how many, Python copies
+    them, and the std::string is removed again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toStdString
+
+    Returns
+    -------
+
+    bytes
+      Every byte the array holds, zero bytes too: a copy of Python's own.
     """
-    raise NotImplementedError(
-        "'QByteArray.toStdString' has no cute function yet. Qt's "
-        "'std::string QByteArray::toStdString() const': gives a type Python "
-        "has no way to take yet.")
+    #  std::string QByteArray::toStdString() const
+    string = self.uglySide.call(
+        'ritual_ZNK10QByteArray11toStdStringB5cxx11Ev')
+    try:
+      size = Rituals.callFrom(
+          'QtCore', 'ritual_cute_byte_array_std_string_size', string)
+      if not size:
+        return b''
+      data = Rituals.callFrom(
+          'QtCore', 'ritual_cute_byte_array_std_string_data', string)
+      #  Not 'ctypes.string_at', which takes the size as a C 'int' and
+      #  cuts a size of 4 GiB and more without a word.
+      return (ctypes.c_char * size).from_address(data).raw
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_drop_QByteArray__std_string', string)
 
 
 #  Qt's 'QList<QByteArray>': the list of QByteArray, which

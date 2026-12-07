@@ -1,12 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineCore/qwebenginecookiestore.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost. Edited by hand on 2026-12-06:
+//  ritual_cute_cookie_store_set_cookie_filter, for
+//  QWebEngineCookieStore.setCookieFilter.
 #include <QtWebEngineCore/qwebenginecookiestore.h>
 #include <QtCore/qstring.h>
 #include <QtNetwork/qnetworkcookie.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <functional>
+#include <memory>
 
 //  A QWebEngineCookieStore that Python can take functions over in. Every QWebEngineCookieStore
 //  Python makes is one. Each function below asks the Python
@@ -280,6 +284,34 @@ void ritual_ZN21QWebEngineCookieStore15setCookieFilterEOSt8functionIFbRKNS_13Fil
     QWebEngineCookieStore *self,
     std::function<bool (const QWebEngineCookieStore::FilterRequest &)> *filterCallback) {
   self->setCookieFilter(std::move(*filterCallback));
+}
+
+//  QWebEngineCookieStore::setCookieFilter(std::function<bool (const
+//      FilterRequest &)> &&filterCallback), written by hand on 2026-12-06,
+//  for QWebEngineCookieStore.setCookieFilter: the filter Qt keeps is a
+//  functor of C++ around two functions of C that Python hands over. Qt
+//  calling a copy of it calls 'call' with 'key' and the address of the
+//  FilterRequest, and takes its answer. Qt keeps the functor until another
+//  filter is set or the cookie store goes, and Python its function as long:
+//  'drop' is called with 'key' when the last copy goes; the shared pointer
+//  counts the copies, as Qt copies the functor where it sees fit. No 'call'
+//  is the empty function, which C++ writes as nullptr: no filter. The form
+//  taking 'const &' copies the same function, so one ritual serves both.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_cookie_store_set_cookie_filter(
+    QWebEngineCookieStore *self,
+    bool (*call)(void *, const QWebEngineCookieStore::FilterRequest *),
+    void (*drop)(void *),
+    void *key) {
+  std::function<bool (const QWebEngineCookieStore::FilterRequest &)> filter;
+  if (call) {
+    std::shared_ptr<void> held(key, drop);
+    filter = [call, held](
+        const QWebEngineCookieStore::FilterRequest &request) {
+      return call(held.get(), &request);
+    };
+  }
+  self->setCookieFilter(std::move(filter));
 }
 
 //  void QWebEngineCookieStore::setCookie(const QNetworkCookie &cookie, const

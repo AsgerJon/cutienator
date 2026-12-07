@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qstringview.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 5. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-07, at the end of the
+//  file: ritual_cute_string_view_std_u16string_view_data and _size, for
+//  QStringView.__str__.
 #include <QtCore/qstringview.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qchar.h>
@@ -1550,3 +1552,23 @@ void ritual_set_11QStringView6m_data(
   self->m_data = value;
 }
 #endif
+
+//  Added by hand on 2026-12-07, for QStringView.__str__: where the units of
+//  the std::u16string_view begin that the ritual of Qt's
+//  'std::u16string_view QStringView::operator basic_string_view() const'
+//  gave, read by Python as bytes before
+//  'ritual_drop_QStringView__std_u16string_view' removes the view. It
+//  reads the letters the QStringView reads, where they are.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_string_view_std_u16string_view_data(
+    const std::u16string_view *self) {
+  return reinterpret_cast<const char *>(self->data());
+}
+
+//  Added by hand on 2026-12-07, for QStringView.__str__: how many units of
+//  two bytes the std::u16string_view holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_view_std_u16string_view_size(
+    const std::u16string_view *self) {
+  return static_cast<qsizetype>(self->size());
+}

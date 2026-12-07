@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qurlquery.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qurlquery.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_url_query_items and ritual_cute_url_query_set_items, written
+//  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qurlquery.h>
+#include <QtCore/qstringlist.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qchar.h>
@@ -259,4 +262,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QUrlQuery__QList_std_pair_QString_QString(
     QList<std::pair<QString, QString>> *self) {
   delete self;
+}
+
+//  QList<std::pair<QString, QString>> QUrlQuery::queryItems(
+//      QUrl::ComponentFormattingOptions encoding) const, written by hand on
+//  2026-12-06, for QUrlQuery.queryItems: Qt's pairs as one QStringList,
+//  each key followed by its value, as a list of std::pair has no cute
+//  class and a QStringList has. Python reads it as a cute QStringList,
+//  pairs the texts up again, and removes it.
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_cute_url_query_items(
+    const QUrlQuery *self,
+    int encoding) {
+  const QList<std::pair<QString, QString>> items = self->queryItems(
+      QFlags<QUrl::ComponentFormattingOption>::fromInt(encoding));
+  QStringList *flat = new QStringList();
+  flat->reserve(items.size() * 2);
+  for (const std::pair<QString, QString> &item : items) {
+    flat->append(item.first);
+    flat->append(item.second);
+  }
+  return flat;
+}
+
+//  void QUrlQuery::setQueryItems(const QList<std::pair<QString, QString>>
+//      &query), written by hand on 2026-12-06, for QUrlQuery.setQueryItems:
+//  the pairs handed over as one QStringList, each key followed by its
+//  value, made into Qt's list of pairs here. Python makes the QStringList
+//  of the pairs it was given, and hands over only an even number of
+//  texts; a last text alone would be left out.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_url_query_set_items(
+    QUrlQuery *self,
+    const QStringList *flat) {
+  QList<std::pair<QString, QString>> items;
+  items.reserve(flat->size() / 2);
+  for (qsizetype index = 0; index + 1 < flat->size(); index += 2)
+    items.append(std::pair<QString, QString>(
+        flat->at(index), flat->at(index + 1)));
+  self->setQueryItems(items);
 }

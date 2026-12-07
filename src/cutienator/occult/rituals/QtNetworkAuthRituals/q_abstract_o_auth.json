@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK14QAbstractOAuth10metaObjectEv": ["address", "address"],
@@ -122,6 +122,13 @@
     ],
     "ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject": [
       "address", "address", "address"
+    ],
+    "ritual_cute_set_modify_parameters": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_modify_parameters_key": ["long long", "address"],
+    "ritual_cute_modify_parameters_call": [
+      "nothing", "address", "int", "address"
     ]
   }
 }

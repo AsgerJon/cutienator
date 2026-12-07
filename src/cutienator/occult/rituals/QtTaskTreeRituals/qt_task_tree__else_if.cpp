@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: Qt's 'ElseIf::condition' copied by hand,
+//  and ritual_cute_else_if_condition, for ElseIf.condition.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/qtasktree.h>
@@ -29,6 +31,15 @@ public:
 //  from ../qttasktree/src/tasktree/qconditional.cpp, line 347, as _ZN10QtTaskTree6ElseIfaSERKS0_
 namespace QtTaskTree {
 inline ElseIf &ElseIf::operator=(const ElseIf &other) = default;
+}  // namespace QtTaskTree
+//  from ../qttasktree/src/tasktree/qconditional.cpp, line 151, as
+//  _ZNK10QtTaskTree6ElseIf9conditionEv, copied by hand on 2026-12-06: the
+//  copy RitualGenerator made was refused, ElseIfPrivate being incomplete
+//  where the compiler read it; here it follows the copy of ElseIfPrivate
+//  above, which holds what it reads.
+namespace QtTaskTree {
+inline ExecutableItem ElseIf::condition() const
+{ return d->m_condition; }
 }  // namespace QtTaskTree
 //  -----------------------------------------------------------------------
 
@@ -67,4 +78,14 @@ void ritual_ZN10QtTaskTree6ElseIf4swapERS0_(
     QtTaskTree::ElseIf *self,
     QtTaskTree::ElseIf *other) {
   self->swap(*other);
+}
+
+//  ExecutableItem QtTaskTree::ElseIf::condition() const, written by hand on
+//  2026-12-06, for ElseIf.condition: Qt's library has no name for it, so the
+//  copy of Qt's code above is called. Gives a copy made with 'new', which
+//  Python owns and removes by ExecutableItem's destructor.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::ExecutableItem *ritual_cute_else_if_condition(
+    const QtTaskTree::ElseIf *self) {
+  return new QtTaskTree::ExecutableItem(self->condition());
 }

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: Qt's 'Then::body' copied by hand,
+//  and ritual_cute_then_body, for Then.body.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/QtTaskTree>
@@ -29,6 +31,14 @@ public:
 //  from ../qttasktree/src/tasktree/qconditional.cpp, line 351, as _ZN10QtTaskTree4ThenaSERKS0_
 namespace QtTaskTree {
 inline Then &Then::operator=(const Then &other) = default;
+}  // namespace QtTaskTree
+//  from ../qttasktree/src/tasktree/qconditional.cpp, line 231, as
+//  _ZNK10QtTaskTree4Then4bodyEv, copied by hand on 2026-12-06: the copy
+//  RitualGenerator made was refused, ThenPrivate being incomplete where the
+//  compiler read it; here it follows the copy of ThenPrivate above, which
+//  holds what it reads.
+namespace QtTaskTree {
+inline Group Then::body() const { return d->m_body; }
 }  // namespace QtTaskTree
 //  -----------------------------------------------------------------------
 
@@ -74,4 +84,14 @@ void ritual_ZN10QtTaskTree4Then4swapERS0_(
     QtTaskTree::Then *self,
     QtTaskTree::Then *other) {
   self->swap(*other);
+}
+
+//  Group QtTaskTree::Then::body() const, written by hand on 2026-12-06, for
+//  Then.body: Qt's library has no name for it, so the copy of Qt's code
+//  above is called. Gives a copy made with 'new', which Python owns and
+//  removes by Group's destructor.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::Group *ritual_cute_then_body(
+    const QtTaskTree::Then *self) {
+  return new QtTaskTree::Group(self->body());
 }

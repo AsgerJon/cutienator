@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopengltexture.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_texture_mip_level_range,
+//  ritual_cute_texture_min_mag_filters and
+//  ritual_cute_texture_level_of_detail_range.
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtOpenGL/qopengltexture.h>
@@ -1058,6 +1061,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QOpenGLTexture__std_pair_float_float(
     std::pair<float, float> *self) {
   delete self;
+}
+
+//  std::pair<int, int> QOpenGLTexture::mipLevelRange() const, written by
+//  hand on 2026-12-06. The two members of the pair Qt gives are written to
+//  the two places Python hands over, so no std::pair crosses to Python and
+//  none is left for Python to remove.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_texture_mip_level_range(
+    const QOpenGLTexture *self,
+    int *baseLevel,
+    int *maxLevel) {
+  const std::pair<int, int> range = self->mipLevelRange();
+  *baseLevel = range.first;
+  *maxLevel = range.second;
+}
+
+//  std::pair<Filter, Filter> QOpenGLTexture::minMagFilters() const,
+//  written by hand on 2026-12-06, as ritual_cute_texture_mip_level_range:
+//  each member, a Filter, written as its number to the place Python hands
+//  over for it.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_texture_min_mag_filters(
+    const QOpenGLTexture *self,
+    int *minificationFilter,
+    int *magnificationFilter) {
+  const std::pair<QOpenGLTexture::Filter, QOpenGLTexture::Filter> filters =
+      self->minMagFilters();
+  *minificationFilter = int(filters.first);
+  *magnificationFilter = int(filters.second);
+}
+
+//  std::pair<float, float> QOpenGLTexture::levelOfDetailRange() const,
+//  written by hand on 2026-12-06, as ritual_cute_texture_mip_level_range.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_texture_level_of_detail_range(
+    const QOpenGLTexture *self,
+    float *minimum,
+    float *maximum) {
+  const std::pair<float, float> range = self->levelOfDetailRange();
+  *minimum = range.first;
+  *maximum = range.second;
 }
 
 #endif  // !defined(QT_NO_OPENGL)

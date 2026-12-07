@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost, save what
+//  was added by hand on 2026-12-07, at the end of the file:
+//  ritual_cute_day_of_week_list_make, _add, _size, _at and _drop, the
+//  list 'QList<Qt::DayOfWeek>' for QLocale.weekdays.
 #include <QtCore/qlocale.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
@@ -1331,5 +1334,48 @@ QLocale::Country ritual_list_at_QLocale__Country(
 //  QList<QLocale::Country>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLocale__Country(QList<QLocale::Country> *self) {
+  delete self;
+}
+
+//  Added by hand on 2026-12-07, for QLocale.weekdays: the rituals of Qt's
+//  'QList<Qt::DayOfWeek>', the list of the enum Qt declares in its
+//  namespace 'Qt' and no class, so that no class's ritual file has them:
+//  ListExpert writes the rituals of a list of an enum into the ritual file
+//  of the class declaring the enum. These are its rituals in that shape,
+//  here beside the one function of QtCore giving such a list. A member
+//  crosses as its number, an 'int', which C++ keeps a Qt::DayOfWeek in.
+
+//  QList<Qt::DayOfWeek>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt::DayOfWeek> *ritual_cute_day_of_week_list_make() {
+  return new QList<Qt::DayOfWeek>();
+}
+
+//  void QList<Qt::DayOfWeek>::append(const Qt::DayOfWeek &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_day_of_week_list_add(
+    QList<Qt::DayOfWeek> *self,
+    int element) {
+  self->append(static_cast<Qt::DayOfWeek>(element));
+}
+
+//  qsizetype QList<Qt::DayOfWeek>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_day_of_week_list_size(
+    const QList<Qt::DayOfWeek> *self) {
+  return self->size();
+}
+
+//  const Qt::DayOfWeek &QList<Qt::DayOfWeek>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_day_of_week_list_at(
+    const QList<Qt::DayOfWeek> *self,
+    long long index) {
+  return static_cast<int>(self->at(index));
+}
+
+//  QList<Qt::DayOfWeek>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_day_of_week_list_drop(QList<Qt::DayOfWeek> *self) {
   delete self;
 }

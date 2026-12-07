@@ -4,7 +4,8 @@ QChar binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qchar.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'fromUcs4', written by hand
+#  on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,7 +40,7 @@ class QChar(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QChar that has a ritual and that Python can call so
-  far, 57 names in all: 'fromUcs2', 'category', 'direction', 'joiningType',
+  far, 58 names in all: 'fromUcs2', 'category', 'direction', 'joiningType',
   'combiningClass', 'mirroredChar', 'hasMirrored', 'decomposition',
   'decompositionTag', 'digitValue', 'toLower', 'toUpper', 'toTitleCase',
   'toCaseFolded', 'script', 'unicodeVersion', 'toLatin1', 'unicode',
@@ -50,10 +51,10 @@ class QChar(CuteMixin, metaclass=MetaCute):
   'requiresSurrogates', 'surrogateToUcs4', 'highSurrogate', 'lowSurrogate',
   'currentUnicodeVersion', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
   '__ge__', 'isSpace_helper', 'isLetter_helper', 'isNumber_helper',
-  'isLetterOrNumber_helper', 'equal_helper', 'compare_helper'. It can be made
-  from Python, in 3 ways; see '__init__'. The data members of Qt's QChar that
-  Python can read are attributes, 1 in all: 'ucs'; see the section
-  'NAMESPACE'.
+  'isLetterOrNumber_helper', 'equal_helper', 'compare_helper', 'fromUcs4'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QChar that Python can read are attributes, 1 in all: 'ucs'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,9 +89,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 111 functions Qt declares: 4 a template; 1 takes or gives a type
-  that cannot be passed yet; 1 the compiler refuses its ritual as it would be
-  written here.
+  5 of the 111 functions Qt declares: 4 a template; 1 takes or gives a type
+  that cannot be passed yet.
 
   What to expect
   --------------
@@ -103,8 +103,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QChar back gives a copy the ritual made for Python,
     in a new cute QChar.
-  - Each name of Qt's QChar that has no cute function yet, 'fromUcs4', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'fromUcs4', which gives a struct Qt declares inside the function,
+    is written by hand, on the hand ritual 'ritual_cute_char_from_ucs4':
+    it gives the letter as a str; see 'fromUcs4'.
   """
 
   #  The enums Qt writes inside QChar, each a class in here as in C++, and
@@ -2195,12 +2196,44 @@ class QChar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def fromUcs4(*__, **_) -> Never:
+  @overload(int)
+  def fromUcs4(c: int) -> str:
     """
-    Qt's 'R QChar::fromUcs4(char32_t c)': the compiler refuses its ritual as
-    it would be written here: unknown type name 'R'.
+    Gives the letter of a code point of Unicode as text, as Qt's 'R
+    QChar::fromUcs4(char32_t c)'. Written by hand, on the hand ritual
+    'ritual_cute_char_from_ucs4': R is a struct Qt declares inside the
+    function, holding the letter as one UTF-16 letter or as two, a high
+    and a low surrogate, and C++ uses it where it takes text. So it comes
+    back as a str, read from those letters as Python reads a QString.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#fromUcs4
+
+    Parameters
+    ----------
+
+    c : int
+      The code point, a number of C++'s 'char32_t', 0 to 0xFFFFFFFF. As in
+      C++, nothing is checked: from 0x10000 on the letters are the two
+      surrogates 'highSurrogate' and 'lowSurrogate' give, past 0x10FFFF
+      too, and a surrogate given alone stays one.
+
+    Returns
+    -------
+
+    str
+      The letter: 'chr(c)' for every code point of Unicode. Two surrogates
+      of a pair are read as their one letter; what is no pair stays as Qt
+      wrote it.
+
+    Raises
+    ------
+
+    OverflowError
+      'c' is below 0 or above 0xFFFFFFFF: no 'char32_t' holds it.
     """
-    raise NotImplementedError(
-        "'QChar.fromUcs4' has no cute function yet. Qt's 'R "
-        "QChar::fromUcs4(char32_t c)': the compiler refuses its ritual as "
-        "it would be written here: unknown type name 'R'.")
+    if not 0 <= c <= 0xFFFFFFFF:
+      infoSpec = """Qt's 'QChar::fromUcs4' takes a 'char32_t', 0 to
+      0xFFFFFFFF, not %d."""
+      raise OverflowError(' '.join((infoSpec % c).split()))
+    #  R QChar::fromUcs4(char32_t c)
+    return Rituals.callFrom('QtCore', 'ritual_cute_char_from_ucs4', int(c))

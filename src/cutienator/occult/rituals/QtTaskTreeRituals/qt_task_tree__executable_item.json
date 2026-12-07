@@ -45,6 +45,9 @@
     ],
     "ritual_cute_connect_trigger": [
       "bool", "address", "int", "address", "address"
+    ],
+    "ritual_cute_with_timeout": [
+      "address", "address", "address", "address", "address", "long long"
     ]
   }
 }

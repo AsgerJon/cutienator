@@ -1,5 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qinputdevice.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qinputdevice.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_list_make_const_QInputDevice_ptr,
+//  ritual_cute_list_add_const_QInputDevice_ptr,
+//  ritual_cute_list_size_const_QInputDevice_ptr,
+//  ritual_cute_list_at_const_QInputDevice_ptr,
+//  ritual_cute_list_meta_type_const_QInputDevice_ptr and
+//  ritual_cute_list_meta_sequence_const_QInputDevice_ptr, written by hand
+//  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qinputdevice.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
@@ -416,4 +423,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QInputDevice__QList_const_QInputDevice(
     QList<const QInputDevice *> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-07: the rituals of Qt's QList<const
+//  QInputDevice *>, the list 'QInputDevice::devices()' gives, for the
+//  cute 'QList[QInputDevice]'. RitualGenerator's ListExpert writes none
+//  for a list of addresses of objects Qt hands out as const. An element
+//  crosses as the address of the device, which stays Qt's; the list is
+//  removed by ritual_drop_QInputDevice__QList_const_QInputDevice above.
+#include <QtCore/qmetatype.h>
+
+//  QList<const QInputDevice *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<const QInputDevice *> *ritual_cute_list_make_const_QInputDevice_ptr() {
+  return new QList<const QInputDevice *>();
+}
+
+//  void QList<const QInputDevice *>::append(const QInputDevice *const
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_list_add_const_QInputDevice_ptr(
+    QList<const QInputDevice *> *self,
+    const QInputDevice *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<const QInputDevice *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_list_size_const_QInputDevice_ptr(
+    const QList<const QInputDevice *> *self) {
+  return self->size();
+}
+
+//  const QInputDevice *const &QList<const QInputDevice *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+const QInputDevice *ritual_cute_list_at_const_QInputDevice_ptr(
+    const QList<const QInputDevice *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  the QMetaType of QList<const QInputDevice *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_list_meta_type_const_QInputDevice_ptr() {
+  return new QMetaType(
+      QMetaType::fromType<QList<const QInputDevice *>>());
+}
+
+//  the QMetaSequence of QList<const QInputDevice *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_list_meta_sequence_const_QInputDevice_ptr() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<const QInputDevice *>>());
 }

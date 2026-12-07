@@ -1,6 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/6.12.0/Qt3DRender/private/pickboundingvolumeutils_p.h, Qt
-//  6.12.0. Changes made here are lost.
+//  6.12.0. Changes made here are lost, save
+//  ritual_cute_collision_gatherer_compute_hits,
+//  ritual_cute_collision_hit_list_size and
+//  ritual_cute_collision_hit_list_at, written by hand on 2026-12-06, and
+//  ritual_cute_collision_hit_list_sorted, written by hand on 2026-12-07,
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DRender/private/qt3drender_global_p.h>
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -221,4 +226,69 @@ Qt3DRender::Render::PickingUtils::HitList *ritual_ZNK10Qt3DRender6Render12Pickin
   return new Qt3DRender::Render::PickingUtils::HitList(
       self->operator()(
           entity));
+}
+
+//  Written by hand on 2026-12-06, for
+//  AbstractCollisionGathererFunctor.computeHits: Qt's 'HitList
+//  computeHits(const std::vector<Entity *> &entities,
+//  QPickingSettings::PickResultMode mode)' with the std::vector made here
+//  of the addresses of the entities Python hands over, as an array, and
+//  their count. Python takes the list Qt gives back by the two rituals
+//  below and removes it by the ritual of RitualGenerator that drops a
+//  HitList.
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::HitList *
+ritual_cute_collision_gatherer_compute_hits(
+    Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self,
+    Qt3DRender::Render::Entity *const *items,
+    qsizetype count,
+    int mode) {
+  const std::vector<Qt3DRender::Render::Entity *> entities(
+      items, items + count);
+  return new Qt3DRender::Render::PickingUtils::HitList(self->computeHits(
+      entities, Qt3DRender::QPickingSettings::PickResultMode(mode)));
+}
+
+//  Written by hand on 2026-12-06, for
+//  AbstractCollisionGathererFunctor.computeHits: how many hits a HitList
+//  holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_collision_hit_list_size(
+    const Qt3DRender::Render::PickingUtils::HitList *hits) {
+  return qsizetype(hits->size());
+}
+
+//  Written by hand on 2026-12-06, for
+//  AbstractCollisionGathererFunctor.computeHits: a new copy of one hit of
+//  a HitList, which Python owns and removes by the destructor ritual of
+//  QCollisionQueryResult::Hit.
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QCollisionQueryResult::Hit *
+ritual_cute_collision_hit_list_at(
+    const Qt3DRender::Render::PickingUtils::HitList *hits,
+    qsizetype index) {
+  return new Qt3DRender::RayCasting::QCollisionQueryResult::Hit(
+      hits->at(std::size_t(index)));
+}
+
+//  Written by hand on 2026-12-07, for
+//  AbstractCollisionGathererFunctor.sortHits: Qt's 'static void
+//  sortHits(HitList &results)' on a HitList made here of copies of the hits
+//  Python hands over, as an array of their addresses, and their count. Qt
+//  sorts that list in place; Python takes the sorted hits by the two
+//  rituals above and removes the list by the ritual of RitualGenerator that
+//  drops a HitList. A list is made here, as Python's own list of cute hits
+//  is no std::vector Qt could sort.
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::HitList *
+ritual_cute_collision_hit_list_sorted(
+    const Qt3DRender::RayCasting::QCollisionQueryResult::Hit *const *items,
+    qsizetype count) {
+  using namespace Qt3DRender::Render::PickingUtils;
+  auto *hits = new HitList();
+  hits->reserve(std::size_t(count));
+  for (qsizetype index = 0; index < count; ++index)
+    hits->push_back(*items[index]);
+  AbstractCollisionGathererFunctor::sortHits(*hits);
+  return hits;
 }

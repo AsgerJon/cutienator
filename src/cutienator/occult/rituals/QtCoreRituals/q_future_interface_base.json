@@ -200,6 +200,14 @@
       "address", "address"
     ],
     "ritual_get_20QFutureInterfaceBase1d": ["address", "address"],
-    "ritual_set_20QFutureInterfaceBase1d": ["nothing", "address", "address"]
+    "ritual_set_20QFutureInterfaceBase1d": ["nothing", "address", "address"],
+    "ritual_cute_future_set_continuation": [
+      "nothing", "address", "address", "address", "address", "address",
+      "unsigned char"
+    ],
+    "ritual_cute_future_set_continuation_context": [
+      "nothing", "address", "address", "address", "address", "address",
+      "address", "unsigned char"
+    ]
   }
 }

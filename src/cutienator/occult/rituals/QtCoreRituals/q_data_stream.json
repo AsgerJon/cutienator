@@ -107,6 +107,7 @@
     "ritual_ZN11QDataStream9readBytesERPcRx": [
       "address", "address", "address", "address"
     ],
+    "ritual_cute_data_stream_delete_bytes": ["nothing", "address"],
     "ritual_get_11QDataStream1d": ["address", "address"],
     "ritual_get_11QDataStream3dev": ["address", "address"],
     "ritual_set_11QDataStream3dev": ["nothing", "address", "address"],

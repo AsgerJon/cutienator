@@ -4,7 +4,9 @@ QtTaskTree::For binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+#  'iterator', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,8 +31,8 @@ class For(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::For that has a ritual and that Python
-  can call so far, 2 names in all: 'swap', '__rshift__'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  can call so far, 3 names in all: 'swap', '__rshift__', 'iterator'. It can
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,9 +45,9 @@ class For(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 10 functions Qt declares: 2 leans on
-  'QExplicitlySharedDataPointer<QtTaskTree; 1 Qt's library has no name for
-  it, and its code in Qt's source does not compile apart from its file.
+  2 of the 10 functions Qt declares: 2 leans on
+  'QExplicitlySharedDataPointer<QtTaskTree. 'iterator', which Qt's library
+  has no name for, has a ritual written by hand.
 
   What to expect
   --------------
@@ -58,9 +60,10 @@ class For(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtTaskTree::For.
-  - Each name of Qt's QtTaskTree::For that has no cute function yet,
-    'iterator', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's private 'iterator', which its library carries under no name, is
+    written by hand: a ritual written by hand calls a copy of Qt's code,
+    and 'loop.iterator()' gives a copy of the iterator, which Python owns
+    and removes by a ritual written by hand beside it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,17 +243,28 @@ class For(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QtTaskTree3For4swapERS0_', self._addressOf(other),
     )
 
-  @staticmethod
-  def iterator(*__, **_) -> Never:
+  def iterator(self) -> QtTaskTree.Iterator:
     """
-    Qt's 'Iterator QtTaskTree::For::iterator() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'constT' (aka
-    'QtTaskTree::ForPrivate').
+    Calls Qt's 'Iterator QtTaskTree::For::iterator() const', which gives the
+    iterator the 'For' was made of (one counting to the number for
+    'For(count)'). Written by hand: the function is private, and Qt's library
+    has no name for it, so the ritual 'ritual_cute_for_iterator', written by
+    hand, calls a copy of Qt's code, which stands after the copy of Qt's
+    private class 'ForPrivate' in the ritual file, as it holds what it reads.
+
+    Qt's own words: Qt documents no private function.
+
+    Returns
+    -------
+
+    QtTaskTree.Iterator
+      A new cute QtTaskTree::Iterator around the copy the ritual made.
+      Python owns it, and removes it by 'ritual_cute_for_iterator_drop',
+      written by hand beside it, as the cute QtTaskTree::Iterator names
+      no destructor.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.For.iterator' has no cute function yet. Qt's 'Iterator "
-        "QtTaskTree::For::iterator() const': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'constT' (aka "
-        "'QtTaskTree::ForPrivate').")
+    #  Iterator QtTaskTree::For::iterator() const
+    address = self.uglySide.call('ritual_cute_for_iterator')
+    made = QtTaskTree.Iterator._cuteAnew(address)
+    made.uglySide.setDeleteRitual('ritual_cute_for_iterator_drop')
+    return made

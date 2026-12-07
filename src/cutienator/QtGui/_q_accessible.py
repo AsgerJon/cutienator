@@ -4,7 +4,9 @@ QAccessible binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qaccessible_base.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qaccessible_base.h, Qt 6.12.0. Changes made here are lost, save
+#  'qAccessibleTextBoundaryHelper', written by hand on 2026-12-06 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -50,21 +52,18 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAccessible that has a ritual and that Python can
-  call so far, 16 names in all: 'installFactory', 'removeFactory',
+  call so far, 17 names in all: 'installFactory', 'removeFactory',
   'installUpdateHandler', 'installRootObjectHandler',
   'installActivationObserver', 'removeActivationObserver',
   'queryAccessibleInterface', 'uniqueId', 'accessibleInterface',
   'registerAccessibleInterface', 'deleteAccessibleInterface',
-  'updateAccessibility', 'isActive', 'setActive', 'setRootObject', 'cleanup'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'updateAccessibility', 'isActive', 'setActive', 'setRootObject', 'cleanup',
+  'qAccessibleTextBoundaryHelper'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::pair<int, int>
-    QAccessible::qAccessibleTextBoundaryHelper(const QTextCursor &cursor,
-    TextBoundaryType boundaryType)': gives a type Python has no way to take
-    yet.
   - Qt's 'QAccessible::~QAccessible()': the destructor: Python removes its
     C++ QAccessible by it, and has no other use for it.
 
@@ -85,9 +84,9 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QAccessible back gives a copy the ritual made for
     Python, in a new cute QAccessible.
-  - Each name of Qt's QAccessible that has no cute function yet,
-    'qAccessibleTextBoundaryHelper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'qAccessibleTextBoundaryHelper', which gives a std::pair, is
+    written by hand: it gives a tuple, 'start, end =
+    QAccessible.qAccessibleTextBoundaryHelper(cursor, boundaryType)'.
   """
 
   #  The enums Qt writes inside QAccessible, each a class in here as in C++,
@@ -2006,16 +2005,68 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def qAccessibleTextBoundaryHelper(*__, **_) -> Never:
+  @overload(WAIT['QTextCursor'], TextBoundaryType)
+  def qAccessibleTextBoundaryHelper(
+      cursor: QTextCursor,
+      boundaryType: TextBoundaryType,
+  ) -> tuple:
     """
-    Qt's 'std::pair<int, int>
+    Calls Qt's 'std::pair<int, int>
     QAccessible::qAccessibleTextBoundaryHelper(const QTextCursor &cursor,
-    TextBoundaryType boundaryType)': gives a type Python has no way to take
-    yet.
+    TextBoundaryType boundaryType)': where the piece of text of the
+    boundary type at the position of the cursor starts and ends, as a
+    tuple, 'start, end = QAccessible.qAccessibleTextBoundaryHelper(cursor,
+    QAccessible.WordBoundary)'. Written by hand: the ritual gives the
+    std::pair Qt gave back, which Python reads and removes.
+
+    Qt's own words: Qt documents no internal function; see
+    https://doc.qt.io/qt-6/qaccessible.html
+
+    Parameters
+    ----------
+
+    cursor : QTextCursor
+      A cursor of a document, at the position looked at. Qt does not
+      move it.
+
+    boundaryType : TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    tuple
+      The position where the piece starts and the position where it
+      ends, each a whole number.
+
+    Raises
+    ------
+
+    ValueError
+      The cursor is of no document ('isNull'): Qt asks for one that is,
+      and checks it only where it is built for debugging, so Python
+      checks it at every call.
     """
-    raise NotImplementedError(
-        "'QAccessible.qAccessibleTextBoundaryHelper' has no cute function "
-        "yet. Qt's 'std::pair<int, int> "
-        "QAccessible::qAccessibleTextBoundaryHelper(const QTextCursor "
-        "&cursor, TextBoundaryType boundaryType)': gives a type Python has "
-        "no way to take yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    if cursor.isNull():
+      infoSpec = """Qt's 'QAccessible::qAccessibleTextBoundaryHelper'
+      takes a cursor of a document, not a null cursor."""
+      raise ValueError(' '.join(infoSpec.split()))
+    #  std::pair<int, int> QAccessible::qAccessibleTextBoundaryHelper(const
+    #      QTextCursor &cursor, TextBoundaryType boundaryType)
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN11QAccessible29qAccessibleTextBoundaryHelperERK11QTextCur'
+        'sorNS_16TextBoundaryTypeE',
+        CuteMixin._valueOf(cursor), boundaryType.value,
+    )
+    try:
+      #  A std::pair of two 'int' holds 'first' and then 'second', side by
+      #  side, as two 'int' in a row, with every compiler Qt is built by.
+      pair = (ctypes.c_int * 2).from_address(address)
+      return pair[0], pair[1]
+    finally:
+      Rituals.callFrom(
+          'QtGui', 'ritual_drop_QAccessible__std_pair_int_int', address)

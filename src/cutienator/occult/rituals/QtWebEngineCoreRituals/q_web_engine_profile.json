@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtWebEngineCore/qwebengineprofile.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK17QWebEngineProfile10metaObjectEv": ["address", "address"],
@@ -130,6 +130,14 @@
     "ritual_ZNK17QWebEngineProfile21requestIconForPageURLERK4QUrliSt8functionIFvRK5QIconS2_S2_EE": [
       "nothing", "address", "address", "int", "address"
     ],
+    "ritual_cute_profile_request_icon_for_page_url": [
+      "nothing", "address", "address", "int", "address", "address",
+      "address"
+    ],
+    "ritual_cute_profile_request_icon_for_icon_url": [
+      "nothing", "address", "address", "int", "address", "address",
+      "address"
+    ],
     "ritual_ZNK17QWebEngineProfile21requestIconForIconURLERK4QUrliSt8functionIFvRK5QIconS2_EE": [
       "nothing", "address", "address", "int", "address"
     ],
@@ -151,6 +159,16 @@
     "ritual_ZN17QWebEngineProfile31setCryptoModulePasswordFunctionESt8functionIFNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_bEE": [
       "nothing", "address", "address"
     ],
+    "ritual_cute_profile_set_crypto_module_password_function": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_profile_crypto_module_password_answer": [
+      "nothing", "address", "chars", "size_t"
+    ],
+    "ritual_cute_profile_set_notification_presenter": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_profile_notification_take": ["address", "address"],
     "ritual_ZN17QWebEngineProfile14defaultProfileEv": ["address"],
     "ritual_ZN17QWebEngineProfile17downloadRequestedEP25QWebEngineDownloadRequest": [
       "nothing", "address", "address"

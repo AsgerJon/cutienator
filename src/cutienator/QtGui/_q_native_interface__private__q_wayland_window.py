@@ -5,8 +5,8 @@ QNativeInterface::Private::QWaylandWindow binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/qpa/qplatformwindow_p.h, Qt 6.12.0. Changes made here
-#  are lost, save 'surfaceRole', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  are lost, save '_surfaceRole', 'surfaceRole', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,12 +49,13 @@ class QWaylandWindow(QObject):
   -----------
 
   Every function of Qt's QNativeInterface::Private::QWaylandWindow that has a
-  ritual and that Python can call so far, 13 names in all: 'metaObject',
+  ritual and that Python can call so far, 14 names in all: 'metaObject',
   'tr', 'surface', 'setCustomMargins', 'requestXdgActivationToken',
   'setSessionRestoreId', 'setExtendedWindowType', 'setParentControlGeometry',
   'surfaceCreated', 'surfaceDestroyed', 'surfaceRoleCreated',
-  'surfaceRoleDestroyed', 'xdgActivationTokenCreated'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'surfaceRoleDestroyed', 'xdgActivationTokenCreated', '_surfaceRole'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +68,6 @@ class QWaylandWindow(QObject):
   - Qt's 'QNativeInterface::Private::QWaylandWindow::~QWaylandWindow()': the
     destructor: Python never removes a C++
     QNativeInterface::Private::QWaylandWindow.
-  - Qt's 'std::any QNativeInterface::Private::QWaylandWindow::_surfaceRole()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -93,11 +92,14 @@ class QWaylandWindow(QObject):
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
   - Each name of Qt's QNativeInterface::Private::QWaylandWindow that has no
-    cute function yet, '__init__', '_surfaceRole', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   - Qt's templates choosing a type at the call, 'surfaceRole', are written by
     hand: the type is an argument, as 'surfaceRole<xdg_toplevel>()' is
     'surfaceRole(\'xdg_toplevel\')'.
+  - Qt's '_surfaceRole', which gives a std::any, is written by hand: it
+    gives what the std::any holds, the address of a Wayland object as an
+    int, or None where it holds nothing.
   """
 
   #  The enums Qt writes inside QNativeInterface::Private::QWaylandWindow,
@@ -705,17 +707,49 @@ class QWaylandWindow(QObject):
         token,
     )
 
-  @staticmethod
-  def _surfaceRole(*__, **_) -> Never:
+  def _surfaceRole(self) -> Optional[int]:
     """
-    Qt's 'std::any QNativeInterface::Private::QWaylandWindow::_surfaceRole()
-    const': gives a type Python has no way to take yet.
+    Gives the role of the window's Wayland surface, as Qt's 'std::any
+    QNativeInterface::Private::QWaylandWindow::_surfaceRole() const': what
+    the std::any holds, the address of a Wayland object. Written by hand,
+    on the hand ritual 'ritual_cute_surface_role_held': a std::any gives
+    what it holds only to one who names its type, and the ritual names
+    each struct Qt's own Wayland code puts in it: 'wl_subsurface',
+    'xdg_toplevel', 'xdg_popup', 'zwp_fullscreen_shell_v1',
+    'wl_shell_surface', 'ivi_surface' and 'zqt_shell_surface_v1'. To ask
+    for one struct by name, see 'surfaceRole'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-private-qwaylandwindow.html
+
+    Returns
+    -------
+
+    Optional[int]
+      The address of the Wayland object, for Wayland's own functions;
+      None where the std::any holds nothing, as for a window with no
+      role yet.
+
+    Raises
+    ------
+
+    TypeError
+      The std::any holds a type none of those structs is, as a shell
+      integration Qt did not write may put in it: Python cannot read it.
     """
-    raise NotImplementedError(
-        "'QNativeInterface.Private.QWaylandWindow._surfaceRole' has no cute "
-        "function yet. Qt's 'std::any "
-        "QNativeInterface::Private::QWaylandWindow::_surfaceRole() const': "
-        "gives a type Python has no way to take yet.")
+    import ctypes
+    held = ctypes.c_int(0)
+    #  std::any QNativeInterface::Private::QWaylandWindow::_surfaceRole()
+    #      const
+    address = self.uglySide.call(
+        'ritual_cute_surface_role_held', ctypes.addressof(held))
+    if held.value < 0:
+      info = """Qt's 'QNativeInterface::Private::QWaylandWindow::
+      _surfaceRole' gave a std::any holding a type that is none of the
+      Wayland structs Qt's own Wayland code gives, which Python cannot
+      read."""
+      raise TypeError(' '.join(info.split()))
+    return address
 
   #  The Wayland structs Qt's own Wayland code gives as the role of a
   #  surface, which 'surfaceRole' takes by name (by hand, 2026-12-06).

@@ -2,11 +2,16 @@
 //  QtCore/qsequentialiterable.h, Qt 6.12.0. Edited by hand on 2026-11-27:
 //  the ritual of the destructor the compiler writes for the class, which its
 //  cute class calls to remove what Python holds, and which the generator no
-//  longer writes for it. Kept as it is when the generator runs again.
+//  longer writes for it. Edited by hand on 2026-12-06:
+//  ritual_cute_sequential_const_iterator_from_iterator and
+//  ritual_cute_sequential_const_iterator_from_meta_iterator, for
+//  QSequentialConstIterator.__init__. Kept as it is when the generator runs
+//  again.
 #include <QtCore/qglobal.h>
 #if QT_DEPRECATED_SINCE(6, 15)
 #include <QtCore/qsequentialiterable.h>
 #include <QtCore/qvariant.h>
+#include <QtCore/qmetasequence.h>
 
 //  QSequentialConstIterator::QSequentialConstIterator(QConstIterator<QMetaSe
 //      quence> &&it)
@@ -28,6 +33,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN24QSequentialConstIteratorD1Ev(
     QSequentialConstIterator *self) {
   delete self;
+}
+
+//  QSequentialConstIterator::QSequentialConstIterator(
+//      QConstIterator<QMetaSequence> &&it), written by hand on 2026-12-06,
+//  for QSequentialConstIterator.__init__ given a QSequentialConstIterator,
+//  which C++ takes for the QConstIterator<QMetaSequence> it is built on.
+//  C++ moves 'it' in and leaves it empty; Python keeps its own iterator
+//  valid, so Qt's constructor is handed a copy of that
+//  QConstIterator<QMetaSequence>, made by its own copy constructor: it
+//  stands at the same element of the same container.
+extern "C" Q_DECL_EXPORT
+QSequentialConstIterator *
+ritual_cute_sequential_const_iterator_from_iterator(
+    const QSequentialConstIterator *it) {
+  QConstIterator<QMetaSequence> copy(*it);
+  return new QSequentialConstIterator(std::move(copy));
+}
+
+//  QSequentialConstIterator::QSequentialConstIterator(
+//      QConstIterator<QMetaSequence> &&it), written by hand on 2026-12-06,
+//  for QSequentialConstIterator.__init__ given a
+//  QtMetaContainerPrivate::SequentialConstIterator, the other class of Qt
+//  built on QConstIterator<QMetaSequence>: as the ritual above, on a copy.
+extern "C" Q_DECL_EXPORT
+QSequentialConstIterator *
+ritual_cute_sequential_const_iterator_from_meta_iterator(
+    const QtMetaContainerPrivate::SequentialConstIterator *it) {
+  QConstIterator<QMetaSequence> copy(*it);
+  return new QSequentialConstIterator(std::move(copy));
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)

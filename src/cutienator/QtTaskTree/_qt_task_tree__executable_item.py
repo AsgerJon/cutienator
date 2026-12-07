@@ -6,8 +6,9 @@ QtTaskTree::ExecutableItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  '_keepForQt', '_countTaken', 'connectWrapper', 'withAccept',
-#  'withCancel', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'withCancel', 'withTimeout', written by hand on 2026-12-06, and
+#  '__init__', '__invert__', '__and__', '__or__', written by hand on
+#  2026-12-07, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Tuple
+  from typing import Any, Never, Optional, Tuple
 
 
 class ExecutableItem(QtTaskTree.GroupItem):
@@ -42,27 +43,13 @@ class ExecutableItem(QtTaskTree.GroupItem):
   -----------
 
   Every function of Qt's QtTaskTree::ExecutableItem that has a ritual and
-  that Python can call so far, 4 names in all: 'withLog', 'withCancel',
-  'withAccept', 'connectWrapper'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  that Python can call so far, 8 names in all: 'withLog', 'withCancel',
+  'withAccept', 'connectWrapper', 'withTimeout', '__invert__', '__and__',
+  '__or__'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Group
-    QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds
-    timeout, const std::function<void ()> &handler) const': names
-    'std::function<void ()>', which has no cute class yet.
-  - Qt's 'Group operator!(const ExecutableItem &item)': an operator Python
-    has no name for.
-  - Qt's 'Group operator&&(const ExecutableItem &first, const ExecutableItem
-    &second)': an operator Python has no name for.
-  - Qt's 'Group operator||(const ExecutableItem &first, const ExecutableItem
-    &second)': an operator Python has no name for.
-  - Qt's 'Group operator&&(const ExecutableItem &item, DoneResult result)':
-    an operator Python has no name for.
-  - Qt's 'Group operator||(const ExecutableItem &item, DoneResult result)':
-    an operator Python has no name for.
   - Qt's 'Group QtTaskTree::ExecutableItem::withCancelImpl(const
     ConnectWrapper &connectWrapper, const GroupItems &postCancelRecipe)
     const': names 'QtTaskTree::ExecutableItem::ConnectWrapper', which has no
@@ -94,8 +81,8 @@ class ExecutableItem(QtTaskTree.GroupItem):
   - A function giving a QtTaskTree::ExecutableItem back gives a copy the
     ritual made for Python, in a new cute QtTaskTree::ExecutableItem.
   - Each name of Qt's QtTaskTree::ExecutableItem that has no cute function
-    yet, 'withAcceptImpl', 'withCancelImpl', 'withTimeout', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'withAcceptImpl', 'withCancelImpl', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   - Qt's templates taking a getter, 'withCancel' and 'withAccept', are
     written by hand. The getter is any callable of Python that can be
     called with nothing and gives a signal read through its object, which
@@ -107,6 +94,22 @@ class ExecutableItem(QtTaskTree.GroupItem):
     raises as a task starts is raised where Python next comes back from Qt.
     'connectWrapper', their inner step, gives the function that calls the
     getter and connects for them.
+  - 'withTimeout', taking a handler Qt keeps, is written by hand on a
+    ritual written by hand: the time limit is a timedelta of whole
+    milliseconds and the handler any callable taking nothing, or None:
+    'item.withTimeout(timedelta(seconds=2), onTimeout)'. Python holds the
+    handler as long as a copy of the group may call it.
+  - Qt's operators making a Group, '!', '&&' and '||', which Python lets
+    no class take, are '~item', 'first & second' and 'first | second', as
+    Python's own libraries write such operators; '&' and '|' take a
+    'QtTaskTree.DoneResult' on the right as well, as Qt's do: 'item &
+    QtTaskTree.DoneResult.Error'. Written by hand. Anything else on the
+    right gives 'NotImplemented', and Python raises 'TypeError'.
+  - A QtTaskTree::ElseItem or QtTaskTree::ThenItem is made a
+    QtTaskTree::ExecutableItem by 'QtTaskTree.ExecutableItem(item)', at
+    once, through Qt's 'operator ExecutableItem()' of its class, and every
+    function taking a QtTaskTree::ExecutableItem takes one as well, as in
+    C++. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +123,13 @@ class ExecutableItem(QtTaskTree.GroupItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::ExecutableItem'
+
+  #  What C++ makes a QtTaskTree::ExecutableItem of, unasked, where one is
+  #  taken: written by hand on 2026-12-07, a QtTaskTree::ElseItem and a
+  #  QtTaskTree::ThenItem, whose 'operator ExecutableItem()' C++ calls
+  #  unasked. A call given one where a QtTaskTree::ExecutableItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QtTaskTree::ElseItem', 'QtTaskTree::ThenItem')
 
   #  Qt's '~QtTaskTree::ExecutableItem()'. Naming it makes this a value
   #  class: Python owns every C++ QtTaskTree::ExecutableItem behind a cute
@@ -369,6 +379,190 @@ class ExecutableItem(QtTaskTree.GroupItem):
     """As '__copy__': C++ copies a QtTaskTree::ExecutableItem whole."""
     return ExecutableItem(self)
 
+  def __invert__(self) -> QtTaskTree.Group:
+    """
+    Calls Qt's 'Group operator!(const ExecutableItem &item)' for '~item':
+    a group running this item and done with the opposite of what it is
+    done with, success for an error and an error for success, as Qt
+    says. Written by hand on 2026-12-07: Python lets no class take 'not',
+    which gives a bool, so the C++ operator '!' making a group is '~', as
+    Python's own libraries write such an operator.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#operator!
+
+    Returns
+    -------
+
+    QtTaskTree.Group
+      A new cute QtTaskTree::Group around the copy Qt gave back. Python owns
+      it.
+    """
+    #  Group operator!(const ExecutableItem &item)
+    address = Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTreentERKNS_14ExecutableItemE',
+        self._valueOf(self),
+    )
+    return QtTaskTree.Group._cuteOwning(address)
+
+  @overload(THIS)
+  def __and__(self, second: ExecutableItem) -> QtTaskTree.Group:
+    """
+    Calls Qt's 'Group operator&&(const ExecutableItem &first, const
+    ExecutableItem &second)' for 'first & second': a group running the
+    two in turn, which stops at the first error and is done with success
+    only where both are, as Qt says. Written by hand on 2026-12-07:
+    Python lets no class take 'and', which gives one of the two, so the
+    C++ operator '&&' making a group is '&', as Python's own libraries
+    write such an operator.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#operator&&
+
+    Parameters
+    ----------
+
+    second : ExecutableItem
+      Passed on as a value: Qt reads the C++ QtTaskTree::ExecutableItem,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    QtTaskTree.Group
+      A new cute QtTaskTree::Group around the copy Qt gave back. Python owns
+      it.
+    """
+    #  Group operator&&(const ExecutableItem &first, const ExecutableItem
+    #      &second)
+    address = Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTreeaaERKNS_14ExecutableItemES2_',
+        self._valueOf(self), self._valueOf(second),
+    )
+    return QtTaskTree.Group._cuteOwning(address)
+
+  @overload(QtTaskTree.DoneResult)
+  def __and__(self, result: QtTaskTree.DoneResult) -> QtTaskTree.Group:
+    """
+    Calls Qt's 'Group operator&&(const ExecutableItem &item, DoneResult
+    result)' for 'item & result': a group running this item, done as the
+    item is for 'DoneResult.Success', and with an error whatever the item
+    is done with for 'DoneResult.Error', as Qt says. Written by hand on
+    2026-12-07: the C++ operator '&&' making a group is '&', as for two
+    items.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#operator&&
+
+    Parameters
+    ----------
+
+    result : QtTaskTree.DoneResult
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QtTaskTree.Group
+      A new cute QtTaskTree::Group around the copy Qt gave back. Python owns
+      it.
+    """
+    #  Group operator&&(const ExecutableItem &item, DoneResult result)
+    address = Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTreeaaERKNS_14ExecutableItemENS_10DoneResultE',
+        self._valueOf(self), result.value,
+    )
+    return QtTaskTree.Group._cuteOwning(address)
+
+  @overload.fallback
+  def __and__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  def __or__(self, second: ExecutableItem) -> QtTaskTree.Group:
+    """
+    Calls Qt's 'Group operator||(const ExecutableItem &first, const
+    ExecutableItem &second)' for 'first | second': a group running the
+    two in turn, which stops at the first success and is done with an
+    error only where both are, as Qt says. Written by hand on 2026-12-07:
+    Python lets no class take 'or', which gives one of the two, so the
+    C++ operator '||' making a group is '|', as Python's own libraries
+    write such an operator.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#operator||
+
+    Parameters
+    ----------
+
+    second : ExecutableItem
+      Passed on as a value: Qt reads the C++ QtTaskTree::ExecutableItem,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    QtTaskTree.Group
+      A new cute QtTaskTree::Group around the copy Qt gave back. Python owns
+      it.
+    """
+    #  Group operator||(const ExecutableItem &first, const ExecutableItem
+    #      &second)
+    address = Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTreeooERKNS_14ExecutableItemES2_',
+        self._valueOf(self), self._valueOf(second),
+    )
+    return QtTaskTree.Group._cuteOwning(address)
+
+  @overload(QtTaskTree.DoneResult)
+  def __or__(self, result: QtTaskTree.DoneResult) -> QtTaskTree.Group:
+    """
+    Calls Qt's 'Group operator||(const ExecutableItem &item, DoneResult
+    result)' for 'item | result': a group running this item, done as the
+    item is for 'DoneResult.Error', and with success whatever the item is
+    done with for 'DoneResult.Success', as Qt says. Written by hand on
+    2026-12-07: the C++ operator '||' making a group is '|', as for two
+    items.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#operator||
+
+    Parameters
+    ----------
+
+    result : QtTaskTree.DoneResult
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QtTaskTree.Group
+      A new cute QtTaskTree::Group around the copy Qt gave back. Python owns
+      it.
+    """
+    #  Group operator||(const ExecutableItem &item, DoneResult result)
+    address = Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTreeooERKNS_14ExecutableItemENS_10DoneResultE',
+        self._valueOf(self), result.value,
+    )
+    return QtTaskTree.Group._cuteOwning(address)
+
+  @overload.fallback
+  def __or__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,6 +630,64 @@ class ExecutableItem(QtTaskTree.GroupItem):
         'QtTaskTree', 'ritual_ZN10QtTaskTree14ExecutableItemC1ERKS0_',
         self._valueOf(other),
     ))
+
+  @overload(WAIT['QtTaskTree.ElseItem'])
+  def __init__(self, item: QtTaskTree.ElseItem) -> None:
+    """
+    Makes the item an else item stands for, as C++ makes it with Qt's
+    'QtTaskTree::ElseItem::operator ExecutableItem() const':
+    'QtTaskTree.ExecutableItem(elseItem)'. Written by hand on 2026-12-07,
+    on the ritual of the operator in the ritual file of
+    QtTaskTree::ElseItem.
+
+    The item is made at once, not at the first use, as C++ makes it where
+    it is asked for.
+
+    Qt's own words: Qt documents neither QtTaskTree::ElseItem nor its
+    operator; what Qt says of 'If' and 'Else' tells what the item runs.
+
+    Parameters
+    ----------
+
+    item : QtTaskTree.ElseItem
+      Qt reads the C++ QtTaskTree::ElseItem, which stays Python's own.
+    """
+    #  ExecutableItem QtTaskTree::ElseItem::operator ExecutableItem() const
+    self._noteCreation(ExecutableItem, lambda: Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZNK10QtTaskTree8ElseItemcvNS_14ExecutableItemEEv',
+        self._valueOf(item),
+    ))
+    self._getUglySide()
+
+  @overload(WAIT['QtTaskTree.ThenItem'])
+  def __init__(self, item: QtTaskTree.ThenItem) -> None:
+    """
+    Makes the item a then item stands for, as C++ makes it with Qt's
+    'QtTaskTree::ThenItem::operator ExecutableItem() const':
+    'QtTaskTree.ExecutableItem(thenItem)'. Written by hand on 2026-12-07,
+    on the ritual of the operator in the ritual file of
+    QtTaskTree::ThenItem.
+
+    The item is made at once, not at the first use, as C++ makes it where
+    it is asked for.
+
+    Qt's own words: Qt documents neither QtTaskTree::ThenItem nor its
+    operator; what Qt says of 'If' and 'Then' tells what the item runs.
+
+    Parameters
+    ----------
+
+    item : QtTaskTree.ThenItem
+      Qt reads the C++ QtTaskTree::ThenItem, which stays Python's own.
+    """
+    #  ExecutableItem QtTaskTree::ThenItem::operator ExecutableItem() const
+    self._noteCreation(ExecutableItem, lambda: Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZNK10QtTaskTree8ThenItemcvNS_14ExecutableItemEEv',
+        self._valueOf(item),
+    ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -696,17 +948,89 @@ class ExecutableItem(QtTaskTree.GroupItem):
         "'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute "
         "class yet.")
 
-  @staticmethod
-  def withTimeout(*__, **_) -> Never:
+  def withTimeout(
+      self,
+      timeout: timedelta,
+      handler: Optional[Callable] = None,
+  ) -> QtTaskTree.Group:
     """
-    Qt's 'Group
+    Gives a copy of this item that a time limit cancels, as Qt's 'Group
     QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds
-    timeout, const std::function<void ()> &handler) const': names
-    'std::function<void ()>', which has no cute class yet.
+    timeout, const std::function<void ()> &handler) const' does:
+    'item.withTimeout(timedelta(seconds=2))', or the same with a function
+    Qt calls when the time runs out, 'item.withTimeout(timedelta(seconds=2),
+    onTimeout)'. Written by hand, on the ritual 'ritual_cute_with_timeout',
+    written by hand, as Qt takes a function of C++ for the handler.
+
+    When the time runs out before the item is done, the item is canceled,
+    the handler is called and the group is done with an error; when the
+    item is done first, the group is done as the item is, as Qt says.
+    Python holds the handler as long as a copy of the group may call it,
+    a recipe and a running task tree among them, and lets go of it with
+    the last one. What the handler raises is raised where Python was, by
+    'Rituals.keepException'; the group is then done as without one.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#withTimeout
+
+    Parameters
+    ----------
+
+    timeout : timedelta
+      The time limit: Python's form of C++'s 'std::chrono::milliseconds',
+      a whole number of milliseconds, as C++ makes 'milliseconds' of no
+      finer duration without being told.
+
+    handler : Optional[Callable]
+      Any callable of Python that can be called with nothing; what it
+      gives is not used. None, or left out, as in Qt, for no handler.
+
+    Returns
+    -------
+
+    QtTaskTree.Group
+      A new cute QtTaskTree::Group around the copy Qt gave back. Python owns
+      it.
+
+    Raises
+    ------
+
+    TypeException
+      'timeout' is no timedelta, or 'handler' cannot be called. Nothing
+      reaches C++ then.
+
+    ValueError
+      'timeout' is no whole number of milliseconds. Nothing reaches C++
+      then.
+
+    TypeError
+      The handler cannot be called with nothing, which the C++ compiler
+      refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.ExecutableItem.withTimeout' has no cute function yet. "
-        "Qt's 'Group "
-        "QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds "
-        "timeout, const std::function<void ()> &handler) const': names "
-        "'std::function<void ()>', which has no cute class yet.")
+    #  Group QtTaskTree::ExecutableItem::withTimeout(
+    #      std::chrono::milliseconds timeout, const std::function<void ()>
+    #      &handler) const
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from datetime import timedelta
+    from worktoy.waitaminute import TypeException
+    if not isinstance(timeout, timedelta):
+      raise TypeException('timeout', timeout, timedelta)
+    #  A timedelta holds at most 999999999 days, whose milliseconds fit in
+    #  the 64 bits of C++'s 'milliseconds' with room to spare.
+    count, rest = divmod(timeout, timedelta(milliseconds=1))
+    if rest:
+      infoSpec = """Qt counts the time limit of 'withTimeout' in whole
+      milliseconds, and %r is none."""
+      raise ValueError(' '.join((infoSpec % (timeout,)).split()))
+    if handler is None:
+      address = Rituals.callFrom(
+          'QtTaskTree', 'ritual_cute_with_timeout', None, None, None,
+          self._valueOf(self), count)
+      return QtTaskTree.Group._cuteOwning(address)
+    ExecutableItem._countTaken(
+        handler, 0, 'a handler it can call with nothing')
+    address = ExecutableItem._keepForQt(
+        'ritual_cute_with_timeout', handler, None, (None,),
+        self._valueOf(self), count)
+    return QtTaskTree.Group._cuteOwning(address)

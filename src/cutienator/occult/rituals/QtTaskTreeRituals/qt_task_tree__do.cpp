@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: Qt's 'Do::children' copied by hand,
+//  and ritual_cute_do_children, for Do.children.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qtasktree.h>
 #include <QtTaskTree/QtTaskTree>
@@ -53,6 +55,17 @@ using namespace std::chrono;
 using namespace Qt::StringLiterals;
 inline Do &Do::operator=(const Do &other) = default;
 }  // namespace QtTaskTree
+//  from ../qttasktree/src/tasktree/qtasktree.cpp, line 2007, as
+//  _ZNK10QtTaskTree2Do8childrenEv, copied by hand on 2026-12-06: the copy
+//  RitualGenerator made was refused, DoPrivate being incomplete where the
+//  compiler read it; here it follows the copy of DoPrivate above, which
+//  holds what it reads.
+namespace QtTaskTree {
+inline GroupItem Do::children() const
+{
+    return d->m_children;
+}
+}  // namespace QtTaskTree
 //  -----------------------------------------------------------------------
 
 //  QtTaskTree::Do::Do(const GroupItems &children)
@@ -96,4 +109,14 @@ void ritual_ZN10QtTaskTree2Do4swapERS0_(
     QtTaskTree::Do *self,
     QtTaskTree::Do *other) {
   self->swap(*other);
+}
+
+//  GroupItem QtTaskTree::Do::children() const, written by hand on
+//  2026-12-06, for Do.children: Qt's library has no name for it, so the copy
+//  of Qt's code above is called. Gives a copy made with 'new', which Python
+//  owns and removes by ritual_cute_group_item_drop.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::GroupItem *ritual_cute_do_children(
+    const QtTaskTree::Do *self) {
+  return new QtTaskTree::GroupItem(self->children());
 }

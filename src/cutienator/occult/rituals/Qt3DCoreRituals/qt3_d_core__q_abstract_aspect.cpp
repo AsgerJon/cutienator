@@ -4,7 +4,9 @@
 //  the generator runs again. Edited by hand on 2026-12-06:
 //  ritual_cute_share_backend_node_mapper and
 //  ritual_cute_drop_backend_node_mapper, for
-//  QAbstractAspect.registerBackendType.
+//  QAbstractAspect.registerBackendType. Edited by hand on 2026-12-06:
+//  ritual_cute_aspect_job_vector_size and ritual_cute_aspect_job_vector_at,
+//  for QAbstractAspect.jobsToExecute.
 #include <Qt3DCore/qabstractaspect.h>
 #include <QtCore/qstring.h>
 #include <Qt3DCore/qnodeid.h>
@@ -751,4 +753,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_drop_backend_node_mapper(
     Qt3DCore::QBackendNodeMapperPtr *held) {
   delete held;
+}
+
+//  Written by hand on 2026-12-06, for QAbstractAspect.jobsToExecute: how
+//  many QAspectJobPtr the std::vector the ritual of 'jobsToExecute' gave
+//  holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_aspect_job_vector_size(
+    const std::vector<Qt3DCore::QAspectJobPtr> *jobs) {
+  return qsizetype(jobs->size());
+}
+
+//  Written by hand on 2026-12-06, for QAbstractAspect.jobsToExecute: a new
+//  copy of one QAspectJobPtr of that std::vector, which Python holds, so
+//  the job lives as long as Python holds it once the vector is removed.
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectJobPtr *ritual_cute_aspect_job_vector_at(
+    const std::vector<Qt3DCore::QAspectJobPtr> *jobs,
+    qsizetype index) {
+  return new Qt3DCore::QAspectJobPtr(jobs->at(std::size_t(index)));
 }

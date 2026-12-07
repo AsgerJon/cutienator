@@ -4,6 +4,9 @@
 //  <QtOpcUa/qtopcua-config.h> before the #if, as it defines
 //  QT_CONFIG(gds); the long #if line split in two.
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_opc_ua_san_entry_count,
+//  ritual_cute_opc_ua_san_entry_type and ritual_cute_opc_ua_san_entry_value
+//  added, written by hand and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/private/qglobal_p.h>
 #include <QtOpcUa/qopcuaglobal.h>
 #include <QtOpcUa/qtopcua-config.h>
@@ -71,6 +74,41 @@ extern "C" Q_DECL_EXPORT
 const QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type, QString>> *ritual_ZNK41QOpcUaX509ExtensionSubjectAlternativeName7entriesEv(
     const QOpcUaX509ExtensionSubjectAlternativeName *self) {
   return &(self->entries());
+}
+
+//  Written by hand on 2026-12-06, for
+//  QOpcUaX509ExtensionSubjectAlternativeName.entries: the number of the
+//  entries of the list the ritual of 'entries' gave, Qt's own, as a list
+//  of std::pair has no cute class. Python reads each entry by the two
+//  rituals below, into a tuple.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_opc_ua_san_entry_count(
+    const QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type,
+                          QString>> *entries) {
+  return entries->size();
+}
+
+//  Written by hand on 2026-12-06, for
+//  QOpcUaX509ExtensionSubjectAlternativeName.entries: the type of the
+//  entry at 'index', by its number. Python asks only for an index below
+//  the count.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_opc_ua_san_entry_type(
+    const QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type,
+                          QString>> *entries,
+    qsizetype index) {
+  return static_cast<int>(entries->at(index).first);
+}
+
+//  Written by hand on 2026-12-06, for
+//  QOpcUaX509ExtensionSubjectAlternativeName.entries: the text of the
+//  entry at 'index'.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_opc_ua_san_entry_value(
+    const QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type,
+                          QString>> *entries,
+    qsizetype index) {
+  return new QString(entries->at(index).second);
 }
 
 #endif  // QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)

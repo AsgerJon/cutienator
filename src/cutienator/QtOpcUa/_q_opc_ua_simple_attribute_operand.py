@@ -5,7 +5,8 @@ QOpcUaSimpleAttributeOperand binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuasimpleattributeoperand.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'browsePathRef', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,8 +20,6 @@ from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QOpcUaQualifiedName
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -43,10 +42,10 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaSimpleAttributeOperand that has a ritual and
-  that Python can call so far, 10 names in all: 'typeId', 'setTypeId',
+  that Python can call so far, 11 names in all: 'typeId', 'setTypeId',
   'browsePath', 'setBrowsePath', 'attributeId', 'setAttributeId',
-  'indexRange', 'setIndexRange', '__eq__', '__ne__'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  'indexRange', 'setIndexRange', '__eq__', '__ne__', 'browsePathRef'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +59,6 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaSimpleAttributeOperand::~QOpcUaSimpleAttributeOperand()': the
     destructor: Python removes its C++ QOpcUaSimpleAttributeOperand by it,
     and has no other use for it.
-  - Qt's 'QList<QOpcUaQualifiedName>
-    &QOpcUaSimpleAttributeOperand::browsePathRef()': gives
-    'QList<QOpcUaQualifiedName>', which has no cute class yet.
 
   What to expect
   --------------
@@ -76,9 +72,14 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaSimpleAttributeOperand back gives a copy the
     ritual made for Python, in a new cute QOpcUaSimpleAttributeOperand.
-  - Each name of Qt's QOpcUaSimpleAttributeOperand that has no cute function
-    yet, 'browsePathRef', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'browsePathRef' is written by hand: it gives the cute
+    'QList[QOpcUaQualifiedName]' standing for the list this object holds,
+    not a copy, and a change made through it changes this object, as C++'s
+    reference does. As in C++, it is the list this object holds at the
+    call: Qt shares what a copy of this object holds until one of the two
+    is changed, so a list asked for before this object was copied and then
+    changed stands for what the copy holds, and must not be used once the
+    copy is gone.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -511,18 +512,31 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def browsePathRef(*__, **_) -> Never:
+  def browsePathRef(self) -> QList[QOpcUaQualifiedName]:
     """
-    Qt's 'QList<QOpcUaQualifiedName>
-    &QOpcUaSimpleAttributeOperand::browsePathRef()': gives
-    'QList<QOpcUaQualifiedName>', which has no cute class yet.
+    Calls Qt's 'QList<QOpcUaQualifiedName>
+    &QOpcUaSimpleAttributeOperand::browsePathRef()'. Written by hand on
+    2026-12-07: Qt gives the list this object holds, not a copy, and so
+    does this function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuasimpleattributeoperand.html#browsePathRef
+
+    Returns
+    -------
+
+    QList[QOpcUaQualifiedName]
+      The cute list standing for the list this QOpcUaSimpleAttributeOperand
+      holds itself: a change made through it, as 'append', changes this
+      QOpcUaSimpleAttributeOperand, as in C++. It keeps this object alive
+      while it is held, and Python never removes the C++ list.
     """
-    raise NotImplementedError(
-        "'QOpcUaSimpleAttributeOperand.browsePathRef' has no cute function "
-        "yet. Qt's 'QList<QOpcUaQualifiedName> "
-        "&QOpcUaSimpleAttributeOperand::browsePathRef()': gives "
-        "'QList<QOpcUaQualifiedName>', which has no cute class yet.")
+    #  QList<QOpcUaQualifiedName>
+    #      &QOpcUaSimpleAttributeOperand::browsePathRef()
+    address = self.uglySide.call(
+        'ritual_ZN28QOpcUaSimpleAttributeOperand13browsePathRefEv',
+    )
+    return QList[QOpcUaQualifiedName]._cuteInside(address, self)
 
 
 #  Qt's 'QList<QOpcUaSimpleAttributeOperand>': the list of

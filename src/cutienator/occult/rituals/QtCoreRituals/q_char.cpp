@@ -2,7 +2,8 @@
 //  QtCore/qchar.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  instances of templates of the class: 4. Kept as it is when the generator
 //  runs again. Also added by hand on 2026-11-25, rituals for functions the
-//  generator leaves out: 1.
+//  generator leaves out: 1. Edited by hand on 2026-12-06:
+//  ritual_cute_char_from_ucs4, for QChar.fromUcs4.
 #include <QtCore/qchar.h>
 #include <QtCore/qstring.h>
 
@@ -692,4 +693,16 @@ char16_t ritual_get_5QChar3ucs(QChar *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_5QChar3ucs(QChar *self, char16_t value) {
   self->ucs = value;
+}
+
+//  Added by hand on 2026-12-06, for QChar.fromUcs4: Qt's 'R
+//  QChar::fromUcs4(char32_t c)'. R is a struct Qt declares inside the
+//  function, which has no name outside it, so the ritual names it as
+//  'auto'. Its one or two UTF-16 letters, 'size()' of them at 'data()',
+//  are handed over as a new QString, which Python reads as a str.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_char_from_ucs4(char32_t c) {
+  const auto letters = QChar::fromUcs4(c);
+  return new QString(
+      reinterpret_cast<const QChar *>(letters.data()), letters.size());
 }

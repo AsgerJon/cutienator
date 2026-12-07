@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qobjectdefs.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZN11QMetaObject10ConnectionC1EPv": ["address", "address"],
@@ -34,6 +35,7 @@
     "ritual_list_at_QMetaObject__Connection": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QMetaObject__Connection": ["nothing", "address"]
+    "ritual_list_drop_QMetaObject__Connection": ["nothing", "address"],
+    "ritual_cute_connection_is_connected": ["bool", "address"]
   }
 }

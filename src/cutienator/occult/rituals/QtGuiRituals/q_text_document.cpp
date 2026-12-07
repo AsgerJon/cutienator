@@ -1,5 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qtextdocument.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qtextdocument.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_text_document_set_resource_provider,
+//  ritual_cute_text_document_set_default_resource_provider,
+//  ritual_cute_resource_provider_is_set, ritual_cute_resource_provider_key,
+//  ritual_cute_resource_provider_call and
+//  ritual_cute_resource_provider_answer, written by hand on 2026-12-06 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtextdocument.h>
 #include <QtCore/qstring.h>
@@ -20,6 +26,8 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <QtGui/QTextDocument>
+#include <functional>
+#include <memory>
 
 //  Only a class built on QTextDocument may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -809,6 +817,103 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QTextDocument26setDefaultResourceProviderERKSt8functionIF8QVariantRK4QUrlEE(
     const QTextDocument::ResourceProvider *provider) {
   QTextDocument::setDefaultResourceProvider(*provider);
+}
+
+//  Written by hand on 2026-12-06, for the resource providers of
+//  QTextDocument: a QTextDocument::ResourceProvider made of two functions
+//  of C that Python hands over. Qt calls it with a URL; it calls 'call'
+//  with the key, a copy of the URL, which Python takes as its own, and an
+//  empty QVariant, which Python fills by
+//  ritual_cute_resource_provider_answer or leaves empty, and gives that.
+//  'drop' is called with the key when the last copy of the provider goes,
+//  so Python holds its function exactly as long; the shared pointer counts
+//  the copies, as C++ copies the std::function. A struct with a name, and
+//  no lambda, so that ritual_cute_resource_provider_key knows its own.
+struct CuteResourceProvider {
+  void (*call)(void *, QUrl *, QVariant *);
+  std::shared_ptr<void> held;
+
+  QVariant operator()(const QUrl &url) const {
+    QVariant answer;
+    call(held.get(), new QUrl(url), &answer);
+    return answer;
+  }
+};
+
+//  Written by hand on 2026-12-06: the provider of 'call', 'drop' and
+//  'key', or an empty one where 'call' is no function.
+static QTextDocument::ResourceProvider cuteResourceProvider(
+    void (*call)(void *, QUrl *, QVariant *),
+    void (*drop)(void *),
+    void *key) {
+  if (!call)
+    return QTextDocument::ResourceProvider();
+  return CuteResourceProvider{call, std::shared_ptr<void>(key, drop)};
+}
+
+//  Written by hand on 2026-12-06, for QTextDocument.setResourceProvider:
+//  Qt's function with the provider of a function of Python, or an empty
+//  one. The document keeps it until it is handed another or is removed.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_text_document_set_resource_provider(
+    QTextDocument *self,
+    void (*call)(void *, QUrl *, QVariant *),
+    void (*drop)(void *),
+    void *key) {
+  self->setResourceProvider(cuteResourceProvider(call, drop, key));
+}
+
+//  Written by hand on 2026-12-06, for
+//  QTextDocument.setDefaultResourceProvider: Qt's function with the
+//  provider of a function of Python, or an empty one. Qt keeps it until it
+//  is handed another, or the program ends.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_text_document_set_default_resource_provider(
+    void (*call)(void *, QUrl *, QVariant *),
+    void (*drop)(void *),
+    void *key) {
+  QTextDocument::setDefaultResourceProvider(
+      cuteResourceProvider(call, drop, key));
+}
+
+//  Written by hand on 2026-12-06, for the resource providers of
+//  QTextDocument: whether a provider a ritual gave holds a function.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_resource_provider_is_set(
+    const QTextDocument::ResourceProvider *provider) {
+  return static_cast<bool>(*provider);
+}
+
+//  Written by hand on 2026-12-06, for the resource providers of
+//  QTextDocument: the key of the function of Python a provider a ritual
+//  gave stands for, where it is one Python handed over, and no address
+//  where it is one of C++.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_resource_provider_key(
+    const QTextDocument::ResourceProvider *provider) {
+  const CuteResourceProvider *own =
+      provider->target<CuteResourceProvider>();
+  return own ? own->held.get() : nullptr;
+}
+
+//  Written by hand on 2026-12-06, for the resource providers of
+//  QTextDocument: calls a provider of C++ a ritual gave with a URL, and
+//  gives a copy of the QVariant it gives, for Python.
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_resource_provider_call(
+    const QTextDocument::ResourceProvider *provider,
+    const QUrl *url) {
+  return new QVariant((*provider)(*url));
+}
+
+//  Written by hand on 2026-12-06, for the resource providers of
+//  QTextDocument: writes what the function of Python gave into the
+//  QVariant CuteResourceProvider gives Qt.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_resource_provider_answer(
+    QVariant *answer,
+    const QVariant *made) {
+  *answer = *made;
 }
 
 //  QList<QTextFormat> QTextDocument::allFormats() const

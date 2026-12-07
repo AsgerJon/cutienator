@@ -4,7 +4,9 @@ QAbstractSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qabstractseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qabstractseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'seriesChildren', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -51,7 +53,7 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QAbstractSeries that has a ritual and that Python
-  can call so far, 47 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 48 names in all: 'metaObject', 'tr', 'd_func',
   'classBegin', 'componentComplete', 'type', 'name', 'setName', 'isVisible',
   'setVisible', 'isSelectable', 'setSelectable', 'opacity', 'setOpacity',
   'valuesMultiplier', 'setValuesMultiplier', 'graph', 'setGraph',
@@ -60,8 +62,8 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   'zValue', 'setZValue', 'update', 'nameChanged', 'visibleChanged',
   'selectableChanged', 'hoverableChanged', 'opacityChanged',
   'valuesMultiplierChanged', 'legendDataChanged', 'hoverEnter', 'hoverExit',
-  'hover', 'hoveredChanged', 'axisXChanged', 'axisYChanged', 'zValueChanged'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'hover', 'hoveredChanged', 'axisXChanged', 'axisYChanged', 'zValueChanged',
+  'seriesChildren'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +79,6 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     inner workings.
   - Qt's 'QAbstractSeries::~QAbstractSeries()': the destructor: Python never
     removes a C++ QAbstractSeries.
-  - Qt's 'QQmlListProperty<QObject> QAbstractSeries::seriesChildren()': gives
-    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -99,9 +99,9 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QAbstractSeries. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractSeries that has no cute function yet,
-    'seriesChildren', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - 'seriesChildren' is written by hand: it gives a cute 'QQmlListProperty'
+    of QObject, which reads as a sequence of Python and holds the series
+    alive; see 'QQmlListProperty'.
   """
 
   #  The enums Qt writes inside QAbstractSeries, each a class in here as in
@@ -1019,13 +1019,26 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     #  void QAbstractSeries::zValueChanged(int z)
     self.uglySide.call('ritual_ZN15QAbstractSeries13zValueChangedEi', z)
 
-  @staticmethod
-  def seriesChildren(*__, **_) -> Never:
+  def seriesChildren(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QAbstractSeries::seriesChildren()': gives
-    a type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject> QAbstractSeries::seriesChildren()'.
+    Written by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractseries.html#seriesChildren
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this series alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QAbstractSeries.seriesChildren' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QAbstractSeries::seriesChildren()': "
-        "gives a type Python has no way to take yet.")
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QAbstractSeries::seriesChildren()
+    address = self.uglySide.call(
+        'ritual_ZN15QAbstractSeries14seriesChildrenEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtGraphs',
+        'ritual_drop_QAbstractSeries__QQmlListProperty_QObject')

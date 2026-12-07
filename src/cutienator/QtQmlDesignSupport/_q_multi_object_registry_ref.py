@@ -5,7 +5,8 @@ QMultiObjectRegistryRef binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQmlDesignSupport/qmultiobjectregistryref.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'objects', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -48,9 +49,9 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
   -----------
 
   Every function of Qt's QMultiObjectRegistryRef that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
-  'objectsList', 'event', 'objectsChanged', 'objectAdded', 'objectRemoved'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  'objectsList', 'event', 'objectsChanged', 'objectAdded', 'objectRemoved',
+  'objects'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     takes.
   - Qt's 'QMultiObjectRegistryRef::~QMultiObjectRegistryRef()': the
     destructor: Python never removes a C++ QMultiObjectRegistryRef.
-  - Qt's 'QQmlListProperty<QObject> QMultiObjectRegistryRef::objects()':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -87,9 +86,9 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
   - Qt tells when it has removed the C++ QMultiObjectRegistryRef. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QMultiObjectRegistryRef that has no cute function yet,
-    'objects', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'objects' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the object
+    alive; see 'QQmlListProperty'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,13 +450,27 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
         self._addressOf(obj, 'QObject'),
     )
 
-  @staticmethod
-  def objects(*__, **_) -> Never:
+  def objects(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QMultiObjectRegistryRef::objects()':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject>
+    QMultiObjectRegistryRef::objects()': the objects registered with the
+    key, which QML only reads. Written by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmultiobjectregistryref.html#objects
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this object alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QMultiObjectRegistryRef.objects' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QMultiObjectRegistryRef::objects()': "
-        "gives a type Python has no way to take yet.")
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QMultiObjectRegistryRef::objects()
+    address = self.uglySide.call(
+        'ritual_ZN23QMultiObjectRegistryRef7objectsEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtQmlDesignSupport',
+        'ritual_drop_QMultiObjectRegistryRef__QQmlListProperty_QObject')

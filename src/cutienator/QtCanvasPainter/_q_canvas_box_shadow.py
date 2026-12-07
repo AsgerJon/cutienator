@@ -69,8 +69,6 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QCanvasBoxShadow::~QCanvasBoxShadow()': the destructor: Python
     removes its C++ QCanvasBoxShadow by it, and has no other use for it.
-  - Qt's 'QCanvasBrush QCanvasBoxShadow::operator QCanvasBrush() const': an
-    operator Python has no name for.
   - Qt's 'QVariant QCanvasBoxShadow::operator QVariant() const': an operator
     Python has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasBoxShadow &a1)': an
@@ -88,6 +86,10 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasBoxShadow back gives a copy the ritual made
     for Python, in a new cute QCanvasBoxShadow.
+  - Qt's 'QCanvasBrush QCanvasBoxShadow::operator QCanvasBrush() const' is
+    'QCanvasBrush(shadow)', the brush made at once, and every function
+    taking a QCanvasBrush takes a QCanvasBoxShadow as well, as in C++; see
+    'QCanvasBrush.__init__'. Written by hand on 2026-12-07.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

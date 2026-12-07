@@ -4,7 +4,9 @@ QNetworkReply binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qnetworkreply.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qnetworkreply.h, Qt 6.12.0. Changes made here are lost, save
+#  'rawHeaderPairs', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..QtCore import QIODevice, QList, QObject
 from . import QHttpHeaders, QNetworkAccessManager, QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import List, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QMetaObject, QUrl
   from ..QtCore import QVariant
@@ -54,7 +56,7 @@ class QNetworkReply(QIODevice):
   -----------
 
   Every function of Qt's QNetworkReply that has a ritual and that Python can
-  call so far, 50 names in all: 'metaObject', 'tr', 'close', 'isSequential',
+  call so far, 51 names in all: 'metaObject', 'tr', 'close', 'isSequential',
   'readBufferSize', 'setReadBufferSize', 'manager', 'operation', 'request',
   'error', 'isFinished', 'isRunning', 'url', 'header', 'hasRawHeader',
   'rawHeaderList', 'rawHeader', 'headers', 'attribute', 'sslConfiguration',
@@ -66,8 +68,8 @@ class QNetworkReply(QIODevice):
   'setRequest', 'setError', 'setFinished', 'setUrl', 'setHeader',
   'setRawHeader', 'setHeaders', 'setWellKnownHeader', 'setAttribute',
   'sslConfigurationImplementation', 'setSslConfigurationImplementation',
-  'ignoreSslErrorsImplementation', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'ignoreSslErrorsImplementation', 'd_func', 'rawHeaderPairs'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +80,6 @@ class QNetworkReply(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QNetworkReply::~QNetworkReply()': the destructor: Python never
     removes a C++ QNetworkReply.
-  - Qt's 'const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() const':
-    gives 'QList<QNetworkReply::RawHeaderPair>', which has no cute class yet.
   - Qt's 'void QNetworkReply::setHeaders(QHttpHeaders &&newHeaders)': takes a
     type Python has no way to hand over yet.
   - Qt's 'const QNetworkReplyPrivate *QNetworkReply::d_func() const': takes
@@ -104,9 +104,10 @@ class QNetworkReply(QIODevice):
   - Qt tells when it has removed the C++ QNetworkReply. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QNetworkReply that has no cute function yet,
-    'rawHeaderPairs', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's function giving a list of std::pair, 'rawHeaderPairs', is written
+    by hand, on a ritual written by hand that hands the pairs over as one
+    QByteArrayList: each pair is a tuple of two QByteArray objects, given
+    in a list of Python, as QHttpHeaders' 'toListOfPairs' gives them.
   """
 
   #  The enums Qt writes inside QNetworkReply, each a class in here as in
@@ -1334,14 +1335,32 @@ class QNetworkReply(QIODevice):
     from . import QNetworkReplyPrivate
     return QNetworkReplyPrivate._cuteAt(address)
 
-  @staticmethod
-  def rawHeaderPairs(*__, **_) -> Never:
+  def rawHeaderPairs(self) -> List[Tuple[QByteArray, QByteArray]]:
     """
-    Qt's 'const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() const':
-    gives 'QList<QNetworkReply::RawHeaderPair>', which has no cute class yet.
+    Gives the headers of the reply as pairs, each name with its value, in
+    their order, as Qt's 'const QList<RawHeaderPair>
+    &QNetworkReply::rawHeaderPairs() const' gives them, 'RawHeaderPair'
+    being 'std::pair<QByteArray, QByteArray>'. Written by hand: a list of
+    std::pair has no cute class, so a ritual written by hand gives a copy
+    of the pairs as one QByteArrayList, each name followed by its value,
+    which Python pairs up again, as 'QHttpHeaders.toListOfPairs' does.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreply.html#rawHeaderPairs
+
+    Returns
+    -------
+
+    List[Tuple[QByteArray, QByteArray]]
+      A list of Python, of one tuple for each pair: the name and the
+      value, each a new cute QByteArray Python owns. Qt gives the pairs the
+      reply holds; this is a copy, which a later change of the reply does
+      not change.
     """
-    raise NotImplementedError(
-        "'QNetworkReply.rawHeaderPairs' has no cute function yet. Qt's "
-        "'const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() "
-        "const': gives 'QList<QNetworkReply::RawHeaderPair>', which has no "
-        "cute class yet.")
+    #  const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() const
+    from ..QtCore import QByteArrayList
+    address = self.uglySide.call(
+        'ritual_cute_network_reply_raw_header_pairs',
+    )
+    flat = list(QByteArrayList._cuteOwning(address))
+    return list(zip(flat[0::2], flat[1::2]))

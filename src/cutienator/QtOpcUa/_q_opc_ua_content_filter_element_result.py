@@ -5,7 +5,9 @@ QOpcUaContentFilterElementResult binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuacontentfilterelementresult.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save '_createUaStatusCodeList', 'operandStatusCodes',
+#  'operandStatusCodesRef', 'setOperandStatusCodes', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any
 
 
 class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
@@ -36,8 +38,10 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaContentFilterElementResult that has a ritual
-  and that Python can call so far, 2 names in all: 'statusCode',
-  'setStatusCode'. It can be made from Python, in 2 ways; see '__init__'.
+  and that Python can call so far, 5 names in all: 'statusCode',
+  'setStatusCode', 'operandStatusCodes', 'operandStatusCodesRef',
+  'setOperandStatusCodes'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,17 +54,6 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     'QOpcUaContentFilterElementResult::~QOpcUaContentFilterElementResult()':
     the destructor: Python removes its C++ QOpcUaContentFilterElementResult
     by it, and has no other use for it.
-  - Qt's 'QList<QOpcUa::UaStatusCode>
-    QOpcUaContentFilterElementResult::operandStatusCodes() const': gives a
-    list of the enum 'QOpcUa::UaStatusCode', which no class declares, so no
-    class has the rituals of its list.
-  - Qt's 'QList<QOpcUa::UaStatusCode>
-    &QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives
-    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
-  - Qt's 'void QOpcUaContentFilterElementResult::setOperandStatusCodes(const
-    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names a list of the
-    enum 'QOpcUa::UaStatusCode', which no class declares, so no class has the
-    rituals of its list.
 
   What to expect
   --------------
@@ -75,10 +68,21 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaContentFilterElementResult back gives a copy
     the ritual made for Python, in a new cute
     QOpcUaContentFilterElementResult.
-  - Each name of Qt's QOpcUaContentFilterElementResult that has no cute
-    function yet, 'operandStatusCodes', 'operandStatusCodesRef',
-    'setOperandStatusCodes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'operandStatusCodes', 'operandStatusCodesRef' and
+    'setOperandStatusCodes' are written by hand: they give and take the
+    cute 'QList[QOpcUa.UaStatusCode]', the list of an enum Qt declares in
+    its namespace 'QOpcUa' and in no class, on rituals of that list written
+    by hand in 'q_list_of_ua_status_codes.cpp'; see
+    '_createUaStatusCodeList'. 'setOperandStatusCodes' takes a list or
+    tuple of Python of members as well, and refuses one holding anything
+    else, and a list of Qt of another specialization, with 'TypeError'.
+  - Qt's 'operandStatusCodesRef' gives the cute list standing for the list
+    this object holds, not a copy, and a change made through it changes
+    this object, as C++'s reference does. As in C++, it is the list this
+    object holds at the call: Qt shares what a copy of this object holds
+    until one of the two is changed, so a list asked for before this object
+    was copied and then changed stands for what the copy holds, and must
+    not be used once the copy is gone.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +172,27 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _createUaStatusCodeList() -> type:
+    """
+    Completes and gives the class of Qt's 'QList<QOpcUa::UaStatusCode>',
+    which 'QList[QOpcUa.UaStatusCode]' gives, on the rituals written by
+    hand on 2026-12-07 in 'q_list_of_ua_status_codes.cpp' of QtOpcUa. Qt
+    declares the enum in its namespace 'QOpcUa' and in no class, so no
+    class file completes this list as the class files complete the lists
+    of their own enums. Called at the end of this file, and by each
+    function giving or taking the list; completing it again changes
+    nothing. QOpcUaEventFilterResult completes the same list the same way.
+    """
+    return QList.createSpecialization(
+        QOpcUa.UaStatusCode, 'enum',
+        make='ritual_cute_ua_status_code_list_make',
+        add='ritual_cute_ua_status_code_list_add',
+        size='ritual_cute_ua_status_code_list_size',
+        at='ritual_cute_ua_status_code_list_at',
+        drop='ritual_cute_ua_status_code_list_drop',
+    )
+
   def __copy__(self) -> QOpcUaContentFilterElementResult:
     """
     Gives a new QOpcUaContentFilterElementResult made by Qt's copy
@@ -246,49 +271,104 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def operandStatusCodes(*__, **_) -> Never:
+  def operandStatusCodes(self) -> QList[QOpcUa.UaStatusCode]:
     """
-    Qt's 'QList<QOpcUa::UaStatusCode>
-    QOpcUaContentFilterElementResult::operandStatusCodes() const': gives a
-    list of the enum 'QOpcUa::UaStatusCode', which no class declares, so no
-    class has the rituals of its list.
-    """
-    raise NotImplementedError(
-        "'QOpcUaContentFilterElementResult.operandStatusCodes' has no cute "
-        "function yet. Qt's 'QList<QOpcUa::UaStatusCode> "
-        "QOpcUaContentFilterElementResult::operandStatusCodes() const': "
-        "gives a list of the enum 'QOpcUa::UaStatusCode', which no class "
-        "declares, so no class has the rituals of its list.")
+    Calls Qt's 'QList<QOpcUa::UaStatusCode>
+    QOpcUaContentFilterElementResult::operandStatusCodes() const'. Written
+    by hand on 2026-12-07: the list of an enum Qt declares in no class has
+    rituals written by hand; see '_createUaStatusCodeList'.
 
-  @staticmethod
-  def operandStatusCodesRef(*__, **_) -> Never:
-    """
-    Qt's 'QList<QOpcUa::UaStatusCode>
-    &QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives
-    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaContentFilterElementResult.operandStatusCodesRef' has no "
-        "cute function yet. Qt's 'QList<QOpcUa::UaStatusCode> "
-        "&QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives "
-        "'QList<QOpcUa::UaStatusCode>', which has no cute class yet.")
+    Qt's own words, under 'operandStatusCodes':
+    https://doc.qt.io/qt-6/qopcuacontentfilterelementresult.html
 
-  @staticmethod
-  def setOperandStatusCodes(*__, **_) -> Never:
+    Returns
+    -------
+
+    QList[QOpcUa.UaStatusCode]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element is the member of 'QOpcUa.UaStatusCode' of the number Qt gave.
     """
-    Qt's 'void QOpcUaContentFilterElementResult::setOperandStatusCodes(const
-    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names a list of the
-    enum 'QOpcUa::UaStatusCode', which no class declares, so no class has the
-    rituals of its list.
+    kind = QOpcUaContentFilterElementResult._createUaStatusCodeList()
+    #  QList<QOpcUa::UaStatusCode>
+    #      QOpcUaContentFilterElementResult::operandStatusCodes() const
+    address = self.uglySide.call(
+        'ritual_ZNK32QOpcUaContentFilterElementResult18operandStatusCodesEv',
+    )
+    return kind._cuteOwning(address)
+
+  def operandStatusCodesRef(self) -> QList[QOpcUa.UaStatusCode]:
     """
-    raise NotImplementedError(
-        "'QOpcUaContentFilterElementResult.setOperandStatusCodes' has no "
-        "cute function yet. Qt's 'void "
-        "QOpcUaContentFilterElementResult::setOperandStatusCodes(const "
-        "QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names a list of "
-        "the enum 'QOpcUa::UaStatusCode', which no class declares, so no "
-        "class has the rituals of its list.")
+    Calls Qt's 'QList<QOpcUa::UaStatusCode>
+    &QOpcUaContentFilterElementResult::operandStatusCodesRef()'. Written by
+    hand on 2026-12-07: Qt gives the list this object holds, not a copy,
+    and so does this function; see '_createUaStatusCodeList' for the list.
+
+    Qt's own words, under 'operandStatusCodesRef':
+    https://doc.qt.io/qt-6/qopcuacontentfilterelementresult.html
+
+    Returns
+    -------
+
+    QList[QOpcUa.UaStatusCode]
+      The cute list standing for the list this
+      QOpcUaContentFilterElementResult holds itself: a change made through
+      it, as 'append', changes this QOpcUaContentFilterElementResult, as in
+      C++. It keeps this object alive while it is held, and Python never
+      removes the C++ list.
+    """
+    kind = QOpcUaContentFilterElementResult._createUaStatusCodeList()
+    #  QList<QOpcUa::UaStatusCode>
+    #      &QOpcUaContentFilterElementResult::operandStatusCodesRef()
+    address = self.uglySide.call(
+        'ritual_ZN32QOpcUaContentFilterElementResult21operandStatusCodesRef'
+        'Ev',
+    )
+    return kind._cuteInside(address, self)
+
+  @overload(QList)
+  @overload(list)
+  @overload(tuple)
+  def setOperandStatusCodes(self, operandStatusCodes: Any) -> None:
+    """
+    Calls Qt's 'void QOpcUaContentFilterElementResult::setOperandStatusCodes(
+    const QList<QOpcUa::UaStatusCode> &operandStatusCodes)'. Written by hand
+    on 2026-12-07: the list of an enum Qt declares in no class has rituals
+    written by hand; see '_createUaStatusCodeList'.
+
+    Qt's own words, under 'setOperandStatusCodes':
+    https://doc.qt.io/qt-6/qopcuacontentfilterelementresult.html
+
+    Parameters
+    ----------
+
+    operandStatusCodes : QList[QOpcUa.UaStatusCode]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays
+      Python's own. A list or tuple of Python of members of
+      'QOpcUa.UaStatusCode' is made into one first.
+
+    Raises
+    ------
+
+    TypeError
+      A list of Qt of another specialization, or a list or tuple of Python
+      holding something that is no member of 'QOpcUa.UaStatusCode', as a
+      plain number. Nothing reaches C++.
+    """
+    kind = QOpcUaContentFilterElementResult._createUaStatusCodeList()
+    if isinstance(operandStatusCodes, (list, tuple)):
+      operandStatusCodes = kind(operandStatusCodes)
+    if not isinstance(operandStatusCodes, kind):
+      infoSpec = """'setOperandStatusCodes' takes a '%s', or a list or
+      tuple of its members, not a '%s'."""
+      info = infoSpec % (kind.__name__, type(operandStatusCodes).__name__)
+      raise TypeError(' '.join(info.split()))
+    #  void QOpcUaContentFilterElementResult::setOperandStatusCodes(const
+    #      QList<QOpcUa::UaStatusCode> &operandStatusCodes)
+    self.uglySide.call(
+        'ritual_ZN32QOpcUaContentFilterElementResult21setOperandStatusCode'
+        'sERK5QListIN6QOpcUa12UaStatusCodeEE',
+        self._valueOf(operandStatusCodes),
+    )
 
 
 #  Qt's 'QList<QOpcUaContentFilterElementResult>': the list of
@@ -303,3 +383,9 @@ QList.createSpecialization(
     at='ritual_list_at_QOpcUaContentFilterElementResult',
     drop='ritual_list_drop_QOpcUaContentFilterElementResult',
 )
+
+
+#  Qt's 'QList<QOpcUa::UaStatusCode>', which 'QList[QOpcUa.UaStatusCode]'
+#  gives, completed here, beside the functions giving and taking it (by
+#  hand, 2026-12-07).
+QOpcUaContentFilterElementResult._createUaStatusCodeList()

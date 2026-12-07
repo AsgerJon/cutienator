@@ -5,7 +5,8 @@ QShaderDescription binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/rhi/qshaderdescription.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'computeShaderLocalSize', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,16 +50,16 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShaderDescription that has a ritual and that Python
-  can call so far, 22 names in all: 'detach', 'isValid', 'serialize',
+  can call so far, 23 names in all: 'detach', 'isValid', 'serialize',
   'toJson', 'deserialize', 'inputVariables', 'outputVariables',
   'uniformBlocks', 'pushConstantBlocks', 'storageBlocks',
   'combinedImageSamplers', 'separateImages', 'separateSamplers',
   'storageImages', 'inputBuiltinVariables', 'outputBuiltinVariables',
   'tessellationOutputVertexCount', 'tessellationMode',
   'tessellationWindingOrder', 'tessellationPartitioning', '__rlshift__',
-  '__eq__'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QShaderDescription that Python can read are attributes, 1
-  in all: 'd'; see the section 'NAMESPACE'.
+  '__eq__', 'computeShaderLocalSize'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QShaderDescription that Python
+  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +69,6 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QShaderDescription::~QShaderDescription()': the destructor: Python
     removes its C++ QShaderDescription by it, and has no other use for it.
-  - Qt's 'std::array<uint, 3> QShaderDescription::computeShaderLocalSize()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -83,9 +82,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QShaderDescription back gives a copy the ritual made
     for Python, in a new cute QShaderDescription.
-  - Each name of Qt's QShaderDescription that has no cute function yet,
-    'computeShaderLocalSize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'computeShaderLocalSize', which gives a std::array of three
+    numbers, is written by hand: it gives a list of Python's own, as 'x, y,
+    z = description.computeShaderLocalSize()'.
   """
 
   #  The enums Qt writes inside QShaderDescription, each a class in here as
@@ -2913,14 +2912,37 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
         self._addressOf(stream), version,
     )
 
-  @staticmethod
-  def computeShaderLocalSize(*__, **_) -> Never:
+  def computeShaderLocalSize(self) -> list:
     """
-    Qt's 'std::array<uint, 3> QShaderDescription::computeShaderLocalSize()
-    const': gives a type Python has no way to take yet.
+    Gives the size of the local work group of a compute shader, as Qt's
+    'std::array<uint, 3> QShaderDescription::computeShaderLocalSize()
+    const': the three numbers Qt gives, x, y and z, as a list, as 'x, y, z
+    = description.computeShaderLocalSize()'. Written by hand, on two
+    rituals RitualGenerator writes: the one of the function, which gives
+    the std::array as a new C++ one, and the one that removes it once its
+    numbers are read.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#computeShaderLocalSize
+
+    Returns
+    -------
+
+    list
+      '[x, y, z]', three ints, a list of Python's own; all 0 for a shader
+      that is no compute shader.
     """
-    raise NotImplementedError(
-        "'QShaderDescription.computeShaderLocalSize' has no cute function "
-        "yet. Qt's 'std::array<uint, 3> "
-        "QShaderDescription::computeShaderLocalSize() const': gives a type "
-        "Python has no way to take yet.")
+    import ctypes
+    #  std::array<uint, 3> QShaderDescription::computeShaderLocalSize()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription22computeShaderLocalSizeEv')
+    try:
+      #  A std::array<uint, 3> is three of C's 'unsigned int' one after
+      #  another, with nothing before or between them.
+      numbers = list((ctypes.c_uint * 3).from_address(address))
+    finally:
+      Rituals.callFrom(
+          'QtGui', 'ritual_drop_QShaderDescription__std_array_uint_3',
+          address)
+    return numbers

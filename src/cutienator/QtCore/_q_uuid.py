@@ -136,8 +136,6 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QByteArrayView QUuid::Id128Bytes::operator QByteArrayView()
-      const': an operator Python has no name for.
     - Qt's 'QUuid::Id128Bytes::~Id128Bytes()': the destructor: Python removes
       its C++ QUuid::Id128Bytes by it, and has no other use for it.
 
@@ -153,6 +151,11 @@ class QUuid(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QUuid::Id128Bytes back gives a copy the ritual made
       for Python, in a new cute QUuid::Id128Bytes.
+    - Qt's conversion operator 'operator QByteArrayView()' is written by
+      hand, on the side of QByteArrayView: 'QByteArrayView(id128)' makes a
+      view of the 16 bytes, which keeps the Id128Bytes for as long as it
+      lives. Qt declares the operator 'explicit', so a cute function
+      taking a QByteArrayView takes no Id128Bytes, as in C++.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

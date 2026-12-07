@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_process_set_child_process_modifier, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
 #if QT_CONFIG(processenvironment)
@@ -12,6 +14,7 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <functional>
+#include <memory>
 #include <QtCore/QProcess>
 
 //  Only a class built on QProcess may call these functions of it.
@@ -842,6 +845,42 @@ void ritual_ZN8QProcess23setChildProcessModifierERKSt8functionIFvvEE(
   self->setChildProcessModifier(*modifier);
 }
 #endif  // defined(Q_OS_UNIX) || defined(Q_QDOC)
+
+#if defined(Q_OS_UNIX)
+//  void QProcess::setChildProcessModifier(const std::function<void ()>
+//      &modifier), written by hand on 2026-12-06, for
+//  QProcess.setChildProcessModifier: Qt's function with a functor of C++
+//  around two functions of C that Python hands over, or with the empty
+//  std::function, which takes the modifier away, where 'call' is null.
+//  Qt calls the functor in the child process, after fork() and before the
+//  program starts. 'call' calls the function of Python held under 'key';
+//  where that raised, it writes what it raised into 'what' and gives true,
+//  and the functor ends the child by Qt's own failChildProcessModifier,
+//  which Qt offers for a modifier that fails: the parent hears of it as
+//  the process failing to start, with the text in its errorString. Qt
+//  keeps the functor until the modifier is set again or the QProcess goes,
+//  and Python its function as long: 'drop' is called with 'key' when the
+//  last copy of the functor goes, as the shared pointer counts the copies
+//  C++ makes on the way in. The child copies hold no count of the parent:
+//  it ends by exec or _exit, and removes nothing.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_process_set_child_process_modifier(
+    QProcess *self,
+    bool (*call)(void *, char *, size_t),
+    void (*drop)(void *),
+    void *key) {
+  if (!call) {
+    self->setChildProcessModifier(std::function<void ()>());
+    return;
+  }
+  std::shared_ptr<void> held(key, drop);
+  self->setChildProcessModifier([self, call, held]() {
+    char what[256] = {};
+    if (call(held.get(), what, sizeof(what) - 1))
+      self->failChildProcessModifier(what, 0);
+  });
+}
+#endif  // defined(Q_OS_UNIX)
 
 #if defined(Q_OS_UNIX) || defined(Q_QDOC)
 //  void QProcess::failChildProcessModifier(const char *description, int

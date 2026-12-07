@@ -20,12 +20,15 @@ private' is private):
   categoryOfOperator): a conversion operator, as 'QColor::operator
   QVariant() const', which C++ calls by itself; the step and the read of
   an iterator Python has no other way to walk; and a few odd ones;
-- a function Python calls whose Qt declaration takes an enum as 'int
-  role' or 'int alignment' (Qt::ItemDataRole, Qt::Alignment): the
-  dispatcher refuses the enum, where C++ turns it into its number;
-- a name with both static and bound overloads: worktoy's dispatcher
-  reaches the static ones only through the class, so a call C++ takes
-  through an object ('info.exists(path)') is refused.
+- NOT counted since 2026-12-07: a function whose Qt declaration takes
+  an enum as 'int role' or 'int alignment'. The door of CuteSpace
+  ('DoorNumber') hands such a member over as its number, and did so
+  before the row was first counted on 2026-12-06: that count was wrong;
+- a name with both static and bound overloads where a static signature
+  has no bound declaration: worktoy's dispatcher reaches the static ones
+  only through the class, so a call C++ takes through an object
+  ('info.exists(path)') is refused. A bound twin, which ClassText writes
+  for each such signature, declares it; see 'countStaticAndBound'.
 
 Prints one table; UNSORTED_OUT, when given, gets every item that fell
 into no gap category but 'other', to sort further.
@@ -141,40 +144,63 @@ ITERATOR_STEP = re.compile(
 #  Compound assignments, by the Python names that take them.
 COMPOUND = {'+=': 'add', '-=': 'sub', '*=': 'mul', '/=': 'truediv',
             '|=': 'or'}
-ENUM_INT_CATEGORY = ("A Qt enum where Qt takes 'int' (int role, int "
-                     'alignment): refused')
-#  The declaration a cute function names above its ritual call, taking
-#  an enum as a number: '#  QVariant QModelIndex::data(int role) const'.
-ENUM_INT = re.compile(r'^ *#  ([^#\n]*\(.*\bint (?:role|alignment)\b.*)$',
-                      re.M)
 STATIC_CATEGORY = ('A static overload called through an object '
                    "(info.exists(path)): refused")
 
 
-def countStaticAndBound(text: str) -> int:
-  """The names of a class file that have both static and bound
-  overloads (stubs left out)."""
+def readOverloads(text: str) -> dict:
+  """
+  The signatures of each overloaded name of the class of a class file,
+  by kind: '{name: {'static': [...], 'bound': [...], 'class': [...]}}',
+  each signature the text between the brackets of one '@overload(...)'
+  with its spaces and a trailing comma taken out, as the file writes it,
+  so a static and a bound function written alike have the same one. A
+  decorator written on several lines is read whole.
+  """
   kinds, decorators = {}, []
-  for line in text.splitlines():
+  lines = text.splitlines()
+  at = 0
+  while at < len(lines):
+    line = lines[at]
+    at += 1
     if line.startswith('  @'):
-      decorators.append(line.strip())
+      decorator = line.strip()
+      while decorator.count('(') > decorator.count(')') and at < len(lines):
+        decorator = '%s %s' % (decorator, lines[at].strip())
+        at += 1
+      decorators.append(decorator)
       continue
     found = re.match(r'  def (\w+)\(', line)
-    if found and any(one.startswith('@overload') for one in decorators):
+    signatures = [
+        re.sub(r'\s+', '', one[len('@overload('):-1]).rstrip(',')
+        for one in decorators if one.startswith('@overload(')]
+    if found and signatures:
       if '@staticmethod' in decorators:
         kind = 'static'
       elif '@classmethod' in decorators:
         kind = 'class'
       else:
         kind = 'bound'
-      kinds.setdefault(found.group(1), set()).add(kind)
+      held = kinds.setdefault(found.group(1), {})
+      held.setdefault(kind, []).extend(signatures)
     decorators = []
-  return sum(1 for held in kinds.values() if {'static', 'bound'} <= held)
+  return kinds
 
 
-#  Where 'int alignment' is a count of bytes, no enum.
-BYTES = (r'QOpenGLPixelTransferOptions::|QTextureImageData::|'
-         r'SparseArray::')
+def countStaticAndBound(text: str) -> int:
+  """The names of a class file that have both static and bound
+  overloads (stubs left out) and a static signature no bound function
+  of the name is given: called through an object, such a call is
+  refused. A name whose every static signature has a bound declaration,
+  as a bound twin gives it (see 'ClassText._findTwins'), is done."""
+  count = 0
+  for held in readOverloads(text).values():
+    bound = held.get('bound', [])
+    if bound and any(one not in bound for one in held.get('static', ())):
+      count += 1
+  return count
+
+
 TAKES = r'^takes a type Python has no way to hand over yet'
 GIVES = r'^gives a type Python has no way to take yet'
 
@@ -322,9 +348,6 @@ def main() -> None:
         category = categoryOfOperator(func, text)
         if category:
           counts[category][side] += 1
-      enumInts = set(ENUM_INT.findall(text))
-      enumInts = [one for one in enumInts if not re.search(BYTES, one)]
-      counts[ENUM_INT_CATEGORY][side] += len(enumInts)
       counts[STATIC_CATEGORY][side] += countStaticAndBound(text)
       for block in re.finditer(
           r'^( *)__virtual_left_out__ = (\{.*?\n\1\})', text, re.M | re.S):

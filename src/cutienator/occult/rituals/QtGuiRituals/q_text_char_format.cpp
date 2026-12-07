@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save the
+//  ten rituals of each of QMap<QFont::Tag, quint32> and QMap<QFont::Tag,
+//  float>, ritual_cute_map_make_, _put_, _size_, _key_, _value_, _has_,
+//  _get_, _drop_, _meta_type_ and _meta_association_ of
+//  QMap_QFont__Tag_quint32 and of QMap_QFont__Tag_float, written by hand
+//  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtextformat.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qstring.h>
@@ -718,4 +723,168 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_QDate_QTextCharFormat(
     QMap<QDate, QTextCharFormat> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-07: the rituals of Qt's QMap<QFont::Tag,
+//  quint32> and QMap<QFont::Tag, float>, the maps
+//  'QTextCharFormat::fontFeatures()' and
+//  'QTextCharFormat::fontVariableAxes()' give and their setters take, for
+//  the cute "QMap[QFont.Tag, 'quint32']" and "QMap[QFont.Tag, 'float']".
+//  RitualGenerator's MapExpert writes none for a key of a class Qt writes
+//  inside another (QFont::Tag). A key crosses as the address of a
+//  QFont::Tag, a new one going back; a value as its number, a quint32 as
+//  'unsigned int', which is as wide everywhere.
+#include <QtCore/qmetatype.h>
+#include <iterator>
+
+//  QMap<QFont::Tag, quint32>: QMap<QFont::Tag, quint32>()
+extern "C" Q_DECL_EXPORT
+QMap<QFont::Tag, quint32> *ritual_cute_map_make_QMap_QFont__Tag_quint32() {
+  return new QMap<QFont::Tag, quint32>();
+}
+
+//  QMap<QFont::Tag, quint32>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_map_put_QMap_QFont__Tag_quint32(
+    QMap<QFont::Tag, quint32> *self,
+    const QFont::Tag *key,
+    unsigned int value) {
+  self->insert(*key, quint32(value));
+}
+
+//  QMap<QFont::Tag, quint32>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_map_size_QMap_QFont__Tag_quint32(
+    const QMap<QFont::Tag, quint32> *self) {
+  return self->size();
+}
+
+//  QMap<QFont::Tag, quint32>: the key at a place
+extern "C" Q_DECL_EXPORT
+QFont::Tag *ritual_cute_map_key_QMap_QFont__Tag_quint32(
+    const QMap<QFont::Tag, quint32> *self,
+    long long index) {
+  return new QFont::Tag(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QFont::Tag, quint32>: the value at a place
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_cute_map_value_QMap_QFont__Tag_quint32(
+    const QMap<QFont::Tag, quint32> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QFont::Tag, quint32>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_map_has_QMap_QFont__Tag_quint32(
+    const QMap<QFont::Tag, quint32> *self,
+    const QFont::Tag *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QFont::Tag, quint32>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_cute_map_get_QMap_QFont__Tag_quint32(
+    const QMap<QFont::Tag, quint32> *self,
+    const QFont::Tag *key) {
+  return self->value(*key);
+}
+
+//  QMap<QFont::Tag, quint32>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_map_drop_QMap_QFont__Tag_quint32(
+    QMap<QFont::Tag, quint32> *self) {
+  delete self;
+}
+
+//  the QMetaType of QMap<QFont::Tag, quint32>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_map_meta_type_QMap_QFont__Tag_quint32() {
+  return new QMetaType(QMetaType::fromType<QMap<QFont::Tag, quint32>>());
+}
+
+//  the QMetaAssociation of QMap<QFont::Tag, quint32>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *
+ritual_cute_map_meta_association_QMap_QFont__Tag_quint32() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QMap<QFont::Tag, quint32>>());
+}
+
+//  QMap<QFont::Tag, float>: QMap<QFont::Tag, float>()
+extern "C" Q_DECL_EXPORT
+QMap<QFont::Tag, float> *ritual_cute_map_make_QMap_QFont__Tag_float() {
+  return new QMap<QFont::Tag, float>();
+}
+
+//  QMap<QFont::Tag, float>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_map_put_QMap_QFont__Tag_float(
+    QMap<QFont::Tag, float> *self,
+    const QFont::Tag *key,
+    float value) {
+  self->insert(*key, float(value));
+}
+
+//  QMap<QFont::Tag, float>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_map_size_QMap_QFont__Tag_float(
+    const QMap<QFont::Tag, float> *self) {
+  return self->size();
+}
+
+//  QMap<QFont::Tag, float>: the key at a place
+extern "C" Q_DECL_EXPORT
+QFont::Tag *ritual_cute_map_key_QMap_QFont__Tag_float(
+    const QMap<QFont::Tag, float> *self,
+    long long index) {
+  return new QFont::Tag(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QFont::Tag, float>: the value at a place
+extern "C" Q_DECL_EXPORT
+float ritual_cute_map_value_QMap_QFont__Tag_float(
+    const QMap<QFont::Tag, float> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QFont::Tag, float>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_map_has_QMap_QFont__Tag_float(
+    const QMap<QFont::Tag, float> *self,
+    const QFont::Tag *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QFont::Tag, float>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+float ritual_cute_map_get_QMap_QFont__Tag_float(
+    const QMap<QFont::Tag, float> *self,
+    const QFont::Tag *key) {
+  return self->value(*key);
+}
+
+//  QMap<QFont::Tag, float>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_map_drop_QMap_QFont__Tag_float(
+    QMap<QFont::Tag, float> *self) {
+  delete self;
+}
+
+//  the QMetaType of QMap<QFont::Tag, float>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_map_meta_type_QMap_QFont__Tag_float() {
+  return new QMetaType(QMetaType::fromType<QMap<QFont::Tag, float>>());
+}
+
+//  the QMetaAssociation of QMap<QFont::Tag, float>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_cute_map_meta_association_QMap_QFont__Tag_float() {
+  return new QMetaAssociation(
+      QMetaAssociation::fromContainer<QMap<QFont::Tag, float>>());
 }

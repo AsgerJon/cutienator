@@ -5,8 +5,8 @@ QtTaskTree::QSequentialTaskTreeRunner binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktreerunner.h, Qt 6.12.0. Changes made here are lost, save
-#  'enqueue', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'enqueue', 'enqueueImpl', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,9 +29,9 @@ class QSequentialTaskTreeRunner(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::QSequentialTaskTreeRunner that has a
-  ritual and that Python can call so far, 6 names in all: 'isRunning',
-  'cancel', 'reset', 'cancelCurrent', 'resetCurrent', 'enqueue'. It can be
-  made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 7 names in all: 'isRunning',
+  'cancel', 'reset', 'cancelCurrent', 'resetCurrent', 'enqueue',
+  'enqueueImpl'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,10 +40,6 @@ class QSequentialTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     'QtTaskTree::QSequentialTaskTreeRunner::~QSequentialTaskTreeRunner()':
     the destructor: Python never removes a C++
     QtTaskTree::QSequentialTaskTreeRunner.
-  - Qt's 'void QtTaskTree::QSequentialTaskTreeRunner::enqueueImpl(const Group
-    &recipe, const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    &doneHandler, CallDone callDone)': names 'QtTaskTree::TreeSetupHandler',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -65,8 +61,9 @@ class QSequentialTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::QSequentialTaskTreeRunner.
   - Each name of Qt's QtTaskTree::QSequentialTaskTreeRunner that has no cute
-    function yet, 'd_func', 'enqueueImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'd_func', holds a function that raises
+    'NotImplementedError', and its docstring says why. 'd_func' gives the
+    private data of the runner, the inside of the class: it stays so.
   - Qt's template taking handlers, 'enqueue', is written by hand: any
     callable of Python is taken, as 'runner.enqueue(recipe, setupHandler,
     doneHandler, callDone)', and None, or leaving it out, is no handler, as
@@ -80,6 +77,14 @@ class QSequentialTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     waits in the queue, then the setup handler until the task tree has
     started and the done handler until Qt removes the task tree. What a
     handler raises is raised where Python next comes back from Qt.
+  - Qt's private inner step of 'enqueue', 'enqueueImpl', is written by
+    hand, as 'runner.enqueueImpl(recipe, setupHandler, doneHandler,
+    callDone)', all four given, as C++ gives its arguments no defaults. Its
+    handlers are Qt's std::function types as they are: the setup handler is
+    called with the task tree, the done handler with the task tree and the
+    'QtTaskTree.DoneWith', and what either gives is let go. None is the
+    empty handler. A function that cannot be called so is refused with
+    'TypeError' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,18 +354,78 @@ class QSequentialTaskTreeRunner(CuteMixin, metaclass=MetaCute):
         'E6QFlagsINS_12CallDoneFlagEE',
         recipe, setupHandler, doneHandler, callDone)
 
-  @staticmethod
-  def enqueueImpl(*__, **_) -> Never:
+  @overload(WAIT['QtTaskTree.Group'], object, object, object)
+  def enqueueImpl(
+      self,
+      recipe: Any,
+      setupHandler: Optional[Callable],
+      doneHandler: Optional[Callable],
+      callDone: Any,
+  ) -> None:
     """
-    Qt's 'void QtTaskTree::QSequentialTaskTreeRunner::enqueueImpl(const Group
-    &recipe, const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    &doneHandler, CallDone callDone)': names 'QtTaskTree::TreeSetupHandler',
-    which has no cute class yet.
+    Calls Qt's private 'void
+    QtTaskTree::QSequentialTaskTreeRunner::enqueueImpl(const Group &recipe,
+    const TreeSetupHandler &setupHandler, const TreeDoneHandler
+    &doneHandler, CallDone callDone)', the inner step of 'enqueue': the
+    recipe is put at the end of the queue, and where no task tree runs, a
+    new one is made of the first recipe there and started at once. The
+    setup handler is called with the task tree as it is about to start, and
+    the done handler when it is done, where 'callDone' says so. Written by
+    hand, on the ritual of 'enqueueImpl' and the rituals written by hand
+    for 'start' of QtTaskTree::QSingleTaskTreeRunner; see
+    'QtTaskTree.QSingleTaskTreeRunner._implHandlers' and
+    'QtTaskTree.QSingleTaskTreeRunner._startForQt'.
+
+    Python holds both handlers while the recipe waits in the queue, then
+    the setup handler until the task tree has started, and the done
+    handler until Qt removes the task tree, done or reset. What a handler
+    raises is raised where Python was, by 'Rituals.keepException'; Qt goes
+    on as after a handler that gave nothing.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qsequentialtasktreerunner.html
+
+    Parameters
+    ----------
+
+    recipe : QtTaskTree.Group
+      Passed on as a value: Qt reads the C++ QtTaskTree::Group, and keeps a
+      copy while the recipe waits. It stays Python's own.
+
+    setupHandler : Optional[Callable]
+      A function Qt calls with the QtTaskTree::QTaskTree about to start;
+      what it gives is let go. None is the empty handler.
+
+    doneHandler : Optional[Callable]
+      A function Qt calls with the QtTaskTree::QTaskTree that is done and
+      the 'QtTaskTree.DoneWith'; what it gives is let go. None is the
+      empty handler.
+
+    callDone : QtTaskTree.CallDone
+      Passed on as its number.
+
+    Raises
+    ------
+
+    TypeException
+      'callDone' is no 'QtTaskTree.CallDone', or a handler is neither None
+      nor something that can be called. Nothing reaches C++ then.
+
+    TypeError
+      A handler cannot be called with what Qt hands it, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.QSequentialTaskTreeRunner.enqueueImpl' has no cute "
-        "function yet. Qt's 'void "
-        "QtTaskTree::QSequentialTaskTreeRunner::enqueueImpl(const Group "
-        "&recipe, const TreeSetupHandler &setupHandler, const "
-        "TreeDoneHandler &doneHandler, CallDone callDone)': names "
-        "'QtTaskTree::TreeSetupHandler', which has no cute class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from . import QtTaskTree
+    Runner = QtTaskTree.QSingleTaskTreeRunner
+    setup, done = Runner._implHandlers(setupHandler, doneHandler)
+    #  void QtTaskTree::QSequentialTaskTreeRunner::enqueueImpl(const Group
+    #      &recipe, const TreeSetupHandler &setupHandler, const
+    #      TreeDoneHandler &doneHandler, CallDone callDone)
+    Runner._startForQt(
+        self,
+        'ritual_ZN10QtTaskTree25QSequentialTaskTreeRunner11enqueueImplERKNS_'
+        '5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEE'
+        'E6QFlagsINS_12CallDoneFlagEE',
+        recipe, setup, done, callDone)

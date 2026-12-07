@@ -5,7 +5,8 @@ QOpcUaEndpointDescription binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuaendpointdescription.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'userIdentityTokensRef', written by hand on 2026-12-07 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from . import QOpcUaApplicationDescription, QOpcUaUserTokenPolicy
@@ -45,13 +46,13 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaEndpointDescription that has a ritual and that
-  Python can call so far, 18 names in all: '__eq__', 'endpointUrl',
+  Python can call so far, 19 names in all: '__eq__', 'endpointUrl',
   'setEndpointUrl', 'server', 'serverRef', 'setServer', 'serverCertificate',
   'setServerCertificate', 'securityMode', 'setSecurityMode',
   'securityPolicy', 'setSecurityPolicy', 'userIdentityTokens',
   'setUserIdentityTokens', 'transportProfileUri', 'setTransportProfileUri',
-  'securityLevel', 'setSecurityLevel'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'securityLevel', 'setSecurityLevel', 'userIdentityTokensRef'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,9 +63,6 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaEndpointDescription::~QOpcUaEndpointDescription()': the
     destructor: Python removes its C++ QOpcUaEndpointDescription by it, and
     has no other use for it.
-  - Qt's 'QList<QOpcUaUserTokenPolicy>
-    &QOpcUaEndpointDescription::userIdentityTokensRef()': gives
-    'QList<QOpcUaUserTokenPolicy>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -83,9 +81,14 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaEndpointDescription back gives a copy the
     ritual made for Python, in a new cute QOpcUaEndpointDescription.
-  - Each name of Qt's QOpcUaEndpointDescription that has no cute function
-    yet, 'userIdentityTokensRef', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'userIdentityTokensRef' is written by hand: it gives the cute
+    'QList[QOpcUaUserTokenPolicy]' standing for the list this object
+    holds, not a copy, and a change made through it changes this object,
+    as C++'s reference does. As in C++, it is the list this object holds at
+    the call: Qt shares what a copy of this object holds until one of the
+    two is changed, so a list asked for before this object was copied and
+    then changed stands for what the copy holds, and must not be used once
+    the copy is gone.
   """
 
   #  The enums Qt writes inside QOpcUaEndpointDescription, each a class in
@@ -614,18 +617,31 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     from . import QOpcUaApplicationDescription
     return QOpcUaApplicationDescription._cuteAt(address)
 
-  @staticmethod
-  def userIdentityTokensRef(*__, **_) -> Never:
+  def userIdentityTokensRef(self) -> QList[QOpcUaUserTokenPolicy]:
     """
-    Qt's 'QList<QOpcUaUserTokenPolicy>
-    &QOpcUaEndpointDescription::userIdentityTokensRef()': gives
-    'QList<QOpcUaUserTokenPolicy>', which has no cute class yet.
+    Calls Qt's 'QList<QOpcUaUserTokenPolicy>
+    &QOpcUaEndpointDescription::userIdentityTokensRef()'. Written by hand
+    on 2026-12-07: Qt gives the list this object holds, not a copy, and so
+    does this function.
+
+    Qt's own words, under 'userIdentityTokensRef':
+    https://doc.qt.io/qt-6/qopcuaendpointdescription.html
+
+    Returns
+    -------
+
+    QList[QOpcUaUserTokenPolicy]
+      The cute list standing for the list this QOpcUaEndpointDescription
+      holds itself: a change made through it, as 'append', changes this
+      QOpcUaEndpointDescription, as in C++. It keeps this object alive
+      while it is held, and Python never removes the C++ list.
     """
-    raise NotImplementedError(
-        "'QOpcUaEndpointDescription.userIdentityTokensRef' has no cute "
-        "function yet. Qt's 'QList<QOpcUaUserTokenPolicy> "
-        "&QOpcUaEndpointDescription::userIdentityTokensRef()': gives "
-        "'QList<QOpcUaUserTokenPolicy>', which has no cute class yet.")
+    #  QList<QOpcUaUserTokenPolicy>
+    #      &QOpcUaEndpointDescription::userIdentityTokensRef()
+    address = self.uglySide.call(
+        'ritual_ZN25QOpcUaEndpointDescription21userIdentityTokensRefEv',
+    )
+    return QList[QOpcUaUserTokenPolicy]._cuteInside(address, self)
 
 
 #  Qt's 'QList<QOpcUaEndpointDescription>': the list of

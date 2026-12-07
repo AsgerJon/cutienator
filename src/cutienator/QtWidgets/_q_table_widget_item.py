@@ -4,7 +4,9 @@ QTableWidgetItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost, save
+#  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -89,6 +91,13 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTableWidgetItem back gives a copy the ritual made
     for Python, in a new cute QTableWidgetItem.
+  - Where Qt declares 'int role', 'data' and 'setData' take a member of
+    'Qt.ItemDataRole', as 'item.data(Qt.ToolTipRole)', and a whole number,
+    as a role of a program's own, 'Qt.UserRole + 1': written by hand on
+    2026-12-07. 'setTextAlignment' takes a value of 'Qt.AlignmentFlag' by
+    Qt's own 'setTextAlignment(Qt::AlignmentFlag)', and a join with members
+    of other enums, 'CuteJoin', by 'setTextAlignment(int)', as C++ does.
+    A number out of the range of Qt's 'int' raises 'OverflowError'.
   """
 
   #  The enums Qt writes inside QTableWidgetItem, each a class in here as in
@@ -503,18 +512,22 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
-  @overload(int)
-  def data(self, role: int) -> QVariant:
+  @overload(Qt.ItemDataRole)
+  def data(self, role: Qt.ItemDataRole) -> QVariant:
     """
-    Calls Qt's 'QVariant QTableWidgetItem::data(int role) const'.
+    Calls Qt's 'QVariant QTableWidgetItem::data(int role) const' with a
+    role Qt names, as 'item.data(Qt.ToolTipRole)'. Written by hand on
+    2026-12-07: Qt declares an 'int' where its callers pass a member of
+    'Qt::ItemDataRole', and C++ makes the number of the member unasked.
 
     Qt's own words: https://doc.qt.io/qt-6/qtablewidgetitem.html#data
 
     Parameters
     ----------
 
-    role : int
-      Passed on as it is.
+    role : Qt.ItemDataRole
+      Passed on as its number, through the form taking the number, which
+      refuses a number out of the range of Qt's 'int'.
 
     Returns
     -------
@@ -522,6 +535,42 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
+    #  QVariant QTableWidgetItem::data(int role) const
+    return QTableWidgetItem.data(self, role.value)
+
+  @overload(int)
+  def data(self, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QTableWidgetItem::data(int role) const' with a
+    role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtablewidgetitem.html#data
+
+    Parameters
+    ----------
+
+    role : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
+    """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QTableWidgetItem::data' takes a role in an 'int',
+      from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  QVariant QTableWidgetItem::data(int role) const
     ritual = 'ritual_ZNK16QTableWidgetItem4dataEi'
     if self.uglySide.isOurs():
@@ -789,8 +838,20 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     alignment : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Raises
+    ------
+
+    OverflowError
+      'alignment' is out of the range of Qt's 'int', -2 ** 31 to
+      2 ** 31 - 1: it is refused, not cut to other flags.
     """
+    if not -2 ** 31 <= alignment < 2 ** 31:
+      infoSpec = """Qt's 'QTableWidgetItem::setTextAlignment' takes flags in
+      an 'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, alignment)
+      raise OverflowError(' '.join(info.split()))
     #  void QTableWidgetItem::setTextAlignment(int alignment)
     self.uglySide.call(
         'ritual_ZN16QTableWidgetItem16setTextAlignmentEi', alignment,
@@ -898,11 +959,37 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
         self._valueOf(size),
     )
 
+  @overload(Qt.ItemDataRole, QVariant)
+  def setData(self, role: Qt.ItemDataRole, value: QVariant) -> None:
+    """
+    Calls Qt's 'void QTableWidgetItem::setData(int role, const QVariant
+    &value)' with a role Qt names, as 'item.setData(Qt.ToolTipRole,
+    value)'. Written by hand on 2026-12-07: Qt declares an 'int' where its
+    callers pass a member of 'Qt::ItemDataRole', and C++ makes the number
+    of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtablewidgetitem.html#setData
+
+    Parameters
+    ----------
+
+    role : Qt.ItemDataRole
+      Passed on as its number, through the form taking the number, which
+      refuses a number out of the range of Qt's 'int'.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QTableWidgetItem::setData(int role, const QVariant &value)
+    QTableWidgetItem.setData(self, role.value, value)
+
   @overload(int, QVariant)
   def setData(self, role: int, value: QVariant) -> None:
     """
     Calls Qt's 'void QTableWidgetItem::setData(int role, const QVariant
-    &value)'.
+    &value)' with a role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtablewidgetitem.html#setData
 
@@ -910,12 +997,24 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     role : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
 
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
     """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QTableWidgetItem::setData' takes a role in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  void QTableWidgetItem::setData(int role, const QVariant &value)
     ritual = 'ritual_ZN16QTableWidgetItem7setDataEiRK8QVariant'
     if self.uglySide.isOurs():

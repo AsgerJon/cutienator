@@ -4,7 +4,9 @@ Qt3DCore::QGeometryView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qgeometryview.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qgeometryview.h, Qt 6.12.0. Changes made here are lost, save
+#  'geometryFactory', 'setGeometryFactory', written by hand on 2026-12-07
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -87,7 +89,8 @@ class QGeometryView(Qt3DCore.QNode):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DCore::QGeometryView that has no cute function yet,
     'geometryFactory', 'setGeometryFactory', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'NotImplementedError', and its docstring says why: Qt declares the two
+    and defines them nowhere, in its source or in its library.
   """
 
   #  The enums Qt writes inside Qt3DCore::QGeometryView, each a class in here
@@ -962,42 +965,38 @@ class QGeometryView(Qt3DCore.QNode):
   def geometryFactory(*__, **_) -> Never:
     """
     Qt's 'QGeometryFactoryPtr Qt3DCore::QGeometryView::geometryFactory()
-    const': cannot be called and cannot be called through the meta-object and
-    cannot be copied: no header file has its code, Qt's source does not mark
-    it or its class for use from outside Qt or writes it 'inline' or nowhere,
-    and it is no signal, slot or invokable function giving back nothing, of a
-    class built on QObject, and Qt's source has no code for it that could be
-    told from the rest.
+    const': Qt declares it and defines it nowhere, so there is nothing to
+    call and nothing to copy. Looked at by hand on 2026-12-07: Qt's
+    source names it once, in its declaration,
+    qt3d/src/core/geometry/qgeometryview.h, line 70; neither
+    qgeometryview.cpp nor any other file of Qt's source writes its code,
+    and QGeometryViewPrivate (qgeometryview_p.h) holds no factory.
+    Qt's library libQt63DCore has no such function either (nm, on
+    gcheap): of QGeometryFactory it exports the destructor alone.
     """
     raise NotImplementedError(
         "'Qt3DCore.QGeometryView.geometryFactory' has no cute function yet. "
         "Qt's 'QGeometryFactoryPtr "
-        "Qt3DCore::QGeometryView::geometryFactory() const': cannot be "
-        "called and cannot be called through the meta-object and cannot be "
-        "copied: no header file has its code, Qt's source does not mark it "
-        "or its class for use from outside Qt or writes it 'inline' or "
-        "nowhere, and it is no signal, slot or invokable function giving "
-        "back nothing, of a class built on QObject, and Qt's source has no "
-        "code for it that could be told from the rest.")
+        "Qt3DCore::QGeometryView::geometryFactory() const' is declared in "
+        "qt3d/src/core/geometry/qgeometryview.h, line 70, and defined "
+        "nowhere in Qt's source or library: there is nothing to call.")
 
   @staticmethod
   def setGeometryFactory(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QGeometryView::setGeometryFactory(const
-    QGeometryFactoryPtr &factory)': cannot be called and cannot be called
-    through the meta-object and cannot be copied: no header file has its
-    code, Qt's source does not mark it or its class for use from outside Qt
-    or writes it 'inline' or nowhere, and it is no signal, slot or invokable
-    function giving back nothing, of a class built on QObject, and Qt's
-    source has no code for it that could be told from the rest.
+    QGeometryFactoryPtr &factory)': Qt declares it and defines it nowhere,
+    so there is nothing to call and nothing to copy. Looked at by hand on
+    2026-12-07: Qt's source names it once, in its declaration,
+    qt3d/src/core/geometry/qgeometryview.h, line 71; neither
+    qgeometryview.cpp nor any other file of Qt's source writes its code,
+    and QGeometryViewPrivate (qgeometryview_p.h) has no member it could
+    set. Qt's library libQt63DCore has no such function either (nm, on
+    gcheap).
     """
     raise NotImplementedError(
         "'Qt3DCore.QGeometryView.setGeometryFactory' has no cute function "
         "yet. Qt's 'void Qt3DCore::QGeometryView::setGeometryFactory(const "
-        "QGeometryFactoryPtr &factory)': cannot be called and cannot be "
-        "called through the meta-object and cannot be copied: no header "
-        "file has its code, Qt's source does not mark it or its class for "
-        "use from outside Qt or writes it 'inline' or nowhere, and it is no "
-        "signal, slot or invokable function giving back nothing, of a class "
-        "built on QObject, and Qt's source has no code for it that could be "
-        "told from the rest.")
+        "QGeometryFactoryPtr &factory)' is declared in "
+        "qt3d/src/core/geometry/qgeometryview.h, line 71, and defined "
+        "nowhere in Qt's source or library: there is nothing to call.")

@@ -4,7 +4,9 @@ QOpenGLTimeMonitor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost,
+#  save 'waitForIntervals', 'waitForSamples', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -37,10 +39,11 @@ class QOpenGLTimeMonitor(QObject):
   -----------
 
   Every function of Qt's QOpenGLTimeMonitor that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'setSampleCount',
+  can call so far, 14 names in all: 'metaObject', 'tr', 'setSampleCount',
   'sampleCount', 'create', 'destroy', 'isCreated', 'objectIds',
-  'recordSample', 'isResultAvailable', 'reset', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'recordSample', 'isResultAvailable', 'reset', 'd_func',
+  'waitForIntervals', 'waitForSamples'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,10 +54,6 @@ class QOpenGLTimeMonitor(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpenGLTimeMonitor::~QOpenGLTimeMonitor()': the destructor: Python
     never removes a C++ QOpenGLTimeMonitor.
-  - Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForSamples() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()
     const': takes in Python what 'QOpenGLTimeMonitorPrivate
     *QOpenGLTimeMonitor::d_func()' takes.
@@ -78,9 +77,11 @@ class QOpenGLTimeMonitor(QObject):
   - Qt tells when it has removed the C++ QOpenGLTimeMonitor. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOpenGLTimeMonitor that has no cute function yet,
-    'waitForIntervals', 'waitForSamples', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's functions giving a QList<GLuint64>, 'waitForIntervals',
+    'waitForSamples', are written by hand, on hand rituals copying the
+    numbers into the QList<quint64> of the cute QList['quint64']: GLuint64
+    is on Linux another type of C++ than quint64. Called on a time monitor
+    that is not created, they raise 'RuntimeError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,24 +362,76 @@ class QOpenGLTimeMonitor(QObject):
     #  QOpenGLTimeMonitorPrivate *QOpenGLTimeMonitor::d_func()
     return self.uglySide.call('ritual_ZN18QOpenGLTimeMonitor6d_funcEv')
 
-  @staticmethod
-  def waitForIntervals(*__, **_) -> Never:
+  def waitForIntervals(self) -> QList['quint64']:
     """
-    Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTimeMonitor.waitForIntervals' has no cute function yet. "
-        "Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() "
-        "const': gives a type Python has no way to take yet.")
+    Calls Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals()
+    const': the time between each two samples, in nanoseconds, one fewer
+    than the samples. Written by hand, on the hand ritual
+    'ritual_cute_time_monitor_intervals', which copies the numbers into a
+    QList<quint64>: Qt's GLuint64 is on Linux another type of C++ than
+    quint64, though both are whole numbers of 64 bits.
 
-  @staticmethod
-  def waitForSamples(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltimemonitor.html#waitForIntervals
+
+    Blocks, as in Qt, until OpenGL has the results; 'isResultAvailable'
+    tells whether it has.
+
+    Returns
+    -------
+
+    QList['quint64']
+      A new cute list of the numbers Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The time monitor is not created ('isCreated' gives False): Qt would
+      read timers 'create' makes, and a list of minus one element.
     """
-    Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForSamples() const': gives
-    a type Python has no way to take yet.
+    #  QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() const
+    if not self.isCreated():
+      infoSpec = """QOpenGLTimeMonitor.waitForIntervals reads the timers
+      'create' makes, in a current OpenGL context; this time monitor is not
+      created."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    address = self.uglySide.call('ritual_cute_time_monitor_intervals')
+    return QList['quint64']._cuteOwning(address)
+
+  def waitForSamples(self) -> QList['quint64']:
     """
-    raise NotImplementedError(
-        "'QOpenGLTimeMonitor.waitForSamples' has no cute function yet. Qt's "
-        "'QList<GLuint64> QOpenGLTimeMonitor::waitForSamples() const': "
-        "gives a type Python has no way to take yet.")
+    Calls Qt's 'QList<GLuint64> QOpenGLTimeMonitor::waitForSamples()
+    const': the time stamp of each sample recorded, in nanoseconds.
+    Written by hand, on the hand ritual 'ritual_cute_time_monitor_samples',
+    which copies the numbers into a QList<quint64>: Qt's GLuint64 is on
+    Linux another type of C++ than quint64, though both are whole numbers
+    of 64 bits.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltimemonitor.html#waitForSamples
+
+    Blocks, as in Qt, until OpenGL has the results; 'isResultAvailable'
+    tells whether it has.
+
+    Returns
+    -------
+
+    QList['quint64']
+      A new cute list of the numbers Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The time monitor is not created ('isCreated' gives False): Qt would
+      ask OpenGL through functions 'create' resolves.
+    """
+    #  QList<GLuint64> QOpenGLTimeMonitor::waitForSamples() const
+    if not self.isCreated():
+      infoSpec = """QOpenGLTimeMonitor.waitForSamples reads the timers
+      'create' makes, in a current OpenGL context; this time monitor is not
+      created."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    address = self.uglySide.call('ritual_cute_time_monitor_samples')
+    return QList['quint64']._cuteOwning(address)

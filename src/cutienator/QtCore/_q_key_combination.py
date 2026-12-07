@@ -4,7 +4,9 @@ QKeyCombination binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qnamespace.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qnamespace.h, Qt 6.12.0. Changes made here are lost, save
+#  '__index__', '__int__', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,17 +34,15 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QKeyCombination that has a ritual and that Python
-  can call so far, 6 names in all: 'keyboardModifiers', 'key',
-  'fromCombined', 'toCombined', '__eq__', '__ne__'. It can be made from
-  Python, in 4 ways; see '__init__'. The data members of Qt's QKeyCombination
-  that Python can read are attributes, 1 in all: 'combination'; see the
-  section 'NAMESPACE'.
+  can call so far, 8 names in all: 'keyboardModifiers', 'key',
+  'fromCombined', 'toCombined', '__eq__', '__ne__', '__int__', '__index__'.
+  It can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QKeyCombination that Python can read are attributes, 1 in all:
+  'combination'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QKeyCombination::operator int() const': an operator Python has
-    no name for.
   - Qt's 'QKeyCombination::~QKeyCombination()': the destructor: Python
     removes its C++ QKeyCombination by it, and has no other use for it.
 
@@ -63,6 +63,12 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QKeyCombination back gives a copy the ritual made for
     Python, in a new cute QKeyCombination.
+  - Qt's 'operator int()', which C++ calls by itself wherever an int is
+    taken, is written by hand: 'int(combination)', and every use of a whole
+    number in Python, as 'hex(combination)', give the key and the modifiers
+    in one number, as 'toCombined' does. Qt deprecates it since Qt 6.0 and
+    says to use QKeyCombination instead of the int; it is kept, as all Qt
+    deprecates.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +225,28 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QKeyCombination:
     """As '__copy__': C++ copies a QKeyCombination whole."""
     return QKeyCombination(self)
+
+  def __int__(self) -> int:
+    """
+    Calls Qt's 'int QKeyCombination::operator int() const', which C++ calls
+    by itself wherever an int is taken: 'int(combination)', the key and the
+    modifiers in one number. Written by hand. Qt deprecates it since Qt 6.0:
+    "Use QKeyCombination instead of int"; 'toCombined' gives the same.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qkeycombination.html#operator int
+    """
+    #  int QKeyCombination::operator int() const
+    return self.uglySide.call('ritual_ZNK15QKeyCombinationcviEv')
+
+  def __index__(self) -> int:
+    """
+    As '__int__', Qt's 'int QKeyCombination::operator int() const': a
+    QKeyCombination is taken wherever Python takes a whole number, as
+    'hex(combination)'. Written by hand; Qt deprecates it since Qt 6.0.
+    """
+    #  int QKeyCombination::operator int() const
+    return self.uglySide.call('ritual_ZNK15QKeyCombinationcviEv')
 
   @overload(THIS)
   def __eq__(self, rhs: QKeyCombination) -> bool:

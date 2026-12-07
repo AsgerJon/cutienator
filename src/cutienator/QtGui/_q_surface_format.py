@@ -4,7 +4,9 @@ QSurfaceFormat binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qsurfaceformat.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qsurfaceformat.h, Qt 6.12.0. Changes made here are lost, save
+#  'version', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -43,7 +45,7 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSurfaceFormat that has a ritual and that Python can
-  call so far, 43 names in all: 'setDepthBufferSize', 'depthBufferSize',
+  call so far, 44 names in all: 'setDepthBufferSize', 'depthBufferSize',
   'setStencilBufferSize', 'stencilBufferSize', 'setRedBufferSize',
   'redBufferSize', 'setGreenBufferSize', 'greenBufferSize',
   'setBlueBufferSize', 'blueBufferSize', 'setAlphaBufferSize',
@@ -53,10 +55,10 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   'minorVersion', 'setVersion', 'stereo', 'setStereo', 'setOptions',
   'setOption', 'testOption', 'options', 'swapInterval', 'setSwapInterval',
   'colorSpace', 'setColorSpace', 'setDefaultFormat', 'defaultFormat',
-  'detach', 'equals', '__eq__', '__ne__', '__rlshift__'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QSurfaceFormat
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  'detach', 'equals', '__eq__', '__ne__', '__rlshift__', 'version'. It can
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSurfaceFormat that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +67,6 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QSurfaceFormat::~QSurfaceFormat()': the destructor: Python removes
     its C++ QSurfaceFormat by it, and has no other use for it.
-  - Qt's 'std::pair<int, int> QSurfaceFormat::version() const': gives a type
-    Python has no way to take yet.
   - Qt's 'writes the data member QSurfaceFormatPrivate * QSurfaceFormat::d':
     a data member of a type Python has no way to hand over yet.
 
@@ -87,9 +87,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSurfaceFormat back gives a copy the ritual made for
     Python, in a new cute QSurfaceFormat.
-  - Each name of Qt's QSurfaceFormat that has no cute function yet,
-    'version', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'version', which gives a std::pair, is written by hand: it gives
+    a tuple, 'major, minor = format.version()'.
   """
 
   #  The enums Qt writes inside QSurfaceFormat, each a class in here as in
@@ -1067,13 +1066,32 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     #  void QSurfaceFormat::detach()
     self.uglySide.call('ritual_ZN14QSurfaceFormat6detachEv')
 
-  @staticmethod
-  def version(*__, **_) -> Never:
+  def version(self) -> tuple:
     """
-    Qt's 'std::pair<int, int> QSurfaceFormat::version() const': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'std::pair<int, int> QSurfaceFormat::version() const':
+    the major and the minor version of OpenGL asked for, as a tuple,
+    'major, minor = format.version()'. Written by hand: the ritual gives
+    the std::pair Qt gave back, which Python reads and removes.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfaceformat.html#version
+
+    Returns
+    -------
+
+    tuple
+      The major version and the minor version, as 'majorVersion' and
+      'minorVersion' give them.
     """
-    raise NotImplementedError(
-        "'QSurfaceFormat.version' has no cute function yet. Qt's "
-        "'std::pair<int, int> QSurfaceFormat::version() const': gives a "
-        "type Python has no way to take yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    #  std::pair<int, int> QSurfaceFormat::version() const
+    address = self.uglySide.call('ritual_ZNK14QSurfaceFormat7versionEv')
+    try:
+      #  A std::pair of two 'int' holds 'first' and then 'second', side by
+      #  side, as two 'int' in a row, with every compiler Qt is built by.
+      pair = (ctypes.c_int * 2).from_address(address)
+      return pair[0], pair[1]
+    finally:
+      Rituals.callFrom(
+          'QtGui', 'ritual_drop_QSurfaceFormat__std_pair_int_int', address)

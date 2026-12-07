@@ -65,6 +65,9 @@
     "ritual_ZN14QWebEngineView8findTextERK7QString6QFlagsIN14QWebEnginePage8FindFlagEERKSt8functionIFvRK24QWebEngineFindTextResultEE": [
       "nothing", "address", "text", "int", "address"
     ],
+    "ritual_cute_web_engine_view_find_text": [
+      "nothing", "address", "text", "int", "address", "address", "address"
+    ],
     "ritual_ZNK14QWebEngineView8sizeHintEv": ["address", "address"],
     "ritual_ZNK14QWebEngineView8settingsEv": ["address", "address"],
     "ritual_ZN14QWebEngineView25createStandardContextMenuEv": [

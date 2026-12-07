@@ -4,7 +4,9 @@ QAbstractConcatenable binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstringbuilder.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstringbuilder.h, Qt 6.12.0. Changes made here are lost, save
+#  'convertFromAscii', 'convertFromUtf8', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,8 +46,9 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractConcatenable that has a ritual and that
-  Python can call so far, 1 name in all: 'appendLatin1To'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  Python can call so far, 3 names in all: 'convertFromUtf8',
+  'convertFromAscii', 'appendLatin1To'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,12 +56,6 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
   - Qt's 'QAbstractConcatenable::~QAbstractConcatenable()': the destructor:
     Python removes its C++ QAbstractConcatenable by it, and has no other use
     for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 6 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet.
 
   What to expect
   --------------
@@ -72,9 +69,11 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QAbstractConcatenable back gives a copy the ritual
     made for Python, in a new cute QAbstractConcatenable.
-  - Each name of Qt's QAbstractConcatenable that has no cute function yet,
-    'convertFromAscii', 'convertFromUtf8', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's functions taking a reference to a pointer, 'convertFromAscii' and
+    'convertFromUtf8', are written by hand, on the rituals of 2026-11-25:
+    the pointer Qt moves on is a QChar, and the place Qt leaves it at is
+    given back, as 'out = QAbstractConcatenable.convertFromAscii("a",
+    out)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,25 +224,145 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def convertFromAscii(*__, **_) -> Never:
+  @overload(str, QChar)
+  def convertFromAscii(a: str, out: QChar) -> QChar:
     """
-    Qt's 'void QAbstractConcatenable::convertFromAscii(char a, QChar *&out)':
-    takes or gives a type that cannot be passed yet: QChar *&.
+    Writes one letter at 'out' and gives the place after it, as Qt's
+    'void QAbstractConcatenable::convertFromAscii(char a, QChar *&out)'
+    writes it and moves 'out' on: 'out =
+    QAbstractConcatenable.convertFromAscii("a", out)'. Written by hand,
+    on the ritual of 2026-11-25.
+
+    'out' is the QChar where the letter goes, as one in the letters of a
+    QString that 'QString.data' gives; Qt writes over it, as in C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractconcatenable.html#convertFromAscii
+
+    Parameters
+    ----------
+
+    a : str
+      The letter, C++'s 'char': one letter up to U+00FF, written as Qt's
+      QLatin1Char of it.
+
+    out : QChar
+      Where the letter goes. Qt reads and writes the pointer: C++'s
+      nullptr is refused, as Qt writes there at once.
+
+    Returns
+    -------
+
+    QChar
+      The QChar right after the one written, where Qt left 'out': a cute
+      object standing for that place, which Python does not own.
+
+    Raises
+    ------
+
+    ValueError
+      'a' is not one letter, or a letter beyond U+00FF, which is no
+      'char'. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QAbstractConcatenable.convertFromAscii' has no cute function yet. "
-        "Qt's 'void QAbstractConcatenable::convertFromAscii(char a, QChar "
-        "*&out)': takes or gives a type that cannot be passed yet: QChar *&."
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    if len(a) != 1 or ord(a) > 0xff:
+      infoSpec = """Qt's 'QAbstractConcatenable::convertFromAscii' takes
+      one 'char', and a str stands for one only where it is one letter up
+      to U+00FF: %r is none."""
+      raise ValueError(' '.join((infoSpec % a).split()))
+    #  Qt's reference to a pointer is the address of a pointer Python
+    #  holds for the call, and reads afterwards. The QChar stays where
+    #  it is, and whose it is.
+    cell = ctypes.c_void_p(CuteMixin._valueOf(out))
+    #  static void QAbstractConcatenable::convertFromAscii(char a, QChar
+    #      *&out)
+    Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN21QAbstractConcatenable16convertFromAsciiEcRP5QChar',
+        a.encode('latin-1'), ctypes.addressof(cell),
     )
+    from . import QChar as Letter
+    return Letter._cuteAt(cell.value)
 
   @staticmethod
-  def convertFromUtf8(*__, **_) -> Never:
+  @overload(WAIT['QByteArrayView'], QChar)
+  @overload(bytes, QChar)
+  @overload(bytearray, QChar)
+  def convertFromUtf8(in_: object, out: QChar) -> QChar:
     """
-    Qt's 'void QAbstractConcatenable::convertFromUtf8(QByteArrayView in,
-    QChar *&out)': takes or gives a type that cannot be passed yet: QChar *&.
+    Writes the text of UTF-8 bytes at 'out', letter after letter, and
+    gives the place after the last, as Qt's 'void
+    QAbstractConcatenable::convertFromUtf8(QByteArrayView in, QChar
+    *&out)' writes it and moves 'out' on: 'out =
+    QAbstractConcatenable.convertFromUtf8(b"caf\\xc3\\xa9", out)'.
+    Written by hand, on the ritual of 2026-11-25.
+
+    'out' is the QChar where the first letter goes, as one in the letters
+    of a QString that 'QString.data' gives. As in C++, there has to be
+    room there for as many letters as 'in_' has bytes, which is the most
+    Qt can write: Python cannot know how much room there is. A byte that
+    is no UTF-8 is written as U+FFFD, as Qt does.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractconcatenable.html#convertFromUtf8
+
+    Parameters
+    ----------
+
+    in_ : object
+      The bytes: a QByteArrayView, or bytes or a bytearray, of which a
+      QByteArrayView is made for the call (QByteArrayView.fromArray).
+
+    out : QChar
+      Where the first letter goes. Qt reads and writes the pointer:
+      C++'s nullptr is refused, as Qt writes there.
+
+    Returns
+    -------
+
+    QChar
+      The QChar right after the last one written, where Qt left 'out': a
+      cute object standing for that place, which Python does not own. The
+      one given, where 'in_' is empty.
     """
-    raise NotImplementedError(
-        "'QAbstractConcatenable.convertFromUtf8' has no cute function yet. "
-        "Qt's 'void QAbstractConcatenable::convertFromUtf8(QByteArrayView "
-        "in, QChar *&out)': takes or gives a type that cannot be passed "
-        "yet: QChar *&.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QByteArrayView, QChar as Letter
+    if not isinstance(in_, QByteArrayView):
+      #  The view reads the bytes where they are, and keeps them.
+      in_ = QByteArrayView.fromArray(in_)
+    #  Qt's reference to a pointer is the address of a pointer Python
+    #  holds for the call, and reads afterwards.
+    cell = ctypes.c_void_p(CuteMixin._valueOf(out))
+    #  static void QAbstractConcatenable::convertFromUtf8(QByteArrayView
+    #      in, QChar *&out)
+    Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN21QAbstractConcatenable15convertFromUtf8E14QByteArrayVi'
+        'ewRP5QChar',
+        CuteMixin._valueOf(in_), ctypes.addressof(cell),
+    )
+    return Letter._cuteAt(cell.value)
+
+  @staticmethod
+  @overload(str, QChar)
+  def convertFromUtf8(in_: str, out: QChar) -> Never:
+    """
+    Refuses a str: Qt's 'QAbstractConcatenable::convertFromUtf8' takes
+    bytes of UTF-8, and a str is text already. Written by hand, as a
+    signature of its own: left to itself, worktoy hands a str on as its
+    bytes in UTF-8.
+
+    Raises
+    ------
+
+    TypeError
+      Always. Nothing reaches C++.
+    """
+    infoSpec = """Qt's 'QAbstractConcatenable::convertFromUtf8' takes bytes
+    of UTF-8, a QByteArrayView, bytes or a bytearray, not a str, which is
+    text already."""
+    raise TypeError(' '.join(infoSpec.split()))

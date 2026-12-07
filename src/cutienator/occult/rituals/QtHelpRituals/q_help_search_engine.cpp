@@ -2,7 +2,9 @@
 //  QtHelp/qhelpsearchengine.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  the config header of QtTools is included before the first #if,
 //  as QT_CONFIG(fullqthelp) is defined there. Kept as it is when
-//  the generator runs again.
+//  the generator runs again. Changes made here are lost, save
+//  ritual_cute_help_search_engine_hits, written by hand on 2026-12-07 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
@@ -454,4 +456,35 @@ void ritual_set_17QHelpSearchEngine1d(
   self->d = value;
 }
 
+#endif  // QT_CONFIG(fullqthelp)
+
+//  QList<SearchHit> QHelpSearchEngine::hits(int start, int end) const,
+//  written by hand on 2026-12-07, for QHelpSearchEngine.hits: Qt's
+//  SearchHit is QPair<QString, QString>, the URL of a document and its
+//  title. The pairs are given as one QStringList, each URL followed by its
+//  title, as a list of pairs has no cute class and a QStringList has.
+//  Python reads it as a cute QStringList, pairs the texts up again, and
+//  removes it. Qt deprecates the function since 5.9, and keeps it while
+//  QT_DEPRECATED_SINCE(5, 9) holds, as the ritual does.
+#if QT_CONFIG(fullqthelp)
+#if QT_DEPRECATED_SINCE(5, 9)
+#include <QtCore/qstringlist.h>
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_cute_help_search_engine_hits(
+    const QHelpSearchEngine *self,
+    int start,
+    int end) {
+  QT_WARNING_PUSH
+  QT_WARNING_DISABLE_DEPRECATED
+  const QList<QHelpSearchEngine::SearchHit> hits = self->hits(start, end);
+  QT_WARNING_POP
+  QStringList *flat = new QStringList();
+  flat->reserve(hits.size() * 2);
+  for (const QHelpSearchEngine::SearchHit &hit : hits) {
+    flat->append(hit.first);
+    flat->append(hit.second);
+  }
+  return flat;
+}
+#endif  // QT_DEPRECATED_SINCE(5, 9)
 #endif  // QT_CONFIG(fullqthelp)

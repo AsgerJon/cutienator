@@ -58,6 +58,9 @@
     "ritual_take_QHelpSearchEngine": ["bool", "address", "chars", "address"],
     "ritual_method_list_QHelpSearchEngine": ["address"],
     "ritual_get_17QHelpSearchEngine1d": ["address", "address"],
-    "ritual_set_17QHelpSearchEngine1d": ["nothing", "address", "address"]
+    "ritual_set_17QHelpSearchEngine1d": ["nothing", "address", "address"],
+    "ritual_cute_help_search_engine_hits": [
+      "address", "address", "int", "int"
+    ]
   }
 }

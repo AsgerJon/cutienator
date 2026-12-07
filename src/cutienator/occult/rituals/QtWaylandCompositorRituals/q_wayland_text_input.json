@@ -13,6 +13,49 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN17QWaylandTextInput6d_funcEv": ["address", "address"],
-    "ritual_ZNK17QWaylandTextInput6d_funcEv": ["address", "address"]
+    "ritual_ZNK17QWaylandTextInput6d_funcEv": ["address", "address"],
+    "ritual_cute_text_input_new": ["address", "address", "address"],
+    "ritual_cute_text_input_add": [
+      "bool", "address", "address", "unsigned int", "int"
+    ],
+    "ritual_cute_text_input_focus": ["address", "address"],
+    "ritual_cute_text_input_focus_surface_destroyed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_text_input_input_method_query": [
+      "address", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_text_input_interface": ["address"],
+    "ritual_cute_text_input_interface_name": ["address"],
+    "ritual_cute_text_input_is_surface_enabled": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_text_input_send_input_method_event": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_text_input_send_input_panel_state": [
+      "nothing", "address"
+    ],
+    "ritual_cute_text_input_send_key_event": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_text_input_send_locale": ["nothing", "address"],
+    "ritual_cute_text_input_send_modifiers_map": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_text_input_send_text_direction": ["nothing", "address"],
+    "ritual_cute_text_input_set_focus": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_text_input_surface_disabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_text_input_surface_enabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_text_input_update_input_method": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_text_input_tr": ["text", "chars", "chars", "int"]
   }
 }

@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qvariantanimation.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qvariantanimation.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK17QVariantAnimation10metaObjectEv": ["address", "address"],
@@ -99,6 +100,16 @@
     "ritual_drop_QVariantAnimation__QBindable_int": ["nothing", "address"],
     "ritual_drop_QVariantAnimation__QBindable_QEasingCurve": [
       "nothing", "address"
+    ],
+    "ritual_cute_variant_animation_key_count": ["long long", "address"],
+    "ritual_cute_variant_animation_key_step": [
+      "double", "address", "long long"
+    ],
+    "ritual_cute_variant_animation_key_value": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_variant_animation_set_key_values": [
+      "nothing", "address", "address", "address", "long long"
     ]
   }
 }

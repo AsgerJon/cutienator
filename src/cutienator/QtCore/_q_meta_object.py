@@ -6,7 +6,11 @@ QMetaObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
 #  'staticMetaObject', 'invokeMethodCallableHelper', written by hand on
-#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-06, and '__cast_as__', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt. Also written by hand on
+#  2026-12-07, in the class QMetaObject.Connection written inside:
+#  '__bool__', which ClassGenerator does not keep, as it keeps functions
+#  of the outer class alone: put it back by hand after a class run.
 from __future__ import annotations
 
 import ctypes
@@ -107,6 +111,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     until Qt lets go of it, and what it raises is raised where Python
     was. A function that does not take the arguments is refused with
     'TypeError', and never reaches C++.
+  - A QMetaObject.SuperData is taken wherever a QMetaObject is, as C++
+    converts it by its 'operator const QMetaObject *()': written by hand,
+    in '__cast_as__', the call is handed the very meta object the SuperData
+    stands for.
   """
 
   #  The enums Qt writes inside QMetaObject, each a class in here as in C++,
@@ -145,10 +153,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QMetaObject::Connection that has a ritual and that
-    Python can call so far, 2 names in all: 'isConnected_helper', 'swap'. It
-    can be made from Python, in 3 ways; see '__init__'. The data members of
-    Qt's QMetaObject::Connection that Python can read are attributes, 1 in
-    all: 'd_ptr'; see the section 'NAMESPACE'.
+    Python can call so far, 3 names in all: 'isConnected_helper', 'swap',
+    '__bool__'. It can be made from Python, in 3 ways; see '__init__'. The
+    data members of Qt's QMetaObject::Connection that Python can read are
+    attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -158,9 +166,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       it.
     - Qt's 'Connection &QMetaObject::Connection::operator=(const Connection
       &other)': assignment: Python binds a name and has no operator for it.
-    - Qt's 'RestrictedBool QMetaObject::Connection::operator void
-      *QMetaObject::Connection::*() const': an operator Python has no name
-      for.
     - Qt's 'QMetaObject::Connection::Connection(Connection &&other)': takes a
       type Python has no way to hand over yet.
     - Qt's 'Connection &QMetaObject::Connection::operator=(Connection
@@ -180,6 +185,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QMetaObject::Connection back gives a copy the
       ritual made for Python, in a new cute QMetaObject::Connection.
+    - Qt's 'operator RestrictedBool()', which C++ calls by itself wherever
+      a bool is taken, is written by hand, on a hand ritual: 'if
+      connection:' and 'bool(connection)' say whether the connection is
+      valid, as 'if (connection)' does in C++.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,6 +270,23 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     def __deepcopy__(self, memo: dict) -> Connection:
       """As '__copy__': C++ copies a QMetaObject::Connection whole."""
       return QMetaObject.Connection(self)
+
+    def __bool__(self) -> bool:
+      """
+      Calls Qt's 'RestrictedBool QMetaObject::Connection::operator
+      RestrictedBool() const', which C++ calls by itself wherever a bool is
+      taken: True while the connection is valid, False for one Qt refused
+      to make, one made empty and one disconnected. Written by hand, on the
+      hand ritual 'ritual_cute_connection_is_connected', where C++ makes
+      the bool of what the operator gives: a pointer to a member, no
+      address.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobject-connection.html#operator bool
+      """
+      #  RestrictedBool QMetaObject::Connection::operator void
+      #      *QMetaObject::Connection::*() const
+      return self.uglySide.call('ritual_cute_connection_is_connected')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -630,8 +656,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       Python what 'QMetaObject::SuperData::SuperData()' takes.
     - Qt's 'const QMetaObject *QMetaObject::SuperData::operator->() const':
       an operator Python has no name for.
-    - Qt's 'const QMetaObject *QMetaObject::SuperData::operator const
-      QMetaObject *() const': an operator Python has no name for.
     - Qt's 'QMetaObject::SuperData::~SuperData()': the destructor: Python
       removes its C++ QMetaObject::SuperData by it, and has no other use for
       it.
@@ -656,6 +680,13 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     - Each name of Qt's QMetaObject::SuperData that has no cute function yet,
       'link', holds a function that raises 'NotImplementedError', and its
       docstring says why.
+    - Qt's 'operator const QMetaObject *()', which C++ calls by itself
+      wherever a 'const QMetaObject *' is taken, is written by hand, on a
+      hand ritual, in the class it gives: a call taking a QMetaObject takes
+      a SuperData in its place, and is handed the very meta object the
+      SuperData stands for, no copy, as 'metaObject.inherits(superData)'.
+      A SuperData standing for none is refused there: give None. See
+      'QMetaObject.__cast_as__'.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -2849,6 +2880,43 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QMetaObject:
     """As '__copy__': C++ copies a QMetaObject whole."""
     return QMetaObject(self)
+
+  @classmethod
+  def __cast_as__(cls, value: Any) -> Any:
+    """
+    Gives the meta object a QMetaObject.SuperData stands for, where it is
+    given in the place of a QMetaObject, as C++ converts a SuperData by
+    Qt's 'const QMetaObject *QMetaObject::SuperData::operator const
+    QMetaObject *() const' wherever a 'const QMetaObject *' is taken.
+    worktoy asks this when a call gives something else than a QMetaObject
+    where one is taken. Written by hand, on the hand ritual
+    'ritual_cute_super_data_meta_object': the cute QMetaObject at the
+    address Qt gives, the very meta object and no copy, as Qt's
+    'inherits' compares addresses.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobject-superdata.html#operator const
+    QMetaObject *
+
+    Returns
+    -------
+
+    Any
+      The QMetaObject, or 'NotImplemented' for anything but a SuperData,
+      and for a SuperData standing for no meta object, where Qt is handed
+      nothing: None is to be given there, where Qt takes it. A meta
+      object of a class built on this one, as a QDBusMetaObject, which
+      worktoy asks this of too, is given as it is.
+    """
+    if isinstance(value, cls):
+      return value
+    if not isinstance(value, QMetaObject.SuperData):
+      return NotImplemented
+    #  const QMetaObject *QMetaObject::SuperData::operator const QMetaObject
+    #      *() const
+    address = value.uglySide.call('ritual_cute_super_data_meta_object')
+    found = cls._cuteAt(address)
+    return NotImplemented if found is None else found
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,8 +5,9 @@ QRemoteObjectNode binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectnode.h, Qt 6.12.0. Changes made here are
-#  lost, save 'acquire', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  lost, save '_keepForRemoting', '_refuseHandler', 'acquire',
+#  'registerExternalSchema', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QtRemoteObjects
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Any, Callable, Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject, QTimerEvent, QUrl
   from ..QtCore import QVariant
@@ -58,14 +59,15 @@ class QRemoteObjectNode(QObject):
   -----------
 
   Every function of Qt's QRemoteObjectNode that has a ritual and that Python
-  can call so far, 26 names in all: 'metaObject', 'tr', 'connectToNode',
+  can call so far, 27 names in all: 'metaObject', 'tr', 'connectToNode',
   'addClientSideConnection', 'setName', 'instances', 'acquireDynamic',
   'acquireModel', 'registryUrl', 'setRegistryUrl', 'waitForRegistry',
   'registry', 'persistedStore', 'setPersistedStore', 'lastError',
   'heartbeatInterval', 'setHeartbeatInterval', 'registryUrlChanged',
   'persistedStoreChanged', 'error', 'heartbeatIntervalChanged', 'timerEvent',
-  'initializeReplica', 'persistProperties', 'retrieveProperties', 'd_func'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  'initializeReplica', 'persistProperties', 'retrieveProperties', 'd_func',
+  'registerExternalSchema'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,9 +78,6 @@ class QRemoteObjectNode(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectNode::~QRemoteObjectNode()': the destructor: Python
     never removes a C++ QRemoteObjectNode.
-  - Qt's 'void QRemoteObjectNode::registerExternalSchema(const QString
-    &schema, RemoteObjectSchemaHandler handler)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'void QRemoteObjectNode::remoteObjectAdded(const
     QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
     which has no cute class yet.
@@ -109,14 +108,17 @@ class QRemoteObjectNode(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QRemoteObjectNode that has no cute function yet,
-    'registerExternalSchema', 'remoteObjectAdded', 'remoteObjectRemoved',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'remoteObjectAdded', 'remoteObjectRemoved', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   - Qt's template choosing a type at the call, 'acquire', is written by
     hand, in Python: the type is an argument, after the name, as
     'acquire<QRemoteObjectRegistry>()' is 'acquire(QRemoteObjectRegistry)'
     and 'acquire<MyReplica>(name)' is 'acquire(name, MyReplica)'. As Qt's,
     it makes an object of the class from the node and the name.
+  - 'registerExternalSchema', taking a handler Qt keeps, is written by hand
+    on a ritual written by hand: 'node.registerExternalSchema("myschema",
+    handler)', the handler any callable taking a QUrl. Python holds it as
+    long as Qt keeps it, and what it raises is raised where Python was.
   """
 
   #  The enums Qt writes inside QRemoteObjectNode, each a class in here as in
@@ -483,6 +485,167 @@ class QRemoteObjectNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _keepForRemoting(
+      self,
+      ritual: str,
+      function: Callable,
+      failing: Any,
+      shape: Tuple[Any, ...],
+      taking: Callable,
+      *args: Any,
+  ) -> Any:
+    """
+    Runs a ritual written by hand that hands Qt a function of Python to
+    keep, on this node, and gives what the ritual gives. Written by hand,
+    for 'registerExternalSchema' here and for 'proxy' and 'reverseProxy'
+    of QRemoteObjectHostBase.
+
+    The ritual is handed, after the node, the address of a function of C
+    that calls the function of Python, the address of one that lets go of
+    it, and a key, then 'args'. It puts them into a functor of C++, which
+    Qt keeps and copies as it sees fit. Qt calling a copy has 'taking'
+    turn what Qt hands over into what the function takes, always, and then
+    calls the function with that. When the last copy goes, the function
+    is let go: Python holds it exactly as long as Qt may call it. What the
+    function raises is kept by 'Rituals.keepException', which raises it
+    where Python was, and Qt is told 'failing'. While such an exception is
+    kept, the function is not called, and Qt is told 'failing' at once.
+
+    Parameters
+    ----------
+
+    ritual : str
+      The ritual, of QtRemoteObjects. It calls no function of Python
+      itself.
+
+    function : Callable
+      The function Qt is to call.
+
+    failing : Any
+      What Qt is told where the function raised: a bool, or None for a
+      functor giving nothing.
+
+    shape : Tuple[Any, ...]
+      The types of C of the function of C, as ctypes names them: what it
+      gives, None for nothing, then what the functor hands it after the
+      key.
+
+    taking : Callable
+      Takes what the functor hands over after the key and gives the tuple
+      of what the function is called with. It makes a cute object of a
+      copy Qt hands over for Python to own, so it runs even where the
+      function is not called, and raises nothing.
+
+    *args : Any
+      What the ritual takes after the three.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt has removed the node. Nothing is kept then.
+
+    NotImplementedError
+      This machine has no such ritual. Nothing is kept then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import itertools
+    #  Raises for a node Qt has removed, before anything is kept.
+    self._addressOf(self)
+    state = globals().get('__kept_for_remoting__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  each function by its key, with what Qt is told where it raises
+      #  and what turns Qt's arguments into its own; the function of
+      #  Python every functor calls; the function of C every functor lets
+      #  go by; a function of C around the first for each shape; and the
+      #  next key.
+      waiting = dict()
+
+      def call(key: int, *handed: Any) -> Any:
+        """Calls the function kept under a key, for Qt."""
+        kept, told, taken = waiting[key]
+        handed = taken(*handed)
+        if Rituals.hasKeptException():
+          return told
+        try:
+          return kept(*handed)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+          return told
+
+      def drop(key: int) -> None:
+        """Lets go of the function kept under a key, for Qt."""
+        waiting.pop(key, None)
+
+      state = (
+          waiting, call, ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
+          dict(), itertools.count(1),
+      )
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__kept_for_remoting__', state)
+    waiting, call, drop, shapes, keys = state
+    if shape not in shapes:
+      shapes.setdefault(shape, ctypes.CFUNCTYPE(
+          shape[0], ctypes.c_void_p, *shape[1:])(call))
+    key = next(keys)
+    waiting[key] = (function, failing, taking)
+    try:
+      return self.uglySide.call(
+          ritual, ctypes.cast(shapes[shape], ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key, *args)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it. Such a
+      #  ritual calls no function of Python, so nothing else raises this.
+      waiting.pop(key, None)
+      raise
+
+  @staticmethod
+  def _refuseHandler(
+      name: str,
+      handler: Any,
+      count: int,
+      takes: str,
+  ) -> None:
+    """
+    Refuses, before C++, a handler a ritual written by hand would hand
+    Qt where the C++ compiler refuses it: one that cannot be called, or
+    cannot be called with the 'count' arguments Qt hands it. A callable
+    Python cannot read the parameters of, as a cute function of
+    overloads, is taken. Written by hand, for 'registerExternalSchema'
+    here and for 'proxy' and 'reverseProxy' of QRemoteObjectHostBase.
+
+    Raises
+    ------
+
+    TypeException
+      'handler' cannot be called.
+
+    TypeError
+      'handler' cannot be called with 'count' arguments.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import inspect
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    if not callable(handler):
+      raise TypeException(name, handler, Callable)
+    try:
+      signature = inspect.signature(handler)
+    except (TypeError, ValueError):
+      return
+    try:
+      signature.bind(*(None,) * count)
+    except TypeError:
+      infoSpec = """Qt takes %s, and %r for '%s' cannot be called so: it
+      is called as %s."""
+      info = infoSpec % (takes, handler, name, signature)
+      raise TypeError(' '.join(info.split())) from None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1059,18 +1222,62 @@ class QRemoteObjectNode(QObject):
     made.uglySide.getAddress()
     return made
 
-  @staticmethod
-  def registerExternalSchema(*__, **_) -> Never:
+  def registerExternalSchema(self, schema: str, handler: Callable) -> None:
     """
+    Gives the node a function to call for a URL of a schema of its own, as
     Qt's 'void QRemoteObjectNode::registerExternalSchema(const QString
-    &schema, RemoteObjectSchemaHandler handler)': takes a type Python has no
-    way to hand over yet.
+    &schema, RemoteObjectSchemaHandler handler)' does: where the node is to
+    connect to a URL of that schema, as by 'connectToNode', Qt calls the
+    handler with the URL in the place of opening a connection itself, and
+    the handler makes it, as with 'addClientSideConnection'. Written by
+    hand, on the ritual 'ritual_cute_register_external_schema', written by
+    hand, as Qt takes a function of C++ for the handler.
+
+    Qt keeps the handler under the schema until the node goes or another
+    handler of the same schema takes its place, and Python holds it
+    exactly as long. What the handler raises is raised where Python was,
+    by 'Rituals.keepException'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectnode.html#registerExternalSchema
+
+    Parameters
+    ----------
+
+    schema : str
+      Passed on as it is: a QString is made of it for the call. The schema
+      as 'QUrl.scheme' gives it, without the colon.
+
+    handler : Callable
+      Any callable of Python taking one argument, a new cute QUrl, Python's
+      own, holding the URL; what it gives is not used.
+
+    Raises
+    ------
+
+    TypeException
+      'schema' is no str, or 'handler' cannot be called. Nothing reaches
+      C++ then.
+
+    TypeError
+      The handler cannot be called with the one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QRemoteObjectNode.registerExternalSchema' has no cute function "
-        "yet. Qt's 'void QRemoteObjectNode::registerExternalSchema(const "
-        "QString &schema, RemoteObjectSchemaHandler handler)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QRemoteObjectNode::registerExternalSchema(const QString &schema,
+    #      RemoteObjectSchemaHandler handler)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from worktoy.waitaminute import TypeException
+    from ..QtCore import QUrl
+    if not isinstance(schema, str):
+      raise TypeException('schema', schema, str)
+    QRemoteObjectNode._refuseHandler(
+        'handler', handler, 1, 'a handler it can call with the QUrl')
+    self._keepForRemoting(
+        'ritual_cute_register_external_schema', handler, None,
+        (None, ctypes.c_void_p),
+        lambda address: (QUrl._cuteOwning(address),), schema)
 
   @staticmethod
   def remoteObjectAdded(*__, **_) -> Never:

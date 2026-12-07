@@ -4,7 +4,9 @@ QTreeWidgetItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseWideInt', 'data', 'setData', 'setTextAlignment', written by hand
+#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -100,6 +102,17 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTreeWidgetItem back gives a copy the ritual made for
     Python, in a new cute QTreeWidgetItem.
+  - Where Qt declares 'int role', 'data' and 'setData' take a member of
+    'Qt.ItemDataRole', as 'item.data(0, Qt.ToolTipRole)', and a whole
+    number, as a role of a program's own, 'Qt.UserRole + 1': written by
+    hand on 2026-12-07. 'setTextAlignment' takes a value of
+    'Qt.AlignmentFlag', joined or not, by Qt's own 'setTextAlignment(int,
+    Qt::AlignmentFlag)', and a join with members of other enums,
+    'CuteJoin', by 'setTextAlignment(int, int)', as C++ does.
+  - 'data', 'setData' and 'setTextAlignment' refuse a whole number that
+    Qt's 'int' cannot hold with 'OverflowError', where the ritual would
+    cut it to another column, role or flags: written by hand on
+    2026-12-07.
   """
 
   #  The enums Qt writes inside QTreeWidgetItem, each a class in here as in
@@ -681,10 +694,14 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
-  @overload(int, int)
-  def data(self, column: int, role: int) -> QVariant:
+  @overload(int, Qt.ItemDataRole)
+  def data(self, column: int, role: Qt.ItemDataRole) -> QVariant:
     """
-    Calls Qt's 'QVariant QTreeWidgetItem::data(int column, int role) const'.
+    Calls Qt's 'QVariant QTreeWidgetItem::data(int column, int role) const'
+    with a role Qt names, as 'item.data(0, Qt.ToolTipRole)'. Written by
+    hand on 2026-12-07: Qt declares an 'int' where its callers pass a
+    member of 'Qt::ItemDataRole', and C++ makes the number of the member
+    unasked.
 
     Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#data
 
@@ -692,17 +709,64 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     column : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
 
-    role : int
-      Passed on as it is.
+    role : Qt.ItemDataRole
+      Passed on as its number.
 
     Returns
     -------
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is out of the range of Qt's 'int'; see '_refuseWideInt'.
     """
+    QTreeWidgetItem._refuseWideInt('data', column=column)
+    #  QVariant QTreeWidgetItem::data(int column, int role) const
+    ritual = 'ritual_ZNK15QTreeWidgetItem4dataEii'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QTreeWidgetItem4dataEii'
+    address = self.uglySide.call(ritual, column, role.value)
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(int, int)
+  def data(self, column: int, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QTreeWidgetItem::data(int column, int role) const'
+    with a role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#data
+
+    Parameters
+    ----------
+
+    column : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    role : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' or 'role' is out of the range of Qt's 'int'; see
+      '_refuseWideInt'.
+    """
+    QTreeWidgetItem._refuseWideInt('data', column=column, role=role)
     #  QVariant QTreeWidgetItem::data(int column, int role) const
     ritual = 'ritual_ZNK15QTreeWidgetItem4dataEii'
     if self.uglySide.isOurs():
@@ -1246,11 +1310,21 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     column : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
 
     alignment : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' or 'alignment' is out of the range of Qt's 'int', and is
+      refused, not cut to other flags; see '_refuseWideInt'. Written by
+      hand on 2026-12-07.
     """
+    QTreeWidgetItem._refuseWideInt(
+        'setTextAlignment', column=column, alignment=alignment)
     #  void QTreeWidgetItem::setTextAlignment(int column, int alignment)
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem16setTextAlignmentEii', column, alignment,
@@ -1273,11 +1347,20 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     column : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
 
     alignment : Qt.AlignmentFlag
-      Passed on as its number.
+      Passed on as its number. A join of members of 'Qt.AlignmentFlag', as
+      'Qt.AlignRight | Qt.AlignTop', is one too, and is taken here.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is out of the range of Qt's 'int'; see '_refuseWideInt'.
+      Written by hand on 2026-12-07.
     """
+    QTreeWidgetItem._refuseWideInt('setTextAlignment', column=column)
     #  void QTreeWidgetItem::setTextAlignment(int column, Qt::AlignmentFlag
     #      alignment)
     self.uglySide.call(
@@ -1379,11 +1462,19 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         column, self._valueOf(size),
     )
 
-  @overload(int, int, QVariant)
-  def setData(self, column: int, role: int, value: QVariant) -> None:
+  @overload(int, Qt.ItemDataRole, QVariant)
+  def setData(
+      self,
+      column: int,
+      role: Qt.ItemDataRole,
+      value: QVariant,
+  ) -> None:
     """
     Calls Qt's 'void QTreeWidgetItem::setData(int column, int role, const
-    QVariant &value)'.
+    QVariant &value)' with a role Qt names, as 'item.setData(0,
+    Qt.ToolTipRole, value)'. Written by hand on 2026-12-07: Qt declares an
+    'int' where its callers pass a member of 'Qt::ItemDataRole', and C++
+    makes the number of the member unasked.
 
     Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#setData
 
@@ -1391,15 +1482,59 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     column : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
 
-    role : int
-      Passed on as it is.
+    role : Qt.ItemDataRole
+      Passed on as its number.
 
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' is out of the range of Qt's 'int'; see '_refuseWideInt'.
     """
+    QTreeWidgetItem._refuseWideInt('setData', column=column)
+    #  void QTreeWidgetItem::setData(int column, int role, const QVariant
+    #      &value)
+    ritual = 'ritual_ZN15QTreeWidgetItem7setDataEiiRK8QVariant'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QTreeWidgetItem7setDataEiiRK8QVariant'
+    self.uglySide.call(ritual, column, role.value, self._valueOf(value))
+
+  @overload(int, int, QVariant)
+  def setData(self, column: int, role: int, value: QVariant) -> None:
+    """
+    Calls Qt's 'void QTreeWidgetItem::setData(int column, int role, const
+    QVariant &value)' with a role given by its number, as a role of a
+    program's own, 'Qt.UserRole + 1'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#setData
+
+    Parameters
+    ----------
+
+    column : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    role : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Raises
+    ------
+
+    OverflowError
+      'column' or 'role' is out of the range of Qt's 'int'; see
+      '_refuseWideInt'.
+    """
+    QTreeWidgetItem._refuseWideInt('setData', column=column, role=role)
     #  void QTreeWidgetItem::setData(int column, int role, const QVariant
     #      &value)
     ritual = 'ritual_ZN15QTreeWidgetItem7setDataEiiRK8QVariant'
@@ -1414,6 +1549,37 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseWideInt(taker: str, **numbers: int) -> None:
+    """
+    Refuses a whole number Qt takes in an 'int', 32 bits with a sign, and
+    that does not fit in one, before the ritual: the ritual would cut it
+    short without a word, to another column or role. Written by hand on
+    2026-12-07, for 'data', 'setData' and 'setTextAlignment'.
+
+    Parameters
+    ----------
+
+    taker : str
+      The function of Qt that takes the numbers, as 'data'.
+
+    numbers : int
+      Each number by the name Qt gives it, as 'column=column'.
+
+    Raises
+    ------
+
+    OverflowError
+      One of the numbers is out of the range of Qt's 'int', -2 ** 31 to
+      2 ** 31 - 1.
+    """
+    for name, number in numbers.items():
+      if not -2 ** 31 <= number < 2 ** 31:
+        infoSpec = """Qt's 'QTreeWidgetItem::%s' takes '%s' in an 'int',
+        from %d to %d, not %d."""
+        info = infoSpec % (taker, name, -2 ** 31, 2 ** 31 - 1, number)
+        raise OverflowError(' '.join(info.split()))
 
   @overload(THIS)
   def __lt__(self, other: QTreeWidgetItem) -> bool:

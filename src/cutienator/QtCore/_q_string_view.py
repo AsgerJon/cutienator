@@ -6,8 +6,9 @@ QStringView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstringview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05, and '_findTokenNeedle', 'arg', 'fromArray',
-#  'tokenize', written by hand on 2026-12-06 and kept by hand; see
+#  hand on 2026-12-05, '_findTokenNeedle', 'arg', 'fromArray',
+#  'tokenize', written by hand on 2026-12-06, and '__init__', '__str__',
+#  written by hand on 2026-12-07 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -54,7 +55,7 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringView that has a ritual and that Python can
-  call so far, 66 names in all: 'lengthHelperPointer', 'castHelper',
+  call so far, 67 names in all: 'lengthHelperPointer', 'castHelper',
   'toString', 'maxSize', 'size', 'data', 'constData', 'utf16', '__getitem__',
   'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4', 'at', 'mid', 'left',
   'right', 'first', 'last', 'sliced', 'chopped', 'truncate', 'chop',
@@ -65,9 +66,10 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   'toDouble', 'toWCharArray', 'split', 'begin', 'end', 'cbegin', 'cend',
   'empty', 'front', 'back', 'max_size', 'constBegin', 'constEnd', 'isNull',
   'isEmpty', 'length', 'verify', 'compare_single_char_helper',
-  'equal_helper', 'compare_helper'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QStringView that Python can read
-  are attributes, 2 in all: 'm_size', 'm_data'; see the section 'NAMESPACE'.
+  'equal_helper', 'compare_helper', '__str__'. It can be made from
+  Python, in 4 ways; see '__init__'. The data members of Qt's QStringView
+  that Python can read are attributes, 2 in all: 'm_size', 'm_data'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,8 +126,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   - Qt's 'const_reverse_iterator QStringView::crend() const': gives an
     iterator of C++, 'QStringView::const_reverse_iterator', which has no cute
     class: Python goes through it backwards with reversed(x).
-  - Qt's 'std::u16string_view QStringView::operator basic_string_view()
-    const': an operator Python has no name for.
   - Qt's 'bool operator==(const QStringView &lhs, const QByteArrayView
     &rhs)': an operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QStringView &lhs, const QByteArrayView
@@ -238,6 +238,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     separator is a str, a text or a letter of Qt, the flags come in either
     order, and the range Qt gives is a list of the parts, as
     "view.tokenize(',', Qt.SplitBehavior.SkipEmptyParts)".
+  - Qt's conversion operator 'operator std::u16string_view()', which C++
+    calls by itself wherever a std::u16string_view is taken, is '__str__',
+    written by hand: "str(QStringView.fromArray('abc'))" gives 'abc'.
+  - The conversion operators to QStringView of Qt's QtPrivate::QXmlString
+    and of QtCore5Compat's QStringRef are written by hand, as two more
+    ways of '__init__': 'QStringView(ref)' makes a view of the letters the
+    QStringRef reads. The view keeps the object it was made of for as long
+    as it lives. '__implicit_from__' names both, for a cute function
+    whose signature names QStringView. Where Qt takes a QStringView, a
+    cute function takes a str today and refuses a QXmlString or a
+    QStringRef: give it 'str(QStringView(x))' there.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,7 +385,7 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QStringView is taken makes one of it;
   #  see 'CuteSpace'.
-  __implicit_from__ = ('str',)
+  __implicit_from__ = ('str', 'QtPrivate::QXmlString', 'QStringRef',)
 
   #  Qt's '~QStringView()'. Naming it makes this a value class: Python owns
   #  every C++ QStringView behind a cute one, and removes it by this ritual.
@@ -2415,6 +2426,47 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __str__(self) -> str:
+    """
+    Gives the text the view reads as a str of Python, as
+    "str(QStringView.fromArray('abc'))" gives 'abc': Qt's
+    'std::u16string_view QStringView::operator basic_string_view() const',
+    which C++ calls by itself wherever a std::u16string_view is taken, and
+    a std::u16string_view is a str. Written by hand: the ritual of the
+    operator gives the C++ std::u16string_view, two rituals written by
+    hand say where its units begin and how many there are, Python reads
+    them, and the std::u16string_view is removed again.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstringview.html#operator-std-u16string_view
+
+    Returns
+    -------
+
+    str
+      The text, every letter of it, '' for an empty or a null view; half
+      of a pair of surrogates the text holds stays as it is.
+    """
+    import sys
+    #  std::u16string_view QStringView::operator basic_string_view() const
+    view = self.uglySide.call(
+        'ritual_ZNK11QStringViewcvSt17basic_string_viewIDsSt11char_traitsID'
+        'sEEEv')
+    try:
+      size = Rituals.callFrom(
+          'QtCore', 'ritual_cute_string_view_std_u16string_view_size', view)
+      if not size:
+        return ''
+      data = Rituals.callFrom(
+          'QtCore', 'ritual_cute_string_view_std_u16string_view_data', view)
+      units = (ctypes.c_char * (2 * size)).from_address(data).raw
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_drop_QStringView__std_u16string_view', view)
+    #  C++'s 'char16_t' keeps its low byte first where the machine does.
+    order = 'le' if sys.byteorder == 'little' else 'be'
+    return units.decode('utf-16-%s' % order, 'surrogatepass')
+
   def __iter__(self) -> Iterator[QChar]:
     """
     Gives each element in turn, as 'at' gives it, from the first up to the
@@ -2492,6 +2544,57 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStringView, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QStringViewC1ERKS_', other,
     ))
+
+  @overload(WAIT['QtPrivate.QXmlString'])
+  def __init__(self, other: object) -> None:
+    """
+    Notes what was given, for Qt's 'QStringView
+    QtPrivate::QXmlString::operator QStringView() const', which is called
+    at the first use: a view of the letters the QXmlString holds, read
+    where they are, as C++ makes it unasked wherever a QStringView is
+    taken. Written by hand, on the ritual written by hand
+    'ritual_cute_xml_string_string_view'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html
+
+    Parameters
+    ----------
+
+    other : QtPrivate.QXmlString
+      The text, which the view keeps for as long as it lives.
+    """
+    #  QStringView QtPrivate::QXmlString::operator QStringView() const
+    self._noteCreation(QStringView, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_cute_xml_string_string_view',
+        self._valueOf(other),
+    ))
+    self.__kept_bytes__ = (other,)
+
+  @overload(WAIT['QStringRef'])
+  def __init__(self, other: object) -> None:
+    """
+    Notes what was given, for Qt's 'QStringView QStringRef::operator
+    QStringView() const', of QtCore5Compat, which is called at the first
+    use: a view of the letters the QStringRef reads, where they are, or
+    the null view for a null QStringRef, as C++ makes it unasked wherever
+    a QStringView is taken. Written by hand, on the ritual written by hand
+    'ritual_cute_string_ref_string_view' of QtCore5Compat.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The reference, which the view keeps for as long as it lives. As in
+      C++, the QString the QStringRef reads must live as long as the view.
+    """
+    #  QStringView QStringRef::operator QStringView() const
+    self._noteCreation(QStringView, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_cute_string_ref_string_view',
+        self._valueOf(other),
+    ))
+    self.__kept_bytes__ = (other,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

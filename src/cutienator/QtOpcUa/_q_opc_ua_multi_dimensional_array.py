@@ -5,7 +5,8 @@ QOpcUaMultiDimensionalArray binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuamultidimensionalarray.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'valueArrayRef', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,8 +19,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -42,10 +41,10 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaMultiDimensionalArray that has a ritual and
-  that Python can call so far, 9 names in all: 'valueArray', 'setValueArray',
-  'arrayIndex', 'value', 'setValue', 'isValid', 'arrayDimensions',
-  'setArrayDimensions', '__eq__'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  that Python can call so far, 10 names in all: 'valueArray',
+  'setValueArray', 'arrayIndex', 'value', 'setValue', 'isValid',
+  'arrayDimensions', 'setArrayDimensions', '__eq__', 'valueArrayRef'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +55,6 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaMultiDimensionalArray::~QOpcUaMultiDimensionalArray()': the
     destructor: Python removes its C++ QOpcUaMultiDimensionalArray by it, and
     has no other use for it.
-  - Qt's 'QVariantList &QOpcUaMultiDimensionalArray::valueArrayRef()': gives
-    'QList<QVariant>', which has no cute class yet.
   - Qt's 'QVariant QOpcUaMultiDimensionalArray::operator QVariant() const':
     an operator Python has no name for.
 
@@ -73,9 +70,14 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaMultiDimensionalArray back gives a copy the
     ritual made for Python, in a new cute QOpcUaMultiDimensionalArray.
-  - Each name of Qt's QOpcUaMultiDimensionalArray that has no cute function
-    yet, 'valueArrayRef', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'valueArrayRef' is written by hand: it gives the cute
+    'QVariantList', which 'QList[QVariant]' is, standing for the list this
+    object holds, not a copy, and a change made through it changes this
+    object, as C++'s reference does. As in C++, it is the list this object
+    holds at the call: Qt shares what a copy of this object holds until one
+    of the two is changed, so a list asked for before this object was
+    copied and then changed stands for what the copy holds, and must not be
+    used once the copy is gone.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -476,14 +478,27 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def valueArrayRef(*__, **_) -> Never:
+  def valueArrayRef(self) -> QList[QVariant]:
     """
-    Qt's 'QVariantList &QOpcUaMultiDimensionalArray::valueArrayRef()': gives
-    'QList<QVariant>', which has no cute class yet.
+    Calls Qt's 'QVariantList &QOpcUaMultiDimensionalArray::valueArrayRef()'.
+    Written by hand on 2026-12-07: Qt gives the list this object holds, not
+    a copy, and so does this function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html#valueArrayRef
+
+    Returns
+    -------
+
+    QList[QVariant]
+      The cute 'QVariantList' standing for the list this
+      QOpcUaMultiDimensionalArray holds itself: a change made through it, as
+      'append', changes this QOpcUaMultiDimensionalArray, as in C++. It
+      keeps this object alive while it is held, and Python never removes the
+      C++ list.
     """
-    raise NotImplementedError(
-        "'QOpcUaMultiDimensionalArray.valueArrayRef' has no cute function "
-        "yet. Qt's 'QVariantList "
-        "&QOpcUaMultiDimensionalArray::valueArrayRef()': gives "
-        "'QList<QVariant>', which has no cute class yet.")
+    #  QVariantList &QOpcUaMultiDimensionalArray::valueArrayRef()
+    address = self.uglySide.call(
+        'ritual_ZN27QOpcUaMultiDimensionalArray13valueArrayRefEv',
+    )
+    return QList[QVariant]._cuteInside(address, self)

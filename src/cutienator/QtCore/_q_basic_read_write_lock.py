@@ -4,7 +4,9 @@ QBasicReadWriteLock binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qreadwritelock.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qreadwritelock.h, Qt 6.12.0. Changes made here are lost, save
+#  'fastTryLockForRead', 'fastTryLockForWrite', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple, Union
 
   from . import QDeadlineTimer, QReadWriteLockPrivate
 else:
@@ -39,19 +41,18 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBasicReadWriteLock that has a ritual and that
-  Python can call so far, 17 names in all: 'lockForRead', 'tryLockForRead',
+  Python can call so far, 19 names in all: 'lockForRead', 'tryLockForRead',
   'lockForWrite', 'tryLockForWrite', 'unlock', 'lock', 'lock_shared',
   'try_lock', 'try_lock_shared', 'unlock_shared', 'tryLockForReadInternal',
-  'tryLockForWriteInternal', 'contendedTryLockForRead',
-  'contendedTryLockForWrite', 'contendedUnlock', 'describeLockInternal',
-  'describeLockForTSan'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'tryLockForWriteInternal', 'fastTryLockForRead', 'fastTryLockForWrite',
+  'contendedTryLockForRead', 'contendedTryLockForWrite', 'contendedUnlock',
+  'describeLockInternal', 'describeLockForTSan'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has no ritual
   ------------------
 
-  4 of the 25 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet; 2 forbidden.
+  2 of the 25 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -64,9 +65,12 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBasicReadWriteLock.
-  - Each name of Qt's QBasicReadWriteLock that has no cute function yet,
-    'fastTryLockForRead', 'fastTryLockForWrite', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's functions taking a reference to a pointer, 'fastTryLockForRead',
+    'fastTryLockForWrite', are written by hand, on the rituals of
+    2026-11-25: the state of the lock is a number, an address as the
+    'dd' of 'contendedTryLockForRead' is, or None, and the state Qt
+    writes back comes after the result, as 'locked, d =
+    lock.fastTryLockForRead(None)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -549,30 +553,162 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QBasicReadWriteLock15contendedUnlockEPv', dd[0],
     )
 
-  @staticmethod
-  def fastTryLockForRead(*__, **_) -> Never:
+  @overload(int)
+  @overload(QReadWriteLockPrivate)
+  @overload(NoneType)
+  def fastTryLockForRead(
+      self,
+      d: Union[int, QReadWriteLockPrivate, None],
+  ) -> Tuple[bool, Optional[int]]:
     """
-    Qt's 'bool QBasicReadWriteLock::fastTryLockForRead(QReadWriteLockPrivate
-    *&d)': takes or gives a type that cannot be passed yet:
-    QReadWriteLockPrivate *&.
-    """
-    raise NotImplementedError(
-        "'QBasicReadWriteLock.fastTryLockForRead' has no cute function yet. "
-        "Qt's 'bool "
-        "QBasicReadWriteLock::fastTryLockForRead(QReadWriteLockPrivate "
-        "*&d)': takes or gives a type that cannot be passed yet: "
-        "QReadWriteLockPrivate *&.")
+    Tries once, without waiting, to lock for reading, as Qt's 'bool
+    QBasicReadWriteLock::fastTryLockForRead(QReadWriteLockPrivate *&d)'
+    does: 'locked, d = lock.fastTryLockForRead(None)'. Written by hand.
 
-  @staticmethod
-  def fastTryLockForWrite(*__, **_) -> Never:
+    'd' is the state of the lock as the caller last saw it, the word
+    Qt keeps in 'd_ptr': None while the lock is free, a small number
+    for a lock held without waiters (2 locked for writing, 1 for one
+    reader and 0x10 more for each further reader), or the address of
+    the QReadWriteLockPrivate Qt makes once threads wait. Qt locks where
+    the lock still is in that state and a reader may join it; else it
+    leaves the lock as it is and writes the state it found into 'd',
+    which is given back after the result: the number to hand on to
+    'contendedTryLockForRead', as Qt's own 'tryLockForReadInternal'
+    does. A lock locked here is unlocked by 'unlock'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicreadwritelock.html#fastTryLockForRead
+
+    Parameters
+    ----------
+
+    d : Union[int, QReadWriteLockPrivate, None]
+      The state as the caller saw it: a number, a QReadWriteLockPrivate
+      for its address, or None for a free lock (C++'s nullptr).
+
+    Returns
+    -------
+
+    Tuple[bool, Optional[int]]
+      Whether the lock is locked for reading now, and the state Qt left
+      in 'd': as given where Qt locked, else the one it found, None for
+      a free lock.
+
+    Raises
+    ------
+
+    TypeError
+      'd' is a bool, which C++ takes for no pointer. Nothing reaches C++
+      then.
+
+    OverflowError
+      'd' is a number no address can be: below 0, or too large for an
+      address of this machine. Nothing reaches C++ then.
     """
-    Qt's 'bool QBasicReadWriteLock::fastTryLockForWrite(QReadWriteLockPrivate
-    *&d)': takes or gives a type that cannot be passed yet:
-    QReadWriteLockPrivate *&.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    if isinstance(d, bool):
+      #  worktoy takes a bool where an int goes; C++ takes none for a
+      #  pointer.
+      infoSpec = """Qt's 'QBasicReadWriteLock::fastTryLockForRead' takes
+      the state of the lock as a number, a QReadWriteLockPrivate or None,
+      and a bool is none of them."""
+      raise TypeError(' '.join(infoSpec.split()))
+    if isinstance(d, int):
+      if d < 0 or d >> (8 * ctypes.sizeof(ctypes.c_void_p)):
+        infoSpec = """Qt's 'QBasicReadWriteLock::fastTryLockForRead'
+        takes the state of the lock as an address, and %d is none on
+        this machine."""
+        raise OverflowError(' '.join((infoSpec % d).split()))
+      word = d or None
+    else:
+      word = CuteMixin._valueOf(d) if d is not None else None
+    #  Qt's reference to a pointer is the address of a pointer Python
+    #  holds for the call, and reads afterwards.
+    cell = ctypes.c_void_p(word)
+    locked = self.uglySide.call(
+        'ritual_ZN19QBasicReadWriteLock18fastTryLockForReadERP21QReadWrit'
+        'eLockPrivate',
+        ctypes.addressof(cell),
+    )
+    return bool(locked), cell.value
+
+  @overload(int)
+  @overload(QReadWriteLockPrivate)
+  @overload(NoneType)
+  def fastTryLockForWrite(
+      self,
+      d: Union[int, QReadWriteLockPrivate, None],
+  ) -> Tuple[bool, Optional[int]]:
     """
-    raise NotImplementedError(
-        "'QBasicReadWriteLock.fastTryLockForWrite' has no cute function "
-        "yet. Qt's 'bool "
-        "QBasicReadWriteLock::fastTryLockForWrite(QReadWriteLockPrivate "
-        "*&d)': takes or gives a type that cannot be passed yet: "
-        "QReadWriteLockPrivate *&.")
+    Tries once, without waiting, to lock for writing, as Qt's 'bool
+    QBasicReadWriteLock::fastTryLockForWrite(QReadWriteLockPrivate *&d)'
+    does: 'locked, d = lock.fastTryLockForWrite(None)'. Written by hand.
+
+    'd' is the state of the lock as the caller last saw it, the word
+    Qt keeps in 'd_ptr', as for 'fastTryLockForRead'. Qt locks only a
+    free lock, and only where 'd' says it is free (None); else it
+    leaves the lock as it is, and where it tried, writes the state it
+    found into 'd', which is given back after the result: the number
+    to hand on to 'contendedTryLockForWrite', as Qt's own
+    'tryLockForWriteInternal' does. A lock locked here is unlocked by
+    'unlock'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbasicreadwritelock.html#fastTryLockForWrite
+
+    Parameters
+    ----------
+
+    d : Union[int, QReadWriteLockPrivate, None]
+      The state as the caller saw it: a number, a QReadWriteLockPrivate
+      for its address, or None for a free lock (C++'s nullptr).
+
+    Returns
+    -------
+
+    Tuple[bool, Optional[int]]
+      Whether the lock is locked for writing now, and the state Qt left
+      in 'd': as given where Qt locked or did not try, else the one it
+      found, None for a free lock.
+
+    Raises
+    ------
+
+    TypeError
+      'd' is a bool, which C++ takes for no pointer. Nothing reaches C++
+      then.
+
+    OverflowError
+      'd' is a number no address can be: below 0, or too large for an
+      address of this machine. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    if isinstance(d, bool):
+      #  worktoy takes a bool where an int goes; C++ takes none for a
+      #  pointer.
+      infoSpec = """Qt's 'QBasicReadWriteLock::fastTryLockForWrite' takes
+      the state of the lock as a number, a QReadWriteLockPrivate or None,
+      and a bool is none of them."""
+      raise TypeError(' '.join(infoSpec.split()))
+    if isinstance(d, int):
+      if d < 0 or d >> (8 * ctypes.sizeof(ctypes.c_void_p)):
+        infoSpec = """Qt's 'QBasicReadWriteLock::fastTryLockForWrite'
+        takes the state of the lock as an address, and %d is none on
+        this machine."""
+        raise OverflowError(' '.join((infoSpec % d).split()))
+      word = d or None
+    else:
+      word = CuteMixin._valueOf(d) if d is not None else None
+    #  Qt's reference to a pointer is the address of a pointer Python
+    #  holds for the call, and reads afterwards.
+    cell = ctypes.c_void_p(word)
+    locked = self.uglySide.call(
+        'ritual_ZN19QBasicReadWriteLock19fastTryLockForWriteERP21QReadWri'
+        'teLockPrivate',
+        ctypes.addressof(cell),
+    )
+    return bool(locked), cell.value

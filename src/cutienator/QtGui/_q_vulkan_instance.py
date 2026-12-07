@@ -4,7 +4,10 @@ QVulkanInstance binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qvulkaninstance.h, Qt 6.12.0. Changes made here are lost, save
+#  'errorCode', 'getInstanceProcAddr', 'supportedExtensions',
+#  'supportedLayers', 'surfaceForWindow', 'vkInstance', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -42,39 +45,33 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVulkanInstance that has a ritual and that Python
-  can call so far, 23 names in all: 'supportedApiVersion', 'setVkInstance',
+  can call so far, 29 names in all: 'supportedApiVersion', 'setVkInstance',
   'setFlags', 'setLayers', 'setExtensions', 'setApiVersion', 'create',
   'destroy', 'isValid', 'flags', 'layers', 'extensions', 'apiVersion',
   'handle', 'functions', 'deviceFunctions', 'resetDeviceFunctions',
   'supportsPresent', 'presentAboutToBeQueued', 'presentQueued',
   'installDebugOutputFilter', 'removeDebugOutputFilter',
-  'clearDebugOutputFilters'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'clearDebugOutputFilters', 'errorCode', 'getInstanceProcAddr',
+  'supportedExtensions', 'supportedLayers', 'surfaceForWindow',
+  'vkInstance'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVulkanInstance::~QVulkanInstance()': the destructor: Python never
     removes a C++ QVulkanInstance.
-  - Qt's 'QVulkanInfoVector<QVulkanLayer>
-    QVulkanInstance::supportedLayers()': gives a type Python has no way to
-    take yet.
   - Qt's 'QVulkanInfoVector<QVulkanLayer> QVulkanInstance::supportedLayers()
-    const': gives a type Python has no way to take yet.
+    const': the inline form calling the other; 'supportedLayers' runs the
+    ritual of that one.
   - Qt's 'QVulkanInfoVector<QVulkanExtension>
-    QVulkanInstance::supportedExtensions()': gives a type Python has no way
-    to take yet.
-  - Qt's 'QVulkanInfoVector<QVulkanExtension>
-    QVulkanInstance::supportedExtensions() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'VkResult QVulkanInstance::errorCode() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'VkInstance QVulkanInstance::vkInstance() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'PFN_vkVoidFunction QVulkanInstance::getInstanceProcAddr(const char
-    *name)': gives a type Python has no way to take yet.
-  - Qt's 'VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window)':
-    gives a type Python has no way to take yet.
+    QVulkanInstance::supportedExtensions() const': the inline form calling
+    the other; 'supportedExtensions' runs the ritual of that one.
+  - Qt's 'VkResult QVulkanInstance::errorCode() const', 'VkInstance
+    QVulkanInstance::vkInstance() const', 'PFN_vkVoidFunction
+    QVulkanInstance::getInstanceProcAddr(const char *name)' and
+    'VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window)': each
+    ritual gives the address of a copy Python has no way to read; rituals
+    written by hand give the number instead.
   - Qt's 'void QVulkanInstance::installDebugOutputFilter(DebugUtilsFilter
     filter)': takes a type Python has no way to hand over yet.
 
@@ -91,13 +88,22 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+    has it, and is passed on as nothing, save by 'surfaceForWindow'. Whether
+    Qt can do with nothing there is as in C++.
   - Python never removes the C++ QVulkanInstance.
-  - Each name of Qt's QVulkanInstance that has no cute function yet,
-    'errorCode', 'getInstanceProcAddr', 'supportedExtensions',
-    'supportedLayers', 'surfaceForWindow', 'vkInstance', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's functions with a type of Vulkan, 'errorCode',
+    'getInstanceProcAddr', 'surfaceForWindow', 'vkInstance', are written by
+    hand, on rituals written by hand: a handle of Vulkan is its whole
+    number, 0 for 'VK_NULL_HANDLE', as 'vkInstance()'; VkResult is its
+    number, as 'errorCode() == 0' for 'VK_SUCCESS'; the function
+    'getInstanceProcAddr' finds is its address, None for none, as
+    'getInstanceProcAddr("vkCreateDevice")'. 'surfaceForWindow' refuses
+    None, which the platform reads without a check on Linux (X11) and
+    macOS.
+  - Qt's 'supportedLayers' and 'supportedExtensions' are written by hand,
+    on rituals written by hand: each gives a list of Python of new cute
+    QVulkanLayer or QVulkanExtension objects, which Python owns, as
+    'supportedLayers()[0].name'.
   """
 
   #  The enums Qt writes inside QVulkanInstance, each a class in here as in
@@ -674,83 +680,198 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QVulkanInstance23clearDebugOutputFiltersEv',
     )
 
-  @staticmethod
-  def errorCode(*__, **_) -> Never:
+  def errorCode(self) -> int:
     """
-    Qt's 'VkResult QVulkanInstance::errorCode() const': gives a type Python
-    has no way to take yet.
+    Calls Qt's 'VkResult QVulkanInstance::errorCode() const'. Written by
+    hand: Vulkan's enum VkResult crosses as its number, by a ritual written
+    by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#errorCode
+
+    Returns
+    -------
+
+    int
+      The number of the VkResult Qt gave back: 0 for 'VK_SUCCESS', below 0
+      for an error, as 'VK_ERROR_INITIALIZATION_FAILED', -3.
     """
-    raise NotImplementedError(
-        "'QVulkanInstance.errorCode' has no cute function yet. Qt's "
-        "'VkResult QVulkanInstance::errorCode() const': gives a type Python "
-        "has no way to take yet.")
+    #  VkResult QVulkanInstance::errorCode() const
+    return self.uglySide.call('ritual_cute_vulkan_error_code')
+
+  @overload(str)
+  @overload(NoneType)
+  def getInstanceProcAddr(self, name: Optional[str]) -> Optional[int]:
+    """
+    Calls Qt's 'PFN_vkVoidFunction QVulkanInstance::getInstanceProcAddr(const
+    char *name)'. Written by hand: the function Qt finds crosses as its
+    address, by a ritual written by hand, as 'QOpenGLContext.getProcAddress'
+    gives one.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#getInstanceProcAddr
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      The name of the Vulkan function, as 'vkCreateDevice', passed on as the
+      bytes of the text. None is passed on as no text, for which Qt finds
+      nothing.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address Qt gave back, a 'PFN_vkVoidFunction', as a number; None
+      when Qt gave back no address: the function is unknown, or the instance
+      has no Vulkan behind it yet (see 'create').
+
+    Raises
+    ------
+
+    ValueError
+      'name' holds the letter of code 0, where C would end the text.
+    """
+    #  PFN_vkVoidFunction QVulkanInstance::getInstanceProcAddr(const char
+    #      *name)
+    if name is not None and '\0' in name:
+      raise ValueError(
+          "QVulkanInstance.getInstanceProcAddr takes a name without the "
+          "letter of code 0, where C would end the text: %r" % name)
+    return self.uglySide.call(
+        'ritual_cute_vulkan_instance_proc_addr', self._bytesOf(name),
+    )
+
+  def supportedExtensions(self) -> list:
+    """
+    Calls Qt's 'QVulkanInfoVector<QVulkanExtension>
+    QVulkanInstance::supportedExtensions() const', which can be called
+    before 'create'. Written by hand: Qt's list is read into a list of
+    Python, by rituals written by hand, and removed.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#supportedExtensions
+
+    Returns
+    -------
+
+    list
+      A list of Python of new cute QVulkanExtension objects, each around a
+      copy of one element of Qt's list; Python owns them. Empty where Qt
+      finds no Vulkan.
+    """
+    #  QVulkanInfoVector<QVulkanExtension>
+    #      QVulkanInstance::supportedExtensions() const
+    from . import QVulkanExtension
+    address = self.uglySide.call(
+        'ritual_ZN15QVulkanInstance19supportedExtensionsEv',
+    )
+    try:
+      count = Rituals.callFrom(
+          'QtGui', 'ritual_cute_vulkan_extension_count', address,
+      )
+      return [
+          QVulkanExtension._cuteOwning(Rituals.callFrom(
+              'QtGui', 'ritual_cute_vulkan_extension_at', address, index,
+          ))
+          for index in range(count)
+      ]
+    finally:
+      Rituals.callFrom(
+          'QtGui',
+          'ritual_drop_QVulkanInstance__QVulkanInfoVector_QVulkanExtension',
+          address,
+      )
+
+  def supportedLayers(self) -> list:
+    """
+    Calls Qt's 'QVulkanInfoVector<QVulkanLayer>
+    QVulkanInstance::supportedLayers() const', which can be called before
+    'create'. Written by hand: Qt's list is read into a list of Python, by
+    rituals written by hand, and removed.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#supportedLayers
+
+    Returns
+    -------
+
+    list
+      A list of Python of new cute QVulkanLayer objects, each around a copy
+      of one element of Qt's list; Python owns them. Empty where Qt finds no
+      Vulkan.
+    """
+    #  QVulkanInfoVector<QVulkanLayer> QVulkanInstance::supportedLayers()
+    #      const
+    from . import QVulkanLayer
+    address = self.uglySide.call(
+        'ritual_ZN15QVulkanInstance15supportedLayersEv',
+    )
+    try:
+      count = Rituals.callFrom(
+          'QtGui', 'ritual_cute_vulkan_layer_count', address,
+      )
+      return [
+          QVulkanLayer._cuteOwning(Rituals.callFrom(
+              'QtGui', 'ritual_cute_vulkan_layer_at', address, index,
+          ))
+          for index in range(count)
+      ]
+    finally:
+      Rituals.callFrom(
+          'QtGui',
+          'ritual_drop_QVulkanInstance__QVulkanInfoVector_QVulkanLayer',
+          address,
+      )
 
   @staticmethod
-  def getInstanceProcAddr(*__, **_) -> Never:
+  @overload(QWindow)
+  def surfaceForWindow(window: QWindow) -> int:
     """
-    Qt's 'PFN_vkVoidFunction QVulkanInstance::getInstanceProcAddr(const char
-    *name)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.getInstanceProcAddr' has no cute function yet. "
-        "Qt's 'PFN_vkVoidFunction "
-        "QVulkanInstance::getInstanceProcAddr(const char *name)': gives a "
-        "type Python has no way to take yet.")
+    Calls Qt's 'VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow
+    *window)', static in Qt. Written by hand: the handle crosses as its
+    whole number, by a ritual written by hand.
 
-  @staticmethod
-  def supportedExtensions(*__, **_) -> Never:
-    """
-    - Qt's 'QVulkanInfoVector<QVulkanExtension>
-      QVulkanInstance::supportedExtensions()': gives a type Python has no way
-      to take yet.
-    - Qt's 'QVulkanInfoVector<QVulkanExtension>
-      QVulkanInstance::supportedExtensions() const': gives a type Python has
-      no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.supportedExtensions' has no cute function yet. "
-        "Qt's 'QVulkanInfoVector<QVulkanExtension> "
-        "QVulkanInstance::supportedExtensions()': gives a type Python has "
-        "no way to take yet. Qt's 'QVulkanInfoVector<QVulkanExtension> "
-        "QVulkanInstance::supportedExtensions() const': gives a type Python "
-        "has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkaninstance.html#surfaceForWindow
 
-  @staticmethod
-  def supportedLayers(*__, **_) -> Never:
-    """
-    - Qt's 'QVulkanInfoVector<QVulkanLayer>
-      QVulkanInstance::supportedLayers()': gives a type Python has no way to
-      take yet.
-    - Qt's 'QVulkanInfoVector<QVulkanLayer>
-      QVulkanInstance::supportedLayers() const': gives a type Python has no
-      way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.supportedLayers' has no cute function yet. Qt's "
-        "'QVulkanInfoVector<QVulkanLayer> "
-        "QVulkanInstance::supportedLayers()': gives a type Python has no "
-        "way to take yet. Qt's 'QVulkanInfoVector<QVulkanLayer> "
-        "QVulkanInstance::supportedLayers() const': gives a type Python has "
-        "no way to take yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def surfaceForWindow(*__, **_) -> Never:
-    """
-    Qt's 'VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanInstance.surfaceForWindow' has no cute function yet. Qt's "
-        "'VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window)': "
-        "gives a type Python has no way to take yet.")
+    window : QWindow
+      Passed on as the address of its C++ object. None is refused with
+      'DispatchException', a TypeError: Qt hands the window to the
+      platform, which reads it without a check on Linux (X11) and macOS,
+      and C++ would end the program there.
 
-  @staticmethod
-  def vkInstance(*__, **_) -> Never:
+    Returns
+    -------
+
+    int
+      The whole number of the VkSurfaceKHR Qt gave back, 0 for
+      'VK_NULL_HANDLE': the window has no Vulkan surface (its surface type
+      is not 'QSurface.SurfaceType.VulkanSurface', or it is not shown yet).
     """
-    Qt's 'VkInstance QVulkanInstance::vkInstance() const': gives a type
-    Python has no way to take yet.
+    #  VkSurfaceKHR QVulkanInstance::surfaceForWindow(QWindow *window)
+    return Rituals.callFrom(
+        'QtGui', 'ritual_cute_vulkan_surface_for_window',
+        CuteMixin._addressOf(window),
+    )
+
+  def vkInstance(self) -> int:
     """
-    raise NotImplementedError(
-        "'QVulkanInstance.vkInstance' has no cute function yet. Qt's "
-        "'VkInstance QVulkanInstance::vkInstance() const': gives a type "
-        "Python has no way to take yet.")
+    Calls Qt's 'VkInstance QVulkanInstance::vkInstance() const'. Written by
+    hand: the handle crosses as its whole number, by a ritual written by
+    hand. 'setVkInstance' takes it back.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvulkaninstance.html#vkInstance
+
+    Returns
+    -------
+
+    int
+      The whole number of the VkInstance, 0 for 'VK_NULL_HANDLE': 'create'
+      has not succeeded and no instance was given to 'setVkInstance'.
+    """
+    #  VkInstance QVulkanInstance::vkInstance() const
+    return self.uglySide.call('ritual_cute_vulkan_vk_instance')

@@ -337,6 +337,7 @@ __all__ = (
     'QVector3D',
     'QQuaternion',
     'QMatrix4x4',
+    'QMatrix3x3',
     'QVector2D',
     'QMovie',
     'QPAEventDispatcherGlib',
@@ -1066,6 +1067,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_vector3_d import QVector3D
   from ._q_quaternion import QQuaternion
   from ._q_matrix4x4 import QMatrix4x4
+  from ._q_matrix3x3 import QMatrix3x3
   from ._q_vector2_d import QVector2D
   from ._q_movie import QMovie
   from ._q_p_a_event_dispatcher_glib import QPAEventDispatcherGlib
@@ -1794,6 +1796,7 @@ else:
       'QVector3D': '_q_vector3_d',
       'QQuaternion': '_q_quaternion',
       'QMatrix4x4': '_q_matrix4x4',
+      'QMatrix3x3': '_q_matrix3x3',
       'QVector2D': '_q_vector2_d',
       'QMovie': '_q_movie',
       'QPAEventDispatcherGlib': '_q_p_a_event_dispatcher_glib',

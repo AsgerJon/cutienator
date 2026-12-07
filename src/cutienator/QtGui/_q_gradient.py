@@ -4,7 +4,9 @@ QGradient binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbrush.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'setStops' and 'stops',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any, Iterable, List, Sequence, Tuple
 
   from . import QColor
 else:
@@ -43,22 +45,19 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGradient that has a ritual and that Python can call
-  so far, 10 names in all: 'type', 'setSpread', 'spread', 'setColorAt',
-  'coordinateMode', 'setCoordinateMode', 'interpolationMode',
-  'setInterpolationMode', '__eq__', '__ne__'. It can be made from Python, in
-  3 ways; see '__init__'. The data members of Qt's QGradient that Python can
-  read are attributes, 5 in all: 'm_type', 'm_spread', 'm_data',
-  'm_coordinateMode', 'm_interpolationMode'; see the section 'NAMESPACE'.
+  so far, 12 names in all: 'type', 'setSpread', 'spread', 'setColorAt',
+  'setStops', 'stops', 'coordinateMode', 'setCoordinateMode',
+  'interpolationMode', 'setInterpolationMode', '__eq__', '__ne__'. It can be
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QGradient that Python can read are attributes, 5 in all: 'm_type',
+  'm_spread', 'm_data', 'm_coordinateMode', 'm_interpolationMode'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGradient::~QGradient()': the destructor: Python removes its C++
     QGradient by it, and has no other use for it.
-  - Qt's 'void QGradient::setStops(const QGradientStops &stops)': names
-    'QGradientStops', which has no cute class yet.
-  - Qt's 'QGradientStops QGradient::stops() const': gives a type Python has
-    no way to take yet.
 
   What has no ritual
   ------------------
@@ -76,9 +75,9 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGradient back gives a copy the ritual made for
     Python, in a new cute QGradient.
-  - Each name of Qt's QGradient that has no cute function yet, 'setStops',
-    'stops', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'stops' gives a list of Python of tuples, a position and a QColor for
+    each stop, and 'setStops' takes any iterable of such pairs: Qt's
+    QGradientStop is a std::pair, which no cute QList holds.
   """
 
   #  The enums Qt writes inside QGradient, each a class in here as in C++,
@@ -919,27 +918,113 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def setStops(*__, **_) -> Never:
+  def setStops(self, stops: Iterable[Sequence[Any]]) -> None:
     """
-    Qt's 'void QGradient::setStops(const QGradientStops &stops)': names
-    'QGradientStops', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGradient.setStops' has no cute function yet. Qt's 'void "
-        "QGradient::setStops(const QGradientStops &stops)': names "
-        "'QGradientStops', which has no cute class yet.")
+    Calls Qt's 'void QGradient::setStops(const QGradientStops &stops)':
+    the stops given take the place of those the gradient had.
+    'gradient.setStops([(0.0, QColor("red")), (1.0, QColor("blue"))])'.
+    Written by hand: Qt's QGradientStop is a std::pair<qreal, QColor>,
+    which no cute QList holds, so the positions and the colors go to a
+    ritual written by hand as two lists, of which it makes Qt's
+    QGradientStops.
 
-  @staticmethod
-  def stops(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qgradient.html#setStops
+
+    Parameters
+    ----------
+
+    stops : Iterable[Sequence[Any]]
+      The stops: any iterable, of which each element is a sequence of
+      two, as a tuple or a list: the position, a float or an int, and
+      the color, a QColor or anything C++ makes a QColor of where one is
+      taken (a Qt.GlobalColor, a name as a str, ...), as 'setColorAt'
+      takes it. Qt wants the positions from 0 to 1, the lowest first: a
+      stop outside that range is left out by Qt, with Qt's warning, and
+      the others put in order, as Qt's 'setColorAt' does.
+
+    Raises
+    ------
+
+    TypeError
+      'stops' is no iterable; or an element is no sequence of two (a str
+      or bytes included); or a position is no float or int (a bool
+      included), or a color is nothing C++ makes a QColor of. Nothing
+      reaches C++ then, and the gradient keeps its stops.
     """
-    Qt's 'QGradientStops QGradient::stops() const': gives a type Python has
-    no way to take yet.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Sequence as SequenceType
+    from ..cute import CuteSpace
+    from . import QColor
+    try:
+      pairs = iter(stops)
+    except TypeError as typeError:
+      infoSpec = """Qt's 'QGradient::setStops' takes a list of stops,
+      each a position and a color, and a '%s' is none."""
+      info = infoSpec % type(stops).__name__
+      raise TypeError(' '.join(info.split())) from typeError
+    positions, colors = [], []
+    for index, pair in enumerate(pairs):
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QGradient::setStops' takes stops, each a
+        sequence of a position and a color: %r, at place %d, is none."""
+        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
+      position, color = pair
+      if isinstance(position, bool) or not isinstance(
+          position, (float, int)):
+        infoSpec = """Qt's 'QGradient::setStops' takes the position of a
+        stop as a float, not a '%s', at place %d."""
+        info = infoSpec % (type(position).__name__, index)
+        raise TypeError(' '.join(info.split()))
+      fitted = CuteSpace._fitImplicit(QColor, color)
+      if fitted is None:
+        infoSpec = """Qt's 'QGradient::setStops' takes the color of a
+        stop as a QColor, or what C++ makes one of, not a '%s', at place
+        %d."""
+        info = infoSpec % (type(color).__name__, index)
+        raise TypeError(' '.join(info.split()))
+      positions.append(float(position))
+      colors.append(fitted[0])
+    #  Held by a name until the ritual has run: a list made in the call
+    #  would go, and take its C++ list with it, before Qt reads it.
+    positionList = QList[float](positions)
+    colorList = QList[QColor](colors)
+    #  void QGradient::setStops(const QGradientStops &stops)
+    self.uglySide.call(
+        'ritual_cute_gradient_set_stops',
+        self._valueOf(positionList), self._valueOf(colorList),
+    )
+
+  def stops(self) -> List[Tuple[float, QColor]]:
     """
-    raise NotImplementedError(
-        "'QGradient.stops' has no cute function yet. Qt's 'QGradientStops "
-        "QGradient::stops() const': gives a type Python has no way to take "
-        "yet.")
+    Calls Qt's 'QGradientStops QGradient::stops() const': the stops of
+    the gradient, each a position and a color, the lowest position first.
+    A gradient given none has Qt's two, black at 0 and white at 1.
+    Written by hand: Qt's QGradientStop is a std::pair<qreal, QColor>,
+    which no cute QList holds, so a ritual written by hand lays the
+    stops out in two lists, which are paired up again here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgradient.html#stops
+
+    Returns
+    -------
+
+    List[Tuple[float, QColor]]
+      A list of Python of a tuple for each stop, its position and a new
+      cute QColor around a copy of its color, which Python owns. Changing
+      it changes nothing in the gradient.
+    """
+    from . import QColor
+    #  Held by a name until the ritual has run, and read after.
+    positionList = QList[float]()
+    colorList = QList[QColor]()
+    #  QGradientStops QGradient::stops() const
+    self.uglySide.call(
+        'ritual_cute_gradient_stops',
+        self._valueOf(positionList), self._valueOf(colorList),
+    )
+    return [*zip(positionList, colorList)]
 
 
 #  Qt's 'QList<QGradient>': the list of QGradient, which 'QList[QGradient]'

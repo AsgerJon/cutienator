@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qpropertyprivate.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, rituals for functions the generator leaves out: 1. Kept as it is
-//  when the generator runs again.
+//  when the generator runs again. Edited by hand on 2026-12-07, at the end
+//  of the file: ritual_cute_pending_binding_list_make, _add, _size, _at and
+//  _drop, Qt's PendingBindingObserverList for
+//  QtPrivate.QPropertyBindingData.notifyObserver_helper.
 #include <QtCore/qpropertyprivate.h>
 #include <QtCore/qproperty.h>
 #include <QtCore/QtCore>
@@ -198,4 +201,54 @@ void ritual_set_9QtPrivate20QPropertyBindingData5d_ptr(
     QtPrivate::QPropertyBindingData *self,
     quintptr value) {
   self->d_ptr = value;
+}
+
+//  Added by hand on 2026-12-07, for
+//  QtPrivate.QPropertyBindingData.notifyObserver_helper: Qt's
+//  'PendingBindingObserverList', a 'QVarLengthArray' of
+//  'QPropertyBindingPrivatePtr', which no cute class stands for, and which
+//  notifyObserver_helper takes by reference and fills. Python makes one
+//  with the elements it is given, hands its address to the ritual of
+//  notifyObserver_helper above, reads what Qt left in it, and removes it,
+//  with the rituals below. An element crosses as the address of a
+//  QPropertyBindingPrivatePtr, and comes back as a copy of it for Python,
+//  which holds the binding as long as the copy lives.
+#include <QtCore/qvarlengtharray.h>
+
+//  PendingBindingObserverList::QVarLengthArray()
+extern "C" Q_DECL_EXPORT
+PendingBindingObserverList *ritual_cute_pending_binding_list_make() {
+  return new PendingBindingObserverList();
+}
+
+//  void PendingBindingObserverList::append(
+//      const QPropertyBindingPrivatePtr &t)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_pending_binding_list_add(
+    PendingBindingObserverList *self,
+    const QPropertyBindingPrivatePtr *element) {
+  self->append(*element);
+}
+
+//  qsizetype PendingBindingObserverList::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_pending_binding_list_size(
+    const PendingBindingObserverList *self) {
+  return self->size();
+}
+
+//  const QPropertyBindingPrivatePtr &PendingBindingObserverList::at(
+//      qsizetype idx) const
+extern "C" Q_DECL_EXPORT
+QPropertyBindingPrivatePtr *ritual_cute_pending_binding_list_at(
+    const PendingBindingObserverList *self,
+    long long index) {
+  return new QPropertyBindingPrivatePtr(self->at(index));
+}
+
+//  PendingBindingObserverList::~QVarLengthArray()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_pending_binding_list_drop(
+    PendingBindingObserverList *self) {
+  delete self;
 }

@@ -4,7 +4,9 @@ QModelRoleDataSpan binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'dataForRole', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +16,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT, CuteNum
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -74,6 +76,12 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QModelRoleDataSpan back gives a copy the ritual made
     for Python, in a new cute QModelRoleDataSpan.
+  - 'dataForRole' takes a member of 'Qt.ItemDataRole', as
+    'Qt.ToolTipRole', where Qt declares an 'int', as C++ does, and a plain
+    number for a role of a program's own, as 'Qt.UserRole + 1'. A role no
+    QModelRoleData of the span has is refused with 'KeyError', where Qt
+    would read past the end of the span, and a number beyond an 'int' of
+    C++ with 'OverflowError'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,10 +220,51 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     from . import QModelRoleData
     return QModelRoleData._cuteAt(address)
 
+  @overload(CuteNum)
+  def dataForRole(self, role: CuteNum) -> Optional[QVariant]:
+    """
+    Calls Qt's 'QVariant *QModelRoleDataSpan::dataForRole(int role) const'
+    with a role Qt names, as 'span.dataForRole(Qt.ToolTipRole)'. Written
+    by hand on 2026-12-07: Qt declares an 'int' where its callers pass a
+    member of 'Qt::ItemDataRole', and C++ makes the number of the member
+    unasked, as it makes one of a member of any enum Qt declares without
+    'class'. This form takes a member of any enum, as the 'int' forms of
+    cute functions do: the signature names every enum, as the file
+    brings in no 'Qt' of its own.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodelroledataspan.html#dataForRole
+
+    Parameters
+    ----------
+
+    role : CuteNum
+      A member of 'Qt.ItemDataRole', as 'Qt.ToolTipRole'. Passed on as its
+      number.
+
+    Returns
+    -------
+
+    Optional[QVariant]
+      The cute object standing for the data of the QModelRoleData of the
+      role in the span, which the span keeps owning.
+
+    Raises
+    ------
+
+    KeyError
+      No QModelRoleData of the span has the role. Qt asserts that one
+      has, and reads past the end of the span where none has.
+    """
+    return self.dataForRole(role.value)
+
   @overload(int)
   def dataForRole(self, role: int) -> Optional[QVariant]:
     """
-    Calls Qt's 'QVariant *QModelRoleDataSpan::dataForRole(int role) const'.
+    Calls Qt's 'QVariant *QModelRoleDataSpan::dataForRole(int role) const'
+    with a role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'. Written by hand on 2026-12-07: a role no
+    QModelRoleData of the span has is refused before C++.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmodelroledataspan.html#dataForRole
@@ -230,9 +279,28 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QVariant]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for the data of the QModelRoleData of the
+      role in the span, which the span keeps owning.
+
+    Raises
+    ------
+
+    KeyError
+      No QModelRoleData of the span has the role. Qt asserts that one
+      has, and reads past the end of the span where none has.
+
+    OverflowError
+      'role' is beyond what an 'int' of C++ holds.
     """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """A role is an 'int' of C++, from %d to %d, but received
+      %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
+    if all(self[at].role() != role for at in range(self.size())):
+      infoSpec = """No QModelRoleData of the span has the role %d: Qt's
+      'dataForRole' takes only a role the span has."""
+      raise KeyError(' '.join((infoSpec % role).split()))
     #  QVariant *QModelRoleDataSpan::dataForRole(int role) const
     address = self.uglySide.call(
         'ritual_ZNK18QModelRoleDataSpan11dataForRoleEi', role,

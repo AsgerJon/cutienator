@@ -4,7 +4,9 @@ QHashSeed binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qhashfunctions.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qhashfunctions.h, Qt 6.12.0. Changes made here are lost, save
+#  '__index__', '__int__', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -31,16 +33,15 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHashSeed that has a ritual and that Python can call
-  so far, 3 names in all: 'globalSeed', 'setDeterministicGlobalSeed',
-  'resetRandomGlobalSeed'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QHashSeed that Python can read are
-  attributes, 1 in all: 'data'; see the section 'NAMESPACE'.
+  so far, 5 names in all: 'globalSeed', 'setDeterministicGlobalSeed',
+  'resetRandomGlobalSeed', '__int__', '__index__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QHashSeed that
+  Python can read are attributes, 1 in all: 'data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'size_t QHashSeed::operator unsigned long() const': an operator
-    Python has no name for.
   - Qt's 'QHashSeed::~QHashSeed()': the destructor: Python removes its C++
     QHashSeed by it, and has no other use for it.
 
@@ -55,6 +56,10 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHashSeed back gives a copy the ritual made for
     Python, in a new cute QHashSeed.
+  - Qt's 'operator size_t()', which C++ calls by itself wherever a size_t
+    is taken, is written by hand: 'int(seed)', and every use of a whole
+    number in Python, as 'hex(seed)', give the seed, a number from 0 to the
+    largest a size_t of the machine holds.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +186,25 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QHashSeed:
     """As '__copy__': C++ copies a QHashSeed whole."""
     return QHashSeed(self)
+
+  def __int__(self) -> int:
+    """
+    Calls Qt's 'size_t QHashSeed::operator size_t() const', which C++ calls
+    by itself wherever a size_t is taken: 'int(seed)'. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhashseed.html#operator size_t
+    """
+    #  size_t QHashSeed::operator unsigned long() const
+    return self.uglySide.call('ritual_ZNK9QHashSeedcvmEv')
+
+  def __index__(self) -> int:
+    """
+    As '__int__', Qt's 'size_t QHashSeed::operator size_t() const': a
+    QHashSeed is taken wherever Python takes a whole number, as
+    'hex(seed)'. Written by hand.
+    """
+    #  size_t QHashSeed::operator unsigned long() const
+    return self.uglySide.call('ritual_ZNK9QHashSeedcvmEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

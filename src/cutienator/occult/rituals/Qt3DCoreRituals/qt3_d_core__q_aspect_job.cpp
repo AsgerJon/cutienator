@@ -1,7 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DCore/qaspectjob.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DCore/qaspectjob.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_share_aspect_job, ritual_cute_copy_aspect_job_pointer,
+//  ritual_cute_aspect_job_dependency_count and
+//  ritual_cute_aspect_job_dependency_at, written by hand on 2026-12-06 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DCore/qaspectjob.h>
 #include <cstring>
+#include <vector>
 #include <QtCore/QWeakPointer>
 #include <Qt3DCore/Qt3DCore>
 
@@ -212,4 +217,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob(
     QSharedPointer<Qt3DCore::QAspectJob> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, for QAspectJob._shareAspectJob: a
+//  QAspectJobPtr, the QSharedPointer<QAspectJob> Qt's functions take, made
+//  of a job Python made, of a class of the program. Its deleter removes
+//  nothing: it tells Python, by the function of C 'letGo', that the last
+//  copy of this pointer is gone, so Python lets go of the cute job it held
+//  for as long as Qt might call its 'run'. The C++ job is not removed, as
+//  Python never removes a C++ QAspectJob: so two pointers made of one job
+//  never remove it twice. No job gives a pointer to none.
+typedef void (*CuteAspectJobLetGo)(Qt3DCore::QAspectJob *);
+
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QAspectJob> *ritual_cute_share_aspect_job(
+    Qt3DCore::QAspectJob *job,
+    void *letGo) {
+  if (job == nullptr)
+    return new QSharedPointer<Qt3DCore::QAspectJob>();
+  const CuteAspectJobLetGo call =
+      reinterpret_cast<CuteAspectJobLetGo>(letGo);
+  return new QSharedPointer<Qt3DCore::QAspectJob>(
+      job, [call](Qt3DCore::QAspectJob *gone) { call(gone); });
+}
+
+//  Written by hand on 2026-12-06, for QAspectJob._shareAspectJob: a new
+//  copy of a QSharedPointer<QAspectJob> a cute job holds, as Qt gave it,
+//  for a call that hands it to Qt; Python removes the copy after the call.
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QAspectJob> *ritual_cute_copy_aspect_job_pointer(
+    const QSharedPointer<Qt3DCore::QAspectJob> *held) {
+  return new QSharedPointer<Qt3DCore::QAspectJob>(*held);
+}
+
+//  Written by hand on 2026-12-06, for QAspectJob.dependencies: how many
+//  weak pointers the std::vector Qt's 'dependencies()' gives holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_aspect_job_dependency_count(
+    const Qt3DCore::QAspectJob *self) {
+  return qsizetype(self->dependencies().size());
+}
+
+//  Written by hand on 2026-12-06, for QAspectJob.dependencies: the job one
+//  weak pointer of 'dependencies()' points at, as a new strong
+//  QSharedPointer<QAspectJob> Python holds, so the job lives as long as
+//  Python holds it. A job that is gone already gives a pointer to none.
+extern "C" Q_DECL_EXPORT
+QSharedPointer<Qt3DCore::QAspectJob> *ritual_cute_aspect_job_dependency_at(
+    const Qt3DCore::QAspectJob *self,
+    qsizetype index) {
+  return new QSharedPointer<Qt3DCore::QAspectJob>(
+      self->dependencies().at(std::size_t(index)).toStrongRef());
 }

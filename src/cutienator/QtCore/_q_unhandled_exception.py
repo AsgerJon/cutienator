@@ -4,7 +4,9 @@ QUnhandledException binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost, save
+#  'exception', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -35,8 +37,8 @@ class QUnhandledException(QException):
   -----------
 
   Every function of Qt's QUnhandledException that has a ritual and that
-  Python can call so far, 3 names in all: 'swap', 'raise_', 'clone'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'swap', 'raise_', 'clone',
+  'exception'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +56,6 @@ class QUnhandledException(QException):
   - Qt's 'QUnhandledException &QUnhandledException::operator=(const
     QUnhandledException &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'std::exception_ptr QUnhandledException::exception() const': gives a
-    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -69,9 +69,10 @@ class QUnhandledException(QException):
     is as in C++.
   - A function giving a QUnhandledException back gives a copy the ritual made
     for Python, in a new cute QUnhandledException.
-  - Each name of Qt's QUnhandledException that has no cute function yet,
-    'exception', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's function giving a std::exception_ptr, 'exception', is written by
+    hand: an exception of C++ is no object Python can hold, and 'exception()'
+    gives a Python exception standing for it, a 'RuntimeError' holding the
+    words of its 'what()', or None where there is none.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,13 +221,36 @@ class QUnhandledException(QException):
     #  void QUnhandledException::raise() const
     self.uglySide.call('ritual_ZNK19QUnhandledException5raiseEv')
 
-  @staticmethod
-  def exception(*__, **_) -> Never:
+  def exception(self) -> Optional[BaseException]:
     """
-    Qt's 'std::exception_ptr QUnhandledException::exception() const': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'std::exception_ptr QUnhandledException::exception()
+    const': the exception of C++ this one carries, which C++ code Qt ran
+    for a QFuture threw and which was no QException. An exception of C++
+    is no object Python can hold, so it is given as a Python exception
+    standing for it, which Python may raise: a 'RuntimeError' holding the
+    words of its 'what()', where it is of a class built on
+    std::exception, or one saying it has none, where it is anything else
+    C++ can throw. Written by hand: two rituals written by hand throw what
+    the std::exception_ptr of Qt's function holds again, inside C++, and
+    catch it, which is the only way C++ has to look into one; nothing
+    thrown leaves them.
+
+    Qt's own words: https://doc.qt.io/qt-6/qunhandledexception.html#exception
+
+    Returns
+    -------
+
+    Optional[BaseException]
+      A new 'RuntimeError' standing for the exception, or None where this
+      one carries none, as one Qt made without an exception.
     """
-    raise NotImplementedError(
-        "'QUnhandledException.exception' has no cute function yet. Qt's "
-        "'std::exception_ptr QUnhandledException::exception() const': gives "
-        "a type Python has no way to take yet.")
+    #  std::exception_ptr QUnhandledException::exception() const
+    kind = self.uglySide.call('ritual_cute_unhandled_exception_kind')
+    if kind == 0:
+      return None
+    if kind == 1:
+      return RuntimeError(
+          self.uglySide.call('ritual_cute_unhandled_exception_what'))
+    infoSpec = """C++ threw something of a class not built on
+    std::exception, which has no words to give."""
+    return RuntimeError(' '.join(infoSpec.split()))

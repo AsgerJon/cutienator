@@ -63,6 +63,13 @@
     ],
     "ritual_set_9QtPrivate20QPropertyBindingData5d_ptr": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_cute_pending_binding_list_make": ["address"],
+    "ritual_cute_pending_binding_list_add": ["nothing", "address", "address"],
+    "ritual_cute_pending_binding_list_size": ["long long", "address"],
+    "ritual_cute_pending_binding_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_pending_binding_list_drop": ["nothing", "address"]
   }
 }

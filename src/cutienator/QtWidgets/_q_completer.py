@@ -4,7 +4,9 @@ QCompleter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qcompleter.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qcompleter.h, Qt 6.12.0. Changes made here are lost, save
+#  'setCompletionRole', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -92,6 +94,12 @@ class QCompleter(QObject):
   - Qt tells when it has removed the C++ QCompleter. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - Where Qt declares 'int role', 'setCompletionRole' takes a member of
+    'Qt.ItemDataRole', as 'completer.setCompletionRole(Qt.ToolTipRole)',
+    and a whole number, as a role of a program's own, 'Qt.UserRole + 1':
+    written by hand on 2026-12-07. 'completionRole' gives the number, as
+    Qt does. A number out of the range of Qt's 'int' raises
+    'OverflowError'.
   """
 
   #  The enums Qt writes inside QCompleter, each a class in here as in C++,
@@ -700,10 +708,32 @@ class QCompleter(QObject):
         'ritual_ZN10QCompleter19setCompletionColumnEi', column,
     )
 
+  @overload(Qt.ItemDataRole)
+  def setCompletionRole(self, role: Qt.ItemDataRole) -> None:
+    """
+    Calls Qt's 'void QCompleter::setCompletionRole(int role)' with a role Qt
+    names, as 'completer.setCompletionRole(Qt.ToolTipRole)'. Written by
+    hand on 2026-12-07: Qt declares an 'int' where its callers pass a
+    member of 'Qt::ItemDataRole', and C++ makes the number of the member
+    unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcompleter.html#setCompletionRole
+
+    Parameters
+    ----------
+
+    role : Qt.ItemDataRole
+      Passed on as its number, through the form taking the number, which
+      refuses a number out of the range of Qt's 'int'.
+    """
+    #  void QCompleter::setCompletionRole(int role)
+    QCompleter.setCompletionRole(self, role.value)
+
   @overload(int)
   def setCompletionRole(self, role: int) -> None:
     """
-    Calls Qt's 'void QCompleter::setCompletionRole(int role)'.
+    Calls Qt's 'void QCompleter::setCompletionRole(int role)' with a role
+    given by its number, as a role of a program's own, 'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcompleter.html#setCompletionRole
 
@@ -711,8 +741,20 @@ class QCompleter(QObject):
     ----------
 
     role : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
     """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QCompleter::setCompletionRole' takes a role in
+      an 'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  void QCompleter::setCompletionRole(int role)
     self.uglySide.call('ritual_ZN10QCompleter17setCompletionRoleEi', role)
 

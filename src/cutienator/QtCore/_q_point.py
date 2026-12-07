@@ -4,7 +4,8 @@ QPoint binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qpoint.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'rx', 'ry', written by hand
+#  on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -35,11 +36,11 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPoint that has a ritual and that Python can call so
-  far, 22 names in all: 'isNull', 'x', 'y', 'setX', 'setY',
+  far, 24 names in all: 'isNull', 'x', 'y', 'setX', 'setY',
   'manhattanLength', 'transposed', '__iadd__', '__isub__', '__imul__',
   '__itruediv__', 'dotProduct', '__eq__', '__ne__', '__add__', '__sub__',
-  '__mul__', '__rmul__', '__pos__', '__neg__', '__truediv__', 'toPointF'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  '__mul__', '__rmul__', '__pos__', '__neg__', '__truediv__', 'toPointF',
+  'rx', 'ry'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,9 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 35 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet.
+  None of the 35 functions Qt declares: the 2 RitualGenerator leaves out, as
+  they give a type that could not be passed, 'rx' and 'ry', have rituals
+  written by hand on 2026-11-25.
 
   What to expect
   --------------
@@ -72,8 +74,11 @@ class QPoint(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPoint back gives a copy the ritual made for Python,
     in a new cute QPoint.
-  - Each name of Qt's QPoint that has no cute function yet, 'rx', 'ry', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's functions giving a coordinate by reference, 'rx', 'ry', are written
+    by hand: each gives a 'ctypes.c_int' standing at the coordinate of the
+    C++ QPoint, whose 'value' reads and writes it in place, as
+    'p.rx().value += 1'. It holds the QPoint, which lives as long as it is
+    held.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,25 +778,67 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def rx(*__, **_) -> Never:
+  def rx(self) -> object:
     """
-    Qt's 'int &QPoint::rx()': takes or gives a type that cannot be passed
-    yet: int &.
-    """
-    raise NotImplementedError(
-        "'QPoint.rx' has no cute function yet. Qt's 'int &QPoint::rx()': "
-        "takes or gives a type that cannot be passed yet: int &.")
+    Gives the x coordinate in place, as Qt's 'int &QPoint::rx()': a
+    'ctypes.c_int' standing at the x of the C++ QPoint, whose 'value'
+    reads and writes it, so that 'p.rx().value += 1' moves the point as
+    '++p.rx()' does in C++. Written by hand, on the ritual written by
+    hand on 2026-11-25.
 
-  @staticmethod
-  def ry(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qpoint.html#rx
+
+    How long it is good
+    -------------------
+
+    The number holds this QPoint, whose C++ QPoint lives as long as the
+    number is held, and it is the x of this QPoint itself, not a copy.
+    As 'ctypes' does, 'value' cuts a whole number C++'s 'int' has no room
+    for without a word: write numbers from -2 ** 31 to 2 ** 31 - 1 only.
+
+    Returns
+    -------
+
+    ctypes.c_int
+      The x coordinate in place.
     """
-    Qt's 'int &QPoint::ry()': takes or gives a type that cannot be passed
-    yet: int &.
+    import ctypes
+    #  int &QPoint::rx()
+    address = self.uglySide.call('ritual_ZN6QPoint2rxEv')
+    number = ctypes.c_int.from_address(address)
+    number.__held_inside__ = self
+    return number
+
+  def ry(self) -> object:
     """
-    raise NotImplementedError(
-        "'QPoint.ry' has no cute function yet. Qt's 'int &QPoint::ry()': "
-        "takes or gives a type that cannot be passed yet: int &.")
+    Gives the y coordinate in place, as Qt's 'int &QPoint::ry()': a
+    'ctypes.c_int' standing at the y of the C++ QPoint, whose 'value'
+    reads and writes it, so that 'p.ry().value += 1' moves the point as
+    '++p.ry()' does in C++. Written by hand, on the ritual written by
+    hand on 2026-11-25.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpoint.html#ry
+
+    How long it is good
+    -------------------
+
+    The number holds this QPoint, whose C++ QPoint lives as long as the
+    number is held, and it is the y of this QPoint itself, not a copy.
+    As 'ctypes' does, 'value' cuts a whole number C++'s 'int' has no room
+    for without a word: write numbers from -2 ** 31 to 2 ** 31 - 1 only.
+
+    Returns
+    -------
+
+    ctypes.c_int
+      The y coordinate in place.
+    """
+    import ctypes
+    #  int &QPoint::ry()
+    address = self.uglySide.call('ritual_ZN6QPoint2ryEv')
+    number = ctypes.c_int.from_address(address)
+    number.__held_inside__ = self
+    return number
 
 
 #  Qt's 'QList<QPoint>': the list of QPoint, which 'QList[QPoint]' gives. It

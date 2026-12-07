@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost."
+    "QtGui/qtextformat.h, Qt 6.12.0. Edited by hand on 2026-12-07: see",
+    "the ritual file."
   ],
   "sigils": {
     "ritual_ZN15QTextCharFormatC1Ev": ["address"],
@@ -193,6 +194,46 @@
     "ritual_map_get_QMap_QDate_QTextCharFormat": [
       "address", "address", "address"
     ],
-    "ritual_map_drop_QMap_QDate_QTextCharFormat": ["nothing", "address"]
+    "ritual_map_drop_QMap_QDate_QTextCharFormat": ["nothing", "address"],
+    "ritual_cute_map_make_QMap_QFont__Tag_quint32": ["address"],
+    "ritual_cute_map_put_QMap_QFont__Tag_quint32": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_cute_map_size_QMap_QFont__Tag_quint32": ["long long", "address"],
+    "ritual_cute_map_key_QMap_QFont__Tag_quint32": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_map_value_QMap_QFont__Tag_quint32": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_cute_map_has_QMap_QFont__Tag_quint32": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_map_get_QMap_QFont__Tag_quint32": [
+      "unsigned int", "address", "address"
+    ],
+    "ritual_cute_map_drop_QMap_QFont__Tag_quint32": ["nothing", "address"],
+    "ritual_cute_map_meta_type_QMap_QFont__Tag_quint32": ["address"],
+    "ritual_cute_map_meta_association_QMap_QFont__Tag_quint32": ["address"],
+    "ritual_cute_map_make_QMap_QFont__Tag_float": ["address"],
+    "ritual_cute_map_put_QMap_QFont__Tag_float": [
+      "nothing", "address", "address", "float"
+    ],
+    "ritual_cute_map_size_QMap_QFont__Tag_float": ["long long", "address"],
+    "ritual_cute_map_key_QMap_QFont__Tag_float": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_map_value_QMap_QFont__Tag_float": [
+      "float", "address", "long long"
+    ],
+    "ritual_cute_map_has_QMap_QFont__Tag_float": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_map_get_QMap_QFont__Tag_float": [
+      "float", "address", "address"
+    ],
+    "ritual_cute_map_drop_QMap_QFont__Tag_float": ["nothing", "address"],
+    "ritual_cute_map_meta_type_QMap_QFont__Tag_float": ["address"],
+    "ritual_cute_map_meta_association_QMap_QFont__Tag_float": ["address"]
   }
 }

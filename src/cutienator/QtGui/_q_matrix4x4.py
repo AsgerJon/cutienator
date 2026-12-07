@@ -4,7 +4,9 @@ QMatrix4x4 binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qmatrix4x4.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qmatrix4x4.h, Qt 6.12.0. Changes made here are lost, save
+#  'normalMatrix', 'toGenericMatrix', written by hand on 2026-12-07 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -52,7 +54,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMatrix4x4 that has a ritual and that Python can
-  call so far, 46 names in all: '__call__', 'column', 'setColumn', 'row',
+  call so far, 48 names in all: '__call__', 'column', 'setColumn', 'row',
   'setRow', 'isAffine', 'isIdentity', 'setToIdentity', 'fill', 'determinant',
   'inverted', 'transposed', '__iadd__', '__isub__', '__imul__',
   '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__', '__mul__',
@@ -60,15 +62,14 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   'ortho', 'frustum', 'perspective', 'lookAt', 'viewport', 'flipCoordinates',
   'copyDataTo', 'toTransform', 'map', 'mapVector', 'mapRect', 'data',
   'constData', 'optimize', '__rlshift__', 'projectedRotate', 'flags',
-  'orthonormalInverse', 'toGenericMatrix_impl'. It can be made from Python,
-  in 7 ways; see '__init__'. The data members of Qt's QMatrix4x4 that Python
-  can read are attributes, 1 in all: 'flagBits'; see the section 'NAMESPACE'.
+  'orthonormalInverse', 'toGenericMatrix_impl', 'normalMatrix',
+  'toGenericMatrix'. It can be made from Python, in 7 ways; see
+  '__init__'. The data members of Qt's QMatrix4x4 that Python can read are
+  attributes, 1 in all: 'flagBits'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMatrix3x3 QMatrix4x4::normalMatrix() const': gives a type Python
-    has no way to take yet.
   - Qt's 'QVariant QMatrix4x4::operator QVariant() const': an operator Python
     has no name for.
   - Qt's 'QMatrix4x4::~QMatrix4x4()': the destructor: Python removes its C++
@@ -77,10 +78,12 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 86 functions Qt declares: 2 a template; 2 takes or gives a type
+  5 of the 86 functions Qt declares: 1 a template; 2 takes or gives a type
   that cannot be passed yet; 1 written with the class 'QVector3D', which
   declares it as well and stands first in it; 1 written with the class
-  'QVector4D', which declares it as well and stands first in it.
+  'QVector4D', which declares it as well and stands first in it. Qt's
+  other template, 'toGenericMatrix', is written by hand on the rituals of
+  its specializations, added by hand.
 
   What to expect
   --------------
@@ -93,9 +96,10 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMatrix4x4 back gives a copy the ritual made for
     Python, in a new cute QMatrix4x4.
-  - Each name of Qt's QMatrix4x4 that has no cute function yet,
-    'normalMatrix', 'toGenericMatrix', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's function template 'toGenericMatrix<N, M>()' takes its two sizes
+    as arguments, 'matrix.toGenericMatrix(3, 3)', and gives a QMatrix3x3;
+    other sizes raise 'NotImplementedError', naming the class Qt would
+    give, which has no cute class yet.
   """
 
   #  The enums Qt writes inside QMatrix4x4, each a class in here as in C++,
@@ -2177,27 +2181,90 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     )
     return dst.value
 
-  @staticmethod
-  def normalMatrix(*__, **_) -> Never:
+  def normalMatrix(self) -> QMatrix3x3:
     """
-    Qt's 'QMatrix3x3 QMatrix4x4::normalMatrix() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMatrix4x4.normalMatrix' has no cute function yet. Qt's "
-        "'QMatrix3x3 QMatrix4x4::normalMatrix() const': gives a type Python "
-        "has no way to take yet.")
+    Calls Qt's 'QMatrix3x3 QMatrix4x4::normalMatrix() const'. Written by
+    hand on 2026-12-07: QMatrix3x3, Qt's name for QGenericMatrix<3, 3,
+    float>, has a cute class written by hand.
 
-  @staticmethod
-  def toGenericMatrix(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#normalMatrix
+
+    Returns
+    -------
+
+    QMatrix3x3
+      A new cute QMatrix3x3 around the copy Qt gave back. Python owns it.
     """
-    Qt's 'QMatrix4x4::toGenericMatrix': a template: a pattern and no single
-    function.
+    #  QMatrix3x3 QMatrix4x4::normalMatrix() const
+    address = self.uglySide.call('ritual_ZNK10QMatrix4x412normalMatrixEv')
+    from . import QMatrix3x3
+    return QMatrix3x3._cuteOwning(address)
+
+  @overload(int, int)
+  def toGenericMatrix(self, N: int, M: int) -> QMatrix3x3:
     """
+    Calls Qt's function template 'template <int N, int M>
+    QGenericMatrix<N, M, float> QMatrix4x4::toGenericMatrix() const', the
+    sizes given as arguments: 'matrix.toGenericMatrix(3, 3)' calls
+    'matrix.toGenericMatrix<3, 3>()'. Written by hand on 2026-12-07, on
+    the ritual of that specialization added by hand on 2026-11-25.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#toGenericMatrix
+
+    Parameters
+    ----------
+
+    N : int
+      The number of columns, Qt's template argument 'N'.
+
+    M : int
+      The number of rows, Qt's template argument 'M'.
+
+    Returns
+    -------
+
+    QMatrix3x3
+      For 3 and 3, a new cute QMatrix3x3 around the copy Qt gave back,
+      the 3 by 3 matrix at the top left of this one. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      A size is a bool, no whole number.
+
+    TypeError
+      A size is below 1: C++ makes no QGenericMatrix of it.
+
+    NotImplementedError
+      Any other sizes: what Qt gives for them, as QMatrix2x3, is a class
+      with no cute class yet, named in the message.
+    """
+    #  template <int N, int M>
+    #  QGenericMatrix<N, M, float> QMatrix4x4::toGenericMatrix() const
+    for name, size in (('N', N), ('M', M)):
+      if isinstance(size, bool):
+        raise TypeException(name, size, int)
+      if size < 1:
+        infoSpec = """'QMatrix4x4.toGenericMatrix' takes the sizes of a
+        QGenericMatrix<N, M, float>, each 1 or more; C++ makes no
+        QGenericMatrix with %s = %d."""
+        raise TypeError(' '.join((infoSpec % (name, size)).split()))
+    if (N, M) == (3, 3):
+      address = self.uglySide.call(
+          'ritual_ZNK10QMatrix4x415toGenericMatrixILi3ELi3EEE14QGenericM'
+          'atrixIXT_EXT0_EfEv',
+      )
+      from . import QMatrix3x3
+      return QMatrix3x3._cuteOwning(address)
+    missing = 'QGenericMatrix<%d, %d, float>' % (N, M)
+    if 2 <= N <= 4 and 2 <= M <= 4 and (N, M) != (4, 4):
+      missing = 'QMatrix%dx%d, Qt\'s name for %s' % (N, M, missing)
+    infoSpec = """'QMatrix4x4.toGenericMatrix(%d, %d)' gives Qt's %s,
+    which has no cute class yet; only 'toGenericMatrix(3, 3)', giving a
+    QMatrix3x3, has one."""
     raise NotImplementedError(
-        "'QMatrix4x4.toGenericMatrix' has no cute function yet. Qt's "
-        "'QMatrix4x4::toGenericMatrix': a template: a pattern and no single "
-        "function.")
+        ' '.join((infoSpec % (N, M, missing)).split()))
 
 
 #  Qt's 'QList<QMatrix4x4>': the list of QMatrix4x4, which

@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Edited by hand: see",
+    "the ritual file."
   ],
   "sigils": {
     "ritual_ZNK21QGrpcOperationContext10metaObjectEv": [
@@ -98,6 +98,13 @@
     ],
     "ritual_drop_QGrpcOperationContext__ssp_QAbstractProtobufSerializer": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_operation_context_set_server_initial_metadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_operation_context_set_server_trailing_metadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_operation_context_serializer": ["address", "address"]
   }
 }

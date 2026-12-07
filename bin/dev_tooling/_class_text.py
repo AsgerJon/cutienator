@@ -17,7 +17,7 @@ from .class_tables import (
     LIST_ROLES, MAP_ROLES, NUMBER_SIDES, SECTION_NAMES, WATCHED_NAME)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Tuple
+  from typing import Any, Dict, List, Set, Tuple
 
   Record = Dict[str, Any]
 
@@ -456,6 +456,13 @@ class ClassText:
       docstring says why."""
       shown = ', '.join("'%s'" % name for name in unsupported)
       expected.append(infoSpec % (className, shown))
+    twins = [twin['pythonName'] for twin in self._findTwins()]
+    if twins:
+      infoSpec = """Qt's %s has static functions beside functions of the
+      object at %s. Through an object, as in C++, a call only a static
+      function takes is handed to it, through the class."""
+      shown = ', '.join("'%s'" % name for name in twins)
+      expected.append(infoSpec % (className, shown))
     for info in expected:
       paragraphs.append(('- ', info))
     lines = ['  """']
@@ -795,31 +802,37 @@ class ClassText:
     lines.append('%s%s' % (indent, closing))
     return lines
 
+  def _writeOverloads(self, signatures: List[List[str]]) -> List[str]:
+    """Gives the '@overload(...)' lines of the signatures, in order, each
+    on several lines where one would be too long."""
+    shadowed = self.getViewer().getShadowedNames()
+    lines = []  # type: List[str]
+    for signature in signatures:
+      #  Python's own class, where the body binds its name.
+      signature = [
+          'builtins.%s' % entry if entry in shadowed and (
+              entry != 'Field') else entry
+          for entry in signature]
+      line = '  @overload(%s)' % ', '.join(signature)
+      if len(line) <= _width():
+        lines.append(line)
+        continue
+      lines.append('  @overload(')
+      lines.extend(textwrap.wrap(
+          '%s,' % ', '.join(signature), _width(), initial_indent='      ',
+          subsequent_indent='      ', break_long_words=False,
+      ))
+      lines.append('  )')
+    return lines
+
   def _writeDef(self, function: Record) -> List[str]:
     """Gives the decorators and the 'def' line of one function."""
-    viewer = self.getViewer()
     lines = []  # type: List[str]
     static = function['kind'] == 'static method'
     if static:
       lines.append('  @staticmethod')
-    shadowed = viewer.getShadowedNames()
     if function['overloaded']:
-      for signature in self._getSignatures(function):
-        #  Python's own class, where the body binds its name.
-        signature = [
-            'builtins.%s' % entry if entry in shadowed and (
-                entry != 'Field') else entry
-            for entry in signature]
-        line = '  @overload(%s)' % ', '.join(signature)
-        if len(line) <= _width():
-          lines.append(line)
-          continue
-        lines.append('  @overload(')
-        lines.extend(textwrap.wrap(
-            '%s,' % ', '.join(signature), _width(), initial_indent='      ',
-            subsequent_indent='      ', break_long_words=False,
-        ))
-        lines.append('  )')
+      lines.extend(self._writeOverloads(self._getSignatures(function)))
     shown = [] if static else ['self']
     stacked = self._leavesOut(function)
     for parameter in function['parameters']:
@@ -1523,6 +1536,126 @@ class ClassText:
       lines.extend(self._writeFallback(function['pythonName']))
     return lines
 
+  def _findTwins(self) -> List[Record]:
+    """
+    Gives the bound twin of each name that has static functions beside
+    functions of the object, in the order of the names.
+
+    C++ lets a static function be called through an object, as
+    'info.exists(path)', and through the class. worktoy reaches the
+    static functions of a name through the class alone where the name
+    has functions of the object too. So the cute class declares, beside
+    them, one function of the object at the name, the twin, taking each
+    signature of the static functions and handing the call on to them
+    through the cute class, as the class calls them.
+
+    A signature a function of the object at the name is given already
+    gets no twin: that one takes the call through an object, as two
+    declarations of C++ that Python cannot tell apart. Nor does a name a
+    hand keeps; see 'ClassGenerator.getKeptNames'.
+
+    Returns
+    -------
+
+    List[Record]
+      For each twin: 'pythonName', the name; 'statics', the static
+      functions it hands calls to, in order; 'signatures', the
+      signatures it is given, in the order they are written over those;
+      'last', the function of the name written last, which the twin
+      stands right after.
+    """
+    viewer = self.getViewer()
+    kept = viewer.getKeptNames()
+    byName = collections.OrderedDict()  # type: Dict[str, List[Record]]
+    for function in viewer.getFunctions():
+      if function['kind'] == 'constructor':
+        continue
+      byName.setdefault(function['pythonName'], []).append(function)
+    twins = []  # type: List[Record]
+    for pythonName, group in byName.items():
+      statics = [f for f in group if f['kind'] == 'static method']
+      bound = [f for f in group if f['kind'] != 'static method']
+      if not statics or not bound or pythonName in kept:
+        continue
+      #  A signature goes by the classes it takes, whatever names the
+      #  file writes them by.
+      taken = set()  # type: Set[Tuple[Any, ...]]
+      for function in bound:
+        written = self._getSignatures(function)
+        taken.update(
+            key for signature, key in zip(
+                function['signatures'], function['signatureKeys'])
+            if signature in written)
+      handed, signatures = [], []  # type: List[Record], List[List[str]]
+      for function in statics:
+        pairs = zip(function['signatures'], function['signatureKeys'])
+        fresh = [(s, k) for s, k in pairs if k not in taken]
+        if not fresh:
+          continue
+        taken.update(key for _, key in fresh)
+        handed.append(function)
+        signatures.extend(signature for signature, _ in fresh)
+      if handed:
+        twins.append(dict(
+            pythonName=pythonName, statics=handed, signatures=signatures,
+            last=group[-1]))
+    return twins
+
+  def _writeTwin(self, twin: Record) -> List[str]:
+    """
+    Gives every line of the bound twin of a name, as '_findTwins'
+    gives it: one function of the object given each signature of the
+    static functions, which hands the call, as it came, to the cute
+    class, and gives what the static function gives.
+
+    The call goes to the cute class by the name the file reaches it by,
+    and not to the class of the object: a class of a program built on
+    the cute class may write the name anew as a plain method that hands
+    its calls on with 'super()', which leads to the twin, and the class
+    of the object would hand the call back to that method, with the
+    first argument in the place of the object.
+    """
+    viewer = self.getViewer()
+    pythonName, statics = twin['pythonName'], twin['statics']
+    lines = self._writeOverloads(twin['signatures'])
+    annotations = []  # type: List[str]
+    for function in statics:
+      annotation = self._findGivenAnnotation(function)
+      if annotation not in annotations:
+        annotations.append(annotation)
+    given = annotations[0] if len(annotations) == 1 else 'object'
+    whole = '  def %s(self, *args: object, **kwargs: object) -> %s:' % (
+        pythonName, given)
+    if len(whole) <= _width():
+      lines.append(whole)
+    else:
+      lines.extend((
+          '  def %s(' % pythonName, '      self,', '      *args: object,',
+          '      **kwargs: object,', '  ) -> %s:' % given))
+    shown = [
+        "Qt's '%s'" % (plan if plan.startswith('static ') else (
+            'static %s' % plan))
+        for plan in (function['plan']['function'] for function in statics)]
+    infoSpec = """Qt lets a static function be called through an object as
+    well as through the class. This is the same call as '%s.%s(...)',
+    which calls %s"""
+    called = '%s.' % shown[0] if len(shown) == 1 else 'one of:'
+    info = infoSpec % (viewer.getDottedName(), pythonName, called)
+    lines.append('    """')
+    lines.extend(self._wrapCpp(' '.join(info.split()), '    ', '    '))
+    if len(shown) > 1:
+      for one in shown:
+        lines.extend(self._wrapCpp(one, '    - ', '      '))
+    lines.append('    """')
+    called = '%s.%s' % (viewer.getDottedName(), pythonName)
+    call = '    return %s(*args, **kwargs)' % called
+    if len(call) <= _width():
+      lines.append(call)
+    else:
+      lines.append('    return %s(' % called)
+      lines.append('        *args, **kwargs)')
+    return lines
+
   def _writeListSpecializations(self) -> List[str]:
     """
     Gives the lines at the end of the file that make the class of each
@@ -1808,6 +1941,9 @@ class ClassText:
         viewer.getDottedName(name) for name in (
             *filter(None, (baseName,)), *viewer.getFurtherBaseNames())]
     functions = viewer.getFunctions()
+    #  The bound twin of a name stands right after the last function of
+    #  the name; see '_findTwins'.
+    twins = {id(twin['last']): twin for twin in self._findTwins()}
     lines = []  # type: List[str]
     if not bases:
       lines.append('class %s(CuteMixin, metaclass=MetaCute):' % pythonName)
@@ -1841,6 +1977,9 @@ class ClassText:
           continue
         lines.append('')
         lines.extend(self._writeFunction(function))
+        if id(function) in twins:
+          lines.append('')
+          lines.extend(self._writeTwin(twins[id(function)]))
       for name, reasons in viewer.getUnsupported():
         if self._findUnsupportedSection(name) != sectionName:
           continue

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost, save what
+//  was added by hand on 2026-12-07, at the end of the file:
+//  ritual_cute_offset_data_list_make, _add, _size, _at and _drop, the
+//  list 'QTimeZone::OffsetDataList' for QTimeZone.transitions.
 #include <QtCore/qtimezone.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
@@ -529,3 +532,50 @@ extern "C" Q_DECL_EXPORT
 QTimeZone::Data *ritual_get_9QTimeZone1d(QTimeZone *self) {
   return &self->d;
 }
+
+//  Added by hand on 2026-12-07, for QTimeZone.transitions: the rituals of
+//  Qt's 'QList<QTimeZone::OffsetData>', which Qt names
+//  'QTimeZone::OffsetDataList'. ListExpert writes no rituals of this list,
+//  as it knows the list by that second name only, so that the cute
+//  QTimeZone.OffsetData made no list of itself. These are the rituals
+//  ListExpert writes of a list of a class, in that shape: an element
+//  crosses as the address of a QTimeZone::OffsetData, and comes back as a
+//  copy of it for Python.
+#if QT_CONFIG(timezone)
+//  QList<QTimeZone::OffsetData>::QList()
+extern "C" Q_DECL_EXPORT
+QTimeZone::OffsetDataList *ritual_cute_offset_data_list_make() {
+  return new QTimeZone::OffsetDataList();
+}
+
+//  void QList<QTimeZone::OffsetData>::append(
+//      const QTimeZone::OffsetData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_offset_data_list_add(
+    QTimeZone::OffsetDataList *self,
+    const QTimeZone::OffsetData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTimeZone::OffsetData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_offset_data_list_size(
+    const QTimeZone::OffsetDataList *self) {
+  return self->size();
+}
+
+//  const QTimeZone::OffsetData &QList<QTimeZone::OffsetData>::at(
+//      qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTimeZone::OffsetData *ritual_cute_offset_data_list_at(
+    const QTimeZone::OffsetDataList *self,
+    long long index) {
+  return new QTimeZone::OffsetData(self->at(index));
+}
+
+//  QList<QTimeZone::OffsetData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_offset_data_list_drop(QTimeZone::OffsetDataList *self) {
+  delete self;
+}
+#endif  // QT_CONFIG(timezone)

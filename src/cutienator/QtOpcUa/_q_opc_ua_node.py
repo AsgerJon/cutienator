@@ -4,7 +4,10 @@ QOpcUaNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpcUa/qopcuanode.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpcUa/qopcuanode.h, Qt 6.12.0. Changes made here are lost, save
+#  '_createAttributeMap', '_makeTypedVariantPairs', 'callMethod',
+#  'writeAttributes', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +20,7 @@ from ..QtCore import QList, QObject
 from . import QOpcUa, QOpcUaMonitoringParameters
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, List, Optional, Tuple
 
   from ..QtCore import QDateTime, QMetaObject, QVariant
   from . import QOpcUaBrowsePathTarget, QOpcUaBrowseRequest, QOpcUaClient
@@ -53,7 +56,7 @@ class QOpcUaNode(QObject):
   -----------
 
   Every function of Qt's QOpcUaNode that has a ritual and that Python can
-  call so far, 42 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 44 names in all: 'metaObject', 'tr', 'd_func',
   'mandatoryBaseAttributes', 'allBaseAttributes', 'readAttributes',
   'readAttributeRange', 'readValueAttribute', 'attribute', 'valueAttribute',
   'attributeError', 'valueAttributeError', 'sourceTimestamp',
@@ -66,8 +69,8 @@ class QOpcUaNode(QObject):
   'attributeUpdated', 'valueAttributeUpdated', 'eventOccurred',
   'monitoringStatusChanged', 'enableMonitoringFinished',
   'disableMonitoringFinished', 'methodCallFinished', 'browseFinished',
-  'resolveBrowsePathFinished'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'resolveBrowsePathFinished', 'callMethod', 'writeAttributes'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,12 +83,6 @@ class QOpcUaNode(QObject):
     Python what 'QOpcUaNodePrivate *QOpcUaNode::d_func()' takes.
   - Qt's 'QOpcUaNode::~QOpcUaNode()': the destructor: Python never removes a
     C++ QOpcUaNode.
-  - Qt's 'bool QOpcUaNode::writeAttributes(const AttributeMap &toWrite,
-    QOpcUa::Types valueAttributeType)': names 'QOpcUaNode::AttributeMap',
-    which has no cute class yet.
-  - Qt's 'bool QOpcUaNode::callMethod(const QString &methodNodeId, const
-    QList<QOpcUa::TypedVariant> &args)': names 'QList<QOpcUa::TypedVariant>',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -105,9 +102,22 @@ class QOpcUaNode(QObject):
   - Qt tells when it has removed the C++ QOpcUaNode. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QOpcUaNode that has no cute function yet, 'callMethod',
-    'writeAttributes', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'writeAttributes' is written by hand: it takes Qt's
+    'QOpcUaNode::AttributeMap', the cute
+    'QMap[QOpcUa.NodeAttribute, QVariant]', on rituals of that map written
+    by hand in 'q_map_of_node_attributes_and_variants.cpp' (see
+    '_createAttributeMap'), or a dict of Python from members of
+    'QOpcUa.NodeAttribute' to values, each a QVariant or what a QVariant is
+    made of where Qt takes one, as a number or text.
+  - Qt's 'callMethod' is written by hand: Qt's 'QOpcUa::TypedVariant' is a
+    pair of a QVariant and a member of 'QOpcUa.Types', which Python hands
+    as a tuple, so the arguments are a list or tuple of such pairs, as
+    'callMethod(nodeId, [(QVariant(2.0), QOpcUa.Types.Double)])'. The list
+    of Qt is made for the call by rituals written by hand and dropped after
+    it; see '_makeTypedVariantPairs'. Left out, the arguments are none, as
+    in Qt.
+  - A wrong key, value or pair is refused with 'TypeError' before anything
+    reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,6 +456,79 @@ class QOpcUaNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _createAttributeMap() -> type:
+    """
+    Completes and gives the class of Qt's 'QMap<QOpcUa::NodeAttribute,
+    QVariant>', which Qt names 'QOpcUaNode::AttributeMap' and
+    'QMap[QOpcUa.NodeAttribute, QVariant]' gives, on the rituals written by
+    hand on 2026-12-07 in 'q_map_of_node_attributes_and_variants.cpp' of
+    QtOpcUa. Qt declares the enum of its keys in its namespace 'QOpcUa' and
+    in no class, so no class file completes this map as the class files
+    complete the maps of their own enums. Called at the end of this file,
+    and by 'writeAttributes'; completing it again changes nothing.
+    """
+    from ..QtCore import QMap, QVariant
+    return QMap.createSpecialization(
+        QOpcUa.NodeAttribute, QVariant, 'value',
+        make='ritual_cute_attribute_map_make',
+        put='ritual_cute_attribute_map_put',
+        size='ritual_cute_attribute_map_size',
+        key='ritual_cute_attribute_map_key',
+        value='ritual_cute_attribute_map_value',
+        has='ritual_cute_attribute_map_has',
+        get='ritual_cute_attribute_map_get',
+        drop='ritual_cute_attribute_map_drop',
+    )
+
+  @staticmethod
+  def _makeTypedVariantPairs(args: Any) -> List[Tuple[Any, Any]]:
+    """
+    Gives the arguments of 'callMethod' as Qt's 'QOpcUa::TypedVariant'
+    pairs are made of them, each a QVariant and a member of
+    'QOpcUa.Types', checked here: a value that is no QVariant is made one,
+    as C++ makes the QVariant of a pair of what it is given, and a type
+    is taken as every signature naming the enum takes it: a member, or
+    the number or the name Qt gives a member ('QOpcUa.Types.__cast_as__').
+    Written by hand on 2026-12-07.
+
+    Raises
+    ------
+
+    TypeError
+      An argument is no pair of two, its value is nothing a QVariant is
+      made of, or its type is no member of 'QOpcUa.Types' nor a number
+      or a name Qt gives one.
+    """
+    from ..QtCore import QVariant
+    pairs = []
+    for pair in args:
+      if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+        infoSpec = """An argument of 'callMethod' is a pair of a value and
+        a member of 'QOpcUa.Types', as Qt's 'QOpcUa::TypedVariant', and
+        '%r' is no pair."""
+        raise TypeError(' '.join((infoSpec % (pair,)).split()))
+      value, valueType = pair
+      if not isinstance(value, QVariant):
+        made = QVariant.__cast_as__(value)
+        if made is NotImplemented:
+          infoSpec = """The value of an argument of 'callMethod' is a
+          QVariant, or what a QVariant is made of, not a '%s'."""
+          info = infoSpec % type(value).__name__
+          raise TypeError(' '.join(info.split()))
+        value = made
+      if not isinstance(valueType, QOpcUa.Types):
+        member = QOpcUa.Types.__cast_as__(valueType)
+        if member is NotImplemented:
+          infoSpec = """The type of an argument of 'callMethod' is a
+          member of 'QOpcUa.Types', or the number or the name Qt gives
+          one, not '%r'."""
+          info = infoSpec % (valueType,)
+          raise TypeError(' '.join(info.split()))
+        valueType = member
+      pairs.append((value, valueType))
+    return pairs
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1498,28 +1581,156 @@ class QOpcUaNode(QObject):
         self._valueOf(targets), self._valueOf(path), statusCode.value,
     )
 
-  @staticmethod
-  def callMethod(*__, **_) -> Never:
+  @overload(str)
+  @overload(str, list)
+  @overload(str, tuple)
+  def callMethod(self, methodNodeId: str, args: Any = ()) -> bool:
     """
-    Qt's 'bool QOpcUaNode::callMethod(const QString &methodNodeId, const
-    QList<QOpcUa::TypedVariant> &args)': names 'QList<QOpcUa::TypedVariant>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaNode.callMethod' has no cute function yet. Qt's 'bool "
-        "QOpcUaNode::callMethod(const QString &methodNodeId, const "
-        "QList<QOpcUa::TypedVariant> &args)': names "
-        "'QList<QOpcUa::TypedVariant>', which has no cute class yet.")
+    Calls Qt's 'bool QOpcUaNode::callMethod(const QString &methodNodeId,
+    const QList<QOpcUa::TypedVariant> &args)': calls the method node
+    'methodNodeId' of this object node on the server, as
+    'node.callMethod("ns=3;s=Multiply", [(QVariant(4.0),
+    QOpcUa.Types.Double), (3.0, QOpcUa.Types.Double)])'. Qt tells the
+    result by the signal 'methodCallFinished'. Written by hand on
+    2026-12-07: Qt's 'QOpcUa::TypedVariant' is
+    'std::pair<QVariant, QOpcUa::Types>', which Python hands as a tuple;
+    see '_makeTypedVariantPairs'.
 
-  @staticmethod
-  def writeAttributes(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qopcuanode.html#callMethod
+
+    Parameters
+    ----------
+
+    methodNodeId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    args : list or tuple
+      The arguments of the method, each a pair of a value and the member
+      of 'QOpcUa.Types' it is written as. A value is a QVariant, or what a
+      QVariant is made of where Qt takes one, as a number or text. A type
+      is a member, or the number or the name Qt gives one, as everywhere
+      a member of the enum is taken. May be left out, as in Qt: the
+      method is then called with none.
+
+    Returns
+    -------
+
+    bool
+      What Qt gave: whether the call was dispatched to the server.
+
+    Raises
+    ------
+
+    TypeError
+      An argument is no pair of a value and a member of 'QOpcUa.Types', its
+      value is nothing a QVariant is made of, or its type is a number or a
+      name Qt gives no member. Nothing reaches C++.
     """
-    Qt's 'bool QOpcUaNode::writeAttributes(const AttributeMap &toWrite,
-    QOpcUa::Types valueAttributeType)': names 'QOpcUaNode::AttributeMap',
-    which has no cute class yet.
+    pairs = QOpcUaNode._makeTypedVariantPairs(args)
+    made = Rituals.callFrom(
+        'QtOpcUa', 'ritual_cute_typed_variant_list_make')
+    try:
+      for value, valueType in pairs:
+        Rituals.callFrom(
+            'QtOpcUa', 'ritual_cute_typed_variant_list_add', made,
+            self._valueOf(value), valueType.value)
+      #  bool QOpcUaNode::callMethod(const QString &methodNodeId, const
+      #      QList<QOpcUa::TypedVariant> &args)
+      return self.uglySide.call(
+          'ritual_ZN10QOpcUaNode10callMethodERK7QStringRK5QListISt4pairI8QV'
+          'ariantN6QOpcUa5TypesEEE',
+          methodNodeId, made,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtOpcUa', 'ritual_cute_typed_variant_list_drop', made)
+
+  @overload(WAIT['QMap'])
+  @overload(WAIT['QMap'], QOpcUa.Types)
+  @overload(dict)
+  @overload(dict, QOpcUa.Types)
+  def writeAttributes(
+      self,
+      toWrite: Any,
+      valueAttributeType: QOpcUa.Types = QOpcUa.Types.Undefined,
+  ) -> bool:
     """
-    raise NotImplementedError(
-        "'QOpcUaNode.writeAttributes' has no cute function yet. Qt's 'bool "
-        "QOpcUaNode::writeAttributes(const AttributeMap &toWrite, "
-        "QOpcUa::Types valueAttributeType)': names "
-        "'QOpcUaNode::AttributeMap', which has no cute class yet.")
+    Calls Qt's 'bool QOpcUaNode::writeAttributes(const AttributeMap
+    &toWrite, QOpcUa::Types valueAttributeType)': writes each attribute of
+    the map to its value on the server, as
+    'node.writeAttributes({QOpcUa.NodeAttribute.Value: 42},
+    QOpcUa.Types.Int32)'. Qt tells the result by the signal
+    'attributeWritten'. Written by hand on 2026-12-07: Qt's
+    'QOpcUaNode::AttributeMap' is 'QMap<QOpcUa::NodeAttribute, QVariant>',
+    whose rituals are written by hand; see '_createAttributeMap'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuanode.html#writeAttributes
+
+    Parameters
+    ----------
+
+    toWrite : QMap[QOpcUa.NodeAttribute, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python from members of 'QOpcUa.NodeAttribute' to
+      values is made into one first; a value is a QVariant, or what a
+      QVariant is made of where Qt takes one, as a number or text.
+
+    valueAttributeType : QOpcUa.Types
+      Passed on as its number: the type the value attribute is written as.
+      May be left out, as in Qt: it is then QOpcUa.Types.Undefined.
+
+    Returns
+    -------
+
+    bool
+      What Qt gave: whether the write was dispatched to the server.
+
+    Raises
+    ------
+
+    TypeError
+      A map of Qt of another specialization, or a dict with a key that is
+      no single member of 'QOpcUa.NodeAttribute' (a join of members, which
+      C++ refuses there, among them) or a value that is nothing a QVariant
+      is made of. Nothing reaches C++.
+    """
+    kind = QOpcUaNode._createAttributeMap()
+    if isinstance(toWrite, dict):
+      from ..QtCore import QVariant
+      pairs = []
+      for attribute, value in toWrite.items():
+        if isinstance(attribute, QOpcUa.NodeAttribute) and (
+            attribute.name is None):
+          infoSpec = """A key of Qt's 'QOpcUaNode::AttributeMap' is one
+          member of 'QOpcUa.NodeAttribute', as C++ takes it, not the join
+          '%s'."""
+          info = infoSpec % (attribute,)
+          raise TypeError(' '.join(info.split()))
+        if not isinstance(value, QVariant):
+          made = QVariant.__cast_as__(value)
+          if made is NotImplemented:
+            infoSpec = """'writeAttributes' writes each attribute to a
+            QVariant, or to what a QVariant is made of, not to a '%s'."""
+            info = infoSpec % type(value).__name__
+            raise TypeError(' '.join(info.split()))
+          value = made
+        pairs.append((attribute, value))
+      toWrite = kind(pairs)
+    if not isinstance(toWrite, kind):
+      infoSpec = """'writeAttributes' takes a '%s', or a dict of Python
+      from members of 'QOpcUa.NodeAttribute' to values, not a '%s'."""
+      info = infoSpec % (kind.__name__, type(toWrite).__name__)
+      raise TypeError(' '.join(info.split()))
+    #  bool QOpcUaNode::writeAttributes(const AttributeMap &toWrite,
+    #      QOpcUa::Types valueAttributeType)
+    return self.uglySide.call(
+        'ritual_ZN10QOpcUaNode15writeAttributesERK4QMapIN6QOpcUa13NodeAttri'
+        'buteE8QVariantENS1_5TypesE',
+        self._valueOf(toWrite), valueAttributeType.value,
+    )
+
+
+#  Qt's 'QMap<QOpcUa::NodeAttribute, QVariant>', 'QOpcUaNode::AttributeMap',
+#  which 'QMap[QOpcUa.NodeAttribute, QVariant]' gives, completed here,
+#  beside the one function taking it (by hand, 2026-12-07).
+QOpcUaNode._createAttributeMap()

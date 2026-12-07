@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DInput/qmouseevent.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DInput/qmouseevent.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_input_wheel_event, written by hand on 2026-12-06 and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <Qt3DInput/qt3dinput_global.h>
 #if QT_CONFIG(wheelevent)
@@ -263,6 +265,21 @@ QString *ritual_ZN9Qt3DInput11QWheelEvent2trEPKcS2_i(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9Qt3DInput11QWheelEventD1Ev(Qt3DInput::QWheelEvent *self) {
   delete self;
+}
+
+//  Qt3DInput::QWheelEvent::QWheelEvent(const ::QWheelEvent &e), written by
+//  hand on 2026-12-06. The compiler refused the ritual RitualGenerator
+//  wrote: no matching constructor for initialization of
+//  'CuteQt3DInput_QWheelEvent'. Inside the namespace Qt3DInput the name
+//  QWheelEvent is the class itself, a QObject the constructor does not
+//  take; Qt's header means the event of QtGui, of the global namespace,
+//  and says so by 'QT_PREPEND_NAMESPACE(QWheelEvent)'. Here it is written
+//  '::QWheelEvent'. Qt's constructor keeps a copy of the event (its
+//  'clone()'), so Python keeps its own.
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QWheelEvent *ritual_cute_input_wheel_event(
+    const ::QWheelEvent *e) {
+  return new CuteQt3DInput_QWheelEvent(*e);
 }
 
 //  int Qt3DInput::QWheelEvent::x() const

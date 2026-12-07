@@ -4,7 +4,10 @@ QFutureInterfaceBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qfutureinterface.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qfutureinterface.h, Qt 6.12.0. Changes made here are lost, save
+#  '_keepForContinuation', 'setContinuation', written by hand on
+#  2026-12-06, and 'get', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,9 +23,10 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, Never, Optional, Tuple
 
-  from . import QException, QMutex, QRunnable, QThreadPool
+  from . import (QException, QFutureInterfaceBasePrivate, QMutex, QObject,
+                 QRunnable, QThreadPool, QVariant)
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,7 +53,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFutureInterfaceBase that has a ritual and that
-  Python can call so far, 65 names in all: 'reportStarted', 'reportFinished',
+  Python can call so far, 67 names in all: 'reportStarted', 'reportFinished',
   'reportCanceled', 'reportException', 'reportResultsReady', 'setRunnable',
   'setThreadPool', 'threadPool', 'setFilterMode', 'setProgressRange',
   'progressMinimum', 'progressMaximum', 'isProgressUpdateNeeded',
@@ -64,11 +68,11 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   'waitForFinished', 'waitForNextResult', 'waitForResult', 'waitForResume',
   'suspendIfRequested', 'mutex', 'hasException', 'exceptionStore',
   'resultStoreBase', '__eq__', '__ne__', 'swap', 'isChainCanceled', 'refT',
-  'derefT', 'reset', 'rethrowPossibleException', 'cleanContinuation',
-  'runContinuation', 'setLaunchAsync', 'launchAsync', 'isRunningOrPending'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QFutureInterfaceBase that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  'derefT', 'reset', 'rethrowPossibleException', 'setContinuation',
+  'cleanContinuation', 'runContinuation', 'setLaunchAsync', 'launchAsync',
+  'isRunningOrPending', 'get'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QFutureInterfaceBase that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,17 +94,12 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     &QFutureInterfaceBase::resultStoreBase() const': takes in Python what
     'QtPrivate::ResultStoreBase &QFutureInterfaceBase::resultStoreBase()'
     takes.
-  - Qt's 'void QFutureInterfaceBase::setContinuation(std::function<void
-    (const QFutureInterfaceBase &)> func, void *continuationFutureData,
-    ContinuationType type)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QFutureInterfaceBase::setContinuation(const QObject *context,
-    std::function<void ()> func, const QVariant &continuationFuture,
-    ContinuationType type)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  1 of the 78 functions Qt declares: 1 a template.
+  1 of the 78 functions Qt declares: 1 a template, 'get', which is
+  written by hand all the same, on the ritual of Qt's copy constructor.
 
   What to expect
   --------------
@@ -114,9 +113,14 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFutureInterfaceBase back gives a copy the ritual
     made for Python, in a new cute QFutureInterfaceBase.
-  - Each name of Qt's QFutureInterfaceBase that has no cute function yet,
-    'get', 'setContinuation', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's functions taking a callback, both forms of 'setContinuation', are
+    written by hand, on rituals written by hand: any callable of Python,
+    held as long as Qt keeps it, called with the future that finished (a
+    cute QFutureInterfaceBase), or with nothing in the form with a
+    context; what it raises is raised where Python next comes back from
+    Qt.
+  - Qt's function template 'get' takes a cute 'QFuture' of any type, and
+    gives a copy of its state, a new cute QFutureInterfaceBase.
   """
 
   #  The enums Qt writes inside QFutureInterfaceBase, each a class in here as
@@ -1341,35 +1345,313 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK20QFutureInterfaceBase15runContinuationEv')
 
   @staticmethod
-  def get(*__, **_) -> Never:
+  @overload(WAIT['QFuture'])
+  def get(future: QFuture) -> QFutureInterfaceBase:
     """
-    Qt's 'QFutureInterfaceBase::get': a template: a pattern and no single
-    function.
+    Calls Qt's 'template <typename T> static QFutureInterfaceBase
+    QFutureInterfaceBase::get(const QFuture<T> &future)', a function
+    template, for the T of 'future': a QFuture of any type, whose type it
+    tells itself. Qt gives 'future.d', the state of the future, as a copy,
+    which shares it. Written by hand on 2026-12-07, on Qt's copy
+    constructor of QFutureInterfaceBase: the cute QFuture holds a copy of
+    the state already, made by Qt's 'get' for its T, and the copy given is
+    made of that one.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfutureinterfacebase.html#get
+
+    Parameters
+    ----------
+
+    future : QFuture
+      The future, of any type.
+
+    Returns
+    -------
+
+    QFutureInterfaceBase
+      A new cute QFutureInterfaceBase around the copy, which Python owns.
     """
-    raise NotImplementedError(
-        "'QFutureInterfaceBase.get' has no cute function yet. Qt's "
-        "'QFutureInterfaceBase::get': a template: a pattern and no single "
-        "function.")
+    #  template <typename T> static QFutureInterfaceBase
+    #      QFutureInterfaceBase::get(const QFuture<T> &future)
+    #      { return future.d; }
+    state = future._futureState()
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN20QFutureInterfaceBaseC1ERKS_',
+        state.uglySide.getAddress(),
+    )
+    return QFutureInterfaceBase._cuteOwning(address)
+
+  @overload(object, object, ContinuationType)
+  def setContinuation(
+      self,
+      func: Callable[[QFutureInterfaceBase], Any],
+      continuationFutureData: Optional[QFutureInterfaceBasePrivate],
+      type: ContinuationType,
+  ) -> None:
+    """
+    Has a function of Python run once this future has finished, as Qt's
+    'void QFutureInterfaceBase::setContinuation(std::function<void (const
+    QFutureInterfaceBase &)> func, void *continuationFutureData,
+    ContinuationType type)' does with a function of C++:
+    'future.setContinuation(function, None,
+    QFutureInterfaceBase.ContinuationType.Then)'. Written by hand: a
+    ritual written by hand hands Qt a functor of C++ that calls the
+    function of Python.
+
+    Qt calls the function with the future that finished, a cute
+    QFutureInterfaceBase Python owns standing for it (C++ copies of a
+    QFutureInterfaceBase share the one future), from 'runContinuation'
+    in the thread that runs that, or at once, here, where the future has
+    finished already. What it raises is kept by 'Rituals.keepException'
+    and raised where Python next comes back from Qt. Qt keeps the
+    function until 'cleanContinuation', until another one is set (Qt
+    warns then), or until the last QFutureInterfaceBase of the future
+    goes, and Python holds it exactly as long.
+
+    'continuationFutureData' is the data of the future the function
+    goes on to, Qt's 'd' of it, which Qt links to this one so that
+    'cancelChain' reaches it, and 'type' says what kind of step it is;
+    None links none.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebase.html#setContinuation
+
+    Parameters
+    ----------
+
+    func : Callable[[QFutureInterfaceBase], Any]
+      The function, called with one argument. What it gives back is not
+      used.
+
+    continuationFutureData : Optional[QFutureInterfaceBasePrivate]
+      The data of the future that goes on from here, as the 'd' of its
+      QFutureInterfaceBase; or None, C++'s nullptr, for none.
+
+    type : ContinuationType
+      Passed on as its number. Qt asserts it is not 'Unknown' where
+      'continuationFutureData' is given.
+
+    Raises
+    ------
+
+    TypeException
+      'func' cannot be called, or 'continuationFutureData' is neither
+      None nor a QFutureInterfaceBasePrivate. Nothing reaches C++ then.
+
+    TypeError
+      'func' cannot be called with one argument. Nothing reaches C++
+      then.
+
+    ValueError
+      'type' is 'Unknown' and 'continuationFutureData' is given, which Qt
+      asserts is not so. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from . import QFutureInterfaceBasePrivate as Data
+    if continuationFutureData is not None and not isinstance(
+        continuationFutureData, Data):
+      #  Checked here and not by the signature: the class is brought in
+      #  by reading 'd', which a call reads after it has found this name.
+      raise TypeException(
+          'continuationFutureData', continuationFutureData, Data)
+    unknown = QFutureInterfaceBase.ContinuationType.Unknown
+    if continuationFutureData is not None and type is unknown:
+      infoSpec = """Qt's 'QFutureInterfaceBase::setContinuation' asserts
+      that the type of a continuation linked to the data of a future is
+      not 'Unknown': 'Make sure to provide a correct continuation
+      type!'."""
+      raise ValueError(' '.join(infoSpec.split()))
+    data = None
+    if continuationFutureData is not None:
+      data = CuteMixin._valueOf(continuationFutureData)
+    call, drop, key = QFutureInterfaceBase._keepForContinuation(func, 1)
+    try:
+      #  void QFutureInterfaceBase::setContinuation(std::function<void
+      #      (const QFutureInterfaceBase &)> func, void
+      #      *continuationFutureData, ContinuationType type)
+      self.uglySide.call(
+          'ritual_cute_future_set_continuation', call,
+          ctypes.cast(drop, ctypes.c_void_p).value, key, data, type.value,
+      )
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      drop(key)
+      raise
+
+  @overload(WAIT['QObject'], object, WAIT['QVariant'], ContinuationType)
+  def setContinuation(
+      self,
+      context: QObject,
+      func: Callable[[], Any],
+      continuationFuture: QVariant,
+      type: ContinuationType,
+  ) -> None:
+    """
+    Has a function of Python run in the thread of 'context' once this
+    future has finished, as Qt's 'void
+    QFutureInterfaceBase::setContinuation(const QObject *context,
+    std::function<void ()> func, const QVariant &continuationFuture,
+    ContinuationType type)' does with a function of C++:
+    'future.setContinuation(window, function, QVariant(),
+    QFutureInterfaceBase.ContinuationType.Then)'. Written by hand: a
+    ritual written by hand hands Qt a functor of C++ that calls the
+    function of Python.
+
+    Qt calls the function with nothing, by a signal it connects to
+    'context': at once where the future finishes in the thread of
+    'context' (or has finished already), else from the loop of events of
+    that thread. Not at all where 'context' is gone by then. What it
+    raises is kept by 'Rituals.keepException' and raised where Python
+    next comes back from Qt. Qt lets go of the function after the call,
+    or when 'context' goes, and Python holds it exactly as long.
+
+    'continuationFuture' holds the future the function goes on to, a
+    QFutureInterface of some type, which Qt keeps as long as the
+    function and links to this one as for the other form; an empty
+    QVariant links none.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebase.html#setContinuation
+
+    Parameters
+    ----------
+
+    context : QObject
+      The object whose thread runs the function. Qt asserts there is
+      one: None is refused.
+
+    func : Callable[[], Any]
+      The function, called with nothing. What it gives back is not
+      used.
+
+    continuationFuture : QVariant
+      An empty QVariant, or one holding a QFutureInterface.
+
+    type : ContinuationType
+      Passed on as its number. Qt asserts it is not 'Unknown' where
+      'continuationFuture' holds a future.
+
+    Raises
+    ------
+
+    TypeException
+      'func' cannot be called.
+
+    TypeError
+      'func' cannot be called with nothing, or 'continuationFuture'
+      holds something other than a QFutureInterface, which Qt asserts is
+      not so. Nothing reaches C++ then.
+
+    ValueError
+      'type' is 'Unknown' and 'continuationFuture' holds a future, which
+      Qt asserts is not so. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    if continuationFuture.isValid():
+      typeName = continuationFuture.typeName() or ''
+      if not typeName.startswith('QFutureInterface'):
+        infoSpec = """Qt's 'QFutureInterfaceBase::setContinuation' takes
+        a QVariant holding a QFutureInterface, or an empty one, and
+        reads what it holds as one: a QVariant holding a '%s' is
+        refused."""
+        raise TypeError(' '.join((infoSpec % typeName).split()))
+      if type is QFutureInterfaceBase.ContinuationType.Unknown:
+        infoSpec = """Qt's 'QFutureInterfaceBase::setContinuation' asserts
+        that the type of a continuation linked to a future is not
+        'Unknown': 'Make sure to provide a correct continuation
+        type!'."""
+        raise ValueError(' '.join(infoSpec.split()))
+    call, drop, key = QFutureInterfaceBase._keepForContinuation(func, 0)
+    try:
+      #  void QFutureInterfaceBase::setContinuation(const QObject
+      #      *context, std::function<void ()> func, const QVariant
+      #      &continuationFuture, ContinuationType type)
+      self.uglySide.call(
+          'ritual_cute_future_set_continuation_context',
+          self._addressOf(context), call,
+          ctypes.cast(drop, ctypes.c_void_p).value, key,
+          self._valueOf(continuationFuture), type.value,
+      )
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      drop(key)
+      raise
 
   @staticmethod
-  def setContinuation(*__, **_) -> Never:
-    """
-    - Qt's 'void QFutureInterfaceBase::setContinuation(std::function<void
-      (const QFutureInterfaceBase &)> func, void *continuationFutureData,
-      ContinuationType type)': takes a type Python has no way to hand over
-      yet.
-    - Qt's 'void QFutureInterfaceBase::setContinuation(const QObject
-      *context, std::function<void ()> func, const QVariant
-      &continuationFuture, ContinuationType type)': takes a type Python has
-      no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFutureInterfaceBase.setContinuation' has no cute function yet. "
-        "Qt's 'void "
-        "QFutureInterfaceBase::setContinuation(std::function<void (const "
-        "QFutureInterfaceBase &)> func, void *continuationFutureData, "
-        "ContinuationType type)': takes a type Python has no way to hand "
-        "over yet. Qt's 'void QFutureInterfaceBase::setContinuation(const "
-        "QObject *context, std::function<void ()> func, const QVariant "
-        "&continuationFuture, ContinuationType type)': takes a type Python "
-        "has no way to hand over yet.")
+  def _keepForContinuation(
+      func: Callable[..., Any],
+      count: int,
+  ) -> Tuple[int, Any, int]:
+    """Holds a function of Python for a continuation Qt keeps, under a
+    new key, and gives what the hand rituals of 'setContinuation' take
+    for it: the address of the function of C that Qt's functor calls
+    (with the future that finished where 'count' is 1, with nothing
+    where it is 0), the function of C that lets go of it, and the key.
+    Refuses, with TypeException, a function that cannot be called, and
+    with TypeError one that cannot be called with 'count' arguments.
+    The state is made once and kept by the module, as C++ holds only
+    addresses. Written by hand on 2026-12-06."""
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    import itertools
+    from collections.abc import Callable as CallableType
+    if not callable(func):
+      raise TypeException('func', func, CallableType)
+    try:
+      signature = inspect.signature(func)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it
+      #  is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(*((None,) * count))
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QFutureInterfaceBase::setContinuation' calls
+        its function with %d argument(s), and %r cannot be called so:
+        %s."""
+        info = infoSpec % (count, func, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__continuation_functions__', None)
+    if state is None:
+      waiting = dict()
+
+      def callWithFuture(key: int, address: int) -> None:
+        """Runs the function under 'key' for Qt, with a cute copy of the
+        future at 'address' that finished."""
+        try:
+          copied = Rituals.callFrom(
+              'QtCore', 'ritual_ZN20QFutureInterfaceBaseC1ERKS_', address)
+          waiting[key](QFutureInterfaceBase._cuteOwning(copied))
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def callAlone(key: int) -> None:
+        """Runs the function under 'key' for Qt, with nothing."""
+        try:
+          waiting[key]()
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of the function of a functor Qt removes."""
+        waiting.pop(key, None)
+
+      withShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)
+      aloneShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (waiting, aloneShape(callAlone), withShape(callWithFuture),
+               aloneShape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__continuation_functions__', state)
+    waiting, callAlone, callWithFuture, drop, keys = state
+    key = next(keys)
+    waiting[key] = func
+    call = (callAlone, callWithFuture)[count]
+    return ctypes.cast(call, ctypes.c_void_p).value, drop, key

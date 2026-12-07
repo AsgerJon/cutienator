@@ -4,7 +4,9 @@ QCborValueConstRef binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save 'tag',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -57,7 +59,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborValueConstRef that has a ritual and that Python
-  can call so far, 56 names in all: 'type', 'isInteger', 'isByteArray',
+  can call so far, 57 names in all: 'type', 'isInteger', 'isByteArray',
   'isString', 'isArray', 'isMap', 'isTag', 'isFalse', 'isTrue', 'isBool',
   'isNull', 'isUndefined', 'isDouble', 'isDateTime', 'isUrl',
   'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
@@ -69,17 +71,13 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
   '__ge__', 'concreteType', 'concreteBoolean', 'concreteDouble',
   'concreteIntegral', 'concreteByteArray', 'concreteString',
-  'concreteStringView'. It can be made from Python, in 3 ways; see
+  'concreteStringView', 'tag'. It can be made from Python, in 3 ways; see
   '__init__'. The data members of Qt's QCborValueConstRef that Python can
   read are attributes, 2 in all: 'd', 'i'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCborValue QCborValueConstRef::operator QCborValue() const': an
-    operator Python has no name for.
-  - Qt's 'QCborTag QCborValueConstRef::tag(QCborTag defaultValue) const':
-    names the enum 'QCborTag', whose class cannot be named here.
   - Qt's 'bool operator==(const QCborValue &lhs, const QCborValueConstRef
     &rhs)': takes in Python what 'bool operator==(const QCborValueConstRef
     &lhs, const QCborValue &rhs)' takes.
@@ -118,9 +116,12 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCborValueConstRef back gives a copy the ritual made
     for Python, in a new cute QCborValueConstRef.
-  - Each name of Qt's QCborValueConstRef that has no cute function yet,
-    'tag', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'QCborValue QCborValueConstRef::operator QCborValue() const' is
+    'QCborValue(ref)', a copy of the value made at once, and every function
+    taking a QCborValue takes a QCborValueConstRef as well, as in C++; see
+    'QCborValue.__init__'. Written by hand.
+  - A tag of CBOR, Qt's 'QCborTag', an enum with no names, is a whole
+    number from 0 to 2 ** 64 - 1, as in 'QCborValue.tag'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1982,13 +1983,43 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def tag(*__, **_) -> Never:
+  @overload()
+  @overload(int)
+  def tag(self, defaultValue: int = 2 ** 64 - 1) -> int:
     """
-    Qt's 'QCborTag QCborValueConstRef::tag(QCborTag defaultValue) const':
-    names the enum 'QCborTag', whose class cannot be named here.
+    Calls Qt's 'QCborTag QCborValueConstRef::tag(QCborTag defaultValue)
+    const'. Written by hand on 2026-12-07: Qt's 'QCborTag' is an enum with
+    no names, a tag of CBOR of 64 bits, and is an int here, as in
+    'QCborValue.tag'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalueconstref.html#tag
+
+    Parameters
+    ----------
+
+    defaultValue : int
+      The tag given back where the value is no tagged value. May be left
+      out, as in Qt: it is then Qt's 'QCborTag(-1)', 2 ** 64 - 1.
+
+    Returns
+    -------
+
+    int
+      The tag, from 0 to 2 ** 64 - 1; compare it with a member of
+      'QCborKnownTags' with '==', as in C++.
+
+    Raises
+    ------
+
+    TypeError
+      'defaultValue' is a bool or a member of an enum.
+
+    OverflowError
+      'defaultValue' is out of the range 0 to 2 ** 64 - 1.
     """
-    raise NotImplementedError(
-        "'QCborValueConstRef.tag' has no cute function yet. Qt's 'QCborTag "
-        "QCborValueConstRef::tag(QCborTag defaultValue) const': names the "
-        "enum 'QCborTag', whose class cannot be named here.")
+    number = QCborValue._cuteTagNumber(
+        'QCborValueConstRef::tag', defaultValue)
+    #  QCborTag QCborValueConstRef::tag(QCborTag defaultValue) const
+    return self.uglySide.call(
+        'ritual_ZNK18QCborValueConstRef3tagE8QCborTag', number,
+    )

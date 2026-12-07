@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtNetwork/qabstractnetworkcache.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "QtNetwork/qabstractnetworkcache.h, Qt 6.12.0. Edited by hand: see",
+    "the ritual file."
   ],
   "sigils": {
     "ritual_ZN21QNetworkCacheMetaDataC1Ev": ["address"],
@@ -65,6 +65,10 @@
     ],
     "ritual_drop_QNetworkCacheMetaData__QNetworkCacheMetaData_AttributesMap": [
       "nothing", "address"
+    ],
+    "ritual_cute_cache_meta_data_raw_headers": ["address", "address"],
+    "ritual_cute_cache_meta_data_set_raw_headers": [
+      "nothing", "address", "address"
     ]
   }
 }

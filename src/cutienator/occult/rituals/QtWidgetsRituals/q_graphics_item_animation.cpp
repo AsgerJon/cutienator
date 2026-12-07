@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qgraphicsitemanimation.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save ritual_cute_graphics_item_animation_point_steps and
+//  ritual_cute_graphics_item_animation_number_steps, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(easingcurve) && QT_CONFIG(graphicsview)
@@ -598,6 +600,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QGraphicsItemAnimation__QList_std_pair_qreal_qreal(
     QList<std::pair<qreal, qreal>> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, for QGraphicsItemAnimation.posList,
+//  scaleList, shearList and translationList: a list of pairs has no cute
+//  class, so the pairs of a QList<std::pair<qreal, QPointF>> a ritual gave
+//  are laid out in one new QList<qreal>, each step followed by the x and
+//  the y of its point, which Python pairs up again. The list given stays
+//  as it is, for its own drop ritual.
+extern "C" Q_DECL_EXPORT
+QList<qreal> *ritual_cute_graphics_item_animation_point_steps(
+    const QList<std::pair<qreal, QPointF>> *pairs) {
+  QList<qreal> *flat = new QList<qreal>();
+  flat->reserve(pairs->size() * 3);
+  for (const std::pair<qreal, QPointF> &pair : *pairs) {
+    flat->append(pair.first);
+    flat->append(pair.second.x());
+    flat->append(pair.second.y());
+  }
+  return flat;
+}
+
+//  Written by hand on 2026-12-06, for QGraphicsItemAnimation.rotationList:
+//  as ritual_cute_graphics_item_animation_point_steps, for a
+//  QList<std::pair<qreal, qreal>>: each step followed by its number.
+extern "C" Q_DECL_EXPORT
+QList<qreal> *ritual_cute_graphics_item_animation_number_steps(
+    const QList<std::pair<qreal, qreal>> *pairs) {
+  QList<qreal> *flat = new QList<qreal>();
+  flat->reserve(pairs->size() * 2);
+  for (const std::pair<qreal, qreal> &pair : *pairs) {
+    flat->append(pair.first);
+    flat->append(pair.second);
+  }
+  return flat;
 }
 
 #endif  // QT_CONFIG(graphicsview)

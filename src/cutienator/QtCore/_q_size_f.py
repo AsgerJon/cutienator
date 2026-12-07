@@ -4,7 +4,8 @@ QSizeF binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qsize.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'rheight', 'rwidth', written
+#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -43,13 +44,14 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSizeF that has a ritual and that Python can call so
-  far, 27 names in all: 'isNull', 'isEmpty', 'isValid', 'width', 'height',
+  far, 29 names in all: 'isNull', 'isEmpty', 'isValid', 'width', 'height',
   'setWidth', 'setHeight', 'transpose', 'transposed', 'scale', 'scaled',
   'expandedTo', 'boundedTo', 'grownBy', 'shrunkBy', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__',
-  '__mul__', '__rmul__', '__truediv__', 'toSize'. It can be made from Python,
-  in 4 ways; see '__init__'. The data members of Qt's QSizeF that Python can
-  read are attributes, 2 in all: 'wd', 'ht'; see the section 'NAMESPACE'.
+  '__mul__', '__rmul__', '__truediv__', 'toSize', 'rheight', 'rwidth'. It
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QSizeF that Python can read are attributes, 2 in all: 'wd', 'ht'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +66,9 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 40 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet.
+  None of the 40 functions Qt declares: the 2 RitualGenerator leaves out, as
+  they give a type that could not be passed, 'rheight' and 'rwidth', have
+  rituals written by hand on 2026-11-25.
 
   What to expect
   --------------
@@ -78,9 +81,11 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSizeF back gives a copy the ritual made for Python,
     in a new cute QSizeF.
-  - Each name of Qt's QSizeF that has no cute function yet, 'rheight',
-    'rwidth', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's functions giving a side by reference, 'rheight', 'rwidth', are
+    written by hand: each gives a 'ctypes.c_double' standing at the side of
+    the C++ QSizeF, whose 'value' reads and writes it in place, as
+    's.rwidth().value += 0.5'. It holds the QSizeF, which lives as long as
+    it is held.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -996,24 +1001,62 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
         self._valueOf(s), mode.value,
     )
 
-  @staticmethod
-  def rheight(*__, **_) -> Never:
+  def rheight(self) -> object:
     """
-    Qt's 'qreal &QSizeF::rheight()': takes or gives a type that cannot be
-    passed yet: qreal &.
-    """
-    raise NotImplementedError(
-        "'QSizeF.rheight' has no cute function yet. Qt's 'qreal "
-        "&QSizeF::rheight()': takes or gives a type that cannot be passed "
-        "yet: qreal &.")
+    Gives the height in place, as Qt's 'qreal &QSizeF::rheight()': a
+    'ctypes.c_double' standing at the height of the C++ QSizeF, whose
+    'value' reads and writes it, so that 's.rheight().value += 0.5' grows
+    the size as 's.rheight() += 0.5' does in C++. Written by hand, on the
+    ritual written by hand on 2026-11-25. Qt's 'qreal' is C's 'double'.
 
-  @staticmethod
-  def rwidth(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qsizef.html#rheight
+
+    How long it is good
+    -------------------
+
+    The number holds this QSizeF, whose C++ QSizeF lives as long as the
+    number is held, and it is the height of this QSizeF itself, not a
+    copy.
+
+    Returns
+    -------
+
+    ctypes.c_double
+      The height in place.
     """
-    Qt's 'qreal &QSizeF::rwidth()': takes or gives a type that cannot be
-    passed yet: qreal &.
+    import ctypes
+    #  qreal &QSizeF::rheight()
+    address = self.uglySide.call('ritual_ZN6QSizeF7rheightEv')
+    number = ctypes.c_double.from_address(address)
+    number.__held_inside__ = self
+    return number
+
+  def rwidth(self) -> object:
     """
-    raise NotImplementedError(
-        "'QSizeF.rwidth' has no cute function yet. Qt's 'qreal "
-        "&QSizeF::rwidth()': takes or gives a type that cannot be passed "
-        "yet: qreal &.")
+    Gives the width in place, as Qt's 'qreal &QSizeF::rwidth()': a
+    'ctypes.c_double' standing at the width of the C++ QSizeF, whose
+    'value' reads and writes it, so that 's.rwidth().value += 0.5' grows
+    the size as 's.rwidth() += 0.5' does in C++. Written by hand, on the
+    ritual written by hand on 2026-11-25. Qt's 'qreal' is C's 'double'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsizef.html#rwidth
+
+    How long it is good
+    -------------------
+
+    The number holds this QSizeF, whose C++ QSizeF lives as long as the
+    number is held, and it is the width of this QSizeF itself, not a
+    copy.
+
+    Returns
+    -------
+
+    ctypes.c_double
+      The width in place.
+    """
+    import ctypes
+    #  qreal &QSizeF::rwidth()
+    address = self.uglySide.call('ritual_ZN6QSizeF6rwidthEv')
+    number = ctypes.c_double.from_address(address)
+    number.__held_inside__ = self
+    return number

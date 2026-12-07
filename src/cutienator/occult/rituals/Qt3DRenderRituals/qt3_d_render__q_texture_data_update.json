@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "Qt3DRender/qtexturedataupdate.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "Qt3DRender/qtexturedataupdate.h, Qt 6.12.0. Edited by hand: see",
+    "the ritual file."
   ],
   "sigils": {
     "ritual_ZN10Qt3DRender18QTextureDataUpdateC1Ev": ["address"],
@@ -82,6 +82,9 @@
     ],
     "ritual_drop_Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData": [
       "nothing", "address"
+    ],
+    "ritual_cute_texture_data_update_set_data": [
+      "nothing", "address", "address"
     ]
   }
 }

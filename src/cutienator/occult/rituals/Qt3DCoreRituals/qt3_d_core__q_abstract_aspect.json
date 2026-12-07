@@ -126,6 +126,10 @@
     "ritual_cute_share_backend_node_mapper": [
       "address", "address", "address"
     ],
-    "ritual_cute_drop_backend_node_mapper": ["nothing", "address"]
+    "ritual_cute_drop_backend_node_mapper": ["nothing", "address"],
+    "ritual_cute_aspect_job_vector_size": ["long long", "address"],
+    "ritual_cute_aspect_job_vector_at": [
+      "address", "address", "long long"
+    ]
   }
 }

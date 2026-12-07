@@ -1,0 +1,44 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole: the rituals of the cute class",
+    "QMatrix3x3, Qt's name for QGenericMatrix<3, 3, float>; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_matrix3x3_new": ["address"],
+    "ritual_cute_matrix3x3_new_initialization": ["address", "int"],
+    "ritual_cute_matrix3x3_new_values": ["address", "address"],
+    "ritual_cute_matrix3x3_copy": ["address", "address"],
+    "ritual_cute_matrix3x3_delete": ["nothing", "address"],
+    "ritual_cute_matrix3x3_at": ["float", "address", "int", "int"],
+    "ritual_cute_matrix3x3_set_at": [
+      "nothing", "address", "int", "int", "float"
+    ],
+    "ritual_cute_matrix3x3_is_identity": ["bool", "address"],
+    "ritual_cute_matrix3x3_set_to_identity": ["nothing", "address"],
+    "ritual_cute_matrix3x3_fill": ["nothing", "address", "float"],
+    "ritual_cute_matrix3x3_transposed": ["address", "address"],
+    "ritual_cute_matrix3x3_add_assign": ["nothing", "address", "address"],
+    "ritual_cute_matrix3x3_subtract_assign": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_matrix3x3_multiply_assign": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_matrix3x3_divide_assign": ["nothing", "address", "float"],
+    "ritual_cute_matrix3x3_equal": ["bool", "address", "address"],
+    "ritual_cute_matrix3x3_not_equal": ["bool", "address", "address"],
+    "ritual_cute_matrix3x3_add": ["address", "address", "address"],
+    "ritual_cute_matrix3x3_subtract": ["address", "address", "address"],
+    "ritual_cute_matrix3x3_multiply": ["address", "address", "address"],
+    "ritual_cute_matrix3x3_negate": ["address", "address"],
+    "ritual_cute_matrix3x3_factor_times": ["address", "float", "address"],
+    "ritual_cute_matrix3x3_times_factor": ["address", "address", "float"],
+    "ritual_cute_matrix3x3_divide": ["address", "address", "float"],
+    "ritual_cute_matrix3x3_copy_data_to": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_matrix3x3_data": ["address", "address"],
+    "ritual_cute_matrix3x3_const_data": ["address", "address"]
+  }
+}

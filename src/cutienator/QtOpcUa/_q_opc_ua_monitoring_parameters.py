@@ -5,7 +5,9 @@ QOpcUaMonitoringParameters binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuamonitoringparameters.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_createUaStatusCodeHash', 'failedTriggeredItemsStatus',
+#  'setFailedTriggeredItemsStatus', written by hand on 2026-12-07 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +22,7 @@ from ..QtCore import QList, QSet
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QVariant
   from . import QOpcUaContentFilterElement, QOpcUaEventFilterResult
@@ -46,7 +48,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaMonitoringParameters that has a ritual and
-  that Python can call so far, 38 names in all: 'samplingInterval',
+  that Python can call so far, 40 names in all: 'samplingInterval',
   'setSamplingInterval', 'filter', 'setFilter', 'clearFilter',
   'filterResult', 'setFilterResult', 'clearFilterResult', 'queueSize',
   'setQueueSize', 'discardOldest', 'setDiscardOldest', 'monitoringMode',
@@ -57,8 +59,9 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   'setMaxNotificationsPerPublish', 'priority', 'setPriority',
   'isPublishingEnabled', 'setPublishingEnabled', 'statusCode',
   'setStatusCode', 'subscriptionType', 'setSubscriptionType', 'indexRange',
-  'setIndexRange', 'triggeredItemIds', 'setTriggeredItemIds'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'setIndexRange', 'triggeredItemIds', 'setTriggeredItemIds',
+  'failedTriggeredItemsStatus', 'setFailedTriggeredItemsStatus'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +72,6 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaMonitoringParameters
     &QOpcUaMonitoringParameters::operator=(const QOpcUaMonitoringParameters
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QHash<quint32, QOpcUa::UaStatusCode>
-    QOpcUaMonitoringParameters::failedTriggeredItemsStatus() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void
-    QOpcUaMonitoringParameters::setFailedTriggeredItemsStatus(const
-    QHash<quint32, QOpcUa::UaStatusCode> &status)': names 'QHash<quint32,
-    QOpcUa::UaStatusCode>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -94,9 +90,16 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaMonitoringParameters back gives a copy the
     ritual made for Python, in a new cute QOpcUaMonitoringParameters.
-  - Each name of Qt's QOpcUaMonitoringParameters that has no cute function
-    yet, 'failedTriggeredItemsStatus', 'setFailedTriggeredItemsStatus', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'failedTriggeredItemsStatus' and 'setFailedTriggeredItemsStatus'
+    are written by hand: they give and take the cute
+    "QHash['quint32', QOpcUa.UaStatusCode]", the map of an enum Qt declares
+    in its namespace 'QOpcUa' and in no class, on rituals of that map
+    written by hand in 'q_hash_of_quint32_and_ua_status_codes.cpp'; see
+    '_createUaStatusCodeHash'. 'setFailedTriggeredItemsStatus' takes a dict
+    of Python as well. A key that is no 'int' or a value that is no member
+    of 'QOpcUa.UaStatusCode' is refused with 'TypeError', and so is a map
+    of Qt of another specialization; a key of a dict a quint32 cannot hold
+    is refused with 'OverflowError'.
   """
 
   #  The enums Qt writes inside QOpcUaMonitoringParameters, each a class in
@@ -1770,6 +1773,31 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _createUaStatusCodeHash() -> type:
+    """
+    Completes and gives the class of Qt's 'QHash<quint32,
+    QOpcUa::UaStatusCode>', which "QHash['quint32', QOpcUa.UaStatusCode]"
+    gives, on the rituals written by hand on 2026-12-07 in
+    'q_hash_of_quint32_and_ua_status_codes.cpp' of QtOpcUa. Qt declares the
+    enum in its namespace 'QOpcUa' and in no class, so no class file
+    completes this map as the class files complete the maps of their own
+    enums. Called at the end of this file, and by the two functions giving
+    and taking the map; completing it again changes nothing.
+    """
+    from ..QtCore import QHash
+    return QHash.createSpecialization(
+        'quint32', QOpcUa.UaStatusCode, 'enum',
+        make='ritual_cute_ua_status_code_hash_make',
+        put='ritual_cute_ua_status_code_hash_put',
+        size='ritual_cute_ua_status_code_hash_size',
+        key='ritual_cute_ua_status_code_hash_key',
+        value='ritual_cute_ua_status_code_hash_value',
+        has='ritual_cute_ua_status_code_hash_has',
+        get='ritual_cute_ua_status_code_hash_get',
+        drop='ritual_cute_ua_status_code_hash_drop',
+    )
+
   def __copy__(self) -> QOpcUaMonitoringParameters:
     """
     Gives a new QOpcUaMonitoringParameters made by Qt's copy constructor: a
@@ -1909,31 +1937,92 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QOpcUaMonitoringParameters17clearFilterResultEv',
     )
 
-  @staticmethod
-  def failedTriggeredItemsStatus(*__, **_) -> Never:
+  def failedTriggeredItemsStatus(self) -> QHash['quint32',
+                                                QOpcUa.UaStatusCode]:
     """
-    Qt's 'QHash<quint32, QOpcUa::UaStatusCode>
-    QOpcUaMonitoringParameters::failedTriggeredItemsStatus() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMonitoringParameters.failedTriggeredItemsStatus' has no "
-        "cute function yet. Qt's 'QHash<quint32, QOpcUa::UaStatusCode> "
-        "QOpcUaMonitoringParameters::failedTriggeredItemsStatus() const': "
-        "gives a type Python has no way to take yet.")
+    Calls Qt's 'QHash<quint32, QOpcUa::UaStatusCode>
+    QOpcUaMonitoringParameters::failedTriggeredItemsStatus() const'.
+    Written by hand on 2026-12-07: the map of an enum Qt declares in no
+    class has rituals written by hand; see '_createUaStatusCodeHash'.
 
-  @staticmethod
-  def setFailedTriggeredItemsStatus(*__, **_) -> Never:
+    Qt's own words, under 'failedTriggeredItemsStatus':
+    https://doc.qt.io/qt-6/qopcuamonitoringparameters.html
+
+    Returns
+    -------
+
+    QHash['quint32', QOpcUa.UaStatusCode]
+      A new cute map around the copy Qt gave back. Python owns it. Each key
+      is the id of a monitored item as an 'int', and each value the member
+      of 'QOpcUa.UaStatusCode' of the number Qt gave.
     """
-    Qt's 'void
+    kind = QOpcUaMonitoringParameters._createUaStatusCodeHash()
+    #  QHash<quint32, QOpcUa::UaStatusCode>
+    #      QOpcUaMonitoringParameters::failedTriggeredItemsStatus() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QOpcUaMonitoringParameters26failedTriggeredItemsStatu'
+        'sEv',
+    )
+    return kind._cuteOwning(address)
+
+  @overload(WAIT['QHash'])
+  @overload(dict)
+  def setFailedTriggeredItemsStatus(self, status: Any) -> None:
+    """
+    Calls Qt's 'void
     QOpcUaMonitoringParameters::setFailedTriggeredItemsStatus(const
-    QHash<quint32, QOpcUa::UaStatusCode> &status)': names 'QHash<quint32,
-    QOpcUa::UaStatusCode>', which has no cute class yet.
+    QHash<quint32, QOpcUa::UaStatusCode> &status)'. Written by hand on
+    2026-12-07: the map of an enum Qt declares in no class has rituals
+    written by hand; see '_createUaStatusCodeHash'.
+
+    Qt's own words, under 'setFailedTriggeredItemsStatus':
+    https://doc.qt.io/qt-6/qopcuamonitoringparameters.html
+
+    Parameters
+    ----------
+
+    status : QHash['quint32', QOpcUa.UaStatusCode]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python from ids to members of 'QOpcUa.UaStatusCode'
+      is made into one first.
+
+    Raises
+    ------
+
+    TypeError
+      A map of Qt of another specialization, or a dict with a key that is
+      no 'int' or a value that is no member of 'QOpcUa.UaStatusCode'.
+      Nothing reaches C++.
+
+    OverflowError
+      A key of the dict is a number a quint32 cannot hold, as -1.
     """
-    raise NotImplementedError(
-        "'QOpcUaMonitoringParameters.setFailedTriggeredItemsStatus' has no "
-        "cute function yet. Qt's 'void "
-        "QOpcUaMonitoringParameters::setFailedTriggeredItemsStatus(const "
-        "QHash<quint32, QOpcUa::UaStatusCode> &status)': names "
-        "'QHash<quint32, QOpcUa::UaStatusCode>', which has no cute class "
-        "yet.")
+    kind = QOpcUaMonitoringParameters._createUaStatusCodeHash()
+    if isinstance(status, dict):
+      from ..cute import quint32
+      for key in status:
+        if isinstance(key, int) and not quint32.holds(key):
+          if not isinstance(key, bool):
+            infoSpec = """A key of the status of failed triggered items
+            is a quint32, which holds %d to %d, not %d."""
+            info = infoSpec % (quint32.__least__, quint32.__most__, key)
+            raise OverflowError(' '.join(info.split()))
+      status = kind(status)
+    if not isinstance(status, kind):
+      infoSpec = """'setFailedTriggeredItemsStatus' takes a '%s', or a
+      dict of Python from ids to members, not a '%s'."""
+      info = infoSpec % (kind.__name__, type(status).__name__)
+      raise TypeError(' '.join(info.split()))
+    #  void QOpcUaMonitoringParameters::setFailedTriggeredItemsStatus(const
+    #      QHash<quint32, QOpcUa::UaStatusCode> &status)
+    self.uglySide.call(
+        'ritual_ZN26QOpcUaMonitoringParameters29setFailedTriggeredItemsSta'
+        'tusERK5QHashIjN6QOpcUa12UaStatusCodeEE',
+        self._valueOf(status),
+    )
+
+
+#  Qt's 'QHash<quint32, QOpcUa::UaStatusCode>', which
+#  "QHash['quint32', QOpcUa.UaStatusCode]" gives, completed here, beside the
+#  functions giving and taking it (by hand, 2026-12-07).
+QOpcUaMonitoringParameters._createUaStatusCodeHash()

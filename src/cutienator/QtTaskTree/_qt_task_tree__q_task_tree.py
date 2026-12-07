@@ -4,7 +4,9 @@ QtTaskTree::QTaskTree binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+#  'setupStorageHandler', written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..QtCore import QObject
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QEvent, QMetaObject
 else:
@@ -43,11 +45,11 @@ class QTaskTree(QObject):
   -----------
 
   Every function of Qt's QtTaskTree::QTaskTree that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr', 'setRecipe',
+  Python can call so far, 17 names in all: 'metaObject', 'tr', 'setRecipe',
   'start', 'cancel', 'isRunning', 'runBlocking', 'asyncCount', 'taskCount',
   'progressMaximum', 'progressValue', 'started', 'done', 'asyncCountChanged',
-  'progressValueChanged', 'event'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'progressValueChanged', 'event', 'setupStorageHandler'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +65,6 @@ class QTaskTree(QObject):
   - Qt's 'DoneWith QtTaskTree::QTaskTree::runBlocking(const Group &recipe,
     const QFuture<void> &future)': names 'QFuture<void>', which has no cute
     class yet.
-  - Qt's 'void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
-    &storage, const StorageBase::StorageHandler &setupHandler, const
-    StorageBase::StorageHandler &doneHandler)': names
-    'QtTaskTree::StorageBase::StorageHandler', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -89,9 +87,13 @@ class QTaskTree(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QtTaskTree::QTaskTree that has no cute function yet,
-    'onStorageDone', 'onStorageSetup', 'setupStorageHandler', 'wrapHandler',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'onStorageDone', 'onStorageSetup', 'wrapHandler', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
+  - 'setupStorageHandler', taking two handlers Qt keeps, is written by hand
+    on a ritual written by hand: 'tree.setupStorageHandler(storage, setup,
+    done)', each handler any callable taking the address of the storage
+    struct as a whole number, or None for none. Python holds each as long
+    as the task tree may call it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,21 +560,95 @@ class QTaskTree(QObject):
         "Qt's 'QtTaskTree::QTaskTree::onStorageSetup': a template: a "
         "pattern and no single function.")
 
-  @staticmethod
-  def setupStorageHandler(*__, **_) -> Never:
+  def setupStorageHandler(
+      self,
+      storage: QtTaskTree.StorageBase,
+      setupHandler: Optional[Callable],
+      doneHandler: Optional[Callable],
+  ) -> None:
     """
-    Qt's 'void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
-    &storage, const StorageBase::StorageHandler &setupHandler, const
-    StorageBase::StorageHandler &doneHandler)': names
-    'QtTaskTree::StorageBase::StorageHandler', which has no cute class yet.
+    Gives the task tree the functions to call as a storage of its recipe
+    is made and as it is removed, as Qt's private 'void
+    QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase &storage,
+    const StorageBase::StorageHandler &setupHandler, const
+    StorageBase::StorageHandler &doneHandler)' does, the inner step of its
+    templates 'onStorageSetup' and 'onStorageDone'. Written by hand, on
+    the ritual 'ritual_cute_setup_storage_handler', written by hand, as Qt
+    takes a function of C++ for each handler.
+
+    Qt's 'StorageHandler' takes the address of the storage struct, a 'void
+    *', and so does each handler here: it is handed the address as a
+    whole number, as 'StorageBase.activeStorageVoid' gives it, or None
+    for no address. A handler given where the tree has one for the storage
+    takes its place, and Qt warns, as Qt does; None leaves the one there.
+    Python holds each handler as long as the task tree may call it, and
+    lets go of it when Qt does. What a handler raises is raised where
+    Python was, by 'Rituals.keepException'.
+
+    Qt's own words: Qt documents no private function.
+
+    Parameters
+    ----------
+
+    storage : QtTaskTree.StorageBase
+      Passed on as a value: Qt reads the C++ QtTaskTree::StorageBase, which
+      stays Python's own.
+
+    setupHandler : Optional[Callable]
+      Any callable of Python taking one argument, the address; what it
+      gives is not used. None for no handler, Qt's empty function.
+
+    doneHandler : Optional[Callable]
+      As 'setupHandler', called as the storage is removed.
+
+    Raises
+    ------
+
+    TypeException
+      'storage' is no QtTaskTree::StorageBase, or a handler is neither
+      None nor callable. Nothing reaches C++ then.
+
+    TypeError
+      A handler cannot be called with the one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.QTaskTree.setupStorageHandler' has no cute function "
-        "yet. Qt's 'void QtTaskTree::QTaskTree::setupStorageHandler(const "
-        "StorageBase &storage, const StorageBase::StorageHandler "
-        "&setupHandler, const StorageBase::StorageHandler &doneHandler)': "
-        "names 'QtTaskTree::StorageBase::StorageHandler', which has no cute "
-        "class yet.")
+    #  void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
+    #      &storage, const StorageBase::StorageHandler &setupHandler, const
+    #      StorageBase::StorageHandler &doneHandler)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from worktoy.waitaminute import TypeException
+    if not isinstance(storage, QtTaskTree.StorageBase):
+      raise TypeException('storage', storage, QtTaskTree.StorageBase)
+    handlers = (setupHandler, doneHandler)
+    for name, handler in zip(('setupHandler', 'doneHandler'), handlers):
+      if handler is None:
+        continue
+      takes = 'a handler it can call with the address of the storage'
+      if QtTaskTree.ExecutableItem._countTaken(handler, 1, takes) != 1:
+        infoSpec = """Qt takes %s, and %r for '%s' takes nothing."""
+        info = infoSpec % (takes, handler, name)
+        raise TypeError(' '.join(info.split()))
+    #  Both read before anything is kept: each raises for an object Qt
+    #  has removed.
+    address, value = self._addressOf(self), self._valueOf(storage)
+    if setupHandler is None and doneHandler is None:
+      #  Qt is handed two empty functions, and nothing is kept.
+      Rituals.callFrom(
+          'QtTaskTree', 'ritual_cute_setup_storage_handler', None, None,
+          None, address, value, 0)
+      return
+    #  One call of the ritual for each handler, each kept under a key of
+    #  its own: Qt lets go of one without the other where a later call
+    #  gives the storage another handler in its place, and Python then
+    #  lets go of that one at once. Qt passes over the empty function in
+    #  the other place, so the two calls do what one with both does.
+    for which, handler in enumerate(handlers):
+      if handler is not None:
+        QtTaskTree.ExecutableItem._keepForQt(
+            'ritual_cute_setup_storage_handler', handler, None,
+            (None, ctypes.c_void_p), address, value, which)
 
   @staticmethod
   def wrapHandler(*__, **_) -> Never:

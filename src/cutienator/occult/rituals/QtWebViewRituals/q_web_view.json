@@ -24,6 +24,9 @@
     "ritual_ZN8QWebView13runJavaScriptERK7QStringRKSt8functionIFvRK8QVariantEE": [
       "nothing", "address", "text", "address"
     ],
+    "ritual_cute_web_view_run_java_script": [
+      "nothing", "address", "text", "address", "address", "address"
+    ],
     "ritual_ZN8QWebView22setHttpUserAgentStringERK7QString": [
       "nothing", "address", "text"
     ],

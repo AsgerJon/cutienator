@@ -4,7 +4,9 @@ QStringListModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstringlistmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qstringlistmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'data', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -79,6 +81,9 @@ class QStringListModel(QAbstractListModel):
   - Qt tells when it has removed the C++ QStringListModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - 'data' takes a member of 'Qt.ItemDataRole', as 'Qt.ToolTipRole', where
+    Qt declares an 'int', as C++ does, and a plain number for a role of a
+    program's own, as 'Qt.UserRole + 1'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,11 +254,53 @@ class QStringListModel(QAbstractListModel):
     return QModelIndex._cuteOwning(address)
 
   @overload(QModelIndex)
-  @overload(QModelIndex, int)
-  def data(self, index: QModelIndex, role: int = 0) -> QVariant:
+  @overload(QModelIndex, Qt.ItemDataRole)
+  def data(
+      self,
+      index: QModelIndex,
+      role: Qt.ItemDataRole = Qt.ItemDataRole.DisplayRole,
+  ) -> QVariant:
     """
     Calls Qt's 'QVariant QStringListModel::data(const QModelIndex &index, int
-    role) const'.
+    role) const' with a role Qt names, as 'model.data(index,
+    Qt.EditRole)'. Written by hand on 2026-12-07: Qt declares an 'int'
+    where its callers pass a member of 'Qt::ItemDataRole', and C++ makes
+    the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringlistmodel.html#data
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : Qt.ItemDataRole
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.DisplayRole.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QStringListModel::data(const QModelIndex &index, int role)
+    #      const
+    ritual = 'ritual_ZNK16QStringListModel4dataERK11QModelIndexi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QStringListModel4dataERK11QModelIndexi'
+    address = self.uglySide.call(ritual, self._valueOf(index), role.value)
+    from . import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QModelIndex, int)
+  def data(self, index: QModelIndex, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QStringListModel::data(const QModelIndex &index, int
+    role) const' with a role given by its number, as a role of a
+    program's own, 'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringlistmodel.html#data
 
@@ -265,7 +312,7 @@ class QStringListModel(QAbstractListModel):
       Python's own.
 
     role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
 
     Returns
     -------

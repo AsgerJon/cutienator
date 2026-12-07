@@ -4,7 +4,11 @@ QHelpEngineCore binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtHelp/qhelpenginecore.h, Qt 6.12.0. Changes made here are lost.
+#  QtHelp/qhelpenginecore.h, Qt 6.12.0. Changes made here are lost, save
+#  'requestContent', 'requestContentForCurrentFilter', 'requestIndex',
+#  'requestIndexForCurrentFilter', '_cuteIndexFuture', '_cuteContentFuture',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -45,7 +49,7 @@ class QHelpEngineCore(QObject):
   -----------
 
   Every function of Qt's QHelpEngineCore that has a ritual and that Python
-  can call so far, 40 names in all: 'metaObject', 'tr', 'isReadOnly',
+  can call so far, 44 names in all: 'metaObject', 'tr', 'isReadOnly',
   'setReadOnly', 'filterEngine', 'setupData', 'collectionFile',
   'setCollectionFile', 'copyCollectionFile', 'namespaceName',
   'registerDocumentation', 'unregisterDocumentation',
@@ -57,7 +61,9 @@ class QHelpEngineCore(QObject):
   'setCustomValue', 'metaData', 'error', 'setAutoSaveFilter',
   'autoSaveFilter', 'setUsesFilterEngine', 'usesFilterEngine',
   'setupStarted', 'setupFinished', 'warning', 'currentFilterChanged',
-  'readersAboutToBeInvalidated'. It can be made from Python, in 2 ways; see
+  'readersAboutToBeInvalidated', 'requestContent',
+  'requestContentForCurrentFilter', 'requestIndex',
+  'requestIndexForCurrentFilter'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QHelpEngineCore that Python can read
   are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
@@ -70,17 +76,6 @@ class QHelpEngineCore(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpEngineCore::~QHelpEngineCore()': the destructor: Python never
     removes a C++ QHelpEngineCore.
-  - Qt's 'QFuture<std::shared_ptr<QHelpContentItem>>
-    QHelpEngineCore::requestContentForCurrentFilter() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QFuture<std::shared_ptr<QHelpContentItem>>
-    QHelpEngineCore::requestContent(const QString &filter) const': gives a
-    type Python has no way to take yet.
-  - Qt's 'QFuture<QStringList>
-    QHelpEngineCore::requestIndexForCurrentFilter() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QFuture<QStringList> QHelpEngineCore::requestIndex(const QString
-    &filter) const': gives a type Python has no way to take yet.
   - Qt's 'writes the data member QHelpEngineCorePrivate *
     QHelpEngineCore::d': a data member of a type Python has no way to hand
     over yet.
@@ -104,10 +99,12 @@ class QHelpEngineCore(QObject):
   - Qt tells when it has removed the C++ QHelpEngineCore. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QHelpEngineCore that has no cute function yet,
-    'requestContent', 'requestContentForCurrentFilter', 'requestIndex',
-    'requestIndexForCurrentFilter', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'requestIndex' and 'requestIndexForCurrentFilter' give a cute
+    'QFuture' whose results are cute QStringList objects;
+    'requestContent' and 'requestContentForCurrentFilter' one whose result
+    is the root QHelpContentItem, held by the shared pointer Qt gave, by
+    the smart pointer rule. These four are written by hand, with the
+    rituals of their futures.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1282,52 +1279,145 @@ class QHelpEngineCore(QObject):
         'ritual_ZN15QHelpEngineCore27readersAboutToBeInvalidatedEv',
     )
 
-  @staticmethod
-  def requestContent(*__, **_) -> Never:
+  @overload(str)
+  def requestContent(self, filter: str) -> QFuture:
     """
-    Qt's 'QFuture<std::shared_ptr<QHelpContentItem>>
-    QHelpEngineCore::requestContent(const QString &filter) const': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'QFuture<std::shared_ptr<QHelpContentItem>>
+    QHelpEngineCore::requestContent(const QString &filter) const'. Written
+    by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpenginecore.html#requestContent
+
+    Parameters
+    ----------
+
+    filter : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture around the copy Qt gave back, which Python owns.
+      Its one result, by 'result', is the root item of the contents, a
+      cute QHelpContentItem holding a copy of the shared pointer Qt gave,
+      so the item lives as long as Python holds it.
     """
-    raise NotImplementedError(
-        "'QHelpEngineCore.requestContent' has no cute function yet. Qt's "
-        "'QFuture<std::shared_ptr<QHelpContentItem>> "
-        "QHelpEngineCore::requestContent(const QString &filter) const': "
-        "gives a type Python has no way to take yet.")
+    #  QFuture<std::shared_ptr<QHelpContentItem>>
+    #      QHelpEngineCore::requestContent(const QString &filter) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QHelpEngineCore14requestContentERK7QString', filter,
+    )
+    return self._cuteContentFuture(address)
+
+  def requestContentForCurrentFilter(self) -> QFuture:
+    """
+    Calls Qt's 'QFuture<std::shared_ptr<QHelpContentItem>>
+    QHelpEngineCore::requestContentForCurrentFilter() const'. Written by
+    hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpenginecore.html
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture around the copy Qt gave back, which Python owns.
+      Its one result, by 'result', is the root item of the contents, a
+      cute QHelpContentItem holding a copy of the shared pointer Qt gave,
+      so the item lives as long as Python holds it.
+    """
+    #  QFuture<std::shared_ptr<QHelpContentItem>>
+    #      QHelpEngineCore::requestContentForCurrentFilter() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QHelpEngineCore30requestContentForCurrentFilterEv',
+    )
+    return self._cuteContentFuture(address)
+
+  @overload(str)
+  def requestIndex(self, filter: str) -> QFuture:
+    """
+    Calls Qt's 'QFuture<QStringList> QHelpEngineCore::requestIndex(const
+    QString &filter) const'. Written by hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpenginecore.html#requestIndex
+
+    Parameters
+    ----------
+
+    filter : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture around the copy Qt gave back, which Python owns.
+      Its one result, by 'result', is the index, a new cute QStringList.
+    """
+    #  QFuture<QStringList> QHelpEngineCore::requestIndex(const QString
+    #      &filter) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QHelpEngineCore12requestIndexERK7QString', filter,
+    )
+    return self._cuteIndexFuture(address)
+
+  def requestIndexForCurrentFilter(self) -> QFuture:
+    """
+    Calls Qt's 'QFuture<QStringList>
+    QHelpEngineCore::requestIndexForCurrentFilter() const'. Written by hand
+    on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpenginecore.html
+
+    Returns
+    -------
+
+    QFuture
+      A new cute QFuture around the copy Qt gave back, which Python owns.
+      Its one result, by 'result', is the index, a new cute QStringList.
+    """
+    #  QFuture<QStringList> QHelpEngineCore::requestIndexForCurrentFilter()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK15QHelpEngineCore28requestIndexForCurrentFilterEv',
+    )
+    return self._cuteIndexFuture(address)
 
   @staticmethod
-  def requestContentForCurrentFilter(*__, **_) -> Never:
-    """
-    Qt's 'QFuture<std::shared_ptr<QHelpContentItem>>
-    QHelpEngineCore::requestContentForCurrentFilter() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpEngineCore.requestContentForCurrentFilter' has no cute "
-        "function yet. Qt's 'QFuture<std::shared_ptr<QHelpContentItem>> "
-        "QHelpEngineCore::requestContentForCurrentFilter() const': gives a "
-        "type Python has no way to take yet.")
+  def _cuteIndexFuture(address: int) -> QFuture:
+    """Gives the cute QFuture around a QFuture<QStringList> a ritual of
+    'requestIndex' or 'requestIndexForCurrentFilter' made for Python: its
+    results are new cute QStringList objects, its list of them a new cute
+    QList[QStringList]. Written by hand on 2026-12-07."""
+    from ..QtCore import QFuture, QList, QStringList
+    return QFuture._cuteFuture(
+        address, 'ritual_drop_QHelpEngineCore__QFuture_QStringList',
+        'QtHelp', 'help_index', 'QStringList', QStringList._cuteOwning,
+        QList[QStringList]._cuteOwning,
+    )
 
   @staticmethod
-  def requestIndex(*__, **_) -> Never:
-    """
-    Qt's 'QFuture<QStringList> QHelpEngineCore::requestIndex(const QString
-    &filter) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpEngineCore.requestIndex' has no cute function yet. Qt's "
-        "'QFuture<QStringList> QHelpEngineCore::requestIndex(const QString "
-        "&filter) const': gives a type Python has no way to take yet.")
+  def _cuteContentFuture(address: int) -> QFuture:
+    """Gives the cute QFuture around a
+    QFuture<std::shared_ptr<QHelpContentItem>> a ritual of
+    'requestContent' or 'requestContentForCurrentFilter' made for Python:
+    each result is the cute QHelpContentItem the shared pointer points
+    at, which holds a copy of it, by the smart pointer rule. Its list of
+    results has no cute class. Written by hand on 2026-12-07."""
+    from ..QtCore import QFuture
+    from . import QHelpContentItem
 
-  @staticmethod
-  def requestIndexForCurrentFilter(*__, **_) -> Never:
-    """
-    Qt's 'QFuture<QStringList>
-    QHelpEngineCore::requestIndexForCurrentFilter() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpEngineCore.requestIndexForCurrentFilter' has no cute "
-        "function yet. Qt's 'QFuture<QStringList> "
-        "QHelpEngineCore::requestIndexForCurrentFilter() const': gives a "
-        "type Python has no way to take yet.")
+    def readItem(held: int) -> Optional[QHelpContentItem]:
+      """The cute item a copy of the shared pointer points at."""
+      return QHelpContentItem._cuteShared(
+          held, 'QtHelp', 'QHelpEngineCore__ssp_QHelpContentItem')
+
+    return QFuture._cuteFuture(
+        address,
+        'ritual_drop_QHelpEngineCore__QFuture_std_shared_ptr_'
+        'QHelpContentItem',
+        'QtHelp', 'help_content', 'std::shared_ptr<QHelpContentItem>',
+        readItem,
+    )

@@ -4,7 +4,10 @@ QAbstractOAuth binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetworkAuth/qabstractoauth.h, Qt 6.12.0. Changes made here are lost,
+#  save '_createModifyParametersCall', '_modifyParametersState',
+#  'modifyParametersFunction', 'setModifyParametersFunction', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QMap, QMultiMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, Dict, Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QNetworkAccessManager, QNetworkReply
@@ -53,11 +56,12 @@ class QAbstractOAuth(QObject):
   -----------
 
   Every function of Qt's QAbstractOAuth that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'clientIdentifier',
+  call so far, 40 names in all: 'metaObject', 'tr', 'clientIdentifier',
   'setClientIdentifier', 'token', 'setToken', 'networkAccessManager',
   'setNetworkAccessManager', 'status', 'authorizationUrl',
   'setAuthorizationUrl', 'extraTokens', 'replyHandler', 'setReplyHandler',
   'head', 'get', 'post', 'put', 'deleteResource', 'prepareRequest',
+  'modifyParametersFunction', 'setModifyParametersFunction',
   'contentType', 'setContentType', 'grant', 'clientIdentifierChanged',
   'tokenChanged', 'statusChanged', 'authorizationUrlChanged',
   'extraTokensChanged', 'contentTypeChanged', 'authorizeWithBrowser',
@@ -74,11 +78,6 @@ class QAbstractOAuth(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractOAuth::~QAbstractOAuth()': the destructor: Python never
     removes a C++ QAbstractOAuth.
-  - Qt's 'ModifyParametersFunction QAbstractOAuth::modifyParametersFunction()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QAbstractOAuth::setModifyParametersFunction(const
-    ModifyParametersFunction &modifyParametersFunction)': names
-    'QAbstractOAuth::ModifyParametersFunction', which has no cute class yet.
   - Qt's 'void QAbstractOAuth::requestFailed(const Error error)': takes a
     type Python has no way to hand over yet.
   - Qt's 'const QAbstractOAuthPrivate *QAbstractOAuth::d_func() const': takes
@@ -104,9 +103,15 @@ class QAbstractOAuth(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractOAuth that has no cute function yet,
-    'modifyParametersFunction', 'requestFailed',
-    'setModifyParametersFunction', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'requestFailed', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
+  - Qt's functions of its ModifyParametersFunction, a std::function,
+    'modifyParametersFunction', 'setModifyParametersFunction', are written
+    by hand, on rituals written by hand: any callable of Python taking the
+    stage and the map of the parameters is set, as
+    'oauth.setModifyParametersFunction(modify)', and given back itself;
+    Python holds it as long as Qt keeps it, and what it raises is raised
+    where Python was.
   """
 
   #  The enums Qt writes inside QAbstractOAuth, each a class in here as in
@@ -694,6 +699,98 @@ class QAbstractOAuth(QObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _modifyParametersState() -> Tuple[Dict[int, Callable], Any, Any, Any]:
+    """
+    Gives what Python holds for the parameter-modification functions it
+    sets, made once and kept by the module, as C++ holds only addresses:
+    each function of Python by its key; the two functions of C every
+    CuteModifyParametersFunction of the hand ritual
+    'ritual_cute_set_modify_parameters' calls, 'call' with the key, the
+    number of the stage and the address of Qt's map, and 'drop' with the
+    key when Qt lets go of it; and the keys still to give, counting up
+    from 1. Written by hand, for 'setModifyParametersFunction' and
+    'modifyParametersFunction'.
+    """
+    state = globals().get('__modify_parameters_functions__', None)
+    if state is not None:
+      return state
+    import ctypes
+    import itertools
+    held = dict()
+
+    def call(key: int, stage: int, parameters: Optional[int]) -> None:
+      """Calls the function of Python held under 'key' for Qt, with the
+      stage and Qt's own map of the parameters, in place."""
+      try:
+        if Rituals.hasKeptException():
+          return
+        function = held[key]
+        function(
+            QAbstractOAuth.Stage(stage),
+            CuteMixin._cuteOfHanded(
+                'map', 'QMultiMap|text|QtCore:QVariant', parameters),
+        )
+      except BaseException as exception:
+        Rituals.keepException(exception)
+
+    def drop(key: int) -> None:
+      """Lets go of the function of Python that Qt lets go of."""
+      held.pop(key, None)
+
+    callShape = ctypes.CFUNCTYPE(
+        None, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p)
+    dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+    state = (held, callShape(call), dropShape(drop), itertools.count(1))
+    #  Of two threads asking at once, the second takes what the first
+    #  made.
+    return globals().setdefault('__modify_parameters_functions__', state)
+
+  @staticmethod
+  def _createModifyParametersCall(address: int) -> Callable:
+    """
+    Gives a function of Python calling the ModifyParametersFunction at
+    'address', a copy a ritual made of one C++ set, with the stage and
+    the map of the parameters, as Qt calls it: 'function(stage,
+    parameters)', the stage a QAbstractOAuth.Stage and the map a
+    QMultiMap[str, QVariant], which the function of C++ may change, or
+    None for no map. It calls it by the hand ritual
+    'ritual_cute_modify_parameters_call'. The function given owns the copy,
+    and the copy is removed when the function goes. Written by hand, for
+    'modifyParametersFunction'.
+
+    The function given refuses a stage that is no QAbstractOAuth.Stage
+    and a map that is no QMultiMap[str, QVariant], with 'TypeException':
+    C++ takes nothing else, and a dict would lose what the function of
+    C++ changes.
+    """
+    import weakref
+    from worktoy.waitaminute import TypeException
+    from ..QtCore import QVariant
+    dropRitual = (
+        'ritual_drop_QAbstractOAuth__QAbstractOAuth_ModifyParametersFunctio'
+        'n')
+    wanted = QMultiMap[str, QVariant]
+
+    def modifyParameters(
+        stage: QAbstractOAuth.Stage,
+        parameters: Optional[QMultiMap[str, QVariant]],
+    ) -> None:
+      """Calls the ModifyParametersFunction of C++ with the stage and the
+      map of the parameters, which it may change."""
+      if not isinstance(stage, QAbstractOAuth.Stage):
+        raise TypeException('stage', stage, QAbstractOAuth.Stage)
+      if parameters is not None and not isinstance(parameters, wanted):
+        raise TypeException('parameters', parameters, wanted)
+      Rituals.callFrom(
+          'QtNetworkAuth', 'ritual_cute_modify_parameters_call', address,
+          stage.value, CuteMixin._addressOf(parameters))
+
+    weakref.finalize(
+        modifyParameters, Rituals.callFrom, 'QtNetworkAuth', dropRitual,
+        address)
+    return modifyParameters
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1214,17 +1311,66 @@ class QAbstractOAuth(QObject):
     from . import QAbstractOAuthPrivate
     return QAbstractOAuthPrivate._cuteAt(address)
 
-  @staticmethod
-  def modifyParametersFunction(*__, **_) -> Never:
+  def modifyParametersFunction(self) -> Optional[Callable]:
     """
-    Qt's 'ModifyParametersFunction QAbstractOAuth::modifyParametersFunction()
-    const': gives a type Python has no way to take yet.
+    Gives the function that changes the parameters of each request, as
+    Qt's 'ModifyParametersFunction
+    QAbstractOAuth::modifyParametersFunction() const' gives it: Qt's
+    ModifyParametersFunction is a 'std::function<void(Stage,
+    QMultiMap<QString, QVariant> *)>'. Written by hand: the ritual of Qt's
+    function gives a copy of the std::function, which has no cute class,
+    and a ritual written by hand tells what it holds.
+
+    A function of Python set by 'setModifyParametersFunction' is given
+    back itself, the very object: 'oauth.modifyParametersFunction() is
+    modify'. None is given where no function is set, which is Qt's empty
+    std::function. A function C++ set, which neither Qt nor cutienator
+    does, is given as a function of Python calling it; see
+    '_createModifyParametersCall'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth.html#modifyParametersFunction
+
+    Returns
+    -------
+
+    Optional[Callable]
+      The function, or None for none.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt holds a function Python set and Python holds it no more, which
+      happens only where this module was loaded anew.
     """
-    raise NotImplementedError(
-        "'QAbstractOAuth.modifyParametersFunction' has no cute function "
-        "yet. Qt's 'ModifyParametersFunction "
-        "QAbstractOAuth::modifyParametersFunction() const': gives a type "
-        "Python has no way to take yet.")
+    #  ModifyParametersFunction QAbstractOAuth::modifyParametersFunction()
+    #      const
+    copy = self.uglySide.call(
+        'ritual_ZNK14QAbstractOAuth24modifyParametersFunctionEv',
+    )
+    dropRitual = (
+        'ritual_drop_QAbstractOAuth__QAbstractOAuth_ModifyParametersFunctio'
+        'n')
+    try:
+      key = Rituals.callFrom(
+          'QtNetworkAuth', 'ritual_cute_modify_parameters_key', copy)
+    except BaseException:
+      Rituals.callFrom('QtNetworkAuth', dropRitual, copy)
+      raise
+    if key < 0:
+      #  A function C++ made: the copy stays, for the function calling it.
+      return QAbstractOAuth._createModifyParametersCall(copy)
+    Rituals.callFrom('QtNetworkAuth', dropRitual, copy)
+    if not key:
+      return None
+    held = QAbstractOAuth._modifyParametersState()[0]
+    function = held.get(key, None)
+    if function is None:
+      infoSpec = """Qt holds a parameter-modification function Python set
+      under the key %d, and Python holds none under it."""
+      raise RuntimeError(' '.join((infoSpec % key).split()))
+    return function
 
   @staticmethod
   def requestFailed(*__, **_) -> Never:
@@ -1237,16 +1383,103 @@ class QAbstractOAuth(QObject):
         "'void QAbstractOAuth::requestFailed(const Error error)': takes a "
         "type Python has no way to hand over yet.")
 
-  @staticmethod
-  def setModifyParametersFunction(*__, **_) -> Never:
+  @overload(NoneType)
+  @overload(object)
+  def setModifyParametersFunction(
+      self,
+      modifyParametersFunction: Optional[Callable],
+  ) -> None:
     """
-    Qt's 'void QAbstractOAuth::setModifyParametersFunction(const
-    ModifyParametersFunction &modifyParametersFunction)': names
-    'QAbstractOAuth::ModifyParametersFunction', which has no cute class yet.
+    Sets the function that changes the parameters of each request before
+    Qt signs and sends it, as Qt's 'void
+    QAbstractOAuth::setModifyParametersFunction(const
+    ModifyParametersFunction &modifyParametersFunction)' does: Qt's
+    ModifyParametersFunction is a 'std::function<void(Stage,
+    QMultiMap<QString, QVariant> *)>'. Written by hand: a ritual written by
+    hand sets a std::function of C++ that calls the function of Python.
+
+    Qt calls the function with the QAbstractOAuth.Stage of the request and
+    its own map of the parameters, a QMultiMap[str, QVariant]:
+
+      def modify(stage: QAbstractOAuth.Stage,
+                 parameters: QMultiMap[str, QVariant]) -> None:
+        if stage == QAbstractOAuth.Stage.RequestingAuthorization:
+          parameters.insert('prompt', QVariant('consent'))
+
+      oauth.setModifyParametersFunction(modify)
+
+    The map is Qt's own, in place: Qt goes on with it as the function
+    leaves it. It is good until the function returns. What the function
+    gives back is not read. None sets no function, as C++ passes
+    'nullptr'.
+
+    Python holds the function exactly as long as Qt keeps it: until
+    another function, or None, is set, or until Qt removes the
+    QAbstractOAuth. What it raises is raised where Python was, by
+    'Rituals.keepException'; while an exception is kept, it is not
+    called. 'modifyParametersFunction' gives it back.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth.html#setModifyParametersFunction
+
+    Parameters
+    ----------
+
+    modifyParametersFunction : Optional[Callable]
+      Any callable of Python taking the stage and the map, or None.
+
+    Raises
+    ------
+
+    TypeException
+      'modifyParametersFunction' cannot be called.
+
+    TypeError
+      What the C++ compiler refuses: a function that cannot be called
+      with the stage and the map. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QAbstractOAuth.setModifyParametersFunction' has no cute function "
-        "yet. Qt's 'void QAbstractOAuth::setModifyParametersFunction(const "
-        "ModifyParametersFunction &modifyParametersFunction)': names "
-        "'QAbstractOAuth::ModifyParametersFunction', which has no cute "
-        "class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    from ..cute import Signal
+    function = modifyParametersFunction
+    #  void QAbstractOAuth::setModifyParametersFunction(const
+    #      ModifyParametersFunction &modifyParametersFunction)
+    if function is None:
+      self.uglySide.call(
+          'ritual_cute_set_modify_parameters', None, None, None)
+      return
+    if not callable(function):
+      raise TypeException('modifyParametersFunction', function, Callable)
+    try:
+      signature = inspect.signature(function)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None and Signal._findDispatcher(function) is None:
+      try:
+        signature.bind('stage', 'parameters')
+      except TypeError as typeError:
+        infoSpec = """Qt calls the parameter-modification function with
+        the stage and the map of the parameters, and %r cannot be called
+        so: %s."""
+        info = infoSpec % (function, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    #  Asked first: a QAbstractOAuth Qt has removed raises here, before a
+    #  function is held that Qt would never let go of.
+    self.uglySide.getAddress()
+    held, call, drop, keys = QAbstractOAuth._modifyParametersState()
+    key = next(keys)
+    held[key] = function
+    try:
+      self.uglySide.call(
+          'ritual_cute_set_modify_parameters',
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      held.pop(key, None)
+      raise

@@ -64,6 +64,9 @@
     "ritual_set_10QAudioSink1d": ["nothing", "address", "address"],
     "ritual_cute_audio_sink_start": [
       "nothing", "address", "address", "address", "address", "int"
+    ],
+    "ritual_cute_audio_sink_start_abi": [
+      "nothing", "address", "address", "address", "address", "int"
     ]
   }
 }

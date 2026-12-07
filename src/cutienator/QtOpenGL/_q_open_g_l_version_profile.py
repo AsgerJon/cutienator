@@ -4,7 +4,9 @@ QOpenGLVersionProfile binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglversionprofile.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglversionprofile.h, Qt 6.12.0. Changes made here are lost,
+#  save 'version', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +20,7 @@ from ..occult import Rituals
 from ..QtGui import QSurfaceFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 
 class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
@@ -34,11 +36,11 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLVersionProfile that has a ritual and that
-  Python can call so far, 8 names in all: 'setVersion', 'profile',
+  Python can call so far, 9 names in all: 'setVersion', 'profile',
   'setProfile', 'hasProfiles', 'isLegacyVersion', 'isValid', '__eq__',
-  '__ne__'. It can be made from Python, in 3 ways; see '__init__'. The data
-  members of Qt's QOpenGLVersionProfile that Python can read are attributes,
-  1 in all: 'd'; see the section 'NAMESPACE'.
+  '__ne__', 'version'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QOpenGLVersionProfile that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,8 +51,6 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpenGLVersionProfile &QOpenGLVersionProfile::operator=(const
     QOpenGLVersionProfile &rhs)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'std::pair<int, int> QOpenGLVersionProfile::version() const': gives
-    a type Python has no way to take yet.
   - Qt's 'writes the data member QOpenGLVersionProfilePrivate *
     QOpenGLVersionProfile::d': a data member of a type Python has no way to
     hand over yet.
@@ -67,9 +67,10 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLVersionProfile back gives a copy the ritual
     made for Python, in a new cute QOpenGLVersionProfile.
-  - Each name of Qt's QOpenGLVersionProfile that has no cute function yet,
-    'version', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'version', giving a std::pair, is written by hand, on a hand
+    ritual writing the two members to two numbers Python hands over: it
+    gives a tuple of two, as 'profile.version()' gives '(3, 2)' after
+    'profile.setVersion(3, 2)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,13 +396,29 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def version(*__, **_) -> Never:
+  def version(self) -> Tuple[int, int]:
     """
-    Qt's 'std::pair<int, int> QOpenGLVersionProfile::version() const': gives
-    a type Python has no way to take yet.
+    Calls Qt's 'std::pair<int, int> QOpenGLVersionProfile::version() const':
+    the major and the minor version of OpenGL, as 'setVersion' takes them.
+    Written by hand, on the hand ritual
+    'ritual_cute_version_profile_version', which writes the two members of
+    Qt's pair to two numbers Python hands over.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglversionprofile.html#version
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      Qt's pair as a tuple: its 'first', the major version, then its
+      'second', the minor version.
     """
-    raise NotImplementedError(
-        "'QOpenGLVersionProfile.version' has no cute function yet. Qt's "
-        "'std::pair<int, int> QOpenGLVersionProfile::version() const': "
-        "gives a type Python has no way to take yet.")
+    #  std::pair<int, int> QOpenGLVersionProfile::version() const
+    import ctypes
+    majorVersion = ctypes.c_int()
+    minorVersion = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_cute_version_profile_version',
+        ctypes.addressof(majorVersion), ctypes.addressof(minorVersion),
+    )
+    return (majorVersion.value, minorVersion.value)

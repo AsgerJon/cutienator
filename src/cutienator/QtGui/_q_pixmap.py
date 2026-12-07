@@ -4,7 +4,8 @@ QPixmap binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qpixmap.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '__bool__', written by hand
+#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -62,7 +63,7 @@ class QPixmap(QPaintDevice):
   -----------
 
   Every function of Qt's QPixmap that has a ritual and that Python can call
-  so far, 43 names in all: 'swap', 'isNull', 'devType', 'width', 'height',
+  so far, 44 names in all: 'swap', 'isNull', 'devType', 'width', 'height',
   'size', 'rect', 'depth', 'defaultDepth', 'fill', 'mask', 'setMask',
   'devicePixelRatio', 'setDevicePixelRatio', 'deviceIndependentSize',
   'hasAlpha', 'hasAlphaChannel', 'createHeuristicMask',
@@ -70,8 +71,8 @@ class QPixmap(QPaintDevice):
   'transformed', 'trueMatrix', 'toImage', 'fromImage', 'fromImageReader',
   'load', 'loadFromData', 'save', 'convertFromImage', 'copy', 'scroll',
   'cacheKey', 'isDetached', 'detach', 'isQBitmap', 'paintEngine', 'metric',
-  'fromImageInPlace', 'doImageIO', 'doInit', 'handle'. It can be made from
-  Python, in 8 ways; see '__init__'.
+  'fromImageInPlace', 'doImageIO', 'doInit', 'handle', '__bool__'. It can
+  be made from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,8 +89,6 @@ class QPixmap(QPaintDevice):
     has no name for.
   - Qt's 'QPixmap QPixmap::fromImage(QImage &&image, Qt::ImageConversionFlags
     flags)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QPixmap::operator!() const': an operator Python has no name
-    for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QPixmap &a1)': an operator
     between other classes, written inside this one.
   - Qt's 'DataPtr &QPixmap::data_ptr()': gives
@@ -115,6 +114,10 @@ class QPixmap(QPaintDevice):
   - Each name of Qt's QPixmap that has no cute function yet, 'data_ptr',
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
+  - Qt's 'bool QPixmap::operator!() const' is written by hand, as Python
+    writes such an operator: 'not pixmap' tells what '!pixmap' tells in
+    C++, that the pixmap is null, and 'if pixmap:' holds for one that is
+    not; see '__bool__'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1073,6 +1076,18 @@ class QPixmap(QPaintDevice):
   def __deepcopy__(self, memo: dict) -> QPixmap:
     """As '__copy__': C++ copies a QPixmap whole."""
     return QPixmap(self)
+
+  def __bool__(self) -> bool:
+    """
+    The opposite of Qt's 'bool QPixmap::operator!() const', which tells
+    whether the pixmap is null: 'not pixmap' is what '!pixmap' is in C++,
+    and 'if pixmap:' holds for a pixmap that is not null. Written by hand
+    on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#operator-not
+    """
+    #  bool QPixmap::operator!() const
+    return not self.uglySide.call('ritual_ZNK7QPixmapntEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

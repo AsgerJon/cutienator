@@ -4,7 +4,9 @@ QNetworkCacheMetaData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qabstractnetworkcache.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qabstractnetworkcache.h, Qt 6.12.0. Changes made here are
+#  lost, save 'rawHeaders', 'setRawHeaders', written by hand on 2026-12-07
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,9 +20,9 @@ from ..QtCore import QHash
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Iterable, List, Sequence, Tuple
 
-  from ..QtCore import QDateTime, QUrl, QVariant
+  from ..QtCore import QByteArray, QDateTime, QUrl, QVariant
   from . import QHttpHeaders
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -45,11 +47,11 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkCacheMetaData that has a ritual and that
-  Python can call so far, 16 names in all: 'swap', '__eq__', '__ne__',
+  Python can call so far, 18 names in all: 'swap', '__eq__', '__ne__',
   'isValid', 'url', 'setUrl', 'headers', 'setHeaders', 'lastModified',
   'setLastModified', 'expirationDate', 'setExpirationDate', 'saveToDisk',
-  'setSaveToDisk', 'attributes', 'setAttributes'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'setSaveToDisk', 'attributes', 'setAttributes', 'rawHeaders',
+  'setRawHeaders'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,11 +65,6 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNetworkCacheMetaData &QNetworkCacheMetaData::operator=(const
     QNetworkCacheMetaData &other)': assignment: Python binds a name and has
     no operator for it.
-  - Qt's 'RawHeaderList QNetworkCacheMetaData::rawHeaders() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void QNetworkCacheMetaData::setRawHeaders(const RawHeaderList
-    &headers)': names 'QNetworkCacheMetaData::RawHeaderList', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -81,9 +78,14 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkCacheMetaData back gives a copy the ritual
     made for Python, in a new cute QNetworkCacheMetaData.
-  - Each name of Qt's QNetworkCacheMetaData that has no cute function yet,
-    'rawHeaders', 'setRawHeaders', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's functions over its 'RawHeaderList', a list of std::pair,
+    'rawHeaders' and 'setRawHeaders', are written by hand, on rituals
+    written by hand that hand the pairs over as one QByteArrayList: each
+    pair is a tuple of two QByteArray objects, as
+    'metaData.setRawHeaders([(b"Content-Type", b"text/plain")])', given in
+    a list of Python and taken from any iterable, where bytes stand for a
+    QByteArray as well, as QHttpHeaders' 'toListOfPairs' and
+    'fromListOfPairs' do.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,27 +536,105 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QNetworkCacheMetaData4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def rawHeaders(*__, **_) -> Never:
+  def rawHeaders(self) -> List[Tuple[QByteArray, QByteArray]]:
     """
-    Qt's 'RawHeaderList QNetworkCacheMetaData::rawHeaders() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkCacheMetaData.rawHeaders' has no cute function yet. Qt's "
-        "'RawHeaderList QNetworkCacheMetaData::rawHeaders() const': gives a "
-        "type Python has no way to take yet.")
+    Gives the headers as pairs, each name with its value, in their order,
+    as Qt's 'RawHeaderList QNetworkCacheMetaData::rawHeaders() const'
+    gives them, 'RawHeaderList' being 'QList<std::pair<QByteArray,
+    QByteArray>>': the names in lower case, and the values of a name given
+    more than once joined into one, with ', ' between them, as Qt keeps
+    them. Written by hand: a list of std::pair has no cute class, so a
+    ritual written by hand gives the pairs as one QByteArrayList, each name
+    followed by its value, which Python pairs up again, as
+    'QHttpHeaders.toListOfPairs' does.
 
-  @staticmethod
-  def setRawHeaders(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkcachemetadata.html#rawHeaders
+
+    Returns
+    -------
+
+    List[Tuple[QByteArray, QByteArray]]
+      A list of Python, of one tuple for each pair: the name and the
+      value, each a new cute QByteArray Python owns.
     """
-    Qt's 'void QNetworkCacheMetaData::setRawHeaders(const RawHeaderList
-    &headers)': names 'QNetworkCacheMetaData::RawHeaderList', which has no
-    cute class yet.
+    #  RawHeaderList QNetworkCacheMetaData::rawHeaders() const
+    from ..QtCore import QByteArrayList
+    address = self.uglySide.call('ritual_cute_cache_meta_data_raw_headers')
+    flat = list(QByteArrayList._cuteOwning(address))
+    return list(zip(flat[0::2], flat[1::2]))
+
+  @overload(object)
+  def setRawHeaders(self, headers: Iterable[Sequence[QByteArray]]) -> None:
     """
-    raise NotImplementedError(
-        "'QNetworkCacheMetaData.setRawHeaders' has no cute function yet. "
-        "Qt's 'void QNetworkCacheMetaData::setRawHeaders(const "
-        "RawHeaderList &headers)': names "
-        "'QNetworkCacheMetaData::RawHeaderList', which has no cute class "
-        "yet.")
+    Sets the headers to the pairs given, each name with its value, in
+    their order, as Qt's 'void QNetworkCacheMetaData::setRawHeaders(const
+    RawHeaderList &headers)' does, 'RawHeaderList' being
+    'QList<std::pair<QByteArray, QByteArray>>':
+    'metaData.setRawHeaders([(b"Content-Type", b"text/plain")])'. Written
+    by hand: a list of std::pair has no cute class, so the pairs go to a
+    ritual written by hand as one QByteArrayList, each name followed by
+    its value, of which it makes Qt's list of pairs, as
+    'QHttpHeaders.fromListOfPairs' does.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkcachemetadata.html#setRawHeaders
+
+    Parameters
+    ----------
+
+    headers : Iterable[Sequence[QByteArray]]
+      The pairs: any iterable, of which each element is any sequence of
+      two, a name and its value, as a tuple or a list. Each is a
+      QByteArray, or bytes or a bytearray, of which a QByteArray is made
+      as C++ makes one of the text it is given. What Qt makes of a pair it
+      refuses, as one whose name holds a space, is as in C++: Qt leaves it
+      out, saying so in its log.
+
+    Raises
+    ------
+
+    TypeError
+      'headers' is no iterable; or an element is no sequence of two (a
+      str or bytes included, which C++ takes for no pair); or a name or a
+      value is neither a QByteArray nor bytes nor a bytearray. Nothing
+      reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Sequence as SequenceType
+    from ..QtCore import QByteArray, QByteArrayList
+    try:
+      pairs = iter(headers)
+    except TypeError as typeError:
+      infoSpec = """Qt's 'QNetworkCacheMetaData::setRawHeaders' takes a
+      list of pairs of byte arrays, and a '%s' is none."""
+      info = infoSpec % type(headers).__name__
+      raise TypeError(' '.join(info.split())) from typeError
+    flat = []
+    for index, pair in enumerate(pairs):
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QNetworkCacheMetaData::setRawHeaders' takes
+        pairs, each a sequence of a name and its value: %r, at place %d,
+        is none."""
+        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
+      for one in pair:
+        if isinstance(one, (bytes, bytearray)):
+          one = QByteArray(bytes(one))
+        if not isinstance(one, QByteArray):
+          infoSpec = """Qt's 'QNetworkCacheMetaData::setRawHeaders' takes
+          a name and a value as a QByteArray, bytes or a bytearray, not a
+          '%s', at place %d."""
+          info = infoSpec % (type(one).__name__, index)
+          raise TypeError(' '.join(info.split()))
+        flat.append(one)
+    #  Held by a name until the ritual has run: a list made in the call
+    #  would go, and take its C++ list with it, before Qt reads it.
+    arrays = QByteArrayList(flat)
+    #  void QNetworkCacheMetaData::setRawHeaders(const RawHeaderList
+    #      &headers)
+    self.uglySide.call(
+        'ritual_cute_cache_meta_data_set_raw_headers',
+        self._valueOf(arrays),
+    )

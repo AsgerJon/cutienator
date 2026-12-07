@@ -5,8 +5,8 @@ QBitArray binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost, save
-#  'bitLocation', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'bitLocation', 'inverted_inplace', written by hand on 2026-12-06 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -45,14 +45,14 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBitArray that has a ritual and that Python can call
-  so far, 30 names in all: '__and__', '__or__', '__xor__', '__rlshift__',
+  so far, 31 names in all: '__and__', '__or__', '__xor__', '__rlshift__',
   '__invert__', 'swap', 'size', 'count', 'isEmpty', 'isNull', 'resize',
   'detach', 'isDetached', 'clear', 'testBit', 'setBit', 'clearBit',
   'toggleBit', 'at', '__getitem__', '__iand__', '__ior__', '__ixor__',
-  'fill', 'truncate', 'bits', 'fromBits', 'toUInt32', '__eq__', '__ne__'. It
-  can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QBitArray that Python can read are attributes, 1 in all: 'd'; see the
-  section 'NAMESPACE'.
+  'fill', 'truncate', 'bits', 'fromBits', 'toUInt32', '__eq__', '__ne__',
+  'inverted_inplace'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QBitArray that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,8 +103,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 59 functions Qt declares: 1 a template; 1 can only be called on a
-  value about to be thrown away.
+  1 of the 59 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -118,8 +117,12 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   - A function giving a QBitArray back gives a copy the ritual made for
     Python, in a new cute QBitArray.
   - Each name of Qt's QBitArray that has no cute function yet, 'data_ptr',
-    'inverted_inplace', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
+  - Qt's 'inverted_inplace', which C++ calls only on an array about to be
+    thrown away, is written by hand, on the ritual written by hand on
+    2026-11-25: 'ba.inverted_inplace()' gives what '~ba' gives, as Qt is
+    handed a copy of the array to move from, and 'ba' stays as it is.
   - Qt's template taking its type from an argument, 'bitLocation', the
     inner step of 'testBit' and 'setBit', is written by hand, in Python on
     the rituals of the data member 'd' and of Qt's QByteArray:
@@ -1049,16 +1052,31 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
         "const': gives 'QArrayDataPointer<char>', which has no cute class "
         "yet.")
 
-  @staticmethod
-  def inverted_inplace(*__, **_) -> Never:
+  def inverted_inplace(self) -> QBitArray:
     """
-    Qt's 'QBitArray QBitArray::inverted_inplace()': can only be called on a
-    value about to be thrown away.
+    Gives the array with every bit turned over, as Qt's 'QBitArray
+    QBitArray::inverted_inplace() &&', the inner step of Qt's '~' on an
+    array about to be thrown away, which turns the bits over in the
+    array's own bytes where it can. Written by hand, on the ritual of
+    2026-11-25: C++ calls it only on an array it moves from, which it
+    empties; Python hands Qt a copy, which shares the bytes of this one
+    until it is changed, so Qt writes the bits into new bytes, and this
+    array stays as it is. What comes back is what '~' gives.
+
+    Qt's own words: Qt documents no private function.
+
+    Returns
+    -------
+
+    QBitArray
+      A new cute QBitArray around the array Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QBitArray.inverted_inplace' has no cute function yet. Qt's "
-        "'QBitArray QBitArray::inverted_inplace()': can only be called on a "
-        "value about to be thrown away.")
+    #  C++ moves from the array: Python moves from a copy of it.
+    handed = QBitArray(self)
+    #  QBitArray QBitArray::inverted_inplace() &&
+    address = handed.uglySide.call(
+        'ritual_ZNO9QBitArray16inverted_inplaceEv')
+    return QBitArray._cuteOwning(address)
 
 
 #  Qt's 'QList<QBitArray>': the list of QBitArray, which 'QList[QBitArray]'

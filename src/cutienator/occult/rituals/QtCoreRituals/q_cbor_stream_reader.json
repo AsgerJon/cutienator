@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qcborstreamreader.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qcborstreamreader.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN17QCborStreamReaderC1Ev": ["address"],
@@ -132,6 +133,20 @@
     "ritual_get_17QCborStreamReader5type_": ["unsigned char", "address"],
     "ritual_set_17QCborStreamReader5type_": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_cute_cbor_read_string": ["int", "address", "address"],
+    "ritual_cute_cbor_read_utf8_string": ["int", "address", "address"],
+    "ritual_cute_cbor_read_byte_array": ["int", "address", "address"],
+    "ritual_cute_cbor_read_string_helper": ["int", "address", "address"],
+    "ritual_cute_cbor_read_utf8_string_helper": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_cbor_read_byte_array_helper": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_cbor_read_string_chunk": [
+      "long long", "address", "address", "long long", "address"
+    ],
+    "ritual_cute_cbor_preparse": ["bool", "address"]
   }
 }

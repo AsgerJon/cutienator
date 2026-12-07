@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtShaderTools/6.12.0/QtShaderTools/rhi/qshaderbaker.h, Qt 6.12.0. Changes
-//  made here are lost.
+//  made here are lost, save ritual_cute_shader_baker_set_generated_shaders,
+//  written by hand on 2026-12-07 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/private/qglobal_p.h>
 #include <QtShaderTools/QtShaderTools>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -185,4 +187,23 @@ void ritual_set_12QShaderBaker1d(
     QShaderBaker *self,
     QShaderBakerPrivate *value) {
   self->d = value;
+}
+
+//  void QShaderBaker::setGeneratedShaders(const QList<GeneratedShader> &v),
+//  with the pairs as two lists of the same length. Written by hand on
+//  2026-12-07: a GeneratedShader is a std::pair<QShader::Source,
+//  QShaderVersion>, and a list of std::pair has no cute class. So Python
+//  hands over the sources, each the number of its member, and the versions
+//  apart, in their order, and Qt's list of pairs is made of them here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_baker_set_generated_shaders(
+    QShaderBaker *self,
+    const QList<int> *sources,
+    const QList<QShaderVersion> *versions) {
+  QList<QShaderBaker::GeneratedShader> shaders;
+  shaders.reserve(sources->size());
+  for (qsizetype i = 0; i < sources->size(); ++i)
+    shaders.append(QShaderBaker::GeneratedShader(
+        static_cast<QShader::Source>(sources->at(i)), versions->at(i)));
+  self->setGeneratedShaders(shaders);
 }

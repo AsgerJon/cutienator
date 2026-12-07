@@ -4,7 +4,9 @@ QFlag binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qflags.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,23 +32,23 @@ class QFlag(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QFlag yet. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QFlag that Python can read are
-  attributes, 1 in all: 'i'; see the section 'NAMESPACE'.
+  Every function of Qt's QFlag that has a ritual and that Python can call so
+  far, 2 names in all: '__int__', '__index__'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QFlag that Python can read
+  are attributes, 1 in all: 'i'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QFlag::operator int() const': an operator Python has no name
-    for.
   - Qt's 'QFlag::QFlag(uint value)': takes in Python what 'QFlag::QFlag(int
     value)' takes.
   - Qt's 'QFlag::QFlag(short value)': takes in Python what 'QFlag::QFlag(int
     value)' takes.
   - Qt's 'QFlag::QFlag(ushort value)': takes in Python what 'QFlag::QFlag(int
     value)' takes.
-  - Qt's 'uint QFlag::operator unsigned int() const': an operator Python has
-    no name for.
+  - Qt's 'uint QFlag::operator unsigned int() const': Python has one whole
+    number of an object, '__int__', which gives what 'operator int()' gives;
+    the unsigned number of it is 'int(flag) & 0xffffffff'.
   - Qt's 'QFlag::~QFlag()': the destructor: Python removes its C++ QFlag by
     it, and has no other use for it.
 
@@ -61,6 +63,9 @@ class QFlag(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFlag back gives a copy the ritual made for Python,
     in a new cute QFlag.
+  - Qt's 'operator int()', which C++ calls by itself wherever an int is
+    taken, is written by hand: 'int(flag)', and every use of a whole number
+    in Python, as 'hex(flag)' or 'range(flag)', give the number of the flag.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +149,24 @@ class QFlag(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QFlag:
     """As '__copy__': C++ copies a QFlag whole."""
     return QFlag(self)
+
+  def __int__(self) -> int:
+    """
+    Calls Qt's 'int QFlag::operator int() const', which C++ calls by itself
+    wherever an int is taken: 'int(flag)'. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qflag.html#operator int
+    """
+    #  int QFlag::operator int() const
+    return self.uglySide.call('ritual_ZNK5QFlagcviEv')
+
+  def __index__(self) -> int:
+    """
+    As '__int__', Qt's 'int QFlag::operator int() const': a QFlag is taken
+    wherever Python takes a whole number, as 'hex(flag)'. Written by hand.
+    """
+    #  int QFlag::operator int() const
+    return self.uglySide.call('ritual_ZNK5QFlagcviEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtWebEngineCore/qwebenginecookiestore.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK21QWebEngineCookieStore10metaObjectEv": [
@@ -23,6 +23,9 @@
     ],
     "ritual_ZN21QWebEngineCookieStore15setCookieFilterEOSt8functionIFbRKNS_13FilterRequestEEE": [
       "nothing", "address", "address"
+    ],
+    "ritual_cute_cookie_store_set_cookie_filter": [
+      "nothing", "address", "address", "address", "address"
     ],
     "ritual_ZN21QWebEngineCookieStore9setCookieERK14QNetworkCookieRK4QUrl": [
       "nothing", "address", "address", "address"

@@ -1,12 +1,21 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtDesigner/qdesigner_components.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "QtDesigner/qdesigner_components.h, Qt 6.12.0. Edited by hand on",
+    "2026-12-07: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN19QDesignerComponentsD1Ev": ["nothing", "address"],
     "ritual_ZN19QDesignerComponentsC1Ev": ["address"],
-    "ritual_ZN19QDesignerComponentsC1ERKS_": ["address", "address"]
+    "ritual_ZN19QDesignerComponentsC1ERKS_": ["address", "address"],
+    "ritual_cute_components_initialize_plugins": ["nothing", "address"],
+    "ritual_cute_components_plugins_lack": ["int", "address"],
+    "ritual_cute_components_default_plugin_paths": ["address"],
+    "ritual_cute_components_create_action_editor": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_components_create_resource_editor": [
+      "address", "address", "address"
+    ]
   }
 }

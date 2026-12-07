@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtShaderTools/6.12.0/QtShaderTools/rhi/qshaderbaker.h, Qt 6.12.0.",
-    "Changes made here are lost."
+    "Edited by hand on 2026-12-07: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN12QShaderBakerC1Ev": ["address"],
@@ -55,6 +55,9 @@
     "ritual_ZN12QShaderBaker4bakeEv": ["address", "address"],
     "ritual_ZNK12QShaderBaker12errorMessageEv": ["text", "address"],
     "ritual_get_12QShaderBaker1d": ["address", "address"],
-    "ritual_set_12QShaderBaker1d": ["nothing", "address", "address"]
+    "ritual_set_12QShaderBaker1d": ["nothing", "address", "address"],
+    "ritual_cute_shader_baker_set_generated_shaders": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

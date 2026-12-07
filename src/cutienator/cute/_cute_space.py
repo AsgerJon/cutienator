@@ -128,7 +128,8 @@ class CuteSpace(ABCSpace):
     and bound to a second name, as in '__radd__ = __add__'.
   - Two functions at one waiting signature are refused with
     'DuplicateSignature' on the line of the second, as worktoy refuses
-    two functions at one signature.
+    two functions at one signature, unless one is an ordinary method and
+    the other a staticmethod, which no call reaches together.
   - At one of worktoy's class hooks, as '__class_call__', a waiting
     signature is written with '@classmethod' above '@overload'.
   - Until its late class is made, a waiting signature is in no
@@ -622,12 +623,17 @@ class CuteSpace(ABCSpace):
       #  Two functions at what will be one signature are refused here,
       #  on the line of the second, as worktoy refuses them for an
       #  overload of its own. One function written there twice is taken
-      #  once.
+      #  once. A bound method and a staticmethod never answer one call,
+      #  so worktoy lets them share a signature, and so does this.
+      kinds = self._gatherFunctionKinds((self,), key)
+      own = self._kindIn(kinds, function)
       for heldName, held in self._getWaitingList():
         if heldName != key or not self._isOneSignature(held, waiting):
           continue
         if held.getFunction() is function:
           break
+        if not self._mayMeet(self._kindIn(kinds, held.getFunction()), own):
+          continue
         raise DuplicateSignature(held, held.getFunction(), function)
       else:
         self._getWaitingList().append((key, waiting))

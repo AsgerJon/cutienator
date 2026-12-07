@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole: the rituals of Qt's",
+    "lists of the ids of QtQuick3D, QList<QSSGNodeId> and",
+    "QList<QSSGResourceId>. See q_list_of_ids.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_node_id_list_make": ["address"],
+    "ritual_cute_node_id_list_add": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_node_id_list_size": ["long long", "address"],
+    "ritual_cute_node_id_list_at": [
+      "unsigned long long", "address", "long long"
+    ],
+    "ritual_cute_node_id_list_drop": ["nothing", "address"],
+    "ritual_cute_resource_id_list_make": ["address"],
+    "ritual_cute_resource_id_list_add": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_resource_id_list_size": ["long long", "address"],
+    "ritual_cute_resource_id_list_at": [
+      "unsigned long long", "address", "long long"
+    ],
+    "ritual_cute_resource_id_list_drop": ["nothing", "address"]
+  }
+}

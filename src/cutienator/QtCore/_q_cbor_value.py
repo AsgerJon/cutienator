@@ -4,7 +4,9 @@ QCborValue binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '_cuteTagNumber', 'tag', written by hand on 2026-12-07 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -62,7 +64,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborValue that has a ritual and that Python can
-  call so far, 55 names in all: 'swap', 'type', 'isInteger', 'isByteArray',
+  call so far, 56 names in all: 'swap', 'type', 'isInteger', 'isByteArray',
   'isString', 'isArray', 'isMap', 'isTag', 'isFalse', 'isTrue', 'isBool',
   'isNull', 'isUndefined', 'isDouble', 'isDateTime', 'isUrl',
   'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
@@ -72,8 +74,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   '__getitem__', 'compare', 'fromVariant', 'toVariant', 'fromJsonValue',
   'toJsonValue', 'fromCbor', 'toCbor', 'toDiagnosticNotation', '__eq__',
   '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'dispose',
-  'value_helper', 'fp_helper', 'type_helper', 'isTag_helper'. It can be made
-  from Python, in 18 ways; see '__init__'. The data members of Qt's
+  'value_helper', 'fp_helper', 'type_helper', 'isTag_helper', 'tag'. It can
+  be made from Python, in 19 ways; see '__init__'. The data members of Qt's
   QCborValue that Python can read are attributes, 3 in all: 'n', 'container',
   't'; see the section 'NAMESPACE'.
 
@@ -103,8 +105,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCborValue &QCborValue::operator=(QCborValue &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QCborTag QCborValue::tag(QCborTag defaultValue) const': names the
-    enum 'QCborTag', whose class cannot be named here.
   - Qt's 'QCborValueRef QCborValue::operator[](qint64 key)': takes in Python
     what 'const QCborValue QCborValue::operator[](qint64 key) const' takes.
   - Qt's 'QCborValueRef QCborValue::operator[](QLatin1StringView key)': takes
@@ -130,8 +130,17 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCborValue back gives a copy the ritual made for
     Python, in a new cute QCborValue.
-  - Each name of Qt's QCborValue that has no cute function yet, 'tag', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - A tag of CBOR, Qt's 'QCborTag', an enum with no names that only holds
+    a number of 64 bits without a sign, is that number, an int: 'tag' gives
+    one and takes one, as 'value.tag(0)'. A number out of the range 0 to
+    2 ** 64 - 1 is refused with 'OverflowError', and a bool or a member of
+    an enum, as a member of 'QCborKnownTags', with 'TypeError', as C++
+    refuses them: give its number, as 'member.value'. Written by hand.
+  - Qt's references to a value in a QCborArray or a QCborMap,
+    QCborValueConstRef and QCborValueRef, make a QCborValue, as their
+    'operator QCborValue()' does in C++: 'QCborValue(ref)' gives a copy of
+    the value, made at once, and every function taking a QCborValue takes
+    such a reference as well. Written by hand.
   """
 
   #  The enums Qt writes inside QCborValue, each a class in here as in C++,
@@ -459,11 +468,12 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   #  What C++ makes a QCborValue of, unasked, where a QCborValue is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QCborValue is taken makes one of it; see
-  #  'CuteSpace'.
+  #  'CuteSpace'. Also, written by hand on 2026-12-07, Qt's two references
+  #  to a value, whose 'operator QCborValue()' C++ calls unasked.
   __implicit_from__ = (
       'QCborValue.Type', 'bool', 'int', 'float', 'QCborSimpleType',
       'QByteArray', 'str', 'QLatin1String', 'QCborArray', 'QCborMap',
-      'QCborKnownTags',
+      'QCborKnownTags', 'QCborValueConstRef', 'QCborValueRef',
   )
 
   #  Qt's '~QCborValue()'. Naming it makes this a value class: Python owns
@@ -2024,6 +2034,40 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN10QCborValueC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(WAIT['QCborValueConstRef'])
+  def __init__(self, ref: QCborValueConstRef) -> None:
+    """
+    Makes the copy of the value a reference stands for, as C++ makes it
+    with Qt's 'QCborValue QCborValueConstRef::operator QCborValue() const',
+    or with that of 'QCborValueRef' for one: 'QCborValue(ref)'. Written by
+    hand on 2026-12-07, on the ritual of the operator in the ritual file
+    of the reference's class.
+
+    The copy is made at once, not at the first use, as in C++: a reference
+    reads its QCborArray or QCborMap, which may change before then.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborvalueconstref.html#operator-QCborValue
+
+    Parameters
+    ----------
+
+    ref : QCborValueConstRef
+      A QCborValueConstRef or a QCborValueRef. Qt reads the value it stands
+      for; it stays Python's own.
+    """
+    from . import QCborValueRef
+    if isinstance(ref, QCborValueRef):
+      #  QCborValue QCborValueRef::operator QCborValue() const
+      name = 'ritual_ZNK13QCborValueRefcv10QCborValueEv'
+    else:
+      #  QCborValue QCborValueConstRef::operator QCborValue() const
+      name = 'ritual_ZNK18QCborValueConstRefcv10QCborValueEv'
+    self._noteCreation(QCborValue, lambda: Rituals.callFrom(
+        'QtCore', name, self._valueOf(ref),
+    ))
+    self._getUglySide()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2072,16 +2116,74 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  void QCborValue::dispose()
     self.uglySide.call('ritual_ZN10QCborValue7disposeEv')
 
+  @overload()
+  @overload(int)
+  def tag(self, defaultValue: int = 2 ** 64 - 1) -> int:
+    """
+    Calls Qt's 'QCborTag QCborValue::tag(QCborTag defaultValue) const'.
+    Written by hand on 2026-12-07: Qt's 'QCborTag' is an enum with no
+    names, a tag of CBOR of 64 bits, and is an int here; see
+    '_cuteTagNumber'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#tag
+
+    Parameters
+    ----------
+
+    defaultValue : int
+      The tag given back where the value is no tagged value. May be left
+      out, as in Qt: it is then Qt's 'QCborTag(-1)', 2 ** 64 - 1.
+
+    Returns
+    -------
+
+    int
+      The tag, from 0 to 2 ** 64 - 1; compare it with a member of
+      'QCborKnownTags' with '==', as in C++.
+
+    Raises
+    ------
+
+    TypeError
+      'defaultValue' is a bool or a member of an enum.
+
+    OverflowError
+      'defaultValue' is out of the range 0 to 2 ** 64 - 1.
+    """
+    number = QCborValue._cuteTagNumber('QCborValue::tag', defaultValue)
+    #  QCborTag QCborValue::tag(QCborTag defaultValue) const
+    return self.uglySide.call('ritual_ZNK10QCborValue3tagE8QCborTag', number)
+
   @staticmethod
-  def tag(*__, **_) -> Never:
+  def _cuteTagNumber(taker: str, tag: int) -> int:
+    """Gives a tag of CBOR as the plain number of 64 bits without a sign
+    the rituals pass on as Qt's 'QCborTag', for the function of Qt named
+    'taker'. Written by hand on 2026-12-07: 'QCborTag' is an enum with no
+    names, which C++ makes of no bool, no member of another enum and no
+    plain number unasked, and whose number Python's 'ctypes' would cut to
+    64 bits without a word.
+
+    Raises
+    ------
+
+    TypeError
+      'tag' is a bool, or a member of an enum, as of 'QCborKnownTags',
+      which came in as its number.
+
+    OverflowError
+      'tag' is out of the range 0 to 2 ** 64 - 1.
     """
-    Qt's 'QCborTag QCborValue::tag(QCborTag defaultValue) const': names the
-    enum 'QCborTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCborValue.tag' has no cute function yet. Qt's 'QCborTag "
-        "QCborValue::tag(QCborTag defaultValue) const': names the enum "
-        "'QCborTag', whose class cannot be named here.")
+    from ..cute import DoorNumber
+    if isinstance(tag, bool) or isinstance(tag, DoorNumber):
+      infoSpec = """Qt's '%s' takes a tag of CBOR, 'QCborTag', here a
+      whole number from 0 to 2 ** 64 - 1, not a bool or a member of an
+      enum: give its number, as 'QCborKnownTags.Signature.value'."""
+      raise TypeError(' '.join((infoSpec % taker).split()))
+    if not 0 <= tag <= 2 ** 64 - 1:
+      infoSpec = """Qt's '%s' takes a tag of CBOR, 'QCborTag', of 64 bits
+      without a sign, from 0 to 2 ** 64 - 1, not %d."""
+      raise OverflowError(' '.join((infoSpec % (taker, tag)).split()))
+    return int(tag)
 
 
 #  Qt's 'QList<QCborValue>': the list of QCborValue, which

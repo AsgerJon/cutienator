@@ -4,7 +4,10 @@ QHttpHeaders binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost, save
+#  '_takeDateTimeValues', '_takeIntValues', 'dateTimeValues',
+#  'fromListOfPairs', 'intValues', 'toListOfPairs', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -19,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QMultiHash, QMultiMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Iterable, List, Never, Optional, Sequence, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QDataStream, QDateTime
   from ..QtCore import QDebug, QLatin1String
@@ -49,14 +52,15 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaders that has a ritual and that Python can
-  call so far, 31 names in all: 'swap', 'append', 'insert', 'replace',
+  call so far, 35 names in all: 'swap', 'append', 'insert', 'replace',
   'replaceOrAppend', 'contains', 'clear', 'removeAll', 'removeAt', 'value',
   'values', 'valueAt', 'nameAt', 'combinedValue', 'intValue', 'intValueAt',
   'dateTimeValue', 'dateTimeValueAt', 'setDateTimeValue', 'rangeValues',
   'setRangeValues', 'size', 'reserve', 'isEmpty', 'wellKnownHeaderName',
   'fromMultiMap', 'fromMultiHash', 'toMultiMap', 'toMultiHash',
-  '__rlshift__', 'verify'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__rlshift__', 'verify', 'intValues', 'dateTimeValues',
+  'fromListOfPairs', 'toListOfPairs'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,23 +73,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHttpHeaders &QHttpHeaders::operator=(QHttpHeaders &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'std::optional<QList<qint64>> QHttpHeaders::intValues(QAnyStringView
-    name) const': gives a type Python has no way to take yet.
-  - Qt's 'std::optional<QList<qint64>>
-    QHttpHeaders::intValues(WellKnownHeader name) const': gives a type Python
-    has no way to take yet.
-  - Qt's 'std::optional<QList<QDateTime>>
-    QHttpHeaders::dateTimeValues(QAnyStringView name) const': gives a type
-    Python has no way to take yet.
-  - Qt's 'std::optional<QList<QDateTime>>
-    QHttpHeaders::dateTimeValues(WellKnownHeader name) const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
-    QList<std::pair<QByteArray, QByteArray>> &headers)': names
-    'QList<std::pair<QByteArray, QByteArray>>', which has no cute class yet.
-  - Qt's 'QList<std::pair<QByteArray, QByteArray>>
-    QHttpHeaders::toListOfPairs() const': gives a type Python has no way to
-    take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QHttpHeaders
     &headers)': an operator between other classes, written inside this one.
 
@@ -106,9 +93,18 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHttpHeaders back gives a copy the ritual made for
     Python, in a new cute QHttpHeaders.
-  - Each name of Qt's QHttpHeaders that has no cute function yet,
-    'dateTimeValues', 'fromListOfPairs', 'intValues', 'toListOfPairs', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's functions giving a std::optional of a list, 'intValues' and
+    'dateTimeValues', are written by hand, on rituals written by hand: each
+    gives None where Qt gives none, else the list, a cute QList['qint64']
+    of the numbers, and a list of Python of cute QDateTime objects, as
+    Qt's QList<QDateTime> has no cute class. Headers that never held a
+    header give None without asking Qt, which would crash there.
+  - Qt's functions over a list of std::pair, 'fromListOfPairs' and
+    'toListOfPairs', are written by hand, on rituals written by hand that
+    hand the pairs over as one QByteArrayList: each pair is a tuple of two
+    QByteArray objects, as 'QHttpHeaders.fromListOfPairs([(b"Accept",
+    b"*/*")])', given in a list of Python and taken from any iterable,
+    where bytes stand for a QByteArray as well.
   """
 
   #  The enums Qt writes inside QHttpHeaders, each a class in here as in C++,
@@ -1526,66 +1522,314 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     #  void QHttpHeaders::verify(qsizetype pos, qsizetype n) const
     self.uglySide.call('ritual_ZNK12QHttpHeaders6verifyExx', pos, n)
 
-  @staticmethod
-  def dateTimeValues(*__, **_) -> Never:
+  @overload(str)
+  def dateTimeValues(self, name: str) -> Optional[List[QDateTime]]:
     """
-    - Qt's 'std::optional<QList<QDateTime>>
-      QHttpHeaders::dateTimeValues(QAnyStringView name) const': gives a type
-      Python has no way to take yet.
-    - Qt's 'std::optional<QList<QDateTime>>
-      QHttpHeaders::dateTimeValues(WellKnownHeader name) const': gives a type
-      Python has no way to take yet.
+    Gives every value of the header 'name' that is a date in a form HTTP
+    knows, in their order, as Qt's 'std::optional<QList<QDateTime>>
+    QHttpHeaders::dateTimeValues(QAnyStringView name) const' does.
+    Written by hand: the std::optional is None or the list, read by
+    rituals written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#dateTimeValues
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the header. Passed on as it is: a QString is made of it
+      for the call. Qt compares it, as it is given, with the names it
+      keeps, which are in lower case: 'date' finds the header and
+      'Date' does not, unlike 'dateTimeValue', which takes the name in any
+      case.
+
+    Returns
+    -------
+
+    Optional[List[QDateTime]]
+      A list of Python of a new cute QDateTime for each date, each a copy
+      Python owns: Qt's QList<QDateTime> has no cute class, so a list of
+      Python holds them. None where Qt gives none: no value of the header
+      is such a date, or there is no such header. Headers that never held
+      a header give None without asking Qt, which would crash there; see
+      the comment in the function.
     """
-    raise NotImplementedError(
-        "'QHttpHeaders.dateTimeValues' has no cute function yet. Qt's "
-        "'std::optional<QList<QDateTime>> "
-        "QHttpHeaders::dateTimeValues(QAnyStringView name) const': gives a "
-        "type Python has no way to take yet. Qt's "
-        "'std::optional<QList<QDateTime>> "
-        "QHttpHeaders::dateTimeValues(WellKnownHeader name) const': gives a "
-        "type Python has no way to take yet.")
+    #  Qt 6.12.0 reads the inner data of the headers here without asking
+    #  whether there is any, and headers that never held a header have
+    #  none: asked, Qt would crash. Such headers hold no header, so the
+    #  answer is the one Qt gives for no such header.
+    if self.isEmpty():
+      return None
+    #  std::optional<QList<QDateTime>>
+    #      QHttpHeaders::dateTimeValues(QAnyStringView name) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders14dateTimeValuesE14QAnyStringView', name,
+    )
+    return QHttpHeaders._takeDateTimeValues(address)
+
+  @overload(WellKnownHeader)
+  def dateTimeValues(
+      self, name: WellKnownHeader) -> Optional[List[QDateTime]]:
+    """
+    Gives every value of the header 'name' that is a date in a form HTTP
+    knows, in their order, as Qt's 'std::optional<QList<QDateTime>>
+    QHttpHeaders::dateTimeValues(WellKnownHeader name) const' does.
+    Written by hand: the std::optional is None or the list, read by
+    rituals written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#dateTimeValues
+
+    Parameters
+    ----------
+
+    name : WellKnownHeader
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[List[QDateTime]]
+      As the form taking the name as a str gives it.
+    """
+    #  As in the form taking a str: Qt would crash on headers that never
+    #  held a header, which hold no such header.
+    if self.isEmpty():
+      return None
+    #  std::optional<QList<QDateTime>>
+    #      QHttpHeaders::dateTimeValues(WellKnownHeader name) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders14dateTimeValuesENS_15WellKnownHeaderE',
+        name.value,
+    )
+    return QHttpHeaders._takeDateTimeValues(address)
 
   @staticmethod
-  def fromListOfPairs(*__, **_) -> Never:
+  def _takeDateTimeValues(address: int) -> Optional[List[QDateTime]]:
     """
-    Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
-    QList<std::pair<QByteArray, QByteArray>> &headers)': names
-    'QList<std::pair<QByteArray, QByteArray>>', which has no cute class yet.
+    Gives the dates the std::optional<QList<QDateTime>> at 'address'
+    holds, as a list of Python of new cute QDateTime objects, or None
+    where it holds no list, and removes the std::optional, which a ritual
+    of 'dateTimeValues' made for Python. Written by hand.
     """
-    raise NotImplementedError(
-        "'QHttpHeaders.fromListOfPairs' has no cute function yet. Qt's "
-        "'QHttpHeaders QHttpHeaders::fromListOfPairs(const "
-        "QList<std::pair<QByteArray, QByteArray>> &headers)': names "
-        "'QList<std::pair<QByteArray, QByteArray>>', which has no cute "
-        "class yet.")
+    from ..QtCore import QDateTime
+    try:
+      count = Rituals.callFrom(
+          'QtNetwork', 'ritual_cute_http_headers_date_count', address)
+      if count < 0:
+        return None
+      return [
+          QDateTime._cuteOwning(Rituals.callFrom(
+              'QtNetwork', 'ritual_cute_http_headers_date_at',
+              address, index))
+          for index in range(count)
+      ]
+    finally:
+      Rituals.callFrom(
+          'QtNetwork',
+          'ritual_drop_QHttpHeaders__std_optional_QList_QDateTime',
+          address)
+
+  @overload(str)
+  def intValues(self, name: str) -> Optional[QList['qint64']]:
+    """
+    Gives every value of the header 'name' that is a whole number, in
+    their order, as Qt's 'std::optional<QList<qint64>>
+    QHttpHeaders::intValues(QAnyStringView name) const' does. Written by
+    hand: the std::optional is None or the list, read by a ritual written
+    by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#intValues
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the header. Passed on as it is: a QString is made of it
+      for the call. Qt compares it, as it is given, with the names it
+      keeps, which are in lower case: 'x-count' finds the header and
+      'X-Count' does not, unlike 'intValue', which takes the name in any
+      case.
+
+    Returns
+    -------
+
+    Optional[QList['qint64']]
+      A new cute QList['qint64'], Qt's QList<qint64>, around the copy Qt
+      gave back. Python owns it. None where Qt gives none: no value of the
+      header is a whole number, or there is no such header. Headers that
+      never held a header give None without asking Qt, which would crash
+      there; see the comment in the function.
+    """
+    #  Qt 6.12.0 reads the inner data of the headers here without asking
+    #  whether there is any, and headers that never held a header have
+    #  none: asked, Qt would crash. Such headers hold no header, so the
+    #  answer is the one Qt gives for no such header.
+    if self.isEmpty():
+      return None
+    #  std::optional<QList<qint64>> QHttpHeaders::intValues(QAnyStringView
+    #      name) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders9intValuesE14QAnyStringView', name,
+    )
+    return QHttpHeaders._takeIntValues(address)
+
+  @overload(WellKnownHeader)
+  def intValues(self, name: WellKnownHeader) -> Optional[QList['qint64']]:
+    """
+    Gives every value of the header 'name' that is a whole number, in
+    their order, as Qt's 'std::optional<QList<qint64>>
+    QHttpHeaders::intValues(WellKnownHeader name) const' does. Written by
+    hand: the std::optional is None or the list, read by a ritual written
+    by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#intValues
+
+    Parameters
+    ----------
+
+    name : WellKnownHeader
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QList['qint64']]
+      As the form taking the name as a str gives it.
+    """
+    #  As in the form taking a str: Qt would crash on headers that never
+    #  held a header, which hold no such header.
+    if self.isEmpty():
+      return None
+    #  std::optional<QList<qint64>> QHttpHeaders::intValues(WellKnownHeader
+    #      name) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QHttpHeaders9intValuesENS_15WellKnownHeaderE',
+        name.value,
+    )
+    return QHttpHeaders._takeIntValues(address)
 
   @staticmethod
-  def intValues(*__, **_) -> Never:
+  def _takeIntValues(address: int) -> Optional[QList['qint64']]:
     """
-    - Qt's 'std::optional<QList<qint64>>
-      QHttpHeaders::intValues(QAnyStringView name) const': gives a type
-      Python has no way to take yet.
-    - Qt's 'std::optional<QList<qint64>>
-      QHttpHeaders::intValues(WellKnownHeader name) const': gives a type
-      Python has no way to take yet.
+    Gives the list the std::optional<QList<qint64>> at 'address' holds,
+    as a new cute QList['qint64'] around a copy, or None where it holds no
+    list, and removes the std::optional, which a ritual of 'intValues'
+    made for Python. Written by hand.
     """
-    raise NotImplementedError(
-        "'QHttpHeaders.intValues' has no cute function yet. Qt's "
-        "'std::optional<QList<qint64>> "
-        "QHttpHeaders::intValues(QAnyStringView name) const': gives a type "
-        "Python has no way to take yet. Qt's 'std::optional<QList<qint64>> "
-        "QHttpHeaders::intValues(WellKnownHeader name) const': gives a type "
-        "Python has no way to take yet.")
+    try:
+      found = Rituals.callFrom(
+          'QtNetwork', 'ritual_cute_http_headers_int_list', address)
+    finally:
+      Rituals.callFrom(
+          'QtNetwork', 'ritual_drop_QHttpHeaders__std_optional_QList_qint64',
+          address)
+    if found is None:
+      return None
+    return QList['qint64']._cuteOwning(found)
 
   @staticmethod
-  def toListOfPairs(*__, **_) -> Never:
+  @overload(object)
+  def fromListOfPairs(
+      headers: Iterable[Sequence[QByteArray]]) -> QHttpHeaders:
     """
-    Qt's 'QList<std::pair<QByteArray, QByteArray>>
-    QHttpHeaders::toListOfPairs() const': gives a type Python has no way to
-    take yet.
+    Gives new headers of the pairs given, each name with its value, in
+    their order, as Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
+    QList<std::pair<QByteArray, QByteArray>> &headers)' does:
+    'QHttpHeaders.fromListOfPairs([(b"Accept", b"*/*")])'. Written by
+    hand: a list of std::pair has no cute class, so the pairs go to a
+    ritual written by hand as one QByteArrayList, each name followed by
+    its value, of which it makes Qt's list of pairs.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaders.html#fromListOfPairs
+
+    Parameters
+    ----------
+
+    headers : Iterable[Sequence[QByteArray]]
+      The pairs: any iterable, of which each element is any sequence of
+      two, a name and its value, as a tuple or a list. Each is a
+      QByteArray, or bytes or a bytearray, of which a QByteArray is made
+      as C++ makes one of the text it is given. A pair Qt refuses, as one
+      whose name holds a space, Qt leaves out, saying so in its log.
+
+    Returns
+    -------
+
+    QHttpHeaders
+      A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      'headers' is no iterable; or an element is no sequence of two (a
+      str or bytes included, which C++ takes for no pair); or a name or a
+      value is neither a QByteArray nor bytes nor a bytearray. Nothing
+      reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QHttpHeaders.toListOfPairs' has no cute function yet. Qt's "
-        "'QList<std::pair<QByteArray, QByteArray>> "
-        "QHttpHeaders::toListOfPairs() const': gives a type Python has no "
-        "way to take yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Sequence as SequenceType
+    from ..QtCore import QByteArray, QByteArrayList
+    try:
+      pairs = iter(headers)
+    except TypeError as typeError:
+      infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes a list of
+      pairs of byte arrays, and a '%s' is none."""
+      info = infoSpec % type(headers).__name__
+      raise TypeError(' '.join(info.split())) from typeError
+    flat = []
+    for index, pair in enumerate(pairs):
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes pairs,
+        each a sequence of a name and its value: %r, at place %d, is
+        none."""
+        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
+      for one in pair:
+        if isinstance(one, (bytes, bytearray)):
+          one = QByteArray(bytes(one))
+        if not isinstance(one, QByteArray):
+          infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes a name
+          and a value as a QByteArray, bytes or a bytearray, not a '%s',
+          at place %d."""
+          info = infoSpec % (type(one).__name__, index)
+          raise TypeError(' '.join(info.split()))
+        flat.append(one)
+    #  Held by a name until the ritual has run: a list made in the call
+    #  would go, and take its C++ list with it, before Qt reads it.
+    arrays = QByteArrayList(flat)
+    #  QHttpHeaders QHttpHeaders::fromListOfPairs(const
+    #      QList<std::pair<QByteArray, QByteArray>> &headers)
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_cute_http_headers_from_pairs',
+        CuteMixin._valueOf(arrays),
+    )
+    return QHttpHeaders._cuteOwning(address)
+
+  def toListOfPairs(self) -> List[Tuple[QByteArray, QByteArray]]:
+    """
+    Gives the headers as pairs, each name with its value, in their order,
+    as Qt's 'QList<std::pair<QByteArray, QByteArray>>
+    QHttpHeaders::toListOfPairs() const' gives them: the names in lower
+    case, as Qt keeps them. Written by hand: a list of std::pair has no
+    cute class, so a ritual written by hand gives the pairs as one
+    QByteArrayList, each name followed by its value, which Python pairs up
+    again.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#toListOfPairs
+
+    Returns
+    -------
+
+    List[Tuple[QByteArray, QByteArray]]
+      A list of Python, of one tuple for each pair: the name and the
+      value, each a new cute QByteArray Python owns.
+    """
+    #  QList<std::pair<QByteArray, QByteArray>>
+    #      QHttpHeaders::toListOfPairs() const
+    from ..QtCore import QByteArrayList
+    address = self.uglySide.call('ritual_cute_http_headers_to_pairs')
+    flat = list(QByteArrayList._cuteOwning(address))
+    return list(zip(flat[0::2], flat[1::2]))

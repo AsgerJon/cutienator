@@ -4,7 +4,9 @@ QSplashScreen binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qsplashscreen.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qsplashscreen.h, Qt 6.12.0. Changes made here are lost, save
+#  'showMessage', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -85,6 +87,12 @@ class QSplashScreen(QWidget):
   - Qt tells when it has removed the C++ QSplashScreen. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Where Qt declares 'int alignment', 'showMessage' takes a value of
+    'Qt.AlignmentFlag', as "splash.showMessage('Loading', Qt.AlignRight |
+    Qt.AlignBottom)", and a whole number: written by hand on 2026-12-07. A
+    join with members of other enums, 'CuteJoin', is handed over as its
+    number, as C++ does. A number out of the range of Qt's 'int' raises
+    'OverflowError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,6 +406,45 @@ class QSplashScreen(QWidget):
     #  void QSplashScreen::repaint()
     self.uglySide.call('ritual_ZN13QSplashScreen7repaintEv')
 
+  @overload(str, Qt.AlignmentFlag)
+  @overload(str, Qt.AlignmentFlag, QColor)
+  def showMessage(
+      self,
+      message: str,
+      alignment: Qt.AlignmentFlag,
+      color: Optional[QColor] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QSplashScreen::showMessage(const QString &message, int
+    alignment, const QColor &color)' with flags Qt names, as
+    "splash.showMessage('Loading', Qt.AlignRight | Qt.AlignBottom)".
+    Written by hand on 2026-12-07: Qt declares an 'int' where its callers
+    pass a 'Qt::Alignment', and C++ makes the number of the flags unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplashscreen.html#showMessage
+
+    Parameters
+    ----------
+
+    message : str
+      Passed on as it is: a QString is made of it for the call.
+
+    alignment : Qt.AlignmentFlag
+      Passed on as its number, through the form taking the number, which
+      refuses a number out of the range of Qt's 'int'.
+
+    color : Optional[QColor]
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own. May be left out, as in Qt: a new 'QColor(Qt.GlobalColor.black)' is
+      then passed on.
+    """
+    #  void QSplashScreen::showMessage(const QString &message, int alignment,
+    #      const QColor &color)
+    if color is None:
+      QSplashScreen.showMessage(self, message, alignment.value)
+    else:
+      QSplashScreen.showMessage(self, message, alignment.value, color)
+
   @overload(str)
   @overload(str, int)
   @overload(str, int, QColor)
@@ -409,7 +456,7 @@ class QSplashScreen(QWidget):
   ) -> None:
     """
     Calls Qt's 'void QSplashScreen::showMessage(const QString &message, int
-    alignment, const QColor &color)'.
+    alignment, const QColor &color)' with flags given by their number.
 
     Qt's own words: https://doc.qt.io/qt-6/qsplashscreen.html#showMessage
 
@@ -420,13 +467,34 @@ class QSplashScreen(QWidget):
       Passed on as it is: a QString is made of it for the call.
 
     alignment : int
-      Passed on as it is. May be left out, as in Qt: it is then 1.
+      Passed on as it is, a number of 32 bits with a sign. May be left
+      out, as in Qt: it is then 1, Qt.AlignLeft.
 
     color : Optional[QColor]
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own. May be left out, as in Qt: a new 'QColor(Qt.GlobalColor.black)' is
       then passed on.
+
+    Raises
+    ------
+
+    OverflowError
+      'alignment' is out of the range of Qt's 'int', -2 ** 31 to
+      2 ** 31 - 1: it is refused, not cut to other flags.
     """
+    if not isinstance(alignment, int):
+      #  An alignment given by its keyword reaches here as it is, since
+      #  the dispatcher sorts the arguments given by position only:
+      #  sorted again, by position, flags go to the form of the flags,
+      #  and what no form takes is refused.
+      if color is None:
+        return QSplashScreen.showMessage(self, message, alignment)
+      return QSplashScreen.showMessage(self, message, alignment, color)
+    if not -2 ** 31 <= alignment < 2 ** 31:
+      infoSpec = """Qt's 'QSplashScreen::showMessage' takes flags in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, alignment)
+      raise OverflowError(' '.join(info.split()))
     #  void QSplashScreen::showMessage(const QString &message, int alignment,
     #      const QColor &color)
     if color is None:

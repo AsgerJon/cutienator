@@ -5,7 +5,8 @@ QShaderBaker binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtShaderTools/6.12.0/QtShaderTools/rhi/qshaderbaker.h, Qt 6.12.0. Changes
-#  made here are lost.
+#  made here are lost, save 'setGeneratedShaders', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..QtCore import QList
 from ..QtGui import QShader, QShaderDescription
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QByteArray, QIODevice
 else:
@@ -43,23 +44,21 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShaderBaker that has a ritual and that Python can
-  call so far, 15 names in all: 'setSourceFileName', 'setSourceDevice',
-  'setSourceString', 'setGeneratedShaderVariants', 'setPreamble',
-  'setBatchableVertexShaderExtraInputLocation', 'setPerTargetCompilation',
-  'setBreakOnShaderTranslationError', 'setTessellationMode',
-  'setTessellationOutputVertexCount', 'setMultiViewCount', 'setSpirvOptions',
-  'setGlslOptions', 'bake', 'errorMessage'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QShaderBaker that Python can
-  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  call so far, 16 names in all: 'setSourceFileName', 'setSourceDevice',
+  'setSourceString', 'setGeneratedShaders', 'setGeneratedShaderVariants',
+  'setPreamble', 'setBatchableVertexShaderExtraInputLocation',
+  'setPerTargetCompilation', 'setBreakOnShaderTranslationError',
+  'setTessellationMode', 'setTessellationOutputVertexCount',
+  'setMultiViewCount', 'setSpirvOptions', 'setGlslOptions', 'bake',
+  'errorMessage'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QShaderBaker that Python can read are attributes, 1 in
+  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QShaderBaker::~QShaderBaker()': the destructor: Python never
     removes a C++ QShaderBaker.
-  - Qt's 'void QShaderBaker::setGeneratedShaders(const QList<GeneratedShader>
-    &v)': names 'QList<QShaderBaker::GeneratedShader>', which has no cute
-    class yet.
   - Qt's 'writes the data member QShaderBakerPrivate * QShaderBaker::d': a
     data member of a type Python has no way to hand over yet.
 
@@ -79,9 +78,6 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QShaderBaker.
-  - Each name of Qt's QShaderBaker that has no cute function yet,
-    'setGeneratedShaders', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QShaderBaker, each a class in here as in C++,
@@ -564,16 +560,94 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN12QShaderBaker4bakeEv')
     return QShader._cuteOwning(address)
 
-  @staticmethod
-  def setGeneratedShaders(*__, **_) -> Never:
+  @overload(object)
+  def setGeneratedShaders(self, v: Any) -> None:
     """
-    Qt's 'void QShaderBaker::setGeneratedShaders(const QList<GeneratedShader>
-    &v)': names 'QList<QShaderBaker::GeneratedShader>', which has no cute
-    class yet.
+    Calls Qt's 'void QShaderBaker::setGeneratedShaders(const
+    QList<GeneratedShader> &v)': the shaders to make, each a pair of the
+    source to make and its version, as
+    'baker.setGeneratedShaders([(QShader.Source.SpirvShader, 100),
+    (QShader.Source.GlslShader, QShaderVersion(330))])'. Written by hand on
+    2026-12-07: a GeneratedShader is Qt's 'std::pair<QShader::Source,
+    QShaderVersion>', and a list of std::pair has no cute class, so the
+    pairs are any sequences of two, and they go to a ritual written by hand
+    as two lists, of which it makes Qt's list of pairs.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderbaker.html#setGeneratedShaders
+
+    Parameters
+    ----------
+
+    v : Iterable[Sequence[Any]]
+      The pairs: any iterable, of which each element is any sequence of
+      two, as a tuple or a list: a member of 'QShader.Source', and a
+      QShaderVersion or a whole number, which C++ makes a QShaderVersion
+      of itself, as 'QShaderVersion(330)'.
+
+    Raises
+    ------
+
+    TypeError
+      'v' is no iterable; or an element is no sequence of two (a str or
+      bytes included); or a source is no member of 'QShader.Source' (a
+      number included, which C++ takes for no member); or a version is
+      neither a QShaderVersion nor a whole number (a bool included). Nothing
+      reaches C++ then, and the baker stays as it was.
+
+    OverflowError
+      A version given as a whole number does not fit in C's int.
     """
-    raise NotImplementedError(
-        "'QShaderBaker.setGeneratedShaders' has no cute function yet. Qt's "
-        "'void QShaderBaker::setGeneratedShaders(const "
-        "QList<GeneratedShader> &v)': names "
-        "'QList<QShaderBaker::GeneratedShader>', which has no cute class "
-        "yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Sequence as SequenceType
+    from ..QtGui import QShaderVersion
+    try:
+      pairs = iter(v)
+    except TypeError as typeError:
+      infoSpec = """Qt's 'QShaderBaker::setGeneratedShaders' takes a list
+      of pairs of a QShader.Source and a QShaderVersion, and a '%s' is
+      none."""
+      info = infoSpec % type(v).__name__
+      raise TypeError(' '.join(info.split())) from typeError
+    sources, versions = [], []
+    for index, pair in enumerate(pairs):
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QShaderBaker::setGeneratedShaders' takes
+        pairs, each a sequence of a QShader.Source and a QShaderVersion:
+        %r, at place %d, is none."""
+        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
+      source, version = pair
+      if not isinstance(source, QShader.Source):
+        infoSpec = """Qt's 'QShaderBaker::setGeneratedShaders' takes a
+        member of QShader.Source first in each pair, not a '%s', at place
+        %d."""
+        info = infoSpec % (type(source).__name__, index)
+        raise TypeError(' '.join(info.split()))
+      if isinstance(version, int) and not isinstance(version, bool):
+        if not -2 ** 31 <= version < 2 ** 31:
+          infoSpec = """Qt's 'QShaderBaker::setGeneratedShaders' takes a
+          version number that fits in C's int, and %d, at place %d, does
+          not."""
+          raise OverflowError(
+              ' '.join((infoSpec % (version, index)).split()))
+        version = QShaderVersion(version)
+      if not isinstance(version, QShaderVersion):
+        infoSpec = """Qt's 'QShaderBaker::setGeneratedShaders' takes a
+        QShaderVersion, or a whole number C++ makes one of, second in each
+        pair, not a '%s', at place %d."""
+        info = infoSpec % (type(version).__name__, index)
+        raise TypeError(' '.join(info.split()))
+      sources.append(source.value)
+      versions.append(version)
+    #  Held by a name until the ritual has run: a list made in the call
+    #  would go, and take its C++ list with it, before Qt reads it.
+    sourceList = QList[int](sources)
+    versionList = QList[QShaderVersion](versions)
+    #  void QShaderBaker::setGeneratedShaders(const QList<GeneratedShader>
+    #      &v)
+    self.uglySide.call(
+        'ritual_cute_shader_baker_set_generated_shaders',
+        self._valueOf(sourceList), self._valueOf(versionList),
+    )

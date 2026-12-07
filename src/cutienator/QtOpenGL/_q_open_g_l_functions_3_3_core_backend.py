@@ -4,7 +4,9 @@ QOpenGLFunctions_3_3_CoreBackend binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are
+#  lost, save 'init', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,8 +41,8 @@ class QOpenGLFunctions_3_3_CoreBackend(QOpenGLVersionFunctionsBackend):
   -----------
 
   Every function of Qt's QOpenGLFunctions_3_3_CoreBackend that has a ritual
-  and that Python can call so far, 1 name in all: 'versionStatus'. It can be
-  made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 2 names in all: 'versionStatus', 'init'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +55,7 @@ class QOpenGLFunctions_3_3_CoreBackend(QOpenGLVersionFunctionsBackend):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
+  1 of the 5 functions Qt declares: 1 leans on
   'QOpenGLFunctions_3_3_CoreBackend.
 
   What to expect
@@ -70,9 +71,10 @@ class QOpenGLFunctions_3_3_CoreBackend(QOpenGLVersionFunctionsBackend):
   - A function giving a QOpenGLFunctions_3_3_CoreBackend back gives a copy
     the ritual made for Python, in a new cute
     QOpenGLFunctions_3_3_CoreBackend.
-  - Each name of Qt's QOpenGLFunctions_3_3_CoreBackend that has no cute
-    function yet, 'init', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's private 'init', for which Qt's library has no name, is written by
+    hand on Qt's code: 'backend.init()' asks the backend's context again for
+    the address of each function of OpenGL 3.3 the class declares. A backend
+    without a context is refused with 'RuntimeError'.
   """
 
   #  The classes Qt writes inside QOpenGLFunctions_3_3_CoreBackend, each a
@@ -1406,16 +1408,31 @@ class QOpenGLFunctions_3_3_CoreBackend(QOpenGLVersionFunctionsBackend):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def init(*__, **_) -> Never:
+  def init(self) -> None:
     """
-    Qt's 'void QOpenGLFunctions_3_3_CoreBackend::init()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: expected '(' for function-style cast or type construction.
+    Asks the backend's context, by name, for the address of each function
+    of OpenGL 3.3 the class declares, and keeps them in the backend, as Qt's
+    private 'void QOpenGLFunctions_3_3_CoreBackend::init()' does, which Qt's
+    constructor calls. Written by hand on Qt's code, by the ritual
+    'ritual_cute_functions_3_3_core_backend_init': Qt's library has no name
+    for it. A function the context has no address for (one the driver
+    lacks, or any, where the context is not created) is kept as null, as in
+    Qt.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_3_corebackend.html
+
+    Raises
+    ------
+
+    RuntimeError
+      The backend has no context ('context' is None): Qt would read
+      through a null address. Nothing reaches the context.
     """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_3_CoreBackend.init' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_3_3_CoreBackend::init()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: expected '(' for function-style cast or type "
-        "construction.")
+    #  void QOpenGLFunctions_3_3_CoreBackend::init()
+    asked = self.uglySide.call(
+        'ritual_cute_functions_3_3_core_backend_init')
+    if not asked:
+      infoSpec = """The QOpenGLFunctions_3_3_CoreBackend has no context to
+      ask for the addresses of its functions: 'context' is None."""
+      raise RuntimeError(' '.join(infoSpec.split()))

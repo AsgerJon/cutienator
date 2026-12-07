@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qtextdocument.h, Qt 6.12.0. Changes made here are lost."
+    "QtGui/qtextdocument.h, Qt 6.12.0. Edited by hand on 2026-12-06:",
+    "see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK13QTextDocument10metaObjectEv": ["address", "address"],
@@ -249,6 +250,20 @@
     ],
     "ritual_drop_QTextDocument__QTextDocument_ResourceProvider": [
       "nothing", "address"
+    ],
+    "ritual_cute_text_document_set_resource_provider": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_text_document_set_default_resource_provider": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_resource_provider_is_set": ["bool", "address"],
+    "ritual_cute_resource_provider_key": ["address", "address"],
+    "ritual_cute_resource_provider_call": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_resource_provider_answer": [
+      "nothing", "address", "address"
     ]
   }
 }

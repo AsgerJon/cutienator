@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_http_headers_int_list, ritual_cute_http_headers_date_count,
+//  ritual_cute_http_headers_date_at, ritual_cute_http_headers_to_pairs and
+//  ritual_cute_http_headers_from_pairs, written by hand on 2026-12-06 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qhttpheaders.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -633,4 +637,77 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QHttpHeaders__WellKnownHeader(
     QList<QHttpHeaders::WellKnownHeader> *self) {
   delete self;
+}
+
+//  std::optional<QList<qint64>> QHttpHeaders::intValues(...) const,
+//  written by hand on 2026-12-06, for QHttpHeaders.intValues: the list the
+//  std::optional a ritual of 'intValues' gave holds, as a new QList<qint64>
+//  Python owns as a cute QList['qint64'], or no address where it holds
+//  none. Python removes the std::optional after, by its own ritual.
+extern "C" Q_DECL_EXPORT
+QList<qint64> *ritual_cute_http_headers_int_list(
+    const std::optional<QList<qint64>> *given) {
+  return given->has_value() ? new QList<qint64>(**given) : nullptr;
+}
+
+//  std::optional<QList<QDateTime>> QHttpHeaders::dateTimeValues(...)
+//  const, written by hand on 2026-12-06, for QHttpHeaders.dateTimeValues:
+//  the number of dates the std::optional a ritual of 'dateTimeValues' gave
+//  holds, or -1 where it holds no list. A QList<QDateTime> has no cute
+//  class, so Python copies each date with the ritual below and removes the
+//  std::optional after, by its own ritual.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_http_headers_date_count(
+    const std::optional<QList<QDateTime>> *given) {
+  return given->has_value() ? static_cast<long long>((*given)->size()) : -1;
+}
+
+//  std::optional<QList<QDateTime>> QHttpHeaders::dateTimeValues(...)
+//  const, written by hand on 2026-12-06, for QHttpHeaders.dateTimeValues:
+//  a copy of the date at 'index' of the list the std::optional holds, a new
+//  QDateTime Python owns. Python asks only for a place below the number
+//  the ritual above gave.
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_cute_http_headers_date_at(
+    const std::optional<QList<QDateTime>> *given,
+    long long index) {
+  return new QDateTime((*given)->at(static_cast<qsizetype>(index)));
+}
+
+//  QList<std::pair<QByteArray, QByteArray>> QHttpHeaders::toListOfPairs()
+//  const, written by hand on 2026-12-06, for QHttpHeaders.toListOfPairs:
+//  Qt's pairs as one QList<QByteArray>, each name followed by its value,
+//  as a list of std::pair has no cute class and a QByteArrayList has.
+//  Python reads it as a cute QByteArrayList, pairs the arrays up again,
+//  and removes it.
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_cute_http_headers_to_pairs(
+    const QHttpHeaders *self) {
+  const QList<std::pair<QByteArray, QByteArray>> pairs =
+      self->toListOfPairs();
+  QList<QByteArray> *flat = new QList<QByteArray>();
+  flat->reserve(pairs.size() * 2);
+  for (const std::pair<QByteArray, QByteArray> &pair : pairs) {
+    flat->append(pair.first);
+    flat->append(pair.second);
+  }
+  return flat;
+}
+
+//  QHttpHeaders QHttpHeaders::fromListOfPairs(const
+//  QList<std::pair<QByteArray, QByteArray>> &headers), written by hand on
+//  2026-12-06, for QHttpHeaders.fromListOfPairs: the pairs handed over as
+//  one QList<QByteArray>, each name followed by its value, made into Qt's
+//  list of pairs here. Python makes the QByteArrayList of the pairs it was
+//  given, and hands over only an even number of arrays; a last one alone
+//  would be left out.
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_cute_http_headers_from_pairs(
+    const QList<QByteArray> *flat) {
+  QList<std::pair<QByteArray, QByteArray>> pairs;
+  pairs.reserve(flat->size() / 2);
+  for (qsizetype index = 0; index + 1 < flat->size(); index += 2)
+    pairs.append(std::pair<QByteArray, QByteArray>(
+        flat->at(index), flat->at(index + 1)));
+  return new QHttpHeaders(QHttpHeaders::fromListOfPairs(pairs));
 }

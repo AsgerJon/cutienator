@@ -4,7 +4,9 @@ QWebSocketServer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebSockets/qwebsocketserver.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebSockets/qwebsocketserver.h, Qt 6.12.0. Changes made here are lost,
+#  save '_cuteVersionList', 'supportedVersions', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -57,7 +59,7 @@ class QWebSocketServer(QObject):
   -----------
 
   Every function of Qt's QWebSocketServer that has a ritual and that Python
-  can call so far, 46 names in all: 'metaObject', 'tr', 'd_func', 'listen',
+  can call so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'listen',
   'close', 'isListening', 'setMaxPendingConnections',
   'maxPendingConnections', 'setHandshakeTimeout', 'handshakeTimeout',
   'handshakeTimeoutMS', 'serverPort', 'serverAddress', 'serverUrl',
@@ -65,13 +67,13 @@ class QWebSocketServer(QObject):
   'setNativeDescriptor', 'nativeDescriptor', 'hasPendingConnections',
   'nextPendingConnection', 'error', 'errorString', 'pauseAccepting',
   'resumeAccepting', 'setServerName', 'serverName',
-  'setSupportedSubprotocols', 'supportedSubprotocols', 'setProxy', 'proxy',
-  'setSslConfiguration', 'sslConfiguration', 'handleConnection',
-  'acceptError', 'serverError', 'originAuthenticationRequired',
-  'newConnection', 'peerVerifyError', 'sslErrors', 'sslErrorsOccurred',
-  'preSharedKeyAuthenticationRequired', 'alertSent', 'alertReceived',
-  'handshakeInterruptedOnError', 'closed'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setSupportedSubprotocols', 'supportedSubprotocols', 'supportedVersions',
+  'setProxy', 'proxy', 'setSslConfiguration', 'sslConfiguration',
+  'handleConnection', 'acceptError', 'serverError',
+  'originAuthenticationRequired', 'newConnection', 'peerVerifyError',
+  'sslErrors', 'sslErrorsOccurred', 'preSharedKeyAuthenticationRequired',
+  'alertSent', 'alertReceived', 'handshakeInterruptedOnError', 'closed'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,10 +91,6 @@ class QWebSocketServer(QObject):
     Python what 'void
     QWebSocketServer::setHandshakeTimeout(std::chrono::milliseconds msec)'
     takes.
-  - Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketServer::supportedVersions() const': gives a list of the enum
-    'QWebSocketProtocol::Version', which no class declares, so no class has
-    the rituals of its list.
 
   What has no ritual
   ------------------
@@ -113,9 +111,6 @@ class QWebSocketServer(QObject):
   - Qt tells when it has removed the C++ QWebSocketServer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebSocketServer that has no cute function yet,
-    'supportedVersions', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QWebSocketServer, each a class in here as in
@@ -691,6 +686,30 @@ class QWebSocketServer(QObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _cuteVersionList() -> type:
+    """
+    Gives the cute 'QList[QWebSocketProtocol.Version]', Qt's
+    'QList<QWebSocketProtocol::Version>', completing it first with its
+    rituals, written by hand on 2026-12-07 in the ritual file of
+    QWebSocketServer: RitualGenerator's ListExpert writes the rituals of a
+    list of an enum in the ritual file of the class declaring the enum,
+    and QWebSocketProtocol is a namespace, with none. A member crosses as
+    its number. Called at the end of this file, and by
+    'supportedVersions', so that the list is complete wherever the end of
+    the file is not there.
+    """
+    tag = 'QWebSocketProtocol__Version'
+    return QList.createSpecialization(
+        QWebSocketProtocol.Version, 'enum',
+        make='ritual_cute_list_make_%s' % tag,
+        add='ritual_cute_list_add_%s' % tag,
+        size='ritual_cute_list_size_%s' % tag,
+        at='ritual_cute_list_at_%s' % tag,
+        drop='ritual_drop_QWebSocketServer__QList_QWebSocketProtocol_'
+             'Version',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1159,17 +1178,36 @@ class QWebSocketServer(QObject):
     #  void QWebSocketServer::closed()
     self.uglySide.call('ritual_ZN16QWebSocketServer6closedEv')
 
-  @staticmethod
-  def supportedVersions(*__, **_) -> Never:
+  def supportedVersions(self) -> QList[QWebSocketProtocol.Version]:
     """
-    Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketServer::supportedVersions() const': gives a list of the enum
-    'QWebSocketProtocol::Version', which no class declares, so no class has
-    the rituals of its list.
+    Calls Qt's 'QList<QWebSocketProtocol::Version>
+    QWebSocketServer::supportedVersions() const': the versions of the
+    WebSocket protocol the server takes, as
+    '[QWebSocketProtocol.Version.Version13]'. Written by hand on
+    2026-12-07: the list's rituals are written by hand (see
+    '_cuteVersionList').
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketserver.html#supportedVersions
+
+    Returns
+    -------
+
+    QList[QWebSocketProtocol.Version]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element is the member standing for the number Qt gave.
     """
-    raise NotImplementedError(
-        "'QWebSocketServer.supportedVersions' has no cute function yet. "
-        "Qt's 'QList<QWebSocketProtocol::Version> "
-        "QWebSocketServer::supportedVersions() const': gives a list of the "
-        "enum 'QWebSocketProtocol::Version', which no class declares, so no "
-        "class has the rituals of its list.")
+    kind = QWebSocketServer._cuteVersionList()
+    #  QList<QWebSocketProtocol::Version>
+    #      QWebSocketServer::supportedVersions() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QWebSocketServer17supportedVersionsEv',
+    )
+    return kind._cuteOwning(address)
+
+
+#  Qt's 'QList<QWebSocketProtocol::Version>', which
+#  'QList[QWebSocketProtocol.Version]' gives. It is completed here, by hand
+#  on 2026-12-07, in the file of the class whose ritual file has its
+#  rituals.
+QWebSocketServer._cuteVersionList()

@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtWaylandCompositor/qwaylandqttextinputmethod.h, Qt 6.12.0.",
-    "Changes made here are lost."
+    "Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZNK25QWaylandQtTextInputMethod10metaObjectEv": [
@@ -16,6 +16,59 @@
     ],
     "ritual_ZN25QWaylandQtTextInputMethod6d_funcEv": ["address", "address"],
     "ritual_ZNK25QWaylandQtTextInputMethod6d_funcEv": ["address", "address"],
-    "ritual_ZN25QWaylandQtTextInputMethodD1Ev": ["nothing", "address"]
+    "ritual_ZN25QWaylandQtTextInputMethodD1Ev": ["nothing", "address"],
+    "ritual_cute_qt_text_input_method_new": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_add": [
+      "nothing", "address", "address", "unsigned int", "int"
+    ],
+    "ritual_cute_qt_text_input_method_focus_surface_destroyed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_qt_text_input_method_focused_surface": [
+      "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_input_method_query": [
+      "address", "address", "unsigned int", "address"
+    ],
+    "ritual_cute_qt_text_input_method_interface": ["address"],
+    "ritual_cute_qt_text_input_method_interface_name": ["address"],
+    "ritual_cute_qt_text_input_method_is_surface_enabled": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_send_input_direction_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_qt_text_input_method_send_input_method_event": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_send_key_event": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_send_keyboard_rectangle_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_qt_text_input_method_send_locale_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_qt_text_input_method_send_visible_changed": [
+      "nothing", "address"
+    ],
+    "ritual_cute_qt_text_input_method_set_focus": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_surface_disabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_surface_enabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_qt_text_input_method_update_input_method": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_qt_text_input_method_tr": [
+      "text", "chars", "chars", "int"
+    ]
   }
 }

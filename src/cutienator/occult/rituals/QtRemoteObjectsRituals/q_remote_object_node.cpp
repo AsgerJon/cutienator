@@ -3,6 +3,8 @@
 //  2026-11-25: added by hand: 'ritual_callback_ZN17QRemoteObjectNode22regist
 //  erExternalSchemaERK7QStringSt8functionIFv4QUrlEE'. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_register_external_schema, for
+//  QRemoteObjectNode.registerExternalSchema.
 #include <QtRemoteObjects/qremoteobjectnode.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -14,6 +16,8 @@
 #include <cstring>
 #include <QtCore/QString>
 #include <QtRemoteObjects/QRemoteObjectNode>
+#include <functional>
+#include <memory>
 
 //  Only a class built on QRemoteObjectNode may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -625,5 +629,26 @@ void ritual_callback_ZN17QRemoteObjectNode22registerExternalSchemaERK7QStringSt8
       reinterpret_cast<void (*)(void *, const QUrl *)>(call);
   self->registerExternalSchema(*schema, [function, context](QUrl url) {
     function(context, &url);
+  });
+}
+
+//  void QRemoteObjectNode::registerExternalSchema(const QString &schema,
+//      RemoteObjectSchemaHandler handler), written by hand on 2026-12-06,
+//  for QRemoteObjectNode.registerExternalSchema: the handler is a functor
+//  of C++ calling 'call' with 'key' and a copy of the QUrl Qt hands it,
+//  made with 'new', which Python owns from then on. Qt keeps the handler
+//  under the schema until the node goes or another handler of the schema
+//  takes its place, and Python its function as long: 'drop' is called
+//  with 'key' when the last copy goes, which the shared pointer counts.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_register_external_schema(
+    QRemoteObjectNode *self,
+    void (*call)(void *, QUrl *),
+    void (*drop)(void *),
+    void *key,
+    const QString *schema) {
+  std::shared_ptr<void> held(key, drop);
+  self->registerExternalSchema(*schema, [call, held](QUrl url) {
+    call(held.get(), new QUrl(url));
   });
 }

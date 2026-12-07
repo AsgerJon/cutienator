@@ -4,7 +4,10 @@ QtTaskTree::Forever binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost. The
+#  class docstring was brought up to date by hand on 2026-12-07, on the
+#  conversion operator to a Group and the list its constructor takes;
+#  a class run writes it anew: see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,12 +42,11 @@ class Forever(QtTaskTree.ExecutableItem):
   ------------------------------------------
 
   - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': names a
-    list of 'QtTaskTree::GroupItem', whose class has no rituals of that list,
-    so its cute class makes no kind of list of it.
+    list of 'QtTaskTree::GroupItem', 'QList[QtTaskTree.GroupItem]', whose
+    rituals are written by hand since 2026-12-07; this constructor is not
+    written on it yet.
   - Qt's 'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
-  - Qt's 'Group QtTaskTree::Forever::operator Group() const': an operator
-    Python has no name for.
   - Qt's 'QtTaskTree::Forever::~Forever()': the destructor: Python removes
     its C++ QtTaskTree::Forever by it, and has no other use for it.
 
@@ -60,6 +62,10 @@ class Forever(QtTaskTree.ExecutableItem):
     is as in C++.
   - A function giving a QtTaskTree::Forever back gives a copy the ritual made
     for Python, in a new cute QtTaskTree::Forever.
+  - Qt's 'Group QtTaskTree::Forever::operator Group() const' is
+    'QtTaskTree.Group(forever)', made at once, and every function taking a
+    QtTaskTree::Group takes a QtTaskTree::Forever as well, as in C++; see
+    'QtTaskTree.Group.__init__'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,7 +4,9 @@ QHostAddress binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost, save
+#  'parseSubnet', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -47,12 +49,12 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostAddress that has a ritual and that Python can
-  call so far, 22 names in all: 'swap', 'setAddress', 'protocol',
+  call so far, 23 names in all: 'swap', 'setAddress', 'protocol',
   'toIPv4Address', 'toIPv6Address', 'toString', 'scopeId', 'setScopeId',
   'isEqual', '__eq__', '__ne__', 'isNull', 'clear', 'isInSubnet',
   'isLoopback', 'isGlobal', 'isLinkLocal', 'isSiteLocal',
-  'isUniqueLocalUnicast', 'isMulticast', 'isBroadcast', 'isPrivateUse'. It
-  can be made from Python, in 8 ways; see '__init__'.
+  'isUniqueLocalUnicast', 'isMulticast', 'isBroadcast', 'isPrivateUse',
+  'parseSubnet'. It can be made from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +72,6 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QHostAddress::isInSubnet(const std::pair<QHostAddress, int>
     &subnet) const': names 'std::pair<QHostAddress, int>', which has no cute
     class yet.
-  - Qt's 'std::pair<QHostAddress, int> QHostAddress::parseSubnet(const
-    QString &subnet)': gives a type Python has no way to take yet.
   - Qt's 'bool operator==(QHostAddress::SpecialAddress lhs, const
     QHostAddress &rhs)': takes in Python what 'bool
     QHostAddress::operator==(SpecialAddress address) const' takes.
@@ -96,9 +96,10 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHostAddress back gives a copy the ritual made for
     Python, in a new cute QHostAddress.
-  - Each name of Qt's QHostAddress that has no cute function yet,
-    'parseSubnet', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's function giving a std::pair, 'parseSubnet', is written by hand:
+    it gives a tuple, 'address, netmask = QHostAddress.parseSubnet(
+    "10.0.0.0/8")', of a new cute QHostAddress and the length of the
+    netmask, on a ritual written by hand.
   """
 
   #  The enums Qt writes inside QHostAddress, each a class in here as in C++,
@@ -849,15 +850,44 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN12QHostAddress5clearEv')
 
   @staticmethod
-  def parseSubnet(*__, **_) -> Never:
+  @overload(str)
+  def parseSubnet(subnet: str) -> Tuple[QHostAddress, int]:
     """
-    Qt's 'std::pair<QHostAddress, int> QHostAddress::parseSubnet(const
-    QString &subnet)': gives a type Python has no way to take yet.
+    Reads a subnet written as text, an address and the length of its
+    netmask, as Qt's 'std::pair<QHostAddress, int>
+    QHostAddress::parseSubnet(const QString &subnet)' does:
+    'address, netmask = QHostAddress.parseSubnet("10.0.0.0/8")'. Written
+    by hand: the std::pair Qt gives is a tuple of Python, made by a ritual
+    written by hand that gives the address and writes the length.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#parseSubnet
+
+    Parameters
+    ----------
+
+    subnet : str
+      The subnet, as '192.168.1.0/24', '192.168.1.0/255.255.255.0' or
+      '2001:db8::/32'. Passed on as it is: a QString is made of it.
+
+    Returns
+    -------
+
+    Tuple[QHostAddress, int]
+      The address, a new cute QHostAddress Python owns, and the length of
+      the netmask. Where Qt cannot read the text, as Qt gives it: a null
+      QHostAddress and -1.
     """
-    raise NotImplementedError(
-        "'QHostAddress.parseSubnet' has no cute function yet. Qt's "
-        "'std::pair<QHostAddress, int> QHostAddress::parseSubnet(const "
-        "QString &subnet)': gives a type Python has no way to take yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    netmask = ctypes.c_int()
+    #  std::pair<QHostAddress, int> QHostAddress::parseSubnet(const QString
+    #      &subnet)
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_cute_host_address_parse_subnet',
+        subnet, ctypes.addressof(netmask),
+    )
+    return QHostAddress._cuteOwning(address), netmask.value
 
 
 #  Qt's 'QList<QHostAddress>': the list of QHostAddress, which

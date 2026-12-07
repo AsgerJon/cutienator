@@ -6,7 +6,8 @@ QQuickItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickitem.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', written by
-#  hand on 2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-04, and 'transform', written by hand on 2026-12-07 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -81,7 +82,7 @@ class QQuickItem(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickItem that has a ritual and that Python can
-  call so far, 187 names in all: 'metaObject', 'tr', 'window', 'parentItem',
+  call so far, 188 names in all: 'metaObject', 'tr', 'window', 'parentItem',
   'setParentItem', 'stackBefore', 'stackAfter', 'childrenRect', 'childItems',
   'clip', 'setClip', 'state', 'setState', 'baselineOffset',
   'setBaselineOffset', 'x', 'y', 'position', 'setX', 'setY', 'setPosition',
@@ -126,8 +127,8 @@ class QQuickItem(QObject, QQmlParserStatus):
   'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent', 'dragEnterEvent',
   'dragMoveEvent', 'dragLeaveEvent', 'dropEvent', 'childMouseEventFilter',
   'updatePaintNode', 'releaseResources', 'updatePolish', 'd_func',
-  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', 'transform'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,8 +139,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickItem::~QQuickItem()': the destructor: Python never removes a
     C++ QQuickItem.
-  - Qt's 'QQmlListProperty<QQuickTransform> QQuickItem::transform()': gives a
-    type Python has no way to take yet.
   - Qt's 'QSharedPointer<QQuickItemGrabResult> QQuickItem::grabToImage(const
     QSize &targetSize)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, QQuickItem *item)': an operator
@@ -165,10 +164,9 @@ class QQuickItem(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QQuickItem. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QQuickItem that has no cute function yet,
-    'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', 'transform',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - 'transform' is written by hand: it gives a cute 'QQmlListProperty' of
+    QQuickTransform, which reads as a sequence of Python and holds the item
+    alive; see 'QQmlListProperty'.
   """
 
   #  The enums Qt writes inside QQuickItem, each a class in here as in C++,
@@ -4727,16 +4725,29 @@ class QQuickItem(QObject, QQmlParserStatus):
     from ..QtCore import QBindable
     return QBindable(self, 'y')
 
-  @staticmethod
-  def transform(*__, **_) -> Never:
+  def transform(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QQuickTransform> QQuickItem::transform()': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QQuickTransform> QQuickItem::transform()':
+    the transforms of the item, as QML's 'transform' lists them. Written by
+    hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#transform
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QQuickTransform around the copy Qt
+      gave back, which Python owns. It holds this item alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QQuickItem.transform' has no cute function yet. Qt's "
-        "'QQmlListProperty<QQuickTransform> QQuickItem::transform()': gives "
-        "a type Python has no way to take yet.")
+    from ..QtQml import QQmlListProperty
+    from . import QQuickTransform
+    #  QQmlListProperty<QQuickTransform> QQuickItem::transform()
+    address = self.uglySide.call('ritual_ZN10QQuickItem9transformEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QQuickTransform, 'QtQuick',
+        'ritual_drop_QQuickItem__QQmlListProperty_QQuickTransform')
 
 
 #  Qt's 'QList<QQuickItem *>': the list of QQuickItem, which

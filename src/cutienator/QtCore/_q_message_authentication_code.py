@@ -5,7 +5,8 @@ QMessageAuthenticationCode binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmessageauthenticationcode.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_findMacBuffer', '_viewOfMacBuffer', 'hashInto', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..occult import Rituals
 from . import QCryptographicHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional, Tuple
 
   from . import QByteArray, QByteArrayView, QIODevice
 else:
@@ -43,11 +44,11 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMessageAuthenticationCode that has a ritual and
-  that Python can call so far, 7 names in all: 'swap', 'reset', 'setKey',
-  'addData', 'resultView', 'result', 'hash'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QMessageAuthenticationCode
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 8 names in all: 'swap', 'reset', 'setKey',
+  'addData', 'resultView', 'result', 'hash', 'hashInto'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QMessageAuthenticationCode that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,31 +61,11 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMessageAuthenticationCode
     &QMessageAuthenticationCode::operator=(QMessageAuthenticationCode
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<char>
-    buffer, QByteArrayView message, QByteArrayView key,
-    QCryptographicHash::Algorithm method)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<uchar>
-    buffer, QByteArrayView message, QByteArrayView key,
-    QCryptographicHash::Algorithm method)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QByteArrayView
-    QMessageAuthenticationCode::hashInto(QSpan<std::byte> buffer,
-    QByteArrayView message, QByteArrayView key, QCryptographicHash::Algorithm
-    method)': takes a type Python has no way to hand over yet.
-  - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<char>
-    buffer, QSpan<const QByteArrayView> messageParts, QByteArrayView key,
-    QCryptographicHash::Algorithm method)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<uchar>
-    buffer, QSpan<const QByteArrayView> messageParts, QByteArrayView key,
-    QCryptographicHash::Algorithm method)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QByteArrayView
-    QMessageAuthenticationCode::hashInto(QSpan<std::byte> buffer, QSpan<const
-    QByteArrayView> message, QByteArrayView key,
-    QCryptographicHash::Algorithm method)': takes a type Python has no way to
-    hand over yet.
+  - The rituals of Qt's six forms of
+    'QMessageAuthenticationCode::hashInto', of 'QSpan<char>', 'QSpan<uchar>'
+    and 'QSpan<std::byte>', with one message and with the message in parts:
+    each takes a QSpan by its address, and Python makes no QSpan. 'hashInto'
+    stands on rituals written by hand instead; see 'What to expect'.
   - Qt's 'writes the data member QMessageAuthenticationCodePrivate *
     QMessageAuthenticationCode::d': a data member of a type Python has no way
     to hand over yet.
@@ -105,9 +86,17 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMessageAuthenticationCode.
-  - Each name of Qt's QMessageAuthenticationCode that has no cute function
-    yet, 'hashInto', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's 'hashInto', which writes the code into a QSpan, is written by
+    hand, on the hand rituals 'ritual_cute_mac_hash_into' and
+    'ritual_cute_mac_hash_into_parts': the span is a writable object of
+    Python holding single bytes, as a bytearray, which Qt writes where it
+    is, and the parts of a message are any iterable of QByteArrayView
+    objects, so 'hashInto(bytearray(32), message, key, method)' and
+    'hashInto(bytearray(32), [part, part], key, method)'. What comes back
+    is a QByteArrayView of the bytes written, holding the memory, or a
+    null one where the memory is too small, as in Qt. The forms of 'char',
+    'uchar' and 'std::byte' are one in Python, as Qt's forms of 'char' and
+    'uchar' call that of 'std::byte'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,59 +422,184 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def hashInto(*__, **_) -> Never:
+  @overload(object, object, QByteArrayView, QCryptographicHash.Algorithm)
+  def hashInto(
+      buffer: object,
+      message: object,
+      key: QByteArrayView,
+      method: QCryptographicHash.Algorithm,
+  ) -> QByteArrayView:
     """
-    - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<char>
-      buffer, QByteArrayView message, QByteArrayView key,
-      QCryptographicHash::Algorithm method)': takes a type Python has no way
-      to hand over yet.
-    - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<uchar>
-      buffer, QByteArrayView message, QByteArrayView key,
-      QCryptographicHash::Algorithm method)': takes a type Python has no way
-      to hand over yet.
-    - Qt's 'QByteArrayView
-      QMessageAuthenticationCode::hashInto(QSpan<std::byte> buffer,
-      QByteArrayView message, QByteArrayView key,
-      QCryptographicHash::Algorithm method)': takes a type Python has no way
-      to hand over yet.
-    - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<char>
-      buffer, QSpan<const QByteArrayView> messageParts, QByteArrayView key,
-      QCryptographicHash::Algorithm method)': takes a type Python has no way
-      to hand over yet.
-    - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<uchar>
-      buffer, QSpan<const QByteArrayView> messageParts, QByteArrayView key,
-      QCryptographicHash::Algorithm method)': takes a type Python has no way
-      to hand over yet.
-    - Qt's 'QByteArrayView
-      QMessageAuthenticationCode::hashInto(QSpan<std::byte> buffer,
-      QSpan<const QByteArrayView> message, QByteArrayView key,
-      QCryptographicHash::Algorithm method)': takes a type Python has no way
-      to hand over yet.
+    Writes the authentication code of a message, whole or in parts, into
+    memory Python holds and gives a view of it, as Qt's six forms of
+    'QMessageAuthenticationCode::hashInto': 'QByteArrayView
+    hashInto(QSpan<std::byte> buffer, QByteArrayView message,
+    QByteArrayView key, QCryptographicHash::Algorithm method)', the same
+    with 'QSpan<const QByteArrayView> message', the parts, and the forms
+    of 'QSpan<char>' and 'QSpan<uchar>' of both, which make the same span
+    of 'std::byte' of the memory and call them. Written by hand, on the
+    hand rituals 'ritual_cute_mac_hash_into' and
+    'ritual_cute_mac_hash_into_parts': the rituals of Qt's forms take a
+    QSpan by its address, and Python makes no QSpan.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmessageauthenticationcode.html#hashInto
+
+    How it reaches Qt
+    -----------------
+
+    One declaration takes both of Qt's forms of the message, as the
+    declaration of the form of one QByteArrayView does not fit on the one
+    line by which the next class run finds a function kept by hand. It
+    picks the form as C++ does: a QByteArrayView is the whole message,
+    anything else the parts.
+
+    Parameters
+    ----------
+
+    buffer : object
+      The memory Qt writes the code into, Qt's QSpan: a writable object
+      with the buffer protocol holding one row of single bytes in one
+      piece, as a bytearray, a writable memoryview of one, an array.array
+      of 'b' or 'B', or an array of 'ctypes.c_char' or 'ctypes.c_ubyte'.
+      Qt writes it where it is, as many bytes as the code has, from the
+      start: 32 for 'Sha256'. Nothing is written where it is too small.
+
+    message : object
+      The message: a QByteArrayView, passed on as a value, which Qt reads
+      and which stays Python's own; or the message in parts, Qt's
+      QSpan<const QByteArrayView>: a list, a tuple, a generator or any
+      other iterable of Python holding QByteArrayView objects and nothing
+      else, whose code is that of the parts one after the other. An empty
+      one is the empty message.
+
+    key : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    method : QCryptographicHash.Algorithm
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QByteArrayView
+      A new cute QByteArrayView, which Python owns, of the bytes of
+      'buffer' that hold the code, as Qt's sub-span of it: it holds
+      'buffer' for as long as it lives, and shows what 'buffer' holds,
+      so a change of 'buffer' shows in it. A null view, holding nothing,
+      where 'buffer' is too small for the code, as in Qt.
+
+    Raises
+    ------
+
+    TypeError
+      'buffer' is no such memory: memory that cannot be written, as
+      bytes, a list, a str, or memory whose elements are no single bytes.
+      Nothing reaches C++ then.
+
+    TypeException
+      'message' is no QByteArrayView and no iterable, or holds something
+      that is no QByteArrayView; text, bytes, a bytearray, a memoryview
+      or a QByteArray is refused as 'message', as in 'hash'. Nothing
+      reaches C++ then.
+
+    ValueError
+      'buffer' is not one piece, as a memoryview of every other byte.
     """
-    raise NotImplementedError(
-        "'QMessageAuthenticationCode.hashInto' has no cute function yet. "
-        "Qt's 'QByteArrayView "
-        "QMessageAuthenticationCode::hashInto(QSpan<char> buffer, "
-        "QByteArrayView message, QByteArrayView key, "
-        "QCryptographicHash::Algorithm method)': takes a type Python has no "
-        "way to hand over yet. Qt's 'QByteArrayView "
-        "QMessageAuthenticationCode::hashInto(QSpan<uchar> buffer, "
-        "QByteArrayView message, QByteArrayView key, "
-        "QCryptographicHash::Algorithm method)': takes a type Python has no "
-        "way to hand over yet. Qt's 'QByteArrayView "
-        "QMessageAuthenticationCode::hashInto(QSpan<std::byte> buffer, "
-        "QByteArrayView message, QByteArrayView key, "
-        "QCryptographicHash::Algorithm method)': takes a type Python has no "
-        "way to hand over yet. Qt's 'QByteArrayView "
-        "QMessageAuthenticationCode::hashInto(QSpan<char> buffer, "
-        "QSpan<const QByteArrayView> messageParts, QByteArrayView key, "
-        "QCryptographicHash::Algorithm method)': takes a type Python has no "
-        "way to hand over yet. Qt's 'QByteArrayView "
-        "QMessageAuthenticationCode::hashInto(QSpan<uchar> buffer, "
-        "QSpan<const QByteArrayView> messageParts, QByteArrayView key, "
-        "QCryptographicHash::Algorithm method)': takes a type Python has no "
-        "way to hand over yet. Qt's 'QByteArrayView "
-        "QMessageAuthenticationCode::hashInto(QSpan<std::byte> buffer, "
-        "QSpan<const QByteArrayView> message, QByteArrayView key, "
-        "QCryptographicHash::Algorithm method)': takes a type Python has no "
-        "way to hand over yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from worktoy.
+    import ctypes
+    from collections.abc import Iterable
+    from worktoy.waitaminute import TypeException
+    from . import QByteArray, QByteArrayView
+    if isinstance(message, QByteArrayView):
+      place, holder, size = QMessageAuthenticationCode._findMacBuffer(
+          buffer)
+      #  QByteArrayView QMessageAuthenticationCode::hashInto(
+      #      QSpan<std::byte> buffer, QByteArrayView message,
+      #      QByteArrayView key, QCryptographicHash::Algorithm method)
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_cute_mac_hash_into',
+          place, size, CuteMixin._valueOf(message),
+          CuteMixin._valueOf(key), method.value,
+      )
+      return QMessageAuthenticationCode._viewOfMacBuffer(address, holder)
+    #  One message of another type, which iterates over its characters
+    #  or numbers, is no message in parts: refused as the message.
+    if isinstance(message, (str, bytes, bytearray, memoryview, QByteArray)):
+      raise TypeException('message', message, QByteArrayView)
+    try:
+      iterator = iter(message)
+    except TypeError as typeError:
+      raise TypeException('message', message, QByteArrayView,
+                          Iterable) from typeError
+    items = [*iterator]
+    for index, item in enumerate(items):
+      if not isinstance(item, QByteArrayView):
+        raise TypeException('message[%d]' % index, item, QByteArrayView)
+    place, holder, size = QMessageAuthenticationCode._findMacBuffer(buffer)
+    #  The ritual takes the addresses of the views, as an array, and their
+    #  count. 'items' holds the views until it has run.
+    addresses = [CuteMixin._valueOf(item) for item in items]
+    array = (ctypes.c_void_p * len(items))(*addresses)
+    #  QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<std::byte>
+    #      buffer, QSpan<const QByteArrayView> message, QByteArrayView key,
+    #      QCryptographicHash::Algorithm method)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_mac_hash_into_parts',
+        place, size, ctypes.addressof(array), len(items),
+        CuteMixin._valueOf(key), method.value,
+    )
+    return QMessageAuthenticationCode._viewOfMacBuffer(address, holder)
+
+  @staticmethod
+  def _findMacBuffer(buffer: object) -> Tuple[int, Any, int]:
+    """
+    Gives what the hand rituals of 'hashInto' take in the place of Qt's
+    QSpan of the memory Qt writes: where the memory begins and what holds
+    it, and its size in bytes. Written by hand. The memory is not copied,
+    so what Qt writes is seen in 'buffer'; a bytearray cannot change its
+    length while what holds it lives.
+
+    Raises
+    ------
+
+    TypeError
+      'buffer' has no buffer protocol, cannot be written, or holds
+      elements that are no single bytes, or no row of them.
+
+    ValueError
+      'buffer' is not one piece.
+    """
+    try:
+      shape = memoryview(buffer)
+    except TypeError:
+      shape = None
+    if shape is not None:
+      sort = shape.format.lstrip('@=<>!')
+      if sort not in ('c', 'b', 'B') or shape.ndim != 1:
+        shape = None
+    if shape is None:
+      infoSpec = """Qt's 'QMessageAuthenticationCode::hashInto' writes
+      into a span of single bytes: give a bytearray or other writable
+      memory holding one row of single bytes, not a '%s'."""
+      raise TypeError(' '.join((infoSpec % type(buffer).__name__).split()))
+    if not shape.c_contiguous:
+      raise ValueError('The memory handed to Qt is not one piece.')
+    place, holder = CuteMixin._memoryOf(buffer, None, True)
+    return place, holder, shape.nbytes
+
+  @staticmethod
+  def _viewOfMacBuffer(address: int, held: Any) -> QByteArrayView:
+    """
+    Gives the cute QByteArrayView of what a hand ritual of 'hashInto'
+    gave back, which Python owns: where it is not null, it shows bytes of
+    the memory Qt wrote, and holds 'held', which holds that memory, for
+    as long as it lives. Written by hand.
+    """
+    from . import QByteArrayView
+    view = QByteArrayView._cuteOwning(address)
+    if not view.isNull():
+      view.__kept_bytes__ = (held,)
+    return view

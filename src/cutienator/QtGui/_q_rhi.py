@@ -4,7 +4,10 @@ QRhi binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save '_cuteRhiCleanup', 'addCleanupCallback', written by hand on
+#  2026-12-06, and 'beginFrame', 'beginOffscreenFrame', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -22,7 +25,7 @@ from . import QRhiBuffer, QRhiRenderBuffer, QRhiSampler, QRhiTexture
 from . import QRhiTextureRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QByteArray, QSize, QThread
   from . import QMatrix4x4, QRhiAdapter, QRhiComputePipeline, QRhiDriverInfo
@@ -58,13 +61,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhi that has a ritual and that Python can call so
-  far, 47 names in all: 'create', 'probe', 'enumerateAdapters', 'backend',
+  far, 50 names in all: 'create', 'probe', 'enumerateAdapters', 'backend',
   'backendName', 'driverInfo', 'thread', 'removeCleanupCallback',
   'newGraphicsPipeline', 'newComputePipeline', 'newShaderResourceBindings',
   'newBuffer', 'newRenderBuffer', 'newTexture', 'newTextureArray',
   'newSampler', 'newShadingRateMap', 'newTextureRenderTarget',
-  'newSwapChain', 'endFrame', 'isRecordingFrame', 'currentFrameSlot',
-  'endOffscreenFrame', 'finish', 'nextResourceUpdateBatch',
+  'newSwapChain', 'beginFrame', 'endFrame', 'isRecordingFrame',
+  'currentFrameSlot', 'beginOffscreenFrame', 'endOffscreenFrame',
+  'finish', 'nextResourceUpdateBatch',
   'supportedSampleCounts', 'ubufAlignment', 'ubufAligned',
   'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer', 'isYUpInNDC',
   'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
@@ -72,25 +76,15 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
   'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
   'setPipelineCacheData', 'statistics', 'updateSwapChainProxyData',
-  'supportedShadingRates'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QRhi that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'supportedShadingRates', 'addCleanupCallback'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QRhi that
+  Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QRhi::~QRhi()': the destructor: Python never removes a C++ QRhi.
-  - Qt's 'void QRhi::addCleanupCallback(const CleanupCallback &callback)':
-    names 'QRhi::CleanupCallback', which has no cute class yet.
-  - Qt's 'void QRhi::addCleanupCallback(const void *key, const
-    CleanupCallback &callback)': names 'QRhi::CleanupCallback', which has no
-    cute class yet.
-  - Qt's 'FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain,
-    BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', whose
-    class cannot be named here.
-  - Qt's 'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', whose
-    class cannot be named here.
 
   What has no ritual
   ------------------
@@ -107,13 +101,31 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRhi.
-  - Each name of Qt's QRhi that has no cute function yet,
-    'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'beginFrame' and 'beginOffscreenFrame' are written by hand, with
+    'QRhi.BeginFrameFlag', the flags enum with no names, whose one value
+    is 'NULL'. Qt writes the command buffer of an offscreen frame through
+    a pointer, so it comes back after the result: 'result, cb =
+    rhi.beginOffscreenFrame()'.
+  - Qt's 'addCleanupCallback', both forms, which take a
+    QRhi::CleanupCallback, a std::function, is written by hand: it takes
+    any function of Python, called with the QRhi, as
+    'rhi.addCleanupCallback(lambda rhi: ...)' and
+    'rhi.addCleanupCallback(key, lambda rhi: ...)'. Python holds the
+    function as long as Qt keeps it.
   """
 
   #  The enums Qt writes inside QRhi, each a class in here as in C++, and the
   #  names Qt has for the combinations of its flags enums.
+
+  class BeginFrameFlag(CuteFlags):
+    """
+    The flags enum 'QRhi::BeginFrameFlag' of Qt, which has no names in Qt
+    6.12.0: its one value is 'NULL', Qt's '{}'. Qt names the type of its
+    combinations 'QRhi::BeginFrameFlags'. Written by hand on 2026-12-07:
+    ClassGenerator writes no class for an enum with no names.
+    """
+
+  BeginFrameFlags = BeginFrameFlag
 
   class EndFrameFlag(CuteFlags):
     """
@@ -1652,45 +1664,288 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
-  @staticmethod
-  def addCleanupCallback(*__, **_) -> Never:
+  @overload(object)
+  def addCleanupCallback(self, callback: Callable) -> None:
     """
-    - Qt's 'void QRhi::addCleanupCallback(const CleanupCallback &callback)':
-      names 'QRhi::CleanupCallback', which has no cute class yet.
-    - Qt's 'void QRhi::addCleanupCallback(const void *key, const
-      CleanupCallback &callback)': names 'QRhi::CleanupCallback', which has
-      no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRhi.addCleanupCallback' has no cute function yet. Qt's 'void "
-        "QRhi::addCleanupCallback(const CleanupCallback &callback)': names "
-        "'QRhi::CleanupCallback', which has no cute class yet. Qt's 'void "
-        "QRhi::addCleanupCallback(const void *key, const CleanupCallback "
-        "&callback)': names 'QRhi::CleanupCallback', which has no cute "
-        "class yet.")
+    Calls Qt's 'void QRhi::addCleanupCallback(const CleanupCallback
+    &callback)': hands Qt a function it calls with the QRhi when the QRhi
+    is removed, as 'rhi.addCleanupCallback(lambda rhi: ...)'. Written by
+    hand: a ritual written by hand hands Qt a std::function that calls
+    the function of Python.
 
-  @staticmethod
-  def beginFrame(*__, **_) -> Never:
-    """
-    Qt's 'FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain,
-    BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QRhi.beginFrame' has no cute function yet. Qt's 'FrameOpResult "
-        "QRhi::beginFrame(QRhiSwapChain *swapChain, BeginFrameFlags "
-        "flags)': names the enum 'QRhi::BeginFrameFlag', whose class cannot "
-        "be named here.")
+    Qt keeps the function until the QRhi is removed, calls it then, before
+    the resources of the QRhi go, and lets go of it; Python holds it
+    exactly as long. What it raises is kept by 'Rituals.keepException'
+    and raised where Python next comes back from Qt; while an exception
+    is kept, Qt calls no such function.
 
-  @staticmethod
-  def beginOffscreenFrame(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qrhi.html#addCleanupCallback
+
+    Parameters
+    ----------
+
+    callback : Callable
+      Called with the cute object standing for the QRhi.
+
+    Raises
+    ------
+
+    TypeException
+      'callback' is nothing Python can call.
+
+    TypeError
+      'callback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    Qt's 'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
-    BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', whose
-    class cannot be named here.
+    self._cuteRhiCleanup(None, callback, False)
+
+  @overload(object, object)
+  def addCleanupCallback(self, key: object, callback: Callable) -> None:
     """
-    raise NotImplementedError(
-        "'QRhi.beginOffscreenFrame' has no cute function yet. Qt's "
-        "'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb, "
-        "BeginFrameFlags flags)': names the enum 'QRhi::BeginFrameFlag', "
-        "whose class cannot be named here.")
+    Calls Qt's 'void QRhi::addCleanupCallback(const void *key, const
+    CleanupCallback &callback)': hands Qt a function it calls with the
+    QRhi when the QRhi is removed, under a key that
+    'removeCleanupCallback' takes it back by, as
+    'rhi.addCleanupCallback(key, lambda rhi: ...)'. Written by hand, as
+    the form without a key.
+
+    Qt keeps the function until the QRhi is removed, which calls it, or
+    until 'removeCleanupCallback(key)' or a function given later under the
+    same key, which do not call it; it lets go of it then, and Python
+    holds it exactly as long. What it raises is kept by
+    'Rituals.keepException' and raised where Python next comes back from
+    Qt; while an exception is kept, Qt calls no such function.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhi.html#addCleanupCallback-1
+
+    Parameters
+    ----------
+
+    key : object
+      The address Qt keeps the function under, which it never reads, taken
+      as 'removeCleanupCallback' takes it: an int is the address, None no
+      address, and an object with the buffer protocol whose memory Python
+      does not copy (bytes, a bytearray, a writable memoryview, an
+      array.array) is the address where its memory begins, so that the
+      same object is the same key.
+
+    callback : Callable
+      Called with the cute object standing for the QRhi.
+
+    Raises
+    ------
+
+    TypeException
+      'callback' is nothing Python can call.
+
+    TypeError
+      'callback' cannot be called with one argument, which the C++
+      compiler refuses; or 'key' is memory Python copies for the call,
+      whose address would be no key. Nothing reaches C++ then.
+
+    OverflowError
+      'key' is an int below 0, or too large for an address of C++.
+    """
+    self._cuteRhiCleanup(key, callback, True)
+
+  def _cuteRhiCleanup(
+      self,
+      key: object,
+      callback: Callable,
+      keyed: bool,
+  ) -> None:
+    """Hands Qt the function of Python 'callback', for both forms of
+    'addCleanupCallback', the one with a key where 'keyed' is True.
+    Written by hand: the functions of C Qt's std::function calls, made
+    once and kept by the module with the function of each by its
+    number, call it with the cute QRhi and let go of it when Qt lets go
+    of the std::function; what it raises is kept by
+    'Rituals.keepException', and while one is kept no such function is
+    called."""
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import inspect
+    import itertools
+    from collections.abc import Callable
+    if not callable(callback):
+      raise TypeException('callback', callback, Callable)
+    try:
+      signature = inspect.signature(callback)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(self)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QRhi::addCleanupCallback' takes a function it
+        calls with the QRhi, and %r cannot be called so: %s."""
+        info = infoSpec % (callback, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    address = None
+    if keyed:
+      copied = False
+      if not isinstance(key, (int, bytes, type(None))):
+        try:
+          copied = memoryview(key).readonly
+        except TypeError:
+          copied = False
+      if copied:
+        infoSpec = """Qt's 'QRhi::addCleanupCallback' keeps the function
+        under an address, and Python copies the memory of a '%s' for the
+        call, whose address is no key: give an int, bytes, a bytearray or
+        an array.array."""
+        raise TypeError(' '.join((infoSpec % type(key).__name__).split()))
+      limit = 2 ** (8 * ctypes.sizeof(ctypes.c_void_p))
+      if isinstance(key, int) and not isinstance(key, bool):
+        if not 0 <= key < limit:
+          #  'ctypes' would cut it without a word, 2 ** 64 to no address.
+          infoSpec = """Qt's 'QRhi::addCleanupCallback' takes the key as
+          an address, a whole number from 0 below %d, not %d."""
+          raise OverflowError(' '.join((infoSpec % (limit, key)).split()))
+      address = self._memoryOf(key, None, False)[0]
+    state = globals().get('__rhi_cleanup_callbacks__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  each function by its number, the two functions of C every such
+      #  std::function calls, and the next number.
+      waiting = dict()
+
+      def call(number: int, rhi: int) -> None:
+        """Runs a cleanup function, for Qt, with the QRhi."""
+        try:
+          #  As 'keepException' says: while one is kept, Qt asks no
+          #  function of Python.
+          if not Rituals.hasKeptException():
+            waiting[number](QRhi._cuteAt(rhi))
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(number: int) -> None:
+        """Lets go of a cleanup function Qt lets go of."""
+        waiting.pop(number, None)
+
+      callShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (
+          waiting, callShape(call), dropShape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__rhi_cleanup_callbacks__', state)
+    waiting, call, drop, numbers = state
+    number = next(numbers)
+    waiting[number] = callback
+    functions = (
+        ctypes.cast(call, ctypes.c_void_p).value,
+        ctypes.cast(drop, ctypes.c_void_p).value, number)
+    try:
+      if keyed:
+        #  void QRhi::addCleanupCallback(const void *key, const
+        #      CleanupCallback &callback)
+        self.uglySide.call(
+            'ritual_cute_rhi_add_keyed_cleanup_callback', address,
+            *functions)
+      else:
+        #  void QRhi::addCleanupCallback(const CleanupCallback &callback)
+        self.uglySide.call(
+            'ritual_cute_rhi_add_cleanup_callback', *functions)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(number, None)
+      raise
+
+  @overload(QRhiSwapChain)
+  @overload(NoneType)
+  @overload(QRhiSwapChain, BeginFrameFlags)
+  @overload(NoneType, BeginFrameFlags)
+  def beginFrame(
+      self,
+      swapChain: Optional[QRhiSwapChain],
+      flags: BeginFrameFlags = BeginFrameFlags(),
+  ) -> FrameOpResult:
+    """
+    Calls Qt's 'FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain,
+    BeginFrameFlags flags)'. Written by hand on 2026-12-07: the generated
+    ritual was there, and only the class of 'QRhi::BeginFrameFlag', an
+    enum with no names, was missing.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhi.html#beginFrame
+
+    Parameters
+    ----------
+
+    swapChain : Optional[QRhiSwapChain]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : BeginFrameFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      BeginFrameFlags(), the only value Qt 6.12.0 has.
+
+    Returns
+    -------
+
+    FrameOpResult
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'FrameOpResult(number)'
+      gives.
+    """
+    if not isinstance(flags, QRhi.BeginFrameFlag):
+      #  Flags given by their keyword reach here as they are, since the
+      #  dispatcher sorts the arguments given by position only: sorted
+      #  again, by position, what no form takes is refused.
+      return QRhi.beginFrame(self, swapChain, flags)
+    #  FrameOpResult QRhi::beginFrame(QRhiSwapChain *swapChain,
+    #      BeginFrameFlags flags)
+    return QRhi.FrameOpResult(self.uglySide.call(
+        'ritual_ZN4QRhi10beginFrameEP13QRhiSwapChain6QFlagsINS_14BeginFrameF'
+        'lagEE',
+        self._addressOf(swapChain), flags.value,
+    ))
+
+  @overload()
+  @overload(BeginFrameFlags)
+  def beginOffscreenFrame(
+      self,
+      flags: BeginFrameFlags = BeginFrameFlags(),
+  ) -> tuple:
+    """
+    Calls Qt's 'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer
+    **cb, BeginFrameFlags flags)', as 'result, cb =
+    rhi.beginOffscreenFrame()'. Written by hand on 2026-12-07: Qt writes
+    the command buffer of the frame through its first argument, so it
+    comes back after the result, in a tuple.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhi.html#beginOffscreenFrame
+
+    Parameters
+    ----------
+
+    flags : BeginFrameFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      BeginFrameFlags(), the only value Qt 6.12.0 has.
+
+    Returns
+    -------
+
+    tuple
+      The FrameOpResult Qt gave back, and the cute QRhiCommandBuffer Qt
+      wrote, which the QRhi keeps. None in its place where Qt wrote none:
+      when the frame failed, or when a frame was still being recorded,
+      where Qt ignores the call.
+    """
+    if not isinstance(flags, QRhi.BeginFrameFlag):
+      #  Flags given by their keyword reach here as they are, since the
+      #  dispatcher sorts the arguments given by position only: sorted
+      #  again, by position, what no form takes is refused.
+      return QRhi.beginOffscreenFrame(self, flags)
+    from . import QRhiCommandBuffer
+    cb = ctypes.c_void_p()
+    #  FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
+    #      BeginFrameFlags flags)
+    result = self.uglySide.call(
+        'ritual_ZN4QRhi19beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsI'
+        'NS_14BeginFrameFlagEE',
+        ctypes.addressof(cb), flags.value,
+    )
+    return QRhi.FrameOpResult(result), QRhiCommandBuffer._cuteAt(cb.value)

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qbrush.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qbrush.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_gradient_stops and ritual_cute_gradient_set_stops,
+//  written by hand on 2026-12-07 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qbrush.h>
 #include <QtGui/qcolor.h>
 #include <QtCore/qlist.h>
@@ -230,4 +233,44 @@ void ritual_set_9QGradient19m_interpolationMode(
     QGradient *self,
     QGradient::InterpolationMode value) {
   self->m_interpolationMode = value;
+}
+
+//  Written by hand on 2026-12-07, for QGradient.stops: the stops Qt's
+//  'QGradientStops QGradient::stops() const' gives, laid out in two
+//  lists Python made, the position of each stop in 'positions' and its
+//  color in 'colors', in Qt's order. Qt's QGradientStop is a
+//  std::pair<qreal, QColor>, which no cute QList holds, so Python pairs
+//  the two lists up again.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_gradient_stops(
+    const QGradient *self,
+    QList<qreal> *positions,
+    QList<QColor> *colors) {
+  const QGradientStops stops = self->stops();
+  positions->clear();
+  colors->clear();
+  positions->reserve(stops.size());
+  colors->reserve(stops.size());
+  for (const QGradientStop &stop : stops) {
+    positions->append(stop.first);
+    colors->append(stop.second);
+  }
+}
+
+//  Written by hand on 2026-12-07, for QGradient.setStops: Qt's
+//  'void QGradient::setStops(const QGradientStops &stops)', handed the
+//  QGradientStops made here of two lists of one size Python made, the
+//  position of each stop in 'positions' and its color in 'colors'.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_gradient_set_stops(
+    QGradient *self,
+    const QList<qreal> *positions,
+    const QList<QColor> *colors) {
+  const qsizetype count = qMin(positions->size(), colors->size());
+  QGradientStops stops;
+  stops.reserve(count);
+  for (qsizetype index = 0; index < count; ++index) {
+    stops.append(QGradientStop(positions->at(index), colors->at(index)));
+  }
+  self->setStops(stops);
 }

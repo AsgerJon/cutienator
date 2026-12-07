@@ -1,11 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qmessageauthenticationcode.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save ritual_cute_mac_hash_into and ritual_cute_mac_hash_into_parts,
+//  for QMessageAuthenticationCode.hashInto, written by hand on 2026-12-06
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qmessageauthenticationcode.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/QByteArrayView>
 #include <QtCore/QSpan>
+#include <QtCore/qvarlengtharray.h>
 #include <cstddef>
 
 //  QMessageAuthenticationCode::QMessageAuthenticationCode(QCryptographicHash
@@ -217,6 +220,52 @@ QByteArrayView *ritual_ZN26QMessageAuthenticationCode8hashIntoE5QSpanISt4byteLm1
       QMessageAuthenticationCode::hashInto(
           *buffer,
           *message,
+          *key,
+          method));
+}
+
+//  Added by hand on 2026-12-06, for QMessageAuthenticationCode.hashInto
+//  with one message. The rituals above take a QSpan by its address, and
+//  Python makes no QSpan: here Python hands the memory Qt writes as where
+//  it begins and its size, and Qt's span of it is made here. Qt's forms of
+//  'char' and 'uchar' make the same span of 'std::byte' of it, by
+//  as_writable_bytes, and call the form of 'std::byte', as this does.
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_cute_mac_hash_into(
+    void *buffer,
+    qsizetype size,
+    const QByteArrayView *message,
+    const QByteArrayView *key,
+    QCryptographicHash::Algorithm method) {
+  return new QByteArrayView(
+      QMessageAuthenticationCode::hashInto(
+          QSpan<std::byte>(static_cast<std::byte *>(buffer), size),
+          *message,
+          *key,
+          method));
+}
+
+//  Added by hand on 2026-12-06, for QMessageAuthenticationCode.hashInto
+//  with the message in parts. The memory Qt writes comes as in
+//  ritual_cute_mac_hash_into; the parts come as the addresses of the
+//  QByteArrayView objects of Python and their count, copied here into one
+//  row, as Qt's QSpan<const QByteArrayView> reads them. A copy of a view
+//  copies no bytes: each still shows the bytes Python holds for the call.
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_cute_mac_hash_into_parts(
+    void *buffer,
+    qsizetype size,
+    const QByteArrayView *const *parts,
+    qsizetype count,
+    const QByteArrayView *key,
+    QCryptographicHash::Algorithm method) {
+  QVarLengthArray<QByteArrayView, 8> copies;
+  for (qsizetype i = 0; i < count; ++i)
+    copies.append(*parts[i]);
+  return new QByteArrayView(
+      QMessageAuthenticationCode::hashInto(
+          QSpan<std::byte>(static_cast<std::byte *>(buffer), size),
+          QSpan<const QByteArrayView>(copies.constData(), copies.size()),
           *key,
           method));
 }

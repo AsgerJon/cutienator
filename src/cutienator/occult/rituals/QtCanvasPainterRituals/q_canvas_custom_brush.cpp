@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save ritual_cute_custom_brush_detach, for
+//  QCanvasCustomBrush.detach, at the end of the file, with the copies of
+//  Qt's code it leans on (QCanvasCustomBrushPrivate::createPaint and
+//  QCanvasCustomBrush::detach) and their include, written by hand on
+//  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/qcanvascustombrush.h>
 #include <QtCanvasPainter/qcanvasbrush.h>
@@ -51,6 +55,35 @@ inline bool QCanvasCustomBrushPrivate::equals(const QCanvasBrushPrivate &other) 
         return false;
 
     return true;
+}
+//  -----------------------------------------------------------------------
+
+//  Copied by hand on 2026-12-07, from
+//  ../qtcanvaspainter/src/canvaspainter/qcanvascustombrush.cpp, as the
+//  code above, for ritual_cute_custom_brush_detach. Qt's library carries
+//  neither function under a name. 'detach' copies the private data when
+//  it is shared: C++ makes that copy with the vtable of
+//  QCanvasCustomBrushPrivate, which needs every virtual function of it
+//  here, and 'createPaint' was the one missing. Its QCPaint is in the
+//  private header included here.
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCanvasPainter/private/qcpaint_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvascustombrush.cpp, line
+//  543, as _ZNK25QCanvasCustomBrushPrivate11createPaintEP14QCanvasPainter
+inline QCPaint QCanvasCustomBrushPrivate::createPaint(QCanvasPainter *) const
+{
+    QCPaint empty;
+    return empty;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvascustombrush.cpp, line
+//  265, as _ZN18QCanvasCustomBrush6detachEv
+inline void QCanvasCustomBrush::detach()
+{
+    if (d)
+        d.detach();
 }
 //  -----------------------------------------------------------------------
 
@@ -253,3 +286,13 @@ QDebug *ritual_Zls6QDebugRK18QCanvasCustomBrush(
   return new QDebug(operator<<(*a0, *a1));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
+
+//  void QCanvasCustomBrush::detach()
+//  Written by hand on 2026-12-07, for QCanvasCustomBrush.detach: Qt's
+//  function is private and its library carries it under no name, so this
+//  calls the copy of Qt's own code above. The brush gets a copy of its
+//  data of its own where it shared it with copies of the brush.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_custom_brush_detach(QCanvasCustomBrush *self) {
+  self->detach();
+}

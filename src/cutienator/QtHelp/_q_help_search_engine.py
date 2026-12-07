@@ -4,7 +4,9 @@ QHelpSearchEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtHelp/qhelpsearchengine.h, Qt 6.12.0. Changes made here are lost.
+#  QtHelp/qhelpsearchengine.h, Qt 6.12.0. Changes made here are lost,
+#  save 'hits', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import List, Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
   from . import QHelpEngineCore, QHelpSearchQuery, QHelpSearchQueryWidget
@@ -46,14 +48,15 @@ class QHelpSearchEngine(QObject):
   -----------
 
   Every function of Qt's QHelpSearchEngine that has a ritual and that Python
-  can call so far, 20 names in all: 'metaObject', 'tr', 'queryWidget',
+  can call so far, 21 names in all: 'metaObject', 'tr', 'queryWidget',
   'resultWidget', 'hitsCount', 'hitCount', 'query', 'searchResultCount',
   'searchResults', 'searchInput', 'reindexDocumentation', 'cancelIndexing',
   'search', 'cancelSearching', 'scheduleIndexDocumentation',
   'indexingStarted', 'indexingFinished', 'searchingStarted',
-  'searchingFinished', 'indexDocumentation'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QHelpSearchEngine that Python
-  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'searchingFinished', 'indexDocumentation', 'hits'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QHelpSearchEngine that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +67,6 @@ class QHelpSearchEngine(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpSearchEngine::~QHelpSearchEngine()': the destructor: Python
     never removes a C++ QHelpSearchEngine.
-  - Qt's 'QList<SearchHit> QHelpSearchEngine::hits(int start, int end)
-    const': gives a type Python has no way to take yet.
   - Qt's 'writes the data member QHelpSearchEnginePrivate *
     QHelpSearchEngine::d': a data member of a type Python has no way to hand
     over yet.
@@ -89,9 +90,9 @@ class QHelpSearchEngine(QObject):
   - Qt tells when it has removed the C++ QHelpSearchEngine. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QHelpSearchEngine that has no cute function yet,
-    'hits', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'hits' is written by hand: Qt's list of pairs is a list of Python of
+    tuples, each the URL of a document and its title, as
+    'engine.hits(0, 10)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,13 +560,57 @@ class QHelpSearchEngine(QObject):
     #  void QHelpSearchEngine::indexDocumentation()
     self.uglySide.call('ritual_ZN17QHelpSearchEngine18indexDocumentationEv')
 
-  @staticmethod
-  def hits(*__, **_) -> Never:
+  @overload(int, int)
+  def hits(self, start: int, end: int) -> List[Tuple[str, str]]:
     """
-    Qt's 'QList<SearchHit> QHelpSearchEngine::hits(int start, int end)
-    const': gives a type Python has no way to take yet.
+    Gives the hits of the last search from 'start' up to 'end', each the
+    URL of a document and its title, as Qt's 'QList<SearchHit>
+    QHelpSearchEngine::hits(int start, int end) const' gives them:
+    '[("qthelp://org.qt-project.qtcore/doc/qobject.html", "QObject
+    Class"), ...]'. Written by hand on 2026-12-07: Qt's SearchHit is
+    'QPair<QString, QString>', and a list of pairs has no cute class, so a
+    ritual written by hand gives the pairs as one QStringList, each URL
+    followed by its title, which Python pairs up again.
+
+    Qt deprecates the function since Qt 5.9, in favour of
+    'searchResults', which gives a snippet of each document as well. It
+    is kept, as Qt keeps it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpsearchengine.html#hits
+
+    Parameters
+    ----------
+
+    start : int
+      The index of the first hit, from 0.
+
+    end : int
+      The index after the last hit. Qt gives no hit past the last one, and
+      no hit at all where 'end' is not past 'start'.
+
+    Returns
+    -------
+
+    List[Tuple[str, str]]
+      A list of Python, of one tuple for each hit: the URL, as text, and
+      the title. Empty where there was no search, or the search found
+      nothing. Python's own: nothing of it stands for Qt's.
+
+    Raises
+    ------
+
+    OverflowError
+      'start' or 'end' does not fit in C++'s 'int'. Nothing reaches C++
+      then.
     """
-    raise NotImplementedError(
-        "'QHelpSearchEngine.hits' has no cute function yet. Qt's "
-        "'QList<SearchHit> QHelpSearchEngine::hits(int start, int end) "
-        "const': gives a type Python has no way to take yet.")
+    from ..QtCore import QStringList
+    for name, number in (('start', start), ('end', end)):
+      if not -2 ** 31 <= number < 2 ** 31:
+        infoSpec = """'%s' is %d, which does not fit in C++'s 'int', which
+        Qt takes."""
+        raise OverflowError(' '.join((infoSpec % (name, number)).split()))
+    #  QList<SearchHit> QHelpSearchEngine::hits(int start, int end) const
+    address = self.uglySide.call(
+        'ritual_cute_help_search_engine_hits', start, end)
+    flat = list(QStringList._cuteOwning(address))
+    return list(zip(flat[0::2], flat[1::2]))

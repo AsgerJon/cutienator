@@ -1,5 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/6.12.0/QtGui/rhi/qshader.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/6.12.0/QtGui/rhi/qshader.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_list_make_SeparateToCombinedImageSamplerMapping,
+//  ritual_cute_list_add_SeparateToCombinedImageSamplerMapping,
+//  ritual_cute_list_size_SeparateToCombinedImageSamplerMapping,
+//  ritual_cute_list_at_SeparateToCombinedImageSamplerMapping,
+//  ritual_cute_list_meta_type_SeparateToCombinedImageSamplerMapping,
+//  ritual_cute_list_meta_sequence_SeparateToCombinedImageSamplerMapping,
+//  ritual_cute_shader_native_resource_binding_map and
+//  ritual_cute_shader_set_resource_binding_map, written by hand on
+//  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -373,4 +382,109 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QShader__Stage_QString(
     QHash<QShader::Stage, QString> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-07: the rituals of Qt's
+//  SeparateToCombinedImageSamplerMappingList, a
+//  QList<QShader::SeparateToCombinedImageSamplerMapping>, for the cute
+//  'QList[QShader.SeparateToCombinedImageSamplerMapping]'. RitualGenerator's
+//  ListExpert writes none for a class Qt writes inside another. An
+//  element crosses as a copy; the list is removed by
+//  ritual_drop_QShader__QShader_SeparateToCombinedImageSamplerMappingList
+//  above.
+
+//  QList<QShader::SeparateToCombinedImageSamplerMapping>::QList()
+extern "C" Q_DECL_EXPORT
+QShader::SeparateToCombinedImageSamplerMappingList *
+ritual_cute_list_make_SeparateToCombinedImageSamplerMapping() {
+  return new QShader::SeparateToCombinedImageSamplerMappingList();
+}
+
+//  void QList<QShader::SeparateToCombinedImageSamplerMapping>::append(
+//      const QShader::SeparateToCombinedImageSamplerMapping &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_list_add_SeparateToCombinedImageSamplerMapping(
+    QShader::SeparateToCombinedImageSamplerMappingList *self,
+    const QShader::SeparateToCombinedImageSamplerMapping *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QShader::SeparateToCombinedImageSamplerMapping>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long
+ritual_cute_list_size_SeparateToCombinedImageSamplerMapping(
+    const QShader::SeparateToCombinedImageSamplerMappingList *self) {
+  return self->size();
+}
+
+//  const QShader::SeparateToCombinedImageSamplerMapping &QList<
+//      QShader::SeparateToCombinedImageSamplerMapping>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QShader::SeparateToCombinedImageSamplerMapping *
+ritual_cute_list_at_SeparateToCombinedImageSamplerMapping(
+    const QShader::SeparateToCombinedImageSamplerMappingList *self,
+    long long index) {
+  return new QShader::SeparateToCombinedImageSamplerMapping(
+      self->at(index));
+}
+
+//  the QMetaType of QList<QShader::SeparateToCombinedImageSamplerMapping>,
+//      as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *
+ritual_cute_list_meta_type_SeparateToCombinedImageSamplerMapping() {
+  return new QMetaType(QMetaType::fromType<
+      QShader::SeparateToCombinedImageSamplerMappingList>());
+}
+
+//  the QMetaSequence of
+//      QList<QShader::SeparateToCombinedImageSamplerMapping>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *
+ritual_cute_list_meta_sequence_SeparateToCombinedImageSamplerMapping() {
+  return new QMetaSequence(QMetaSequence::fromContainer<
+      QShader::SeparateToCombinedImageSamplerMappingList>());
+}
+
+//  Written by hand on 2026-12-07, for QShader.nativeResourceBindingMap:
+//  Qt's 'NativeResourceBindingMap QShader::nativeResourceBindingMap(const
+//  QShaderKey &key) const', a QMap<int, std::pair<int, int>>, laid out
+//  flat in a new QList<int>, three numbers for each key in Qt's order:
+//  the key, then the first and the second number of its pair. No cute
+//  QMap holds a std::pair, so Python makes a dict of tuples of it.
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_cute_shader_native_resource_binding_map(
+    const QShader *self,
+    const QShaderKey *key) {
+  const QShader::NativeResourceBindingMap map =
+      self->nativeResourceBindingMap(*key);
+  QList<int> *flat = new QList<int>();
+  flat->reserve(map.size() * 3);
+  for (auto it = map.constBegin(); it != map.constEnd(); ++it) {
+    flat->append(it.key());
+    flat->append(it.value().first);
+    flat->append(it.value().second);
+  }
+  return flat;
+}
+
+//  Written by hand on 2026-12-07, for QShader.setResourceBindingMap: Qt's
+//  'void QShader::setResourceBindingMap(const QShaderKey &key, const
+//  NativeResourceBindingMap &map)', handed the QMap<int, std::pair<int,
+//  int>> made here of a QList<int> Python laid out flat, three numbers
+//  for each key: the key, then the first and the second of its pair.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_shader_set_resource_binding_map(
+    QShader *self,
+    const QShaderKey *key,
+    const QList<int> *flat) {
+  QShader::NativeResourceBindingMap map;
+  for (qsizetype at = 0; at + 2 < flat->size(); at += 3) {
+    map.insert(flat->at(at),
+               std::pair<int, int>(flat->at(at + 1), flat->at(at + 2)));
+  }
+  self->setResourceBindingMap(*key, map);
 }

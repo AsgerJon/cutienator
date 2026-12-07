@@ -1,0 +1,21 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole: the rituals of Qt's map",
+    "QMap<QOpcUa::NodeAttribute, QVariant>, QOpcUaNode::AttributeMap.",
+    "See q_map_of_node_attributes_and_variants.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_attribute_map_make": ["address"],
+    "ritual_cute_attribute_map_put": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_cute_attribute_map_size": ["long long", "address"],
+    "ritual_cute_attribute_map_key": ["int", "address", "long long"],
+    "ritual_cute_attribute_map_value": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_attribute_map_has": ["bool", "address", "int"],
+    "ritual_cute_attribute_map_get": ["address", "address", "int"],
+    "ritual_cute_attribute_map_drop": ["nothing", "address"]
+  }
+}

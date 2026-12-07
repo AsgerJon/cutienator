@@ -8,6 +8,15 @@
 //  the generator that lets those names through. A copy of a meta-object is a
 //  second one: 'qobject_cast' between it and Qt's own does not match. Kept
 //  as it is when the generator runs again.
+//  Edited by hand on 2026-12-07: Qt's own code of the constructor,
+//  'inputMethodQuery', 'inputMethodEvent', 'setSurface' and
+//  'defaultSeatChanged', with what it calls of the three text inputs,
+//  copied under '__has_include(<wayland-server-core.h>)', and 6 rituals
+//  over it: ritual_cute_input_method_control_new, _default_seat_changed,
+//  _input_method_event, _input_method_query, _set_surface and
+//  _update_text_input, each name after the first with
+//  'ritual_cute_input_method_control' before it. Kept as it is when the
+//  generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
@@ -364,5 +373,529 @@ void ritual_ZN26QWaylandInputMethodControl15surfaceDisabledEP15QWaylandSurface(
     QWaylandSurface *surface) {
   self->surfaceDisabled(surface);
 }
+
+#if __has_include(<wayland-server-core.h>)
+//  Added by hand on 2026-12-07. Qt's library keeps
+//  QWaylandInputMethodControl to itself, and with it QWaylandTextInput,
+//  QWaylandTextInputV3 and QWaylandQtTextInputMethod, whose functions the
+//  rest of the class's code calls. What QWaylandInputMethodControlPrivate
+//  does, finding the text input of each protocol of the seat, Qt's library
+//  offers. The 'enabled', 'setEnabled', 'updateTextInput',
+//  'surfaceEnabled' and 'surfaceDisabled' Qt wrote are copied further up
+//  already. So Qt's own code of the
+//  constructor, 'inputMethodQuery', 'inputMethodEvent', 'setSurface' and
+//  'defaultSeatChanged' is copied below, with the four functions of each
+//  text input it calls; those are the same copies the ritual files of the
+//  text inputs hold, which also hold what the moc writes for them, so the
+//  signals this code connects are found when Summon links the target file.
+//  It stands under '__has_include(<wayland-server-core.h>)', as those do:
+//  Qt's private headers it needs include the header of the Wayland server
+//  library, which a machine with Qt's kit but without the development
+//  headers of that library lacks. Qt's two log categories the code writes
+//  to, which Qt's library offers under no name, are made again here as the
+//  ritual files of the text inputs make them.
+#include <QtWaylandCompositor/private/qwaylandtextinput_p.h>
+#include <QtWaylandCompositor/private/qwaylandtextinputv3_p.h>
+#include <QtWaylandCompositor/private/qwaylandqttextinputmethod_p.h>
+#include <QtWaylandCompositor/qwaylandclient.h>
+#include <QtGui/qevent.h>
+#include <QtGui/qcolor.h>
+#include <QtGui/qtextformat.h>
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qvariant.h>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR GPL-3.0-only
+//  Copied by hand on 2026-12-07. Each function is as Qt wrote it, with
+//  the word 'inline' put before it, save the log category of
+//  QWaylandQtTextInputMethod's code, which is said by the name its ritual
+//  file gives it, 'cuteLcQtTextInputMethod', so that both copies of its
+//  code read alike.
+
+//  from ../qtwayland/src/compositor/compositor_api/qwaylandcompositor.cpp,
+//  line 76, as the ritual file of QWaylandTextInputV3 makes it
+inline const QLoggingCategory &qLcWaylandCompositorTextInput()
+{
+    static const QLoggingCategory category("qt.waylandcompositor.textinput");
+    return category;
+}
+
+//  from ../qtwayland/src/compositor/compositor_api/qwaylandcompositor.cpp,
+//  line 75, as the ritual file of QWaylandQtTextInputMethod makes it
+Q_STATIC_LOGGING_CATEGORY(cuteLcQtTextInputMethod,
+                          "qt.waylandcompositor.inputmethods")
+
+//  from qtwayland/src/compositor/extensions/qwaylandtextinput.cpp, line 564
+inline QWaylandSurface *QWaylandTextInput::focus() const
+{
+    const Q_D(QWaylandTextInput);
+
+    return d->focus;
+}
+
+//  from qtwayland/src/compositor/extensions/qwaylandtextinput.cpp, line 588
+inline bool QWaylandTextInput::isSurfaceEnabled(QWaylandSurface *surface) const
+{
+    const Q_D(QWaylandTextInput);
+
+    return d->enabledSurfaces.values().contains(surface);
+}
+
+//  from qtwayland/src/compositor/extensions/qwaylandtextinput.cpp, line 557
+inline QVariant QWaylandTextInput::inputMethodQuery(Qt::InputMethodQuery property, QVariant argument) const
+{
+    const Q_D(QWaylandTextInput);
+
+    return d->inputMethodQuery(property, argument);
+}
+
+//  from qtwayland/src/compositor/extensions/qwaylandtextinput.cpp, line 522
+inline void QWaylandTextInput::sendInputMethodEvent(QInputMethodEvent *event)
+{
+    Q_D(QWaylandTextInput);
+
+    d->sendInputMethodEvent(event);
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandtextinputv3.cpp, line 458
+inline QWaylandSurface *QWaylandTextInputV3::focus() const
+{
+    const Q_D(QWaylandTextInputV3);
+
+    return d->focus;
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandtextinputv3.cpp, line 484
+inline bool QWaylandTextInputV3::isSurfaceEnabled(QWaylandSurface *surface) const
+{
+    qCDebug(qLcWaylandCompositorTextInput) << Q_FUNC_INFO;
+
+    const Q_D(QWaylandTextInputV3);
+
+    return d->enabledSurfaces.values().contains(surface);
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandtextinputv3.cpp, line 451
+inline QVariant QWaylandTextInputV3::inputMethodQuery(Qt::InputMethodQuery property, QVariant argument) const
+{
+    const Q_D(QWaylandTextInputV3);
+
+    return d->inputMethodQuery(property, argument);
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandtextinputv3.cpp, line 437
+inline void QWaylandTextInputV3::sendInputMethodEvent(QInputMethodEvent *event)
+{
+    Q_D(QWaylandTextInputV3);
+
+    d->sendInputMethodEvent(event);
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandqttextinputmethod.cpp, line 180
+inline QWaylandSurface *QWaylandQtTextInputMethod::focusedSurface() const
+{
+    Q_D(const QWaylandQtTextInputMethod);
+    return d->focusedSurface;
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandqttextinputmethod.cpp, line 358
+inline bool QWaylandQtTextInputMethod::isSurfaceEnabled(QWaylandSurface *surface) const
+{
+    Q_D(const QWaylandQtTextInputMethod);
+    return d->enabledSurfaces.values().contains(surface);
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandqttextinputmethod.cpp, line 186
+inline QVariant QWaylandQtTextInputMethod::inputMethodQuery(Qt::InputMethodQuery property, QVariant argument) const
+{
+    Q_D(const QWaylandQtTextInputMethod);
+    switch (property) {
+    case Qt::ImHints:
+        return int(d->hints);
+    case Qt::ImCursorRectangle:
+        return d->cursorRectangle;
+    case Qt::ImCursorPosition:
+        return d->cursorPosition;
+    case Qt::ImSurroundingText:
+        return d->surroundingText;
+    case Qt::ImAbsolutePosition:
+        return d->absolutePosition;
+    case Qt::ImCurrentSelection:
+        return d->surroundingText.mid(qMin(d->cursorPosition, d->anchorPosition),
+                                      qAbs(d->anchorPosition - d->cursorPosition));
+    case Qt::ImAnchorPosition:
+        return d->anchorPosition;
+    case Qt::ImTextAfterCursor:
+        if (argument.isValid())
+            return d->surroundingText.mid(d->cursorPosition, argument.toInt());
+        return d->surroundingText.mid(d->cursorPosition);
+    case Qt::ImTextBeforeCursor:
+        if (argument.isValid())
+            return d->surroundingText.left(d->cursorPosition).right(argument.toInt());
+        return d->surroundingText.left(d->cursorPosition);
+    case Qt::ImPreferredLanguage:
+        return d->preferredLanguage;
+
+    default:
+        return QVariant();
+    }
+}
+
+//  from qtwayland/src/compositor/
+//  extensions/qwaylandqttextinputmethod.cpp, line 239
+inline void QWaylandQtTextInputMethod::sendInputMethodEvent(QInputMethodEvent *event)
+{
+    Q_D(QWaylandQtTextInputMethod);
+    if (d->resource == nullptr || d->resource->handle == nullptr || d->compositor == nullptr)
+        return;
+
+    if (d->updatingQueries != 0) {
+        qCWarning(cuteLcQtTextInputMethod) << "Input method event sent while client is updating. Ignored.";
+        return;
+    }
+
+    Q_ASSERT(!d->waitingForSync);
+
+    QString oldSurroundText = d->surroundingText;
+    int oldCursorPosition = d->cursorPosition;
+    int oldAnchorPosition = d->anchorPosition;
+    int oldAbsolutePosition = d->absolutePosition;
+    QRect oldCursorRectangle = d->cursorRectangle;
+    QString oldPreferredLanguage = d->preferredLanguage;
+    Qt::InputMethodHints oldHints = d->hints;
+
+    uint serial = d->compositor->nextSerial(); // ### Not needed if we block on this?
+    d->send_start_input_method_event(d->resource->handle, serial, d->surroundingTextOffset);
+    for (const QInputMethodEvent::Attribute &attribute : event->attributes()) {
+        switch (attribute.type) {
+        case QInputMethodEvent::TextFormat:
+        {
+            auto properties = attribute.value.value<QTextFormat>().properties();
+            if (properties.size() != 2 || properties.firstKey() != QTextFormat::FontUnderline || properties.lastKey() != QTextFormat::TextUnderlineStyle) {
+                qCWarning(cuteLcQtTextInputMethod()) << "Only underline text formats currently supported";
+            }
+
+            d->send_input_method_event_attribute(d->resource->handle,
+                                                 serial,
+                                                 attribute.type,
+                                                 attribute.start,
+                                                 attribute.length,
+                                                 QString());
+            break;
+        }
+        case QInputMethodEvent::Cursor:
+            d->cursorPosition = attribute.start;
+            d->send_input_method_event_attribute(d->resource->handle,
+                                                 serial,
+                                                 attribute.type,
+                                                 attribute.start,
+                                                 attribute.length,
+                                                 attribute.value.typeId() == QMetaType::QColor ? attribute.value.value<QColor>().name() : QString());
+            break;
+        case QInputMethodEvent::Language: // ### What is the type of value? Is it string?
+            Q_FALLTHROUGH();
+        case QInputMethodEvent::Ruby:
+            d->send_input_method_event_attribute(d->resource->handle,
+                                                 serial,
+                                                 attribute.type,
+                                                 attribute.start,
+                                                 attribute.length,
+                                                 attribute.value.toString());
+            break;
+        case QInputMethodEvent::Selection:
+            d->send_input_method_event_attribute(d->resource->handle,
+                                                 serial,
+                                                 attribute.type,
+                                                 attribute.start,
+                                                 attribute.length,
+                                                 QString());
+            break;
+        case QInputMethodEvent::MimeData:
+            qCWarning(cuteLcQtTextInputMethod())
+                << "Ignoring QInputMethodEvent::MimeData";
+            continue;
+        }
+    }
+
+    d->waitingForSync = true;
+    d->send_end_input_method_event(d->resource->handle,
+                                   serial,
+                                   event->commitString(),
+                                   event->preeditString(),
+                                   event->replacementStart(),
+                                   event->replacementLength());
+
+    static const qint64 acknowledgeTimeoutMs = qEnvironmentVariable("QT_WAYLAND_QTTEXTINPUTMETHOD_TIMEOUT",
+                                                                    QLatin1String("1000")).toInt();
+    QElapsedTimer timer;
+    timer.start();
+    while (d->waitingForSync) {
+        if (acknowledgeTimeoutMs > 0 && timer.hasExpired(acknowledgeTimeoutMs)) {
+            qCWarning(cuteLcQtTextInputMethod)
+                    << "Timed out waiting for acknowledge_input_method()";
+            d->waitingForSync = false;
+            break;
+        }
+        d->compositor->processWaylandEvents();
+        // We might get into a situation where the client is waiting for us to
+        // until we confirm the frame is rendered until that he cannot answer
+        // our input events.
+        QCoreApplication::processEvents();
+    }
+
+    Qt::InputMethodQueries queries;
+    if (d->surroundingText != oldSurroundText)
+        queries |= Qt::ImSurroundingText;
+    if (d->cursorPosition != oldCursorPosition)
+        queries |= Qt::ImCursorPosition;
+    if (d->anchorPosition != oldAnchorPosition)
+        queries |= Qt::ImAnchorPosition;
+    if (d->absolutePosition != oldAbsolutePosition)
+        queries |= Qt::ImAbsolutePosition;
+    if (d->cursorRectangle != oldCursorRectangle)
+        queries |= Qt::ImCursorRectangle;
+    if (d->preferredLanguage != oldPreferredLanguage)
+        queries |= Qt::ImPreferredLanguage;
+    if (d->hints != oldHints)
+        queries |= Qt::ImHints;
+    if (queries != 0)
+        emit updateInputMethod(queries);
+}
+
+//  from qtwayland/src/compositor/
+//  compositor_api/qwaylandinputmethodcontrol.cpp, line 18
+inline QWaylandInputMethodControl::QWaylandInputMethodControl(QWaylandSurface *surface)
+    : QObject(*new QWaylandInputMethodControlPrivate(surface), surface)
+{
+    connect(d_func()->compositor, &QWaylandCompositor::defaultSeatChanged,
+            this, &QWaylandInputMethodControl::defaultSeatChanged);
+
+    updateTextInput();
+
+    QWaylandTextInputV3 *textInputV3 = d_func()->textInputV3();
+    if (textInputV3) {
+        connect(textInputV3, &QWaylandTextInputV3::surfaceEnabled, this, &QWaylandInputMethodControl::surfaceEnabled);
+        connect(textInputV3, &QWaylandTextInputV3::surfaceDisabled, this, &QWaylandInputMethodControl::surfaceDisabled);
+        connect(textInputV3, &QWaylandTextInputV3::updateInputMethod, this, &QWaylandInputMethodControl::updateInputMethod);
+    }
+
+    QWaylandQtTextInputMethod *textInputMethod = d_func()->textInputMethod();
+    if (textInputMethod) {
+        connect(textInputMethod, &QWaylandQtTextInputMethod::surfaceEnabled, this, &QWaylandInputMethodControl::surfaceEnabled);
+        connect(textInputMethod, &QWaylandQtTextInputMethod::surfaceDisabled, this, &QWaylandInputMethodControl::surfaceDisabled);
+        connect(textInputMethod, &QWaylandQtTextInputMethod::updateInputMethod, this, &QWaylandInputMethodControl::updateInputMethod);
+    }
+}
+
+//  from qtwayland/src/compositor/
+//  compositor_api/qwaylandinputmethodcontrol.cpp, line 41
+inline QVariant QWaylandInputMethodControl::inputMethodQuery(Qt::InputMethodQuery query, QVariant argument) const
+{
+    Q_D(const QWaylandInputMethodControl);
+
+    QWaylandTextInput *textInput = d->textInput();
+    if (textInput != nullptr && textInput->focus() == d->surface)
+        return textInput->inputMethodQuery(query, argument);
+
+    QWaylandTextInputV3 *textInputV3 = d->textInputV3();
+    if (textInputV3 != nullptr && textInputV3->focus() == d->surface)
+        return textInputV3->inputMethodQuery(query, argument);
+
+    QWaylandQtTextInputMethod *textInputMethod = d_func()->textInputMethod();
+    if (textInputMethod && textInputMethod->focusedSurface() == d->surface)
+        return textInputMethod->inputMethodQuery(query, argument);
+
+    return QVariant();
+}
+
+//  from qtwayland/src/compositor/
+//  compositor_api/qwaylandinputmethodcontrol.cpp, line 60
+inline void QWaylandInputMethodControl::inputMethodEvent(QInputMethodEvent *event)
+{
+    Q_D(QWaylandInputMethodControl);
+
+    if (QWaylandTextInput *textInput = d->textInput()) {
+        textInput->sendInputMethodEvent(event);
+    } else if (QWaylandTextInputV3 *textInputV3 = d->textInputV3()) {
+        textInputV3->sendInputMethodEvent(event);
+    } else if (QWaylandQtTextInputMethod *textInputMethod = d->textInputMethod()) {
+        textInputMethod->sendInputMethodEvent(event);
+    } else {
+        event->ignore();
+    }
+}
+
+//  from qtwayland/src/compositor/
+//  compositor_api/qwaylandinputmethodcontrol.cpp, line 119
+inline void QWaylandInputMethodControl::setSurface(QWaylandSurface *surface)
+{
+    Q_D(QWaylandInputMethodControl);
+
+    if (d->surface == surface)
+        return;
+
+    d->surface = surface;
+
+    QWaylandTextInput *textInput = d->textInput();
+    QWaylandTextInputV3 *textInputV3 = d->textInputV3();
+    QWaylandQtTextInputMethod *textInputMethod = d->textInputMethod();
+    setEnabled((textInput && textInput->isSurfaceEnabled(d->surface))
+               || (textInputV3 && textInputV3->isSurfaceEnabled(d->surface))
+               || (textInputMethod && textInputMethod->isSurfaceEnabled(d->surface)));
+}
+
+//  from qtwayland/src/compositor/
+//  compositor_api/qwaylandinputmethodcontrol.cpp, line 147
+inline void QWaylandInputMethodControl::defaultSeatChanged()
+{
+    Q_D(QWaylandInputMethodControl);
+
+    disconnect(d->textInput(), nullptr, this, nullptr);
+    disconnect(d->textInputV3(), nullptr, this, nullptr);
+    disconnect(d->textInputMethod(), nullptr, this, nullptr);
+
+    d->seat = d->compositor->defaultSeat();
+    QWaylandTextInput *textInput = d->textInput();
+    QWaylandTextInputV3 *textInputV3 = d->textInputV3();
+    QWaylandQtTextInputMethod *textInputMethod = d->textInputMethod();
+
+    if (textInput) {
+        connect(textInput, &QWaylandTextInput::surfaceEnabled, this, &QWaylandInputMethodControl::surfaceEnabled);
+        connect(textInput, &QWaylandTextInput::surfaceDisabled, this, &QWaylandInputMethodControl::surfaceDisabled);
+    }
+
+    if (textInputV3) {
+        connect(textInputV3, &QWaylandTextInputV3::surfaceEnabled, this, &QWaylandInputMethodControl::surfaceEnabled);
+        connect(textInputV3, &QWaylandTextInputV3::surfaceDisabled, this, &QWaylandInputMethodControl::surfaceDisabled);
+    }
+
+    if (textInputMethod) {
+        connect(textInputMethod, &QWaylandQtTextInputMethod::surfaceEnabled, this, &QWaylandInputMethodControl::surfaceEnabled);
+        connect(textInputMethod, &QWaylandQtTextInputMethod::surfaceDisabled, this, &QWaylandInputMethodControl::surfaceDisabled);
+    }
+
+    setEnabled((textInput && textInput->isSurfaceEnabled(d->surface))
+               || (textInputV3 && textInputV3->isSurfaceEnabled(d->surface))
+               || (textInputMethod && textInputMethod->isSurfaceEnabled(d->surface)));
+}
+
+//  -----------------------------------------------------------------------
+
+//  Added by hand on 2026-12-07, for 'QWaylandInputMethodControl.__init__':
+//  Qt's constructor, on the code above. Qt's code reads the compositor of
+//  the surface, and the default seat of that, at once: no surface, or one
+//  no compositor has initialized, gives nullptr here and makes nothing,
+//  which Python raises for. The surface is the parent of the new object.
+extern "C" Q_DECL_EXPORT
+QWaylandInputMethodControl *ritual_cute_input_method_control_new(
+    QWaylandSurface *surface) {
+  if (!surface || !surface->compositor())
+    return nullptr;
+  return new QWaylandInputMethodControl(surface);
+}
+
+//  Added by hand on 2026-12-07, for
+//  'QWaylandInputMethodControl.defaultSeatChanged': Qt's private function,
+//  on the code above, which Qt runs when the compositor's default seat
+//  changes.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_input_method_control_default_seat_changed(
+    QWaylandInputMethodControl *self) {
+  self->defaultSeatChanged();
+}
+
+//  Added by hand on 2026-12-07, for
+//  'QWaylandInputMethodControl.inputMethodEvent': Qt's function, on the
+//  code above. Qt reads the event and keeps nothing of it; with no text
+//  input it marks the event ignored.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_input_method_control_input_method_event(
+    QWaylandInputMethodControl *self,
+    QInputMethodEvent *event) {
+  self->inputMethodEvent(event);
+}
+
+//  Added by hand on 2026-12-07, for
+//  'QWaylandInputMethodControl.inputMethodQuery': Qt's function, on the
+//  code above. The QVariant is copied for Python, which removes it.
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_input_method_control_input_method_query(
+    const QWaylandInputMethodControl *self,
+    unsigned int query,
+    const QVariant *argument) {
+  return new QVariant(self->inputMethodQuery(
+      static_cast<Qt::InputMethodQuery>(query), *argument));
+}
+
+//  Added by hand on 2026-12-07, for 'QWaylandInputMethodControl.setSurface':
+//  Qt's function, on the code above. Qt's code reads the client of the new
+//  surface at once, so no surface is refused: false, with nothing done,
+//  which Python raises for; else true.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_input_method_control_set_surface(
+    QWaylandInputMethodControl *self,
+    QWaylandSurface *surface) {
+  if (!surface)
+    return false;
+  self->setSurface(surface);
+  return true;
+}
+
+//  Added by hand on 2026-12-07, for
+//  'QWaylandInputMethodControl.updateTextInput': Qt's function, which
+//  connects the three signals of the seat's QWaylandTextInput to the
+//  control, each once by 'Qt::UniqueConnection'. Qt's library makes the
+//  same connections with its own functions, which it keeps to itself, as
+//  the slots, and calls its own 'updateTextInput' again each time a client
+//  enables the text input: 'Qt::UniqueConnection' cannot tell those from
+//  the copies above, so a copy connected beside Qt's own would reach the
+//  control twice, now or at the next enable. Reviewed and changed by hand
+//  on 2026-12-07: a signal of the text input that reaches the control
+//  already, by Qt's connection or a copy's, is left as it is; one that
+//  does not is connected as Qt's code connects it. Taking Qt's connection
+//  away and making a copy's instead, as written first, left both after the
+//  next enable. A name the meta-object of the text input lacks is a
+//  mistake here, and ends the process saying so, as the signals above do.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_input_method_control_update_text_input(
+    QWaylandInputMethodControl *self) {
+  QWaylandTextInput *textInput = self->d_func()->textInput();
+  if (!textInput)
+    return;
+  const QObjectPrivate *sender = QObjectPrivate::get(textInput);
+  const QObject *receiver = self;
+  const auto reaches = [&](const char *signature) {
+    if (textInput->metaObject()->indexOfSignal(signature) < 0)
+      qFatal("cutienator: the meta-object of %s has no %s",
+             textInput->metaObject()->className(), signature);
+    return sender->receiverList(signature).contains(receiver);
+  };
+  if (!reaches("surfaceEnabled(QWaylandSurface*)"))
+    QObject::connect(textInput, &QWaylandTextInput::surfaceEnabled, self,
+                     &QWaylandInputMethodControl::surfaceEnabled,
+                     Qt::UniqueConnection);
+  if (!reaches("surfaceDisabled(QWaylandSurface*)"))
+    QObject::connect(textInput, &QWaylandTextInput::surfaceDisabled, self,
+                     &QWaylandInputMethodControl::surfaceDisabled,
+                     Qt::UniqueConnection);
+  if (!reaches("updateInputMethod(Qt::InputMethodQueries)"))
+    QObject::connect(textInput, &QWaylandTextInput::updateInputMethod,
+                     self, &QWaylandInputMethodControl::updateInputMethod,
+                     Qt::UniqueConnection);
+}
+#endif  // __has_include(<wayland-server-core.h>)
 
 #endif  // QT_CONFIG(im)

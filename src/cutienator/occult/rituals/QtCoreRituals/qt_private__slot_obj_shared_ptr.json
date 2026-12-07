@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qobjectdefs_impl.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qobjectdefs_impl.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN9QtPrivate16SlotObjSharedPtrC1Ev": ["address"],
@@ -18,6 +19,7 @@
     "ritual_ZN9QtPrivate16SlotObjSharedPtr4swapERS0_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK9QtPrivate16SlotObjSharedPtrcvbEv": ["bool", "address"]
+    "ritual_ZNK9QtPrivate16SlotObjSharedPtrcvbEv": ["bool", "address"],
+    "ritual_cute_slot_obj_shared_ptr_get": ["address", "address"]
   }
 }

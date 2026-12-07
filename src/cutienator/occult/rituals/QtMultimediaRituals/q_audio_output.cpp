@@ -2,12 +2,16 @@
 //  QtMultimedia/qaudiooutput.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  added by hand: 'ritual_callback_ZN12QAudioOutput21setDisconnectFunctionES
 //  t8functionIFvvEE'. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_audio_output_set_disconnect_
+//  function, for QAudioOutput.setDisconnectFunction, with the line bringing
+//  in std::shared_ptr for it.
 #include <QtMultimedia/qaudiooutput.h>
 #include <QtCore/qstring.h>
 #include <QtMultimedia/qaudiodevice.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 #include <functional>
+#include <memory>
 
 //  A QAudioOutput that Python can take functions over in. Every QAudioOutput
 //  Python makes is one. Each function below asks the Python
@@ -400,4 +404,32 @@ void ritual_set_12QAudioOutput1d(
     QAudioOutput *self,
     QPlatformAudioOutput *value) {
   self->d = value;
+}
+
+//  void QAudioOutput::setDisconnectFunction(std::function<void ()>
+//      disconnectFunction), written by hand on 2026-12-06, for
+//  QAudioOutput.setDisconnectFunction: Qt's function with a functor of C++
+//  around two functions of C that Python hands over, and with C++'s empty
+//  function where 'call' is no address, as Python's None.
+//
+//  Qt holds the functor until it is handed the next one, or the
+//  QAudioOutput is removed, and then calls it once and lets go of it.
+//  'call' gets 'key' when Qt calls the functor, and Python holds its
+//  function as long as Qt holds the functor: 'drop' is called with 'key'
+//  when the last copy of the functor goes. The shared pointer counts the
+//  copies, as Qt copies the functor before it calls it. The ritual made
+//  by hand on 2026-11-25 above, 'ritual_callback_...', never says when Qt
+//  lets go, so Python could not know how long to hold the function.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_audio_output_set_disconnect_function(
+    QAudioOutput *self,
+    void (*call)(void *),
+    void (*drop)(void *),
+    void *key) {
+  if (!call) {
+    self->setDisconnectFunction({});
+    return;
+  }
+  std::shared_ptr<void> held(key, drop);
+  self->setDisconnectFunction([call, held]() { call(held.get()); });
 }

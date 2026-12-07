@@ -613,6 +613,11 @@
       "address", "address", "text"
     ],
     "ritual_map_drop_QMultiMap_QString_QByteArray": ["nothing", "address"],
-    "ritual_cute_byte_array_remove_if": ["long long", "address", "address"]
+    "ritual_cute_byte_array_remove_if": ["long long", "address", "address"],
+    "ritual_cute_byte_array_std_string_make": [
+      "address", "chars", "long long"
+    ],
+    "ritual_cute_byte_array_std_string_data": ["chars", "address"],
+    "ritual_cute_byte_array_std_string_size": ["long long", "address"]
   }
 }

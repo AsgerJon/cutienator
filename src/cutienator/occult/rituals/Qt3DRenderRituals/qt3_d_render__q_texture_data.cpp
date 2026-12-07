@@ -2,7 +2,11 @@
 //  Qt3DRender/qtexturedata.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  QTextureDataPrivate is written Qt3DRender::QTextureDataPrivate in the two
 //  d_func rituals, as Qt declares it. Kept as it is when the generator runs
-//  again.
+//  again. Edited by hand on 2026-12-06:
+//  ritual_cute_texture_data_add_image_data,
+//  ritual_cute_texture_image_data_list_size and
+//  ritual_cute_texture_image_data_list_at, for QTextureData.addImageData
+//  and QTextureData.imageData.
 #include <Qt3DRender/qtexturedata.h>
 
 //  Qt3DRender::QTextureDataPrivate *Qt3DRender::QTextureData::d_func()
@@ -316,4 +320,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DRender_QTextureData__QList_Qt3DRender_QTextureImageDataPtr(
     QList<Qt3DRender::QTextureImageDataPtr> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, for QTextureData.addImageData: Qt's
+//  'void Qt3DRender::QTextureData::addImageData(const QTextureImageDataPtr
+//  &imageData)' with the QSharedPointer Python hands over, as the ritual
+//  of RitualGenerator above, and with a pointer to none where Python hands
+//  None (no address), which that ritual would read through.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_texture_data_add_image_data(
+    Qt3DRender::QTextureData *self,
+    const Qt3DRender::QTextureImageDataPtr *imageData) {
+  self->addImageData(
+      imageData ? *imageData : Qt3DRender::QTextureImageDataPtr());
+}
+
+//  Written by hand on 2026-12-06, for QTextureData.imageData: how many
+//  QTextureImageDataPtr the QList the ritual of 'imageData()' gave holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_texture_image_data_list_size(
+    const QList<Qt3DRender::QTextureImageDataPtr> *list) {
+  return list->size();
+}
+
+//  Written by hand on 2026-12-06, for QTextureData.imageData: a new copy
+//  of one QTextureImageDataPtr of that QList, which Python holds, so the
+//  image data lives as long as Python holds it once the list is removed.
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImageDataPtr *ritual_cute_texture_image_data_list_at(
+    const QList<Qt3DRender::QTextureImageDataPtr> *list,
+    qsizetype index) {
+  return new Qt3DRender::QTextureImageDataPtr(list->at(index));
 }

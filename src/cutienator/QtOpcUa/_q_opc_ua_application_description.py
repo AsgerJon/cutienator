@@ -5,7 +5,8 @@ QOpcUaApplicationDescription binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuaapplicationdescription.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'discoveryUrlsRef', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,8 +20,6 @@ from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QOpcUaLocalizedText
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -43,12 +42,13 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaApplicationDescription that has a ritual and
-  that Python can call so far, 15 names in all: '__eq__', 'applicationUri',
+  that Python can call so far, 16 names in all: '__eq__', 'applicationUri',
   'setApplicationUri', 'productUri', 'setProductUri', 'applicationName',
   'setApplicationName', 'applicationType', 'setApplicationType',
   'gatewayServerUri', 'setGatewayServerUri', 'discoveryProfileUri',
-  'setDiscoveryProfileUri', 'discoveryUrls', 'setDiscoveryUrls'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'setDiscoveryProfileUri', 'discoveryUrls', 'setDiscoveryUrls',
+  'discoveryUrlsRef'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +60,6 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaApplicationDescription::~QOpcUaApplicationDescription()': the
     destructor: Python removes its C++ QOpcUaApplicationDescription by it,
     and has no other use for it.
-  - Qt's 'QList<QString> &QOpcUaApplicationDescription::discoveryUrlsRef()':
-    gives 'QList<QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -80,9 +78,13 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaApplicationDescription back gives a copy the
     ritual made for Python, in a new cute QOpcUaApplicationDescription.
-  - Each name of Qt's QOpcUaApplicationDescription that has no cute function
-    yet, 'discoveryUrlsRef', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'discoveryUrlsRef' is written by hand: it gives the cute
+    'QStringList' standing for the list this object holds, not a copy, and
+    a change made through it changes this object, as C++'s reference does.
+    As in C++, it is the list this object holds at the call: Qt shares
+    what a copy of this object holds until one of the two is changed, so
+    a list asked for before this object was copied and then changed stands
+    for what the copy holds, and must not be used once the copy is gone.
   """
 
   #  The enums Qt writes inside QOpcUaApplicationDescription, each a class in
@@ -554,17 +556,30 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def discoveryUrlsRef(*__, **_) -> Never:
+  def discoveryUrlsRef(self) -> QStringList:
     """
-    Qt's 'QList<QString> &QOpcUaApplicationDescription::discoveryUrlsRef()':
-    gives 'QList<QString>', which has no cute class yet.
+    Calls Qt's 'QList<QString>
+    &QOpcUaApplicationDescription::discoveryUrlsRef()'. Written by hand on
+    2026-12-07: Qt gives the list this object holds, not a copy, and so
+    does this function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaapplicationdescription.html#discoveryUrlsRef
+
+    Returns
+    -------
+
+    QStringList
+      The cute list standing for the list this QOpcUaApplicationDescription
+      holds itself: a change made through it, as 'append', changes this
+      QOpcUaApplicationDescription, as in C++. It keeps this object alive
+      while it is held, and Python never removes the C++ list.
     """
-    raise NotImplementedError(
-        "'QOpcUaApplicationDescription.discoveryUrlsRef' has no cute "
-        "function yet. Qt's 'QList<QString> "
-        "&QOpcUaApplicationDescription::discoveryUrlsRef()': gives "
-        "'QList<QString>', which has no cute class yet.")
+    #  QList<QString> &QOpcUaApplicationDescription::discoveryUrlsRef()
+    address = self.uglySide.call(
+        'ritual_ZN28QOpcUaApplicationDescription16discoveryUrlsRefEv',
+    )
+    return QStringList._cuteInside(address, self)
 
 
 #  Qt's 'QList<QOpcUaApplicationDescription>': the list of

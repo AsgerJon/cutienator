@@ -4,7 +4,9 @@ QPdfLinkModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPdf/qpdflinkmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtPdf/qpdflinkmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseNoLinkRow', 'data', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -83,6 +85,17 @@ class QPdfLinkModel(QAbstractListModel):
   - Qt tells when it has removed the C++ QPdfLinkModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Where Qt declares 'int role', 'data' takes a member of the model's own
+    'QPdfLinkModel.Role', as 'model.data(index, QPdfLinkModel.Role.Url)',
+    or of 'Qt.ItemDataRole', as 'Qt.DisplayRole', and a whole number:
+    written by hand on 2026-12-07. A member of another enum is refused
+    with 'TypeException', a number Qt's 'int' cannot hold with
+    'OverflowError'.
+  - 'data' refuses an index that stands for no row of the model with
+    'IndexError', before C++: Qt reads the link at the row without looking
+    whether there is one, and the process ends there. The rows are Qt's
+    own count of the links, whatever 'rowCount' a Python class built on
+    this one gives. Written by hand on 2026-12-07.
   """
 
   #  The enums Qt writes inside QPdfLinkModel, each a class in here as in
@@ -254,11 +267,16 @@ class QPdfLinkModel(QAbstractListModel):
       ritual = 'ritual_own_ZNK13QPdfLinkModel8rowCountERK11QModelIndex'
     return self.uglySide.call(ritual, self._valueOf(parent))
 
-  @overload(QModelIndex, int)
-  def data(self, index: QModelIndex, role: int) -> QVariant:
+  @overload(QModelIndex, CuteNum)
+  def data(self, index: QModelIndex, role: CuteNum) -> QVariant:
     """
     Calls Qt's 'QVariant QPdfLinkModel::data(const QModelIndex &index, int
-    role) const'.
+    role) const' with a role Qt names, as 'model.data(index,
+    QPdfLinkModel.Role.Url)' or 'model.data(index, Qt.DisplayRole)'.
+    Written by hand on 2026-12-07: Qt declares an 'int' where its callers
+    pass a member of the model's own 'QPdfLinkModel::Role', or of
+    'Qt::ItemDataRole', whose 'Qt::DisplayRole' Qt answers with the link
+    as text.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdflinkmodel.html#data
 
@@ -267,17 +285,88 @@ class QPdfLinkModel(QAbstractListModel):
 
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
-      Python's own.
+      Python's own. It must stand for a row of the model; see
+      '_refuseNoLinkRow'.
 
-    role : int
-      Passed on as it is.
+    role : CuteNum
+      A member of 'QPdfLinkModel.Role' or of 'Qt.ItemDataRole', passed on
+      as its number. C++ makes the number of a member of 'Qt::ItemDataRole'
+      unasked, and of one of 'QPdfLinkModel::Role', a scoped enum, only
+      when asked, as 'int(QPdfLinkModel::Role::Url)'; Python takes both as
+      written.
 
     Returns
     -------
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      'role' is a member of another enum.
+
+    IndexError
+      'index' stands for no row of the model.
     """
+    from worktoy.waitaminute import TypeException
+    from ..QtCore import Qt
+    if not isinstance(role, (QPdfLinkModel.Role, Qt.ItemDataRole)):
+      raise TypeException(
+          'role', role, int, QPdfLinkModel.Role, Qt.ItemDataRole)
+    self._refuseNoLinkRow(index)
+    #  QVariant QPdfLinkModel::data(const QModelIndex &index, int role) const
+    ritual = 'ritual_ZNK13QPdfLinkModel4dataERK11QModelIndexi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QPdfLinkModel4dataERK11QModelIndexi'
+    address = self.uglySide.call(ritual, self._valueOf(index), role.value)
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QModelIndex, int)
+  def data(self, index: QModelIndex, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QPdfLinkModel::data(const QModelIndex &index, int
+    role) const' with a role given by its number, as a role of a program's
+    own, 'Qt.UserRole + 10'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdflinkmodel.html#data
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own. It must stand for a row of the model; see
+      '_refuseNoLinkRow'.
+
+    role : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role. Written by hand on
+      2026-12-07.
+
+    IndexError
+      'index' stands for no row of the model.
+    """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QPdfLinkModel::data' takes a role in an 'int',
+      from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
+    self._refuseNoLinkRow(index)
     #  QVariant QPdfLinkModel::data(const QModelIndex &index, int role) const
     ritual = 'ritual_ZNK13QPdfLinkModel4dataERK11QModelIndexi'
     if self.uglySide.isOurs():
@@ -285,6 +374,29 @@ class QPdfLinkModel(QAbstractListModel):
     address = self.uglySide.call(ritual, self._valueOf(index), role)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  def _refuseNoLinkRow(self, index: QModelIndex) -> None:
+    """
+    Refuses an index that stands for no row of the model, an index that is
+    not valid among them, before 'data' hands it to Qt. Written by hand on
+    2026-12-07: Qt's 'QPdfLinkModel::data' reads the link at the row of the
+    index without looking whether there is one, and the process ends there.
+
+    Raises
+    ------
+
+    IndexError
+      'index' stands for no row of the model.
+    """
+    from ..QtCore import QModelIndex
+    #  Qt's own count of the links, which 'data' reads, never a
+    #  'rowCount' a Python class built on this one gives instead.
+    row = index.row()
+    count = QPdfLinkModel.rowCount(self, QModelIndex())
+    if not index.isValid() or not 0 <= row < count:
+      infoSpec = """Qt's 'QPdfLinkModel::data' reads the link at the row of
+      the index, and this model has no row %d: it has %d links."""
+      raise IndexError(' '.join((infoSpec % (row, count)).split()))
 
   def page(self) -> int:
     """

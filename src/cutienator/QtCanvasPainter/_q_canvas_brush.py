@@ -4,7 +4,9 @@ QCanvasBrush binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCanvasPainter/qcanvasbrush.h, Qt 6.12.0. Changes made here are lost.
+#  QtCanvasPainter/qcanvasbrush.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,7 +41,7 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCanvasBrush that has a ritual and that Python can
   call so far, 5 names in all: 'swap', 'type', '__eq__', '__ne__',
-  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +72,13 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasBrush back gives a copy the ritual made for
     Python, in a new cute QCanvasBrush.
+  - Qt's brushes of other classes, QCanvasBoxShadow, QCanvasCustomBrush,
+    QCanvasGradient (and the gradients built on it), QCanvasGridPattern and
+    QCanvasImagePattern, make a QCanvasBrush, as their 'operator
+    QCanvasBrush()' does in C++: 'QCanvasBrush(gradient)' gives the brush,
+    made at once, and every function taking a QCanvasBrush takes such a
+    brush as well, as 'painter.setFillStyle(gradient)'. Written by hand on
+    2026-12-07.
   """
 
   #  The enums Qt writes inside QCanvasBrush, each a class in here as in C++,
@@ -103,6 +112,15 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanvasBrush'
+
+  #  What C++ makes a QCanvasBrush of, unasked, where a QCanvasBrush is
+  #  taken. Written by hand on 2026-12-07: Qt's brushes of other classes,
+  #  whose 'operator QCanvasBrush()' C++ calls unasked. A call given one of
+  #  these where a QCanvasBrush is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = (
+      'QCanvasBoxShadow', 'QCanvasCustomBrush', 'QCanvasGradient',
+      'QCanvasGridPattern', 'QCanvasImagePattern',
+  )
 
   #  Qt's '~QCanvasBrush()'. Naming it makes this a value class: Python owns
   #  every C++ QCanvasBrush behind a cute one, and removes it by this ritual.
@@ -295,6 +313,62 @@ class QCanvasBrush(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter', 'ritual_ZN12QCanvasBrushC1ERKS_',
         self._valueOf(brush),
     ))
+
+  @overload(WAIT['QCanvasBoxShadow'])
+  @overload(WAIT['QCanvasCustomBrush'])
+  @overload(WAIT['QCanvasGradient'])
+  @overload(WAIT['QCanvasGridPattern'])
+  @overload(WAIT['QCanvasImagePattern'])
+  def __init__(self, brush: object) -> None:
+    """
+    Makes the QCanvasBrush a brush of another class stands for, as C++
+    makes it with that class's 'operator QCanvasBrush() const', as Qt's
+    'QCanvasBrush QCanvasGradient::operator QCanvasBrush() const':
+    'QCanvasBrush(gradient)'. Written by hand on 2026-12-07, on the ritual
+    of the operator in the ritual file of the brush's class.
+
+    The QCanvasBrush is made at once, not at the first use, as in C++: the
+    brush it is made of may change before then.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradient.html#operator-QCanvasBrush
+
+    Parameters
+    ----------
+
+    brush : QCanvasBoxShadow, QCanvasCustomBrush, QCanvasGradient,
+      QCanvasGridPattern or QCanvasImagePattern
+      A gradient may be of a class built on QCanvasGradient, as
+      QCanvasLinearGradient. Qt reads it; it stays Python's own.
+    """
+    #  The ritual of each class's 'QCanvasBrush operator QCanvasBrush()
+    #  const', by the class of Qt.
+    operators = {
+        'QCanvasBoxShadow':
+            'ritual_ZNK16QCanvasBoxShadowcv12QCanvasBrushEv',
+        'QCanvasCustomBrush':
+            'ritual_ZNK18QCanvasCustomBrushcv12QCanvasBrushEv',
+        'QCanvasGradient':
+            'ritual_ZNKR15QCanvasGradientcv12QCanvasBrushEv',
+        'QCanvasGridPattern':
+            'ritual_ZNK18QCanvasGridPatterncv12QCanvasBrushEv',
+        'QCanvasImagePattern':
+            'ritual_ZNK19QCanvasImagePatterncv12QCanvasBrushEv',
+    }
+    for cls in type(brush).__mro__:
+      name = operators.get(cls.__dict__.get('__qt_class__', None), None)
+      if name is not None:
+        break
+    else:
+      infoSpec = """QCanvasBrush is made of a QCanvasBoxShadow, a
+      QCanvasCustomBrush, a QCanvasGradient, a QCanvasGridPattern or a
+      QCanvasImagePattern, not of a '%s'."""
+      info = infoSpec % type(brush).__name__
+      raise TypeError(' '.join(info.split()))
+    self._noteCreation(QCanvasBrush, lambda: Rituals.callFrom(
+        'QtCanvasPainter', name, self._valueOf(brush),
+    ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

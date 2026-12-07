@@ -5,6 +5,14 @@
 //  'qvulkaninstance.h' makes, because without Vulkan's headers Qt
 //  declares no 'QVulkanLayer', 'QVulkanExtension' or 'QVulkanInstance'.
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-06: ritual_cute_platform_vulkan_layer_at,
+//  ritual_cute_platform_vulkan_extension_at,
+//  ritual_cute_platform_vulkan_set_debug_filters and
+//  ritual_cute_platform_vulkan_set_debug_utils_filters written by hand at
+//  the end of the file, and the two blocks RitualGenerator added on
+//  2026-12-02 put under '__has_include(<vulkan/vulkan.h>)' too, as the
+//  rest of the file: they name QPlatformVulkanInstance, which Qt declares
+//  only with Vulkan's headers. Kept by hand.
 #include <QtGui/qtguiglobal.h>
 #include <QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
@@ -18,6 +26,8 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <functional>
+#include <memory>
 
 //  A QPlatformVulkanInstance that Python can take functions over in. Every QPlatformVulkanInstance
 //  Python makes is one. Each function below asks the Python
@@ -425,7 +435,7 @@ void ritual_own_ZN23QPlatformVulkanInstance8endFrameEP7QWindow(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
 
 //  void QPlatformVulkanInstance::setDebugFilters(const
@@ -447,13 +457,13 @@ void ritual_own_ZN23QPlatformVulkanInstance20setDebugUtilsFiltersERK5QListISt8fu
 }
 
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-#if QT_CONFIG(vulkan)
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
 
 //  QPlatformVulkanInstancePrivate *QPlatformVulkanInstance::d_func()
@@ -576,4 +586,95 @@ void ritual_drop_QPlatformVulkanInstance__PFN_vkVoidFunction(
 }
 
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
-#endif  // QT_CONFIG(vulkan)
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Written by hand on 2026-12-06, for the cute QPlatformVulkanInstance:
+//  the rituals its functions 'supportedLayers', 'supportedExtensions',
+//  'setDebugFilters' and 'setDebugUtilsFilters' stand on. Under Qt's
+//  QT_CONFIG(vulkan) and '__has_include(<vulkan/vulkan.h>)', as the rest of
+//  the file: without Vulkan's headers Qt declares no QVulkanInstance,
+//  QVulkanLayer or QVulkanExtension.
+
+#if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  One layer of a 'QVulkanInfoVector<QVulkanLayer>', the vector the ritual
+//  of 'QPlatformVulkanInstance::supportedLayers() const' gave, written by
+//  hand on 2026-12-06: a new copy of the layer at 'index', for Python to
+//  own, and nullptr past the last one. QVulkanInfoVector has no cute
+//  class, so Python asks for one layer after the other from 0 and makes a
+//  list of them; nullptr tells it the end without a second ritual.
+extern "C" Q_DECL_EXPORT
+QVulkanLayer *ritual_cute_platform_vulkan_layer_at(
+    const QVulkanInfoVector<QVulkanLayer> *layers,
+    long long index) {
+  if (index < 0 || index >= layers->size())
+    return nullptr;
+  return new QVulkanLayer(layers->at(index));
+}
+
+//  One extension of a 'QVulkanInfoVector<QVulkanExtension>', the vector
+//  the ritual of 'QPlatformVulkanInstance::supportedExtensions() const'
+//  gave, written by hand on 2026-12-06, as
+//  ritual_cute_platform_vulkan_layer_at for a layer.
+extern "C" Q_DECL_EXPORT
+QVulkanExtension *ritual_cute_platform_vulkan_extension_at(
+    const QVulkanInfoVector<QVulkanExtension> *extensions,
+    long long index) {
+  if (index < 0 || index >= extensions->size())
+    return nullptr;
+  return new QVulkanExtension(extensions->at(index));
+}
+
+//  void QPlatformVulkanInstance::setDebugFilters(const
+//      QList<QVulkanInstance::DebugFilter> &filters), written by hand on
+//  2026-12-06: the list is made here of the 'count' functions of C at
+//  'filters', each a function Python made around a function of Python
+//  (by ctypes, as Qt's DebugFilter is a plain address of a function and
+//  holds nothing else), and handed to the instance, which keeps a copy.
+//  Python holds each function as long as the instance may call it.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_platform_vulkan_set_debug_filters(
+    QPlatformVulkanInstance *self,
+    const QVulkanInstance::DebugFilter *filters,
+    long long count) {
+  QList<QVulkanInstance::DebugFilter> list;
+  list.reserve(qsizetype(count));
+  for (long long i = 0; i < count; ++i)
+    list.append(filters[i]);
+  self->setDebugFilters(list);
+}
+
+//  void QPlatformVulkanInstance::setDebugUtilsFilters(const
+//      QList<QVulkanInstance::DebugUtilsFilter> &filters), written by hand
+//  on 2026-12-06: the list is made here of 'count' functors, one for each
+//  of the 'count' keys at 'keys', and handed to the instance, which keeps
+//  a copy. Qt calling a functor calls 'call' with its key, the two flags
+//  as their numbers and the message, and gives Qt what 'call' gives.
+//  Qt's DebugUtilsFilter is a std::function, which Qt copies as it sees
+//  fit; the shared pointer each functor holds calls 'drop' with the key
+//  when the last copy goes, so Python holds its function exactly as long
+//  as Qt may call it, as ExecutableItem.withCancel of QtTaskTree does.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_platform_vulkan_set_debug_utils_filters(
+    QPlatformVulkanInstance *self,
+    bool (*call)(void *, int, int, const void *),
+    void (*drop)(void *),
+    void *const *keys,
+    long long count) {
+  QList<QVulkanInstance::DebugUtilsFilter> list;
+  list.reserve(qsizetype(count));
+  for (long long i = 0; i < count; ++i) {
+    std::shared_ptr<void> held(keys[i], drop);
+    list.append(QVulkanInstance::DebugUtilsFilter(
+        [call, held](QVulkanInstance::DebugMessageSeverityFlags severity,
+                     QVulkanInstance::DebugMessageTypeFlags type,
+                     const void *message) -> bool {
+          return call(
+              held.get(), int(severity.toInt()), int(type.toInt()),
+              message);
+        }));
+  }
+  self->setDebugUtilsFilters(list);
+}
+
+#endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)

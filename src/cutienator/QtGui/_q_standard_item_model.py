@@ -5,7 +5,8 @@ QStandardItemModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'bindableSortRole', written by hand on 2026-12-04 and kept by hand; see
+#  'bindableSortRole', written by hand on 2026-12-04, and 'data',
+#  'setSortRole', written by hand on 2026-12-07 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -105,6 +106,11 @@ class QStandardItemModel(QAbstractItemModel):
   - Each name of Qt's QStandardItemModel that has no cute function yet,
     'bindableSortRole', holds a function that raises 'NotImplementedError',
     and its docstring says why.
+  - Where Qt declares 'int role', 'data' and 'setSortRole' take a member of
+    'Qt.ItemDataRole', as 'model.data(index, Qt.ToolTipRole)', and a whole
+    number, as a role of a program's own, 'Qt.UserRole + 1': written by
+    hand on 2026-12-07. A number out of the range of Qt's 'int' raises
+    'OverflowError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,11 +392,61 @@ class QStandardItemModel(QAbstractItemModel):
     return self.uglySide.call(ritual, self._valueOf(parent))
 
   @overload(QModelIndex)
-  @overload(QModelIndex, int)
-  def data(self, index: QModelIndex, role: int = 0) -> QVariant:
+  @overload(QModelIndex, Qt.ItemDataRole)
+  def data(
+      self,
+      index: QModelIndex,
+      role: Qt.ItemDataRole = Qt.ItemDataRole.DisplayRole,
+  ) -> QVariant:
     """
     Calls Qt's 'QVariant QStandardItemModel::data(const QModelIndex &index,
-    int role) const'.
+    int role) const' with a role Qt names, as 'model.data(index,
+    Qt.ToolTipRole)'. Written by hand on 2026-12-07: Qt declares an 'int'
+    where its callers pass a member of 'Qt::ItemDataRole', and C++ makes
+    the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditemmodel.html#data
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : Qt.ItemDataRole
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.DisplayRole.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    if not isinstance(role, Qt.ItemDataRole):
+      #  A role given by its keyword reaches here as it is, since the
+      #  dispatcher sorts the arguments given by position only: sorted
+      #  again, by position, a whole number goes to the form of the
+      #  number, and what no form takes is refused.
+      return QStandardItemModel.data(self, index, role)
+    #  QVariant QStandardItemModel::data(const QModelIndex &index, int role)
+    #      const
+    ritual = 'ritual_ZNK18QStandardItemModel4dataERK11QModelIndexi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QStandardItemModel4dataERK11QModelIndexi'
+    address = self.uglySide.call(
+        ritual, self._valueOf(index), role.value,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QModelIndex, int)
+  def data(self, index: QModelIndex, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QStandardItemModel::data(const QModelIndex &index,
+    int role) const' with a role given by its number, as a role of a
+    program's own, 'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qstandarditemmodel.html#data
 
@@ -402,14 +458,26 @@ class QStandardItemModel(QAbstractItemModel):
       Python's own.
 
     role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is, a number of 32 bits with a sign.
 
     Returns
     -------
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
     """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QStandardItemModel::data' takes a role in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  QVariant QStandardItemModel::data(const QModelIndex &index, int role)
     #      const
     ritual = 'ritual_ZNK18QStandardItemModel4dataERK11QModelIndexi'
@@ -1231,10 +1299,34 @@ class QStandardItemModel(QAbstractItemModel):
         self._addressOf(item),
     )
 
+  @overload(Qt.ItemDataRole)
+  def setSortRole(self, role: Qt.ItemDataRole) -> None:
+    """
+    Calls Qt's 'void QStandardItemModel::setSortRole(int role)' with a
+    role Qt names, as 'model.setSortRole(Qt.EditRole)'. Written by hand on
+    2026-12-07: Qt declares an 'int' where its callers pass a member of
+    'Qt::ItemDataRole', and C++ makes the number of the member unasked.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstandarditemmodel.html#setSortRole
+
+    Parameters
+    ----------
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+    """
+    #  void QStandardItemModel::setSortRole(int role)
+    self.uglySide.call(
+        'ritual_ZN18QStandardItemModel11setSortRoleEi', role.value,
+    )
+
   @overload(int)
   def setSortRole(self, role: int) -> None:
     """
-    Calls Qt's 'void QStandardItemModel::setSortRole(int role)'.
+    Calls Qt's 'void QStandardItemModel::setSortRole(int role)' with a
+    role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qstandarditemmodel.html#setSortRole
@@ -1243,8 +1335,20 @@ class QStandardItemModel(QAbstractItemModel):
     ----------
 
     role : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
     """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QStandardItemModel::setSortRole' takes a role in
+      an 'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  void QStandardItemModel::setSortRole(int role)
     self.uglySide.call('ritual_ZN18QStandardItemModel11setSortRoleEi', role)
 

@@ -4,7 +4,11 @@ QTextDocument binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextdocument.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextdocument.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteHandProvider', '_cuteTakeProvider', 'defaultResourceProvider',
+#  'resourceProvider', 'setDefaultResourceProvider', 'setResourceProvider',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QChar, QMetaObject, QRectF, QRegularExpression, QSizeF
   from ..QtCore import QUrl, QVariant
@@ -61,7 +65,7 @@ class QTextDocument(QObject):
   -----------
 
   Every function of Qt's QTextDocument that has a ritual and that Python can
-  call so far, 98 names in all: 'metaObject', 'tr', 'clone', 'isEmpty',
+  call so far, 102 names in all: 'metaObject', 'tr', 'clone', 'isEmpty',
   'clear', 'setUndoRedoEnabled', 'isUndoRedoEnabled', 'isUndoAvailable',
   'isRedoAvailable', 'availableUndoSteps', 'availableRedoSteps', 'revision',
   'setDocumentLayout', 'documentLayout', 'setMetaInformation',
@@ -85,8 +89,9 @@ class QTextDocument(QObject):
   'undoAvailable', 'redoAvailable', 'undoCommandAdded',
   'modificationChanged', 'cursorPositionChanged', 'blockCountChanged',
   'baseUrlChanged', 'documentLayoutChanged', 'appendUndoItem', 'setModified',
-  'createObject', 'loadResource', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'createObject', 'loadResource', 'd_func', 'defaultResourceProvider',
+  'resourceProvider', 'setDefaultResourceProvider', 'setResourceProvider'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,17 +102,6 @@ class QTextDocument(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextDocument::~QTextDocument()': the destructor: Python never
     removes a C++ QTextDocument.
-  - Qt's 'QTextDocument::ResourceProvider QTextDocument::resourceProvider()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QTextDocument::setResourceProvider(const ResourceProvider
-    &provider)': names 'QTextDocument::ResourceProvider', which has no cute
-    class yet.
-  - Qt's 'QTextDocument::ResourceProvider
-    QTextDocument::defaultResourceProvider()': gives a type Python has no way
-    to take yet.
-  - Qt's 'void QTextDocument::setDefaultResourceProvider(const
-    ResourceProvider &provider)': names 'QTextDocument::ResourceProvider',
-    which has no cute class yet.
   - Qt's 'const QTextDocumentPrivate *QTextDocument::d_func() const': takes
     in Python what 'QTextDocumentPrivate *QTextDocument::d_func()' takes.
 
@@ -130,10 +124,14 @@ class QTextDocument(QObject):
   - Qt tells when it has removed the C++ QTextDocument. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QTextDocument that has no cute function yet,
-    'defaultResourceProvider', 'resourceProvider',
-    'setDefaultResourceProvider', 'setResourceProvider', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's resource providers, QTextDocument::ResourceProvider, a
+    std::function, are written by hand: 'setResourceProvider' and
+    'setDefaultResourceProvider' take any function of Python, called with
+    a QUrl and giving the resource, or None, as
+    'document.setResourceProvider(lambda url: QImage(...))'; Python holds
+    the function as long as Qt keeps it. 'resourceProvider' and
+    'defaultResourceProvider' give that function back, a function of
+    Python calling one of C++, or None.
   """
 
   #  The enums Qt writes inside QTextDocument, each a class in here as in
@@ -2369,51 +2367,304 @@ class QTextDocument(QObject):
     return QTextDocumentPrivate._cuteAt(address)
 
   @staticmethod
-  def defaultResourceProvider(*__, **_) -> Never:
+  def defaultResourceProvider() -> Optional[Callable]:
     """
-    Qt's 'QTextDocument::ResourceProvider
-    QTextDocument::defaultResourceProvider()': gives a type Python has no way
-    to take yet.
+    Calls Qt's 'QTextDocument::ResourceProvider
+    QTextDocument::defaultResourceProvider()': the function every document
+    without a provider of its own asks for a resource it cannot load
+    itself, as 'provider = QTextDocument.defaultResourceProvider()'.
+    Written by hand; see '_cuteTakeProvider'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextdocument.html#defaultResourceProvider
+
+    Returns
+    -------
+
+    Optional[Callable]
+      The function of Python 'setDefaultResourceProvider' was given, itself;
+      for one of C++, a function of Python calling it, which takes a QUrl
+      and gives a QVariant; None where there is none.
     """
-    raise NotImplementedError(
-        "'QTextDocument.defaultResourceProvider' has no cute function yet. "
-        "Qt's 'QTextDocument::ResourceProvider "
-        "QTextDocument::defaultResourceProvider()': gives a type Python has "
-        "no way to take yet.")
+    #  QTextDocument::ResourceProvider
+    #      QTextDocument::defaultResourceProvider()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN13QTextDocument23defaultResourceProviderEv')
+    return QTextDocument._cuteTakeProvider(address)
+
+  def resourceProvider(self) -> Optional[Callable]:
+    """
+    Calls Qt's 'QTextDocument::ResourceProvider
+    QTextDocument::resourceProvider() const': the function the document
+    asks for a resource it cannot load itself, as 'provider =
+    document.resourceProvider()'. Written by hand; see
+    '_cuteTakeProvider'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextdocument.html#resourceProvider
+
+    Returns
+    -------
+
+    Optional[Callable]
+      The function of Python 'setResourceProvider' was given, itself; for
+      one of C++, a function of Python calling it, which takes a QUrl and
+      gives a QVariant; None where there is none.
+    """
+    #  QTextDocument::ResourceProvider QTextDocument::resourceProvider()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13QTextDocument16resourceProviderEv')
+    return QTextDocument._cuteTakeProvider(address)
 
   @staticmethod
-  def resourceProvider(*__, **_) -> Never:
+  @overload(__import__('builtins').object)
+  def setDefaultResourceProvider(provider: Optional[Callable]) -> None:
     """
-    Qt's 'QTextDocument::ResourceProvider QTextDocument::resourceProvider()
-    const': gives a type Python has no way to take yet.
+    Calls Qt's 'void QTextDocument::setDefaultResourceProvider(const
+    ResourceProvider &provider)': hands Qt the function every document
+    without a provider of its own asks for a resource it cannot load
+    itself, as 'QTextDocument.setDefaultResourceProvider(lambda url:
+    ...)'. Written by hand; see '_cuteHandProvider'.
+
+    Qt keeps the function until it is handed another, and Python holds it
+    as long. Qt would keep it past the end of Python, so Python takes it
+    back as it ends: the function of Python cannot be called then.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextdocument.html#setDefaultResourceProvider
+
+    Parameters
+    ----------
+
+    provider : Optional[Callable]
+      Called with a QUrl, Python's own copy; gives the resource, as
+      '_cuteHandProvider' says. None is passed on as an empty
+      std::function: Qt then asks no function.
+
+    Raises
+    ------
+
+    TypeException
+      'provider' is neither None nor anything Python can call.
+
+    TypeError
+      'provider' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QTextDocument.resourceProvider' has no cute function yet. Qt's "
-        "'QTextDocument::ResourceProvider QTextDocument::resourceProvider() "
-        "const': gives a type Python has no way to take yet.")
+    #  The overload names Python's class of everything through
+    #  'builtins': 'object' in this class body is QTextDocument's own
+    #  method 'object'. No comment stands between the decorators, as
+    #  ClassGenerator keeps only the decorators right above the 'def'.
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import atexit
+
+    def send(call: Optional[int], drop: Optional[int], key: int) -> None:
+      """Hands the provider to Qt's function."""
+      #  void QTextDocument::setDefaultResourceProvider(const
+      #      ResourceProvider &provider)
+      Rituals.callFrom(
+          'QtGui', 'ritual_cute_text_document_set_default_resource_provider',
+          call, drop, key)
+
+    QTextDocument._cuteHandProvider(
+        'setDefaultResourceProvider', provider, send)
+    if provider is not None and not globals().get(
+        '__default_provider_reset__', False):
+      #  Qt's copy is a global of its own, removed after Python has ended,
+      #  when the function of Python can no longer be let go of.
+      globals()['__default_provider_reset__'] = True
+      atexit.register(QTextDocument.setDefaultResourceProvider, None)
+
+  @overload(__import__('builtins').object)
+  def setResourceProvider(self, provider: Optional[Callable]) -> None:
+    """
+    Calls Qt's 'void QTextDocument::setResourceProvider(const
+    ResourceProvider &provider)': hands the document the function it asks
+    for a resource it cannot load itself, as
+    'document.setResourceProvider(lambda url: ...)'. Written by hand; see
+    '_cuteHandProvider'.
+
+    The document keeps the function until it is handed another or is
+    removed, and so does a document 'clone' made of it; Python holds it
+    exactly as long.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextdocument.html#setResourceProvider
+
+    Parameters
+    ----------
+
+    provider : Optional[Callable]
+      Called with a QUrl, Python's own copy; gives the resource, as
+      '_cuteHandProvider' says. None is passed on as an empty
+      std::function: the document then asks the default provider.
+
+    Raises
+    ------
+
+    TypeException
+      'provider' is neither None nor anything Python can call.
+
+    TypeError
+      'provider' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
+    """
+    #  Python's class of everything in the overload, as for
+    #  'setDefaultResourceProvider'.
+
+    def send(call: Optional[int], drop: Optional[int], key: int) -> None:
+      """Hands the provider to Qt's function."""
+      #  void QTextDocument::setResourceProvider(const ResourceProvider
+      #      &provider)
+      self.uglySide.call(
+          'ritual_cute_text_document_set_resource_provider', call, drop,
+          key)
+
+    QTextDocument._cuteHandProvider('setResourceProvider', provider, send)
 
   @staticmethod
-  def setDefaultResourceProvider(*__, **_) -> Never:
-    """
-    Qt's 'void QTextDocument::setDefaultResourceProvider(const
-    ResourceProvider &provider)': names 'QTextDocument::ResourceProvider',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextDocument.setDefaultResourceProvider' has no cute function "
-        "yet. Qt's 'void QTextDocument::setDefaultResourceProvider(const "
-        "ResourceProvider &provider)': names "
-        "'QTextDocument::ResourceProvider', which has no cute class yet.")
+  def _cuteHandProvider(
+      taker: str,
+      provider: Optional[Callable],
+      send: Callable,
+  ) -> None:
+    """Hands Qt a resource provider of Python by 'send', for the function
+    of QTextDocument named 'taker': 'send' is called with the two
+    functions of C the provider of C++ calls, and the key of 'provider',
+    or with None, None and 0 for None. Written by hand.
+
+    Qt calls the provider with the URL of the resource, resolved against
+    the base URL of the document, where the document has none of that
+    URL and 'loadResource' gives none. The function is called with
+    Python's own copy of the URL, a QUrl, and gives the resource: a
+    QVariant, or anything 'QVariant.fromValue' takes, as a QImage, a
+    QPixmap, bytes for a QByteArray or a str for text; None for no
+    resource, an empty QVariant. What it raises is kept by
+    'Rituals.keepException' and raised where Python next comes back from
+    Qt, and Qt gets no resource; while an exception is kept, no provider
+    of Python is asked, and Qt gets no resource either.
+
+    The functions of C are made once and kept by the module, with each
+    function of Python by its key, which it is let go of by when Qt lets
+    go of the last copy of its std::function."""
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    import itertools
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    if provider is None:
+      send(None, None, 0)
+      return
+    if not callable(provider):
+      raise TypeException('provider', provider, Callable)
+    try:
+      signature = inspect.signature(provider)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(None)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QTextDocument::%s' takes a function it calls
+        with a QUrl, and %r cannot be called so: %s."""
+        info = infoSpec % (taker, provider, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__resource_providers__', None)
+    if state is None:
+      waiting = dict()
+
+      def call(key: int, url: int, answer: int) -> None:
+        """Asks a provider of Python for a resource, for Qt."""
+        from ..QtCore import QUrl, QVariant
+        try:
+          if Rituals.hasKeptException():
+            #  As 'keepException' says: while one is kept, Qt asks no
+            #  function of Python, and gets no resource. The copy of the
+            #  URL is removed here, in this 'try', and by no cute object:
+            #  the ritual raises the kept exception as it returns, which
+            #  is kept again below, where the removal by a cute object
+            #  going would raise it where nothing catches it.
+            Rituals.callFrom('QtCore', QUrl.__delete_ritual__, url)
+            return
+          given = waiting[key](QUrl._cuteOwning(url))
+          if given is None:
+            return
+          made = QVariant.fromValue(given)
+          Rituals.callFrom(
+              'QtGui', 'ritual_cute_resource_provider_answer', answer,
+              CuteMixin._valueOf(made))
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of a provider Qt lets go of."""
+        waiting.pop(key, None)
+
+      callShape = ctypes.CFUNCTYPE(
+          None, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (
+          waiting, callShape(call), dropShape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__resource_providers__', state)
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = provider
+    try:
+      send(
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it.
+      waiting.pop(key, None)
+      raise
 
   @staticmethod
-  def setResourceProvider(*__, **_) -> Never:
-    """
-    Qt's 'void QTextDocument::setResourceProvider(const ResourceProvider
-    &provider)': names 'QTextDocument::ResourceProvider', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QTextDocument.setResourceProvider' has no cute function yet. Qt's "
-        "'void QTextDocument::setResourceProvider(const ResourceProvider "
-        "&provider)': names 'QTextDocument::ResourceProvider', which has no "
-        "cute class yet.")
+  def _cuteTakeProvider(address: int) -> Optional[Callable]:
+    """Gives what stands for the copy of a resource provider at 'address'
+    a ritual gave, and removes the copy or leaves it to what it gives.
+    Written by hand: a provider Python handed over is its function of
+    Python, found by its key; one of C++ is a function of Python calling
+    it with a QUrl, and giving the QVariant it gives, a new cute QVariant
+    Python owns; the copy is removed when that function goes. An empty
+    one is None."""
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import weakref
+    from worktoy.waitaminute import TypeException
+    from ..QtCore import QUrl, QVariant
+    dropRitual = 'ritual_drop_QTextDocument__QTextDocument_ResourceProvider'
+    kept = False
+    try:
+      if not Rituals.callFrom(
+          'QtGui', 'ritual_cute_resource_provider_is_set', address):
+        return None
+      key = Rituals.callFrom(
+          'QtGui', 'ritual_cute_resource_provider_key', address)
+      if key is not None:
+        #  Held: the copy here holds it, as long as this call runs.
+        return globals()['__resource_providers__'][0][key]
+
+      def provider(url: QUrl) -> QVariant:
+        """Calls Qt's resource provider of C++ with 'url', and gives the
+        QVariant it gives."""
+        if not isinstance(url, QUrl):
+          raise TypeException('url', url, QUrl)
+        return QVariant._cuteOwning(Rituals.callFrom(
+            'QtGui', 'ritual_cute_resource_provider_call', address,
+            CuteMixin._valueOf(url)))
+
+      dropping = weakref.finalize(
+          provider, Rituals.callFrom, 'QtGui', dropRitual, address)
+      dropping.atexit = False
+      kept = True
+      return provider
+    finally:
+      if not kept:
+        Rituals.callFrom('QtGui', dropRitual, address)

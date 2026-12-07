@@ -87,6 +87,20 @@
     "ritual_drop_QVulkanInstance__PFN_vkVoidFunction": [
       "nothing", "address"
     ],
-    "ritual_drop_QVulkanInstance__VkSurfaceKHR": ["nothing", "address"]
+    "ritual_drop_QVulkanInstance__VkSurfaceKHR": ["nothing", "address"],
+    "ritual_cute_vulkan_error_code": ["int", "address"],
+    "ritual_cute_vulkan_vk_instance": ["unsigned long long", "address"],
+    "ritual_cute_vulkan_surface_for_window": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_vulkan_instance_proc_addr": [
+      "address", "address", "chars"
+    ],
+    "ritual_cute_vulkan_layer_count": ["long long", "address"],
+    "ritual_cute_vulkan_layer_at": ["address", "address", "long long"],
+    "ritual_cute_vulkan_extension_count": ["long long", "address"],
+    "ritual_cute_vulkan_extension_at": [
+      "address", "address", "long long"
+    ]
   }
 }

@@ -5,7 +5,8 @@ QWaylandQuickOutput binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandquickoutput.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'data', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -53,12 +54,12 @@ class QWaylandQuickOutput(QWaylandOutput):
   -----------
 
   Every function of Qt's QWaylandQuickOutput that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr',
+  Python can call so far, 17 names in all: 'metaObject', 'tr',
   'appendFunction', 'countFunction', 'atFunction', 'clearFunction', 'update',
   'automaticFrameCallback', 'setAutomaticFrameCallback', 'pickClickableItem',
   'updateStarted', 'automaticFrameCallbackChanged', 'initialize',
-  'classBegin', 'componentComplete', 'doFrameCallbacks'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
+  'classBegin', 'componentComplete', 'doFrameCallbacks', 'data'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QWaylandQuickOutput that Python can read are attributes, 3 in all:
   'm_children', 'm_updateScheduled', 'm_automaticFrameCallback'; see the
   section 'NAMESPACE'.
@@ -70,8 +71,6 @@ class QWaylandQuickOutput(QWaylandOutput):
     Qt's own inner workings.
   - Qt's 'int QWaylandQuickOutput::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQmlListProperty<QObject> QWaylandQuickOutput::data()': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -92,9 +91,9 @@ class QWaylandQuickOutput(QWaylandOutput):
   - Qt tells when it has removed the C++ QWaylandQuickOutput. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandQuickOutput that has no cute function yet,
-    'data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the output
+    alive; see 'QQmlListProperty'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,13 +642,26 @@ class QWaylandQuickOutput(QWaylandOutput):
     #  void QWaylandQuickOutput::doFrameCallbacks()
     self.uglySide.call('ritual_ZN19QWaylandQuickOutput16doFrameCallbacksEv')
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  def data(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QWaylandQuickOutput::data()': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject> QWaylandQuickOutput::data()': the
+    children QML declares inside the output, which Qt's 'appendFunction',
+    'countFunction', 'atFunction' and 'clearFunction' keep. Written by
+    hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandquickoutput.html#data
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this output alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QWaylandQuickOutput.data' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QWaylandQuickOutput::data()': gives a "
-        "type Python has no way to take yet.")
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QWaylandQuickOutput::data()
+    address = self.uglySide.call('ritual_ZN19QWaylandQuickOutput4dataEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtWaylandCompositor',
+        'ritual_drop_QWaylandQuickOutput__QQmlListProperty_QObject')

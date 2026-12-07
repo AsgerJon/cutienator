@@ -5,7 +5,9 @@ QHttpServerConfiguration binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtHttpServer/qhttpserverconfiguration.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_handSubnetList', '_readSubnetList', 'blacklist',
+#  'setBlacklist', 'setWhitelist', 'whitelist', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Any, Iterable, List, Never, Tuple
 
 
 class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
@@ -33,14 +35,15 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerConfiguration that has a ritual and that
-  Python can call so far, 21 names in all: 'swap', 'setRateLimitPerSecond',
+  Python can call so far, 25 names in all: 'swap', 'setRateLimitPerSecond',
   'rateLimitPerSecond', 'setMaximumConnectionsPerHost',
   'maximumConnectionsPerHost', 'setMaximumConnections', 'maximumConnections',
   'setKeepAliveTimeout', 'keepAliveTimeout', 'setMaximumUrlSize',
   'maximumUrlSize', 'setMaximumTotalHeaderSize', 'maximumTotalHeaderSize',
   'setMaximumHeaderFieldSize', 'maximumHeaderFieldSize',
   'setMaximumHeaderFieldCount', 'maximumHeaderFieldCount',
-  'setMaximumBodySize', 'maximumBodySize', '__eq__', '__ne__'. It can be made
+  'setMaximumBodySize', 'maximumBodySize', '__eq__', '__ne__',
+  'setWhitelist', 'whitelist', 'setBlacklist', 'blacklist'. It can be made
   from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -59,17 +62,14 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ QHttpServerConfiguration by it, and
     has no other use for it.
   - Qt's 'void QHttpServerConfiguration::setWhitelist(QSpan<const
-    std::pair<QHostAddress, int>> subnetList)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QSpan<const std::pair<QHostAddress, int>>
-    QHttpServerConfiguration::whitelist() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'void QHttpServerConfiguration::setBlacklist(QSpan<const
-    std::pair<QHostAddress, int>> subnetList)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QSpan<const std::pair<QHostAddress, int>>
-    QHttpServerConfiguration::blacklist() const': gives a type Python has no
-    way to take yet.
+    std::pair<QHostAddress, int>> subnetList)', 'QSpan<const
+    std::pair<QHostAddress, int>> QHttpServerConfiguration::whitelist()
+    const', 'void QHttpServerConfiguration::setBlacklist(QSpan<const
+    std::pair<QHostAddress, int>> subnetList)' and 'QSpan<const
+    std::pair<QHostAddress, int>> QHttpServerConfiguration::blacklist()
+    const': their rituals are not called: they take and give a QSpan, which
+    Python has no way to lay out or to read, and the four cute functions
+    are written by hand on rituals written by hand.
 
   What to expect
   --------------
@@ -83,9 +83,15 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHttpServerConfiguration back gives a copy the ritual
     made for Python, in a new cute QHttpServerConfiguration.
-  - Each name of Qt's QHttpServerConfiguration that has no cute function yet,
-    'blacklist', 'setBlacklist', 'setWhitelist', 'whitelist', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's functions taking and giving the subnets as a QSpan,
+    'setWhitelist', 'whitelist', 'setBlacklist' and 'blacklist', are
+    written by hand, on rituals written by hand: a subnet is a tuple of a
+    QHostAddress and its netmask, as 'config.setWhitelist([(address,
+    16)])'. Taken, the subnets are any iterable of sequences of two, each
+    copied by Qt; given, a list of Python of tuples, each address a copy
+    Python owns. What C++ refuses is refused with 'TypeException' or
+    'TypeError', a netmask no 'int' of C++ holds with 'OverflowError', and
+    never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,6 +463,85 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _readSubnetList(self, ritualName: str) -> List[Tuple[Any, int]]:
+    """
+    Copies out the subnets of the span Qt's 'whitelist' or 'blacklist'
+    gives, by the ritual of that name written by hand, for 'whitelist' and
+    'blacklist'. Written by hand. The ritual is handed room for the
+    subnets, an array of addresses and one of int: where the room is too
+    small it copies nothing and gives the count, and is asked again with
+    room for that many; else it writes a new QHostAddress, which Python
+    owns, and the netmask of each, and gives the count.
+    """
+    import ctypes
+    from ..QtNetwork import QHostAddress
+    room = 0
+    while True:
+      addresses = (ctypes.c_void_p * room)()
+      netmasks = (ctypes.c_int * room)()
+      count = self.uglySide.call(
+          ritualName, ctypes.addressof(addresses),
+          ctypes.addressof(netmasks), room,
+      )
+      if count <= room:
+        break
+      room = count
+    return [
+        (QHostAddress._cuteOwning(addresses[index]), netmasks[index])
+        for index in range(count)
+    ]
+
+  def _handSubnetList(self, ritualName: str, subnetList: Any) -> None:
+    """
+    Checks the subnets of an iterable and hands them to the ritual of that
+    name written by hand, for 'setWhitelist' and 'setBlacklist'. Written
+    by hand. Each subnet is a sequence of two, a QHostAddress and a whole
+    number C++'s 'int' holds; all are checked before anything reaches
+    C++. The ritual takes the addresses of the QHostAddress objects as an
+    array, the netmasks as an array of int, and their count; the subnets
+    taken hold the objects until it has run.
+    """
+    import ctypes
+    from collections.abc import Iterable, Sequence
+    from worktoy.waitaminute import TypeException
+    from ..QtNetwork import QHostAddress
+    try:
+      iterator = iter(subnetList)
+    except TypeError as typeError:
+      raise TypeException('subnetList', subnetList, Iterable) from typeError
+    #  Read apart from 'iter': what the iterable raises itself is its own.
+    subnets = [*iterator]
+    addresses, netmasks = [], []
+    for index, subnet in enumerate(subnets):
+      name = 'subnetList[%d]' % index
+      if isinstance(subnet, (str, bytes)) or not isinstance(
+          subnet, Sequence):
+        raise TypeException(name, subnet, tuple)
+      if len(subnet) != 2:
+        infoSpec = """Qt takes each subnet as a std::pair of a
+        QHostAddress and its netmask, and '%s' holds %d values."""
+        info = infoSpec % (name, len(subnet))
+        raise TypeError(' '.join(info.split()))
+      address, netmask = subnet[0], subnet[1]
+      if not isinstance(address, QHostAddress):
+        raise TypeException('%s[0]' % name, address, QHostAddress)
+      if isinstance(netmask, bool) or not isinstance(netmask, int):
+        raise TypeException('%s[1]' % name, netmask, int)
+      if not -2 ** 31 <= netmask < 2 ** 31:
+        infoSpec = """The netmask of '%s' is %d, and Qt takes it as an
+        'int' of C++, which holds -2147483648 to 2147483647."""
+        info = infoSpec % (name, netmask)
+        raise OverflowError(' '.join(info.split()))
+      addresses.append(self._valueOf(address))
+      netmasks.append(int(netmask))
+    count = len(subnets)
+    addressArray = (ctypes.c_void_p * count)(*addresses)
+    netmaskArray = (ctypes.c_int * count)(*netmasks)
+    self.uglySide.call(
+        ritualName, ctypes.addressof(addressArray),
+        ctypes.addressof(netmaskArray), count,
+    )
+
   def __copy__(self) -> QHttpServerConfiguration:
     """
     Gives a new QHttpServerConfiguration made by Qt's copy constructor: a C++
@@ -617,54 +702,135 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
         self._addressOf(other),
     )
 
-  @staticmethod
-  def blacklist(*__, **_) -> Never:
+  def blacklist(self) -> List[Tuple[QHostAddress, int]]:
     """
-    Qt's 'QSpan<const std::pair<QHostAddress, int>>
-    QHttpServerConfiguration::blacklist() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerConfiguration.blacklist' has no cute function yet. "
-        "Qt's 'QSpan<const std::pair<QHostAddress, int>> "
-        "QHttpServerConfiguration::blacklist() const': gives a type Python "
-        "has no way to take yet.")
+    Gives the subnets the server refuses, as Qt's
+    'QSpan<const std::pair<QHostAddress, int>>
+    QHttpServerConfiguration::blacklist() const'. Written by hand: Qt's
+    span is a view of the pairs the configuration holds, which Python has
+    no way to read; a ritual written by hand copies each out while the
+    configuration lives, see '_readSubnetList'.
 
-  @staticmethod
-  def setBlacklist(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerConfiguration::setBlacklist(QSpan<const
-    std::pair<QHostAddress, int>> subnetList)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerConfiguration.setBlacklist' has no cute function yet. "
-        "Qt's 'void QHttpServerConfiguration::setBlacklist(QSpan<const "
-        "std::pair<QHostAddress, int>> subnetList)': takes a type Python "
-        "has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverconfiguration.html#blacklist
 
-  @staticmethod
-  def setWhitelist(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerConfiguration::setWhitelist(QSpan<const
-    std::pair<QHostAddress, int>> subnetList)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerConfiguration.setWhitelist' has no cute function yet. "
-        "Qt's 'void QHttpServerConfiguration::setWhitelist(QSpan<const "
-        "std::pair<QHostAddress, int>> subnetList)': takes a type Python "
-        "has no way to hand over yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def whitelist(*__, **_) -> Never:
+    List[Tuple[QHostAddress, int]]
+      A list of Python, a tuple for each subnet: a new cute QHostAddress
+      around a copy of the address of the subnet, which Python owns, and
+      its netmask. Empty where Qt holds none. Changing it changes nothing
+      in the configuration.
     """
-    Qt's 'QSpan<const std::pair<QHostAddress, int>>
-    QHttpServerConfiguration::whitelist() const': gives a type Python has no
-    way to take yet.
+    return self._readSubnetList('ritual_cute_http_config_blacklist')
+
+  @overload(object)
+  def setBlacklist(self, subnetList: Iterable[Tuple[Any, int]]) -> None:
     """
-    raise NotImplementedError(
-        "'QHttpServerConfiguration.whitelist' has no cute function yet. "
-        "Qt's 'QSpan<const std::pair<QHostAddress, int>> "
-        "QHttpServerConfiguration::whitelist() const': gives a type Python "
-        "has no way to take yet.")
+    Sets the subnets the server refuses, as Qt's 'void
+    QHttpServerConfiguration::setBlacklist(QSpan<const
+    std::pair<QHostAddress, int>> subnetList)'. Written by hand: Qt's span
+    is a view of pairs lying one after the other in memory, which Python
+    has no way to lay out; a ritual written by hand lays them out and
+    hands Qt the span, see '_handSubnetList':
+
+      config.setBlacklist([(QHostAddress('10.0.0.0'), 8)])
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverconfiguration.html#setBlacklist
+
+    Parameters
+    ----------
+
+    subnetList : Iterable[Tuple[QHostAddress, int]]
+      Any iterable of Python, holding for each subnet a sequence of two:
+      a QHostAddress and the netmask, a whole number C++'s 'int' holds, as
+      'QHostAddress.parseSubnet' gives them in Qt. Qt keeps a copy of
+      each; Python keeps its own. An empty one leaves no subnet refused.
+
+    Raises
+    ------
+
+    TypeException
+      'subnetList' is no iterable, or a subnet holds something else than
+      a QHostAddress and a whole number (a bool or a float among them).
+
+    TypeError
+      A subnet is no sequence of two.
+
+    OverflowError
+      A netmask no 'int' of C++ holds.
+
+    Nothing reaches C++ when one of these is raised, and the configuration
+    keeps what it had.
+    """
+    self._handSubnetList(
+        'ritual_cute_http_config_set_blacklist', subnetList)
+
+  @overload(object)
+  def setWhitelist(self, subnetList: Iterable[Tuple[Any, int]]) -> None:
+    """
+    Sets the subnets the server takes requests from alone, as Qt's 'void
+    QHttpServerConfiguration::setWhitelist(QSpan<const
+    std::pair<QHostAddress, int>> subnetList)'. Written by hand: Qt's span
+    is a view of pairs lying one after the other in memory, which Python
+    has no way to lay out; a ritual written by hand lays them out and
+    hands Qt the span, see '_handSubnetList':
+
+      config.setWhitelist([(QHostAddress('192.168.0.0'), 16)])
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverconfiguration.html#setWhitelist
+
+    Parameters
+    ----------
+
+    subnetList : Iterable[Tuple[QHostAddress, int]]
+      Any iterable of Python, holding for each subnet a sequence of two:
+      a QHostAddress and the netmask, a whole number C++'s 'int' holds, as
+      'QHostAddress.parseSubnet' gives them in Qt. Qt keeps a copy of
+      each; Python keeps its own. An empty one lets every address in that
+      the blacklist does not refuse.
+
+    Raises
+    ------
+
+    TypeException
+      'subnetList' is no iterable, or a subnet holds something else than
+      a QHostAddress and a whole number (a bool or a float among them).
+
+    TypeError
+      A subnet is no sequence of two.
+
+    OverflowError
+      A netmask no 'int' of C++ holds.
+
+    Nothing reaches C++ when one of these is raised, and the configuration
+    keeps what it had.
+    """
+    self._handSubnetList(
+        'ritual_cute_http_config_set_whitelist', subnetList)
+
+  def whitelist(self) -> List[Tuple[QHostAddress, int]]:
+    """
+    Gives the subnets the server takes requests from alone, as Qt's
+    'QSpan<const std::pair<QHostAddress, int>>
+    QHttpServerConfiguration::whitelist() const'. Written by hand: Qt's
+    span is a view of the pairs the configuration holds, which Python has
+    no way to read; a ritual written by hand copies each out while the
+    configuration lives, see '_readSubnetList'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverconfiguration.html#whitelist
+
+    Returns
+    -------
+
+    List[Tuple[QHostAddress, int]]
+      A list of Python, a tuple for each subnet: a new cute QHostAddress
+      around a copy of the address of the subnet, which Python owns, and
+      its netmask. Empty where Qt holds none. Changing it changes nothing
+      in the configuration.
+    """
+    return self._readSubnetList('ritual_cute_http_config_whitelist')

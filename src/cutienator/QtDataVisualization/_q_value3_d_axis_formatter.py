@@ -5,7 +5,9 @@ QValue3DAxisFormatter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qvalue3daxisformatter.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'gridPositions', 'labelPositions', 'labelStrings',
+#  'subGridPositions', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,9 +20,9 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QLocale, QMetaObject
+  from ..QtCore import QList, QLocale, QMetaObject, QStringList
   from . import QValue3DAxis, QValue3DAxisFormatterPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -46,11 +48,12 @@ class QValue3DAxisFormatter(QObject):
   -----------
 
   Every function of Qt's QValue3DAxisFormatter that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr',
+  Python can call so far, 20 names in all: 'metaObject', 'tr',
   'setAllowNegatives', 'allowNegatives', 'setAllowZero', 'allowZero',
   'createNewInstance', 'recalculate', 'stringForValue', 'positionAt',
-  'valueAt', 'populateCopy', 'markDirty', 'axis', 'setLocale', 'locale'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'valueAt', 'populateCopy', 'markDirty', 'axis', 'gridPositions',
+  'subGridPositions', 'labelPositions', 'labelStrings', 'setLocale',
+  'locale'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +64,6 @@ class QValue3DAxisFormatter(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QValue3DAxisFormatter::~QValue3DAxisFormatter()': the destructor:
     Python never removes a C++ QValue3DAxisFormatter.
-  - Qt's 'QList<float> &QValue3DAxisFormatter::gridPositions() const': gives
-    'QList<float>', which has no cute class yet.
-  - Qt's 'QList<float> &QValue3DAxisFormatter::subGridPositions() const':
-    gives 'QList<float>', which has no cute class yet.
-  - Qt's 'QList<float> &QValue3DAxisFormatter::labelPositions() const': gives
-    'QList<float>', which has no cute class yet.
-  - Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': gives
-    'QList<QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -89,10 +84,11 @@ class QValue3DAxisFormatter(QObject):
   - Qt tells when it has removed the C++ QValue3DAxisFormatter. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QValue3DAxisFormatter that has no cute function yet,
-    'gridPositions', 'labelPositions', 'labelStrings', 'subGridPositions',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - 'gridPositions', 'subGridPositions', 'labelPositions' and
+    'labelStrings' give the cute list standing at Qt's own list in the
+    formatter, as Qt gives the list itself: a change made through it is
+    made in Qt's list. The list holds the formatter, and is not to be used
+    once Qt removed the formatter.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -612,46 +608,116 @@ class QValue3DAxisFormatter(QObject):
         'ritual_ZN21QValue3DAxisFormatter9markDirtyEb', labelsChange,
     )
 
-  @staticmethod
-  def gridPositions(*__, **_) -> Never:
+  def gridPositions(self) -> QList['float']:
     """
-    Qt's 'QList<float> &QValue3DAxisFormatter::gridPositions() const': gives
-    'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.gridPositions' has no cute function yet. "
-        "Qt's 'QList<float> &QValue3DAxisFormatter::gridPositions() const': "
-        "gives 'QList<float>', which has no cute class yet.")
+    Calls Qt's 'QList<float> &QValue3DAxisFormatter::gridPositions() const'.
 
-  @staticmethod
-  def labelPositions(*__, **_) -> Never:
-    """
-    Qt's 'QList<float> &QValue3DAxisFormatter::labelPositions() const': gives
-    'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.labelPositions' has no cute function yet. "
-        "Qt's 'QList<float> &QValue3DAxisFormatter::labelPositions() "
-        "const': gives 'QList<float>', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#gridPositions
 
-  @staticmethod
-  def labelStrings(*__, **_) -> Never:
-    """
-    Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': gives
-    'QList<QString>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.labelStrings' has no cute function yet. "
-        "Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': "
-        "gives 'QList<QString>', which has no cute class yet.")
+    Qt gives its own list, which 'recalculate' fills: the places of the
+    grid lines, from 0 to 1. A formatter of Python built on this one fills
+    it in its own 'recalculate' through the list given here.
 
-  @staticmethod
-  def subGridPositions(*__, **_) -> Never:
+    Returns
+    -------
+
+    QList['float']
+      The cute list standing at Qt's own list of Qt's 'float', which
+      stays Qt's: a change made through it, as 'append', is made in Qt's
+      list. It holds this formatter, so the list is never left without
+      it; it is not to be used once Qt removed the formatter, as an axis
+      given another formatter removes its own.
     """
-    Qt's 'QList<float> &QValue3DAxisFormatter::subGridPositions() const':
-    gives 'QList<float>', which has no cute class yet.
+    #  QList<float> &QValue3DAxisFormatter::gridPositions() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QValue3DAxisFormatter13gridPositionsEv',
+    )
+    from ..QtCore import QList
+    return QList['float']._cuteInside(address, self)
+
+  def labelPositions(self) -> QList['float']:
     """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.subGridPositions' has no cute function yet. "
-        "Qt's 'QList<float> &QValue3DAxisFormatter::subGridPositions() "
-        "const': gives 'QList<float>', which has no cute class yet.")
+    Calls Qt's 'QList<float> &QValue3DAxisFormatter::labelPositions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#labelPositions
+
+    Qt gives its own list, which 'recalculate' fills: the places of the
+    labels, from 0 to 1. A formatter of Python built on this one fills it
+    in its own 'recalculate' through the list given here.
+
+    Returns
+    -------
+
+    QList['float']
+      The cute list standing at Qt's own list of Qt's 'float', which
+      stays Qt's: a change made through it, as 'append', is made in Qt's
+      list. It holds this formatter, so the list is never left without
+      it; it is not to be used once Qt removed the formatter, as an axis
+      given another formatter removes its own.
+    """
+    #  QList<float> &QValue3DAxisFormatter::labelPositions() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QValue3DAxisFormatter14labelPositionsEv',
+    )
+    from ..QtCore import QList
+    return QList['float']._cuteInside(address, self)
+
+  def labelStrings(self) -> QStringList:
+    """
+    Calls Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#labelStrings
+
+    Qt gives its own list, which 'recalculate' fills: the text of each
+    label. A formatter of Python built on this one fills it in its own
+    'recalculate' through the list given here.
+
+    Returns
+    -------
+
+    QStringList
+      The cute list standing at Qt's own list of text, which stays Qt's:
+      a change made through it, as 'append', is made in Qt's list. It
+      holds this formatter, so the list is never left without it; it is
+      not to be used once Qt removed the formatter, as an axis given
+      another formatter removes its own.
+    """
+    #  QStringList &QValue3DAxisFormatter::labelStrings() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QValue3DAxisFormatter12labelStringsEv',
+    )
+    from ..QtCore import QStringList
+    return QStringList._cuteInside(address, self)
+
+  def subGridPositions(self) -> QList['float']:
+    """
+    Calls Qt's 'QList<float> &QValue3DAxisFormatter::subGridPositions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#subGridPositions
+
+    Qt gives its own list, which 'recalculate' fills: the places of the
+    lines between the grid lines, from 0 to 1. A formatter of Python built
+    on this one fills it in its own 'recalculate' through the list given
+    here.
+
+    Returns
+    -------
+
+    QList['float']
+      The cute list standing at Qt's own list of Qt's 'float', which
+      stays Qt's: a change made through it, as 'append', is made in Qt's
+      list. It holds this formatter, so the list is never left without
+      it; it is not to be used once Qt removed the formatter, as an axis
+      given another formatter removes its own.
+    """
+    #  QList<float> &QValue3DAxisFormatter::subGridPositions() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QValue3DAxisFormatter16subGridPositionsEv',
+    )
+    from ..QtCore import QList
+    return QList['float']._cuteInside(address, self)

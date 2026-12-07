@@ -5,7 +5,8 @@ QWebEngineView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineWidgets/qwebengineview.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'findText', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from ..QtWidgets import QWidget
 from ..QtWebEngineCore import QWebEnginePage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QByteArray, QEvent, QMetaObject, QSize, QUrl
   from ..QtGui import QAction, QCloseEvent, QContextMenuEvent
@@ -70,7 +71,7 @@ class QWebEngineView(QWidget):
   -----------
 
   Every function of Qt's QWebEngineView that has a ritual and that Python can
-  call so far, 54 names in all: 'metaObject', 'tr', 'forPage', 'page',
+  call so far, 55 names in all: 'metaObject', 'tr', 'forPage', 'page',
   'setPage', 'load', 'setHtml', 'setContent', 'history', 'title', 'setUrl',
   'url', 'iconUrl', 'icon', 'hasSelection', 'selectedText', 'pageAction',
   'triggerPageAction', 'zoomFactor', 'setZoomFactor', 'sizeHint', 'settings',
@@ -81,8 +82,8 @@ class QWebEngineView(QWidget):
   'pdfPrintingFinished', 'printRequested', 'printRequestedByFrame',
   'printFinished', 'createWindow', 'contextMenuEvent', 'event', 'showEvent',
   'hideEvent', 'closeEvent', 'dragEnterEvent', 'dragLeaveEvent',
-  'dragMoveEvent', 'dropEvent', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'dragMoveEvent', 'dropEvent', 'd_func', 'findText'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,10 +94,6 @@ class QWebEngineView(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineView::~QWebEngineView()': the destructor: Python never
     removes a C++ QWebEngineView.
-  - Qt's 'void QWebEngineView::findText(const QString &subString,
-    QWebEnginePage::FindFlags options, const std::function<void (const
-    QWebEngineFindTextResult &)> &resultCallback)': names 'std::function<void
-    (const QWebEngineFindTextResult &)>', which has no cute class yet.
   - Qt's 'void QWebEngineView::printToPdf(const std::function<void (const
     QByteArray &)> &resultCallback, const QPageLayout &layout, const
     QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
@@ -123,9 +120,11 @@ class QWebEngineView(QWidget):
   - Qt tells when it has removed the C++ QWebEngineView. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineView that has no cute function yet,
-    'findText', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'findText', taking a std::function, is written by hand: it takes
+    any function of Python, called with the result, a
+    QWebEngineFindTextResult, as 'view.findText("cute",
+    QWebEnginePage.FindFlags(), lambda result: ...)', and Python holds it as
+    long as Qt keeps it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1419,18 +1418,138 @@ class QWebEngineView(QWidget):
     #  QWebEngineViewPrivate *QWebEngineView::d_func()
     return self.uglySide.call('ritual_ZN14QWebEngineView6d_funcEv')
 
-  @staticmethod
-  def findText(*__, **_) -> Never:
+  @overload(str)
+  @overload(str, QWebEnginePage.FindFlags)
+  @overload(str, QWebEnginePage.FindFlags, object)
+  def findText(
+      self,
+      subString: str,
+      options: QWebEnginePage.FindFlags = QWebEnginePage.FindFlags(),
+      resultCallback: Optional[Callable] = None,
+  ) -> None:
     """
-    Qt's 'void QWebEngineView::findText(const QString &subString,
-    QWebEnginePage::FindFlags options, const std::function<void (const
-    QWebEngineFindTextResult &)> &resultCallback)': names 'std::function<void
-    (const QWebEngineFindTextResult &)>', which has no cute class yet.
+    Searches the page for a text, and hands a function of Python the
+    result, as Qt's 'void QWebEngineView::findText(const QString
+    &subString, QWebEnginePage::FindFlags options, const std::function<void
+    (const QWebEngineFindTextResult &)> &resultCallback)' does with a
+    function of C++: 'view.findText("cute", QWebEnginePage.FindFlags(),
+    lambda result: print(result.numberOfMatches()))'. Written by hand: a
+    ritual written by hand runs Qt's function with a functor of C++ that
+    calls the function of Python.
+
+    Qt returns at once, and calls the function once the search has
+    ended, with Python's own copy of the result, a
+    QWebEngineFindTextResult. What the function raises is kept by
+    'Rituals.keepException' and raised where Python next comes back from
+    Qt; while an exception is kept, the function is not called. Qt keeps
+    the function until it has called it, or until it lets go of the
+    search, and Python holds it exactly as long.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebengineview.html#findText
+
+    Parameters
+    ----------
+
+    subString : str
+      Passed on as it is: a QString is made of it for the call. An empty
+      one ends the search, as Qt says.
+
+    options : QWebEnginePage.FindFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      QWebEnginePage.FindFlags().
+
+    resultCallback : Optional[Callable]
+      Called with the result. May be left out, as in Qt, or None: Qt then
+      hands the result to nothing.
+
+    Raises
+    ------
+
+    TypeException
+      'resultCallback' is neither None nor anything Python can call.
+
+    TypeError
+      'resultCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QWebEngineView.findText' has no cute function yet. Qt's 'void "
-        "QWebEngineView::findText(const QString &subString, "
-        "QWebEnginePage::FindFlags options, const std::function<void (const "
-        "QWebEngineFindTextResult &)> &resultCallback)': names "
-        "'std::function<void (const QWebEngineFindTextResult &)>', which "
-        "has no cute class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    import itertools
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    #  void QWebEngineView::findText(const QString &subString,
+    #      QWebEnginePage::FindFlags options, const std::function<void (const
+    #      QWebEngineFindTextResult &)> &resultCallback)
+    ritual = 'ritual_cute_web_engine_view_find_text'
+    if resultCallback is None:
+      self.uglySide.call(ritual, subString, options.value, None, None, None)
+      return
+    if not callable(resultCallback):
+      raise TypeException('resultCallback', resultCallback, Callable)
+    try:
+      signature = inspect.signature(resultCallback)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(None)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QWebEngineView::findText' takes a function it
+        calls with the result, and %r cannot be called so: %s."""
+        info = infoSpec % (resultCallback, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__find_text_functions__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  the function of each call by its key, the two functions of C
+      #  every such functor calls, and the next key.
+      waiting = dict()
+
+      def call(key: int, result: int) -> None:
+        """Hands a function of Python the result of its search, for Qt."""
+        from ..QtWebEngineCore import QWebEngineFindTextResult
+        try:
+          if Rituals.hasKeptException():
+            #  No copy either: removing one would raise the exception.
+            return
+          #  QWebEngineFindTextResult::QWebEngineFindTextResult(const
+          #      QWebEngineFindTextResult &other)
+          given = QWebEngineFindTextResult._cuteOwning(Rituals.callFrom(
+              'QtWebEngineCore',
+              'ritual_ZN24QWebEngineFindTextResultC1ERKS_', result))
+          waiting[key](given)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of a function Qt lets go of."""
+        waiting.pop(key, None)
+
+      callShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (
+          waiting, callShape(call), dropShape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__find_text_functions__', state)
+    #  Asked before the function is held: asking runs a ritual, which
+    #  raises 'RuntimeError' for a view Qt removed, or an exception kept,
+    #  and Qt then takes nothing.
+    address = self.uglySide.getAddress()
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = resultCallback
+    try:
+      Rituals.callFrom(
+          'QtWebEngineWidgets', ritual, address, subString, options.value,
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it. What
+      #  else is raised is raised after Qt took the functor, as an
+      #  exception kept, and Qt lets go of it by 'drop'.
+      waiting.pop(key, None)
+      raise

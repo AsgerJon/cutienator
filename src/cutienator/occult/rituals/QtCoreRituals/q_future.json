@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole, and kept by hand: see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_future_void_new": ["address"],
+    "ritual_cute_future_void_of": ["address", "address"],
+    "ritual_cute_future_base_void": ["address", "address"],
+    "ritual_cute_future_void_drop": ["nothing", "address"],
+    "ritual_cute_future_wait_for_finished": ["bool", "address"]
+  }
+}

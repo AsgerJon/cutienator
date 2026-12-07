@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qabstractnetworkcache.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qabstractnetworkcache.h, Qt 6.12.0. Changes made here are
+//  lost, save ritual_cute_cache_meta_data_raw_headers and
+//  ritual_cute_cache_meta_data_set_raw_headers, written by hand on
+//  2026-12-07 and kept by hand, at the end of the file; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qabstractnetworkcache.h>
 #include <QtCore/qurl.h>
 #include <QtNetwork/qhttpheaders.h>
@@ -197,4 +201,42 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QNetworkCacheMetaData__QNetworkCacheMetaData_AttributesMap(
     QNetworkCacheMetaData::AttributesMap *self) {
   delete self;
+}
+
+//  RawHeaderList QNetworkCacheMetaData::rawHeaders() const, written by
+//  hand on 2026-12-07, for QNetworkCacheMetaData.rawHeaders: Qt's pairs
+//  as one QList<QByteArray>, each name followed by its value, as a list
+//  of std::pair has no cute class and a QByteArrayList has (as
+//  QHttpHeaders.toListOfPairs has them). Python reads it as a cute
+//  QByteArrayList, pairs the arrays up again, and removes it.
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_cute_cache_meta_data_raw_headers(
+    const QNetworkCacheMetaData *self) {
+  const QNetworkCacheMetaData::RawHeaderList pairs = self->rawHeaders();
+  QList<QByteArray> *flat = new QList<QByteArray>();
+  flat->reserve(pairs.size() * 2);
+  for (const QNetworkCacheMetaData::RawHeader &pair : pairs) {
+    flat->append(pair.first);
+    flat->append(pair.second);
+  }
+  return flat;
+}
+
+//  void QNetworkCacheMetaData::setRawHeaders(const RawHeaderList
+//  &headers), written by hand on 2026-12-07, for
+//  QNetworkCacheMetaData.setRawHeaders: the pairs handed over as one
+//  QList<QByteArray>, each name followed by its value, made into Qt's
+//  list of pairs here. Python makes the QByteArrayList of the pairs it was
+//  given, and hands over only an even number of arrays; a last one alone
+//  would be left out.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_cache_meta_data_set_raw_headers(
+    QNetworkCacheMetaData *self,
+    const QList<QByteArray> *flat) {
+  QNetworkCacheMetaData::RawHeaderList pairs;
+  pairs.reserve(flat->size() / 2);
+  for (qsizetype index = 0; index + 1 < flat->size(); index += 2)
+    pairs.append(QNetworkCacheMetaData::RawHeader(
+        flat->at(index), flat->at(index + 1)));
+  self->setRawHeaders(pairs);
 }

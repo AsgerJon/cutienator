@@ -4,7 +4,9 @@ QtTaskTree::If binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost, save
+#  'condition', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,8 +31,8 @@ class If(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::If that has a ritual and that Python can
-  call so far, 1 name in all: 'swap'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  call so far, 2 names in all: 'swap', 'condition'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,10 +48,9 @@ class If(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 10 functions Qt declares: 2 leans on
-  'QExplicitlySharedDataPointer<QtTaskTree; 1 a template; 1 Qt's library has
-  no name for it, and its code in Qt's source does not compile apart from its
-  file.
+  3 of the 10 functions Qt declares: 2 leans on
+  'QExplicitlySharedDataPointer<QtTaskTree; 1 a template. 'condition', which
+  Qt's library has no name for, has a ritual written by hand.
 
   What to expect
   --------------
@@ -62,9 +63,9 @@ class If(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtTaskTree::If.
-  - Each name of Qt's QtTaskTree::If that has no cute function yet,
-    'condition', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's private 'condition', which its library carries under no name, is
+    written by hand: a ritual written by hand calls a copy of Qt's code,
+    and 'item.condition()' gives a copy of the item, which Python owns.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,17 +187,24 @@ class If(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QtTaskTree2If4swapERS0_', self._addressOf(other),
     )
 
-  @staticmethod
-  def condition(*__, **_) -> Never:
+  def condition(self) -> QtTaskTree.ExecutableItem:
     """
-    Qt's 'ExecutableItem QtTaskTree::If::condition() const': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'constT' (aka
-    'QtTaskTree::IfPrivate').
+    Calls Qt's 'ExecutableItem QtTaskTree::If::condition() const', which
+    gives the item the 'If' was made of, whose result picks the branch.
+    Written by hand: the function is private, and Qt's library has no name
+    for it, so the ritual 'ritual_cute_if_condition', written by hand, calls
+    a copy of Qt's code, which stands after the copy of Qt's private class
+    'IfPrivate' in the ritual file, as it holds what it reads.
+
+    Qt's own words: Qt documents no private function.
+
+    Returns
+    -------
+
+    QtTaskTree.ExecutableItem
+      A new cute QtTaskTree::ExecutableItem around the copy the ritual made.
+      Python owns it.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.If.condition' has no cute function yet. Qt's "
-        "'ExecutableItem QtTaskTree::If::condition() const': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: member access into incomplete type 'constT' "
-        "(aka 'QtTaskTree::IfPrivate').")
+    #  ExecutableItem QtTaskTree::If::condition() const
+    address = self.uglySide.call('ritual_cute_if_condition')
+    return QtTaskTree.ExecutableItem._cuteOwning(address)

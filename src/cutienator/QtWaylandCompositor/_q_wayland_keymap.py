@@ -5,7 +5,8 @@ QWaylandKeymap binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandkeymap.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'data', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,14 +42,14 @@ class QWaylandKeymap(QObject):
   -----------
 
   Every function of Qt's QWaylandKeymap that has a ritual and that Python can
-  call so far, 22 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 23 names in all: 'metaObject', 'tr', 'd_func',
   'appendFunction', 'countFunction', 'atFunction', 'clearFunction', 'layout',
   'setLayout', 'variant', 'setVariant', 'options', 'setOptions', 'rules',
   'setRules', 'model', 'setModel', 'layoutChanged', 'variantChanged',
-  'optionsChanged', 'rulesChanged', 'modelChanged'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QWaylandKeymap
-  that Python can read are attributes, 1 in all: 'm_children'; see the
-  section 'NAMESPACE'.
+  'optionsChanged', 'rulesChanged', 'modelChanged', 'data'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWaylandKeymap that Python can read are attributes, 1 in all:
+  'm_children'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +60,6 @@ class QWaylandKeymap(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'const QWaylandKeymapPrivate *QWaylandKeymap::d_func() const': takes
     in Python what 'QWaylandKeymapPrivate *QWaylandKeymap::d_func()' takes.
-  - Qt's 'QQmlListProperty<QObject> QWaylandKeymap::data()': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -81,9 +80,9 @@ class QWaylandKeymap(QObject):
   - Qt tells when it has removed the C++ QWaylandKeymap. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandKeymap that has no cute function yet, 'data',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the keymap
+    alive; see 'QQmlListProperty'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -671,13 +670,26 @@ class QWaylandKeymap(QObject):
     #  void QWaylandKeymap::modelChanged()
     self.uglySide.call('ritual_ZN14QWaylandKeymap12modelChangedEv')
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  def data(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QWaylandKeymap::data()': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject> QWaylandKeymap::data()': the
+    children QML declares inside the keymap, which Qt's 'appendFunction',
+    'countFunction', 'atFunction' and 'clearFunction' keep. Written by
+    hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandkeymap.html#data
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this keymap alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QWaylandKeymap.data' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QWaylandKeymap::data()': gives a type "
-        "Python has no way to take yet.")
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QWaylandKeymap::data()
+    address = self.uglySide.call('ritual_ZN14QWaylandKeymap4dataEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtWaylandCompositor',
+        'ritual_drop_QWaylandKeymap__QQmlListProperty_QObject')

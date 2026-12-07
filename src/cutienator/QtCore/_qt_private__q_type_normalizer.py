@@ -4,7 +4,10 @@ QtPrivate::QTypeNormalizer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost, save
+#  '_runOnTypeText', 'normalizeIntegerTypes', 'skipQtNamespace',
+#  'skipStructClassOrEnum', 'skipToken', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -40,12 +43,14 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QTypeNormalizer that has a ritual and
-  that Python can call so far, 11 names in all: 'is_ident_char', 'is_space',
-  'is_number', 'starts_with_token', 'skipString', 'skipTemplate', 'append',
-  'replaceLast', 'appendStr', 'normalizeTypeFromSignature', 'normalizeType'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QtPrivate::QTypeNormalizer that Python can read are attributes, 3 in
-  all: 'output', 'len', 'last'; see the section 'NAMESPACE'.
+  that Python can call so far, 15 names in all: 'is_ident_char', 'is_space',
+  'is_number', 'starts_with_token', 'skipToken', 'skipString',
+  'skipTemplate', 'append', 'replaceLast', 'appendStr',
+  'normalizeIntegerTypes', 'skipStructClassOrEnum', 'skipQtNamespace',
+  'normalizeTypeFromSignature', 'normalizeType'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's
+  QtPrivate::QTypeNormalizer that Python can read are attributes, 3 in all:
+  'output', 'len', 'last'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,12 +62,6 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     a data member of a type Python has no way to hand over yet.
   - Qt's 'writes the data member char QtPrivate::QTypeNormalizer::last': a
     data member of a type Python has no way to hand over yet.
-
-  What has no ritual
-  ------------------
-
-  4 of the 18 functions Qt declares: 4 takes or gives a type that cannot be
-  passed yet.
 
   What to expect
   --------------
@@ -76,10 +75,13 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::QTypeNormalizer back gives a copy the
     ritual made for Python, in a new cute QtPrivate::QTypeNormalizer.
-  - Each name of Qt's QtPrivate::QTypeNormalizer that has no cute function
-    yet, 'normalizeIntegerTypes', 'skipQtNamespace', 'skipStructClassOrEnum',
-    'skipToken', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's functions moving a 'const char *&' through a range of text,
+    'normalizeIntegerTypes', 'skipQtNamespace', 'skipStructClassOrEnum',
+    'skipToken', are written by hand, on their rituals written by hand on
+    2026-11-25: the range from the pointer to its end is one text of
+    Python, and the rest of it, from where Qt left the pointer, comes back
+    after Qt's answer, as 'skipToken("const int", "const")' gives
+    '(True, "int")'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,6 +377,40 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _runOnTypeText(text: str, call: object) -> tuple:
+    """
+    Runs one of Qt's functions moving a 'const char *&' through a range
+    of text, as 'skipToken', on a text of Python, and gives what it gave
+    and the rest of the text. Written by hand.
+
+    Parameters
+    ----------
+
+    text : str
+      The range, made bytes in UTF-8 in one piece of memory, with a zero
+      byte after them, as Qt's functions read one byte past a word.
+
+    call : object
+      Called with the address of the pointer to where the bytes begin,
+      which Qt moves, and the address where they end.
+
+    Returns
+    -------
+
+    tuple
+      What 'call' gave, and the text from where Qt left the pointer. Qt
+      moves it past whole words and spaces only, so the rest begins at a
+      letter of the text.
+    """
+    data = text.encode()
+    held = ctypes.create_string_buffer(data)
+    start = ctypes.addressof(held)
+    begin = ctypes.c_void_p(start)
+    given = call(ctypes.addressof(begin), start + len(data))
+    moved = begin.value - start
+    return given, data[moved:].decode()
+
   def __copy__(self) -> QTypeNormalizer:
     """
     Gives a new QtPrivate::QTypeNormalizer made by Qt's copy constructor: a
@@ -586,56 +622,169 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
         self._bytesOf(begin), self._bytesOf(end), adjustConst,
     )
 
-  @staticmethod
-  def normalizeIntegerTypes(*__, **_) -> Never:
+  @overload(str)
+  def normalizeIntegerTypes(self, begin: str) -> str:
     """
-    Qt's 'void QtPrivate::QTypeNormalizer::normalizeIntegerTypes(const char
-    *&begin, const char *end)': takes or gives a type that cannot be passed
-    yet: const char *&.
+    Reads the words of a whole number type at the start of a text, as
+    'unsigned long int', and appends Qt's short name for it, as 'ulong',
+    as Qt's 'void QtPrivate::QTypeNormalizer::normalizeIntegerTypes(const
+    char *&begin, const char *end)'. Written by hand, on the ritual of it
+    written by hand on 2026-11-25: Qt's 'begin' and 'end' are where a text
+    begins and ends, so they are one text of Python, and Qt moves 'begin'
+    past the words it read, so the rest of the text comes back.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html
+
+    Parameters
+    ----------
+
+    begin : str
+      The text from 'begin' to 'end', handed to Qt as its bytes in UTF-8.
+
+    Returns
+    -------
+
+    str
+      The rest of the text, from where Qt left 'begin': all of it where it
+      starts with no such word. What Qt appended shows in 'len' and 'last'
+      (and at 'output', where it points somewhere).
     """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.normalizeIntegerTypes' has no cute "
-        "function yet. Qt's 'void "
-        "QtPrivate::QTypeNormalizer::normalizeIntegerTypes(const char "
-        "*&begin, const char *end)': takes or gives a type that cannot be "
-        "passed yet: const char *&.")
+    def call(beginAt: int, endAt: int) -> None:
+      """Runs the ritual on the range."""
+      #  void QtPrivate::QTypeNormalizer::normalizeIntegerTypes(const char
+      #      *&begin, const char *end)
+      self.uglySide.call(
+          'ritual_ZN9QtPrivate15QTypeNormalizer21normalizeIntegerTypesERP'
+          'KcS2_', beginAt, endAt,
+      )
+
+    return QTypeNormalizer._runOnTypeText(begin, call)[1]
+
+  @overload(str)
+  def skipQtNamespace(self, begin: str) -> str:
+    """
+    Skips the namespace Qt is built in, and the '::' after it, at the
+    start of a text, as Qt's 'void
+    QtPrivate::QTypeNormalizer::skipQtNamespace(const char *&begin, const
+    char *end)'. Qt does so only where it is built in a namespace of its
+    own (QT_NAMESPACE); else it leaves the text as it is. Written by hand,
+    on the ritual of it written by hand on 2026-11-25: Qt's 'begin' and
+    'end' are one text of Python, and the rest of it comes back.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html
+
+    Parameters
+    ----------
+
+    begin : str
+      The text from 'begin' to 'end', handed to Qt as its bytes in UTF-8.
+
+    Returns
+    -------
+
+    str
+      The rest of the text, from where Qt left 'begin'.
+    """
+    def call(beginAt: int, endAt: int) -> None:
+      """Runs the ritual on the range."""
+      #  void QtPrivate::QTypeNormalizer::skipQtNamespace(const char
+      #      *&begin, const char *end)
+      self.uglySide.call(
+          'ritual_ZN9QtPrivate15QTypeNormalizer15skipQtNamespaceERPKcS2_',
+          beginAt, endAt,
+      )
+
+    return QTypeNormalizer._runOnTypeText(begin, call)[1]
+
+  @overload(str)
+  def skipStructClassOrEnum(self, begin: str) -> str:
+    """
+    Skips the word 'struct', 'class' or 'enum', and the spaces after it,
+    at the start of a text, as Qt's 'void
+    QtPrivate::QTypeNormalizer::skipStructClassOrEnum(const char *&begin,
+    const char *end)'. Written by hand, on the ritual of it written by
+    hand on 2026-11-25: Qt's 'begin' and 'end' are one text of Python, and
+    the rest of it comes back.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html
+
+    Parameters
+    ----------
+
+    begin : str
+      The text from 'begin' to 'end', handed to Qt as its bytes in UTF-8.
+
+    Returns
+    -------
+
+    str
+      The rest of the text, from where Qt left 'begin': all of it where it
+      starts with none of the three words, as 'structure' does.
+    """
+    def call(beginAt: int, endAt: int) -> None:
+      """Runs the ritual on the range."""
+      #  void QtPrivate::QTypeNormalizer::skipStructClassOrEnum(const char
+      #      *&begin, const char *end)
+      self.uglySide.call(
+          'ritual_ZN9QtPrivate15QTypeNormalizer21skipStructClassOrEnumERP'
+          'KcS2_', beginAt, endAt,
+      )
+
+    return QTypeNormalizer._runOnTypeText(begin, call)[1]
 
   @staticmethod
-  def skipQtNamespace(*__, **_) -> Never:
+  @overload(str, str)
+  @overload(str, str, bool)
+  def skipToken(x: str, token: str, msvcKw: bool = False) -> tuple:
     """
-    Qt's 'void QtPrivate::QTypeNormalizer::skipQtNamespace(const char
-    *&begin, const char *end)': takes or gives a type that cannot be passed
-    yet: const char *&.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.skipQtNamespace' has no cute function "
-        "yet. Qt's 'void QtPrivate::QTypeNormalizer::skipQtNamespace(const "
-        "char *&begin, const char *end)': takes or gives a type that cannot "
-        "be passed yet: const char *&.")
-
-  @staticmethod
-  def skipStructClassOrEnum(*__, **_) -> Never:
-    """
-    Qt's 'void QtPrivate::QTypeNormalizer::skipStructClassOrEnum(const char
-    *&begin, const char *end)': takes or gives a type that cannot be passed
-    yet: const char *&.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.skipStructClassOrEnum' has no cute "
-        "function yet. Qt's 'void "
-        "QtPrivate::QTypeNormalizer::skipStructClassOrEnum(const char "
-        "*&begin, const char *end)': takes or gives a type that cannot be "
-        "passed yet: const char *&.")
-
-  @staticmethod
-  def skipToken(*__, **_) -> Never:
-    """
+    Skips a word, and the spaces after it, at the start of a text, as
     Qt's 'bool QtPrivate::QTypeNormalizer::skipToken(const char *&x, const
-    char *e, const char *token, bool msvcKw)': takes or gives a type that
-    cannot be passed yet: const char *&.
+    char *e, const char *token, bool msvcKw)': 'skipToken("const int",
+    "const")' is '(True, "int")'. Written by hand, on the ritual of it
+    written by hand on 2026-11-25: Qt's 'x' and 'e' are where a text
+    begins and ends, so they are one text of Python, and Qt moves 'x'
+    past the word, so the rest of the text comes back after the answer.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qtypenormalizer.html
+
+    Parameters
+    ----------
+
+    x : str
+      The text from 'x' to 'e', handed to Qt as its bytes in UTF-8.
+
+    token : str
+      The word, handed to Qt as its bytes in UTF-8. The text must start
+      with all of it, and no letter, digit or '_' may follow it there.
+
+    msvcKw : bool
+      Passed on as it is. Qt reads it only where it is built with the
+      compiler of Visual Studio. May be left out, as in Qt: it is then
+      False.
+
+    Returns
+    -------
+
+    tuple
+      Qt's answer, whether the text starts with the word, and the rest of
+      the text, from where Qt left 'x': past the word and the spaces after
+      it, or all of it where the answer is False.
     """
-    raise NotImplementedError(
-        "'QtPrivate.QTypeNormalizer.skipToken' has no cute function yet. "
-        "Qt's 'bool QtPrivate::QTypeNormalizer::skipToken(const char *&x, "
-        "const char *e, const char *token, bool msvcKw)': takes or gives a "
-        "type that cannot be passed yet: const char *&.")
+    tokenBytes = token.encode()
+
+    def call(xAt: int, eAt: int) -> bool:
+      """Runs the ritual on the range."""
+      #  bool QtPrivate::QTypeNormalizer::skipToken(const char *&x, const
+      #      char *e, const char *token, bool msvcKw)
+      return Rituals.callFrom(
+          'QtCore',
+          'ritual_ZN9QtPrivate15QTypeNormalizer9skipTokenERPKcS2_S2_b',
+          xAt, eAt, tokenBytes, msvcKw,
+      )
+
+    return QTypeNormalizer._runOnTypeText(x, call)
+

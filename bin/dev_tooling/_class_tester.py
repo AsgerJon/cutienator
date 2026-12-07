@@ -60,6 +60,11 @@ class ClassTester:
   5. No two functions of one name are given the same signature.
   6. A Python of its own brings in the file, in the package the file
      lies in, and finds the class there.
+  7. At each name of the class, and of each class inside it, that has
+     static functions beside functions of the object, every signature
+     of a static one is given to a function of the object too, as its
+     bound twin gives it, so that a call C++ takes through an object is
+     taken; save at a name a hand keeps.
 
   What to expect
   --------------
@@ -401,6 +406,52 @@ class ClassTester:
           faults.append(' '.join(info.split()))
         taken[key] = function['plan']['function']
 
+  def _checkTwins(self, tree: ast.AST, faults: List[str]) -> None:
+    """
+    Looks, in the body of each class of the file, for a name with static
+    functions beside functions of the object where a signature of a
+    static one is given to no function of the object, as the bound twin
+    of the name would give it. A signature goes by what its
+    '@overload(...)' holds, as the file writes it.
+    """
+    generator = self.getClassGenerator()
+    kept = set(generator.getKeptNames())
+    top = generator.getPythonName()
+    for holder in ast.walk(tree):
+      if not isinstance(holder, ast.ClassDef):
+        continue
+      byKind = dict()  # type: Dict[str, Dict[str, List[Tuple]]]
+      for node in holder.body:
+        if not isinstance(node, ast.FunctionDef):
+          continue
+        names = [
+            one.id for one in node.decorator_list
+            if isinstance(one, ast.Name)]
+        signatures = [
+            (*(ast.dump(arg) for arg in one.args),)
+            for one in node.decorator_list
+            if isinstance(one, ast.Call) and isinstance(one.func, ast.Name)
+            and one.func.id == 'overload']
+        if not signatures or 'classmethod' in names:
+          continue
+        kind = 'static' if 'staticmethod' in names else 'bound'
+        held = byKind.setdefault(node.name, dict())
+        held.setdefault(kind, []).extend(signatures)
+      for name, held in byKind.items():
+        if holder.name == top and name in kept:
+          continue
+        bound = held.get('bound', [])
+        if not bound:
+          continue
+        lacking = [one for one in held.get('static', ()) if one not in bound]
+        if lacking:
+          infoSpec = """'%s.%s' has %d %s of a static function that no
+          function of the object is given: a call through an object,
+          which C++ takes, is refused."""
+          word = 'signature' if len(lacking) == 1 else 'signatures'
+          info = infoSpec % (holder.name, name, len(lacking), word)
+          faults.append(' '.join(info.split()))
+
   def _checkMaking(self, faults: List[str]) -> None:
     """Has a Python of its own bring in the file and find the class."""
     generator = self.getClassGenerator()
@@ -486,6 +537,7 @@ for dotted, qtName in %r:
       if tree is not None:
         self._checkCalls(tree, faults)
         self._checkSignatures(faults)
+        self._checkTwins(tree, faults)
         self._checkMaking(faults)
     self.__found_faults__ = (*faults,)
     return self.__found_faults__

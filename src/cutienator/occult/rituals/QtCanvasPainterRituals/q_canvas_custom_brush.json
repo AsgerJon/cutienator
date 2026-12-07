@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "are lost, save ritual_cute_custom_brush_detach, written by hand on",
+    "2026-12-07 and kept by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN18QCanvasCustomBrushC1Ev": ["address"],
@@ -63,6 +64,7 @@
     ],
     "ritual_Zls6QDebugRK18QCanvasCustomBrush": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_custom_brush_detach": ["nothing", "address"]
   }
 }

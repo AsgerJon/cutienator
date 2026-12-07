@@ -7,8 +7,8 @@ QHttpServer binding of the Qt C++
 #  QtHttpServer/qhttpserver.h, Qt 6.12.0. Changes made here are lost, save
 #  '_createCallableObject', '_findSpecials', 'addAfterRequestHandler',
 #  'createRouteHandler', 'responseImpl', 'route', 'routeImpl',
-#  'setMissingHandler', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'sendResponse', 'setMissingHandler', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -50,10 +50,10 @@ class QHttpServer(QAbstractHttpServer):
   -----------
 
   Every function of Qt's QHttpServer that has a ritual and that Python can
-  call so far, 9 names in all: 'metaObject', 'tr', 'd_func', 'router',
+  call so far, 10 names in all: 'metaObject', 'tr', 'd_func', 'router',
   'clearMissingHandler', 'setMissingHandlerImpl',
-  'addAfterRequestHandlerImpl', 'handleRequest', 'missingHandler'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'addAfterRequestHandlerImpl', 'handleRequest', 'missingHandler',
+  'sendResponse'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,12 +68,10 @@ class QHttpServer(QAbstractHttpServer):
     a C++ QHttpServer.
   - Qt's 'const QHttpServerRouter *QHttpServer::router() const': takes in
     Python what 'QHttpServerRouter *QHttpServer::router()' takes.
-  - Qt's 'void QHttpServer::sendResponse(QHttpServerResponse &&response,
-    const QHttpServerRequest &request, QHttpServerResponder &&responder)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QHttpServer::sendResponse(QFuture<QHttpServerResponse>
     &&response, const QHttpServerRequest &request, QHttpServerResponder
-    &&responder)': takes a type Python has no way to hand over yet.
+    &&responder)': takes a type Python has no way to hand over yet:
+    cutienator has no cute QFuture.
 
   What has no ritual
   ------------------
@@ -94,9 +92,13 @@ class QHttpServer(QAbstractHttpServer):
   - Qt tells when it has removed the C++ QHttpServer. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QHttpServer that has no cute function yet,
-    'sendResponse', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's 'sendResponse' taking a QHttpServerResponse is written by hand,
+    on the ritual of Qt's function: C++ hands the response and the
+    responder over as values moved in ('&&'), which Python cannot copy,
+    and Qt's function moves nothing out of them, so both cute objects keep
+    standing for their C++ objects, as 'server.sendResponse(response,
+    request, responder)'. What C++ makes a response of unasked, as text,
+    is taken too. Its form taking a QFuture is not written.
   - Qt's templates taking a handler, 'route', 'setMissingHandler' and
     'addAfterRequestHandler', are written by hand, in Python on the cute
     functions of this class, of QHttpServerRouter and of
@@ -1260,24 +1262,104 @@ class QHttpServer(QAbstractHttpServer):
         pathPattern, QHttpServerRequest.Method.AnyKnown, context,
         viewHandler, Rule, viewTraits)
 
-  @staticmethod
-  def sendResponse(*__, **_) -> Never:
+  @overload(object, QHttpServerRequest, QHttpServerResponder)
+  def sendResponse(
+      self,
+      response: Any,
+      request: QHttpServerRequest,
+      responder: QHttpServerResponder,
+  ) -> None:
     """
-    - Qt's 'void QHttpServer::sendResponse(QHttpServerResponse &&response,
-      const QHttpServerRequest &request, QHttpServerResponder &&responder)':
-      takes a type Python has no way to hand over yet.
-    - Qt's 'void QHttpServer::sendResponse(QFuture<QHttpServerResponse>
-      &&response, const QHttpServerRequest &request, QHttpServerResponder
-      &&responder)': takes a type Python has no way to hand over yet.
+    Sends a response to a request by its responder, after handing it to
+    each handler of 'addAfterRequestHandler', as Qt's 'void
+    QHttpServer::sendResponse(QHttpServerResponse &&response, const
+    QHttpServerRequest &request, QHttpServerResponder &&responder)' does.
+    Written by hand, on the ritual of Qt's function:
+
+      def missing(request: QHttpServerRequest,
+                  responder: QHttpServerResponder) -> None:
+        server.sendResponse('hello', request, responder)
+
+    C++ hands the response and the responder over as values moved in
+    ('&&'), and Python cannot copy either: Qt's classes forbid it. Qt's
+    function moves nothing out of them, though: it reads both where they
+    are, the after request handlers may change the response in place, and
+    the responder sends it. So Python hands Qt its own C++ objects, and
+    both cute objects keep standing for them, as before the call: a change
+    the handlers made is seen in the response, and the responder has
+    answered.
+
+    Qt's other form, taking a 'QFuture<QHttpServerResponse>', is not
+    written: cutienator has no cute QFuture yet, so Python has no such
+    object to hand over.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserver.html#sendResponse
+
+    Parameters
+    ----------
+
+    response : Any
+      A QHttpServerResponse, passed on as it is; or what C++ makes one of
+      unasked, text, bytes, a QByteArray, a QJsonObject, a QJsonArray or a
+      QHttpServerResponder.StatusCode, of which a QHttpServerResponse is
+      made for the call, as C++ makes one for a value moved in. Text goes
+      as its UTF-8, as Qt's form taking a QString sends it, and bytes (or
+      a bytearray) as a QByteArray of every byte, a byte 0 among them. A
+      response made here is removed when Python lets go of it.
+
+    request : QHttpServerRequest
+      Passed on as a value: Qt reads the C++ QHttpServerRequest, which
+      stays as it was.
+
+    responder : QHttpServerResponder
+      The responder of the request, as Qt hands it to a handler. Qt sends
+      the response by it.
+
+    Raises
+    ------
+
+    TypeError
+      What the C++ compiler refuses: a response that is None, a number,
+      which C++ makes no response of, as StatusCode is an enum class, or
+      anything else Qt makes no QHttpServerResponse of. Nothing reaches
+      C++ then.
     """
-    raise NotImplementedError(
-        "'QHttpServer.sendResponse' has no cute function yet. Qt's 'void "
-        "QHttpServer::sendResponse(QHttpServerResponse &&response, const "
-        "QHttpServerRequest &request, QHttpServerResponder &&responder)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
-        "QHttpServer::sendResponse(QFuture<QHttpServerResponse> &&response, "
-        "const QHttpServerRequest &request, QHttpServerResponder "
-        "&&responder)': takes a type Python has no way to hand over yet.")
+    from . import QHttpServerResponse
+    if not isinstance(response, QHttpServerResponse):
+      infoSpec = """Qt takes a QHttpServerResponse, or what C++ makes one
+      of: text, bytes, a QByteArray, a QJsonObject, a QJsonArray or a
+      QHttpServerResponder.StatusCode, and was given a '%s'."""
+      info = ' '.join((infoSpec % type(response).__name__).split())
+      if response is None or isinstance(response, (int, float)):
+        #  Python would make the StatusCode of that value of a whole
+        #  number, and C++ makes a response of no number: StatusCode is
+        #  an enum class.
+        raise TypeError(info)
+      try:
+        if isinstance(response, str):
+          #  Qt's 'QHttpServerResponse(const QString &data)': the text
+          #  as UTF-8 in a QByteArray, a letter 0 kept, as C++ keeps it.
+          from ..QtCore import QString
+          response = QString(response).toUtf8()
+        elif isinstance(response, (bytes, bytearray)):
+          #  A QByteArray of every byte, a byte 0 and bytes that are no
+          #  UTF-8 among them, as C++ makes the response of one.
+          from ..QtCore import QByteArray
+          response = QByteArray(bytes(response))
+        made = QHttpServerResponse(response)
+        #  Made here, and nothing in C++ knows of it: Python's own.
+        made.uglySide.setDeleteRitual('ritual_ZN19QHttpServerResponseD1Ev')
+      except TypeError as typeError:
+        raise TypeError(info) from typeError
+      response = made
+    #  void QHttpServer::sendResponse(QHttpServerResponse &&response, const
+    #      QHttpServerRequest &request, QHttpServerResponder &&responder)
+    self.uglySide.call(
+        'ritual_ZN11QHttpServer12sendResponseEO19QHttpServerResponseRK18QHt'
+        'tpServerRequestO20QHttpServerResponder',
+        self._valueOf(response), self._valueOf(request),
+        self._valueOf(responder),
+    )
 
   @overload(QObject, object)
   def setMissingHandler(self, context: QObject, handler: Callable) -> None:

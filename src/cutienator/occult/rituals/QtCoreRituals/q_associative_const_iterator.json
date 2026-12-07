@@ -15,6 +15,10 @@
     "ritual_ZNK25QAssociativeConstIteratorptEv": ["address", "address"],
     "ritual_drop_QAssociativeConstIterator__QVariantConstPointer": [
       "nothing", "address"
+    ],
+    "ritual_cute_associative_const_iterator_of": ["address", "address"],
+    "ritual_cute_associative_const_iterator_of_meta": [
+      "address", "address"
     ]
   }
 }

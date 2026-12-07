@@ -4,7 +4,9 @@ QMessageLogger binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qlogging.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qlogging.h, Qt 6.12.0. Changes made here are lost, save
+#  'noDebug', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -38,13 +40,13 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMessageLogger that has a ritual and that Python can
-  call so far, 5 names in all: 'debug', 'info', 'warning', 'critical',
-  'fatal'. It can be made from Python, in 3 ways; see '__init__'.
+  call so far, 6 names in all: 'debug', 'info', 'warning', 'critical',
+  'fatal', 'noDebug'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has no ritual
   ------------------
 
-  19 of the 37 functions Qt declares: 17 takes any number of arguments; 2
+  17 of the 37 functions Qt declares: 15 takes any number of arguments; 2
   forbidden.
 
   What to expect
@@ -58,9 +60,11 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMessageLogger.
-  - Each name of Qt's QMessageLogger that has no cute function yet,
-    'noDebug', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's two forms of 'noDebug', which take any number of arguments, are
+    written by hand as one function: 'logger.noDebug("text", ...)', with
+    None or text first, writes nothing and gives None, on the ritual of
+    2026-11-25; 'logger.noDebug()', or with anything else first, gives a
+    QNoDebug, on the hand ritual 'ritual_cute_logger_no_debug'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,16 +607,58 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def noDebug(*__, **_) -> Never:
+  def noDebug(self, *args: object) -> Optional[QNoDebug]:
     """
-    - Qt's 'void QMessageLogger::noDebug(const char *a0) const': takes any
-      number of arguments.
-    - Qt's 'QNoDebug QMessageLogger::noDebug() const': takes any number of
-      arguments.
+    Writes nothing, as Qt's 'void QMessageLogger::noDebug(const char *,
+    ...) const' and 'QNoDebug QMessageLogger::noDebug(...) const', what
+    Qt's 'qDebug' stands for where debugging output is turned off: so
+    'logger.noDebug("%d items", 3)' gives None, and 'logger.noDebug()'
+    a QNoDebug, into which anything can be written with '<<', to no
+    effect. Written by hand, as C++ picks between the two: the form of
+    text where the first argument is text, the other for anything else.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#noDebug
+
+    How it reaches Qt
+    -----------------
+
+    Both of Qt's forms take any number of arguments, as C's '...', which
+    worktoy's overload declares with a name this file does not bring in;
+    so one function of Python takes them all and looks at the first:
+
+    - None, or text: a str, which goes as its bytes in UTF-8, bytes or a
+      bytearray. C++ takes these as 'const char *', so the form of text:
+      on the ritual of 2026-11-25, which hands Qt the text under "%s".
+      Qt formats nothing and writes nothing, so the arguments after the
+      text are read by no one, as in C++.
+    - Nothing, or anything else: Qt's form of '...', on the hand ritual
+      'ritual_cute_logger_no_debug', which gives Python the QNoDebug Qt
+      gives back. The arguments are read by no one, as in C++.
+
+    Parameters
+    ----------
+
+    *args : object
+      What Qt's '...' takes; see 'How it reaches Qt'.
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      None for the form of text; else a new cute QNoDebug around the copy
+      Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QMessageLogger.noDebug' has no cute function yet. Qt's 'void "
-        "QMessageLogger::noDebug(const char *a0) const': takes any number "
-        "of arguments. Qt's 'QNoDebug QMessageLogger::noDebug() const': "
-        "takes any number of arguments.")
+    if args and (args[0] is None or isinstance(
+        args[0], (str, bytes, bytearray))):
+      text = args[0]
+      if isinstance(text, str):
+        text = text.encode()
+      elif isinstance(text, bytearray):
+        text = bytes(text)
+      #  void QMessageLogger::noDebug(const char *, ...) const
+      self.uglySide.call('ritual_ZNK14QMessageLogger7noDebugEPKcz', text)
+      return None
+    #  QNoDebug QMessageLogger::noDebug(...) const
+    address = self.uglySide.call('ritual_cute_logger_no_debug')
+    from . import QNoDebug
+    return QNoDebug._cuteOwning(address)

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtRemoteObjects/qremoteobjectreplica.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-06: ritual_cute_replica_set_properties, for
+//  QRemoteObjectReplica.setProperties.
 #include <QtRemoteObjects/qremoteobjectreplica.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -593,4 +595,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QRemoteObjectReplica__qsp_QReplicaImplementationInterface(
     QSharedPointer<QReplicaImplementationInterface> *self) {
   delete self;
+}
+
+//  void QRemoteObjectReplica::setProperties(QVariantList &&a0), written
+//  by hand on 2026-12-06, for QRemoteObjectReplica.setProperties: where
+//  C++ moves the list in and leaves it empty, Qt is handed a copy, so the
+//  list of Python stays as it is. Gives false, and Qt is not called,
+//  where the replica has no implementation, as one made as
+//  ConstructWithNode before it has a node: Qt would read through nothing.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_replica_set_properties(
+    QRemoteObjectReplica *self,
+    const QVariantList *properties) {
+  if (!self->d_impl)
+    return false;
+  QVariantList copy(*properties);
+  self->setProperties(std::move(copy));
+  return true;
 }

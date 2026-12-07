@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost.
+//  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost,
+//  save 'ritual_cute_protobuf_message_pointer_get', written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtProtobuf/qprotobufmessage.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -199,4 +201,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QProtobufMessage__QProtobufMessagePointer(
     QProtobufMessagePointer *self) {
   delete self;
+}
+
+//  The message a QProtobufMessagePointer Python holds points at, written
+//  by hand on 2026-12-06 for 'QProtobufMessage.constructByName'. Python
+//  holds the std::unique_ptr itself, made by the ritual of
+//  'constructByName', and reads the message through it here: the message
+//  is of a class the protobuf generator wrote, made by its QMetaType, and
+//  only the pointer's QProtobufMessageDeleter removes it rightly, by that
+//  QMetaType, when Python drops the pointer by
+//  'ritual_drop_QProtobufMessage__QProtobufMessagePointer'. Null when Qt
+//  knew no message of the name.
+extern "C" Q_DECL_EXPORT
+QProtobufMessage *ritual_cute_protobuf_message_pointer_get(
+    const QProtobufMessagePointer *self) {
+  return self->get();
 }

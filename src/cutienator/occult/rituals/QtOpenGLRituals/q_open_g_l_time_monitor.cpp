@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_time_monitor_samples and
+//  ritual_cute_time_monitor_intervals.
 #include <QtGui/qtguiglobal.h>
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
@@ -387,6 +389,38 @@ void ritual_drop_QOpenGLTimeMonitor__QList_GLuint(QList<GLuint> *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QOpenGLTimeMonitor__QList_GLuint64(QList<GLuint64> *self) {
   delete self;
+}
+
+//  QList<GLuint64> QOpenGLTimeMonitor::waitForSamples() const, written by
+//  hand on 2026-12-06. GLuint64 is uint64_t, which is 'unsigned long' on
+//  Linux and 'unsigned long long' on macOS and Windows, so QList<GLuint64>
+//  is on Linux another class than the QList<quint64> whose rituals the cute
+//  QList['quint64'] has. The numbers Qt gives are copied into a new
+//  QList<quint64>, which Python owns and removes by that list's own drop
+//  ritual.
+extern "C" Q_DECL_EXPORT
+QList<quint64> *ritual_cute_time_monitor_samples(
+    const QOpenGLTimeMonitor *self) {
+  const QList<GLuint64> samples = self->waitForSamples();
+  QList<quint64> *copied = new QList<quint64>();
+  copied->reserve(samples.size());
+  for (const GLuint64 sample : samples)
+    copied->append(quint64(sample));
+  return copied;
+}
+
+//  QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() const, written by
+//  hand on 2026-12-06, as ritual_cute_time_monitor_samples, for the same
+//  reason: the numbers are copied into a new QList<quint64>.
+extern "C" Q_DECL_EXPORT
+QList<quint64> *ritual_cute_time_monitor_intervals(
+    const QOpenGLTimeMonitor *self) {
+  const QList<GLuint64> intervals = self->waitForIntervals();
+  QList<quint64> *copied = new QList<quint64>();
+  copied->reserve(intervals.size());
+  for (const GLuint64 interval : intervals)
+    copied->append(quint64(interval));
+  return copied;
 }
 
 #endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)

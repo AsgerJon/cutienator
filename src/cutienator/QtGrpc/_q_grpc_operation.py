@@ -4,7 +4,9 @@ QGrpcOperation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpcoperation.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qgrpcoperation.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -51,9 +53,8 @@ class QGrpcOperation(QObject):
   call so far, 17 names in all: 'metaObject', 'tr', 'read', 'metadata',
   'serverInitialMetadata', 'serverTrailingMetadata', 'method', 'isFinished',
   'responseMetaType', 'finished', 'serverInitialMetadataReceived', 'cancel',
-  'context', 'writeMessage', 'writesDone', 'd_func', 'event'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'context', 'writeMessage', 'writesDone', 'd_func', 'event'. It can be made
+  from Python, in 1 way, written by hand; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,6 @@ class QGrpcOperation(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGrpcOperation::~QGrpcOperation()': the destructor: Python never
     removes a C++ QGrpcOperation.
-  - Qt's 'QGrpcOperation::QGrpcOperation(QtGrpc::RpcDescriptor descriptor,
-    const QGrpcCallOptions &options, std::weak_ptr<QAbstractGrpcChannel>
-    &&channel)': takes a type Python has no way to hand over yet.
   - Qt's 'QGrpcOperationContext &QGrpcOperation::context()': takes in Python
     what 'const QGrpcOperationContext &QGrpcOperation::context() const'
     takes.
@@ -92,9 +90,12 @@ class QGrpcOperation(QObject):
   - Qt tells when it has removed the C++ QGrpcOperation. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGrpcOperation that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's constructor, which takes the channel as
+    'std::weak_ptr<QAbstractGrpcChannel> &&', is written by hand:
+    'QGrpcOperation(descriptor, options, channel)' takes the cute channel
+    itself (or None) and hands Qt a new weak pointer made of the shared
+    pointer the channel holds, which stays as it was. Qt keeps the channel
+    by that weak pointer only, as in C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,19 +355,76 @@ class QGrpcOperation(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      WAIT['QtGrpc.RpcDescriptor'], WAIT['QGrpcCallOptions'],
+      WAIT['QAbstractGrpcChannel'],
+  )
+  @overload(
+      WAIT['QtGrpc.RpcDescriptor'], WAIT['QGrpcCallOptions'], NoneType,
+  )
+  def __init__(
+      self,
+      descriptor: QtGrpc.RpcDescriptor,
+      options: QGrpcCallOptions,
+      channel: Optional[QAbstractGrpcChannel],
+  ) -> None:
     """
-    Qt's 'QGrpcOperation::QGrpcOperation(QtGrpc::RpcDescriptor descriptor,
-    const QGrpcCallOptions &options, std::weak_ptr<QAbstractGrpcChannel>
-    &&channel)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'QGrpcOperation::QGrpcOperation(QtGrpc::RpcDescriptor
+    descriptor, const QGrpcCallOptions &options,
+    std::weak_ptr<QAbstractGrpcChannel> &&channel)', at once, as for every
+    QObject. Written by hand: where C++ moves a weak pointer to the channel
+    in, Python hands Qt a new one, made of the shared pointer the cute
+    channel holds, and the channel stays as it was.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperation.html#QGrpcOperation
+
+    Parameters
+    ----------
+
+    descriptor : QtGrpc.RpcDescriptor
+      Passed on as a value: Qt reads the C++ QtGrpc::RpcDescriptor, which
+      stays Python's own.
+
+    options : QGrpcCallOptions
+      Passed on as a value: Qt reads the C++ QGrpcCallOptions, which stays
+      Python's own.
+
+    channel : Optional[QAbstractGrpcChannel]
+      Qt keeps a weak pointer to it: it does not keep the channel alive,
+      so the operation finds it gone once Python lets go of a channel it
+      owned. The weak pointer is made of the shared pointer the cute
+      channel holds, under any of the tags naming a
+      'std::shared_ptr<QAbstractGrpcChannel>' (as 'QGrpcClientBase.channel'
+      gives it), or, for a channel Python owned alone, a first one, which
+      takes the channel over (see 'CuteMixin._sharedOf'). None is passed on
+      as an empty weak pointer: Qt then finishes the operation at once, as
+      invalid, 'Channel is not available'.
+
+    Raises
+    ------
+
+    TypeError
+      The channel is held by Qt or another object, and holds no shared
+      pointer Python can make the weak one of.
     """
-    raise NotImplementedError(
-        "'QGrpcOperation.__init__' has no cute function yet. Qt's "
-        "'QGrpcOperation::QGrpcOperation(QtGrpc::RpcDescriptor descriptor, "
-        "const QGrpcCallOptions &options, "
-        "std::weak_ptr<QAbstractGrpcChannel> &&channel)': takes a type "
-        "Python has no way to hand over yet.")
+    #  QGrpcOperation::QGrpcOperation(QtGrpc::RpcDescriptor descriptor,
+    #      const QGrpcCallOptions &options,
+    #      std::weak_ptr<QAbstractGrpcChannel> &&channel)
+    held = None
+    if channel is not None:
+      holds = channel.__smart_holds__ or dict()
+      for tag in holds:
+        if tag.endswith('__ssp_QAbstractGrpcChannel'):
+          held = holds[tag]
+          break
+      else:
+        held = self._sharedOf(
+            channel, 'QtGrpc', 'QGrpcClientBase__ssp_QAbstractGrpcChannel')
+    self._noteCreation(QGrpcOperation, lambda: Rituals.callFrom(
+        'QtGrpc', 'ritual_cute_grpc_operation_new',
+        self._valueOf(descriptor), self._valueOf(options), held,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

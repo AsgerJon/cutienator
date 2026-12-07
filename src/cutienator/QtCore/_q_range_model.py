@@ -4,7 +4,9 @@ QRangeModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qrangemodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qrangemodel.h, Qt 6.12.0. Changes made here are lost, save 'data',
+#  'match', 'setSortRole', 'sortRoleChanged', written by hand on 2026-12-07
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -102,6 +104,11 @@ class QRangeModel(QAbstractItemModel):
   - Qt tells when it has removed the C++ QRangeModel. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - 'data', 'match', 'setSortRole' and 'sortRoleChanged' take a member of
+    'Qt.ItemDataRole', as 'Qt.ToolTipRole', where Qt declares an 'int', as
+    C++ does, and a plain number for a role of a program's own, as
+    'Qt.UserRole + 1'. A function connected to 'sortRoleChanged' is given
+    the number, as Qt hands it over. Written by hand.
   """
 
   #  The enums Qt writes inside QRangeModel, each a class in here as in C++,
@@ -475,11 +482,52 @@ class QRangeModel(QAbstractItemModel):
     return QVariant._cuteOwning(address)
 
   @overload(QModelIndex)
-  @overload(QModelIndex, int)
-  def data(self, index: QModelIndex, role: int = 0) -> QVariant:
+  @overload(QModelIndex, Qt.ItemDataRole)
+  def data(
+      self,
+      index: QModelIndex,
+      role: Qt.ItemDataRole = Qt.ItemDataRole.DisplayRole,
+  ) -> QVariant:
     """
     Calls Qt's 'QVariant QRangeModel::data(const QModelIndex &index, int
-    role) const'.
+    role) const' with a role Qt names, as 'model.data(index,
+    Qt.ToolTipRole)'. Written by hand on 2026-12-07: Qt declares an 'int'
+    where its callers pass a member of 'Qt::ItemDataRole', and C++ makes
+    the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#data
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : Qt.ItemDataRole
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.DisplayRole.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QRangeModel::data(const QModelIndex &index, int role) const
+    ritual = 'ritual_ZNK11QRangeModel4dataERK11QModelIndexi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QRangeModel4dataERK11QModelIndexi'
+    address = self.uglySide.call(ritual, self._valueOf(index), role.value)
+    from . import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QModelIndex, int)
+  def data(self, index: QModelIndex, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QRangeModel::data(const QModelIndex &index, int
+    role) const' with a role given by its number, as a role of a
+    program's own, 'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#data
 
@@ -491,7 +539,7 @@ class QRangeModel(QAbstractItemModel):
       Python's own.
 
     role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
 
     Returns
     -------
@@ -736,6 +784,67 @@ class QRangeModel(QAbstractItemModel):
     address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
+  @overload(QModelIndex, Qt.ItemDataRole, QVariant, int, Qt.MatchFlags)
+  def match(
+      self,
+      start: QModelIndex,
+      role: Qt.ItemDataRole,
+      value: QVariant,
+      hits: int,
+      flags: Qt.MatchFlags,
+  ) -> QList[QModelIndex]:
+    """
+    Calls Qt's 'QModelIndexList QRangeModel::match(const QModelIndex &start,
+    int role, const QVariant &value, int hits, Qt::MatchFlags flags) const'
+    with a role Qt names, as 'Qt.DisplayRole'. Written by hand on
+    2026-12-07: Qt declares an 'int' where its callers pass a member of
+    'Qt::ItemDataRole', and C++ makes the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#match
+
+    Parameters
+    ----------
+
+    start : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    hits : int
+      Passed on as it is.
+
+    flags : Qt.MatchFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[QModelIndex]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QModelIndexList QRangeModel::match(const QModelIndex &start, int role,
+    #      const QVariant &value, int hits, Qt::MatchFlags flags) const
+    ritual = (
+        'ritual_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6QFlagsI'
+        'N2Qt9MatchFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6Q'
+          'FlagsIN2Qt9MatchFlagEE')
+    address = self.uglySide.call(
+        ritual,
+        self._valueOf(start), role.value, self._valueOf(value), hits,
+        flags.value,
+    )
+    from . import QModelIndex
+    return QList[QModelIndex]._cuteOwning(address)
+
   @overload(QModelIndex, int, QVariant, int, Qt.MatchFlags)
   def match(
       self,
@@ -747,7 +856,9 @@ class QRangeModel(QAbstractItemModel):
   ) -> QList[QModelIndex]:
     """
     Calls Qt's 'QModelIndexList QRangeModel::match(const QModelIndex &start,
-    int role, const QVariant &value, int hits, Qt::MatchFlags flags) const'.
+    int role, const QVariant &value, int hits, Qt::MatchFlags flags) const'
+    with a role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#match
 
@@ -1070,10 +1181,30 @@ class QRangeModel(QAbstractItemModel):
         self._valueOf(collator),
     )
 
+  @overload(Qt.ItemDataRole)
+  def setSortRole(self, role: Qt.ItemDataRole) -> None:
+    """
+    Calls Qt's 'void QRangeModel::setSortRole(int role)' with a role Qt
+    names, as 'model.setSortRole(Qt.EditRole)'. Written by hand on
+    2026-12-07: Qt declares an 'int' where its callers pass a member of
+    'Qt::ItemDataRole', and C++ makes the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#setSortRole
+
+    Parameters
+    ----------
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+    """
+    #  void QRangeModel::setSortRole(int role)
+    self.uglySide.call('ritual_ZN11QRangeModel11setSortRoleEi', role.value)
+
   @overload(int)
   def setSortRole(self, role: int) -> None:
     """
-    Calls Qt's 'void QRangeModel::setSortRole(int role)'.
+    Calls Qt's 'void QRangeModel::setSortRole(int role)' with a role given
+    by its number, as a role of a program's own, 'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#setSortRole
 
@@ -1693,7 +1824,11 @@ class QRangeModel(QAbstractItemModel):
   @overload(int)
   def sortRoleChanged(self, role: int) -> None:
     """
-    Calls Qt's 'void QRangeModel::sortRoleChanged(int role)'.
+    Calls Qt's 'void QRangeModel::sortRoleChanged(int role)' with a role
+    given by its number, as a role of a program's own, 'Qt.UserRole + 1'.
+    This form stands first: a function connected to the signal is given
+    the role as the number Qt hands over, as a role of a program's own
+    has no member of 'Qt.ItemDataRole'.
 
     Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#sortRoleChanged
 
@@ -1705,6 +1840,27 @@ class QRangeModel(QAbstractItemModel):
     """
     #  void QRangeModel::sortRoleChanged(int role)
     self.uglySide.call('ritual_ZN11QRangeModel15sortRoleChangedEi', role)
+
+  @overload(Qt.ItemDataRole)
+  def sortRoleChanged(self, role: Qt.ItemDataRole) -> None:
+    """
+    Calls Qt's 'void QRangeModel::sortRoleChanged(int role)' with a role Qt
+    names, as 'model.sortRoleChanged.emit(Qt.EditRole)'. Written by hand
+    on 2026-12-07: Qt declares an 'int' where its callers pass a member
+    of 'Qt::ItemDataRole', and C++ makes the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodel.html#sortRoleChanged
+
+    Parameters
+    ----------
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+    """
+    #  void QRangeModel::sortRoleChanged(int role)
+    self.uglySide.call(
+        'ritual_ZN11QRangeModel15sortRoleChangedEi', role.value,
+    )
 
   @overload(QCollator)
   def sortCollatorChanged(self, collator: QCollator) -> None:

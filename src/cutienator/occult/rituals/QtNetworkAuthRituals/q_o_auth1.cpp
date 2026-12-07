@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetworkAuth/qoauth1.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetworkAuth/qoauth1.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_o_auth1_pair_first, ritual_cute_o_auth1_pair_second and
+//  ritual_cute_o_auth1_pair_make, written by hand on 2026-12-06 and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtNetworkAuth/qoauthglobal.h>
 #if !defined(QT_NO_HTTP)
 #include <QtNetworkAuth/qoauth1.h>
@@ -408,6 +411,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QOAuth1__std_pair_QString_QString(
     std::pair<QString, QString> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, for QOAuth1.clientCredentials and
+//  QOAuth1.tokenCredentials: the first text of a std::pair<QString,
+//  QString> a ritual of QOAuth1 gave, as a std::pair has no cute class.
+//  Python reads both texts and removes the pair by
+//  ritual_drop_QOAuth1__std_pair_QString_QString.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_o_auth1_pair_first(
+    const std::pair<QString, QString> *pair) {
+  return new QString(pair->first);
+}
+
+//  Written by hand on 2026-12-06, for QOAuth1.clientCredentials and
+//  QOAuth1.tokenCredentials: the second text of such a pair.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_o_auth1_pair_second(
+    const std::pair<QString, QString> *pair) {
+  return new QString(pair->second);
+}
+
+//  Written by hand on 2026-12-06, for QOAuth1.requestTokenCredentials: a
+//  new std::pair<QString, QString> of the two texts of the tuple Python
+//  was given, for the ritual of Qt's function, which takes the pair by
+//  its address. Python removes it after the call, by
+//  ritual_drop_QOAuth1__std_pair_QString_QString.
+extern "C" Q_DECL_EXPORT
+std::pair<QString, QString> *ritual_cute_o_auth1_pair_make(
+    const QString *first,
+    const QString *second) {
+  return new std::pair<QString, QString>(*first, *second);
 }
 
 #endif  // !defined(QT_NO_HTTP)

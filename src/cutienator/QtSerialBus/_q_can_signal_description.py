@@ -5,7 +5,9 @@ QCanSignalDescription binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSerialBus/qcansignaldescription.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'multiplexSignals', 'setMultiplexSignals',
+#  '_cuteMultiplexSignalValues', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -45,15 +47,16 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanSignalDescription that has a ritual and that
-  Python can call so far, 35 names in all: 'swap', 'isValid', 'name',
+  Python can call so far, 37 names in all: 'swap', 'isValid', 'name',
   'setName', 'physicalUnit', 'setPhysicalUnit', 'receiver', 'setReceiver',
   'comment', 'setComment', 'dataSource', 'setDataSource', 'dataEndian',
   'setDataEndian', 'dataFormat', 'setDataFormat', 'startBit', 'setStartBit',
   'bitLength', 'setBitLength', 'factor', 'setFactor', 'offset', 'setOffset',
   'scaling', 'setScaling', 'minimum', 'maximum', 'setRange',
-  'multiplexState', 'setMultiplexState', 'clearMultiplexSignals',
-  'addMultiplexSignal', '__rlshift__', 'debugStreaming'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'multiplexState', 'setMultiplexState', 'multiplexSignals',
+  'clearMultiplexSignals', 'setMultiplexSignals', 'addMultiplexSignal',
+  '__rlshift__', 'debugStreaming'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,12 +72,6 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCanSignalDescription
     &QCanSignalDescription::operator=(QCanSignalDescription &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'MultiplexSignalValues QCanSignalDescription::multiplexSignals()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QCanSignalDescription::setMultiplexSignals(const
-    MultiplexSignalValues &multiplexorSignals)': names
-    'QCanSignalDescription::MultiplexSignalValues', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -93,9 +90,12 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanSignalDescription back gives a copy the ritual
     made for Python, in a new cute QCanSignalDescription.
-  - Each name of Qt's QCanSignalDescription that has no cute function yet,
-    'multiplexSignals', 'setMultiplexSignals', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'MultiplexSignalValues', its name for 'QHash<QString,
+    QList<MultiplexValueRange>>', is 'QHash[str,
+    QList[QCanSignalDescription.MultiplexValueRange]]': 'multiplexSignals'
+    gives one, and 'setMultiplexSignals' takes one, or a dict of Python
+    from each name to a list or tuple of MultiplexValueRange. Written by
+    hand.
   """
 
   #  The classes Qt writes inside QCanSignalDescription, each a class in here
@@ -1310,32 +1310,118 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
         name, self._valueOf(value),
     )
 
-  @staticmethod
-  def multiplexSignals(*__, **_) -> Never:
+  def multiplexSignals(self) -> QHash[str, QList[MultiplexValueRange]]:
     """
-    Qt's 'MultiplexSignalValues QCanSignalDescription::multiplexSignals()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCanSignalDescription.multiplexSignals' has no cute function yet. "
-        "Qt's 'MultiplexSignalValues "
-        "QCanSignalDescription::multiplexSignals() const': gives a type "
-        "Python has no way to take yet.")
+    Calls Qt's 'MultiplexSignalValues
+    QCanSignalDescription::multiplexSignals() const'. Written by hand on
+    2026-12-07: Qt's 'MultiplexSignalValues' is its name for
+    'QHash<QString, QList<MultiplexValueRange>>', which is 'QHash[str,
+    QList[QCanSignalDescription.MultiplexValueRange]]' here; see
+    '_cuteMultiplexSignalValues'.
 
-  @staticmethod
-  def setMultiplexSignals(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcansignaldescription.html#multiplexSignals
+
+    Returns
+    -------
+
+    QHash[str, QList[MultiplexValueRange]]
+      A new cute map around the copy Qt gave back, from the name of each
+      multiplexor signal to the list of the ranges of its values. Python
+      owns it, and each list it gives is a copy Python owns.
     """
-    Qt's 'void QCanSignalDescription::setMultiplexSignals(const
-    MultiplexSignalValues &multiplexorSignals)': names
-    'QCanSignalDescription::MultiplexSignalValues', which has no cute class
-    yet.
+    specialization = QCanSignalDescription._cuteMultiplexSignalValues()
+    #  MultiplexSignalValues QCanSignalDescription::multiplexSignals() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QCanSignalDescription16multiplexSignalsEv',
+    )
+    return specialization._cuteOwning(address)
+
+  @overload(dict)
+  @overload(QHash)
+  def setMultiplexSignals(self, multiplexorSignals: object) -> None:
     """
-    raise NotImplementedError(
-        "'QCanSignalDescription.setMultiplexSignals' has no cute function "
-        "yet. Qt's 'void QCanSignalDescription::setMultiplexSignals(const "
-        "MultiplexSignalValues &multiplexorSignals)': names "
-        "'QCanSignalDescription::MultiplexSignalValues', which has no cute "
-        "class yet.")
+    Calls Qt's 'void QCanSignalDescription::setMultiplexSignals(const
+    MultiplexSignalValues &multiplexorSignals)'. Written by hand on
+    2026-12-07: Qt's 'MultiplexSignalValues' is its name for
+    'QHash<QString, QList<MultiplexValueRange>>', which is 'QHash[str,
+    QList[QCanSignalDescription.MultiplexValueRange]]' here; see
+    '_cuteMultiplexSignalValues'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcansignaldescription.html#setMultiplexSignals
+
+    Parameters
+    ----------
+
+    multiplexorSignals : object
+      A 'QHash[str, QList[QCanSignalDescription.MultiplexValueRange]]',
+      passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. Or a dict of Python from the name of each multiplexor signal to
+      its ranges, each a QList of them or a list or tuple of Python of
+      them, which is made into such a map first.
+
+    Raises
+    ------
+
+    TypeError
+      A key of the dict is no str, or a value is no list of
+      MultiplexValueRange, or the map is a QHash of another
+      specialization.
+    """
+    rangeClass = QCanSignalDescription.MultiplexValueRange
+    specialization = QCanSignalDescription._cuteMultiplexSignalValues()
+    if isinstance(multiplexorSignals, dict):
+      pairs = dict()
+      for name, ranges in multiplexorSignals.items():
+        if isinstance(ranges, (list, tuple)):
+          ranges = QList[rangeClass](ranges)
+        pairs[name] = ranges
+      multiplexorSignals = specialization(pairs)
+    if not isinstance(multiplexorSignals, specialization):
+      raise TypeException(
+          'multiplexorSignals', multiplexorSignals, specialization)
+    #  void QCanSignalDescription::setMultiplexSignals(const
+    #      MultiplexSignalValues &multiplexorSignals)
+    self.uglySide.call(
+        'ritual_ZN21QCanSignalDescription19setMultiplexSignalsERK5QHashI7QS'
+        'tring5QListINS_19MultiplexValueRangeEEE',
+        self._valueOf(multiplexorSignals),
+    )
+
+  @classmethod
+  def _cuteMultiplexSignalValues(cls) -> type:
+    """
+    Gives the specialization 'QHash[str,
+    QList[QCanSignalDescription.MultiplexValueRange]]', Qt's
+    'QCanSignalDescription::MultiplexSignalValues', completing it first on
+    its 8 rituals, written by hand on 2026-12-07 in the ritual file of
+    QCanSignalDescription. Written by hand on 2026-12-07: RitualGenerator's
+    MapExpert writes no map whose values are lists, so ClassGenerator
+    writes no line completing this one at the end of the file, and a class
+    run drops the line written there by hand; 'multiplexSignals' and
+    'setMultiplexSignals' complete it through this function, which a class
+    run keeps.
+    """
+    return QHash.createSpecialization(
+        str, QList[cls.MultiplexValueRange], 'value',
+        make='ritual_map_make_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+        put='ritual_map_put_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+        size='ritual_map_size_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+        key='ritual_map_key_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+        value='ritual_map_value_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+        has='ritual_map_has_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+        get='ritual_map_get_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+        drop='ritual_map_drop_QHash_QString_QList_QCanSignalDescription__'
+        'MultiplexValueRange',
+    )
 
 
 #  Qt's 'QList<QCanSignalDescription>': the list of QCanSignalDescription,
@@ -1365,3 +1451,14 @@ QHash.createSpecialization(
     get='ritual_map_get_QHash_QString_QCanSignalDescription',
     drop='ritual_map_drop_QHash_QString_QCanSignalDescription',
 )
+
+
+#  Qt's 'QCanSignalDescription::MultiplexSignalValues', its name for
+#  'QHash<QString, QList<QCanSignalDescription::MultiplexValueRange>>',
+#  which 'QHash[str, QList[QCanSignalDescription.MultiplexValueRange]]'
+#  gives: each value a list of Qt, handed over and given back as a copy.
+#  Written by hand on 2026-12-07, on the rituals written by hand in the
+#  ritual file of the class: it is completed here, so that there is one as
+#  soon as there can be a QCanSignalDescription. A class run drops this
+#  line; 'multiplexSignals' and 'setMultiplexSignals' complete it as well.
+QCanSignalDescription._cuteMultiplexSignalValues()

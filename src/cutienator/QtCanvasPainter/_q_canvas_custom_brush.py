@@ -5,7 +5,8 @@ QCanvasCustomBrush binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'detach', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +18,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDataStream, QDebug
   from ..QtGui import QShader, QVector4D
@@ -50,10 +51,10 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasCustomBrush that has a ritual and that Python
-  can call so far, 12 names in all: 'setFragmentShader', 'setVertexShader',
+  can call so far, 13 names in all: 'setFragmentShader', 'setVertexShader',
   'isAnimationRunning', 'setAnimationRunning', 'setData1', 'setData2',
-  'setData3', 'setData4', 'swap', '__eq__', '__ne__', '__rlshift__'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  'setData3', 'setData4', 'swap', 'detach', '__eq__', '__ne__',
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +69,6 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QCanvasCustomBrush::~QCanvasCustomBrush()': the destructor: Python
     removes its C++ QCanvasCustomBrush by it, and has no other use for it.
-  - Qt's 'QCanvasBrush QCanvasCustomBrush::operator QCanvasBrush() const': an
-    operator Python has no name for.
   - Qt's 'QVariant QCanvasCustomBrush::operator QVariant() const': an
     operator Python has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasCustomBrush &a1)':
@@ -78,7 +77,9 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 26 functions Qt declares: 1 leans on 'QCanvasCustomBrushPrivate.
+  None of the 26 functions Qt declares. The one that had none, 'detach',
+  has a ritual written by hand on 2026-12-07, with Qt's own code it leans
+  on copied from Qt's source.
 
   What to expect
   --------------
@@ -92,9 +93,10 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasCustomBrush back gives a copy the ritual made
     for Python, in a new cute QCanvasCustomBrush.
-  - Each name of Qt's QCanvasCustomBrush that has no cute function yet,
-    'detach', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'QCanvasBrush QCanvasCustomBrush::operator QCanvasBrush() const' is
+    'QCanvasBrush(brush)', the brush made at once, and every function taking
+    a QCanvasBrush takes a QCanvasCustomBrush as well, as in C++; see
+    'QCanvasBrush.__init__'. Written by hand on 2026-12-07.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,17 +586,17 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QCanvasCustomBrush4swapERS_', self._addressOf(other),
     )
 
-  @staticmethod
-  def detach(*__, **_) -> Never:
+  def detach(self) -> None:
     """
-    Qt's 'void QCanvasCustomBrush::detach()': leans on
-    'QCanvasCustomBrushPrivate::createPaint(QCanvasPainter*) const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Calls Qt's 'void QCanvasCustomBrush::detach()': the brush gets a copy
+    of its data of its own, where it shared it with copies of the brush.
+    Written by hand on 2026-12-07.
+
+    Qt's library carries the function under no name, nor the functions of
+    QCanvasCustomBrushPrivate a copy of its data calls, so the ritual holds
+    Qt's own code of them, copied from qcanvascustombrush.cpp.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvascustombrush.html#detach
     """
-    raise NotImplementedError(
-        "'QCanvasCustomBrush.detach' has no cute function yet. Qt's 'void "
-        "QCanvasCustomBrush::detach()': leans on "
-        "'QCanvasCustomBrushPrivate::createPaint(QCanvasPainter*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  void QCanvasCustomBrush::detach()
+    self.uglySide.call('ritual_cute_custom_brush_detach')

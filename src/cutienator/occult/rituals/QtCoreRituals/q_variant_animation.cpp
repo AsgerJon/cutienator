@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qvariantanimation.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qvariantanimation.h, Qt 6.12.0. Changes made here are lost, save
+//  what was added by hand on 2026-12-07, at the end of the file:
+//  ritual_cute_variant_animation_key_count, _key_step, _key_value and
+//  _set_key_values, for QVariantAnimation.keyValues and setKeyValues.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(animation)
 #if QT_CONFIG(animation)
@@ -730,6 +733,56 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QVariantAnimation__QBindable_QEasingCurve(
     QBindable<QEasingCurve> *self) {
   delete self;
+}
+
+//  Added by hand on 2026-12-07, for QVariantAnimation.keyValues and
+//  setKeyValues: Qt's 'QVariantAnimation::KeyValues' is a
+//  'QList<std::pair<qreal, QVariant>>', a list of pairs, which no cute
+//  class stands for. Python reads the list that
+//  ritual_ZNK17QVariantAnimation9keyValuesEv gives, pair by pair, with the
+//  three rituals below, and hands the pairs of 'setKeyValues' over as an
+//  array of steps and an array of addresses of QVariant objects, of which
+//  ritual_cute_variant_animation_set_key_values makes Qt's list.
+
+//  the number of pairs of a QVariantAnimation::KeyValues
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_variant_animation_key_count(
+    const QVariantAnimation::KeyValues *values) {
+  return values->size();
+}
+
+//  the step, the first of the pair at 'index' of a
+//  QVariantAnimation::KeyValues
+extern "C" Q_DECL_EXPORT
+double ritual_cute_variant_animation_key_step(
+    const QVariantAnimation::KeyValues *values,
+    long long index) {
+  return values->at(index).first;
+}
+
+//  a copy of the value, the second of the pair at 'index' of a
+//  QVariantAnimation::KeyValues, for Python
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_variant_animation_key_value(
+    const QVariantAnimation::KeyValues *values,
+    long long index) {
+  return new QVariant(values->at(index).second);
+}
+
+//  void QVariantAnimation::setKeyValues(const KeyValues &values), of the
+//  'count' pairs of the step at 'steps[i]' and the QVariant at
+//  'values[i]', in that order
+extern "C" Q_DECL_EXPORT
+void ritual_cute_variant_animation_set_key_values(
+    QVariantAnimation *self,
+    const double *steps,
+    const QVariant *const *values,
+    long long count) {
+  QVariantAnimation::KeyValues pairs;
+  pairs.reserve(count);
+  for (long long index = 0; index < count; ++index)
+    pairs.append(QVariantAnimation::KeyValue(steps[index], *values[index]));
+  self->setKeyValues(pairs);
 }
 
 #endif  // QT_CONFIG(animation)

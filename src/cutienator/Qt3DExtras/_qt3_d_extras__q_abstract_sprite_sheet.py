@@ -4,7 +4,9 @@ Qt3DExtras::QAbstractSpriteSheet binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qabstractspritesheet.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qabstractspritesheet.h, Qt 6.12.0. Changes made here are
+#  lost, save 'textureTransform', 'textureTransformChanged', written by
+#  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -40,10 +42,11 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DExtras::QAbstractSpriteSheet that has a ritual
-  and that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'texture', 'currentIndex', 'setTexture', 'setCurrentIndex',
-  'textureChanged', 'currentIndexChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'textureChanged', 'currentIndexChanged', 'd_func', 'textureTransform',
+  'textureTransformChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,12 +57,6 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QAbstractSpriteSheet::~QAbstractSpriteSheet()': the
     destructor: Python never removes a C++ Qt3DExtras::QAbstractSpriteSheet.
-  - Qt's 'QMatrix3x3 Qt3DExtras::QAbstractSpriteSheet::textureTransform()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void
-    Qt3DExtras::QAbstractSpriteSheet::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
-    class yet.
   - Qt's 'const QAbstractSpriteSheetPrivate
     *Qt3DExtras::QAbstractSpriteSheet::d_func() const': takes in Python what
     'QAbstractSpriteSheetPrivate *Qt3DExtras::QAbstractSpriteSheet::d_func()'
@@ -84,9 +81,10 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DExtras::QAbstractSpriteSheet.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DExtras::QAbstractSpriteSheet that has no cute
-    function yet, 'textureTransform', 'textureTransformChanged', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'textureTransform' and the signal 'textureTransformChanged' give
+    a cute QMatrix3x3, a class written by hand for Qt's QGenericMatrix<3,
+    3, float>; a function connected to the signal is handed a copy Python
+    owns.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,29 +421,52 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     )
     return Qt3DExtras.QAbstractSpriteSheetPrivate._cuteAt(address)
 
-  @staticmethod
-  def textureTransform(*__, **_) -> Never:
+  def textureTransform(self) -> QMatrix3x3:
     """
-    Qt's 'QMatrix3x3 Qt3DExtras::QAbstractSpriteSheet::textureTransform()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QAbstractSpriteSheet.textureTransform' has no cute "
-        "function yet. Qt's 'QMatrix3x3 "
-        "Qt3DExtras::QAbstractSpriteSheet::textureTransform() const': gives "
-        "a type Python has no way to take yet.")
+    Calls Qt's 'QMatrix3x3
+    Qt3DExtras::QAbstractSpriteSheet::textureTransform() const'. Written by
+    hand on 2026-12-07: QMatrix3x3, Qt's name for QGenericMatrix<3, 3,
+    float>, has a cute class written by hand.
 
-  @staticmethod
-  def textureTransformChanged(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheet.html
+
+    Returns
+    -------
+
+    QMatrix3x3
+      A new cute QMatrix3x3 around the copy Qt gave back. Python owns it.
     """
-    Qt's 'void
+    #  QMatrix3x3 Qt3DExtras::QAbstractSpriteSheet::textureTransform() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras20QAbstractSpriteSheet16textureTransformEv',
+    )
+    from ..QtGui import QMatrix3x3
+    return QMatrix3x3._cuteOwning(address)
+
+  @overload(WAIT['QMatrix3x3'])
+  def textureTransformChanged(self, textureTransform: QMatrix3x3) -> None:
+    """
+    Calls Qt's 'void
     Qt3DExtras::QAbstractSpriteSheet::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
-    class yet.
+    QMatrix3x3 &textureTransform)': emits the signal. Written by hand on
+    2026-12-07: QMatrix3x3, Qt's name for QGenericMatrix<3, 3, float>, has
+    a cute class written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheet.html
+
+    Parameters
+    ----------
+
+    textureTransform : QMatrix3x3
+      Passed on as a value: Qt reads the C++ QMatrix3x3, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'Qt3DExtras.QAbstractSpriteSheet.textureTransformChanged' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DExtras::QAbstractSpriteSheet::textureTransformChanged(const "
-        "QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no "
-        "cute class yet.")
+    #  void Qt3DExtras::QAbstractSpriteSheet::textureTransformChanged(const
+    #      QMatrix3x3 &textureTransform)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras20QAbstractSpriteSheet23textureTransformChang'
+        'edERK14QGenericMatrixILi3ELi3EfE',
+        self._valueOf(textureTransform),
+    )

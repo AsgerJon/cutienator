@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtHelp/qhelpenginecore.h, Qt 6.12.0. Changes made here are lost."
+    "QtHelp/qhelpenginecore.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZNK15QHelpEngineCore10metaObjectEv": ["address", "address"],
@@ -145,6 +146,21 @@
       "nothing", "address"
     ],
     "ritual_get_15QHelpEngineCore1d": ["address", "address"],
-    "ritual_set_15QHelpEngineCore1d": ["nothing", "address", "address"]
+    "ritual_set_15QHelpEngineCore1d": ["nothing", "address", "address"],
+    "ritual_cute_future_base_help_index": ["address", "address"],
+    "ritual_cute_future_result_at_help_index": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_future_results_help_index": ["address", "address"],
+    "ritual_cute_future_base_help_content": ["address", "address"],
+    "ritual_cute_future_result_at_help_content": [
+      "address", "address", "int"
+    ],
+    "ritual_get_QHelpEngineCore__ssp_QHelpContentItem": [
+      "address", "address"
+    ],
+    "ritual_drop_QHelpEngineCore__ssp_QHelpContentItem": [
+      "nothing", "address"
+    ]
   }
 }

@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost."
+    "QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand on 2026-12-06: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN10QtTaskTree10ElseIfItemC1ERKS0_": ["address", "address"],
@@ -14,6 +15,18 @@
     ],
     "ritual_ZN10QtTaskTreersERKNS_10ElseIfItemERKNS_4ThenE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_cute_else_if_item_next_condition": ["address", "address"],
+    "ritual_cute_else_if_item_conditions": ["address", "address"],
+    "ritual_cute_else_if_item_conditions_size": [
+      "long long", "address"
+    ],
+    "ritual_cute_else_if_item_condition_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_else_if_item_body_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_else_if_item_conditions_drop": ["nothing", "address"]
   }
 }

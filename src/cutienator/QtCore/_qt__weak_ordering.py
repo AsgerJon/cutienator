@@ -4,7 +4,9 @@ Qt::weak_ordering binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -33,15 +35,13 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt::weak_ordering that has a ritual and that Python
   can call so far, 6 names in all: '__eq__', '__ne__', '__lt__', '__le__',
-  '__gt__', '__ge__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__gt__', '__ge__'. It can be made from Python, in 3 ways; see '__init__'.
   The data members of Qt's Qt::weak_ordering that Python can read are
   attributes, 1 in all: 'm_order'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'partial_ordering Qt::weak_ordering::operator partial_ordering()
-    const': an operator Python has no name for.
   - Qt's 'bool operator==(QtPrivate::CompareAgainstLiteralZero a0,
     weak_ordering rhs)': takes in Python what 'bool operator==(weak_ordering
     lhs, QtPrivate::CompareAgainstLiteralZero a1)' takes.
@@ -81,6 +81,14 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt::weak_ordering back gives a copy the ritual made
     for Python, in a new cute Qt::weak_ordering.
+  - Qt's 'operator partial_ordering()', which C++ calls by itself wherever a
+    Qt::partial_ordering is taken, is written by hand, in the class it
+    makes: 'Qt.partial_ordering(ordering)', and a call taking a
+    Qt.partial_ordering takes a Qt.weak_ordering in its place.
+  - Qt's 'operator weak_ordering()' of Qt::strong_ordering is written by
+    hand: 'Qt.weak_ordering(ordering)' makes one of a Qt.strong_ordering,
+    and a call taking a Qt.weak_ordering takes a Qt.strong_ordering in its
+    place.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,6 +102,13 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt::weak_ordering'
+
+  #  What C++ makes a Qt::weak_ordering of, unasked, where a
+  #  Qt::weak_ordering is taken: the class of Qt whose conversion operator
+  #  gives one. A call given one where a Qt::weak_ordering is taken makes one
+  #  of it; see 'CuteSpace'. Written by hand on 2026-12-07, with the
+  #  '__init__' taking it.
+  __implicit_from__ = ('Qt::strong_ordering',)
 
   #  Qt's '~Qt::weak_ordering()'. Naming it makes this a value class: Python
   #  owns every C++ Qt::weak_ordering behind a cute one, and removes it by
@@ -488,6 +503,31 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
     #  Qt::weak_ordering::weak_ordering(const Qt::weak_ordering &other)
     self._noteCreation(weak_ordering, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN2Qt13weak_orderingC1ERKS0_',
+        self._valueOf(other),
+    ))
+
+  @overload(WAIT['Qt.strong_ordering'])
+  def __init__(self, other: Qt.strong_ordering) -> None:
+    """
+    Notes what was given, for Qt's 'weak_ordering
+    Qt::strong_ordering::operator weak_ordering() const', which is called at
+    the first use. Written by hand: C++ calls the operator by itself
+    wherever a Qt::weak_ordering is taken, and so a Qt.strong_ordering is
+    taken wherever a Qt.weak_ordering is; see '__implicit_from__'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt-strong_ordering.html#operator weak_ordering
+
+    Parameters
+    ----------
+
+    other : Qt.strong_ordering
+      Passed on as a value: Qt reads the C++ Qt::strong_ordering, which
+      stays Python's own.
+    """
+    #  weak_ordering Qt::strong_ordering::operator weak_ordering() const
+    self._noteCreation(weak_ordering, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZNK2Qt15strong_orderingcvNS_13weak_orderingEEv',
         self._valueOf(other),
     ))
 

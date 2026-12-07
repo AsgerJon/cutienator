@@ -4,7 +4,10 @@ QQuaternion binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qquaternion.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qquaternion.h, Qt 6.12.0. Changes made here are lost, save
+#  'eulerAngles', written by hand on 2026-12-06, and 'fromRotationMatrix',
+#  'toRotationMatrix', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -48,7 +51,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuaternion that has a ritual and that Python can
-  call so far, 45 names in all: 'isNull', 'isIdentity', 'vector',
+  call so far, 48 names in all: 'isNull', 'isIdentity', 'vector',
   'setVector', 'x', 'y', 'z', 'scalar', 'setX', 'setY', 'setZ', 'setScalar',
   'dotProduct', 'length', 'lengthSquared', 'normalized', 'normalize',
   'inverted', 'conjugated', 'rotatedVector', '__iadd__', '__isub__',
@@ -56,26 +59,24 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   '__rmul__', '__mul__', '__neg__', '__truediv__', 'toVector4D',
   'getAxisAndAngle', 'fromAxisAndAngle', 'toEulerAngles', 'getEulerAngles',
   'fromEulerAngles', 'toAxes', 'fromAxes', 'getAxes', 'fromDirection',
-  'rotationTo', 'slerp', 'nlerp'. It can be made from Python, in 6 ways; see
-  '__init__'. The data members of Qt's QQuaternion that Python can read are
-  attributes, 4 in all: 'wp', 'xp', 'yp', 'zp'; see the section 'NAMESPACE'.
+  'rotationTo', 'slerp', 'nlerp', 'eulerAngles', 'fromRotationMatrix',
+  'toRotationMatrix'. It can be made from Python, in 6 ways; see
+  '__init__'. The data members of Qt's QQuaternion that Python can read
+  are attributes, 4 in all: 'wp', 'xp', 'yp', 'zp'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVariant QQuaternion::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'QMatrix3x3 QQuaternion::toRotationMatrix() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3
-    &rot3x3)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'QQuaternion::~QQuaternion()': the destructor: Python removes its
     C++ QQuaternion by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  3 of the 64 functions Qt declares: 2 the compiler refuses its ritual as it
+  2 of the 64 functions Qt declares: 1 the compiler refuses its ritual as it
   would be written here; 1 a template.
 
   What to expect
@@ -90,9 +91,13 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuaternion back gives a copy the ritual made for
     Python, in a new cute QQuaternion.
-  - Each name of Qt's QQuaternion that has no cute function yet,
-    'eulerAngles', 'fromRotationMatrix', 'toRotationMatrix', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'fromRotationMatrix' and 'toRotationMatrix' take and give a
+    cute QMatrix3x3, a class written by hand for Qt's QGenericMatrix<3, 3,
+    float>.
+  - Qt's 'eulerAngles', whose ritual the compiler refused as it would be
+    written, is written by hand on a hand ritual: Qt's struct
+    'QQuaternion::EulerAngles<float>' has no cute class, so its three
+    members come as a tuple, as 'pitch, yaw, roll = q.eulerAngles()'.
   """
 
   #  The classes Qt writes inside QQuaternion, each a class in here as in
@@ -2049,40 +2054,86 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
         self._addressOf(zAxis),
     )
 
-  @staticmethod
-  def eulerAngles(*__, **_) -> Never:
+  def eulerAngles(self) -> Tuple[float, float, float]:
     """
-    Qt's 'EulerAngles<float> QQuaternion::eulerAngles() const': the compiler
-    refuses its ritual as it would be written here: no template named
-    'EulerAngles'.
+    Gives the rotation as Euler angles, in degrees, as Qt's
+    'EulerAngles<float> QQuaternion::eulerAngles() const'. Written by
+    hand, on the hand ritual 'ritual_cute_quaternion_euler_angles': the
+    ritual as RitualGenerator would write it names the type
+    'EulerAngles<float>', which the compiler refuses outside QQuaternion,
+    and Qt's struct 'QQuaternion::EulerAngles<float>' has no cute class,
+    so its three members, 'pitch', 'yaw' and 'roll', come as a tuple in
+    the order Qt declares them, as 'pitch, yaw, roll = q.eulerAngles()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#eulerAngles
+
+    Returns
+    -------
+
+    Tuple[float, float, float]
+      '(pitch, yaw, roll)', each the number C's 'float' holds, as Qt gives
+      it.
     """
-    raise NotImplementedError(
-        "'QQuaternion.eulerAngles' has no cute function yet. Qt's "
-        "'EulerAngles<float> QQuaternion::eulerAngles() const': the "
-        "compiler refuses its ritual as it would be written here: no "
-        "template named 'EulerAngles'.")
+    angles = (ctypes.c_float * 3)()
+    #  EulerAngles<float> QQuaternion::eulerAngles() const
+    self.uglySide.call(
+        'ritual_cute_quaternion_euler_angles', ctypes.addressof(angles))
+    return angles[0], angles[1], angles[2]
 
   @staticmethod
-  def fromRotationMatrix(*__, **_) -> Never:
+  @overload(WAIT['QMatrix3x3'])
+  def fromRotationMatrix(rot3x3: QMatrix3x3) -> QQuaternion:
     """
-    Qt's 'QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3
-    &rot3x3)': names 'QMatrix3x3', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuaternion.fromRotationMatrix' has no cute function yet. Qt's "
-        "'QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3 "
-        "&rot3x3)': names 'QMatrix3x3', which has no cute class yet.")
+    Calls Qt's 'QQuaternion QQuaternion::fromRotationMatrix(const
+    QMatrix3x3 &rot3x3)'. Written by hand on 2026-12-07: QMatrix3x3, Qt's
+    name for QGenericMatrix<3, 3, float>, has a cute class written by
+    hand.
 
-  @staticmethod
-  def toRotationMatrix(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquaternion.html#fromRotationMatrix
+
+    Parameters
+    ----------
+
+    rot3x3 : QMatrix3x3
+      Passed on as a value: Qt reads the C++ QMatrix3x3, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QQuaternion
+      A new cute QQuaternion around the copy Qt gave back. Python owns it.
     """
-    Qt's 'QMatrix3x3 QQuaternion::toRotationMatrix() const': gives a type
-    Python has no way to take yet.
+    #  QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3 &rot3x3)
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN11QQuaternion18fromRotationMatrixERK14QGenericMatrixILi3E'
+        'Li3EfE',
+        CuteMixin._valueOf(rot3x3),
+    )
+    return QQuaternion._cuteOwning(address)
+
+  def toRotationMatrix(self) -> QMatrix3x3:
     """
-    raise NotImplementedError(
-        "'QQuaternion.toRotationMatrix' has no cute function yet. Qt's "
-        "'QMatrix3x3 QQuaternion::toRotationMatrix() const': gives a type "
-        "Python has no way to take yet.")
+    Calls Qt's 'QMatrix3x3 QQuaternion::toRotationMatrix() const'. Written
+    by hand on 2026-12-07: QMatrix3x3, Qt's name for QGenericMatrix<3, 3,
+    float>, has a cute class written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#toRotationMatrix
+
+    Returns
+    -------
+
+    QMatrix3x3
+      A new cute QMatrix3x3 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix3x3 QQuaternion::toRotationMatrix() const
+    address = self.uglySide.call(
+        'ritual_ZNK11QQuaternion16toRotationMatrixEv',
+    )
+    from . import QMatrix3x3
+    return QMatrix3x3._cuteOwning(address)
 
 
 #  Qt's 'QList<QQuaternion>': the list of QQuaternion, which

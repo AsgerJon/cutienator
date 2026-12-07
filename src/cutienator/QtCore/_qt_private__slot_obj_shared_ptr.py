@@ -4,7 +4,9 @@ QtPrivate::SlotObjSharedPtr binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qobjectdefs_impl.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qobjectdefs_impl.h, Qt 6.12.0. Changes made here are lost, save
+#  'get', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,9 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from .QtPrivate import QSlotObjectBase
 
 
 class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
@@ -33,8 +37,8 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::SlotObjSharedPtr that has a ritual and
-  that Python can call so far, 2 names in all: 'swap', '__bool__'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 3 names in all: 'swap', '__bool__', 'get'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +61,7 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 12 functions Qt declares: 3 the compiler refuses its ritual as it
+  2 of the 12 functions Qt declares: 2 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -72,9 +76,10 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::SlotObjSharedPtr back gives a copy the
     ritual made for Python, in a new cute QtPrivate::SlotObjSharedPtr.
-  - Each name of Qt's QtPrivate::SlotObjSharedPtr that has no cute function
-    yet, 'get', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'get', whose type C++ works out from its body, is written by
+    hand, on the hand ritual 'ritual_cute_slot_obj_shared_ptr_get': it
+    gives the slot object as a cute QtPrivate::QSlotObjectBase that holds
+    a copy of the pointer, or None; see 'get'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,15 +230,36 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
         self._addressOf(other),
     )
 
-  @staticmethod
-  def get(*__, **_) -> Never:
+  def get(self) -> Optional[QSlotObjectBase]:
     """
-    Qt's 'pointer QtPrivate::SlotObjSharedPtr::get() const': the compiler
-    refuses its ritual as it would be written here: unknown type name
-    'pointer'.
+    Gives the slot object the pointer holds, as Qt's 'auto
+    QtPrivate::SlotObjSharedPtr::get() const', whose type C++ works out
+    from its body: a 'QtPrivate::QSlotObjectBase *'. Written by hand, on
+    the hand ritual 'ritual_cute_slot_obj_shared_ptr_get'. A smart pointer
+    of C++ is in Python the object it points at, so the cute object given
+    holds a copy of this pointer, made by Qt's copy constructor, which
+    counts one more holder of the slot object: the slot object lives as
+    long as the cute object, whatever this pointer holds later.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-slotobjsharedptr.html#get
+
+    Returns
+    -------
+
+    Optional[QSlotObjectBase]
+      A new cute QtPrivate::QSlotObjectBase standing for the slot object,
+      which Python never removes. None where the pointer holds none.
     """
-    raise NotImplementedError(
-        "'QtPrivate.SlotObjSharedPtr.get' has no cute function yet. Qt's "
-        "'pointer QtPrivate::SlotObjSharedPtr::get() const': the compiler "
-        "refuses its ritual as it would be written here: unknown type name "
-        "'pointer'.")
+    #  auto QtPrivate::SlotObjSharedPtr::get() const
+    address = self.uglySide.call('ritual_cute_slot_obj_shared_ptr_get')
+    if address is None:
+      return None
+    #  QtPrivate::SlotObjSharedPtr::SlotObjSharedPtr(const SlotObjSharedPtr
+    #      &other)
+    holder = SlotObjSharedPtr._cuteOwning(Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QtPrivate16SlotObjSharedPtrC1ERKS0_',
+        self._valueOf(self),
+    ))
+    from .QtPrivate import QSlotObjectBase
+    return QSlotObjectBase._cuteInside(address, holder)

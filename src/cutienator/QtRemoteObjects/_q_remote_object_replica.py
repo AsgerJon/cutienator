@@ -5,7 +5,8 @@ QRemoteObjectReplica binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectreplica.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setProperties', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,14 +50,14 @@ class QRemoteObjectReplica(QObject):
   -----------
 
   Every function of Qt's QRemoteObjectReplica that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr',
+  Python can call so far, 20 names in all: 'metaObject', 'tr',
   'isReplicaValid', 'waitForSource', 'isInitialized', 'state', 'node',
   'setNode', 'initialized', 'notified', 'stateChanged', 'initialize', 'send',
   'sendWithReply', 'setChild', 'propAsVariant', 'persistProperties',
-  'retrieveProperties', 'initializeNode'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QRemoteObjectReplica that
-  Python can read are attributes, 1 in all: 'd_impl'; see the section
-  'NAMESPACE'.
+  'retrieveProperties', 'initializeNode', 'setProperties'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRemoteObjectReplica that Python can read are attributes, 1 in all:
+  'd_impl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +68,6 @@ class QRemoteObjectReplica(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectReplica::~QRemoteObjectReplica()': the destructor:
     Python never removes a C++ QRemoteObjectReplica.
-  - Qt's 'void QRemoteObjectReplica::setProperties(QVariantList &&a0)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'writes the data member
     QSharedPointer<QReplicaImplementationInterface>
     QRemoteObjectReplica::d_impl': a data member of a type Python has no way
@@ -93,9 +92,11 @@ class QRemoteObjectReplica(QObject):
   - Qt tells when it has removed the C++ QRemoteObjectReplica. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QRemoteObjectReplica that has no cute function yet,
-    'setProperties', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - 'setProperties', which takes its list as C++ moves a value in, is
+    written by hand on a ritual written by hand: Qt is handed a copy of
+    the list, 'replica.setProperties([QVariant(1), QVariant("a")])', and
+    the list of Python stays as it is. A replica with no implementation
+    yet is refused with 'RuntimeError'.
   """
 
   #  The enums Qt writes inside QRemoteObjectReplica, each a class in here as
@@ -759,16 +760,43 @@ class QRemoteObjectReplica(QObject):
         self._addressOf(node), name,
     )
 
-  @staticmethod
-  def setProperties(*__, **_) -> Never:
+  @overload(QList[QVariant])
+  def setProperties(self, a0: QList[QVariant]) -> None:
     """
-    Qt's 'void QRemoteObjectReplica::setProperties(QVariantList &&a0)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QRemoteObjectReplica::setProperties(QVariantList
+    &&a0)', which gives the replica the values of its properties, in the
+    order of the properties. Written by hand, on the ritual
+    'ritual_cute_replica_set_properties', written by hand: where C++ moves
+    the list in and leaves it empty, Qt is handed a copy, and the list of
+    Python stays as it is.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectreplica.html#setProperties
+
+    Parameters
+    ----------
+
+    a0 : QList[QVariant]
+      Passed on as a list of Qt, of which Qt takes a copy: the list stays
+      Python's own, as it was. A list or tuple of Python is made into one
+      first, and refused when an element does not fit.
+
+    Raises
+    ------
+
+    RuntimeError
+      The replica has no implementation yet, as one made with
+      'ConstructWithNode' before it has a node: Qt would read through
+      nothing. Qt is not called then.
     """
-    raise NotImplementedError(
-        "'QRemoteObjectReplica.setProperties' has no cute function yet. "
-        "Qt's 'void QRemoteObjectReplica::setProperties(QVariantList "
-        "&&a0)': takes a type Python has no way to hand over yet.")
+    #  void QRemoteObjectReplica::setProperties(QVariantList &&a0)
+    done = self.uglySide.call(
+        'ritual_cute_replica_set_properties', self._valueOf(a0))
+    if not done:
+      infoSpec = """%r has no implementation yet, as a replica made with
+      'ConstructWithNode' before it has a node, and Qt would read
+      'setProperties' through nothing."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
 
 
 #  Qt's 'QList<QRemoteObjectReplica *>': the list of QRemoteObjectReplica,

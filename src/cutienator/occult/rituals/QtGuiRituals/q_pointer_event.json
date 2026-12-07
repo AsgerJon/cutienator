@@ -1,7 +1,7 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGui/qevent.h, Qt 6.12.0. Changes made here are lost."
+    "QtGui/qevent.h, Qt 6.12.0. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN13QPointerEventC1ERKS_": ["address", "address"],
@@ -64,6 +64,9 @@
       "nothing", "address"
     ],
     "ritual_get_13QPointerEvent8m_points": ["address", "address"],
-    "ritual_set_13QPointerEvent8m_points": ["nothing", "address", "address"]
+    "ritual_set_13QPointerEvent8m_points": ["nothing", "address", "address"],
+    "ritual_cute_pointer_event_passive_grabbers": [
+      "address", "address", "address"
+    ]
   }
 }

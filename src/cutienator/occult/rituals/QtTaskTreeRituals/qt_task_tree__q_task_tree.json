@@ -69,6 +69,10 @@
     ],
     "ritual_ZN10QtTaskTree9QTaskTree19setupStorageHandlerERKNS_11StorageBaseERKSt8functionIFvPvEES9_": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_setup_storage_handler": [
+      "nothing", "address", "address", "address", "address", "address",
+      "int"
     ]
   }
 }

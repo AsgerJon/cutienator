@@ -4,7 +4,10 @@ QOperatingSystemVersionBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qoperatingsystemversion.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qoperatingsystemversion.h, Qt 6.12.0. Changes made here are lost,
+#  save '_osTypeNumber', 'isAnyOfType', written by hand on 2026-12-06, and
+#  'current_impl', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,8 +22,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QVersionNumber
 
 
@@ -38,9 +39,10 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOperatingSystemVersionBase that has a ritual and
-  that Python can call so far, 14 names in all: 'current', 'name',
-  'currentType', 'version', 'majorVersion', 'minorVersion', 'microVersion',
-  'segmentCount', 'type', 'compare', '__gt__', '__ge__', '__lt__', '__le__'.
+  that Python can call so far, 16 names in all: 'current', 'name',
+  'isAnyOfType', 'currentType', 'version', 'majorVersion', 'minorVersion',
+  'microVersion', 'segmentCount', 'type', 'compare', '__gt__', '__ge__',
+  '__lt__', '__le__', 'current_impl'.
   It can be made from Python, in 3 ways; see '__init__'. The data members of
   Qt's QOperatingSystemVersionBase that Python can read are attributes, 4 in
   all: 'm_os', 'm_major', 'm_minor', 'm_micro'; see the section 'NAMESPACE'.
@@ -50,10 +52,12 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'bool
     QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSType>
-    types, OSType type)': takes a type Python has no way to hand over yet.
+    types, OSType type)': C++ makes a std::initializer_list only of a list
+    in braces written in the code: 'isAnyOfType' calls a ritual written by
+    hand in its place.
   - Qt's 'bool
     QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSType>
-    types) const': takes a type Python has no way to hand over yet.
+    types) const': the same; 'isAnyOfType' is Qt's own line in Python.
   - Qt's 'QOperatingSystemVersionBase::~QOperatingSystemVersionBase()': the
     destructor: Python removes its C++ QOperatingSystemVersionBase by it, and
     has no other use for it.
@@ -61,8 +65,9 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 22 functions Qt declares: 1 cannot be called and cannot be called
-  through the meta-object and cannot be copied.
+  0 of the 22 functions Qt declares. The 1 more RitualGenerator leaves out,
+  as it cannot be called, 'current_impl', has a ritual written by hand on
+  2026-12-07, on a copy of Qt's code.
 
   What to expect
   --------------
@@ -76,9 +81,16 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOperatingSystemVersionBase back gives a copy the
     ritual made for Python, in a new cute QOperatingSystemVersionBase.
-  - Each name of Qt's QOperatingSystemVersionBase that has no cute function
-    yet, 'current_impl', 'isAnyOfType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'current_impl' is written by hand, on a ritual written by hand
+    calling a copy of Qt's own code for the system: Qt's library keeps the
+    function to itself. Each call asks the system afresh.
+  - Qt's 'isAnyOfType', both, are written by hand: the list in braces of
+    C++ is any iterable of Python holding members of 'OSType', as
+    'isAnyOfType([OSType.MacOS, OSType.IOS], OSType.IOS)' and
+    'version.isAnyOfType([OSType.Windows])'. A ritual written by hand asks
+    Qt's static function of a list of each member in turn. A member of
+    another type is refused with 'TypeException', a number that does not
+    fit in C++'s 'int' with 'OverflowError'; neither reaches C++.
   """
 
   #  The enums Qt writes inside QOperatingSystemVersionBase, each a class in
@@ -456,6 +468,33 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _osTypeNumber(name: str, item: OSType) -> int:
+    """
+    Gives the number of a member of 'OSType', for 'isAnyOfType', which
+    hands Qt its numbers. Written by hand. 'name' names the argument in
+    an error.
+
+    Raises
+    ------
+
+    TypeException
+      'item' is no member of 'OSType', a whole number among them, as C++
+      takes none for an OSType.
+
+    OverflowError
+      The number of a member without a name, as 'OSType(2 ** 40)', does
+      not fit in C++'s 'int', in which C++ keeps an OSType.
+    """
+    osType = QOperatingSystemVersionBase.OSType
+    if not isinstance(item, osType):
+      raise TypeException(name, item, osType)
+    if not -2 ** 31 <= item.value < 2 ** 31:
+      infoSpec = """C++ keeps an OSType in an 'int', which does not hold
+      %d."""
+      raise OverflowError(' '.join((infoSpec % item.value).split()))
+    return item.value
+
   def __copy__(self) -> QOperatingSystemVersionBase:
     """
     Gives a new QOperatingSystemVersionBase made by Qt's copy constructor: a
@@ -700,43 +739,141 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def current_impl(*__, **_) -> Never:
+  def current_impl() -> QOperatingSystemVersionBase:
     """
-    Qt's 'QOperatingSystemVersionBase
-    QOperatingSystemVersionBase::current_impl()': cannot be called and cannot
-    be called through the meta-object and cannot be copied: no header file
-    has its code, Qt's source does not mark it or its class for use from
-    outside Qt or writes it 'inline' or nowhere, and it is no signal, slot or
-    invokable function giving back nothing, of a class built on QObject, and
-    Qt's source has no code for it that could be told from the rest.
+    Calls Qt's 'QOperatingSystemVersionBase
+    QOperatingSystemVersionBase::current_impl()': asks the system for its
+    type and version afresh, where 'current' gives the first answer Qt
+    kept. Written by hand: Qt's library keeps the function to itself, so a
+    ritual written by hand calls a copy of Qt's own code for the system it
+    runs on, which reads nothing of the library's own. As in Qt, Linux
+    gives no version, each number -1.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoperatingsystemversionbase.html
+
+    Returns
+    -------
+
+    QOperatingSystemVersionBase
+      A new cute QOperatingSystemVersionBase around the copy the ritual gave
+      back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QOperatingSystemVersionBase.current_impl' has no cute function "
-        "yet. Qt's 'QOperatingSystemVersionBase "
-        "QOperatingSystemVersionBase::current_impl()': cannot be called and "
-        "cannot be called through the meta-object and cannot be copied: no "
-        "header file has its code, Qt's source does not mark it or its "
-        "class for use from outside Qt or writes it 'inline' or nowhere, "
-        "and it is no signal, slot or invokable function giving back "
-        "nothing, of a class built on QObject, and Qt's source has no code "
-        "for it that could be told from the rest.")
+    #  QOperatingSystemVersionBase
+    #      QOperatingSystemVersionBase::current_impl()
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_os_version_current_impl',
+    )
+    return QOperatingSystemVersionBase._cuteOwning(address)
 
   @staticmethod
-  def isAnyOfType(*__, **_) -> Never:
+  @overload(object, OSType)
+  def isAnyOfType(types: Iterable[OSType], type: OSType) -> bool:
     """
-    - Qt's 'bool
-      QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSType>
-      types, OSType type)': takes a type Python has no way to hand over yet.
-    - Qt's 'bool
-      QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSType>
-      types) const': takes a type Python has no way to hand over yet.
+    Says whether 'type' is any of 'types', as Qt's 'bool
+    QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSType>
+    types, OSType type)': the list in braces of C++ is any iterable of
+    Python, as 'isAnyOfType([OSType.MacOS, OSType.IOS], OSType.IOS)'.
+    Written by hand: C++ makes a std::initializer_list only of a list in
+    braces written in the code, so a ritual written by hand asks Qt's
+    function of a list of each one in turn.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoperatingsystemversionbase.html#isAnyOfType
+
+    Parameters
+    ----------
+
+    types : Iterable[OSType]
+      A list, a tuple, a set, a generator or any other iterable of Python,
+      holding members of 'OSType' and nothing else. An empty one holds
+      no type.
+
+    type : OSType
+      The type looked for, passed on as its number. A whole number here
+      is taken as the member of that number, as worktoy's 'overload'
+      casts it, as for every OSType this class takes alone; in 'types'
+      it is refused.
+
+    Returns
+    -------
+
+    bool
+      True if 'type' is among 'types'.
+
+    Raises
+    ------
+
+    TypeException
+      'types' is no iterable, or holds something that is no member of
+      'OSType', a whole number among them, as C++ takes none for an
+      OSType. Nothing reaches C++ then.
+
+    OverflowError
+      The number of a member, one without a name as 'OSType(2 ** 40)',
+      does not fit in C++'s 'int', in which C++ keeps an OSType.
     """
-    raise NotImplementedError(
-        "'QOperatingSystemVersionBase.isAnyOfType' has no cute function "
-        "yet. Qt's 'bool "
-        "QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSTy"
-        "pe> types, OSType type)': takes a type Python has no way to hand "
-        "over yet. Qt's 'bool "
-        "QOperatingSystemVersionBase::isAnyOfType(std::initializer_list<OSTy"
-        "pe> types) const': takes a type Python has no way to hand over yet."
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in from ctypes.
+    import ctypes
+    from collections.abc import Iterable
+    try:
+      iterator = iter(types)
+    except TypeError as typeError:
+      raise TypeException('types', types, Iterable) from typeError
+    numbers = [
+        QOperatingSystemVersionBase._osTypeNumber('types[%d]' % index, item)
+        for index, item in enumerate(iterator)
+    ]
+    wanted = QOperatingSystemVersionBase._osTypeNumber('type', type)
+    #  The ritual takes the numbers, as an array of C's 'int', and their
+    #  count. 'array' holds them until it has run.
+    array = (ctypes.c_int * len(numbers))(*numbers)
+    #  bool QOperatingSystemVersionBase::isAnyOfType(
+    #      std::initializer_list<OSType> types, OSType type)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_cute_os_version_is_any_of_type',
+        ctypes.addressof(array), len(numbers), wanted,
     )
+
+  @overload(object)
+  def isAnyOfType(self, types: Iterable[OSType]) -> bool:
+    """
+    Says whether the type of this version is any of 'types', as Qt's
+    'bool QOperatingSystemVersionBase::isAnyOfType(
+    std::initializer_list<OSType> types) const', as
+    'QOperatingSystemVersionBase.current().isAnyOfType([OSType.Windows])'.
+    Written by hand, as Qt's own line: the static 'isAnyOfType' with
+    'type()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoperatingsystemversionbase.html#isAnyOfType
+
+    Parameters
+    ----------
+
+    types : Iterable[OSType]
+      A list, a tuple, a set, a generator or any other iterable of Python,
+      holding members of 'OSType' and nothing else. An empty one holds
+      no type.
+
+    Returns
+    -------
+
+    bool
+      True if the type of this version is among 'types'.
+
+    Raises
+    ------
+
+    TypeException
+      'types' is no iterable, or holds something that is no member of
+      'OSType'. Nothing reaches C++ then.
+
+    OverflowError
+      The number of a member does not fit in C++'s 'int'.
+    """
+    #  inline bool QOperatingSystemVersionBase::isAnyOfType(
+    #      std::initializer_list<OSType> types) const
+    #  { return QOperatingSystemVersionBase::isAnyOfType(types, type()); }
+    return QOperatingSystemVersionBase.isAnyOfType(types, self.type())

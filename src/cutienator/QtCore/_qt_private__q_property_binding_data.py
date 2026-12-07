@@ -4,7 +4,10 @@ QtPrivate::QPropertyBindingData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qpropertyprivate.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qpropertyprivate.h, Qt 6.12.0. Changes made here are lost, save
+#  'd_ref', written by hand on 2026-12-06, and 'notifyObserver_helper',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,9 +22,10 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Iterable, List, Optional, Tuple
 
   from . import QBindingStorage, QPropertyBindingPrivate
+  from . import QPropertyBindingPrivatePtr, QPropertyObserverPointer
   from . import QPropertyProxyBindingData, QUntypedPropertyBinding
   from . import QUntypedPropertyData
 else:
@@ -46,14 +50,15 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QPropertyBindingData that has a ritual
-  and that Python can call so far, 12 names in all: 'hasBinding',
+  and that Python can call so far, 14 names in all: 'hasBinding',
   'isNotificationDelayed', 'setBinding', 'binding', 'evaluateIfDirty',
   'removeBinding', 'registerWithCurrentlyEvaluatingBinding',
   'notifyObservers', 'd', 'proxyData',
-  'registerWithCurrentlyEvaluatingBinding_helper', 'removeBinding_helper'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QtPrivate::QPropertyBindingData that Python can read are attributes, 1 in
-  all: 'd_ptr'; see the section 'NAMESPACE'.
+  'registerWithCurrentlyEvaluatingBinding_helper', 'removeBinding_helper',
+  'd_ref', 'notifyObserver_helper'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QtPrivate::QPropertyBindingData
+  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,18 +68,13 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     over yet.
   - Qt's 'QtPrivate::QPropertyBindingData::~QPropertyBindingData()': the
     destructor: Python never removes a C++ QtPrivate::QPropertyBindingData.
-  - Qt's 'NotificationResult
-    QtPrivate::QPropertyBindingData::notifyObserver_helper(
-    QUntypedPropertyData *propertyDataPtr, QBindingStorage *storage,
-    QPropertyObserverPointer observer, PendingBindingObserverList
-    &bindingObservers) const': names 'PendingBindingObserverList', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
 
-  4 of the 22 functions Qt declares: 3 forbidden; 1 takes or gives a type
-  that cannot be passed yet.
+  3 of the 22 functions Qt declares: 3 forbidden. The 1 more RitualGenerator
+  leaves out, as it gives a type that could not be passed, 'd_ref', has a
+  ritual written by hand on 2026-11-25.
 
   What to expect
   --------------
@@ -87,9 +87,15 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtPrivate::QPropertyBindingData.
-  - Each name of Qt's QtPrivate::QPropertyBindingData that has no cute
-    function yet, 'd_ref', 'notifyObserver_helper', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Qt's function giving its number by reference, 'd_ref', is written by
+    hand: it gives a 'ctypes.c_size_t' standing at the number, whose
+    'value' reads and writes it in place. It holds the cute object.
+  - Qt's 'notifyObserver_helper' is written by hand: Qt's
+    'PendingBindingObserverList', which Qt takes by reference and fills, is
+    any iterable of QPropertyBindingPrivatePtr going in, and what Qt left
+    in it comes back after the result, as a list of Python:
+    'data.notifyObserver_helper(None, None, observer, [])' gives
+    '(NotificationResult.Evaluated, [])' where no binding is evaluated.
   """
 
   #  The enums Qt writes inside QtPrivate::QPropertyBindingData, each a class
@@ -564,32 +570,163 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate20QPropertyBindingData20removeBinding_helperEv',
     )
 
-  @staticmethod
-  def d_ref(*__, **_) -> Never:
+  def d_ref(self) -> object:
     """
-    Qt's 'quintptr &QtPrivate::QPropertyBindingData::d_ref() const': takes or
-    gives a type that cannot be passed yet: quintptr &.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QPropertyBindingData.d_ref' has no cute function yet. "
-        "Qt's 'quintptr &QtPrivate::QPropertyBindingData::d_ref() const': "
-        "takes or gives a type that cannot be passed yet: quintptr &.")
+    Gives Qt's number of the binding data in place, as Qt's 'quintptr
+    &QtPrivate::QPropertyBindingData::d_ref() const': a 'ctypes.c_size_t'
+    standing at the data member 'd_ptr' of the C++
+    QtPrivate::QPropertyBindingData, or, while its notifications are
+    delayed and 'd_ptr' points to a QPropertyProxyBindingData, at the
+    'd_ptr' of that, as Qt's function does. Its 'value' reads and writes
+    it, as C++ may through the reference ('d_ptr' is 'mutable'). Written
+    by hand, on the ritual written by hand on 2026-11-25. Qt's 'quintptr'
+    is the whole number without a sign that holds an address, which is
+    'ctypes.c_size_t' on Linux, macOS and Windows.
 
-  @staticmethod
-  def notifyObserver_helper(*__, **_) -> Never:
+    What the number means is Qt's: the address of the binding or of the
+    first observer, its lowest bit saying which ('d' reads it as a copy).
+    Writing it is writing Qt's inside, as in C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qpropertybindingdata.html#d_ref
+
+    How long it is good
+    -------------------
+
+    The number holds this QtPrivate::QPropertyBindingData and stands for
+    the 'd_ptr' itself, not a copy, as long as the C++ object lives:
+    Python never removes it, whoever made it does. Where it stands in a
+    QPropertyProxyBindingData, only as long as Qt keeps the notifications
+    delayed, as in C++. As 'ctypes' does, 'value' cuts a whole number too
+    large or below 0 without a word.
+
+    Returns
+    -------
+
+    ctypes.c_size_t
+      The 'd_ptr' in place.
     """
-    Qt's 'NotificationResult
+    import ctypes
+    #  quintptr &QtPrivate::QPropertyBindingData::d_ref() const
+    address = self.uglySide.call(
+        'ritual_ZNK9QtPrivate20QPropertyBindingData5d_refEv')
+    number = ctypes.c_size_t.from_address(address)
+    number.__held_inside__ = self
+    return number
+
+  @overload(
+      QUntypedPropertyData, QBindingStorage,
+      WAIT['QPropertyObserverPointer'], object)
+  @overload(
+      QUntypedPropertyData, NoneType, WAIT['QPropertyObserverPointer'],
+      object)
+  @overload(
+      NoneType, QBindingStorage, WAIT['QPropertyObserverPointer'], object)
+  @overload(NoneType, NoneType, WAIT['QPropertyObserverPointer'], object)
+  def notifyObserver_helper(
+      self,
+      propertyDataPtr: Optional[QUntypedPropertyData],
+      storage: Optional[QBindingStorage],
+      observer: QPropertyObserverPointer,
+      bindingObservers: Iterable[QPropertyBindingPrivatePtr],
+  ) -> Tuple[NotificationResult, List[QPropertyBindingPrivatePtr]]:
+    """
+    Calls Qt's 'NotificationResult
     QtPrivate::QPropertyBindingData::notifyObserver_helper(
     QUntypedPropertyData *propertyDataPtr, QBindingStorage *storage,
     QPropertyObserverPointer observer, PendingBindingObserverList
-    &bindingObservers) const': names 'PendingBindingObserverList', which has
-    no cute class yet.
+    &bindingObservers) const', the step of 'notifyObservers' that either
+    puts the property off, inside a group of property updates, or has the
+    bindings from 'observer' on evaluate themselves. Written by hand: Qt's
+    'PendingBindingObserverList', a 'QVarLengthArray' of
+    QPropertyBindingPrivatePtr that Qt takes by reference and fills, is
+    made of the elements given, and what Qt left in it comes back after
+    the result, on rituals written by hand in this class's ritual file.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qpropertybindingdata.html
+
+    Parameters
+    ----------
+
+    propertyDataPtr : Optional[QUntypedPropertyData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    storage : Optional[QBindingStorage]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    observer : QPropertyObserverPointer
+      Passed on as a value: Qt reads the C++ QPropertyObserverPointer,
+      which stays Python's own.
+
+    bindingObservers : Iterable[QPropertyBindingPrivatePtr]
+      What Qt's list holds before the call: any iterable of Python, a list
+      or a tuple, holding QPropertyBindingPrivatePtr objects and nothing
+      else; an empty one for a new list, as Qt's 'notifyObservers' hands
+      over. Each is copied into Qt's list, and stays as it is.
+
+    Returns
+    -------
+
+    Tuple[NotificationResult, List[QPropertyBindingPrivatePtr]]
+      The member of 'NotificationResult' standing for the number Qt gave
+      back, then a list of Python of what Qt's list held after the call:
+      those given, then the bindings Qt added, each a new cute
+      QPropertyBindingPrivatePtr around a copy, which Python owns.
+
+    Raises
+    ------
+
+    TypeException
+      'bindingObservers' is no iterable, or holds something that is no
+      QPropertyBindingPrivatePtr. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QtPrivate.QPropertyBindingData.notifyObserver_helper' has no cute "
-        "function yet. Qt's 'NotificationResult "
-        "QtPrivate::QPropertyBindingData::notifyObserver_helper(QUntypedProp"
-        "ertyData *propertyDataPtr, QBindingStorage *storage, "
-        "QPropertyObserverPointer observer, PendingBindingObserverList "
-        "&bindingObservers) const': names 'PendingBindingObserverList', "
-        "which has no cute class yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Iterable as IterableType
+    from . import QPropertyBindingPrivatePtr
+    try:
+      given = list(bindingObservers)
+    except TypeError as typeError:
+      raise TypeException(
+          'bindingObservers', bindingObservers, IterableType,
+      ) from typeError
+    for index, element in enumerate(given):
+      if not isinstance(element, QPropertyBindingPrivatePtr):
+        raise TypeException(
+            'bindingObservers[%d]' % index, element,
+            QPropertyBindingPrivatePtr)
+    #  Qt's PendingBindingObserverList, made for the call, Python's to
+    #  remove whatever happens.
+    pending = Rituals.callFrom(
+        'QtCore', 'ritual_cute_pending_binding_list_make')
+    try:
+      for element in given:
+        Rituals.callFrom(
+            'QtCore', 'ritual_cute_pending_binding_list_add',
+            pending, CuteMixin._valueOf(element))
+      #  NotificationResult QtPrivate::QPropertyBindingData::
+      #      notifyObserver_helper(QUntypedPropertyData *propertyDataPtr,
+      #      QBindingStorage *storage, QPropertyObserverPointer observer,
+      #      PendingBindingObserverList &bindingObservers) const
+      number = self.uglySide.call(
+          'ritual_ZNK9QtPrivate20QPropertyBindingData21notifyObserver_helpe'
+          'rEP20QUntypedPropertyDataP15QBindingStorage24QPropertyObserverPo'
+          'interR15QVarLengthArrayI26QPropertyBindingPrivatePtrLx256EE',
+          self._addressOf(propertyDataPtr), self._addressOf(storage),
+          self._valueOf(observer), pending,
+      )
+      count = Rituals.callFrom(
+          'QtCore', 'ritual_cute_pending_binding_list_size', pending)
+      left = [
+          QPropertyBindingPrivatePtr._cuteOwning(Rituals.callFrom(
+              'QtCore', 'ritual_cute_pending_binding_list_at',
+              pending, index))
+          for index in range(count)
+      ]
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_pending_binding_list_drop', pending)
+    return QPropertyBindingData.NotificationResult(number), left

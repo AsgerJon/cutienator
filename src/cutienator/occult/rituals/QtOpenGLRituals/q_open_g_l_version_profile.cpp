@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopenglversionprofile.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: ritual_cute_version_profile_version.
 #include <QtOpenGL/qopenglversionprofile.h>
 #include <QtGui/qsurfaceformat.h>
 #include <utility>
@@ -120,6 +121,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QOpenGLVersionProfile__std_pair_int_int(
     std::pair<int, int> *self) {
   delete self;
+}
+
+//  std::pair<int, int> QOpenGLVersionProfile::version() const, written by
+//  hand on 2026-12-06. The two members of the pair Qt gives are written to
+//  the two places Python hands over, so no std::pair crosses to Python and
+//  none is left for Python to remove.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_version_profile_version(
+    const QOpenGLVersionProfile *self,
+    int *majorVersion,
+    int *minorVersion) {
+  const std::pair<int, int> version = self->version();
+  *majorVersion = version.first;
+  *minorVersion = version.second;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

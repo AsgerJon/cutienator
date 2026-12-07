@@ -702,6 +702,32 @@
       "address", "address", "address", "int", "int"
     ],
     "ritual_cute_string_token_next": ["address", "address"],
-    "ritual_cute_string_token_drop": ["nothing", "address"]
+    "ritual_cute_string_token_drop": ["nothing", "address"],
+    "ritual_cute_string_asprintf": [
+      "text", "chars", "int", "int", "int", "int", "long long",
+      "unsigned long long", "double", "chars", "address"
+    ],
+    "ritual_cute_string_std_string_make": [
+      "address", "chars", "long long"
+    ],
+    "ritual_cute_string_std_string_data": ["chars", "address"],
+    "ritual_cute_string_std_string_size": ["long long", "address"],
+    "ritual_cute_string_std_wstring_make": [
+      "address", "chars", "long long"
+    ],
+    "ritual_cute_string_std_wstring_data": ["chars", "address"],
+    "ritual_cute_string_std_wstring_size": ["long long", "address"],
+    "ritual_cute_string_std_u16string_make": [
+      "address", "chars", "long long"
+    ],
+    "ritual_cute_string_std_u16string_data": ["chars", "address"],
+    "ritual_cute_string_std_u16string_size": ["long long", "address"],
+    "ritual_cute_string_std_u32string_make": [
+      "address", "chars", "long long"
+    ],
+    "ritual_cute_string_std_u32string_data": ["chars", "address"],
+    "ritual_cute_string_std_u32string_size": ["long long", "address"],
+    "ritual_cute_string_std_u16string_view_data": ["chars", "address"],
+    "ritual_cute_string_std_u16string_view_size": ["long long", "address"]
   }
 }

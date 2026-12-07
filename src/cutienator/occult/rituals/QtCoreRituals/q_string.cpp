@@ -8,7 +8,12 @@
 //  QString.assign_helper_char8; ritual_cute_string_tokenize,
 //  ritual_cute_string_tokenize_char, ritual_cute_string_tokenize_latin1,
 //  ritual_cute_string_token_next and ritual_cute_string_token_drop, for
-//  QString.tokenize.
+//  QString.tokenize; ritual_cute_string_asprintf, for QString.asprintf;
+//  ritual_cute_string_std_string_make, _data and _size, and the same for
+//  std_wstring, std_u16string and std_u32string, for QString.fromStdString,
+//  toStdString and the other three pairs. Edited by hand on 2026-12-07, at
+//  the end of the file: ritual_cute_string_std_u16string_view_data and
+//  _size, for QString.__str__.
 #include <QtCore/qstring.h>
 #include <QtCore/qchar.h>
 #include <QtCore/qlatin1stringview.h>
@@ -28,6 +33,7 @@
 #include <cstddef>
 #include <iterator>
 #include <utility>
+#include <cstring>
 
 //  QString::QString()
 extern "C" Q_DECL_EXPORT
@@ -3526,4 +3532,259 @@ const QString *ritual_cute_string_token_next(void *walk) {
 extern "C" Q_DECL_EXPORT
 void ritual_cute_string_token_drop(void *walk) {
   delete static_cast<CuteTokenWalk *>(walk);
+}
+
+namespace {
+
+//  Added by hand on 2026-12-06, for ritual_cute_string_asprintf: calls
+//  Qt's 'QString QString::asprintf(const char *format, ...)' with the
+//  numbers Qt reads for a '*' first, as many as 'stars' says, and then
+//  the value, if any, each as the type of C++ Qt reads it as.
+template <typename... Value>
+QString *cuteStringAsprintf(
+    const char *piece,
+    int stars,
+    int first,
+    int second,
+    Value... value) {
+  if (stars == 0)
+    return new QString(QString::asprintf(piece, value...));
+  if (stars == 1)
+    return new QString(QString::asprintf(piece, first, value...));
+  return new QString(QString::asprintf(piece, first, second, value...));
+}
+
+//  Added by hand on 2026-12-06, for ritual_cute_string_std_string_make
+//  and the three like it: a std::basic_string of 'size' units, copied
+//  byte by byte from 'data', which Python made from bytes or from a str:
+//  the bytes of Python need not stand where a unit of two or four bytes
+//  may.
+template <typename Unit>
+std::basic_string<Unit> *cuteStdTextMake(const char *data, qsizetype size) {
+  auto *made = new std::basic_string<Unit>();
+  if (size > 0) {
+    made->resize(static_cast<std::size_t>(size));
+    std::memcpy(
+        &(*made)[0], data, static_cast<std::size_t>(size) * sizeof(Unit));
+  }
+  return made;
+}
+
+}  // namespace
+
+//  Added by hand on 2026-12-06, for QString.asprintf: one piece of the
+//  format, the text before one escape and the escape, formatted by Qt's
+//  'QString QString::asprintf(const char *format, ...)'. C's '...' takes
+//  any number of values of any type, which no ritual of fixed shape can
+//  hand on, and Qt's 'vasprintf' takes a 'va_list', which differs on
+//  each system. So Python cuts the format where Qt's own reading of it
+//  ends each escape, and calls this once for each piece, with what that
+//  escape reads: 'stars' numbers for a '*', and a value of the type
+//  'kind' says, as Qt reads it with 'va_arg'. Qt formats each escape by
+//  itself and adds the text before it, so the pieces give, one after the
+//  other, what the whole format gives. For '%n' Qt is handed the
+//  address of a number of the type it writes, which is thrown away:
+//  Python counts the letters of the whole text, as Qt would.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_string_asprintf(
+    const char *piece,
+    int stars,
+    int first,
+    int second,
+    int kind,
+    long long whole,
+    unsigned long long natural,
+    double real,
+    const char *text,
+    const void *address) {
+  switch (kind) {
+  case 1:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<int>(whole));
+  case 2:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<long>(whole));
+  case 3:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<qint64>(whole));
+  case 4:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<qsizetype>(whole));
+  case 5:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<uint>(natural));
+  case 6:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<ulong>(natural));
+  case 7:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<quint64>(natural));
+  case 8:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<std::size_t>(natural));
+  case 9:
+    return cuteStringAsprintf(piece, stars, first, second, real);
+  case 10:
+    return cuteStringAsprintf(
+        piece, stars, first, second, static_cast<long double>(real));
+  case 11:
+    return cuteStringAsprintf(piece, stars, first, second, text);
+  case 12:
+    return cuteStringAsprintf(
+        piece, stars, first, second,
+        static_cast<const char16_t *>(address));
+  case 13:
+    return cuteStringAsprintf(
+        piece, stars, first, second, const_cast<void *>(address));
+  case 14: {
+    signed char written = 0;
+    return cuteStringAsprintf(piece, stars, first, second, &written);
+  }
+  case 15: {
+    short written = 0;
+    return cuteStringAsprintf(piece, stars, first, second, &written);
+  }
+  case 16: {
+    long written = 0;
+    return cuteStringAsprintf(piece, stars, first, second, &written);
+  }
+  case 17: {
+    qint64 written = 0;
+    return cuteStringAsprintf(piece, stars, first, second, &written);
+  }
+  case 18: {
+    int written = 0;
+    return cuteStringAsprintf(piece, stars, first, second, &written);
+  }
+  default:
+    return cuteStringAsprintf(piece, stars, first, second);
+  }
+}
+
+//  Added by hand on 2026-12-06, for QString.fromStdString: makes the C++
+//  std::string the ritual of Qt's 'QString QString::fromStdString(const
+//  std::string &s)' reads, of 'size' bytes from 'data', zero bytes too,
+//  which Python gives as bytes. The ritual
+//  'ritual_drop_QString__std_string' removes it.
+extern "C" Q_DECL_EXPORT
+std::string *ritual_cute_string_std_string_make(
+    const char *data,
+    qsizetype size) {
+  return cuteStdTextMake<char>(data, size);
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdString: where the bytes
+//  of a std::string begin. Python reads as many as
+//  'ritual_cute_string_std_string_size' says, zero bytes too, before the
+//  std::string is removed.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_string_std_string_data(const std::string *self) {
+  return self->data();
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdString: how many bytes a
+//  std::string holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_std_string_size(const std::string *self) {
+  return static_cast<qsizetype>(self->size());
+}
+
+//  Added by hand on 2026-12-06, for QString.fromStdWString: as
+//  ritual_cute_string_std_string_make, for a std::wstring of 'size' units
+//  of C++'s wchar_t, two bytes each on Windows and four elsewhere, which
+//  Python makes from a str. 'ritual_drop_QString__std_wstring' removes
+//  it.
+extern "C" Q_DECL_EXPORT
+std::wstring *ritual_cute_string_std_wstring_make(
+    const char *data,
+    qsizetype size) {
+  return cuteStdTextMake<wchar_t>(data, size);
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdWString: where the units
+//  of a std::wstring begin, read by Python as bytes.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_string_std_wstring_data(const std::wstring *self) {
+  return reinterpret_cast<const char *>(self->data());
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdWString: how many units
+//  of wchar_t a std::wstring holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_std_wstring_size(const std::wstring *self) {
+  return static_cast<qsizetype>(self->size());
+}
+
+//  Added by hand on 2026-12-06, for QString.fromStdU16String: as
+//  ritual_cute_string_std_string_make, for a std::u16string of 'size'
+//  units of two bytes, which Python makes from a str.
+//  'ritual_drop_QString__std_u16string' removes it.
+extern "C" Q_DECL_EXPORT
+std::u16string *ritual_cute_string_std_u16string_make(
+    const char *data,
+    qsizetype size) {
+  return cuteStdTextMake<char16_t>(data, size);
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdU16String: where the
+//  units of a std::u16string begin, read by Python as bytes.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_string_std_u16string_data(
+    const std::u16string *self) {
+  return reinterpret_cast<const char *>(self->data());
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdU16String: how many
+//  units of two bytes a std::u16string holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_std_u16string_size(
+    const std::u16string *self) {
+  return static_cast<qsizetype>(self->size());
+}
+
+//  Added by hand on 2026-12-06, for QString.fromStdU32String: as
+//  ritual_cute_string_std_string_make, for a std::u32string of 'size'
+//  units of four bytes, which Python makes from a str.
+//  'ritual_drop_QString__std_u32string' removes it.
+extern "C" Q_DECL_EXPORT
+std::u32string *ritual_cute_string_std_u32string_make(
+    const char *data,
+    qsizetype size) {
+  return cuteStdTextMake<char32_t>(data, size);
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdU32String: where the
+//  units of a std::u32string begin, read by Python as bytes.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_string_std_u32string_data(
+    const std::u32string *self) {
+  return reinterpret_cast<const char *>(self->data());
+}
+
+//  Added by hand on 2026-12-06, for QString.toStdU32String: how many
+//  units of four bytes a std::u32string holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_std_u32string_size(
+    const std::u32string *self) {
+  return static_cast<qsizetype>(self->size());
+}
+
+//  Added by hand on 2026-12-07, for QString.__str__: where the units of
+//  the std::u16string_view begin that the ritual of Qt's
+//  'std::u16string_view QString::operator basic_string_view() const' gave,
+//  read by Python as bytes. The view reads the QString's own letters, so
+//  Python reads them before anything changes the QString, and
+//  'ritual_drop_QString__std_u16string_view' then removes the view.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_string_std_u16string_view_data(
+    const std::u16string_view *self) {
+  return reinterpret_cast<const char *>(self->data());
+}
+
+//  Added by hand on 2026-12-07, for QString.__str__: how many units of two
+//  bytes the std::u16string_view holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_string_std_u16string_view_size(
+    const std::u16string_view *self) {
+  return static_cast<qsizetype>(self->size());
 }

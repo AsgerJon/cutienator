@@ -5,6 +5,9 @@
 //  printToPdfImpl, at the end of the file. The release of Qt 6.12.0 the
 //  four horsemen install has no nullptr_t overloads and no printToPdfImpl
 //  (the source RitualGenerator read is newer); see the comment there.
+//  Edited by hand on 2026-12-06: ritual_cute_page_find_text,
+//  ritual_cute_page_to_html and ritual_cute_page_to_plain_text, for
+//  QWebEnginePage.findText, toHtml and toPlainText.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineCore/qwebenginepage.h>
 #include <QtCore/qstring.h>
@@ -555,6 +558,37 @@ void ritual_ZN14QWebEnginePage8findTextERK7QString6QFlagsINS_8FindFlagEERKSt8fun
       *resultCallback);
 }
 
+//  QWebEnginePage::findText(const QString &subString, FindFlags options,
+//      const std::function<void (const QWebEngineFindTextResult &)>
+//      &resultCallback), written by hand on 2026-12-06, for
+//  QWebEnginePage.findText: the callback is a functor of C++ around two
+//  functions of C that Python hands over. Qt calling a copy of it calls
+//  'call' with 'key' and the address of the result. Qt keeps the functor
+//  until the search is answered, and Python its function as long: 'drop' is
+//  called with 'key' when the last copy goes; the shared pointer counts the
+//  copies, as Qt copies the functor on its way. No 'call' is the empty
+//  function, Qt's own default: no callback.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_page_find_text(
+    QWebEnginePage *self,
+    const QString *subString,
+    int options,
+    void (*call)(void *, const QWebEngineFindTextResult *),
+    void (*drop)(void *),
+    void *key) {
+  std::function<void (const QWebEngineFindTextResult &)> callback;
+  if (call) {
+    std::shared_ptr<void> held(key, drop);
+    callback = [call, held](const QWebEngineFindTextResult &result) {
+      call(held.get(), &result);
+    };
+  }
+  self->findText(
+      *subString,
+      QFlags<QWebEnginePage::FindFlag>::fromInt(options),
+      callback);
+}
+
 #if QT_DEPRECATED_SINCE(6, 8)
 //  void QWebEnginePage::setFeaturePermission(const QUrl &securityOrigin,
 //      Feature feature, PermissionPolicy policy)
@@ -635,6 +669,40 @@ void ritual_ZNK14QWebEnginePage11toPlainTextERKSt8functionIFvRK7QStringEE(
     const QWebEnginePage *self,
     const std::function<void (const QString &)> *resultCallback) {
   self->toPlainText(*resultCallback);
+}
+
+//  QWebEnginePage::toHtml(const std::function<void (const QString &)>
+//      &resultCallback) const and QWebEnginePage::toPlainText(...) const,
+//  written by hand on 2026-12-06, for QWebEnginePage.toHtml and
+//  toPlainText: the callback is a functor of C++ around two functions of C
+//  that Python hands over. Qt calling a copy of it calls 'call' with 'key'
+//  and the address of the text. Qt keeps the functor until the text comes,
+//  and Python its function as long: 'drop' is called with 'key' when the
+//  last copy goes; the shared pointer counts the copies.
+static std::function<void (const QString &)> cuteTextCallback(
+    void (*call)(void *, const QString *),
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  return [call, held](const QString &text) { call(held.get(), &text); };
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_page_to_html(
+    const QWebEnginePage *self,
+    void (*call)(void *, const QString *),
+    void (*drop)(void *),
+    void *key) {
+  self->toHtml(cuteTextCallback(call, drop, key));
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_page_to_plain_text(
+    const QWebEnginePage *self,
+    void (*call)(void *, const QString *),
+    void (*drop)(void *),
+    void *key) {
+  self->toPlainText(cuteTextCallback(call, drop, key));
 }
 
 //  QString QWebEnginePage::title() const

@@ -2,7 +2,8 @@
 //  QtCore/qdatastream.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 1. Kept as it is when the
 //  generator runs again. Also added by hand on 2026-11-25, rituals for
-//  functions the generator leaves out: 3.
+//  functions the generator leaves out: 3. Edited by hand on 2026-12-06:
+//  ritual_cute_data_stream_delete_bytes, for QDataStream.readBytes.
 #include <QtCore/qglobal.h>
 #if !defined(QT_NO_DATASTREAM)
 #include <QtCore/qdatastream.h>
@@ -471,6 +472,16 @@ QDataStream *ritual_ZN11QDataStream9readBytesERPcRx(
     char **a0,
     qint64 *len) {
   return &(self->readBytes(*a0, *len));
+}
+
+//  Added by hand on 2026-12-06, for QDataStream.readBytes: removes the
+//  bytes Qt's readBytes gave out. Qt makes them with 'new[]' and leaves
+//  them to the caller, who is to remove them with 'delete[]'; Python has
+//  no 'delete[]', so it copies them into bytes of its own and removes
+//  Qt's by this ritual. Nothing is removed for no address.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_data_stream_delete_bytes(char *s) {
+  delete[] s;
 }
 
 #endif  // !defined(QT_NO_DATASTREAM)

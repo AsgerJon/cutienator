@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGrpc/qabstractgrpcchannel.h, Qt 6.12.0. Changes made here are lost.
+//  QtGrpc/qabstractgrpcchannel.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_grpc_channel_call,
+//  ritual_cute_grpc_channel_server_stream,
+//  ritual_cute_grpc_channel_client_stream and
+//  ritual_cute_grpc_channel_bidi_stream, written by hand on 2026-12-06 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGrpc/qabstractgrpcchannel.h>
 #include <QtGrpc/qgrpcchanneloptions.h>
 #include <memory>
@@ -140,4 +145,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QAbstractGrpcChannel__ssp_QAbstractProtobufSerializer(
     std::shared_ptr<QAbstractProtobufSerializer> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06: Qt's four ways to start a call on a
+//  channel take the message as 'QByteArray &&messageData', which C++ may
+//  empty. Python keeps its own QByteArray valid, so each ritual hands Qt a
+//  copy of it (Qt's implicit sharing makes the copy cheap) and leaves the
+//  one Python gave as it was.
+#include <QtCore/qbytearray.h>
+#include <utility>
+
+//  void QAbstractGrpcChannel::call(QGrpcOperationContext *operationContext,
+//      QByteArray &&messageData), on a copy of the message
+extern "C" Q_DECL_EXPORT
+void ritual_cute_grpc_channel_call(
+    QAbstractGrpcChannel *self,
+    QGrpcOperationContext *operationContext,
+    const QByteArray *messageData) {
+  QByteArray copy(*messageData);
+  self->call(operationContext, std::move(copy));
+}
+
+//  void QAbstractGrpcChannel::serverStream(QGrpcOperationContext
+//      *operationContext, QByteArray &&messageData), on a copy of the
+//      message
+extern "C" Q_DECL_EXPORT
+void ritual_cute_grpc_channel_server_stream(
+    QAbstractGrpcChannel *self,
+    QGrpcOperationContext *operationContext,
+    const QByteArray *messageData) {
+  QByteArray copy(*messageData);
+  self->serverStream(operationContext, std::move(copy));
+}
+
+//  void QAbstractGrpcChannel::clientStream(QGrpcOperationContext
+//      *operationContext, QByteArray &&messageData), on a copy of the
+//      message
+extern "C" Q_DECL_EXPORT
+void ritual_cute_grpc_channel_client_stream(
+    QAbstractGrpcChannel *self,
+    QGrpcOperationContext *operationContext,
+    const QByteArray *messageData) {
+  QByteArray copy(*messageData);
+  self->clientStream(operationContext, std::move(copy));
+}
+
+//  void QAbstractGrpcChannel::bidiStream(QGrpcOperationContext
+//      *operationContext, QByteArray &&messageData), on a copy of the
+//      message
+extern "C" Q_DECL_EXPORT
+void ritual_cute_grpc_channel_bidi_stream(
+    QAbstractGrpcChannel *self,
+    QGrpcOperationContext *operationContext,
+    const QByteArray *messageData) {
+  QByteArray copy(*messageData);
+  self->bidiStream(operationContext, std::move(copy));
 }

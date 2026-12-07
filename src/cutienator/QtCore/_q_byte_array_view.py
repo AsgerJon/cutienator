@@ -6,8 +6,9 @@ QByteArrayView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05, and 'fromArray', 'lengthHelperContainer', written
-#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-05, 'fromArray', 'lengthHelperContainer', written by
+#  hand on 2026-12-06, and '__bytes__', '__init__', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -46,7 +47,7 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArrayView that has a ritual and that Python can
-  call so far, 56 names in all: 'lengthHelperCharArray', 'castHelper',
+  call so far, 57 names in all: 'lengthHelperCharArray', 'castHelper',
   'toByteArray', 'maxSize', 'size', 'data', 'constData', '__getitem__', 'at',
   'first', 'last', 'sliced', 'slice', 'chopped', 'left', 'right', 'mid',
   'truncate', 'chop', 'trimmed', 'toShort', 'toUShort', 'toInt', 'toUInt',
@@ -54,10 +55,10 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   'startsWith', 'endsWith', 'indexOf', 'contains', 'lastIndexOf', 'count',
   'compare', 'isValidUtf8', 'begin', 'end', 'cbegin', 'cend', 'empty',
   'front', 'back', 'max_size', 'isNull', 'isEmpty', 'length', 'verify',
-  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QByteArrayView that Python can read are attributes, 2 in all: 'm_size',
-  'm_data'; see the section 'NAMESPACE'.
+  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__', '__bytes__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members
+  of Qt's QByteArrayView that Python can read are attributes, 2 in all:
+  'm_size', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +77,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   - Qt's 'const_reverse_iterator QByteArrayView::crend() const': gives an
     iterator of C++, 'QByteArrayView::const_reverse_iterator', which has no
     cute class: Python goes through it backwards with reversed(x).
-  - Qt's 'std::string_view QByteArrayView::operator basic_string_view()
-    const': an operator Python has no name for.
   - Qt's 'bool operator==(const char &lhs, const QByteArrayView &rhs)': takes
     in Python what 'bool operator==(const QByteArrayView &lhs, const char
     &rhs)' takes.
@@ -168,6 +167,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     'lengthHelperContainer', the inner step of making a view of a
     container, is written by hand, in Python on no ritual: it gives the
     size of what is given, as 'lengthHelperContainer(b"abc")' gives 3.
+  - Qt's conversion operator 'operator std::string_view()', which C++
+    calls by itself wherever a std::string_view is taken, is '__bytes__',
+    written by hand: 'bytes(view)' gives a copy of every byte the view
+    reads, zero bytes too.
+  - 'QByteArrayView(id128)' makes a view of the 16 bytes of a
+    QUuid.Id128Bytes, by Qt's 'QUuid::Id128Bytes::operator
+    QByteArrayView()', written by hand. Qt declares that operator
+    'explicit', so a cute function taking a QByteArrayView takes no
+    Id128Bytes, as in C++. The view keeps the Id128Bytes as long as it
+    lives.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1376,6 +1385,44 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     """As '__copy__': C++ copies a QByteArrayView whole."""
     return QByteArrayView(self)
 
+  def __bytes__(self) -> bytes:
+    """
+    Gives a copy of every byte the view reads, zero bytes too, as Python's
+    'bytes', as 'bytes(QByteArrayView.fromArray(b"a\\0b"))' gives b'a\\0b':
+    Qt's 'std::string_view QByteArrayView::operator basic_string_view()
+    const', which C++ calls by itself wherever a std::string_view is
+    taken. Written by hand: the ritual of the operator gives the C++
+    std::string_view, two rituals written by hand say where its bytes
+    begin and how many there are, Python copies them, and the
+    std::string_view is removed again.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbytearrayview.html#operator-std-string_view
+
+    Returns
+    -------
+
+    bytes
+      The bytes, b'' for an empty or a null view.
+    """
+    #  std::string_view QByteArrayView::operator basic_string_view() const
+    view = self.uglySide.call(
+        'ritual_ZNK14QByteArrayViewcvSt17basic_string_viewIcSt11char_'
+        'traitsIcEEEv')
+    try:
+      size = Rituals.callFrom(
+          'QtCore', 'ritual_cute_byte_array_view_std_string_view_size', view)
+      if not size:
+        return b''
+      data = Rituals.callFrom(
+          'QtCore', 'ritual_cute_byte_array_view_std_string_view_data', view)
+      #  Not 'ctypes.string_at', which takes the size as a C 'int' and
+      #  cuts a size of 2 GiB and more without a word.
+      return (ctypes.c_char * size).from_address(data).raw
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_drop_QByteArrayView__std_string_view', view)
+
   def __iter__(self) -> Iterator[str]:
     """
     Gives each element in turn, as 'at' gives it, from the first up to the
@@ -1991,6 +2038,34 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QByteArrayView, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QByteArrayViewC1ERKS_', self._valueOf(other),
     ))
+
+  @overload(WAIT['QUuid.Id128Bytes'])
+  def __init__(self, id128: object) -> None:
+    """
+    Notes what was given, for Qt's 'QByteArrayView
+    QUuid::Id128Bytes::operator QByteArrayView() const', which is called
+    at the first use: a view of the 16 bytes of the QUuid.Id128Bytes,
+    read where they are, as C++ makes it of 'QByteArrayView(id128)'.
+    Written by hand, on the ritual written by hand
+    'ritual_cute_uuid_id128_bytes_byte_array_view'. Qt declares the
+    operator 'explicit': C++ makes no view of an Id128Bytes where a
+    QByteArrayView is taken unasked, and neither does Python.
+
+    Qt's own words: https://doc.qt.io/qt-6/quuid-id128bytes.html
+
+    Parameters
+    ----------
+
+    id128 : QUuid.Id128Bytes
+      The bytes, which the view keeps for as long as it lives. A change of
+      them shows in the view, as in C++.
+    """
+    #  QByteArrayView QUuid::Id128Bytes::operator QByteArrayView() const
+    self._noteCreation(QByteArrayView, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_cute_uuid_id128_bytes_byte_array_view',
+        self._valueOf(id128),
+    ))
+    self.__kept_bytes__ = (id128,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

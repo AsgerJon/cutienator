@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineWidgets/qwebengineview.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save ritual_cute_web_engine_view_find_text, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWebEngineWidgets/qwebengineview.h>
@@ -15,7 +16,9 @@
 #include <QtWebEngineCore/qwebengineframe.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
+#include <QtWebEngineCore/qwebenginefindtextresult.h>
 #include <cstring>
+#include <memory>
 
 //  Only a class built on QWebEngineView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1163,6 +1166,38 @@ void ritual_ZN14QWebEngineView8findTextERK7QString6QFlagsIN14QWebEnginePage8Find
       *subString,
       QFlags<QWebEnginePage::FindFlag>::fromInt(options),
       *resultCallback);
+}
+
+//  Written by hand on 2026-12-06, for QWebEngineView.findText: Qt's function
+//  with a functor of C++ around two functions of C that Python hands over,
+//  or with no function, as Qt's default, where 'call' is none. Qt calls the
+//  functor with the result once the search has ended; it calls 'call' with
+//  'key' and the address of the result, which Python copies for its function
+//  and leaves; while Python keeps an exception, it calls no function and
+//  makes no copy. Qt keeps the functor until then, and Python its function
+//  as long: 'drop' is called with 'key' when the last copy of the functor
+//  goes; the shared pointer counts the copies, as C++ copies the functor on
+//  its way in.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_web_engine_view_find_text(
+    QWebEngineView *self,
+    const QString *subString,
+    int options,
+    void (*call)(void *, const QWebEngineFindTextResult *),
+    void (*drop)(void *),
+    void *key) {
+  QWebEnginePage::FindFlags flags =
+      QFlags<QWebEnginePage::FindFlag>::fromInt(options);
+  if (!call) {
+    self->findText(*subString, flags);
+    return;
+  }
+  std::shared_ptr<void> held(key, drop);
+  self->findText(
+      *subString, flags,
+      [call, held](const QWebEngineFindTextResult &result) {
+        call(held.get(), &result);
+      });
 }
 
 //  QSize QWebEngineView::sizeHint() const

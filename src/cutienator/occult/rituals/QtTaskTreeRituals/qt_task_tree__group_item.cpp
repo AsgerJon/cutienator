@@ -1,5 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+//  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_list_make_QtTaskTree__GroupItem,
+//  ritual_list_add_QtTaskTree__GroupItem,
+//  ritual_list_size_QtTaskTree__GroupItem,
+//  ritual_list_at_QtTaskTree__GroupItem and
+//  ritual_list_drop_QtTaskTree__GroupItem, the rituals of Qt's
+//  'QList<QtTaskTree::GroupItem>', for GroupItem.addChildren, written by
+//  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qtasktree.h>
 #include <QtTaskTree/QtTaskTree>
@@ -174,5 +181,49 @@ QtTaskTree::GroupItem *ritual_ZN10QtTaskTree9GroupItemC1ERKNS_11StorageBaseE(
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QtTaskTree_GroupItem__QtTaskTree_GroupItem_TaskHandler(
     QtTaskTree::GroupItem::TaskHandler *self) {
+  delete self;
+}
+
+//  The rituals of Qt's 'QList<QtTaskTree::GroupItem>', which QtTaskTree
+//  names 'GroupItems', written by hand on 2026-12-07 in the shape
+//  RitualGenerator's ListExpert gives the rituals of a list: it wrote
+//  none for this one, so Python had no list of GroupItem to hand
+//  'addChildren', 'Group(const GroupItems &)' and the like. A
+//  GroupItem goes in and comes out as a copy, as C++ copies one.
+//  QList<QtTaskTree::GroupItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QtTaskTree::GroupItem> *ritual_list_make_QtTaskTree__GroupItem() {
+  return new QList<QtTaskTree::GroupItem>();
+}
+
+//  void QList<QtTaskTree::GroupItem>::append(const QtTaskTree::GroupItem
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QtTaskTree__GroupItem(
+    QList<QtTaskTree::GroupItem> *self,
+    const QtTaskTree::GroupItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QtTaskTree::GroupItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QtTaskTree__GroupItem(
+    const QList<QtTaskTree::GroupItem> *self) {
+  return self->size();
+}
+
+//  const QtTaskTree::GroupItem &QList<QtTaskTree::GroupItem>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QtTaskTree::GroupItem *ritual_list_at_QtTaskTree__GroupItem(
+    const QList<QtTaskTree::GroupItem> *self,
+    long long index) {
+  return new QtTaskTree::GroupItem(self->at(index));
+}
+
+//  QList<QtTaskTree::GroupItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QtTaskTree__GroupItem(
+    QList<QtTaskTree::GroupItem> *self) {
   delete self;
 }

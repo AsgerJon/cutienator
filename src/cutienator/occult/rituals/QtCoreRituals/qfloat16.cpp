@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qfloat16.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 4. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-07, at the end of the
+//  file: ritual_cute_qfloat16_to_float, for qfloat16.__float__.
 #include <QtCore/qmetatype.h>
 #include <QtCore/qfloat16.h>
 
@@ -1738,3 +1739,15 @@ bool ritual_ZgeRKoRK8qfloat16(const quint128 *lhs, const qfloat16 *rhs) {
   return operator>=(*lhs, *rhs);
 }
 #endif  // defined(QT_SUPPORTS_INT128)
+
+//  Written by hand on 2026-12-07, for qfloat16.__float__: the number as a
+//  float, as C++ converts a qfloat16 wherever a float is taken. Qt declares
+//  'operator float()' only where the compiler has no 16-bit float of its
+//  own (QFLOAT16_IS_NATIVE is 0), and 'operator NativeType()' where it has
+//  one, as GCC on x86-64 and on ARM; the ritual of 'operator float()' above
+//  is left out there. The conversion here takes whichever Qt declares, and
+//  C++ widens a native 16-bit float to a float without loss.
+extern "C" Q_DECL_EXPORT
+float ritual_cute_qfloat16_to_float(const qfloat16 *self) {
+  return static_cast<float>(*self);
+}

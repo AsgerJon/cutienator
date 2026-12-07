@@ -4,7 +4,9 @@ QPointF binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qpoint.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'rx', 'ry', written by hand
+#  on 2026-12-06, and '__init__', written by hand on 2026-12-07 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -42,13 +44,13 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPointF that has a ritual and that Python can call
-  so far, 22 names in all: 'manhattanLength', 'isNull', 'x', 'y', 'setX',
+  so far, 24 names in all: 'manhattanLength', 'isNull', 'x', 'y', 'setX',
   'setY', 'transposed', '__iadd__', '__isub__', '__imul__', '__itruediv__',
   'dotProduct', '__eq__', '__ne__', '__add__', '__sub__', '__mul__',
-  '__rmul__', '__pos__', '__neg__', '__truediv__', 'toPoint'. It can be made
-  from Python, in 4 ways; see '__init__'. The data members of Qt's QPointF
-  that Python can read are attributes, 2 in all: 'xp', 'yp'; see the section
-  'NAMESPACE'.
+  '__rmul__', '__pos__', '__neg__', '__truediv__', 'toPoint', 'rx', 'ry'. It
+  can be made from Python, in 5 ways; see '__init__'. The data members of
+  Qt's QPointF that Python can read are attributes, 2 in all: 'xp', 'yp';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +67,9 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 33 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet.
+  None of the 33 functions Qt declares: the 2 RitualGenerator leaves out, as
+  they give a type that could not be passed, 'rx' and 'ry', have rituals
+  written by hand on 2026-11-25.
 
   What to expect
   --------------
@@ -79,9 +82,16 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPointF back gives a copy the ritual made for Python,
     in a new cute QPointF.
-  - Each name of Qt's QPointF that has no cute function yet, 'rx', 'ry',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's functions giving a coordinate by reference, 'rx', 'ry', are written
+    by hand: each gives a 'ctypes.c_double' standing at the coordinate of
+    the C++ QPointF, whose 'value' reads and writes it in place, as
+    'p.rx().value += 0.5'. It holds the QPointF, which lives as long as it
+    is held.
+  - An element of a QPainterPath makes a QPointF, as its 'operator
+    QPointF()' does in C++: 'QPointF(element)' gives the point it stands
+    at, made at once, and every function taking a QPointF takes a
+    'QPainterPath.Element' as well, as 'path.lineTo(path.elementAt(0))'.
+    Written by hand on 2026-12-07.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,8 +135,9 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   #  What C++ makes a QPointF of, unasked, where a QPointF is taken: the one
   #  argument of each constructor Qt does not declare 'explicit'. A call
   #  given one of these where a QPointF is taken makes one of it; see
-  #  'CuteSpace'.
-  __implicit_from__ = ('QPoint',)
+  #  'CuteSpace'. Also, written by hand on 2026-12-07, an element of a
+  #  QPainterPath, whose 'operator QPointF()' C++ calls unasked.
+  __implicit_from__ = ('QPoint', 'QPainterPath::Element')
 
   #  Qt's '~QPointF()'. Naming it makes this a value class: Python owns every
   #  C++ QPointF behind a cute one, and removes it by this ritual.
@@ -820,6 +831,33 @@ class QPointF(CuteMixin, metaclass=MetaCute):
         self._valueOf(other, 'QPointF'),
     ))
 
+  @overload(WAIT['QPainterPath.Element'])
+  def __init__(self, element: object) -> None:
+    """
+    Makes the QPointF an element of a QPainterPath stands at, as C++ makes
+    it with Qt's 'QPointF QPainterPath::Element::operator QPointF() const':
+    'QPointF(element)'. Written by hand on 2026-12-07, on the ritual of the
+    operator in the ritual file of QPainterPath::Element, in QtGui.
+
+    The QPointF is made at once, not at the first use, as in C++: the
+    element may change before then.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpainterpath-element.html#operator-QPointF
+
+    Parameters
+    ----------
+
+    element : QPainterPath.Element
+      Qt reads its 'x' and 'y'; it stays Python's own.
+    """
+    #  QPointF QPainterPath::Element::operator QPointF() const
+    self._noteCreation(QPointF, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZNK12QPainterPath7Elementcv7QPointFEv',
+        self._valueOf(element),
+    ))
+    self._getUglySide()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -840,27 +878,63 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def rx(*__, **_) -> Never:
+  def rx(self) -> object:
     """
-    Qt's 'qreal &QPointF::rx()': takes or gives a type that cannot be passed
-    yet: qreal &.
-    """
-    raise NotImplementedError(
-        "'QPointF.rx' has no cute function yet. Qt's 'qreal "
-        "&QPointF::rx()': takes or gives a type that cannot be passed yet: "
-        "qreal &.")
+    Gives the x coordinate in place, as Qt's 'qreal &QPointF::rx()': a
+    'ctypes.c_double' standing at the x of the C++ QPointF, whose 'value'
+    reads and writes it, so that 'p.rx().value += 0.5' moves the point
+    as 'p.rx() += 0.5' does in C++. Written by hand, on the ritual
+    written by hand on 2026-11-25. Qt's 'qreal' is C's 'double'.
 
-  @staticmethod
-  def ry(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qpointf.html#rx
+
+    How long it is good
+    -------------------
+
+    The number holds this QPointF, whose C++ QPointF lives as long as the
+    number is held, and it is the x of this QPointF itself, not a copy.
+
+    Returns
+    -------
+
+    ctypes.c_double
+      The x coordinate in place.
     """
-    Qt's 'qreal &QPointF::ry()': takes or gives a type that cannot be passed
-    yet: qreal &.
+    import ctypes
+    #  qreal &QPointF::rx()
+    address = self.uglySide.call('ritual_ZN7QPointF2rxEv')
+    number = ctypes.c_double.from_address(address)
+    number.__held_inside__ = self
+    return number
+
+  def ry(self) -> object:
     """
-    raise NotImplementedError(
-        "'QPointF.ry' has no cute function yet. Qt's 'qreal "
-        "&QPointF::ry()': takes or gives a type that cannot be passed yet: "
-        "qreal &.")
+    Gives the y coordinate in place, as Qt's 'qreal &QPointF::ry()': a
+    'ctypes.c_double' standing at the y of the C++ QPointF, whose 'value'
+    reads and writes it, so that 'p.ry().value += 0.5' moves the point
+    as 'p.ry() += 0.5' does in C++. Written by hand, on the ritual
+    written by hand on 2026-11-25. Qt's 'qreal' is C's 'double'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpointf.html#ry
+
+    How long it is good
+    -------------------
+
+    The number holds this QPointF, whose C++ QPointF lives as long as the
+    number is held, and it is the y of this QPointF itself, not a copy.
+
+    Returns
+    -------
+
+    ctypes.c_double
+      The y coordinate in place.
+    """
+    import ctypes
+    #  qreal &QPointF::ry()
+    address = self.uglySide.call('ritual_ZN7QPointF2ryEv')
+    number = ctypes.c_double.from_address(address)
+    number.__held_inside__ = self
+    return number
 
 
 #  Qt's 'QList<QPointF>': the list of QPointF, which 'QList[QPointF]' gives.

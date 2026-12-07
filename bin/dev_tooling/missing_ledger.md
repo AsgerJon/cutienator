@@ -55,91 +55,102 @@ first, then, for a reason that only names a type, by the kind of that
 type. The detail of
 every stub (which class, which function, its reason) is in the `.tsv`.
 
-## The ledger (2026-12-06, stubs_detail_20261206d.tsv; baseline 2026-12-02)
+## The ledger (2026-12-07 after batch 4, stubs_detail_20261207b.tsv; baseline 2026-12-02)
 
 | #  | Missing                                            | Public | Private | Total | Public 12-02 | Total 12-02 | State |
 |----|----------------------------------------------------|-------:|--------:|------:|-------------:|------------:|-------|
-| 1  | Leans on something Qt's library does not export    |     19 |   2,801 | 2,820 |           19 |       2,818 | open  |
+| 1  | Leans on something Qt's library does not export    |      1 |   2,801 | 2,802 |           19 |       2,818 | open  |
 |    | and that has no code to copy                       |        |         |       |              |             |       |
-| 2  | Qt's code does not compile copied out of its .cpp  |     80 |   1,134 | 1,214 |           80 |       1,215 | open  |
+| 2  | Qt's code does not compile copied out of its .cpp  |      2 |   1,134 | 1,136 |           80 |       1,215 | open  |
 |    | file                                               |        |         |       |              |             |       |
-| 3  | Lists, maps, sets of types not made yet            |     92 |     284 |   376 |          319 |         941 | part  |
-| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     35 |     359 |   394 |           84 |         615 | part  |
+| 3  | Lists, maps, sets of types not made yet            |     29 |     284 |   313 |          319 |         941 | part  |
+| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     19 |     359 |   378 |           84 |         615 | part  |
 |    | ...Ptr)                                            |        |         |       |              |             |       |
-| 5  | Not exported by Qt's library, and no code of it    |     66 |     524 |   590 |           66 |         593 | open  |
+| 5  | Not exported by Qt's library, and no code of it    |     52 |     524 |   576 |           66 |         593 | open  |
 |    | can be copied                                      |        |         |       |              |             |       |
 | 6  | Function Templates: a pattern, no single function  |     13 |     294 |   307 |          221 |         516 | open  |
 | 7  | Other classes with no cute class yet               |     68 |     238 |   306 |           70 |         333 | open  |
-| 8  | Other templates with no cute class (QMatrix3x3,    |     11 |     248 |   259 |           13 |         261 | open  |
+| 8  | Other templates with no cute class (QMatrix3x3,    |      1 |     248 |   249 |           13 |         261 | open  |
 |    | ...)                                               |        |         |       |              |             |       |
 | 9  | Abstract classes whose abstract methods cannot all |     67 |      78 |   145 |          100 |         223 | open  |
 |    | be handed over: no constructor                     |        |         |       |              |             |       |
-| 10 | The compiler refuses the ritual as written         |     32 |     162 |   194 |           36 |         213 | open  |
-| 11 | Enums with no class to name them, or of a class    |     24 |      44 |    68 |           61 |         206 | part  |
+| 10 | The compiler refuses the ritual as written         |     14 |     162 |   176 |           36 |         213 | open  |
+| 11 | Enums with no class to name them, or of a class    |      0 |      44 |    44 |           61 |         206 | part  |
 |    | the generator fails to name                        |        |         |       |              |             |       |
-| 12 | C++ iterators (stubs that stay say Python's way;   |    106 |      56 |   162 |          150 |         198 | part  |
+| 12 | C++ iterators (stubs that stay say Python's way;   |    105 |      56 |   161 |          150 |         198 | part  |
 |    | 25 of them sort as unsorted; 43 steps and reads    |        |         |       |              |             |       |
 |    | of iterators Python cannot walk, no stub, counted  |        |         |       |              |             |       |
 |    | since 2026-12-06)                                  |        |         |       |              |             |       |
-| 13 | QQmlListProperty                                   |     16 |     161 |   177 |           16 |         177 | open  |
+| 13 | QQmlListProperty                                   |      0 |     161 |   161 |           16 |         177 | open  |
 | 14 | QBindable (bindable properties)                    |      0 |       0 |     0 |           91 |         169 | done  |
-| 15 | Standard-library types (std::string, vector,       |     28 |      86 |   114 |           38 |         131 | open  |
+| 15 | Standard-library types (std::string, vector,       |      2 |      86 |    88 |           38 |         131 | open  |
 |    | optional)                                          |        |         |       |              |             |       |
-| 16 | Methods Qt calls that Python cannot take over:     |     27 |      45 |    72 |           27 |          81 | open  |
+| 16 | Methods Qt calls that Python cannot take over:     |     26 |      45 |    71 |           27 |          81 | open  |
 |    | cause not recorded                                 |        |         |       |              |             |       |
-| 17 | Callbacks (std::function, function types)          |     44 |      24 |    68 |           47 |          74 | open  |
-| 18 | Pairs and tuples                                   |     27 |      43 |    70 |           27 |          70 | open  |
-| 19 | Raw memory (void *, char *, uchar *)               |     33 |      30 |    63 |           33 |          63 | open  |
-| 20 | A number by reference or pointer (int &, qreal *)  |     31 |      25 |    56 |           31 |          56 | open  |
-| 21 | QSpan (a view of memory)                           |     19 |      36 |    55 |           19 |          55 | open  |
-| 22 | Vulkan handles and lists                           |     45 |       8 |    53 |           45 |          53 | open  |
-| 23 | Pointers to pointers, references to pointers       |     15 |      29 |    44 |           15 |          44 | open  |
-| 24 | Values moved in (&&)                               |     23 |      61 |    84 |            2 |          36 | open  |
-| 25 | Native handles of the system (EGL, GLX, Wayland,   |     21 |      10 |    31 |           20 |          30 | open  |
+| 17 | Callbacks (std::function, function types)          |      3 |      24 |    27 |           47 |          74 | open  |
+| 18 | Pairs and tuples                                   |      3 |      43 |    46 |           27 |          70 | open  |
+| 19 | Raw memory (void *, char *, uchar *)               |     31 |      30 |    61 |           33 |          63 | open  |
+| 20 | A number by reference or pointer (int &, qreal *)  |     20 |      25 |    45 |           31 |          56 | open  |
+| 21 | QSpan (a view of memory)                           |      0 |      36 |    36 |           19 |          55 | open  |
+| 22 | Vulkan handles and lists                           |      7 |       8 |    15 |           45 |          53 | open  |
+| 23 | Pointers to pointers, references to pointers       |      4 |      29 |    33 |           15 |          44 | open  |
+| 24 | Values moved in (&&)                               |      4 |      61 |    65 |            2 |          36 | open  |
+| 25 | Native handles of the system (EGL, GLX, Wayland,   |     19 |      10 |    29 |           20 |          30 | open  |
 |    | X11, Windows, macOS, Android)                      |        |         |       |              |             |       |
 | 26 | Whole classes with no cute class (stand-ins, in    |      6 |      19 |    25 |            6 |          25 | open  |
 |    | classes)                                           |        |         |       |              |             |       |
-| 27 | Single odd cases (8 operators counted since        |     12 |      11 |    23 |            8 |          17 | open  |
+| 27 | Single odd cases (8 operators counted since        |      1 |      12 |    13 |            8 |          17 | open  |
 |    | 2026-12-06)                                        |        |         |       |              |             |       |
-| 28 | Futures (QFuture, QPromise)                        |      3 |      13 |    16 |            4 |          16 | open  |
+| 28 | Futures (QFuture, QPromise)                        |      2 |      13 |    15 |            4 |          16 | open  |
 | 29 | QDBusReply<T>                                      |      0 |       2 |     2 |           10 |          12 | done  |
-| 30 | Conversion operators and '!' (operator int(),      |     43 |      35 |    78 |            - |           - | open  |
+| 30 | Conversion operators and '!' (operator int(),      |      2 |      35 |    37 |            - |           - | open  |
 |    | operator QPointF(), operator!()): no stub, so not  |        |         |       |              |             |       |
 |    | counted before 2026-12-06; operator QVariant()     |        |         |       |              |             |       |
 |    | covered by QVariant by hand since 2026-12-06       |        |         |       |              |             |       |
-| 31 | A Qt enum where Qt takes 'int' (int role, int      |     38 |      14 |    52 |            - |           - | open  |
-|    | alignment): refused by the dispatcher, though C++  |        |         |       |              |             |       |
-|    | takes it; not counted before 2026-12-06            |        |         |       |              |             |       |
-| 32 | A static overload called through an object         |     96 |      83 |   179 |            - |           - | open  |
+| 31 | A Qt enum where Qt takes 'int' (int role, int      |      0 |       0 |     0 |            - |           - | done  |
+|    | alignment): never a gap. The door of CuteSpace     |        |         |       |              |             |       |
+|    | hands a member over as its number (since           |        |         |       |              |             |       |
+|    | 2026-11-18); counted by mistake on 2026-12-06      |        |         |       |              |             |       |
+| 32 | A static overload called through an object         |     96 |      85 |   181 |            - |           - | open  |
 |    | (info.exists(path)): worktoy reaches static        |        |         |       |              |             |       |
 |    | overloads only through the class where bound ones  |        |         |       |              |             |       |
-|    | share the name; not counted before 2026-12-06      |        |         |       |              |             |       |
-|    | Total                                              |  1,136 |   6,958 | 8,094 |        1,658 |       9,241 |       |
+|    | share the name; not counted before 2026-12-06.     |        |         |       |              |             |       |
+|    | ClassText writes a bound twin since 2026-12-07:    |        |         |       |              |             |       |
+|    | in the class files at the next class run           |        |         |       |              |             |       |
+|    | Total                                              |    597 |   6,946 | 7,543 |        1,658 |       9,241 |       |
 
 Row 14 (QBindable) is done by hand; its count above is what the
 sorter still finds by its words (none). Row 24 did not grow: the
 sorter was given a wider rule on 2026-12-03 (a '&&' anywhere in the
 type, as inside a list); the count of 2026-12-02 sorted by today's
-sorter gives 90 (28 public), so the row went 90 -> 83. Row 12: 49 public sort
+sorter gives 90 (28 public), so the row went 90 -> 65. Row 12: 49 public sort
 as iterators and 25 more (reverse iterators and key-value ranges
 whose stubs now give Python's way) sort as unsorted; since
 2026-12-06 the 43 iterator operators with no stub (see the Log) are
 in it too, so the sorter prints 81 public, the row 106. Rows 12, 27
 and 30 hold 198 items the 2026-12-02 columns never counted, rows 31
-and 32 another 231. Not measured, so in no row: two class files of
+and 32 another 231 (row 31 was a mistake, see the Log of
+2026-12-07). After batch 4 the sorter leaves 34 public items unsorted;
+they are counted by hand in the rows they belong to: 24 reverse
+iterators, ranges and QFuture's iterators in row 12, 4 functions Qt
+declares and defines nowhere in row 5, 3 QFuture function templates
+over a callable in row 6, QFuture's takeResult and unwrap in row 28,
+one odd case in row 27. Not measured, so in no row: two class files of
 QtDataVisualization (BarRenderItem, BarRenderSliceItem, private) raise
 TypeError at import (see the Log).
 
-## Left out on the four systems (scrolls, 2026-12-06)
+## Left out on the four systems (scrolls, 2026-12-07)
 
 What Summon left out of the target files, read from the scrolls of the
-full four horsemen run 47644432407 (d69e48741, the finishing class run
-with smart pointers): every target file built (Linux 147, macOS 145,
-Intel Mac 145, Windows 145), all green (the bridges' 45 tests on each,
-Linux's 60 checks with real programs). Rituals left out: Linux 130,
-macOS 113, Intel Mac 113, Windows 113 (the full run of 2026-12-05:
-233, 252, 252, 252). Counted apart from the table above, which counts
-stubs.
+full four horsemen run 47707590728 (db62a2bfa: the include lines
+without the version, MetaTypeExpert, the Function Templates by hand):
+every target file built (Linux 147, macOS 145, Intel Mac 145, Windows
+145), all green (the bridges' tests on each, Linux's checks with real
+programs). Rituals left out: Linux 128, macOS 111, Intel Mac 111,
+Windows 111 (the run before, 47644432407: 130, 113, 113, 113). Every
+ritual written by hand on 2026-12-06 that was in that commit built on
+all four systems but one, S9. Counted apart from the table above,
+which counts stubs.
 
 | #  | Left out                                         | Linux | macOS | Intel | Windows | State |
 |----|--------------------------------------------------|------:|------:|------:|--------:|-------|
@@ -165,12 +176,17 @@ stubs.
 |    | changedHandlerNameToPropertyName(QUtf8StringView)|       |       |       |         |       |
 |    | (the seventh, left out since 2026-12-05 and      |       |       |       |         |       |
 |    | missed then)                                     |       |       |       |         |       |
-| S8 | Rituals RetakeExpert added on 2026-12-06 without |     3 |     3 |     3 |       3 | fixed by hand, |
-|    | the copy of Qt's code they need (Qt's library    |       |       |       |         | waits for the |
-|    | does not offer it): QQStyleKitDelegateContainer  |       |       |       |         | four horsemen |
+| S8 | Rituals RetakeExpert added on 2026-12-06 without |     - |     - |     - |       - | gone  |
+|    | the copy of Qt's code they need (Qt's library    |       |       |       |         |       |
+|    | does not offer it): QQStyleKitDelegateContainer  |       |       |       |         |       |
 |    | delegateStyle and updateImplicitSize,            |       |       |       |         |       |
 |    | RenderWidgetHostViewQtDelegateQuickAccessible::  |       |       |       |         |       |
 |    | viewAccessible                                   |       |       |       |         |       |
+| S9 | ritual_method_list_QBluezConst, written by hand  |     1 |     1 |     1 |       1 | fixed by hand |
+|    | on 2026-12-06 (QtBluetooth's                     |       |       |       |         | 2026-12-07, |
+|    | cute_namespace_meta_objects): its header is on   |       |       |       |         | waits for the |
+|    | Linux alone, and no library of Qt offers the     |       |       |       |         | four horsemen |
+|    | meta-object even there; taken out                |       |       |       |         |       |
 
 Also on macOS and Intel Mac, nothing left out by it: QtBluetooth's
 common header and one include of q_bluetooth_service_info.cpp
@@ -437,6 +453,103 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-07, batch 4 (his word after a compaction: "Please continue
+  with more agents"): 346 public items in 184 class files, 28 groups
+  sharing no file, a writer and then a reviewer each, all on Opus (56
+  agents, 11.6 million tokens, 1 hour 40 minutes). Public, before ->
+  after: conversion operators (30) 43 -> 2, as 'int(a)', 'bytes(a)',
+  'str(a)', 'B(a)' and B taking an A (its '__implicit_from__');
+  QtTaskTree's '!', '&&', '||' as '~a', 'a & b', 'a | b'; leans on
+  what is not exported (1) 19 -> 1 and not exported (5) 66 -> 52, the
+  code copied from Qt's source by hand; lists and maps not made (3) 92
+  -> 29, among them seven new specializations by hand; enums with no
+  class (11) 24 -> 0; the compiler refuses (10) 18 -> 14; QQmlListProperty
+  (13) 16 -> 0, QMatrix3x3 (8) 11 -> 1 and QFuture (28) 3 -> 2, the
+  three written whole by hand as cute classes (QtQml/_q_qml_list_
+  property.py, QtGui/_q_matrix3x3.py, QtCore/_q_future.py); smart
+  pointers (4) 21 -> 19. Row 31 was NEVER a gap: the group writing it
+  found that the door of CuteSpace (DoorNumber, 2026-11-18) hands a
+  member of Qt::ItemDataRole or a join of Qt::AlignmentFlag over as its
+  number, and did so when I counted the row on 2026-12-06; my count was
+  wrong. The agents wrote the enum forms out all the same (they show in
+  the docstrings, and QtPdf refuses a member of another enum); the
+  measure counts the row no more.
+  What stays (66 after review, reasons in
+  tmp/keep/gaps/outside_findings_20261207b.json, with the 120 findings
+  outside the groups' files, NOT fixed): functions Qt declares and
+  defines nowhere (QRangeModelImplBase's 31 quasi-virtual functions,
+  the QNX devices of QtRemoteObjects, QWaylandOutput's
+  physicalSizeFollowsSize, Qt3DCore::QGeometryView's geometry factory,
+  ...); Qt's own d pointers (data_ptr, d_func), as the ledger's ruling
+  (b) says; classes that live only inside a plugin or
+  libQt6DesignerComponents (the six stand-ins, QDesignerComponents);
+  QJSList, protobuf messages, QtTaskTree's Storage.
+  207 by_hand lines merged; 25 test files tests/test_ledger_by_hand_*.py.
+  Checked on gcheap: Summon of every part, 147 of 147, 132 left out as
+  before (none of the new rituals); suite 1,440 tests, 108 skipped, after
+  four old tests were mended by hand: three expected QFuture's stubs to
+  stay, and one counted a call Python's garbage collector made meanwhile.
+  Target files brought home.
+  The same day, beside the batch, on his go: ClassGenerator's ClassText
+  writes a bound twin for a static overload (row 32; the measure counts a
+  name only while a static signature has no bound one: 181 names today,
+  96 public, 180 of them get a twin at the next class run), with eight
+  lines in CuteSpace that let a bound and a static function share a
+  signature naming a late class, as worktoy lets them; and the words for
+  functions Qt calls itself that hand over memory, numbers by pointer and
+  native handles (QIODevice, QAbstractNativeEventFilter done whole; in
+  tmp/scratch/virt, not yet in the tree, waiting for his answer on the
+  shape).
+  Total 7,789 -> 7,543 (831 -> 597 public).
+
+- 2026-12-07, the scrolls of the full four horsemen run 47707590728
+  (db62a2bfa, his commit of the evening) read: all four green, every
+  target file built. Left out: Linux 128, macOS 111, Intel Mac 111,
+  Windows 111. The three rituals of S8 are back in. The include lines
+  without the version work on all four systems (8,300 ritual files),
+  and the rituals written by hand for the Function Templates built
+  everywhere, but one: ritual_method_list_QBluezConst (S9, mine of
+  2026-12-06), taken out by hand. Not in that commit, so not yet on the
+  four systems: the 343 stubs of the night batch (about 257 rituals).
+
+- 2026-12-07, night, fourteen rows at once (his word "do more rituals!
+  More agents (on opus tho), let's go!"): 343 public stubs in 160 class
+  files, 33 groups sharing no file, a writer and then a reviewer each,
+  all on Opus (66 agents, 12.4 million tokens, 2 hours 13 minutes).
+  Public, before -> after: callbacks 44 -> 3; std types 28 -> 2; pairs
+  and tuples 27 -> 3; values moved in 23 -> 4; QSpan 19 -> 0; numbers
+  by reference 31 -> 20; pointers to pointers 15 -> 4; raw memory 33 ->
+  31; smart pointers 35 -> 21; Vulkan 45 -> 7; native handles 21 -> 19;
+  the compiler refuses 32 -> 18; Qt's code does not compile copied 80
+  -> 2; odd cases 12 -> 5. (What is left in the rows of numbers, raw
+  memory and native handles is mostly functions Qt calls itself, which
+  are no stubs and were not in the batch.) Row 32 grew by one name.
+  The rules, told to him with the result: a callable is any Python
+  callable, kept as long as Qt may call it; std::string is bytes, the
+  wide strings str, vectors and spans lists, optional None or the
+  value, pairs and tuples tuples, durations timedelta; a value moved in
+  is copied and Python keeps its own; a number Qt writes comes back
+  after the result as a tuple; a reference into an object is a ctypes
+  number at that address; a smart pointer is the cute object; a Vulkan
+  or native handle is its whole number; a ritual the compiler refused,
+  or code of Qt that did not compile copied, is written by hand so
+  that it compiles on all four systems.
+  About 257 rituals by hand in 117 ritual files, 33 test files
+  (tests/test_stubs_by_hand_*.py). The reviewers repaired 148 findings;
+  25 stubs stay with their reasons, and 111 findings outside the
+  groups' files are kept, NOT fixed, in
+  tmp/keep/gaps/outside_findings_20261207.json.
+  Checked on gcheap: Summon of every part, 147 of 147, none of the new
+  rituals left out (132 as before); suite 1,208 tests, all pass, 80
+  skipped; each of the 33 new test files alone passes. Here, on the
+  target files brought home: 1,208, the one known D-Bus failure, 163
+  skipped. Found on the way: the first application a whole run makes
+  is a QCoreApplication (an old test), so tests that need a
+  QGuiApplication or a QApplication cannot run in the whole suite; two
+  of the new ones ended the run (Qt aborts). Mended by hand: 16 of the
+  new test files now skip as a whole there, and run alone.
+  Total 8,094 -> 7,789 (831 public).
 
 - 2026-12-06 night, row 6, the rest of the public Function Templates:
   123 of the 136 by hand, in 72 class files (his wish the same evening:

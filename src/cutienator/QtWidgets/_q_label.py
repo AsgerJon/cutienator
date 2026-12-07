@@ -4,7 +4,9 @@ QLabel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qlabel.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qlabel.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteLabelProviders', 'resourceProvider', 'setResourceProvider', written
+#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..QtCore import Qt, QHash
 from . import QFrame, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, Dict, Never, Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QSize
   from ..QtGui import QContextMenuEvent, QFocusEvent, QKeyEvent, QMouseEvent
@@ -54,7 +56,7 @@ class QLabel(QFrame):
   -----------
 
   Every function of Qt's QLabel that has a ritual and that Python can call so
-  far, 51 names in all: 'metaObject', 'tr', 'text', 'pixmap', 'picture',
+  far, 53 names in all: 'metaObject', 'tr', 'text', 'pixmap', 'picture',
   'movie', 'textFormat', 'setTextFormat', 'alignment', 'setAlignment',
   'setWordWrap', 'wordWrap', 'indent', 'setIndent', 'margin', 'setMargin',
   'hasScaledContents', 'setScaledContents', 'sizeHint', 'minimumSizeHint',
@@ -65,7 +67,8 @@ class QLabel(QFrame):
   'linkActivated', 'linkHovered', 'event', 'keyPressEvent', 'paintEvent',
   'changeEvent', 'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
   'contextMenuEvent', 'focusInEvent', 'focusOutEvent', 'focusNextPrevChild',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func', 'resourceProvider', 'setResourceProvider'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,11 +79,6 @@ class QLabel(QFrame):
     one of Qt's own inner workings.
   - Qt's 'QLabel::~QLabel()': the destructor: Python never removes a C++
     QLabel.
-  - Qt's 'QTextDocument::ResourceProvider QLabel::resourceProvider() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QLabel::setResourceProvider(const
-    QTextDocument::ResourceProvider &provider)': names
-    'QTextDocument::ResourceProvider', which has no cute class yet.
   - Qt's 'const QLabelPrivate *QLabel::d_func() const': takes in Python what
     'QLabelPrivate *QLabel::d_func()' takes.
 
@@ -102,9 +100,11 @@ class QLabel(QFrame):
   - Qt tells when it has removed the C++ QLabel. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QLabel that has no cute function yet,
-    'resourceProvider', 'setResourceProvider', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's resource provider of the label, a std::function, is written by
+    hand: 'setResourceProvider' takes any function of Python, called with
+    a QUrl, as 'label.setResourceProvider(lambda url: image)', and Python
+    holds it as long as Qt keeps it; 'resourceProvider' gives that
+    function back.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -822,6 +822,61 @@ class QLabel(QFrame):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _cuteLabelProviders() -> Tuple[Dict[int, Callable], Any, Any, Any]:
+    """Gives what Python holds for the resource providers of Python it
+    hands the labels, made once and kept by the module: the function of
+    each by its key, the two functions of C the provider of C++ calls,
+    'call' and 'drop', and the next key. Written by hand, for
+    'setResourceProvider' and 'resourceProvider'.
+
+    Qt calls 'call' with the key of a function, the address of the URL, which
+    Python copies for the function, and the empty QVariant Qt gives as the
+    resource, which 'call' fills with what the function gave, as
+    'setResourceProvider' says. While an exception is kept, 'call' calls no
+    function and makes no copy: removing one would raise it. Qt calls 'drop'
+    with the key when it lets go of the last copy of the provider, and Python
+    lets go of the function then."""
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import itertools
+    state = globals().get('__label_resource_providers__', None)
+    if state is not None:
+      return state
+    waiting = dict()
+
+    def call(key: int, url: int, answer: int) -> None:
+      """Asks a provider of Python for a resource, for Qt."""
+      from ..QtCore import QUrl, QVariant
+      try:
+        if Rituals.hasKeptException():
+          return
+        #  QUrl::QUrl(const QUrl &copy)
+        given = QUrl._cuteOwning(Rituals.callFrom(
+            'QtCore', 'ritual_ZN4QUrlC1ERKS_', url))
+        made = waiting[key](given)
+        if made is None:
+          return
+        made = QVariant.fromValue(made)
+        #  QVariant &QVariant::operator=(const QVariant &other)
+        Rituals.callFrom(
+            'QtCore', 'ritual_ZN8QVariantaSERKS_', answer,
+            CuteMixin._valueOf(made))
+      except BaseException as exception:
+        Rituals.keepException(exception)
+
+    def drop(key: int) -> None:
+      """Lets go of a provider Qt lets go of."""
+      waiting.pop(key, None)
+
+    callShape = ctypes.CFUNCTYPE(
+        None, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)
+    dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+    state = (waiting, callShape(call), dropShape(drop), itertools.count(1))
+    #  Of two threads asking at once, the second takes what the first made.
+    return globals().setdefault('__label_resource_providers__', state)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1207,29 +1262,135 @@ class QLabel(QFrame):
     from . import QLabelPrivate
     return QLabelPrivate._cuteAt(address)
 
-  @staticmethod
-  def resourceProvider(*__, **_) -> Never:
+  def resourceProvider(self) -> Optional[Callable]:
     """
-    Qt's 'QTextDocument::ResourceProvider QLabel::resourceProvider() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLabel.resourceProvider' has no cute function yet. Qt's "
-        "'QTextDocument::ResourceProvider QLabel::resourceProvider() "
-        "const': gives a type Python has no way to take yet.")
+    Calls Qt's 'QTextDocument::ResourceProvider QLabel::resourceProvider()
+    const': the function the label asks for a resource of its rich text
+    it cannot load itself, as 'provider = label.resourceProvider()'.
+    Written by hand; see '_cuteLabelProviders'.
 
-  @staticmethod
-  def setResourceProvider(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qlabel.html#resourceProvider
+
+    Returns
+    -------
+
+    Optional[Callable]
+      The function of Python 'setResourceProvider' was given, itself; for
+      one of C++, a function of Python calling it, which takes a QUrl and
+      gives a QVariant, as 'QTextDocument.resourceProvider' gives one;
+      None where there is none.
     """
-    Qt's 'void QLabel::setResourceProvider(const
-    QTextDocument::ResourceProvider &provider)': names
-    'QTextDocument::ResourceProvider', which has no cute class yet.
+    #  QTextDocument::ResourceProvider QLabel::resourceProvider() const
+    address = self.uglySide.call('ritual_ZNK6QLabel16resourceProviderEv')
+    dropRitual = 'ritual_drop_QLabel__QTextDocument_ResourceProvider'
+    try:
+      key = Rituals.callFrom(
+          'QtWidgets', 'ritual_cute_label_resource_provider_key', address)
+    except BaseException:
+      Rituals.callFrom('QtWidgets', dropRitual, address)
+      raise
+    if key is None:
+      #  Brought in here: ClassGenerator keeps a function written by
+      #  hand, and not a line at the top of the file bringing in for it.
+      from ..QtGui import QTextDocument
+      #  Empty, or a provider of C++: QTextDocument reads the same type of
+      #  Qt, and removes the copy or leaves it to what it gives.
+      return QTextDocument._cuteTakeProvider(address)
+    try:
+      #  Held: the copy here holds it, as long as this call runs.
+      return QLabel._cuteLabelProviders()[0][key]
+    finally:
+      Rituals.callFrom('QtWidgets', dropRitual, address)
+
+  @overload(object)
+  def setResourceProvider(self, provider: Optional[Callable]) -> None:
     """
-    raise NotImplementedError(
-        "'QLabel.setResourceProvider' has no cute function yet. Qt's 'void "
-        "QLabel::setResourceProvider(const QTextDocument::ResourceProvider "
-        "&provider)': names 'QTextDocument::ResourceProvider', which has no "
-        "cute class yet.")
+    Calls Qt's 'void QLabel::setResourceProvider(const
+    QTextDocument::ResourceProvider &provider)': hands the label the
+    function it asks for a resource of its rich text it cannot load
+    itself, as 'label.setResourceProvider(lambda url: ...)'. Written by
+    hand; see '_cuteLabelProviders'.
+
+    Qt calls the function with the URL of the resource, as an 'img' of
+    the text names it, where the document of the text has none of that
+    URL and 'loadResource' gives none. The function is called with
+    Python's own copy of the URL, a QUrl, and gives the resource: a
+    QVariant, or anything 'QVariant.fromValue' takes, as a QImage, a
+    QPixmap, bytes for a QByteArray or a str for text; None for no
+    resource, an empty QVariant. What it raises is kept by
+    'Rituals.keepException' and raised where Python next comes back from
+    Qt, and Qt gets no resource; while an exception is kept, the
+    function is not called.
+
+    The label keeps the function until it is handed another or is
+    removed, and so does the document of its rich text; Python holds it
+    exactly as long. As Qt says, the label does not own it: Python does.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlabel.html#setResourceProvider
+
+    Parameters
+    ----------
+
+    provider : Optional[Callable]
+      Called with a QUrl; gives the resource. None is passed on as an
+      empty std::function: the label then asks the default provider of
+      QTextDocument.
+
+    Raises
+    ------
+
+    TypeException
+      'provider' is neither None nor anything Python can call.
+
+    TypeError
+      'provider' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    #  void QLabel::setResourceProvider(const
+    #      QTextDocument::ResourceProvider &provider)
+    ritual = 'ritual_cute_label_set_resource_provider'
+    if provider is None:
+      self.uglySide.call(ritual, None, None, None)
+      return
+    if not callable(provider):
+      raise TypeException('provider', provider, Callable)
+    try:
+      signature = inspect.signature(provider)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(None)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QLabel::setResourceProvider' takes a function
+        it calls with a QUrl, and %r cannot be called so: %s."""
+        info = infoSpec % (provider, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    #  Asked before the function is held: asking runs a ritual, which
+    #  raises 'RuntimeError' for a label Qt removed, or an exception
+    #  kept, and Qt then takes nothing.
+    address = self.uglySide.getAddress()
+    waiting, call, drop, keys = QLabel._cuteLabelProviders()
+    key = next(keys)
+    waiting[key] = provider
+    try:
+      Rituals.callFrom(
+          'QtWidgets', ritual, address,
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it. What
+      #  else is raised is raised after Qt took the provider, as an
+      #  exception kept, and Qt lets go of it by 'drop'.
+      waiting.pop(key, None)
+      raise
 
 
 #  Qt's 'QHash<QLabel *, QString>', which 'QHash[QLabel, str]' gives. It is

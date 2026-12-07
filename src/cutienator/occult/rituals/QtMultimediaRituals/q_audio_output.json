@@ -43,6 +43,9 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_get_12QAudioOutput1d": ["address", "address"],
-    "ritual_set_12QAudioOutput1d": ["nothing", "address", "address"]
+    "ritual_set_12QAudioOutput1d": ["nothing", "address", "address"],
+    "ritual_cute_audio_output_set_disconnect_function": [
+      "nothing", "address", "address", "address", "address"
+    ]
   }
 }

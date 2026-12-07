@@ -4,7 +4,9 @@ QRhiViewport binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost,
+#  save 'viewport', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -34,17 +36,15 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiViewport that has a ritual and that Python can
-  call so far, 7 names in all: 'setViewport', 'minDepth', 'setMinDepth',
-  'maxDepth', 'setMaxDepth', '__eq__', '__ne__'. It can be made from Python,
-  in 3 ways; see '__init__'. The data members of Qt's QRhiViewport that
-  Python can read are attributes, 2 in all: 'm_minDepth', 'm_maxDepth'; see
-  the section 'NAMESPACE'.
+  call so far, 8 names in all: 'setViewport', 'minDepth', 'setMinDepth',
+  'maxDepth', 'setMaxDepth', '__eq__', '__ne__', 'viewport'. It can be made
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QRhiViewport that Python can read are attributes, 2 in all: 'm_minDepth',
+  'm_maxDepth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'std::array<float, 4> QRhiViewport::viewport() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QRhiViewport::~QRhiViewport()': the destructor: Python removes its
     C++ QRhiViewport by it, and has no other use for it.
 
@@ -60,9 +60,9 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRhiViewport back gives a copy the ritual made for
     Python, in a new cute QRhiViewport.
-  - Each name of Qt's QRhiViewport that has no cute function yet, 'viewport',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's 'viewport', which gives a std::array of four numbers, is written
+    by hand: it gives a list of Python's own, as 'x, y, w, h =
+    viewport.viewport()'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,13 +403,33 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def viewport(*__, **_) -> Never:
+  def viewport(self) -> list:
     """
-    Qt's 'std::array<float, 4> QRhiViewport::viewport() const': gives a type
-    Python has no way to take yet.
+    Gives the rectangle of the viewport, as Qt's 'std::array<float, 4>
+    QRhiViewport::viewport() const': the four numbers Qt gives, x, y,
+    width and height, as a list, as 'x, y, w, h = viewport.viewport()'.
+    Written by hand, on two rituals RitualGenerator writes: the one of the
+    function, which gives the std::array as a new C++ one, and the one
+    that removes it once its numbers are read.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiviewport.html#viewport
+
+    Returns
+    -------
+
+    list
+      '[x, y, w, h]', four floats, a list of Python's own. Each is the
+      number C's 'float' holds, as Qt keeps it, so 0.1 comes back as
+      0.10000000149011612.
     """
-    raise NotImplementedError(
-        "'QRhiViewport.viewport' has no cute function yet. Qt's "
-        "'std::array<float, 4> QRhiViewport::viewport() const': gives a "
-        "type Python has no way to take yet.")
+    import ctypes
+    #  std::array<float, 4> QRhiViewport::viewport() const
+    address = self.uglySide.call('ritual_ZNK12QRhiViewport8viewportEv')
+    try:
+      #  A std::array<float, 4> is four of C's 'float' one after another,
+      #  with nothing before or between them.
+      numbers = list((ctypes.c_float * 4).from_address(address))
+    finally:
+      Rituals.callFrom(
+          'QtGui', 'ritual_drop_QRhiViewport__std_array_float_4', address)
+    return numbers

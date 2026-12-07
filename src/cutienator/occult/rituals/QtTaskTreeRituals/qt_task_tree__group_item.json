@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost."
+    "QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.",
+    "Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN10QtTaskTree9GroupItemC1ERK5QListIS0_E": [
@@ -42,6 +43,19 @@
       "address", "address"
     ],
     "ritual_drop_QtTaskTree_GroupItem__QtTaskTree_GroupItem_TaskHandler": [
+      "nothing", "address"
+    ],
+    "ritual_list_make_QtTaskTree__GroupItem": ["address"],
+    "ritual_list_add_QtTaskTree__GroupItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QtTaskTree__GroupItem": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QtTaskTree__GroupItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QtTaskTree__GroupItem": [
       "nothing", "address"
     ]
   }

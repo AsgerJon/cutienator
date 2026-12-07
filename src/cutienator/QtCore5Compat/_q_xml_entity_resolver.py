@@ -4,7 +4,9 @@ QXmlEntityResolver binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save
+#  'resolveEntity', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +16,7 @@ from worktoy.dispatch import abstract
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional, Tuple
 
 
 class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
@@ -26,8 +28,9 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlEntityResolver that has a ritual and that Python
-  can call so far, 1 name in all: 'errorString'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: 'errorString', 'resolveEntity'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,9 +41,10 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 takes or gives a type that cannot be
-  passed yet; 1 the class is abstract, so C++ cannot make one, and the Cute++
-  class does not fill in every function it leaves open.
+  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the Cute++ class does not fill in every function it leaves
+  open. 'resolveEntity', which takes a type RitualGenerator cannot pass,
+  has a ritual written by hand.
 
   What to expect
   --------------
@@ -54,8 +58,15 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QXmlEntityResolver.
   - Each name of Qt's QXmlEntityResolver that has no cute function yet,
-    '__init__', 'resolveEntity', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
+  - Qt's 'resolveEntity', which writes the address of an input source into
+    a 'QXmlInputSource *&', is written by hand: 'done, source =
+    resolver.resolveEntity(publicId, systemId)' gives back after the bool
+    the QXmlInputSource Qt wrote, Python's own, or None where Qt wrote no
+    address. Anything but text for either identifier is refused with
+    'TypeException'. A class of a program cannot write it anew yet; see
+    '__virtual_left_out__'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,15 +188,69 @@ class QXmlEntityResolver(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def resolveEntity(*__, **_) -> Never:
+  def resolveEntity(
+      self,
+      publicId: str,
+      systemId: str,
+  ) -> Tuple[bool, Optional[QXmlInputSource]]:
     """
-    Qt's 'bool QXmlEntityResolver::resolveEntity(const QString &publicId,
-    const QString &systemId, QXmlInputSource *&ret)': takes or gives a type
-    that cannot be passed yet: QXmlInputSource *&.
+    Calls Qt's 'bool QXmlEntityResolver::resolveEntity(const QString
+    &publicId, const QString &systemId, QXmlInputSource *&ret)': 'done,
+    source = resolver.resolveEntity(publicId, systemId)'. Written by hand:
+    the input source Qt writes into 'ret' is given back after the bool.
+
+    The reader calling this in C++ hands Qt a pointer holding no address,
+    and removes the input source Qt writes there once it is read; so does
+    Python: the pointer holds no address before the call, and the
+    QXmlInputSource Qt wrote is Python's own, removed by Qt's destructor
+    when the cute object goes. None, where Qt wrote no address, asks the
+    reader to read the entity by its system identifier itself, as Qt's
+    QXmlDefaultHandler always does.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlentityresolver.html#resolveEntity
+
+    Parameters
+    ----------
+
+    publicId : str
+      Passed on as text.
+
+    systemId : str
+      Passed on as text.
+
+    Returns
+    -------
+
+    Tuple[bool, Optional[QXmlInputSource]]
+      What Qt gave back, False to stop the reader with the error
+      'errorString' gives, and the input source Qt wrote into 'ret', or
+      None.
+
+    Raises
+    ------
+
+    TypeException
+      'publicId' or 'systemId' is no str: C++ takes only text there.
     """
-    raise NotImplementedError(
-        "'QXmlEntityResolver.resolveEntity' has no cute function yet. Qt's "
-        "'bool QXmlEntityResolver::resolveEntity(const QString &publicId, "
-        "const QString &systemId, QXmlInputSource *&ret)': takes or gives a "
-        "type that cannot be passed yet: QXmlInputSource *&.")
+    #  bool QXmlEntityResolver::resolveEntity(const QString &publicId,
+    #      const QString &systemId, QXmlInputSource *&ret)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    from worktoy.waitaminute import TypeException
+    from . import QXmlInputSource
+    if not isinstance(publicId, str):
+      raise TypeException('publicId', publicId, str)
+    if not isinstance(systemId, str):
+      raise TypeException('systemId', systemId, str)
+    ret = ctypes.c_void_p(None)
+    done = self._callAs(
+        'QXmlEntityResolver',
+        'ritual_ZN18QXmlEntityResolver13resolveEntityERK7QStringS2_RP15'
+        'QXmlInputSource',
+        publicId, systemId, ctypes.addressof(ret),
+    )
+    if ret.value is None:
+      return done, None
+    return done, QXmlInputSource._cuteOwning(ret.value)

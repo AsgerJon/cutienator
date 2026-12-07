@@ -4,7 +4,9 @@ QSocketDescriptor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qsocketnotifier.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qsocketnotifier.h, Qt 6.12.0. Changes made here are lost, save
+#  '__index__', '__int__', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -31,16 +33,14 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSocketDescriptor that has a ritual and that Python
-  can call so far, 3 names in all: 'isValid', '__eq__', '__ne__'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSocketDescriptor that Python can read are attributes, 1 in all: 'sockfd';
-  see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'isValid', '__eq__', '__ne__', '__int__',
+  '__index__'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSocketDescriptor that Python can read are
+  attributes, 1 in all: 'sockfd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'DescriptorType QSocketDescriptor::operator int() const': an
-    operator Python has no name for.
   - Qt's 'QSocketDescriptor::~QSocketDescriptor()': the destructor: Python
     removes its C++ QSocketDescriptor by it, and has no other use for it.
 
@@ -56,6 +56,12 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSocketDescriptor back gives a copy the ritual made
     for Python, in a new cute QSocketDescriptor.
+  - Qt's 'operator DescriptorType()', which C++ calls by itself wherever a
+    descriptor is taken, is written by hand, on a hand ritual:
+    'int(descriptor)', and every use of a whole number in Python, as
+    'os.fstat(descriptor)', give the descriptor, -1 for none. On Windows,
+    where the descriptor is a handle, it gives the handle as its whole
+    number.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +152,31 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QSocketDescriptor:
     """As '__copy__': C++ copies a QSocketDescriptor whole."""
     return QSocketDescriptor(self)
+
+  def __int__(self) -> int:
+    """
+    Calls Qt's 'DescriptorType QSocketDescriptor::operator DescriptorType()
+    const', which C++ calls by itself wherever a descriptor is taken:
+    'int(descriptor)'. Written by hand, on the hand ritual
+    'ritual_cute_socket_descriptor_number', which gives the descriptor as a
+    whole number of 64 bits on every system: an 'int' on Linux and macOS, a
+    'Qt::HANDLE' on Windows, which Python has as its whole number.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocketdescriptor.html#operator DescriptorType
+    """
+    #  DescriptorType QSocketDescriptor::operator int() const
+    return self.uglySide.call('ritual_cute_socket_descriptor_number')
+
+  def __index__(self) -> int:
+    """
+    As '__int__', Qt's 'DescriptorType QSocketDescriptor::operator
+    DescriptorType() const': a QSocketDescriptor is taken wherever Python
+    takes a whole number, as the 'fstat' of Python's module 'os'. Written
+    by hand.
+    """
+    #  DescriptorType QSocketDescriptor::operator int() const
+    return self.uglySide.call('ritual_cute_socket_descriptor_number')
 
   @overload(THIS)
   def __eq__(self, rhs: QSocketDescriptor) -> bool:

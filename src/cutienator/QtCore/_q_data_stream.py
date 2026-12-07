@@ -4,7 +4,9 @@ QDataStream binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qdatastream.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qdatastream.h, Qt 6.12.0. Changes made here are lost, save
+#  'readBytes', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -48,17 +50,17 @@ class QDataStream(QIODeviceBase):
   -----------
 
   Every function of Qt's QDataStream that has a ritual and that Python can
-  call so far, 26 names in all: 'device', 'setDevice', 'atEnd', 'status',
+  call so far, 27 names in all: 'device', 'setDevice', 'atEnd', 'status',
   'setStatus', 'resetStatus', 'floatingPointPrecision',
   'setFloatingPointPrecision', 'byteOrder', 'setByteOrder', 'version',
-  'setVersion', '__lshift__', '__bool__', 'readRawData', 'writeBytes',
-  'writeRawData', 'skipRawData', 'startTransaction', 'commitTransaction',
-  'rollbackTransaction', 'abortTransaction', 'isDeviceTransactionStarted',
-  'readBlock', 'readQSizeType', 'writeQSizeType'. It can be made from Python,
-  in 4 ways; see '__init__'. The data members of Qt's QDataStream that Python
-  can read are attributes, 9 in all: 'd', 'dev', 'owndev', 'noswap',
-  'fpPrecision', 'q_status', 'byteorder', 'ver', 'transactionDepth'; see the
-  section 'NAMESPACE'.
+  'setVersion', '__lshift__', '__bool__', 'readBytes', 'readRawData',
+  'writeBytes', 'writeRawData', 'skipRawData', 'startTransaction',
+  'commitTransaction', 'rollbackTransaction', 'abortTransaction',
+  'isDeviceTransactionStarted', 'readBlock', 'readQSizeType',
+  'writeQSizeType'. It can be made from Python, in 4 ways; see '__init__'.
+  The data members of Qt's QDataStream that Python can read are attributes,
+  9 in all: 'd', 'dev', 'owndev', 'noswap', 'fpPrecision', 'q_status',
+  'byteorder', 'ver', 'transactionDepth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,7 +131,7 @@ class QDataStream(QIODeviceBase):
   What has no ritual
   ------------------
 
-  9 of the 73 functions Qt declares: 3 not a gap; 3 takes or gives a type
+  7 of the 73 functions Qt declares: 3 not a gap; 1 takes or gives a type
   that cannot be passed yet; 2 forbidden; 1 a template.
 
   What to expect
@@ -143,9 +145,10 @@ class QDataStream(QIODeviceBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDataStream.
-  - Each name of Qt's QDataStream that has no cute function yet, 'readBytes',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's two forms of 'readBytes', which write the address of bytes Qt
+    made and their count, are written by hand: the type of the count is
+    the argument, and the bytes and the count come back after the stream,
+    as 'stream, data, length = stream.readBytes(qint64)'; see 'readBytes'.
   """
 
   #  The enums Qt writes inside QDataStream, each a class in here as in C++,
@@ -1096,17 +1099,99 @@ class QDataStream(QIODeviceBase):
         'ritual_ZN11QDataStream9readBlockEPcx', data[0], len,
     )
 
-  @staticmethod
-  def readBytes(*__, **_) -> Never:
+  @overload()
+  def readBytes(self) -> tuple:
     """
-    - Qt's 'QDataStream &QDataStream::readBytes(char *&a0, uint &len)': takes
-      or gives a type that cannot be passed yet: char *&.
-    - Qt's 'QDataStream &QDataStream::readBytes(char *&a0, qint64 &len)':
-      takes or gives a type that cannot be passed yet: char *&.
+    Reads bytes written by 'writeBytes': their count, then the bytes, as
+    Qt's 'QDataStream &QDataStream::readBytes(char *&a0, qint64 &len)'
+    with a 'qint64' for the count, as 'readBytes(qint64)'. Written by
+    hand; see that form.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#readBytes
+
+    Returns
+    -------
+
+    tuple
+      The stream, the bytes read and their count, as 'readBytes(qint64)'
+      gives them: 'stream, data, length = stream.readBytes()'.
     """
-    raise NotImplementedError(
-        "'QDataStream.readBytes' has no cute function yet. Qt's "
-        "'QDataStream &QDataStream::readBytes(char *&a0, uint &len)': takes "
-        "or gives a type that cannot be passed yet: char *&. Qt's "
-        "'QDataStream &QDataStream::readBytes(char *&a0, qint64 &len)': "
-        "takes or gives a type that cannot be passed yet: char *&.")
+    from ..cute import qint64
+    return self.readBytes(qint64)
+
+  @overload(type)
+  def readBytes(self, cls: type) -> tuple:
+    """
+    Reads bytes written by 'writeBytes': their count, then the bytes, as
+    Qt's 'QDataStream &QDataStream::readBytes(char *&a0, qint64 &len)'
+    and 'QDataStream &QDataStream::readBytes(char *&a0, uint &len)'. The
+    two differ by the type of the count Qt writes, and the type is the
+    argument: 'readBytes(qint64)' and 'readBytes(quint32)', cutienator's
+    number for C++'s 'uint'. Qt deprecates the form with 'uint' since Qt
+    6.11; it is bound all the same. Written by hand, on the rituals of
+    both written by hand on 2026-11-25: Qt makes the bytes with 'new[]'
+    and hands them to the caller with their count. Python copies them
+    into bytes of its own and removes Qt's at once, by the ritual
+    'ritual_cute_data_stream_delete_bytes' written by hand on
+    2026-12-06, as Qt asks the caller to do with 'delete[]'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatastream.html#readBytes
+
+    Parameters
+    ----------
+
+    cls : type
+      The type of the count: 'qint64' or 'quint32'. With 'quint32' Qt
+      reads no more bytes than a 'uint' can count: for more it sets the
+      status 'SizeLimitExceeded' and gives no bytes.
+
+    Returns
+    -------
+
+    tuple
+      Three things, as 'stream, data, length = stream.readBytes(qint64)':
+      the stream, this one, as Qt gives back '*this'; the bytes read, as
+      bytes, or None where Qt gave no bytes (the count read was 0, or Qt
+      could not read them all: 'status' then says why); and their count,
+      of the type 'cls', 0 where there are no bytes.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no type Qt writes the count in: anything but 'qint64' and
+      'quint32'.
+    """
+    from ..cute import qint64, quint32
+    if cls is qint64:
+      number = ctypes.c_int64()
+      #  QDataStream &QDataStream::readBytes(char *&a0, qint64 &len)
+      ritual = 'ritual_ZN11QDataStream9readBytesERPcRx'
+    elif cls is quint32:
+      number = ctypes.c_uint32()
+      #  QDataStream &QDataStream::readBytes(char *&a0, uint &len)
+      ritual = 'ritual_ZN11QDataStream9readBytesERPcRj'
+    else:
+      infoSpec = """Qt's 'QDataStream::readBytes' writes the count in a
+      'qint64' or in a 'uint', cutienator's 'quint32', not in a '%s'."""
+      shown = getattr(cls, '__name__', type(cls).__name__)
+      raise TypeError(' '.join((infoSpec % shown).split()))
+    #  Asked first with no address, which removes nothing: a target file
+    #  without the ritual raises here, before the stream is read.
+    Rituals.callFrom('QtCore', 'ritual_cute_data_stream_delete_bytes', None)
+    s = ctypes.c_void_p()
+    self.uglySide.call(
+        ritual, ctypes.addressof(s), ctypes.addressof(number),
+    )
+    #  A count of 0 comes with no bytes: no address, or, in the form with
+    #  'uint', the address of bytes Qt removed itself when the count did
+    #  not fit. Neither is read nor removed.
+    if not s.value or not number.value:
+      return self, None, cls(0)
+    try:
+      data = ctypes.string_at(s.value, number.value)
+    finally:
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_data_stream_delete_bytes', s.value,
+      )
+    return self, data, cls(number.value)

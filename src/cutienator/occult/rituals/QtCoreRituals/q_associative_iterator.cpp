@@ -2,12 +2,17 @@
 //  QtCore/qassociativeiterable.h, Qt 6.12.0. Edited by hand on 2026-11-27:
 //  the ritual of the destructor the compiler writes for the class, which its
 //  cute class calls to remove what Python holds, and which the generator no
-//  longer writes for it. Kept as it is when the generator runs again.
+//  longer writes for it. Edited by hand on 2026-12-06:
+//  ritual_cute_associative_iterator_from_iterator and
+//  ritual_cute_associative_iterator_from_meta_iterator, for
+//  QAssociativeIterator.__init__. Kept as it is when the generator runs
+//  again.
 #include <QtCore/qglobal.h>
 #if QT_DEPRECATED_SINCE(6, 15)
 #include <QtCore/qassociativeiterable.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/QAssociativeIterator>
+#include <QtCore/qmetaassociation.h>
 
 //  QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociation>
 //      &&it)
@@ -65,6 +70,33 @@ void ritual_drop_QAssociativeIterator__QVariantPointer_QAssociativeIterator(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20QAssociativeIteratorD1Ev(QAssociativeIterator *self) {
   delete self;
+}
+
+//  QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociation>
+//      &&it), written by hand on 2026-12-06, for
+//  QAssociativeIterator.__init__ given a QAssociativeIterator, which C++
+//  takes for the QIterator<QMetaAssociation> it is built on. C++ moves
+//  'it' in and leaves it empty; Python keeps its own iterator valid, so
+//  Qt's constructor is handed a copy of that QIterator<QMetaAssociation>,
+//  made by its own copy constructor: it stands at the same entry of the
+//  same container.
+extern "C" Q_DECL_EXPORT
+QAssociativeIterator *ritual_cute_associative_iterator_from_iterator(
+    const QAssociativeIterator *it) {
+  QIterator<QMetaAssociation> copy(*it);
+  return new QAssociativeIterator(std::move(copy));
+}
+
+//  QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociation>
+//      &&it), written by hand on 2026-12-06, for
+//  QAssociativeIterator.__init__ given a
+//  QtMetaContainerPrivate::AssociativeIterator, the other class of Qt built
+//  on QIterator<QMetaAssociation>: as the ritual above, on a copy.
+extern "C" Q_DECL_EXPORT
+QAssociativeIterator *ritual_cute_associative_iterator_from_meta_iterator(
+    const QtMetaContainerPrivate::AssociativeIterator *it) {
+  QIterator<QMetaAssociation> copy(*it);
+  return new QAssociativeIterator(std::move(copy));
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)

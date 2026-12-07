@@ -4,7 +4,9 @@ QWebView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebView/qwebview.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebView/qwebview.h, Qt 6.12.0. Changes made here are lost, save
+#  'runJavaScript', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from ..QtGui import QWindow
 from . import QWebViewFactory
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Callable, Never, Optional
 
   from ..QtCore import QEvent, QMetaObject, QUrl
   from ..QtGui import QScreen
@@ -48,14 +50,14 @@ class QWebView(QWindow):
   -----------
 
   Every function of Qt's QWebView that has a ritual and that Python can call
-  so far, 28 names in all: 'metaObject', 'tr', 'httpUserAgentString', 'url',
+  so far, 29 names in all: 'metaObject', 'tr', 'httpUserAgentString', 'url',
   'canGoBack', 'canGoForward', 'title', 'loadProgress', 'isLoading',
   'settings', 'setHttpUserAgentString', 'setUrl', 'goBack', 'goForward',
   'reload', 'stop', 'loadHtml', 'setCookie', 'deleteCookie',
   'deleteAllCookies', 'titleChanged', 'urlChanged', 'loadingChanged',
   'loadProgressChanged', 'httpUserAgentStringChanged', 'cookieAdded',
-  'cookieRemoved', 'event'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'cookieRemoved', 'event', 'runJavaScript'. It can be made from Python, in
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +68,6 @@ class QWebView(QWindow):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWebView::~QWebView()': the destructor: Python never removes a C++
     QWebView.
-  - Qt's 'void QWebView::runJavaScript(const QString &script, const
-    std::function<void (const QVariant &)> &resultCallback)': names
-    'std::function<void (const QVariant &)>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -88,9 +87,10 @@ class QWebView(QWindow):
   - Qt tells when it has removed the C++ QWebView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QWebView that has no cute function yet,
-    'runJavaScript', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's 'runJavaScript', taking a std::function, is written by hand: it
+    takes any function of Python, called with the result, a QVariant, as
+    'view.runJavaScript("1 + 1", lambda result: ...)', and Python holds it
+    as long as Qt keeps it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,16 +710,126 @@ class QWebView(QWindow):
       ritual = 'ritual_own_ZN8QWebView5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
 
-  @staticmethod
-  def runJavaScript(*__, **_) -> Never:
+  @overload(str)
+  @overload(str, object)
+  def runJavaScript(
+      self,
+      script: str,
+      resultCallback: Optional[Callable] = None,
+  ) -> None:
     """
-    Qt's 'void QWebView::runJavaScript(const QString &script, const
-    std::function<void (const QVariant &)> &resultCallback)': names
-    'std::function<void (const QVariant &)>', which has no cute class yet.
+    Runs a script of JavaScript in the page, and hands a function of
+    Python its result, as Qt's 'void QWebView::runJavaScript(const QString
+    &script, const std::function<void (const QVariant &)> &resultCallback)'
+    does with a function of C++: 'view.runJavaScript("document.title",
+    lambda result: print(result.toString()))'. Written by hand: a ritual
+    written by hand runs Qt's function with a functor of C++ that calls
+    the function of Python.
+
+    Qt returns at once, and calls the function once the script has run,
+    with Python's own copy of the result, a QVariant. What the function
+    raises is kept by 'Rituals.keepException' and raised where Python
+    next comes back from Qt; while an exception is kept, the function is
+    not called. Qt keeps the function until it has called it, or until
+    it lets go of the script unrun, and Python holds it exactly as long.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebview.html#runJavaScript
+
+    Parameters
+    ----------
+
+    script : str
+      Passed on as it is: a QString is made of it for the call.
+
+    resultCallback : Optional[Callable]
+      Called with the result. May be left out, as in Qt, or None: Qt then
+      runs the script and hands its result to nothing.
+
+    Raises
+    ------
+
+    TypeException
+      'resultCallback' is neither None nor anything Python can call.
+
+    TypeError
+      'resultCallback' cannot be called with one argument, which the C++
+      compiler refuses. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'QWebView.runJavaScript' has no cute function yet. Qt's 'void "
-        "QWebView::runJavaScript(const QString &script, const "
-        "std::function<void (const QVariant &)> &resultCallback)': names "
-        "'std::function<void (const QVariant &)>', which has no cute class "
-        "yet.")
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    import inspect
+    import itertools
+    from collections.abc import Callable
+    from worktoy.waitaminute import TypeException
+    #  void QWebView::runJavaScript(const QString &script, const
+    #      std::function<void (const QVariant &)> &resultCallback)
+    ritual = 'ritual_cute_web_view_run_java_script'
+    if resultCallback is None:
+      self.uglySide.call(ritual, script, None, None, None)
+      return
+    if not callable(resultCallback):
+      raise TypeException('resultCallback', resultCallback, Callable)
+    try:
+      signature = inspect.signature(resultCallback)
+    except (TypeError, ValueError):
+      #  A callable Python cannot read the parameters of is taken as it is.
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(None)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QWebView::runJavaScript' takes a function it
+        calls with the result, and %r cannot be called so: %s."""
+        info = infoSpec % (resultCallback, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    state = globals().get('__script_result_functions__', None)
+    if state is None:
+      #  Made once and kept by the module, as C++ holds only addresses:
+      #  the function of each call by its key, the two functions of C
+      #  every such functor calls, and the next key.
+      waiting = dict()
+
+      def call(key: int, result: int) -> None:
+        """Hands a function of Python the result of its script, for Qt."""
+        from ..QtCore import QVariant
+        try:
+          if Rituals.hasKeptException():
+            #  No copy either: removing one would raise the exception.
+            return
+          #  QVariant::QVariant(const QVariant &other)
+          given = QVariant._cuteOwning(Rituals.callFrom(
+              'QtCore', 'ritual_ZN8QVariantC1ERKS_', result))
+          waiting[key](given)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      def drop(key: int) -> None:
+        """Lets go of a function Qt lets go of."""
+        waiting.pop(key, None)
+
+      callShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)
+      dropShape = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+      state = (
+          waiting, callShape(call), dropShape(drop), itertools.count(1))
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      state = globals().setdefault('__script_result_functions__', state)
+    #  Asked before the function is held: asking runs a ritual, which
+    #  raises 'RuntimeError' for a view Qt removed, or an exception kept,
+    #  and Qt then takes nothing.
+    address = self.uglySide.getAddress()
+    waiting, call, drop, keys = state
+    key = next(keys)
+    waiting[key] = resultCallback
+    try:
+      Rituals.callFrom(
+          'QtWebView', ritual, address, script,
+          ctypes.cast(call, ctypes.c_void_p).value,
+          ctypes.cast(drop, ctypes.c_void_p).value, key)
+    except NotImplementedError:
+      #  No ritual here: Qt took nothing, and never lets go of it. What
+      #  else is raised is raised after Qt took the functor, as an
+      #  exception kept, and Qt lets go of it by 'drop'.
+      waiting.pop(key, None)
+      raise

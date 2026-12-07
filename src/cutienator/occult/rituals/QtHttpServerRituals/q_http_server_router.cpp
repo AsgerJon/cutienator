@@ -1,7 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtHttpServer/qhttpserverrouter.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: ritual_cute_http_router_add_rule, for
-//  QHttpServerRouter.addRuleHelper.
+//  QHttpServerRouter.addRuleHelper and QHttpServerRouter.addRuleImpl.
 #include <QtHttpServer/qhttpserverrouter.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qanystringview.h>
@@ -102,8 +102,9 @@ QHttpServerRouterRule *ritual_ZN17QHttpServerRouter11addRuleImplESt10unique_ptrI
 
 //  QHttpServerRouter::addRuleHelper<ViewTraits, Idx...>(rule,
 //  std::index_sequence<Idx...>), written by hand on 2026-12-06, for
-//  QHttpServerRouter.addRuleHelper. Qt's template is one line: Qt's own
-//  'addRuleImpl' with the list of the QMetaType of each parameter of a
+//  QHttpServerRouter.addRuleHelper, and for QHttpServerRouter.addRuleImpl,
+//  whose list in braces is the same list. Qt's template is one line: Qt's
+//  own 'addRuleImpl' with the list of the QMetaType of each parameter of a
 //  handler. This runs that line with the types Python hands over: 'types'
 //  the addresses of 'count' QMetaType objects, each of which Qt copies. Qt
 //  owns the rule from here on, as the std::unique_ptr it takes, and removes

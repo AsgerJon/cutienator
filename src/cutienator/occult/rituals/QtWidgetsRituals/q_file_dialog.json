@@ -182,6 +182,9 @@
     "ritual_ZN11QFileDialog18getOpenFileContentERK7QStringRKSt8functionIFvS2_RK10QByteArrayEEP7QWidget": [
       "nothing", "text", "address", "address"
     ],
+    "ritual_cute_file_dialog_get_open_file_content": [
+      "nothing", "text", "address", "address", "address", "address"
+    ],
     "ritual_ZN11QFileDialog15saveFileContentERK10QByteArrayRK7QStringP7QWidget": [
       "nothing", "address", "text", "address"
     ],

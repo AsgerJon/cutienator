@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qsocketnotifier.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qsocketnotifier.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_socket_descriptor_number, written by hand on 2026-12-07 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qsocketnotifier.h>
 
 //  QSocketDescriptor::QSocketDescriptor(DescriptorType descriptor)
@@ -74,4 +76,21 @@ void ritual_set_17QSocketDescriptor6sockfd(
     QSocketDescriptor *self,
     QSocketDescriptor::DescriptorType value) {
   self->sockfd = value;
+}
+
+//  Written by hand on 2026-12-07, for QSocketDescriptor.__int__: Qt's
+//  'operator DescriptorType()', the descriptor as a whole number of 64
+//  bits on every system. DescriptorType is an 'int' on Linux and macOS and
+//  a 'Qt::HANDLE', an address, on Windows, where the ritual of the operator
+//  above gives the address through a sigil of an 'int' and loses its
+//  upper half; a native handle is its whole number in Python.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_socket_descriptor_number(
+    const QSocketDescriptor *self) {
+  const QSocketDescriptor::DescriptorType descriptor = *self;
+#if defined(Q_OS_WIN)
+  return static_cast<long long>(reinterpret_cast<qintptr>(descriptor));
+#else
+  return static_cast<long long>(descriptor);
+#endif  // defined(Q_OS_WIN)
 }

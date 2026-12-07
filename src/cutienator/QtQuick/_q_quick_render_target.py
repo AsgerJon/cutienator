@@ -4,7 +4,9 @@ QQuickRenderTarget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickrendertarget.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickrendertarget.h, Qt 6.12.0. Changes made here are lost,
+#  save '_fitVulkanHandle', '_fitVulkanInt', 'fromVulkanImage', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -49,14 +51,14 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickRenderTarget that has a ritual and that Python
-  can call so far, 16 names in all: 'isNull', 'devicePixelRatio',
+  can call so far, 17 names in all: 'isNull', 'devicePixelRatio',
   'setDevicePixelRatio', 'mirrorVertically', 'setMirrorVertically',
   'depthTexture', 'setDepthTexture', 'fromOpenGLTexture',
-  'fromOpenGLRenderBuffer', 'fromMetalTexture', 'fromRhiRenderTarget',
-  'fromPaintDevice', 'detach', 'isEqual', '__eq__', '__ne__'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickRenderTarget that Python can read are attributes, 1 in all: 'd'; see
-  the section 'NAMESPACE'.
+  'fromOpenGLRenderBuffer', 'fromMetalTexture', 'fromVulkanImage',
+  'fromRhiRenderTarget', 'fromPaintDevice', 'detach', 'isEqual', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QQuickRenderTarget that Python can read are attributes, 1
+  in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,16 +68,6 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickRenderTarget &QQuickRenderTarget::operator=(const
     QQuickRenderTarget &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
-    image, VkImageLayout layout, const QSize &pixelSize, int sampleCount)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
-    image, VkImageLayout layout, VkFormat format, const QSize &pixelSize, int
-    sampleCount)': takes a type Python has no way to hand over yet.
-  - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
-    image, VkImageLayout layout, VkFormat format, VkFormat viewFormat, QSize
-    pixelSize, int sampleCount, int arraySize, Flags flags)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -89,9 +81,12 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickRenderTarget back gives a copy the ritual made
     for Python, in a new cute QQuickRenderTarget.
-  - Each name of Qt's QQuickRenderTarget that has no cute function yet,
-    'fromVulkanImage', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - 'fromVulkanImage' is written by hand, on its 3 rituals, one for each
+    form Qt declares: a handle of Vulkan (VkImage) is its whole number, 0
+    for VK_NULL_HANDLE, and an enum of Vulkan (VkImageLayout, VkFormat)
+    its number; 'QQuickRenderTarget.fromVulkanImage(image, layout,
+    pixelSize)', with 'format' after 'layout', or with all 8 arguments. A
+    number too large for the C++ type raises 'OverflowError'.
   """
 
   #  The enums Qt writes inside QQuickRenderTarget, each a class in here as
@@ -749,6 +744,47 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _fitVulkanHandle(image: int) -> int:
+    """
+    Gives 'image' back where it fits a handle of Vulkan such as VkImage,
+    which has 64 bits without a sign (a pointer where addresses have 64
+    bits, as on every system Qt 6 runs on), 0 being VK_NULL_HANDLE. The
+    rituals of 'fromVulkanImage' take the handle as the address C++ holds
+    it in. Written by hand, for 'fromVulkanImage'.
+
+    Raises
+    ------
+
+    OverflowError
+      'image' is below 0 or above 2**64 - 1.
+    """
+    if not 0 <= image < 2 ** 64:
+      infoSpec = """A handle of Vulkan has 64 bits without a sign, from 0
+      to 2**64 - 1, and %d is not one."""
+      raise OverflowError(' '.join((infoSpec % image).split()))
+    return image
+
+  @staticmethod
+  def _fitVulkanInt(name: str, value: int) -> int:
+    """
+    Gives 'value' back where it fits C's 'int', as an enum of Vulkan
+    (VkImageLayout, VkFormat) and the counts Qt takes as 'int' do; C++
+    would cut a larger number short. 'name' is the name of the argument,
+    for the message. Written by hand, for 'fromVulkanImage'.
+
+    Raises
+    ------
+
+    OverflowError
+      'value' is below -2**31 or above 2**31 - 1.
+    """
+    if not -2 ** 31 <= value < 2 ** 31:
+      infoSpec = """Qt takes '%s' as a number of C's 'int', from -2**31 to
+      2**31 - 1, and %d is not one."""
+      raise OverflowError(' '.join((infoSpec % (name, value)).split()))
+    return value
+
   def __copy__(self) -> QQuickRenderTarget:
     """
     Gives a new QQuickRenderTarget made by Qt's copy constructor: a C++
@@ -896,30 +932,247 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN18QQuickRenderTarget6detachEv')
 
   @staticmethod
-  def fromVulkanImage(*__, **_) -> Never:
+  @overload(int, int, QSize)
+  @overload(int, int, QSize, int)
+  def fromVulkanImage(
+      image: int,
+      layout: int,
+      pixelSize: QSize,
+      sampleCount: int = 1,
+  ) -> QQuickRenderTarget:
     """
-    - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
-      image, VkImageLayout layout, const QSize &pixelSize, int sampleCount)':
-      takes a type Python has no way to hand over yet.
-    - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
-      image, VkImageLayout layout, VkFormat format, const QSize &pixelSize,
-      int sampleCount)': takes a type Python has no way to hand over yet.
-    - Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage
-      image, VkImageLayout layout, VkFormat format, VkFormat viewFormat,
-      QSize pixelSize, int sampleCount, int arraySize, Flags flags)': takes a
-      type Python has no way to hand over yet.
+    Calls Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(
+    VkImage image, VkImageLayout layout, const QSize &pixelSize, int
+    sampleCount)'. Written by hand, on its ritual: the handle crosses as
+    the address C++ holds it in, the layout as the address of a number of
+    C's 'int' made for the call; see '_fitVulkanHandle' and
+    '_fitVulkanInt'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#fromVulkanImage
+
+    Parameters
+    ----------
+
+    image : int
+      The whole number of the handle of the VkImage, 0 for VK_NULL_HANDLE.
+      The render target refers to the image and never owns it. Qt takes
+      its format to be VK_FORMAT_R8G8B8A8_UNORM.
+
+    layout : int
+      The number of the VkImageLayout the image is in now, as 2 for
+      VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's
+      own.
+
+    sampleCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+
+    Returns
+    -------
+
+    QQuickRenderTarget
+      A new cute QQuickRenderTarget around the copy Qt gave back. Python
+      owns it. A null one, with Qt's warning, for VK_NULL_HANDLE or an
+      empty size, as Qt gives.
+
+    Raises
+    ------
+
+    OverflowError
+      'image' does not fit the 64 bits of a handle of Vulkan, or 'layout'
+      or 'sampleCount' does not fit C's 'int'.
     """
-    raise NotImplementedError(
-        "'QQuickRenderTarget.fromVulkanImage' has no cute function yet. "
-        "Qt's 'QQuickRenderTarget "
-        "QQuickRenderTarget::fromVulkanImage(VkImage image, VkImageLayout "
-        "layout, const QSize &pixelSize, int sampleCount)': takes a type "
-        "Python has no way to hand over yet. Qt's 'QQuickRenderTarget "
-        "QQuickRenderTarget::fromVulkanImage(VkImage image, VkImageLayout "
-        "layout, VkFormat format, const QSize &pixelSize, int "
-        "sampleCount)': takes a type Python has no way to hand over yet. "
-        "Qt's 'QQuickRenderTarget "
-        "QQuickRenderTarget::fromVulkanImage(VkImage image, VkImageLayout "
-        "layout, VkFormat format, VkFormat viewFormat, QSize pixelSize, int "
-        "sampleCount, int arraySize, Flags flags)': takes a type Python has "
-        "no way to hand over yet.")
+    #  QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage image,
+    #      VkImageLayout layout, const QSize &pixelSize, int sampleCount)
+    import ctypes
+    image = QQuickRenderTarget._fitVulkanHandle(image)
+    heldLayout = ctypes.c_int32(
+        QQuickRenderTarget._fitVulkanInt('layout', layout))
+    sampleCount = QQuickRenderTarget._fitVulkanInt(
+        'sampleCount', sampleCount)
+    address = Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN18QQuickRenderTarget15fromVulkanImageEP9VkImage_T13VkIma'
+        'geLayoutRK5QSizei',
+        image, ctypes.addressof(heldLayout), CuteMixin._valueOf(pixelSize),
+        sampleCount,
+    )
+    return QQuickRenderTarget._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, int, int, QSize)
+  @overload(int, int, int, QSize, int)
+  def fromVulkanImage(
+      image: int,
+      layout: int,
+      format: int,
+      pixelSize: QSize,
+      sampleCount: int = 1,
+  ) -> QQuickRenderTarget:
+    """
+    Calls Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(
+    VkImage image, VkImageLayout layout, VkFormat format, const QSize
+    &pixelSize, int sampleCount)'. Written by hand, on its ritual: the
+    handle crosses as the address C++ holds it in, the layout and the
+    format each as the address of a number of C's 'int' made for the
+    call; see '_fitVulkanHandle' and '_fitVulkanInt'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#fromVulkanImage
+
+    Parameters
+    ----------
+
+    image : int
+      The whole number of the handle of the VkImage, 0 for VK_NULL_HANDLE.
+      The render target refers to the image and never owns it.
+
+    layout : int
+      The number of the VkImageLayout the image is in now, as 2 for
+      VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL.
+
+    format : int
+      The number of the VkFormat of the image, as 37 for
+      VK_FORMAT_R8G8B8A8_UNORM.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's
+      own.
+
+    sampleCount : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+
+    Returns
+    -------
+
+    QQuickRenderTarget
+      A new cute QQuickRenderTarget around the copy Qt gave back. Python
+      owns it. A null one, with Qt's warning, for VK_NULL_HANDLE or an
+      empty size, as Qt gives.
+
+    Raises
+    ------
+
+    OverflowError
+      'image' does not fit the 64 bits of a handle of Vulkan, or 'layout',
+      'format' or 'sampleCount' does not fit C's 'int'.
+    """
+    #  QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage image,
+    #      VkImageLayout layout, VkFormat format, const QSize &pixelSize, int
+    #      sampleCount)
+    import ctypes
+    image = QQuickRenderTarget._fitVulkanHandle(image)
+    heldLayout = ctypes.c_int32(
+        QQuickRenderTarget._fitVulkanInt('layout', layout))
+    heldFormat = ctypes.c_int32(
+        QQuickRenderTarget._fitVulkanInt('format', format))
+    sampleCount = QQuickRenderTarget._fitVulkanInt(
+        'sampleCount', sampleCount)
+    address = Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN18QQuickRenderTarget15fromVulkanImageEP9VkImage_T13VkIma'
+        'geLayout8VkFormatRK5QSizei',
+        image, ctypes.addressof(heldLayout), ctypes.addressof(heldFormat),
+        CuteMixin._valueOf(pixelSize), sampleCount,
+    )
+    return QQuickRenderTarget._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, int, int, int, QSize, int, int, Flags)
+  def fromVulkanImage(
+      image: int,
+      layout: int,
+      format: int,
+      viewFormat: int,
+      pixelSize: QSize,
+      sampleCount: int,
+      arraySize: int,
+      flags: Flags,
+  ) -> QQuickRenderTarget:
+    """
+    Calls Qt's 'QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(
+    VkImage image, VkImageLayout layout, VkFormat format, VkFormat
+    viewFormat, QSize pixelSize, int sampleCount, int arraySize, Flags
+    flags)'. Written by hand, on its ritual: the handle crosses as the
+    address C++ holds it in, the layout and the two formats each as the
+    address of a number of C's 'int' made for the call; see
+    '_fitVulkanHandle' and '_fitVulkanInt'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendertarget.html#fromVulkanImage
+
+    Parameters
+    ----------
+
+    image : int
+      The whole number of the handle of the VkImage, 0 for VK_NULL_HANDLE.
+      The render target refers to the image and never owns it.
+
+    layout : int
+      The number of the VkImageLayout the image is in now, as 2 for
+      VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL.
+
+    format : int
+      The number of the VkFormat of the image, as 43 for
+      VK_FORMAT_R8G8B8A8_SRGB.
+
+    viewFormat : int
+      The number of the VkFormat the image is drawn into as, usually
+      'format', as 37 for VK_FORMAT_R8G8B8A8_UNORM.
+
+    pixelSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's
+      own.
+
+    sampleCount : int
+      Passed on as it is.
+
+    arraySize : int
+      The number of layers; above 1 the render target is a texture array,
+      for multiview drawing. Passed on as it is.
+
+    flags : Flags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QQuickRenderTarget
+      A new cute QQuickRenderTarget around the copy Qt gave back. Python
+      owns it. A null one, with Qt's warning, for VK_NULL_HANDLE or an
+      empty size, as Qt gives.
+
+    Raises
+    ------
+
+    OverflowError
+      'image' does not fit the 64 bits of a handle of Vulkan, or 'layout',
+      'format', 'viewFormat', 'sampleCount' or 'arraySize' does not fit
+      C's 'int'.
+    """
+    #  QQuickRenderTarget QQuickRenderTarget::fromVulkanImage(VkImage image,
+    #      VkImageLayout layout, VkFormat format, VkFormat viewFormat, QSize
+    #      pixelSize, int sampleCount, int arraySize, Flags flags)
+    import ctypes
+    image = QQuickRenderTarget._fitVulkanHandle(image)
+    heldLayout = ctypes.c_int32(
+        QQuickRenderTarget._fitVulkanInt('layout', layout))
+    heldFormat = ctypes.c_int32(
+        QQuickRenderTarget._fitVulkanInt('format', format))
+    heldViewFormat = ctypes.c_int32(
+        QQuickRenderTarget._fitVulkanInt('viewFormat', viewFormat))
+    sampleCount = QQuickRenderTarget._fitVulkanInt(
+        'sampleCount', sampleCount)
+    arraySize = QQuickRenderTarget._fitVulkanInt('arraySize', arraySize)
+    address = Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN18QQuickRenderTarget15fromVulkanImageEP9VkImage_T13VkIma'
+        'geLayout8VkFormatS3_5QSizeii6QFlagsINS_4FlagEE',
+        image, ctypes.addressof(heldLayout), ctypes.addressof(heldFormat),
+        ctypes.addressof(heldViewFormat), CuteMixin._valueOf(pixelSize),
+        sampleCount, arraySize, flags.value,
+    )
+    return QQuickRenderTarget._cuteOwning(address)

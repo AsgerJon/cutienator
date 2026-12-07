@@ -4,7 +4,11 @@ QXYSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qxyseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qxyseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'bestFitLineEquation', written by hand on 2026-12-06, and
+#  '_cutePointsConfigurationHash', 'pointsConfiguration',
+#  'pointsConfigurationChanged', 'setPointsConfiguration', written by hand
+#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -54,7 +58,7 @@ class QXYSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QXYSeries that has a ritual and that Python can call
-  so far, 87 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
+  so far, 91 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
   'removePoints', 'insert', 'clear', 'count', 'points', 'pointsVector', 'at',
   '__lshift__', 'setPen', 'pen', 'setBrush', 'brush', 'setColor', 'color',
   'setSelectedColor', 'selectedColor', 'setPointsVisible', 'pointsVisible',
@@ -78,7 +82,9 @@ class QXYSeries(QAbstractSeries):
   'selectedPointsChanged', 'lightMarkerChanged',
   'selectedLightMarkerChanged', 'bestFitLineVisibilityChanged',
   'bestFitLinePenChanged', 'bestFitLineColorChanged', 'markerSizeChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func', 'bestFitLineEquation', 'pointsConfiguration',
+  'pointsConfigurationChanged', 'setPointsConfiguration'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,8 +95,6 @@ class QXYSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QXYSeries::~QXYSeries()': the destructor: Python never removes a
     C++ QXYSeries.
-  - Qt's 'QPair<qreal, qreal> QXYSeries::bestFitLineEquation(bool &ok)
-    const': gives a type Python has no way to take yet.
   - Qt's 'void QXYSeries::clearPointConfiguration(const int index, const
     PointConfiguration key)': takes a type Python has no way to hand over
     yet.
@@ -99,15 +103,6 @@ class QXYSeries(QAbstractSeries):
   - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
     PointConfiguration key, const QVariant &value)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'void QXYSeries::setPointsConfiguration(const QHash<int,
-    QHash<QXYSeries::PointConfiguration, QVariant>> &pointsConfiguration)':
-    names 'QHash<int, QHash<QXYSeries::PointConfiguration, QVariant>>', which
-    has no cute class yet.
-  - Qt's 'PointsConfigurationHash QXYSeries::pointsConfiguration() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QXYSeries::pointsConfigurationChanged(const
-    QXYSeries::PointsConfigurationHash &configuration)': names
-    'QXYSeries::PointsConfigurationHash', which has no cute class yet.
   - Qt's 'const QXYSeriesPrivate *QXYSeries::d_func() const': takes in Python
     what 'QXYSeriesPrivate *QXYSeries::d_func()' takes.
 
@@ -129,10 +124,15 @@ class QXYSeries(QAbstractSeries):
   - Qt tells when it has removed the C++ QXYSeries. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QXYSeries that has no cute function yet,
-    'bestFitLineEquation', 'pointsConfiguration',
-    'pointsConfigurationChanged', 'setPointsConfiguration', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Qt's function giving a pair and writing a bool, 'bestFitLineEquation',
+    is written by hand: it gives the pair as a tuple and the bool after it,
+    as '(a, b), ok = series.bestFitLineEquation()'.
+  - Qt's map of the configurations of the points,
+    'QXYSeries::PointsConfigurationHash', a QHash of an 'int' to a QHash,
+    is 'QHash[int, QHash[QXYSeries.PointConfiguration, QVariant]]', written
+    by hand with its rituals: 'pointsConfiguration' gives one,
+    'setPointsConfiguration' takes one or a dict of dicts, and
+    'pointsConfigurationChanged' hands one to a function connected to it.
   """
 
   #  The enums Qt writes inside QXYSeries, each a class in here as in C++,
@@ -1013,6 +1013,29 @@ class QXYSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _cutePointsConfigurationHash(configurationClass: type) -> type:
+    """
+    Gives the specialization 'QHash[int, QHash[QXYSeries.PointConfiguration,
+    QVariant]]', Qt's 'QXYSeries::PointsConfigurationHash', completing it
+    on its 8 rituals, written by hand on 2026-12-07 at the end of the
+    ritual file of QXYSeries. Written by hand on 2026-12-07: MapExpert
+    writes no map whose values are maps, so ClassGenerator writes no line
+    completing this one, and a class run drops a line written by hand
+    outside a function. The form of 'pointsConfigurationChanged' names the
+    map while the class body runs, so the body calls this on the line of
+    its '@overload', with the enum PointConfiguration as the body has it;
+    a class run keeps both, this one first, after the banner 'Python
+    API'. Completing it again changes nothing.
+    """
+    rituals = {
+        role: 'ritual_map_%s_QHash_int_QHash_QXYSeries__PointConfigura'
+              'tion_QVariant' % role
+        for role in ('make', 'put', 'size', 'key', 'value', 'has', 'get',
+                     'drop')}
+    return QHash.createSpecialization(
+        int, QHash[configurationClass, QVariant], 'value', **rituals)
 
   @overload(QPointF)
   def __lshift__(self, point: QPointF) -> Optional[QXYSeries]:
@@ -2144,57 +2167,183 @@ class QXYSeries(QAbstractSeries):
     from . import QXYSeriesPrivate
     return QXYSeriesPrivate._cuteAt(address)
 
-  @staticmethod
-  def bestFitLineEquation(*__, **_) -> Never:
+  def bestFitLineEquation(self) -> tuple:
     """
-    Qt's 'QPair<qreal, qreal> QXYSeries::bestFitLineEquation(bool &ok)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.bestFitLineEquation' has no cute function yet. Qt's "
-        "'QPair<qreal, qreal> QXYSeries::bestFitLineEquation(bool &ok) "
-        "const': gives a type Python has no way to take yet.")
+    Gives the line that fits the points of the series best, as Qt's
+    'QPair<qreal, qreal> QXYSeries::bestFitLineEquation(bool &ok) const':
+    the pair Qt gives, the numbers 'a' and 'b' of the line 'y = a * x +
+    b', as a tuple, and after it the bool Qt writes into 'ok', which C++
+    hands in only as a place for Qt to write: '(a, b), ok =
+    series.bestFitLineEquation()'. Written by hand, on two rituals
+    RitualGenerator writes: the one of the function, which gives the
+    pair as a new C++ QPair, and the one that removes that QPair once
+    its two numbers are read.
 
-  @staticmethod
-  def pointsConfiguration(*__, **_) -> Never:
-    """
-    Qt's 'PointsConfigurationHash QXYSeries::pointsConfiguration() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.pointsConfiguration' has no cute function yet. Qt's "
-        "'PointsConfigurationHash QXYSeries::pointsConfiguration() const': "
-        "gives a type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#bestFitLineEquation
 
-  @staticmethod
-  def pointsConfigurationChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeries::pointsConfigurationChanged(const
-    QXYSeries::PointsConfigurationHash &configuration)': names
-    'QXYSeries::PointsConfigurationHash', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.pointsConfigurationChanged' has no cute function yet. "
-        "Qt's 'void QXYSeries::pointsConfigurationChanged(const "
-        "QXYSeries::PointsConfigurationHash &configuration)': names "
-        "'QXYSeries::PointsConfigurationHash', which has no cute class yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def setPointsConfiguration(*__, **_) -> Never:
+    tuple
+      '((a, b), ok)', 'a' and 'b' floats and 'ok' a bool. Where the
+      series has fewer than two points, or the divisor of Qt's sums is
+      exactly 0, as for points that all have one x, Qt finds no line:
+      'ok' is False and the pair is (0.0, 0.0). Where rounding leaves
+      that divisor a little off 0, Qt gives what it computes, as in C++.
     """
-    Qt's 'void QXYSeries::setPointsConfiguration(const QHash<int,
+    import ctypes
+    ok = ctypes.c_bool(False)
+    #  QPair<qreal, qreal> QXYSeries::bestFitLineEquation(bool &ok) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QXYSeries19bestFitLineEquationERb',
+        ctypes.addressof(ok))
+    try:
+      #  QPair<qreal, qreal> is a std::pair of two of C's 'double',
+      #  'first' and then 'second', with nothing between them.
+      pair = (ctypes.c_double * 2).from_address(address)
+      first, second = pair[0], pair[1]
+    finally:
+      Rituals.callFrom(
+          'QtCharts', 'ritual_drop_QXYSeries__QPair_qreal_qreal', address)
+    return (first, second), ok.value
+
+  def pointsConfiguration(
+      self,
+  ) -> QHash[int, QHash[PointConfiguration, QVariant]]:
+    """
+    Calls Qt's 'PointsConfigurationHash QXYSeries::pointsConfiguration()
+    const'. Written by hand on 2026-12-07: Qt's 'PointsConfigurationHash'
+    is its name for 'QHash<int, QHash<QXYSeries::PointConfiguration,
+    QVariant>>', the configuration of each point that has one, by the
+    index of the point. Here it is 'QHash[int,
+    QHash[QXYSeries.PointConfiguration, QVariant]]', made where
+    'pointsConfigurationChanged' is declared, on rituals of the ritual
+    file of this class written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#pointsConfiguration
+
+    Returns
+    -------
+
+    QHash[int, QHash[PointConfiguration, QVariant]]
+      A new cute map around the copy Qt gave back, from the index of each
+      point to its configuration. Python owns it, and each configuration
+      it gives is a copy Python owns.
+    """
+    from ..QtCore import QVariant
+    kind = QHash[int, QHash[QXYSeries.PointConfiguration, QVariant]]
+    #  PointsConfigurationHash QXYSeries::pointsConfiguration() const
+    address = self.uglySide.call(
+        'ritual_ZNK9QXYSeries19pointsConfigurationEv')
+    return kind._cuteOwning(address)
+
+  @overload(_cutePointsConfigurationHash.__func__(PointConfiguration))
+  def pointsConfigurationChanged(
+      self,
+      configuration: QHash[int, QHash[PointConfiguration, QVariant]],
+  ) -> None:
+    """
+    Calls Qt's 'void QXYSeries::pointsConfigurationChanged(const
+    QXYSeries::PointsConfigurationHash &configuration)', the signal Qt
+    emits when the configuration of the points changes. Written by hand on
+    2026-12-07: Qt's 'PointsConfigurationHash' is 'QHash[int,
+    QHash[QXYSeries.PointConfiguration, QVariant]]' here, which the line
+    of '@overload' of this signal makes, through
+    '_cutePointsConfigurationHash'; a function connected to the signal is
+    handed one, a copy Python owns.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#pointsConfigurationChanged
+
+    Parameters
+    ----------
+
+    configuration : QHash[int, QHash[PointConfiguration, QVariant]]
+      Passed on as a value: Qt reads the C++ map, which stays Python's
+      own. A dict of Python whose every value is already a
+      'QHash[QXYSeries.PointConfiguration, QVariant]' is made into one.
+    """
+    #  void QXYSeries::pointsConfigurationChanged(const
+    #      QXYSeries::PointsConfigurationHash &configuration)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries26pointsConfigurationChangedERK5QHashIiS0_INS_'
+        '18PointConfigurationE8QVariantEE',
+        self._valueOf(configuration),
+    )
+
+  @overload(dict)
+  @overload(QHash)
+  def setPointsConfiguration(self, pointsConfiguration: object) -> None:
+    """
+    Calls Qt's 'void QXYSeries::setPointsConfiguration(const QHash<int,
     QHash<QXYSeries::PointConfiguration, QVariant>> &pointsConfiguration)':
-    names 'QHash<int, QHash<QXYSeries::PointConfiguration, QVariant>>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.setPointsConfiguration' has no cute function yet. Qt's "
-        "'void QXYSeries::setPointsConfiguration(const QHash<int, "
-        "QHash<QXYSeries::PointConfiguration, QVariant>> "
-        "&pointsConfiguration)': names 'QHash<int, "
-        "QHash<QXYSeries::PointConfiguration, QVariant>>', which has no "
-        "cute class yet.")
+    sets the configuration of each point named, by its index, and clears
+    it for every other point. Written by hand on 2026-12-07: the map is
+    'QHash[int, QHash[QXYSeries.PointConfiguration, QVariant]]' here,
+    made where 'pointsConfigurationChanged' is declared, or a dict of
+    Python, as
 
+      series.setPointsConfiguration({
+          0: {QXYSeries.PointConfiguration.Color: QVariant(QColor('red'))},
+      })
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#setPointsConfiguration
+
+    Parameters
+    ----------
+
+    pointsConfiguration : object
+      A 'QHash[int, QHash[QXYSeries.PointConfiguration, QVariant]]',
+      passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. Or a dict of Python from the index of each point to its
+      configuration, each a 'QHash[QXYSeries.PointConfiguration,
+      QVariant]' or a dict of Python from members of
+      QXYSeries.PointConfiguration to QVariant, which is made into such a
+      map first.
+
+    Raises
+    ------
+
+    TypeError
+      A key of the dict is no int, or a configuration has a key that is no
+      QXYSeries.PointConfiguration or a value that is no QVariant.
+
+    TypeException
+      The map is a QHash of another kind. Nothing reaches C++ then.
+
+    OverflowError
+      An index of the dict does not fit in C++'s 'int'.
+    """
+    from worktoy.waitaminute import TypeException
+    from ..QtCore import QVariant
+    inner = QHash[QXYSeries.PointConfiguration, QVariant]
+    kind = QHash[int, inner]
+    if isinstance(pointsConfiguration, dict):
+      pairs = dict()
+      for index, configuration in pointsConfiguration.items():
+        if isinstance(index, int) and not isinstance(index, bool) and not (
+            -2 ** 31 <= index < 2 ** 31):
+          infoSpec = """The index %d of a point does not fit in C++'s
+          'int', which Qt takes."""
+          raise OverflowError(' '.join((infoSpec % index).split()))
+        if isinstance(configuration, (dict, list, tuple)):
+          configuration = inner(configuration)
+        pairs[index] = configuration
+      pointsConfiguration = kind(pairs)
+    if not isinstance(pointsConfiguration, kind):
+      raise TypeException(
+          'pointsConfiguration', pointsConfiguration, kind)
+    #  void QXYSeries::setPointsConfiguration(const QHash<int,
+    #      QHash<QXYSeries::PointConfiguration, QVariant>>
+    #      &pointsConfiguration)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries22setPointsConfigurationERK5QHashIiS0_INS_18Poi'
+        'ntConfigurationE8QVariantEE',
+        self._valueOf(pointsConfiguration),
+    )
 
 #  Qt's 'QHash<QXYSeries::PointConfiguration, QVariant>', which
 #  'QHash[QXYSeries.PointConfiguration, QVariant]' gives. It is completed

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_super_data_meta_object, written by hand on 2026-12-07 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qobjectdefs.h>
 
 //  QMetaObject::SuperData::SuperData()
@@ -78,4 +80,17 @@ void ritual_set_11QMetaObject9SuperData6direct(
     QMetaObject::SuperData *self,
     const QMetaObject *value) {
   self->direct = value;
+}
+
+//  Written by hand on 2026-12-07, for QMetaObject.__cast_as__: the meta
+//  object a SuperData stands for, as C++ converts a SuperData wherever a
+//  'const QMetaObject *' is taken. Qt declares 'operator const QMetaObject
+//  *()' on every system, with two bodies: on Windows (QT_NO_DATA_RELOCATION)
+//  it calls the getter the SuperData may hold, elsewhere it gives 'direct'.
+//  The ritual of the operator above is left out on Windows; this one takes
+//  whichever body Qt declares.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_cute_super_data_meta_object(
+    const QMetaObject::SuperData *self) {
+  return static_cast<const QMetaObject *>(*self);
 }

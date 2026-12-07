@@ -4,7 +4,9 @@ QOpenGLFunctions_2_0_CoreBackend binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost,
+#  save 'init', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,8 +41,8 @@ class QOpenGLFunctions_2_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   -----------
 
   Every function of Qt's QOpenGLFunctions_2_0_CoreBackend that has a ritual
-  and that Python can call so far, 1 name in all: 'versionStatus'. It can be
-  made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 2 names in all: 'versionStatus', 'init'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +55,10 @@ class QOpenGLFunctions_2_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QOpenGLFunctions_2_0_CoreBackend.
+  1 of the 5 functions Qt declares: 1 leans on
+  'QOpenGLFunctions_2_0_CoreBackend::init()', which Qt's library has no name
+  for (the constructor from a QOpenGLContext, whose lines in Qt's header call
+  it).
 
   What to expect
   --------------
@@ -70,9 +73,10 @@ class QOpenGLFunctions_2_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   - A function giving a QOpenGLFunctions_2_0_CoreBackend back gives a copy
     the ritual made for Python, in a new cute
     QOpenGLFunctions_2_0_CoreBackend.
-  - Each name of Qt's QOpenGLFunctions_2_0_CoreBackend that has no cute
-    function yet, 'init', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'init', which Qt's library has no name for, is written by hand, on a
+    hand ritual copying Qt's lines: 'backend.init()' asks the context of the
+    backend for its functions of OpenGL again, and raises 'RuntimeError'
+    where the backend has no context.
   """
 
   #  The classes Qt writes inside QOpenGLFunctions_2_0_CoreBackend, each a
@@ -2026,16 +2030,31 @@ class QOpenGLFunctions_2_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def init(*__, **_) -> Never:
+  def init(self) -> None:
     """
-    Qt's 'void QOpenGLFunctions_2_0_CoreBackend::init()': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: expected '(' for function-style cast or type construction.
+    Calls Qt's 'void QOpenGLFunctions_2_0_CoreBackend::init()': asks the
+    context of the backend for the address of each function of OpenGL 2.0 the
+    backend holds by its name, and keeps it in the backend, as Qt's
+    constructor does. Written by hand, on the hand ritual
+    'ritual_cute_functions_2_0_core_backend_init', a copy of Qt's lines: Qt's
+    library has no name for the function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_2_0_corebackend.html
+
+    A context Qt has not created ('QOpenGLContext.create') gives no address
+    for any function, and each is then nothing, as in C++.
+
+    Raises
+    ------
+
+    RuntimeError
+      The backend has no context: Qt would read through a null address.
     """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_2_0_CoreBackend.init' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_2_0_CoreBackend::init()': Qt's library "
-        "has no name for it, and its code in Qt's source does not compile "
-        "apart from its file: expected '(' for function-style cast or type "
-        "construction.")
+    #  void QOpenGLFunctions_2_0_CoreBackend::init()
+    ritual = 'ritual_cute_functions_2_0_core_backend_init'
+    if not self.uglySide.call(ritual):
+      infoSpec = """The backend has no context, which
+      QOpenGLFunctions_2_0_CoreBackend.init asks for the functions of
+      OpenGL."""
+      raise RuntimeError(' '.join(infoSpec.split()))

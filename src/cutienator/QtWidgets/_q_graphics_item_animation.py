@@ -4,7 +4,10 @@ QGraphicsItemAnimation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicsitemanimation.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicsitemanimation.h, Qt 6.12.0. Changes made here are lost,
+#  save '_cuteStepPairs', 'posList', 'rotationList', 'scaleList',
+#  'shearList', 'translationList', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import List, Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QTimeLine
   from ..QtGui import QTransform
@@ -47,12 +50,13 @@ class QGraphicsItemAnimation(QObject):
   -----------
 
   Every function of Qt's QGraphicsItemAnimation that has a ritual and that
-  Python can call so far, 24 names in all: 'metaObject', 'tr', 'item',
+  Python can call so far, 29 names in all: 'metaObject', 'tr', 'item',
   'setItem', 'timeLine', 'setTimeLine', 'posAt', 'setPosAt', 'transformAt',
   'rotationAt', 'setRotationAt', 'xTranslationAt', 'yTranslationAt',
   'setTranslationAt', 'verticalScaleAt', 'horizontalScaleAt', 'setScaleAt',
   'verticalShearAt', 'horizontalShearAt', 'setShearAt', 'clear', 'setStep',
-  'beforeAnimationStep', 'afterAnimationStep'. It can be made from Python, in
+  'beforeAnimationStep', 'afterAnimationStep', 'posList', 'rotationList',
+  'scaleList', 'shearList', 'translationList'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's QGraphicsItemAnimation that
   Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
@@ -65,20 +69,6 @@ class QGraphicsItemAnimation(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsItemAnimation::~QGraphicsItemAnimation()': the destructor:
     Python never removes a C++ QGraphicsItemAnimation.
-  - Qt's 'QList<std::pair<qreal, QPointF>> QGraphicsItemAnimation::posList()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<std::pair<qreal, qreal>>
-    QGraphicsItemAnimation::rotationList() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'QList<std::pair<qreal, QPointF>>
-    QGraphicsItemAnimation::translationList() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'QList<std::pair<qreal, QPointF>>
-    QGraphicsItemAnimation::scaleList() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'QList<std::pair<qreal, QPointF>>
-    QGraphicsItemAnimation::shearList() const': gives a type Python has no
-    way to take yet.
   - Qt's 'writes the data member QGraphicsItemAnimationPrivate *
     QGraphicsItemAnimation::d': a data member of a type Python has no way to
     hand over yet.
@@ -102,10 +92,11 @@ class QGraphicsItemAnimation(QObject):
   - Qt tells when it has removed the C++ QGraphicsItemAnimation. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGraphicsItemAnimation that has no cute function yet,
-    'posList', 'rotationList', 'scaleList', 'shearList', 'translationList',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's lists of pairs, 'posList', 'rotationList', 'scaleList',
+    'shearList', 'translationList', are written by hand: each gives a list
+    of Python of tuples, the step with its point, a new cute QPointF, or
+    with its angle, a float, as 'animation.posList()' is '[(0.5, QPointF(1,
+    2))]'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -682,6 +673,39 @@ class QGraphicsItemAnimation(QObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _cuteStepPairs(self, ritual: str, points: bool) -> List[Tuple]:
+    """Gives the pairs of the QList<std::pair<qreal, ...>> the ritual
+    named 'ritual' gives, as a list of Python of tuples: each step, a
+    float, with its point, a new cute QPointF Python owns, where 'points'
+    is True, else with its number, a float. Written by hand, for
+    'posList', 'rotationList', 'scaleList', 'shearList' and
+    'translationList': a list of pairs has no cute class, so a ritual
+    written by hand lays the pairs out in one QList<qreal>, each step
+    followed by the x and the y of its point, or by its number, which
+    Python pairs up again. The list the ritual gave is removed here."""
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from ..QtCore import QList, QPointF
+    address = self.uglySide.call(ritual)
+    if points:
+      flatRitual = 'ritual_cute_graphics_item_animation_point_steps'
+      dropRitual = (
+          'ritual_drop_QGraphicsItemAnimation__QList_std_pair_qreal_QPointF')
+    else:
+      flatRitual = 'ritual_cute_graphics_item_animation_number_steps'
+      dropRitual = (
+          'ritual_drop_QGraphicsItemAnimation__QList_std_pair_qreal_qreal')
+    try:
+      flat = list(QList[float]._cuteOwning(
+          Rituals.callFrom('QtWidgets', flatRitual, address)))
+    finally:
+      Rituals.callFrom('QtWidgets', dropRitual, address)
+    if not points:
+      return list(zip(flat[0::2], flat[1::2]))
+    return [
+        (flat[index], QPointF(flat[index + 1], flat[index + 2]))
+        for index in range(0, len(flat), 3)]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,66 +805,121 @@ class QGraphicsItemAnimation(QObject):
       ritual = 'ritual_own_ZN22QGraphicsItemAnimation18afterAnimationStepEd'
     self.uglySide.call(ritual, step)
 
-  @staticmethod
-  def posList(*__, **_) -> Never:
+  def posList(self) -> List[Tuple[float, QPointF]]:
     """
-    Qt's 'QList<std::pair<qreal, QPointF>> QGraphicsItemAnimation::posList()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItemAnimation.posList' has no cute function yet. Qt's "
-        "'QList<std::pair<qreal, QPointF>> "
-        "QGraphicsItemAnimation::posList() const': gives a type Python has "
-        "no way to take yet.")
+    Gives every step a position of the item is set for, each with its
+    position, in the order of the steps, as Qt's 'QList<std::pair<qreal,
+    QPointF>> QGraphicsItemAnimation::posList() const' gives them: after
+    'setPosAt(0.5, QPointF(1, 2))', 'animation.posList()' is '[(0.5,
+    QPointF(1, 2))]'. Written by hand; see '_cuteStepPairs'.
 
-  @staticmethod
-  def rotationList(*__, **_) -> Never:
-    """
-    Qt's 'QList<std::pair<qreal, qreal>>
-    QGraphicsItemAnimation::rotationList() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItemAnimation.rotationList' has no cute function yet. "
-        "Qt's 'QList<std::pair<qreal, qreal>> "
-        "QGraphicsItemAnimation::rotationList() const': gives a type Python "
-        "has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemanimation.html#posList
 
-  @staticmethod
-  def scaleList(*__, **_) -> Never:
-    """
-    Qt's 'QList<std::pair<qreal, QPointF>>
-    QGraphicsItemAnimation::scaleList() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItemAnimation.scaleList' has no cute function yet. Qt's "
-        "'QList<std::pair<qreal, QPointF>> "
-        "QGraphicsItemAnimation::scaleList() const': gives a type Python "
-        "has no way to take yet.")
+    Returns
+    -------
 
-  @staticmethod
-  def shearList(*__, **_) -> Never:
+    List[Tuple[float, QPointF]]
+      A list of Python, of one tuple for each step: the step, a float, and
+      the position, a new cute QPointF Python owns.
     """
-    Qt's 'QList<std::pair<qreal, QPointF>>
-    QGraphicsItemAnimation::shearList() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItemAnimation.shearList' has no cute function yet. Qt's "
-        "'QList<std::pair<qreal, QPointF>> "
-        "QGraphicsItemAnimation::shearList() const': gives a type Python "
-        "has no way to take yet.")
+    #  QList<std::pair<qreal, QPointF>> QGraphicsItemAnimation::posList()
+    #      const
+    return self._cuteStepPairs(
+        'ritual_ZNK22QGraphicsItemAnimation7posListEv', True)
 
-  @staticmethod
-  def translationList(*__, **_) -> Never:
+  def rotationList(self) -> List[Tuple[float, float]]:
     """
-    Qt's 'QList<std::pair<qreal, QPointF>>
-    QGraphicsItemAnimation::translationList() const': gives a type Python has
-    no way to take yet.
+    Gives every step a rotation of the item is set for, each with its
+    angle, in the order of the steps, as Qt's 'QList<std::pair<qreal,
+    qreal>> QGraphicsItemAnimation::rotationList() const' gives them:
+    after 'setRotationAt(0.5, 90.0)', 'animation.rotationList()' is
+    '[(0.5, 90.0)]'. Written by hand; see '_cuteStepPairs'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemanimation.html#rotationList
+
+    Returns
+    -------
+
+    List[Tuple[float, float]]
+      A list of Python, of one tuple for each step: the step and the angle,
+      in degrees, each a float.
     """
-    raise NotImplementedError(
-        "'QGraphicsItemAnimation.translationList' has no cute function yet. "
-        "Qt's 'QList<std::pair<qreal, QPointF>> "
-        "QGraphicsItemAnimation::translationList() const': gives a type "
-        "Python has no way to take yet.")
+    #  QList<std::pair<qreal, qreal>> QGraphicsItemAnimation::rotationList()
+    #      const
+    return self._cuteStepPairs(
+        'ritual_ZNK22QGraphicsItemAnimation12rotationListEv', False)
+
+  def scaleList(self) -> List[Tuple[float, QPointF]]:
+    """
+    Gives every step a scale of the item is set for, each with its scale,
+    in the order of the steps, as Qt's 'QList<std::pair<qreal, QPointF>>
+    QGraphicsItemAnimation::scaleList() const' gives them: after
+    'setScaleAt(0.5, 2.0, 3.0)', 'animation.scaleList()' is '[(0.5,
+    QPointF(2, 3))]'. Written by hand; see '_cuteStepPairs'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemanimation.html#scaleList
+
+    Returns
+    -------
+
+    List[Tuple[float, QPointF]]
+      A list of Python, of one tuple for each step: the step, a float, and
+      the scale, a new cute QPointF Python owns, the horizontal scale its x
+      and the vertical its y.
+    """
+    #  QList<std::pair<qreal, QPointF>> QGraphicsItemAnimation::scaleList()
+    #      const
+    return self._cuteStepPairs(
+        'ritual_ZNK22QGraphicsItemAnimation9scaleListEv', True)
+
+  def shearList(self) -> List[Tuple[float, QPointF]]:
+    """
+    Gives every step a shear of the item is set for, each with its shear,
+    in the order of the steps, as Qt's 'QList<std::pair<qreal, QPointF>>
+    QGraphicsItemAnimation::shearList() const' gives them: after
+    'setShearAt(0.5, 0.25, 0.75)', 'animation.shearList()' is '[(0.5,
+    QPointF(0.25, 0.75))]'. Written by hand; see '_cuteStepPairs'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemanimation.html#shearList
+
+    Returns
+    -------
+
+    List[Tuple[float, QPointF]]
+      A list of Python, of one tuple for each step: the step, a float, and
+      the shear, a new cute QPointF Python owns, the horizontal shear its x
+      and the vertical its y.
+    """
+    #  QList<std::pair<qreal, QPointF>> QGraphicsItemAnimation::shearList()
+    #      const
+    return self._cuteStepPairs(
+        'ritual_ZNK22QGraphicsItemAnimation9shearListEv', True)
+
+  def translationList(self) -> List[Tuple[float, QPointF]]:
+    """
+    Gives every step a translation of the item is set for, each with its
+    translation, in the order of the steps, as Qt's
+    'QList<std::pair<qreal, QPointF>>
+    QGraphicsItemAnimation::translationList() const' gives them: after
+    'setTranslationAt(0.5, 10.0, 20.0)', 'animation.translationList()' is
+    '[(0.5, QPointF(10, 20))]'. Written by hand; see '_cuteStepPairs'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemanimation.html#translationList
+
+    Returns
+    -------
+
+    List[Tuple[float, QPointF]]
+      A list of Python, of one tuple for each step: the step, a float, and
+      the translation, a new cute QPointF Python owns, the horizontal
+      translation its x and the vertical its y.
+    """
+    #  QList<std::pair<qreal, QPointF>>
+    #      QGraphicsItemAnimation::translationList() const
+    return self._cuteStepPairs(
+        'ritual_ZNK22QGraphicsItemAnimation15translationListEv', True)

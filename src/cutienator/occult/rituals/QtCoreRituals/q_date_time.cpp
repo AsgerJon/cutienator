@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qdatetime.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qdatetime.h, Qt 6.12.0. Changes made here are lost. Edited by
+//  hand on 2026-12-06, at the end of the file:
+//  ritual_cute_date_time_from_std_time_point, for
+//  QDateTime.fromStdTimePoint.
 #include <QtCore/qdatetime.h>
 #include <QtCore/qtimezone.h>
 #include <QtCore/qstring.h>
@@ -912,4 +915,19 @@ QDateTime::Data *ritual_get_9QDateTime1d(QDateTime *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_9QDateTime1d(QDateTime *self, const QDateTime::Data *value) {
   self->d = *value;
+}
+
+//  Added by hand on 2026-12-06, for QDateTime.fromStdTimePoint: calls
+//  Qt's 'QDateTime QDateTime::fromStdTimePoint(std::chrono::time_point<
+//  std::chrono::system_clock, std::chrono::milliseconds> time)' with the
+//  point 'msecs' milliseconds from the start of 1970 in UTC, where C++'s
+//  system_clock counts from. Python cannot make the C++ time_point the
+//  ritual RitualGenerator wrote takes by its address; it gives the
+//  number the time_point holds, and the time_point is made here.
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_cute_date_time_from_std_time_point(qint64 msecs) {
+  const std::chrono::time_point<
+      std::chrono::system_clock, std::chrono::milliseconds> time(
+          std::chrono::milliseconds{msecs});
+  return new QDateTime(QDateTime::fromStdTimePoint(time));
 }

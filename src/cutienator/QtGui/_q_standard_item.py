@@ -4,7 +4,9 @@ QStandardItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'data', 'setData', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -96,6 +98,11 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QStandardItem back gives a copy the ritual made for
     Python, in a new cute QStandardItem.
+  - Where Qt declares 'int role', 'data' and 'setData' take a member of
+    'Qt.ItemDataRole', as 'item.data(Qt.ToolTipRole)', and a whole
+    number, as a role of a program's own, 'Qt.UserRole + 1': written by
+    hand on 2026-12-07. A number out of the range of Qt's 'int' raises
+    'OverflowError'.
   """
 
   #  The enums Qt writes inside QStandardItem, each a class in here as in
@@ -203,19 +210,21 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(int)
-  def data(self, role: int = 257) -> QVariant:
+  @overload(Qt.ItemDataRole)
+  def data(self, role: Qt.ItemDataRole) -> QVariant:
     """
-    Calls Qt's 'QVariant QStandardItem::data(int role) const'.
+    Calls Qt's 'QVariant QStandardItem::data(int role) const' with a role
+    Qt names, as 'item.data(Qt.ToolTipRole)'. Written by hand on
+    2026-12-07: Qt declares an 'int' where its callers pass a member of
+    'Qt::ItemDataRole', and C++ makes the number of the member unasked.
 
     Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#data
 
     Parameters
     ----------
 
-    role : int
-      Passed on as it is. May be left out, as in Qt: it is then 257.
+    role : Qt.ItemDataRole
+      Passed on as its number.
 
     Returns
     -------
@@ -223,6 +232,54 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
+    #  QVariant QStandardItem::data(int role) const
+    ritual = 'ritual_ZNK13QStandardItem4dataEi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QStandardItem4dataEi'
+    address = self.uglySide.call(ritual, role.value)
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload()
+  @overload(int)
+  def data(self, role: int = 257) -> QVariant:
+    """
+    Calls Qt's 'QVariant QStandardItem::data(int role) const' with a role
+    given by its number, as a role of a program's own, 'Qt.UserRole + 1'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#data
+
+    Parameters
+    ----------
+
+    role : int
+      Passed on as it is, a number of 32 bits with a sign. May be left
+      out, as in Qt: it is then 257, Qt.UserRole + 1.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
+    """
+    if not isinstance(role, int):
+      #  A role given by its keyword reaches here as it is, since the
+      #  dispatcher sorts the arguments given by position only: sorted
+      #  again, by position, a member goes to the form of the enum, and
+      #  what no form takes is refused.
+      return QStandardItem.data(self, role)
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QStandardItem::data' takes a role in an 'int',
+      from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  QVariant QStandardItem::data(int role) const
     ritual = 'ritual_ZNK13QStandardItem4dataEi'
     if self.uglySide.isOurs():
@@ -698,12 +755,40 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QVariant, Qt.ItemDataRole)
+  def setData(self, value: QVariant, role: Qt.ItemDataRole) -> None:
+    """
+    Calls Qt's 'void QStandardItem::setData(const QVariant &value, int
+    role)' with a role Qt names, as 'item.setData(value,
+    Qt.ToolTipRole)'. Written by hand on 2026-12-07: Qt declares an 'int'
+    where its callers pass a member of 'Qt::ItemDataRole', and C++ makes
+    the number of the member unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#setData
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    role : Qt.ItemDataRole
+      Passed on as its number.
+    """
+    #  void QStandardItem::setData(const QVariant &value, int role)
+    ritual = 'ritual_ZN13QStandardItem7setDataERK8QVarianti'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QStandardItem7setDataERK8QVarianti'
+    self.uglySide.call(ritual, self._valueOf(value), role.value)
+
   @overload(QVariant)
   @overload(QVariant, int)
   def setData(self, value: QVariant, role: int = 257) -> None:
     """
     Calls Qt's 'void QStandardItem::setData(const QVariant &value, int
-    role)'.
+    role)' with a role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
 
     Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#setData
 
@@ -715,8 +800,27 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       own.
 
     role : int
-      Passed on as it is. May be left out, as in Qt: it is then 257.
+      Passed on as it is, a number of 32 bits with a sign. May be left
+      out, as in Qt: it is then 257, Qt.UserRole + 1.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
     """
+    if not isinstance(role, int):
+      #  A role given by its keyword reaches here as it is, since the
+      #  dispatcher sorts the arguments given by position only: sorted
+      #  again, by position, a member goes to the form of the enum, and
+      #  what no form takes is refused.
+      return QStandardItem.setData(self, value, role)
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QStandardItem::setData' takes a role in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  void QStandardItem::setData(const QVariant &value, int role)
     ritual = 'ritual_ZN13QStandardItem7setDataERK8QVarianti'
     if self.uglySide.isOurs():

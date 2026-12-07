@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qlabel.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qlabel.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_label_set_resource_provider and
+//  ritual_cute_label_resource_provider_key, written by hand on 2026-12-06
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(label)
@@ -13,6 +16,8 @@
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 #include <QtGui/QTextDocument>
+#include <QtCore/qurl.h>
+#include <memory>
 
 //  Only a class built on QLabel may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1146,6 +1151,60 @@ void ritual_ZN6QLabel19setResourceProviderERKSt8functionIF8QVariantRK4QUrlEE(
     QLabel *self,
     const QTextDocument::ResourceProvider *provider) {
   self->setResourceProvider(*provider);
+}
+
+//  Written by hand on 2026-12-06, for QLabel.setResourceProvider: a
+//  QTextDocument::ResourceProvider made of two functions of C that Python
+//  hands over, as the one of QTextDocument.setResourceProvider in
+//  q_text_document.cpp, which stands in the target file of QtGui and so is
+//  no type this file can know again. Qt calls it with a URL; it calls 'call'
+//  with the key, the address of the URL, which Python copies for its
+//  function and leaves, and an empty QVariant, which Python fills or leaves
+//  empty, and gives that. Python makes its copy only where it calls its
+//  function: while it keeps an exception, it calls none. 'drop' is called
+//  with the key when the last copy of the provider goes, so Python holds its
+//  function exactly as long: the label keeps a copy, and so does the
+//  document of its rich text, until each is handed another or is removed;
+//  the shared pointer counts the copies. A struct with a name, and no
+//  lambda, so that ritual_cute_label_resource_provider_key knows its own.
+struct CuteLabelResourceProvider {
+  void (*call)(void *, const QUrl *, QVariant *);
+  std::shared_ptr<void> held;
+
+  QVariant operator()(const QUrl &url) const {
+    QVariant answer;
+    call(held.get(), &url, &answer);
+    return answer;
+  }
+};
+
+//  Written by hand on 2026-12-06, for QLabel.setResourceProvider: Qt's
+//  function with the provider of 'call', 'drop' and 'key', or with an
+//  empty one where 'call' is no function.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_label_set_resource_provider(
+    QLabel *self,
+    void (*call)(void *, const QUrl *, QVariant *),
+    void (*drop)(void *),
+    void *key) {
+  if (!call) {
+    self->setResourceProvider(QTextDocument::ResourceProvider());
+    return;
+  }
+  self->setResourceProvider(
+      CuteLabelResourceProvider{call, std::shared_ptr<void>(key, drop)});
+}
+
+//  Written by hand on 2026-12-06, for QLabel.resourceProvider: the key of
+//  the function of Python a provider a ritual gave stands for, where it is
+//  one ritual_cute_label_set_resource_provider made, and no address where
+//  it is any other.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_label_resource_provider_key(
+    const QTextDocument::ResourceProvider *provider) {
+  const CuteLabelResourceProvider *own =
+      provider->target<CuteLabelResourceProvider>();
+  return own ? own->held.get() : nullptr;
 }
 
 //  Qt::Alignment QLabel::alignment() const

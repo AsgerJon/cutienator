@@ -1,0 +1,23 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole: the rituals of Qt's map",
+    "of the properties of a form by their names,",
+    "QHash<QString, DomProperty *>. See q_hash_of_dom_properties.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_dom_property_hash_make": ["address"],
+    "ritual_cute_dom_property_hash_put": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_cute_dom_property_hash_size": ["long long", "address"],
+    "ritual_cute_dom_property_hash_key": [
+      "text", "address", "long long"
+    ],
+    "ritual_cute_dom_property_hash_value": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_dom_property_hash_has": ["bool", "address", "text"],
+    "ritual_cute_dom_property_hash_get": ["address", "address", "text"],
+    "ritual_cute_dom_property_hash_drop": ["nothing", "address"]
+  }
+}

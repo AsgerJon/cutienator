@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_connection_is_connected, written by hand on 2026-12-07 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qobjectdefs.h>
 
 //  QMetaObject::Connection::Connection(void *data)
@@ -133,4 +135,17 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QMetaObject__Connection(
     QList<QMetaObject::Connection> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-07, for QMetaObject.Connection.__bool__:
+//  whether the connection is valid, as C++ says where a bool is taken.
+//  Qt's 'operator RestrictedBool()' gives a pointer to the member d_ptr
+//  for true and a null one for false; a pointer to a member is no address
+//  but an offset, 0 for d_ptr and -1 for none on Linux and macOS, so the
+//  ritual of the operator above hands Python 0 for true. Here C++ turns
+//  that pointer into a bool, as it does wherever a bool is taken.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_connection_is_connected(
+    const QMetaObject::Connection *self) {
+  return static_cast<bool>(*self);
 }

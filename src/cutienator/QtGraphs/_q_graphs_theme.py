@@ -4,7 +4,10 @@ QGraphsTheme binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qgraphstheme.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qgraphstheme.h, Qt 6.12.0. Changes made here are lost, save
+#  'baseColorsQML', 'baseGradientsQML', 'themeChildren', '_guardBaseColors',
+#  '_guardBaseGradients', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -56,7 +59,7 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QGraphsTheme that has a ritual and that Python can
-  call so far, 128 names in all: 'metaObject', 'tr', 'themeDirty',
+  call so far, 131 names in all: 'metaObject', 'tr', 'themeDirty',
   'resetThemeDirty', 'resetColorTheme', 'dirtyBits', 'resetDirtyBits',
   'colorScheme', 'setColorScheme', 'theme', 'setTheme', 'colorStyle',
   'setColorStyle', 'backgroundColor', 'setBackgroundColor',
@@ -98,8 +101,9 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   'addColor', 'colorList', 'clearColors', 'clearDummyColors',
   'clearGradients', 'gradientList', 'addGradient',
   'setSingleHighlightGradientQML', 'singleHighlightGradientQML',
-  'setMultiHighlightGradientQML', 'multiHighlightGradientQML', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'setMultiHighlightGradientQML', 'multiHighlightGradientQML', 'd_func',
+  'baseColorsQML', 'baseGradientsQML', 'themeChildren'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +114,6 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphsTheme::~QGraphsTheme()': the destructor: Python never
     removes a C++ QGraphsTheme.
-  - Qt's 'QQmlListProperty<QQuickGraphsColor> QGraphsTheme::baseColorsQML()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QQmlListProperty<QQuickGradient> QGraphsTheme::baseGradientsQML()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QQmlListProperty<QObject> QGraphsTheme::themeChildren()': gives a
-    type Python has no way to take yet.
   - Qt's 'const QGraphsThemePrivate *QGraphsTheme::d_func() const': takes in
     Python what 'QGraphsThemePrivate *QGraphsTheme::d_func()' takes.
 
@@ -138,9 +136,14 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QGraphsTheme. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QGraphsTheme that has no cute function yet,
-    'baseColorsQML', 'baseGradientsQML', 'themeChildren', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - 'baseColorsQML', 'baseGradientsQML' and 'themeChildren' are written by
+    hand: each gives a cute 'QQmlListProperty', of QQuickGraphsColor, of
+    QQuickGradient and of QObject, which reads as a sequence of Python and
+    holds the theme alive; see 'QQmlListProperty'. Calls Qt's own
+    functions of the lists would crash on are refused: 'replace' and
+    'removeLast' of the base colors while they are Qt's stand-ins, a
+    stand-in color given to a list, and None given to the base
+    gradients.
   """
 
   #  The enums Qt writes inside QGraphsTheme, each a class in here as in C++,
@@ -2741,40 +2744,157 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     from . import QGraphsThemePrivate
     return QGraphsThemePrivate._cuteAt(address)
 
-  @staticmethod
-  def baseColorsQML(*__, **_) -> Never:
+  def baseColorsQML(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QQuickGraphsColor> QGraphsTheme::baseColorsQML()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.baseColorsQML' has no cute function yet. Qt's "
-        "'QQmlListProperty<QQuickGraphsColor> "
-        "QGraphsTheme::baseColorsQML()': gives a type Python has no way to "
-        "take yet.")
+    Calls Qt's 'QQmlListProperty<QQuickGraphsColor>
+    QGraphsTheme::baseColorsQML()'. Written by hand on 2026-12-07.
 
-  @staticmethod
-  def baseGradientsQML(*__, **_) -> Never:
-    """
-    Qt's 'QQmlListProperty<QQuickGradient> QGraphsTheme::baseGradientsQML()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsTheme.baseGradientsQML' has no cute function yet. Qt's "
-        "'QQmlListProperty<QQuickGradient> "
-        "QGraphsTheme::baseGradientsQML()': gives a type Python has no way "
-        "to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#baseColorsQML
 
-  @staticmethod
-  def themeChildren(*__, **_) -> Never:
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QQuickGraphsColor around the copy Qt
+      gave back, which Python owns. It holds this theme alive; see
+      'QQmlListProperty'. A theme given no colors of its own lists
+      stand-ins Qt makes from its series colors, which Qt removes as soon
+      as the list is cleared or given a color; the cute objects of the
+      stand-ins then stand for nothing. Calls Qt's own functions would
+      crash on are refused; see '_guardBaseColors'.
     """
-    Qt's 'QQmlListProperty<QObject> QGraphsTheme::themeChildren()': gives a
-    type Python has no way to take yet.
+    from ..QtQml import QQmlListProperty
+    from . import QQuickGraphsColor
+    #  QQmlListProperty<QQuickGraphsColor> QGraphsTheme::baseColorsQML()
+    address = self.uglySide.call('ritual_ZN12QGraphsTheme13baseColorsQMLEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QQuickGraphsColor, 'QtGraphs',
+        'ritual_drop_QGraphsTheme__QQmlListProperty_QQuickGraphsColor',
+        self._guardBaseColors)
+
+  def baseGradientsQML(self) -> QQmlListProperty:
     """
-    raise NotImplementedError(
-        "'QGraphsTheme.themeChildren' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QGraphsTheme::themeChildren()': gives a "
-        "type Python has no way to take yet.")
+    Calls Qt's 'QQmlListProperty<QQuickGradient>
+    QGraphsTheme::baseGradientsQML()'. Written by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#baseGradientsQML
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QQuickGradient around the copy Qt gave
+      back, which Python owns. It holds this theme alive; see
+      'QQmlListProperty'. Its 'append' and 'replace' take no None, which
+      Qt's own functions would crash on; see '_guardBaseGradients'.
+    """
+    from ..QtQml import QQmlListProperty
+    from ..QtQuick import QQuickGradient
+    #  QQmlListProperty<QQuickGradient> QGraphsTheme::baseGradientsQML()
+    address = self.uglySide.call(
+        'ritual_ZN12QGraphsTheme16baseGradientsQMLEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QQuickGradient, 'QtGraphs',
+        'ritual_drop_QGraphsTheme__QQmlListProperty_QQuickGradient',
+        self._guardBaseGradients)
+
+  def themeChildren(self) -> QQmlListProperty:
+    """
+    Calls Qt's 'QQmlListProperty<QObject> QGraphsTheme::themeChildren()'.
+    Written by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphstheme.html#themeChildren
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this theme alive; see
+      'QQmlListProperty'.
+    """
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QGraphsTheme::themeChildren()
+    address = self.uglySide.call('ritual_ZN12QGraphsTheme13themeChildrenEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtGraphs',
+        'ritual_drop_QGraphsTheme__QQmlListProperty_QObject')
+
+  def _guardBaseColors(self, name: str, value: Optional[QObject]) -> None:
+    """
+    Refuses, before it reaches C++, a call of the 'baseColorsQML' list
+    that Qt's own functions would crash on. Written by hand on
+    2026-12-07, from QtGraphs' qgraphstheme.cpp: a theme given no colors
+    of its own lists stand-ins, which 'clearDummyColors' deletes as soon
+    as the list is cleared or given a color ('clearColors', 'addColor').
+    Qt's 'replace' and 'removeLast' of the list are those Qt fills in
+    from the other four (qqmllist.h, 'qslow_replace',
+    'qslow_removeLast'): they keep the objects, clear the list, and append
+    them again, so they append stand-ins already deleted. And a stand-in
+    given to a list is deleted under it the same way.
+
+    Parameters
+    ----------
+
+    name : str
+      The function about to run: 'append', 'clear', 'replace' or
+      'removeLast'.
+
+    value : Optional[QObject]
+      The color it is given, or None.
+
+    Raises
+    ------
+
+    TypeError
+      'replace' or 'removeLast' while the theme lists stand-ins.
+
+    ValueError
+      'value' is a stand-in of a theme, this or another.
+    """
+    standIns = """The base colors of this theme are Qt's stand-ins, which
+    Qt's '%s' of the list deletes and then appends again: 'clear' the
+    list, or 'append' a color of a theme's own, first."""
+    if name in ('replace', 'removeLast') and self.d_func().m_dummyColors:
+      raise TypeError(' '.join((standIns % name).split()))
+    if value is None:
+      return
+    theme = value.parent()
+    if not isinstance(theme, QGraphsTheme):
+      return
+    if not theme.d_func().m_dummyColors:
+      return
+    if any(color is value for color in theme.baseColorsQML()):
+      infoSpec = """A stand-in color of a theme, which that theme deletes
+      as soon as it is given a color of its own or cleared, cannot be
+      given to '%s' of a list of base colors."""
+      raise ValueError(' '.join((infoSpec % name).split()))
+
+  def _guardBaseGradients(
+      self,
+      name: str,
+      value: Optional[QObject],
+  ) -> None:
+    """
+    Refuses None for 'append' and 'replace' of the 'baseGradientsQML'
+    list before it reaches C++. Written by hand on 2026-12-07, from
+    QtGraphs' qgraphstheme.cpp: Qt's 'addGradient' reads the gradient it
+    is given with no check for a null pointer, and Qt's 'replace' of the
+    list appends again ('qslow_replace' of qqmllist.h).
+
+    Raises
+    ------
+
+    TypeException
+      'value' is None for 'append' or 'replace'.
+    """
+    if name in ('append', 'replace') and value is None:
+      from worktoy.waitaminute import TypeException
+      from ..QtQuick import QQuickGradient
+      raise TypeException('value', value, QQuickGradient)
 
 
 #  Qt's 'QList<QGraphsTheme *>': the list of QGraphsTheme, which

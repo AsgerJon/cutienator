@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qregion.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qregion.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_cute_region_rect_at', written by hand on 2026-12-06 and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qregion.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qpolygon.h>
@@ -476,4 +478,15 @@ void ritual_set_7QRegion1d(
     QRegion *self,
     struct QRegion::QRegionData *value) {
   self->d = value;
+}
+
+//  Written by hand on 2026-12-06, for QRegion.rects: the rectangle at
+//  'index' of Qt's 'QSpan<const QRect> QRegion::rects() const', as a new
+//  QRect that Python owns. A QSpan is a view of memory the QRegion owns,
+//  so Python copies each rectangle at once, by its place, into a list of
+//  its own; 'index' is from 0 to below 'rectCount()', which is the size
+//  of the span, as Qt says, and Python checks it.
+extern "C" Q_DECL_EXPORT
+QRect *ritual_cute_region_rect_at(const QRegion *self, qsizetype index) {
+  return new QRect(self->rects()[index]);
 }

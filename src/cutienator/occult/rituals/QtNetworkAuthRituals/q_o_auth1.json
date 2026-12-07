@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtNetworkAuth/qoauth1.h, Qt 6.12.0. Changes made here are lost."
+    "QtNetworkAuth/qoauth1.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZNK7QOAuth110metaObjectEv": ["address", "address"],
@@ -110,6 +111,9 @@
       "nothing", "address", "address", "address", "address"
     ],
     "ritual_own_ZN7QOAuth15grantEv": ["nothing", "address"],
-    "ritual_drop_QOAuth1__std_pair_QString_QString": ["nothing", "address"]
+    "ritual_drop_QOAuth1__std_pair_QString_QString": ["nothing", "address"],
+    "ritual_cute_o_auth1_pair_first": ["text", "address"],
+    "ritual_cute_o_auth1_pair_second": ["text", "address"],
+    "ritual_cute_o_auth1_pair_make": ["address", "text", "text"]
   }
 }

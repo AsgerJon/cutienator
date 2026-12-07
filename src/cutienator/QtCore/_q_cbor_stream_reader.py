@@ -5,8 +5,11 @@ QCborStreamReader binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborstreamreader.h, Qt 6.12.0. Changes made here are lost, save
-#  '_toFloatingPoint', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_readByteArray_helper', '_readString_helper', '_readUtf8String_helper',
+#  '_toFloatingPoint', 'preparse', 'readByteArray', 'readString',
+#  'readStringChunk', 'readUtf8String', written by hand on 2026-12-06, and
+#  'toNegativeInteger', 'toTag', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -46,7 +49,7 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborStreamReader that has a ritual and that Python
-  can call so far, 56 names in all: 'setDevice', 'device', 'addData',
+  can call so far, 66 names in all: 'setDevice', 'device', 'addData',
   'reparse', 'clear', 'reset', 'lastError', 'currentOffset', 'isValid',
   'containerDepth', 'parentContainerType', 'hasNext', 'next', 'type',
   'isUnsignedInteger', 'isNegativeInteger', 'isInteger', 'isByteArray',
@@ -59,30 +62,26 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   'toFloat16', 'toFloat', 'toDouble', 'toInteger', 'readAllString',
   'readAllUtf8String', 'readAllByteArray', '_enterContainer_helper',
   '_currentStringChunkSize', '_readAndAppendToString_helper',
-  '_readAndAppendToUtf8String_helper', '_readAndAppendToByteArray_helper'. It
-  can be made from Python, in 5 ways; see '__init__'. The data members of
-  Qt's QCborStreamReader that Python can read are attributes, 2 in all:
-  'value64', 'type_'; see the section 'NAMESPACE'.
+  '_readAndAppendToUtf8String_helper', '_readAndAppendToByteArray_helper',
+  'readString', 'readUtf8String', 'readByteArray', 'readStringChunk',
+  '_readString_helper', '_readUtf8String_helper', '_readByteArray_helper',
+  'preparse', 'toNegativeInteger', 'toTag'. It can be made from Python, in
+  5 ways; see '__init__'. The data members of Qt's QCborStreamReader that
+  Python can read are attributes, 2 in all: 'value64', 'type_'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCborStreamReader::~QCborStreamReader()': the destructor: Python
     never removes a C++ QCborStreamReader.
-  - Qt's 'QCborTag QCborStreamReader::toTag() const': gives the enum
-    'QCborTag', whose class cannot be named here.
-  - Qt's 'QCborNegativeInteger QCborStreamReader::toNegativeInteger() const':
-    gives the enum 'QCborNegativeInteger', whose class cannot be named here.
 
   What has no ritual
   ------------------
 
-  14 of the 81 functions Qt declares: 7 the compiler refuses its ritual as it
-  would be written here; 3 not a gap; 2 forbidden; 1 a template; 1 Qt's
-  library has no name for it, and its code in Qt's source does not compile
-  apart from its file. The template, '_toFloatingPoint', can be called: it
-  is written in Python, on 'toFloat16', 'toFloat', 'toDouble' and
-  'value64'.
+  6 of the 81 functions Qt declares: 3 not a gap; 2 forbidden; 1 a
+  template. The template, '_toFloatingPoint', can be called: it is
+  written in Python, on 'toFloat16', 'toFloat', 'toDouble' and 'value64'.
 
   What to expect
   --------------
@@ -95,11 +94,26 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCborStreamReader.
-  - Each name of Qt's QCborStreamReader that has no cute function yet,
-    '_readByteArray_helper', '_readString_helper', '_readUtf8String_helper',
-    'preparse', 'readByteArray', 'readString', 'readStringChunk',
-    'readUtf8String', 'toNegativeInteger', 'toTag', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Qt's 'QCborTag' and 'QCborNegativeInteger', enums with no names that
+    only hold a number of 64 bits without a sign, are that number, an int:
+    'toTag' and 'toNegativeInteger' give one, written by hand. As Qt calls
+    either an error where the element is not of its type, and checks it
+    only where it is built for debugging, both check it at every call and
+    raise 'ValueError'.
+  - Qt's functions giving the struct template 'StringResult<Container>',
+    'readString', 'readUtf8String', 'readByteArray', 'readStringChunk' and
+    the three '_helper' functions inside the first three, are written by
+    hand, each on a hand ritual 'ritual_cute_cbor_read_...': the struct
+    has no cute class, so its two members come back as a tuple, 'data'
+    then 'status', as 'text, status = reader.readString()'. 'data' is a
+    str, a cute QByteArray, or for 'readStringChunk(ptr, maxlen)', which
+    writes into memory Python gives, the number of bytes written. The
+    check Qt makes only where it is built for debugging, that the element
+    is a string, is not made, as in Qt's library.
+  - Qt's private 'preparse', which its library has no name for, is
+    written by hand, on the hand ritual 'ritual_cute_cbor_preparse', a
+    copy of Qt's code with the private classes it reads declared once
+    more; see 'preparse'.
   - Qt's template choosing a type at the call, '_toFloatingPoint', the
     inner step of 'toFloat16', 'toFloat' and 'toDouble', is written by
     hand: the type is an argument, as '_toFloatingPoint<double>()' is
@@ -1192,47 +1206,98 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         self._addressOf(dst),
     )
 
-  @staticmethod
-  def _readByteArray_helper(*__, **_) -> Never:
+  def _readByteArray_helper(self) -> Tuple[QByteArray, StringResultCode]:
     """
-    Qt's 'StringResult<QByteArray>
-    QCborStreamReader::_readByteArray_helper()': the compiler refuses its
-    ritual as it would be written here: no template named 'StringResult'.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader._readByteArray_helper' has no cute function "
-        "yet. Qt's 'StringResult<QByteArray> "
-        "QCborStreamReader::_readByteArray_helper()': the compiler refuses "
-        "its ritual as it would be written here: no template named "
-        "'StringResult'.")
+    Decodes one chunk of the byte string the reader is at, as Qt's
+    'StringResult<QByteArray> QCborStreamReader::_readByteArray_helper()'.
+    Written by hand, on the hand ritual
+    'ritual_cute_cbor_read_byte_array_helper': Qt gives the struct template
+    'QCborStreamReader::StringResult<QByteArray>', which has no cute class,
+    so its two members come back as a tuple, in Qt's order. The inner step of
+    'readByteArray', which is this and Qt's check, made only where Qt is
+    built for debugging, that the element is a byte string.
 
-  @staticmethod
-  def _readString_helper(*__, **_) -> Never:
-    """
-    Qt's 'StringResult<QString> QCborStreamReader::_readString_helper()': the
-    compiler refuses its ritual as it would be written here: no template
-    named 'StringResult'.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader._readString_helper' has no cute function yet. "
-        "Qt's 'StringResult<QString> "
-        "QCborStreamReader::_readString_helper()': the compiler refuses its "
-        "ritual as it would be written here: no template named "
-        "'StringResult'.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readByteArray
 
-  @staticmethod
-  def _readUtf8String_helper(*__, **_) -> Never:
+    Returns
+    -------
+
+    Tuple[QByteArray, StringResultCode]
+      'data', the bytes of the chunk, in a new cute QByteArray
+      Python owns, empty at the end and after an error, then 'status':
+      'Ok' for a chunk, 'EndOfString' after the last, 'Error' for an
+      error, which 'lastError' names.
     """
-    Qt's 'StringResult<QByteArray>
-    QCborStreamReader::_readUtf8String_helper()': the compiler refuses its
-    ritual as it would be written here: no template named 'StringResult'.
+    from . import QByteArray
+    data = QByteArray()
+    #  StringResult<QByteArray> QCborStreamReader::_readByteArray_helper()
+    status = self.uglySide.call(
+        'ritual_cute_cbor_read_byte_array_helper', self._addressOf(data),
+    )
+    return data, QCborStreamReader.StringResultCode(status)
+
+  def _readString_helper(self) -> Tuple[str, StringResultCode]:
     """
-    raise NotImplementedError(
-        "'QCborStreamReader._readUtf8String_helper' has no cute function "
-        "yet. Qt's 'StringResult<QByteArray> "
-        "QCborStreamReader::_readUtf8String_helper()': the compiler refuses "
-        "its ritual as it would be written here: no template named "
-        "'StringResult'.")
+    Decodes one chunk of the text string the reader is at, as Qt's
+    'StringResult<QString> QCborStreamReader::_readString_helper()'. Written
+    by hand, on the hand ritual 'ritual_cute_cbor_read_string_helper': Qt
+    gives the struct template 'QCborStreamReader::StringResult<QString>',
+    which has no cute class, so its two members come back as a tuple, in Qt's
+    order. The inner step of 'readString', which is this and Qt's check, made
+    only where Qt is built for debugging, that the element is a text string.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readString
+
+    Returns
+    -------
+
+    Tuple[str, StringResultCode]
+      'data', the text of the chunk, '' at the end of the string and
+      after an error, then 'status': 'Ok' for a chunk, 'EndOfString'
+      after the last, 'Error' for an error, which 'lastError' names.
+    """
+    held = Rituals.holdText('')
+    try:
+      #  StringResult<QString> QCborStreamReader::_readString_helper()
+      status = self.uglySide.call(
+          'ritual_cute_cbor_read_string_helper', held,
+      )
+    finally:
+      data = Rituals.releaseText(held)
+    return data, QCborStreamReader.StringResultCode(status)
+
+  def _readUtf8String_helper(self) -> Tuple[QByteArray, StringResultCode]:
+    """
+    Decodes one chunk of the text string the reader is at, as Qt's
+    'StringResult<QByteArray> QCborStreamReader::_readUtf8String_helper()'.
+    Written by hand, on the hand ritual
+    'ritual_cute_cbor_read_utf8_string_helper': Qt gives the struct template
+    'QCborStreamReader::StringResult<QByteArray>', which has no cute class,
+    so its two members come back as a tuple, in Qt's order. The inner step of
+    'readUtf8String', which is this and Qt's check, made only where Qt is
+    built for debugging, that the element is a text string.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readUtf8String
+
+    Returns
+    -------
+
+    Tuple[QByteArray, StringResultCode]
+      'data', the bytes of the chunk in UTF-8, in a new cute QByteArray
+      Python owns, empty at the end and after an error, then 'status':
+      'Ok' for a chunk, 'EndOfString' after the last, 'Error' for an
+      error, which 'lastError' names.
+    """
+    from . import QByteArray
+    data = QByteArray()
+    #  StringResult<QByteArray> QCborStreamReader::_readUtf8String_helper()
+    status = self.uglySide.call(
+        'ritual_cute_cbor_read_utf8_string_helper', self._addressOf(data),
+    )
+    return data, QCborStreamReader.StringResultCode(status)
 
   def _toFloatingPoint(self, cls: Any) -> Any:
     """
@@ -1316,90 +1381,282 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     %s."""
     raise TypeError(' '.join((infoSpec % shown).split()))
 
-  @staticmethod
-  def preparse(*__, **_) -> Never:
+  def preparse(self) -> None:
     """
-    Qt's 'void QCborStreamReader::preparse()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'cbor_value_get_type'.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.preparse' has no cute function yet. Qt's 'void "
-        "QCborStreamReader::preparse()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'cbor_value_get_type'.")
+    Reads the type and the value of the element the reader is at into
+    'type_' and 'value64' once more, as Qt's private 'void
+    QCborStreamReader::preparse()', which Qt calls after each step.
+    Written by hand, on the hand ritual 'ritual_cute_cbor_preparse': Qt
+    defines it 'inline' in its source, so Qt's library has no name for
+    it, and its code reads the reader's private data, whose classes no
+    header of Qt has. The ritual declares them once more, member for
+    member as Qt's source does, and runs Qt's lines on them; see the
+    ritual file.
 
-  @staticmethod
-  def readByteArray(*__, **_) -> Never:
-    """
-    Qt's 'StringResult<QByteArray> QCborStreamReader::readByteArray()': the
-    compiler refuses its ritual as it would be written here: no template
-    named 'StringResult'.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.readByteArray' has no cute function yet. Qt's "
-        "'StringResult<QByteArray> QCborStreamReader::readByteArray()': the "
-        "compiler refuses its ritual as it would be written here: no "
-        "template named 'StringResult'.")
+    Qt's own words: https://doc.qt.io/qt-6/qcborstreamreader.html
 
-  @staticmethod
-  def readString(*__, **_) -> Never:
-    """
-    Qt's 'StringResult<QString> QCborStreamReader::readString()': the
-    compiler refuses its ritual as it would be written here: no template
-    named 'StringResult'.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.readString' has no cute function yet. Qt's "
-        "'StringResult<QString> QCborStreamReader::readString()': the "
-        "compiler refuses its ritual as it would be written here: no "
-        "template named 'StringResult'.")
+    Raises
+    ------
 
-  @staticmethod
-  def readStringChunk(*__, **_) -> Never:
+    RuntimeError
+      Qt's lines would read bytes of the number past what the reader
+      holds, which Qt's reader asserts they never are: called in the
+      middle of a string, as after one chunk of a string longer than
+      65535 bytes, where Qt never calls it. Nothing is changed then.
     """
-    Qt's 'StringResult<qsizetype> QCborStreamReader::readStringChunk(char
-    *ptr, qsizetype maxlen)': the compiler refuses its ritual as it would be
-    written here: no template named 'StringResult'.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.readStringChunk' has no cute function yet. Qt's "
-        "'StringResult<qsizetype> QCborStreamReader::readStringChunk(char "
-        "*ptr, qsizetype maxlen)': the compiler refuses its ritual as it "
-        "would be written here: no template named 'StringResult'.")
+    #  void QCborStreamReader::preparse()
+    if not self.uglySide.call('ritual_cute_cbor_preparse'):
+      infoSpec = """Qt's 'QCborStreamReader::preparse' would read the
+      bytes of a number past what the reader holds: the reader is in
+      the middle of a string, where Qt never calls it. Read the string
+      to its end first."""
+      raise RuntimeError(' '.join(infoSpec.split()))
 
-  @staticmethod
-  def readUtf8String(*__, **_) -> Never:
+  def readByteArray(self) -> Tuple[QByteArray, StringResultCode]:
     """
-    Qt's 'StringResult<QByteArray> QCborStreamReader::readUtf8String()': the
-    compiler refuses its ritual as it would be written here: no template
-    named 'StringResult'.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.readUtf8String' has no cute function yet. Qt's "
-        "'StringResult<QByteArray> QCborStreamReader::readUtf8String()': "
-        "the compiler refuses its ritual as it would be written here: no "
-        "template named 'StringResult'.")
+    Decodes one chunk of the byte string the reader is at, as Qt's
+    'StringResult<QByteArray> QCborStreamReader::readByteArray()'. Written by
+    hand, on the hand ritual 'ritual_cute_cbor_read_byte_array': Qt gives the
+    struct template 'QCborStreamReader::StringResult<QByteArray>', which has
+    no cute class, so its two members come back as a tuple, in Qt's order.
+    The check that the element is a byte string, which Qt makes only where it
+    is built for debugging ('Q_ASSERT'), is not made, as in Qt's library.
 
-  @staticmethod
-  def toNegativeInteger(*__, **_) -> Never:
-    """
-    Qt's 'QCborNegativeInteger QCborStreamReader::toNegativeInteger() const':
-    gives the enum 'QCborNegativeInteger', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.toNegativeInteger' has no cute function yet. "
-        "Qt's 'QCborNegativeInteger QCborStreamReader::toNegativeInteger() "
-        "const': gives the enum 'QCborNegativeInteger', whose class cannot "
-        "be named here.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readByteArray
 
-  @staticmethod
-  def toTag(*__, **_) -> Never:
+    Returns
+    -------
+
+    Tuple[QByteArray, StringResultCode]
+      'data', the bytes of the chunk, in a new cute QByteArray
+      Python owns, empty at the end and after an error, then 'status':
+      'Ok' for a chunk, 'EndOfString' after the last, 'Error' for an
+      error, which 'lastError' names.
     """
-    Qt's 'QCborTag QCborStreamReader::toTag() const': gives the enum
-    'QCborTag', whose class cannot be named here.
+    from . import QByteArray
+    data = QByteArray()
+    #  StringResult<QByteArray> QCborStreamReader::readByteArray()
+    status = self.uglySide.call(
+        'ritual_cute_cbor_read_byte_array', self._addressOf(data),
+    )
+    return data, QCborStreamReader.StringResultCode(status)
+
+  def readString(self) -> Tuple[str, StringResultCode]:
     """
-    raise NotImplementedError(
-        "'QCborStreamReader.toTag' has no cute function yet. Qt's 'QCborTag "
-        "QCborStreamReader::toTag() const': gives the enum 'QCborTag', "
-        "whose class cannot be named here.")
+    Decodes one chunk of the text string the reader is at, as Qt's
+    'StringResult<QString> QCborStreamReader::readString()'. Written by hand,
+    on the hand ritual 'ritual_cute_cbor_read_string': Qt gives the struct
+    template 'QCborStreamReader::StringResult<QString>', which has no cute
+    class, so its two members come back as a tuple, in Qt's order. The check
+    that the element is a text string, which Qt makes only where it is built
+    for debugging ('Q_ASSERT'), is not made, as in Qt's library.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readString
+
+    Returns
+    -------
+
+    Tuple[str, StringResultCode]
+      'data', the text of the chunk, '' at the end of the string and
+      after an error, then 'status': 'Ok' for a chunk, 'EndOfString'
+      after the last, 'Error' for an error, which 'lastError' names.
+    """
+    held = Rituals.holdText('')
+    try:
+      #  StringResult<QString> QCborStreamReader::readString()
+      status = self.uglySide.call('ritual_cute_cbor_read_string', held)
+    finally:
+      data = Rituals.releaseText(held)
+    return data, QCborStreamReader.StringResultCode(status)
+
+  @overload(object, int)
+  def readStringChunk(
+      self,
+      ptr: Any,
+      maxlen: int,
+  ) -> Tuple[int, StringResultCode]:
+    """
+    Reads the chunk of the text or byte string the reader is at into
+    memory, as Qt's 'StringResult<qsizetype>
+    QCborStreamReader::readStringChunk(char *ptr, qsizetype maxlen)'.
+    Written by hand, on the hand ritual
+    'ritual_cute_cbor_read_string_chunk': Qt gives the struct template
+    'QCborStreamReader::StringResult<qsizetype>', which has no cute
+    class, so its two members come back as a tuple, in Qt's order. A text
+    string is read in UTF-8.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readStringChunk
+
+    Parameters
+    ----------
+
+    ptr : Any
+      The memory Qt writes the bytes into: a writable object with the
+      buffer protocol, as a bytearray, a writable memoryview, an
+      array.array or an array of ctypes. None, no memory, with a 'maxlen'
+      of 0 only: Qt then skips the chunk.
+
+    maxlen : int
+      How many bytes Qt may write at most, 0 to the size of 'ptr' in
+      bytes. Qt skips what does not fit.
+
+    Returns
+    -------
+
+    Tuple[int, StringResultCode]
+      'data', how many bytes Qt wrote, -1 for an error while it wrote,
+      then 'status': 'Ok' for a chunk, 'EndOfString' after the last,
+      'Error' for an error, which 'lastError' names.
+
+    Raises
+    ------
+
+    TypeError
+      'ptr' is no memory Qt can write, or is an address as an int, whose
+      size Python cannot know.
+
+    ValueError
+      'maxlen' is below 0, which Qt takes as one of its own inner kinds
+      of target and not as a size, or above the size of 'ptr', or above
+      0 with None: Qt would write where there is no memory of 'ptr'.
+
+    OverflowError
+      'maxlen' is too large for C++'s 'qsizetype'.
+    """
+    if maxlen > 2 ** 63 - 1:
+      infoSpec = """Qt's 'QCborStreamReader::readStringChunk' takes a
+      'qsizetype' for 'maxlen', at most 2**63 - 1, not %d."""
+      raise OverflowError(' '.join((infoSpec % maxlen).split()))
+    if maxlen < 0:
+      infoSpec = """Qt's 'QCborStreamReader::readStringChunk' takes 0
+      or more for 'maxlen', not %d: Qt takes a number below 0 as one of
+      its own inner kinds of target, and would write where 'ptr' does
+      not point."""
+      raise ValueError(' '.join((infoSpec % maxlen).split()))
+    address, kept = None, None
+    if ptr is None:
+      if maxlen:
+        infoSpec = """Qt's 'QCborStreamReader::readStringChunk' writes
+        up to 'maxlen' bytes at 'ptr', and None is no memory: give a
+        'maxlen' of 0 with None, to skip the chunk."""
+        raise ValueError(' '.join(infoSpec.split()))
+    elif isinstance(ptr, int) and not isinstance(ptr, bool):
+      infoSpec = """Qt's 'QCborStreamReader::readStringChunk' writes up
+      to 'maxlen' bytes at 'ptr', and Python cannot know the size of
+      memory given as an address: give a writable object with the
+      buffer protocol, as a bytearray."""
+      raise TypeError(' '.join(infoSpec.split()))
+    else:
+      address, kept = self._memoryOf(ptr, None, True)
+      size = memoryview(ptr).nbytes
+      if maxlen > size:
+        infoSpec = """Qt's 'QCborStreamReader::readStringChunk' writes
+        up to 'maxlen' bytes at 'ptr', %d, and 'ptr' holds %d."""
+        raise ValueError(' '.join((infoSpec % (maxlen, size)).split()))
+    status = ctypes.c_int(0)
+    #  StringResult<qsizetype> QCborStreamReader::readStringChunk(char
+    #      *ptr, qsizetype maxlen)
+    data = self.uglySide.call(
+        'ritual_cute_cbor_read_string_chunk',
+        address, maxlen, ctypes.addressof(status),
+    )
+    del kept
+    return data, QCborStreamReader.StringResultCode(status.value)
+
+  def readUtf8String(self) -> Tuple[QByteArray, StringResultCode]:
+    """
+    Decodes one chunk of the text string the reader is at, as Qt's
+    'StringResult<QByteArray> QCborStreamReader::readUtf8String()'. Written
+    by hand, on the hand ritual 'ritual_cute_cbor_read_utf8_string': Qt gives
+    the struct template 'QCborStreamReader::StringResult<QByteArray>', which
+    has no cute class, so its two members come back as a tuple, in Qt's
+    order. The check that the element is a text string, which Qt makes only
+    where it is built for debugging ('Q_ASSERT'), is not made, as in Qt's
+    library.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readUtf8String
+
+    Returns
+    -------
+
+    Tuple[QByteArray, StringResultCode]
+      'data', the bytes of the chunk in UTF-8, in a new cute QByteArray
+      Python owns, empty at the end and after an error, then 'status':
+      'Ok' for a chunk, 'EndOfString' after the last, 'Error' for an
+      error, which 'lastError' names.
+    """
+    from . import QByteArray
+    data = QByteArray()
+    #  StringResult<QByteArray> QCborStreamReader::readUtf8String()
+    status = self.uglySide.call(
+        'ritual_cute_cbor_read_utf8_string', self._addressOf(data),
+    )
+    return data, QCborStreamReader.StringResultCode(status)
+
+  def toNegativeInteger(self) -> int:
+    """
+    Calls Qt's 'QCborNegativeInteger QCborStreamReader::toNegativeInteger()
+    const'. Written by hand on 2026-12-07: Qt's 'QCborNegativeInteger' is
+    an enum with no names that only holds a number of 64 bits without a
+    sign, and is that number here, an int.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#toNegativeInteger
+
+    Returns
+    -------
+
+    int
+      As in Qt, the absolute value of the negative number of the element,
+      from 1 to 2 ** 64 - 1, or 0 for the number -2 ** 64: the number is
+      '-(n or 2 ** 64)'.
+
+    Raises
+    ------
+
+    ValueError
+      The element is no negative integer: Qt calls this an error, and
+      checks it only where it is built for debugging.
+    """
+    if not self.isNegativeInteger():
+      infoSpec = """Qt's 'QCborStreamReader::toNegativeInteger' reads a
+      negative integer, and the element is a '%s': 'isNegativeInteger()'
+      says when to call it."""
+      raise ValueError(' '.join((infoSpec % self.type().name).split()))
+    #  QCborNegativeInteger QCborStreamReader::toNegativeInteger() const
+    return self.uglySide.call(
+        'ritual_ZNK17QCborStreamReader17toNegativeIntegerEv',
+    )
+
+  def toTag(self) -> int:
+    """
+    Calls Qt's 'QCborTag QCborStreamReader::toTag() const'. Written by hand
+    on 2026-12-07: Qt's 'QCborTag' is an enum with no names, a tag of CBOR
+    of 64 bits, and is an int here, as in 'QCborValue.tag'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborstreamreader.html#toTag
+
+    Returns
+    -------
+
+    int
+      The tag, from 0 to 2 ** 64 - 1; compare it with a member of
+      'QCborKnownTags' with '==', as in C++.
+
+    Raises
+    ------
+
+    ValueError
+      The element is no tag: Qt calls this an error, and checks it only
+      where it is built for debugging.
+    """
+    if not self.isTag():
+      infoSpec = """Qt's 'QCborStreamReader::toTag' reads a tag, and the
+      element is a '%s': 'isTag()' says when to call it."""
+      raise ValueError(' '.join((infoSpec % self.type().name).split()))
+    #  QCborTag QCborStreamReader::toTag() const
+    return self.uglySide.call('ritual_ZNK17QCborStreamReader5toTagEv')

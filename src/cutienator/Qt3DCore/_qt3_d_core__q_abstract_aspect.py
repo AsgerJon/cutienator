@@ -5,9 +5,9 @@ Qt3DCore::QAbstractAspect binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qabstractaspect.h, Qt 6.12.0. Changes made here are lost, save
-#  '_letGoOfBackendNodeMapper', '_shareBackendNodeMapper',
-#  'registerBackendType', written by hand on 2026-12-06 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '_letGoOfBackendNodeMapper', '_shareBackendNodeMapper', 'jobsToExecute',
+#  'registerBackendType', 'scheduleSingleShotJob', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -46,12 +46,12 @@ class QAbstractAspect(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractAspect that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr',
-  'dependencies', 'rootEntityId', 'registerBackendType',
-  'unregisterBackendType', 'executeCommand', 'onRegistered',
-  'onUnregistered', 'onEngineStartup', 'onEngineShutdown', 'jobsDone',
-  'frameDone', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 16 names in all: 'metaObject', 'tr',
+  'scheduleSingleShotJob', 'dependencies', 'rootEntityId',
+  'registerBackendType', 'unregisterBackendType', 'executeCommand',
+  'jobsToExecute', 'onRegistered', 'onUnregistered', 'onEngineStartup',
+  'onEngineShutdown', 'jobsDone', 'frameDone', 'd_func'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +62,6 @@ class QAbstractAspect(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QAbstractAspect::~QAbstractAspect()': the destructor:
     Python never removes a C++ Qt3DCore::QAbstractAspect.
-  - Qt's 'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
-    Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', which
-    has no cute class yet.
-  - Qt's 'std::vector<QAspectJobPtr>
-    Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)': gives a type
-    Python has no way to take yet.
   - Qt's 'const QAbstractAspectPrivate *Qt3DCore::QAbstractAspect::d_func()
     const': takes in Python what 'QAbstractAspectPrivate
     *Qt3DCore::QAbstractAspect::d_func()' takes.
@@ -91,9 +85,6 @@ class QAbstractAspect(QObject):
   - Qt tells when it has removed the C++ Qt3DCore::QAbstractAspect. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QAbstractAspect that has no cute function
-    yet, 'jobsToExecute', 'scheduleSingleShotJob', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   - 'registerBackendType' is written by hand, Qt's function and its
     template choosing a type at the call: the type is an argument after
     the mapper, as 'registerBackendType<Qt3DCore::QTransform>(functor)' is
@@ -102,6 +93,11 @@ class QAbstractAspect(QObject):
     The mapper, Qt's 'QBackendNodeMapperPtr', is one Python made, of a
     class of the program: a hand ritual makes the QSharedPointer of it,
     and Python holds the mapper for as long as Qt holds that pointer.
+  - 'scheduleSingleShotJob' and 'jobsToExecute' are written by hand:
+    Qt's QAspectJobPtr is the cute job itself, as
+    'scheduleSingleShotJob(job)', and the std::vector of them that
+    'jobsToExecute(time)' gives is a list of cute jobs. A job Python
+    made is held by Python for as long as Qt holds it.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -556,18 +552,68 @@ class QAbstractAspect(QObject):
     )
     return Qt3DCore.QAbstractAspectPrivate._cuteAt(address)
 
-  @staticmethod
-  def jobsToExecute(*__, **_) -> Never:
+  @overload(int)
+  def jobsToExecute(self, time: int) -> list:
     """
-    Qt's 'std::vector<QAspectJobPtr>
-    Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)': gives a type
-    Python has no way to take yet.
+    Gives the jobs the aspect has for the frame at a time, Qt's
+    'std::vector<QAspectJobPtr>
+    Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)'. Written by
+    hand: the std::vector of C++ is a Python list, and each QAspectJobPtr
+    of it the cute job it points at, or None where it points at none.
+
+    Qt calls it itself, for each frame, on the thread of its aspects; a
+    class of a program cannot write it anew yet (see
+    '__virtual_left_out__'). Qt's own gives no jobs; the aspects of Qt
+    give theirs, and may read the scene of the engine they are
+    registered with, as Qt3DCore.QCoreAspect does.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#jobsToExecute
+
+    Parameters
+    ----------
+
+    time : int
+      The time of the frame, in nanoseconds of the clock of Qt's aspect
+      engine, passed on as a qint64.
+
+    Returns
+    -------
+
+    list
+      A list of Qt3DCore.QAspectJob and None, in Qt's order. A job of Qt
+      in it holds a QSharedPointer of its own, so the job lives as long as
+      Python holds it.
+
+    Raises
+    ------
+
+    OverflowError
+      'time' does not fit in a qint64. Nothing reaches C++ then.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspect.jobsToExecute' has no cute function yet. "
-        "Qt's 'std::vector<QAspectJobPtr> "
-        "Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)': gives a "
-        "type Python has no way to take yet.")
+    if not -2 ** 63 <= time < 2 ** 63:
+      infoSpec = """Qt's 'Qt3DCore::QAbstractAspect::jobsToExecute' takes
+      the time as a qint64, from -2**63 to 2**63 - 1, and %d is beyond
+      that."""
+      raise OverflowError(' '.join((infoSpec % time).split()))
+    #  std::vector<QAspectJobPtr>
+    #      Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)
+    jobs = self.uglySide.call(
+        'ritual_ZN8Qt3DCore15QAbstractAspect13jobsToExecuteEx', time)
+    try:
+      count = Rituals.callFrom(
+          'Qt3DCore', 'ritual_cute_aspect_job_vector_size', jobs)
+      found = []
+      for index in range(count):
+        held = Rituals.callFrom(
+            'Qt3DCore', 'ritual_cute_aspect_job_vector_at', jobs, index)
+        found.append(Qt3DCore.QAspectJob._cuteAspectJob(held))
+    finally:
+      Rituals.callFrom(
+          'Qt3DCore',
+          'ritual_drop_Qt3DCore_QAbstractAspect__std_vector_Qt3DCore_QAspec'
+          'tJobPtr', jobs)
+    return found
 
   @overload(WAIT['Qt3DCore.QBackendNodeMapper'], type)
   @overload(NoneType, type)
@@ -750,19 +796,60 @@ class QAbstractAspect(QObject):
     except BaseException as exception:
       Rituals.keepException(exception)
 
-  @staticmethod
-  def scheduleSingleShotJob(*__, **_) -> Never:
+  @overload(WAIT['Qt3DCore.QAspectJob'])
+  @overload(NoneType)
+  def scheduleSingleShotJob(
+      self,
+      job: Optional[Qt3DCore.QAspectJob],
+  ) -> None:
     """
-    Qt's 'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
-    Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', which
-    has no cute class yet.
+    Has the aspect run a job once, with the jobs of its next frame, Qt's
+    'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
+    Qt3DCore::QAspectJobPtr &job)'. Written by hand: Qt's QAspectJobPtr,
+    a QSharedPointer<QAspectJob>, is the cute job itself.
+
+    A job Python made, of a class of the program built on
+    Qt3DCore.QAspectJob, is held by Python for as long as Qt holds it:
+    Qt calls its 'run' on a thread of its own, and 'postFrame' after, and
+    lets go of it once the frame is done; then Python lets go of it as
+    well. So the program need not hold the job itself. Python never
+    removes the C++ job, as with any QAspectJob Python made. A job Qt
+    gave, as Qt3DCore.QCoreAspect's 'calculateBoundingVolumeJob' gives,
+    is handed over by the shared pointer it holds. See
+    'QAspectJob._shareAspectJob'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html
+
+    Parameters
+    ----------
+
+    job : Optional[Qt3DCore.QAspectJob]
+      The job. None is passed on as a pointer to none, as C++ may pass
+      one. Qt takes it, and its scheduler calls the job without asking
+      whether there is one, so the program ends at the next frame, as it
+      does in C++.
+
+    Raises
+    ------
+
+    TypeError
+      The job is one Qt made and handed out by its address alone, which
+      Qt removes itself.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspect.scheduleSingleShotJob' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const "
-        "Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', "
-        "which has no cute class yet.")
+    held = Qt3DCore.QAspectJob._shareAspectJob(job)
+    try:
+      #  void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
+      #      Qt3DCore::QAspectJobPtr &job)
+      self.uglySide.call(
+          'ritual_ZN8Qt3DCore15QAbstractAspect21scheduleSingleShotJobERK14Q'
+          'SharedPointerINS_10QAspectJobEE',
+          held)
+    finally:
+      #  Qt holds its own copy now, or none where the call raised.
+      Rituals.callFrom(
+          'Qt3DCore',
+          'ritual_drop_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob', held)
 
 
 #  Qt's 'QList<Qt3DCore::QAbstractAspect *>': the list of

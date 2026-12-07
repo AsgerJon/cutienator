@@ -4,7 +4,10 @@ QGrpcOperationContext binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Changes made here are lost.
+#  QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Changes made here are lost,
+#  save 'serializer', 'setServerInitialMetadata',
+#  'setServerTrailingMetadata', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -54,13 +57,15 @@ class QGrpcOperationContext(QObject):
   -----------
 
   Every function of Qt's QGrpcOperationContext that has a ritual and that
-  Python can call so far, 22 names in all: 'metaObject', 'tr', 'method',
+  Python can call so far, 25 names in all: 'metaObject', 'tr', 'method',
   'service', 'descriptor', 'callOptions', 'serverMetadata',
   'setServerMetadata', 'serverInitialMetadata', 'serverTrailingMetadata',
   'responseMetaType', 'setResponseMetaType', 'operationId', 'finished',
   'messageReceived', 'cancelRequested', 'writeMessageRequested',
   'writesDoneRequested', 'serverInitialMetadataReceived', 'd_func',
-  'operation', 'event'. It can be made from Python, in 1 way; see '__init__'.
+  'operation', 'event', 'serializer', 'setServerInitialMetadata',
+  'setServerTrailingMetadata'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,17 +79,6 @@ class QGrpcOperationContext(QObject):
   - Qt's 'void QGrpcOperationContext::setServerMetadata(QHash<QByteArray,
     QByteArray> &&metadata)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'void
-    QGrpcOperationContext::setServerInitialMetadata(QMultiHash<QByteArray,
-    QByteArray> &&metadata)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void
-    QGrpcOperationContext::setServerTrailingMetadata(QMultiHash<QByteArray,
-    QByteArray> &&metadata)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'std::shared_ptr<const QAbstractProtobufSerializer>
-    QGrpcOperationContext::serializer() const': gives a type Python has no
-    way to take yet.
   - Qt's 'const QGrpcOperationContextPrivate *QGrpcOperationContext::d_func()
     const': takes in Python what 'QGrpcOperationContextPrivate
     *QGrpcOperationContext::d_func()' takes.
@@ -111,10 +105,15 @@ class QGrpcOperationContext(QObject):
   - Qt tells when it has removed the C++ QGrpcOperationContext. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGrpcOperationContext that has no cute function yet,
-    'serializer', 'setServerInitialMetadata', 'setServerTrailingMetadata',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's 'serializer', 'setServerInitialMetadata' and
+    'setServerTrailingMetadata' are written by hand. 'serializer()' gives
+    the cute serializer itself, the one the channel has, for Qt's
+    'std::shared_ptr<const QAbstractProtobufSerializer>' (Python has no
+    const). 'setServerInitialMetadata(metadata)' and
+    'setServerTrailingMetadata(metadata)', with a QMultiHash[QByteArray,
+    QByteArray] or a list of pairs of QByteArray, hand Qt a copy of the
+    map, which stays Python's own and unchanged, where C++ would move it
+    into the context.
   """
 
   #  The classes Qt writes inside QGrpcOperationContext, each a class in here
@@ -903,45 +902,91 @@ class QGrpcOperationContext(QObject):
         self._addressOf(event),
     )
 
-  @staticmethod
-  def serializer(*__, **_) -> Never:
+  def serializer(self) -> Optional[QAbstractProtobufSerializer]:
     """
-    Qt's 'std::shared_ptr<const QAbstractProtobufSerializer>
-    QGrpcOperationContext::serializer() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcOperationContext.serializer' has no cute function yet. Qt's "
-        "'std::shared_ptr<const QAbstractProtobufSerializer> "
-        "QGrpcOperationContext::serializer() const': gives a type Python "
-        "has no way to take yet.")
+    Calls Qt's 'std::shared_ptr<const QAbstractProtobufSerializer>
+    QGrpcOperationContext::serializer() const'. Written by hand: the
+    serializer of the channel the operation runs on, the very object
+    'QAbstractGrpcChannel.serializer' gives. Python has no const, so the
+    cute object is the serializer itself.
 
-  @staticmethod
-  def setServerInitialMetadata(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperationcontext.html#serializer
+
+    Returns
+    -------
+
+    Optional[QAbstractProtobufSerializer]
+      The cute object the std::shared_ptr Qt gave back points at, which
+      holds a copy of it, so the object lives as long as Python holds it;
+      None when it points at none, as for an operation started with no
+      channel.
     """
-    Qt's 'void
+    #  std::shared_ptr<const QAbstractProtobufSerializer>
+    #      QGrpcOperationContext::serializer() const
+    address = self.uglySide.call('ritual_cute_operation_context_serializer')
+    from ..QtProtobuf import QAbstractProtobufSerializer
+    return QAbstractProtobufSerializer._cuteShared(
+        address,
+        'QtGrpc',
+        'QGrpcOperationContext__ssp_QAbstractProtobufSerializer')
+
+  @overload(QMultiHash[QByteArray, QByteArray])
+  def setServerInitialMetadata(
+      self,
+      metadata: QMultiHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Calls Qt's 'void
     QGrpcOperationContext::setServerInitialMetadata(QMultiHash<QByteArray,
-    QByteArray> &&metadata)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcOperationContext.setServerInitialMetadata' has no cute "
-        "function yet. Qt's 'void "
-        "QGrpcOperationContext::setServerInitialMetadata(QMultiHash<QByteArr"
-        "ay, QByteArray> &&metadata)': takes a type Python has no way to "
-        "hand over yet.")
+    QByteArray> &&metadata)'. Written by hand: where C++ moves the map into
+    the context, Python hands Qt a copy and keeps its own map as it was.
 
-  @staticmethod
-  def setServerTrailingMetadata(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperationcontext.html
+
+    Parameters
+    ----------
+
+    metadata : QMultiHash[QByteArray, QByteArray]
+      Passed on as a map of Qt, of which Qt is handed a copy: the C++ map
+      stays Python's own, unchanged. A list or a tuple of pairs (key,
+      value) of QByteArray is made into one first, and refused when a key
+      or a value does not fit.
     """
-    Qt's 'void
+    #  void QGrpcOperationContext::setServerInitialMetadata(
+    #      QMultiHash<QByteArray, QByteArray> &&metadata)
+    self.uglySide.call(
+        'ritual_cute_operation_context_set_server_initial_metadata',
+        self._valueOf(metadata),
+    )
+
+  @overload(QMultiHash[QByteArray, QByteArray])
+  def setServerTrailingMetadata(
+      self,
+      metadata: QMultiHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Calls Qt's 'void
     QGrpcOperationContext::setServerTrailingMetadata(QMultiHash<QByteArray,
-    QByteArray> &&metadata)': takes a type Python has no way to hand over
-    yet.
+    QByteArray> &&metadata)'. Written by hand: where C++ moves the map into
+    the context, Python hands Qt a copy and keeps its own map as it was.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperationcontext.html
+
+    Parameters
+    ----------
+
+    metadata : QMultiHash[QByteArray, QByteArray]
+      Passed on as a map of Qt, of which Qt is handed a copy: the C++ map
+      stays Python's own, unchanged. A list or a tuple of pairs (key,
+      value) of QByteArray is made into one first, and refused when a key
+      or a value does not fit.
     """
-    raise NotImplementedError(
-        "'QGrpcOperationContext.setServerTrailingMetadata' has no cute "
-        "function yet. Qt's 'void "
-        "QGrpcOperationContext::setServerTrailingMetadata(QMultiHash<QByteAr"
-        "ray, QByteArray> &&metadata)': takes a type Python has no way to "
-        "hand over yet.")
+    #  void QGrpcOperationContext::setServerTrailingMetadata(
+    #      QMultiHash<QByteArray, QByteArray> &&metadata)
+    self.uglySide.call(
+        'ritual_cute_operation_context_set_server_trailing_metadata',
+        self._valueOf(metadata),
+    )

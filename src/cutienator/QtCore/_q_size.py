@@ -4,7 +4,8 @@ QSize binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qsize.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'rheight', 'rwidth', written
+#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -40,12 +41,12 @@ class QSize(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSize that has a ritual and that Python can call so
-  far, 27 names in all: 'isNull', 'isEmpty', 'isValid', 'width', 'height',
+  far, 29 names in all: 'isNull', 'isEmpty', 'isValid', 'width', 'height',
   'setWidth', 'setHeight', 'transpose', 'transposed', 'scale', 'scaled',
   'expandedTo', 'boundedTo', 'grownBy', 'shrunkBy', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__',
-  '__mul__', '__rmul__', '__truediv__', 'toSizeF'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  '__mul__', '__rmul__', '__truediv__', 'toSizeF', 'rheight', 'rwidth'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 36 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet.
+  None of the 36 functions Qt declares: the 2 RitualGenerator leaves out, as
+  they give a type that could not be passed, 'rheight' and 'rwidth', have
+  rituals written by hand on 2026-11-25.
 
   What to expect
   --------------
@@ -72,9 +74,11 @@ class QSize(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSize back gives a copy the ritual made for Python,
     in a new cute QSize.
-  - Each name of Qt's QSize that has no cute function yet, 'rheight',
-    'rwidth', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's functions giving a side by reference, 'rheight', 'rwidth', are
+    written by hand: each gives a 'ctypes.c_int' standing at the side of
+    the C++ QSize, whose 'value' reads and writes it in place, as
+    's.rwidth().value += 1'. It holds the QSize, which lives as long as it
+    is held.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -867,27 +871,69 @@ class QSize(CuteMixin, metaclass=MetaCute):
         self._valueOf(s), mode.value,
     )
 
-  @staticmethod
-  def rheight(*__, **_) -> Never:
+  def rheight(self) -> object:
     """
-    Qt's 'int &QSize::rheight()': takes or gives a type that cannot be passed
-    yet: int &.
-    """
-    raise NotImplementedError(
-        "'QSize.rheight' has no cute function yet. Qt's 'int "
-        "&QSize::rheight()': takes or gives a type that cannot be passed "
-        "yet: int &.")
+    Gives the height in place, as Qt's 'int &QSize::rheight()': a
+    'ctypes.c_int' standing at the height of the C++ QSize, whose 'value'
+    reads and writes it, so that 's.rheight().value += 1' grows the size
+    as '++s.rheight()' does in C++. Written by hand, on the ritual
+    written by hand on 2026-11-25.
 
-  @staticmethod
-  def rwidth(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qsize.html#rheight
+
+    How long it is good
+    -------------------
+
+    The number holds this QSize, whose C++ QSize lives as long as the
+    number is held, and it is the height of this QSize itself, not a
+    copy. As 'ctypes' does, 'value' cuts a whole number C++'s 'int' has
+    no room for without a word: write numbers from -2 ** 31 to 2 ** 31 -
+    1 only.
+
+    Returns
+    -------
+
+    ctypes.c_int
+      The height in place.
     """
-    Qt's 'int &QSize::rwidth()': takes or gives a type that cannot be passed
-    yet: int &.
+    import ctypes
+    #  int &QSize::rheight()
+    address = self.uglySide.call('ritual_ZN5QSize7rheightEv')
+    number = ctypes.c_int.from_address(address)
+    number.__held_inside__ = self
+    return number
+
+  def rwidth(self) -> object:
     """
-    raise NotImplementedError(
-        "'QSize.rwidth' has no cute function yet. Qt's 'int "
-        "&QSize::rwidth()': takes or gives a type that cannot be passed "
-        "yet: int &.")
+    Gives the width in place, as Qt's 'int &QSize::rwidth()': a
+    'ctypes.c_int' standing at the width of the C++ QSize, whose 'value'
+    reads and writes it, so that 's.rwidth().value += 1' grows the size
+    as '++s.rwidth()' does in C++. Written by hand, on the ritual written
+    by hand on 2026-11-25.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsize.html#rwidth
+
+    How long it is good
+    -------------------
+
+    The number holds this QSize, whose C++ QSize lives as long as the
+    number is held, and it is the width of this QSize itself, not a
+    copy. As 'ctypes' does, 'value' cuts a whole number C++'s 'int' has
+    no room for without a word: write numbers from -2 ** 31 to 2 ** 31 -
+    1 only.
+
+    Returns
+    -------
+
+    ctypes.c_int
+      The width in place.
+    """
+    import ctypes
+    #  int &QSize::rwidth()
+    address = self.uglySide.call('ritual_ZN5QSize6rwidthEv')
+    number = ctypes.c_int.from_address(address)
+    number.__held_inside__ = self
+    return number
 
 
 #  Qt's 'QList<QSize>': the list of QSize, which 'QList[QSize]' gives. It is

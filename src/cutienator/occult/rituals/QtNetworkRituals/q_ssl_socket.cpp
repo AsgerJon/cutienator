@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qsslsocket.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qsslsocket.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_ssl_protocol_list_make, _add, _size, _at and _drop,
+//  ritual_cute_implemented_class_list_make, _add, _size, _at and _drop,
+//  and ritual_cute_supported_feature_list_make, _add, _size, _at and
+//  _drop, written by hand on 2026-12-07 and kept by hand, at the end of
+//  the file; see bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qtnetworkglobal.h>
 #if !defined(QT_NO_SSL)
 #include <QtNetwork/qsslsocket.h>
@@ -1661,6 +1666,129 @@ void ritual_drop_QSslSocket__QList_QSsl_ImplementedClass(
 //  a QList<QSsl::SupportedFeature> a ritual of QSslSocket gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QSslSocket__QList_QSsl_SupportedFeature(
+    QList<QSsl::SupportedFeature> *self) {
+  delete self;
+}
+
+//  Written by hand on 2026-12-07, for QSslSocket.supportedProtocols,
+//  implementedClasses and supportedFeatures: the rituals of Qt's
+//  'QList<QSsl::SslProtocol>', 'QList<QSsl::ImplementedClass>' and
+//  'QList<QSsl::SupportedFeature>', the lists of three enums Qt declares
+//  in its namespace 'QSsl' and no class, so that no class's ritual file
+//  has them: ListExpert writes the rituals of a list of an enum into the
+//  ritual file of the class declaring the enum. These are its rituals in
+//  that shape, here beside the functions of QtNetwork giving such lists
+//  (QSslSocket's own rituals above give them; the drops above are theirs).
+//  A member crosses as its number, an 'int', which C++ keeps each of the
+//  three enums in.
+
+//  QList<QSsl::SslProtocol>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSsl::SslProtocol> *ritual_cute_ssl_protocol_list_make() {
+  return new QList<QSsl::SslProtocol>();
+}
+
+//  void QList<QSsl::SslProtocol>::append(const QSsl::SslProtocol &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_ssl_protocol_list_add(
+    QList<QSsl::SslProtocol> *self,
+    int element) {
+  self->append(static_cast<QSsl::SslProtocol>(element));
+}
+
+//  qsizetype QList<QSsl::SslProtocol>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_ssl_protocol_list_size(
+    const QList<QSsl::SslProtocol> *self) {
+  return self->size();
+}
+
+//  const QSsl::SslProtocol &QList<QSsl::SslProtocol>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_ssl_protocol_list_at(
+    const QList<QSsl::SslProtocol> *self,
+    long long index) {
+  return static_cast<int>(self->at(index));
+}
+
+//  QList<QSsl::SslProtocol>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_ssl_protocol_list_drop(QList<QSsl::SslProtocol> *self) {
+  delete self;
+}
+
+//  QList<QSsl::ImplementedClass>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSsl::ImplementedClass> *ritual_cute_implemented_class_list_make() {
+  return new QList<QSsl::ImplementedClass>();
+}
+
+//  void QList<QSsl::ImplementedClass>::append(const QSsl::ImplementedClass
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_implemented_class_list_add(
+    QList<QSsl::ImplementedClass> *self,
+    int element) {
+  self->append(static_cast<QSsl::ImplementedClass>(element));
+}
+
+//  qsizetype QList<QSsl::ImplementedClass>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_implemented_class_list_size(
+    const QList<QSsl::ImplementedClass> *self) {
+  return self->size();
+}
+
+//  const QSsl::ImplementedClass &QList<QSsl::ImplementedClass>::at(
+//      qsizetype i) const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_implemented_class_list_at(
+    const QList<QSsl::ImplementedClass> *self,
+    long long index) {
+  return static_cast<int>(self->at(index));
+}
+
+//  QList<QSsl::ImplementedClass>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_implemented_class_list_drop(
+    QList<QSsl::ImplementedClass> *self) {
+  delete self;
+}
+
+//  QList<QSsl::SupportedFeature>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSsl::SupportedFeature> *ritual_cute_supported_feature_list_make() {
+  return new QList<QSsl::SupportedFeature>();
+}
+
+//  void QList<QSsl::SupportedFeature>::append(const QSsl::SupportedFeature
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_supported_feature_list_add(
+    QList<QSsl::SupportedFeature> *self,
+    int element) {
+  self->append(static_cast<QSsl::SupportedFeature>(element));
+}
+
+//  qsizetype QList<QSsl::SupportedFeature>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_supported_feature_list_size(
+    const QList<QSsl::SupportedFeature> *self) {
+  return self->size();
+}
+
+//  const QSsl::SupportedFeature &QList<QSsl::SupportedFeature>::at(
+//      qsizetype i) const
+extern "C" Q_DECL_EXPORT
+int ritual_cute_supported_feature_list_at(
+    const QList<QSsl::SupportedFeature> *self,
+    long long index) {
+  return static_cast<int>(self->at(index));
+}
+
+//  QList<QSsl::SupportedFeature>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_supported_feature_list_drop(
     QList<QSsl::SupportedFeature> *self) {
   delete self;
 }

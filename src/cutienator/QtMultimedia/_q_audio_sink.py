@@ -5,8 +5,9 @@ QAudioSink binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qaudiosink.h, Qt 6.12.0. Changes made here are lost, save
-#  '_dropStart', '_fillSamples', '_getStartHold', 'startImpl', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_dropStart', '_fillSamples', '_getStartHold', 'startABIImpl',
+#  'startImpl', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -50,15 +51,15 @@ class QAudioSink(QObject):
   -----------
 
   Every function of Qt's QAudioSink that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'isNull', 'format',
+  call so far, 26 names in all: 'metaObject', 'tr', 'isNull', 'format',
   'start', 'stop', 'reset', 'suspend', 'resume', 'setBufferSize',
   'bufferSize', 'setBufferFrameCount', 'bufferFrameCount',
   'setNativePeriodFrameCount', 'nativePeriodFrameCount', 'bytesFree',
   'framesFree', 'processedUSecs', 'elapsedUSecs', 'error', 'state',
-  'setVolume', 'volume', 'stateChanged', 'startImpl'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QAudioSink that
-  Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  'setVolume', 'volume', 'stateChanged', 'startImpl', 'startABIImpl'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAudioSink that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +70,6 @@ class QAudioSink(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAudioSink::~QAudioSink()': the destructor: Python never removes a
     C++ QAudioSink.
-  - Qt's 'void QAudioSink::startABIImpl(QtAudioPrivate::AudioSinkCallback
-    &&a0)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -93,9 +92,11 @@ class QAudioSink(QObject):
   - Qt tells when it has removed the C++ QAudioSink. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QAudioSink that has no cute function yet,
-    'startABIImpl', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's 'startABIImpl' is written by hand, on a ritual written by hand
+    that calls it: any function of Python taking one argument is taken,
+    as 'startABIImpl(function)', and Qt's variant made of it holds the
+    functor of the type of sample the format of the sink names. It is
+    then called and held as the function of 'startImpl'.
   - Qt's template taking a functor, 'startImpl', is written by hand, on a
     ritual written by hand: any function of Python taking one argument is
     taken, as 'startImpl(function)', as the functor of the type of sample
@@ -641,16 +642,91 @@ class QAudioSink(QObject):
         'ritual_ZN10QAudioSink12stateChangedEN6QAudio5StateE', state.value,
     )
 
-  @staticmethod
-  def startABIImpl(*__, **_) -> Never:
+  def startABIImpl(self, a0: Callable[[memoryview], Any]) -> None:
     """
-    Qt's 'void QAudioSink::startABIImpl(QtAudioPrivate::AudioSinkCallback
-    &&a0)': takes a type Python has no way to hand over yet.
+    Starts the sink with a function that writes the sound, as Qt's 'void
+    QAudioSink::startABIImpl(QtAudioPrivate::AudioSinkCallback &&a0)'
+    does with a function of C++, the step between Qt's 'start(Callback
+    &&cb)' and 'startImpl': 'sink.startABIImpl(fill)'. Written by hand,
+    on a ritual written by hand, which calls Qt's 'startABIImpl' itself.
+
+    C++'s 'AudioSinkCallback' is a std::variant of four functors, one
+    for each type of sample, and Qt starts only with the one of the
+    'sampleFormat' of the 'format' of the sink. A function of Python
+    takes samples of any type, so the variant made of it holds the
+    functor of that format, as 'startImpl' says. C++ moves the variant
+    in; Python keeps its function, which Qt calls through the functor.
+
+    Qt calls the function as it calls that of 'startImpl', on its audio
+    thread, with a 'memoryview' of the samples to write, good for the
+    call alone. What it raises is kept by 'Rituals.keepException' and
+    raised where Python next comes back from Qt, and Python holds it as
+    long as Qt holds its functor: see 'startImpl'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudiosink.html#start
+
+    Parameters
+    ----------
+
+    a0 : Callable[[memoryview], Any]
+      Any function of Python taking the samples.
+
+    Raises
+    ------
+
+    TypeException
+      'a0' cannot be called.
+
+    TypeError
+      'a0' cannot be called with one argument, which the C++ compiler
+      refuses. Neither reaches C++.
     """
-    raise NotImplementedError(
-        "'QAudioSink.startABIImpl' has no cute function yet. Qt's 'void "
-        "QAudioSink::startABIImpl(QtAudioPrivate::AudioSinkCallback &&a0)': "
-        "takes a type Python has no way to hand over yet.")
+    import ctypes
+    import inspect
+    from collections.abc import Callable
+    from . import QAudioFormat
+    if not callable(a0):
+      raise TypeException('a0', a0, Callable)
+    #  What the C++ compiler asks of the functor: it takes the samples.
+    #  A function Python cannot read the parameters of is taken as it is.
+    try:
+      signature = inspect.signature(a0)
+    except (TypeError, ValueError):
+      signature = None
+    if signature is not None:
+      try:
+        signature.bind(None)
+      except TypeError as typeError:
+        infoSpec = """Qt's 'QAudioSink::startABIImpl' calls the function
+        with the samples to write and nothing more, which %r does not
+        take: %s."""
+        info = infoSpec % (a0, typeError)
+        raise TypeError(' '.join(info.split())) from typeError
+    #  The letter of the samples as 'struct' and 'memoryview' write it,
+    #  and the byte that is silence, as 'startImpl' has them.
+    sampleFormat = self.format().sampleFormat()
+    letter, silence = {
+        QAudioFormat.SampleFormat.UInt8: ('B', 0x80),
+        QAudioFormat.SampleFormat.Int16: ('h', 0),
+        QAudioFormat.SampleFormat.Int32: ('i', 0),
+    }.get(sampleFormat, ('f', 0))
+    hold = QAudioSink._getStartHold()
+    key = next(hold[3])
+    hold[2][key] = (a0, letter, silence)
+    try:
+      self.uglySide.call(
+          'ritual_cute_audio_sink_start_abi',
+          ctypes.cast(hold[0], ctypes.c_void_p).value,
+          ctypes.cast(hold[1], ctypes.c_void_p).value,
+          key, sampleFormat.value)
+    except BaseException as error:
+      #  Raised before C++, where the target file here has no such
+      #  ritual or Qt has removed the object: Qt never took the
+      #  function, and will not say when to let go of it.
+      if isinstance(error, NotImplementedError) or (
+          self.uglySide.isGone()):
+        hold[2].pop(key, None)
+      raise
 
   def startImpl(self, callback: Callable[[memoryview], Any]) -> None:
     """

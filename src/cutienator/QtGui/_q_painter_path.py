@@ -152,8 +152,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QPointF QPainterPath::Element::operator QPointF() const': an
-      operator Python has no name for.
     - Qt's 'QPainterPath::Element::~Element()': the destructor: Python
       removes its C++ QPainterPath::Element by it, and has no other use for
       it.
@@ -173,6 +171,10 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QPainterPath::Element back gives a copy the ritual
       made for Python, in a new cute QPainterPath::Element.
+    - Qt's 'QPointF QPainterPath::Element::operator QPointF() const' is
+      'QPointF(element)', the point made at once, and every function taking
+      a QPointF takes a QPainterPath::Element as well, as in C++; see
+      'QPointF.__init__'. Written by hand on 2026-12-07.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

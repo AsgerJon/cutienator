@@ -1,5 +1,19 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qvulkanwindow.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qvulkanwindow.h, Qt 6.12.0. Changes made here are lost, save
+//  CuteVulkanFeaturesCall, CuteVulkanQueueCall,
+//  ritual_cute_vulkan_window_struct_size,
+//  ritual_cute_vulkan_window_device_count,
+//  ritual_cute_vulkan_window_device_at,
+//  ritual_cute_vulkan_window_extension_count,
+//  ritual_cute_vulkan_window_extension_at,
+//  ritual_cute_vulkan_window_set_preferred_color_formats,
+//  ritual_cute_vulkan_window_set_features_modifier,
+//  ritual_cute_vulkan_window_set_features2_modifier,
+//  ritual_cute_vulkan_window_set_queue_create_info_modifier,
+//  ritual_cute_vulkan_window_queue_info_count,
+//  ritual_cute_vulkan_window_queue_info_at and
+//  ritual_cute_vulkan_window_queue_info_assign, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(vulkan)
 #if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
@@ -14,6 +28,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <memory>
 #include <QtCore/QList>
 #include <QtGui/QVulkanInfoVector>
 #include <QtGui/QVulkanExtension>
@@ -1230,6 +1245,195 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QVulkanWindow__VkSampleCountFlagBits(
     VkSampleCountFlagBits *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, as are the rituals below it: the
+//  functions of QVulkanWindow that take or give plain structs of Vulkan,
+//  a list of them, a list of VkFormat or a std::function, which
+//  ClassGenerator could not write. A plain struct of Vulkan crosses to
+//  Python as its bytes, as this system's compiler lays it out: the size
+//  is asked of this ritual, by the name of the struct, and is -1 for a
+//  name it does not know. The handles and the enums of Vulkan need no
+//  ritual of their own: Python reads the copies the rituals above give.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_vulkan_window_struct_size(const char *name) {
+  if (name == nullptr)
+    return -1;
+  if (std::strcmp(name, "VkPhysicalDeviceProperties") == 0)
+    return static_cast<long long>(sizeof(VkPhysicalDeviceProperties));
+  if (std::strcmp(name, "VkPhysicalDeviceFeatures") == 0)
+    return static_cast<long long>(sizeof(VkPhysicalDeviceFeatures));
+  if (std::strcmp(name, "VkPhysicalDeviceFeatures2") == 0)
+    return static_cast<long long>(sizeof(VkPhysicalDeviceFeatures2));
+  if (std::strcmp(name, "VkQueueFamilyProperties") == 0)
+    return static_cast<long long>(sizeof(VkQueueFamilyProperties));
+  if (std::strcmp(name, "VkDeviceQueueCreateInfo") == 0)
+    return static_cast<long long>(sizeof(VkDeviceQueueCreateInfo));
+  return -1;
+}
+
+//  How many devices a QList<VkPhysicalDeviceProperties> holds, written by
+//  hand on 2026-12-06: Python reads the list
+//  QVulkanWindow::availablePhysicalDevices() gave, by its ritual above,
+//  into a list of Python, element by element.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_vulkan_window_device_count(
+    const QList<VkPhysicalDeviceProperties> *devices) {
+  return static_cast<long long>(devices->size());
+}
+
+//  Where one element of a QList<VkPhysicalDeviceProperties> is, written by
+//  hand on 2026-12-06: Python copies its bytes before it removes the list.
+extern "C" Q_DECL_EXPORT
+const VkPhysicalDeviceProperties *ritual_cute_vulkan_window_device_at(
+    const QList<VkPhysicalDeviceProperties> *devices,
+    long long index) {
+  return &devices->at(static_cast<qsizetype>(index));
+}
+
+//  How many extensions a QVulkanInfoVector<QVulkanExtension> holds, written
+//  by hand on 2026-12-06: Python reads the list
+//  QVulkanWindow::supportedDeviceExtensions() gave, by its ritual above,
+//  into a list of Python, element by element.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_vulkan_window_extension_count(
+    const QVulkanInfoVector<QVulkanExtension> *extensions) {
+  return static_cast<long long>(extensions->size());
+}
+
+//  A copy of one extension of a QVulkanInfoVector<QVulkanExtension>, made
+//  for Python, written by hand on 2026-12-06. Python owns the copy, and
+//  removes it by the destructor's ritual of QVulkanExtension.
+extern "C" Q_DECL_EXPORT
+QVulkanExtension *ritual_cute_vulkan_window_extension_at(
+    const QVulkanInfoVector<QVulkanExtension> *extensions,
+    long long index) {
+  return new QVulkanExtension(
+      extensions->at(static_cast<qsizetype>(index)));
+}
+
+//  void QVulkanWindow::setPreferredColorFormats(const QList<VkFormat>
+//  &formats), written by hand on 2026-12-06: Python hands the numbers of
+//  the formats as a row of C's int and their count, as VkFormat is an enum
+//  of int's size on every system; the QList Qt reads is made of them here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_vulkan_window_set_preferred_color_formats(
+    QVulkanWindow *self,
+    const int *formats,
+    long long count) {
+  QList<VkFormat> made;
+  made.reserve(static_cast<qsizetype>(count));
+  for (long long index = 0; index < count; ++index)
+    made.append(static_cast<VkFormat>(formats[index]));
+  self->setPreferredColorFormats(made);
+}
+
+//  The function of C Python hands over for a modifier of the features: it
+//  is called with the key Python knows the modifier by and the address of
+//  the struct Qt hands the modifier.
+typedef void (*CuteVulkanFeaturesCall)(void *, void *);
+
+//  void QVulkanWindow::setEnabledFeaturesModifier(const
+//  EnabledFeaturesModifier &modifier), written by hand on 2026-12-06: a
+//  std::function around two functions of C that Python hands over. Qt
+//  keeps the std::function, and Python its function as long: 'drop' is
+//  called with 'key' when the last copy goes, which is when Qt is handed
+//  the next modifier or removes the window. The shared pointer counts the
+//  copies, as C++ copies the std::function on its way in.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_vulkan_window_set_features_modifier(
+    QVulkanWindow *self,
+    CuteVulkanFeaturesCall call,
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->setEnabledFeaturesModifier(QVulkanWindow::EnabledFeaturesModifier(
+      [call, held](VkPhysicalDeviceFeatures &features) {
+        call(held.get(), &features);
+      }));
+}
+
+//  void QVulkanWindow::setEnabledFeaturesModifier(EnabledFeatures2Modifier
+//  modifier), written by hand on 2026-12-06, as the ritual above, with the
+//  VkPhysicalDeviceFeatures2 Qt hands the modifier of this form.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_vulkan_window_set_features2_modifier(
+    QVulkanWindow *self,
+    CuteVulkanFeaturesCall call,
+    void (*drop)(void *),
+    void *key) {
+  std::shared_ptr<void> held(key, drop);
+  self->setEnabledFeaturesModifier(QVulkanWindow::EnabledFeatures2Modifier(
+      [call, held](VkPhysicalDeviceFeatures2 &features) {
+        call(held.get(), &features);
+      }));
+}
+
+//  The function of C Python hands over for a modifier of the queues: it is
+//  called with the key, the queue families Qt hands the modifier, their
+//  count, and the address of the list of queues Qt is to create.
+typedef void (*CuteVulkanQueueCall)(
+    void *,
+    const VkQueueFamilyProperties *,
+    uint32_t,
+    QList<VkDeviceQueueCreateInfo> *);
+
+//  void QVulkanWindow::setQueueCreateInfoModifier(const
+//  QueueCreateInfoModifier &modifier), written by hand on 2026-12-06, as
+//  the rituals of the features above. No 'call' (None in Python) hands Qt
+//  the empty std::function, which takes the modifier away.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_vulkan_window_set_queue_create_info_modifier(
+    QVulkanWindow *self,
+    CuteVulkanQueueCall call,
+    void (*drop)(void *),
+    void *key) {
+  if (call == nullptr) {
+    self->setQueueCreateInfoModifier(
+        QVulkanWindow::QueueCreateInfoModifier());
+    return;
+  }
+  std::shared_ptr<void> held(key, drop);
+  self->setQueueCreateInfoModifier(QVulkanWindow::QueueCreateInfoModifier(
+      [call, held](const VkQueueFamilyProperties *properties,
+                   uint32_t queueCount,
+                   QList<VkDeviceQueueCreateInfo> &createInfo) {
+        call(held.get(), properties, queueCount, &createInfo);
+      }));
+}
+
+//  How many queues a QList<VkDeviceQueueCreateInfo> holds, written by hand
+//  on 2026-12-06: Python reads the list Qt hands a modifier of the queues.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_vulkan_window_queue_info_count(
+    const QList<VkDeviceQueueCreateInfo> *createInfo) {
+  return static_cast<long long>(createInfo->size());
+}
+
+//  Where one element of a QList<VkDeviceQueueCreateInfo> is, written by
+//  hand on 2026-12-06: Python copies its bytes.
+extern "C" Q_DECL_EXPORT
+const VkDeviceQueueCreateInfo *ritual_cute_vulkan_window_queue_info_at(
+    const QList<VkDeviceQueueCreateInfo> *createInfo,
+    long long index) {
+  return &createInfo->at(static_cast<qsizetype>(index));
+}
+
+//  Writes the list Qt hands a modifier of the queues anew, written by hand
+//  on 2026-12-06: from 'count' structs lying one after the other at 'data',
+//  as the modifier of Python left them. A VkDeviceQueueCreateInfo is a
+//  plain struct, which C++ copies byte by byte.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_vulkan_window_queue_info_assign(
+    QList<VkDeviceQueueCreateInfo> *createInfo,
+    const void *data,
+    long long count) {
+  QList<VkDeviceQueueCreateInfo> made(static_cast<qsizetype>(count));
+  if (count > 0)
+    std::memcpy(made.data(), data,
+                sizeof(VkDeviceQueueCreateInfo)
+                * static_cast<size_t>(count));
+  *createInfo = made;
 }
 
 #endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)

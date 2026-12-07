@@ -86,10 +86,6 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QStringRef::endsWith(const QString &s, Qt::CaseSensitivity cs)
     const': takes in Python what 'bool QStringRef::endsWith(QStringView s,
     Qt::CaseSensitivity cs) const' takes.
-  - Qt's 'QStringView QStringRef::operator QStringView() const': an operator
-    Python has no name for.
-  - Qt's 'QAnyStringView QStringRef::operator QAnyStringView() const': an
-    operator Python has no name for.
   - Qt's 'QStringRef &QStringRef::operator=(const QString *string)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'const_reverse_iterator QStringRef::rbegin() const': gives an
@@ -133,6 +129,16 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QStringRef that has no cute function yet, 'crbegin',
     'crend', 'rbegin', 'rend', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's conversion operators 'operator QStringView()' and 'operator
+    QAnyStringView()', which C++ calls by itself wherever a QStringView or
+    a QAnyStringView is taken, are written by hand, on the side of those
+    classes: 'QStringView(ref)' and 'QAnyStringView(ref)' make a view of
+    the letters the QStringRef reads. The view keeps the QStringRef for as
+    long as it lives; the QString the QStringRef reads must live as long,
+    as in C++. Where Qt takes a QStringView or a QAnyStringView, a cute
+    function takes a str today and refuses a QStringRef, but for 'arg' of
+    QAnyStringView, QStringView and QLatin1String, which take it: give it
+    'str(QStringView(ref))' there.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

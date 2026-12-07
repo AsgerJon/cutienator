@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost. Edited by hand on 2026-12-07:
+//  ritual_cute_functions_private_functions_backend, with the code of Qt
+//  it needs copied from Qt's source (see the end of the file).
 #include <QtOpenGL/qtopenglglobal.h>
 #include <QtCore/private/qglobal_p.h>
 #if !defined(QT_NO_OPENGL)
@@ -204,6 +206,126 @@ void ritual_set_31QAbstractOpenGLFunctionsPrivate11initialized(
     QAbstractOpenGLFunctionsPrivate *self,
     bool value) {
   self->initialized = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+
+//  Added by hand on 2026-12-07, for
+//  QAbstractOpenGLFunctionsPrivate.functionsBackend: Qt's
+//  'QOpenGLVersionFunctionsBackend
+//  *QAbstractOpenGLFunctionsPrivate::functionsBackend(QOpenGLContext
+//  *context, QOpenGLVersionFunctionsBackend::Version v)'. Qt's library has
+//  no name for it (the class is not exported), nor for the 'init()' of
+//  the backends it makes, which the inline constructor of each backend
+//  calls: both are copied from Qt's source below, as Qt wrote them, beside
+//  the copies of 'forContext' and 'backend' RitualGenerator's CopyExpert
+//  put above.
+#if !defined(QT_NO_OPENGL)
+#include <QtOpenGL/qopenglversionfunctions.h>
+#include <QtOpenGL/private/qopenglversionfunctions_p.h>
+#include <QtGui/qopenglcontext.h>
+#include <cstring>
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) 2013 Klaralvdalens Datakonsult AB (KDAB),
+//  Copyright (C) 2016 The Qt Company Ltd. It stays under the license
+//  of the file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+
+#if !QT_CONFIG(opengles2)
+//  from src/opengl/qopenglversionfunctions.cpp, lines 40 to 56 and 303
+//  to 332, as _ZN32QOpenGLFunctions_1_0_CoreBackend4initEv and the 26
+//  others. Copied by hand on 2026-12-07: the 'init()' of each of the 27
+//  backends, which Qt writes by its macro QT_OPENGL_IMPLEMENT, defined in
+//  that file alone. The macros are here under names of ours, the class
+//  is named by the part of its name Qt's QT_OPENGL_VERSIONS names it by,
+//  'inline' is put before the function, and 'strlen' is 'std::strlen'.
+#define CUTE_QT_OPENGL_COUNT_FUNCTIONS(ret, name, args) +1
+#define CUTE_QT_OPENGL_FUNCTION_NAMES(ret, name, args) \
+    "gl"#name"\0"
+#define CUTE_QT_OPENGL_IMPLEMENT(X, FUNCTIONS) \
+inline void QOpenGLFunctions_##X##Backend::init() \
+{ \
+    const char *names = FUNCTIONS(CUTE_QT_OPENGL_FUNCTION_NAMES); \
+    const char *name = names; \
+    for (int i = 0; i < FUNCTIONS(CUTE_QT_OPENGL_COUNT_FUNCTIONS); \
+         ++i) { \
+        functions[i] = context->getProcAddress(name); \
+        name += std::strlen(name) + 1; \
+    } \
+}
+
+CUTE_QT_OPENGL_IMPLEMENT(1_0_Core, QT_OPENGL_1_0_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_1_Core, QT_OPENGL_1_1_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_2_Core, QT_OPENGL_1_2_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_3_Core, QT_OPENGL_1_3_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_4_Core, QT_OPENGL_1_4_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_5_Core, QT_OPENGL_1_5_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(2_0_Core, QT_OPENGL_2_0_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(2_1_Core, QT_OPENGL_2_1_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(3_0_Core, QT_OPENGL_3_0_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(3_1_Core, QT_OPENGL_3_1_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(3_2_Core, QT_OPENGL_3_2_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(3_3_Core, QT_OPENGL_3_3_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(4_0_Core, QT_OPENGL_4_0_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(4_1_Core, QT_OPENGL_4_1_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(4_2_Core, QT_OPENGL_4_2_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(4_3_Core, QT_OPENGL_4_3_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(4_4_Core, QT_OPENGL_4_4_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(4_5_Core, QT_OPENGL_4_5_FUNCTIONS)
+
+CUTE_QT_OPENGL_IMPLEMENT(1_0_Deprecated,
+                         QT_OPENGL_1_0_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_1_Deprecated,
+                         QT_OPENGL_1_1_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_2_Deprecated,
+                         QT_OPENGL_1_2_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_3_Deprecated,
+                         QT_OPENGL_1_3_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(1_4_Deprecated,
+                         QT_OPENGL_1_4_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(2_0_Deprecated,
+                         QT_OPENGL_2_0_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(3_0_Deprecated,
+                         QT_OPENGL_3_0_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(3_3_Deprecated,
+                         QT_OPENGL_3_3_DEPRECATED_FUNCTIONS)
+CUTE_QT_OPENGL_IMPLEMENT(4_5_Deprecated,
+                         QT_OPENGL_4_5_DEPRECATED_FUNCTIONS)
+
+#undef CUTE_QT_OPENGL_IMPLEMENT
+#undef CUTE_QT_OPENGL_FUNCTION_NAMES
+#undef CUTE_QT_OPENGL_COUNT_FUNCTIONS
+#endif  // !QT_CONFIG(opengles2)
+
+//  from src/opengl/qopenglversionfunctions.cpp, line 112, as
+//  'QAbstractOpenGLFunctionsPrivate::functionsBackend'. Copied by hand on
+//  2026-12-07.
+inline QOpenGLVersionFunctionsBackend *QAbstractOpenGLFunctionsPrivate::functionsBackend(QOpenGLContext *context, QOpenGLVersionFunctionsBackend::Version v)
+{
+    Q_ASSERT(context);
+    return QOpenGLContextVersionData::forContext(context)->functionsStorage.backend(context, v);
+}
+//  -----------------------------------------------------------------------
+
+//  QOpenGLVersionFunctionsBackend
+//      *QAbstractOpenGLFunctionsPrivate::functionsBackend(QOpenGLContext
+//      *context, QOpenGLVersionFunctionsBackend::Version v), written by
+//  hand on 2026-12-07 on the copies above. The version comes as its
+//  number: Python refuses OpenGLVersionBackendCount, which Qt marks as
+//  never reached, and no context, which Qt asserts there is. The backend
+//  is the one the context keeps for that version, made at the first ask
+//  (the same one Qt's own QOpenGLFunctions_* classes are given): the
+//  context's version data holds it, and Qt removes it with the context.
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionFunctionsBackend *
+ritual_cute_functions_private_functions_backend(
+    QOpenGLContext *context,
+    int v) {
+  return QAbstractOpenGLFunctionsPrivate::functionsBackend(
+      context, static_cast<QOpenGLVersionFunctionsBackend::Version>(v));
 }
 
 #endif  // !defined(QT_NO_OPENGL)

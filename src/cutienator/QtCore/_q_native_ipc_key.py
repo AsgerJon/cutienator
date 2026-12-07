@@ -4,7 +4,9 @@ QNativeIpcKey binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtipccommon.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtipccommon.h, Qt 6.12.0. Changes made here are lost, save
+#  'move_internal', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,14 +41,14 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNativeIpcKey that has a ritual and that Python can
-  call so far, 19 names in all: 'legacyDefaultTypeForOs', 'swap', 'isEmpty',
+  call so far, 20 names in all: 'legacyDefaultTypeForOs', 'swap', 'isEmpty',
   'isValid', 'type', 'setType', 'nativeKey', 'setNativeKey', 'toString',
-  'fromString', 'isSlowPath', 'copy_internal', 'assign_internal',
-  'destroy_internal', 'setType_internal', 'setNativeKey_internal',
-  'compare_internal', '__eq__', '__ne__'. It can be made from Python, in 4
-  ways; see '__init__'. The data members of Qt's QNativeIpcKey that Python
-  can read are attributes, 3 in all: 'd', 'key', 'typeAndFlags'; see the
-  section 'NAMESPACE'.
+  'fromString', 'isSlowPath', 'copy_internal', 'move_internal',
+  'assign_internal', 'destroy_internal', 'setType_internal',
+  'setNativeKey_internal', 'compare_internal', '__eq__', '__ne__'. It can be
+  made from Python, in 4 ways; see '__init__'. The data members of Qt's
+  QNativeIpcKey that Python can read are attributes, 3 in all: 'd', 'key',
+  'typeAndFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +61,6 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QNativeIpcKey &QNativeIpcKey::operator=(QNativeIpcKey &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QNativeIpcKey::move_internal(QNativeIpcKey &&other)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -79,9 +79,9 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNativeIpcKey back gives a copy the ritual made for
     Python, in a new cute QNativeIpcKey.
-  - Each name of Qt's QNativeIpcKey that has no cute function yet,
-    'move_internal', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's 'move_internal', taking the other key moved in, is written by
+    hand: 'key.move_internal(other)' hands Qt a copy of 'other', and 'other'
+    stays as it was.
   """
 
   #  The enums Qt writes inside QNativeIpcKey, each a class in here as in
@@ -974,13 +974,31 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     #  void QNativeIpcKey::destroy_internal()
     self.uglySide.call('ritual_ZN13QNativeIpcKey16destroy_internalEv')
 
-  @staticmethod
-  def move_internal(*__, **_) -> Never:
+  @overload(THIS)
+  def move_internal(self, other: QNativeIpcKey) -> None:
     """
-    Qt's 'void QNativeIpcKey::move_internal(QNativeIpcKey &&other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QNativeIpcKey::move_internal(QNativeIpcKey &&other)'.
+    Written by hand: where C++ moves 'other' in and leaves it empty, Python
+    hands Qt a new copy of it, made by Qt's copy constructor
+    ('QNativeIpcKey(other)'), and 'other' stays as it was. The copy is
+    Python's own, and is removed by Qt's destructor once the call is done.
+
+    Qt's move constructor calls this, for a key holding private data, after
+    its inline lines have moved what there is to move; Qt's own does
+    nothing more, so the call changes neither key.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnativeipckey.html#move_internal
+
+    Parameters
+    ----------
+
+    other : QNativeIpcKey
+      Copied, and the copy handed to Qt as the key moved in; the C++
+      QNativeIpcKey of 'other' stays Python's own, as it was. Text is made
+      a key first, as C++ makes one of a QString unasked.
     """
-    raise NotImplementedError(
-        "'QNativeIpcKey.move_internal' has no cute function yet. Qt's 'void "
-        "QNativeIpcKey::move_internal(QNativeIpcKey &&other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QNativeIpcKey::move_internal(QNativeIpcKey &&other)
+    moved = QNativeIpcKey(other)
+    self.uglySide.call(
+        'ritual_ZN13QNativeIpcKey13move_internalEOS_', self._valueOf(moved),
+    )

@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtHttpServer/qhttpserverconfiguration.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN24QHttpServerConfigurationC1Ev": ["address"],
@@ -92,6 +92,18 @@
     ],
     "ritual_drop_QHttpServerConfiguration__QSpan_const_std_pair_QHostAddress_int": [
       "nothing", "address"
+    ],
+    "ritual_cute_http_config_set_whitelist": [
+      "nothing", "address", "address", "address", "long long"
+    ],
+    "ritual_cute_http_config_set_blacklist": [
+      "nothing", "address", "address", "address", "long long"
+    ],
+    "ritual_cute_http_config_whitelist": [
+      "long long", "address", "address", "address", "long long"
+    ],
+    "ritual_cute_http_config_blacklist": [
+      "long long", "address", "address", "address", "long long"
     ]
   }
 }

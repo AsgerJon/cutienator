@@ -6,7 +6,8 @@ QLocale binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost, save
 #  '_takeTerritory', 'territory', 'codeToTerritory', written by hand on
-#  2026-12-01 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-01, and '_createDayOfWeekList', 'weekdays', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Tuple
 
   from . import QCalendar, QDate, QDateTime, QLocalePrivate, QTime
 else:
@@ -48,7 +49,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocale that has a ritual and that Python can call
-  so far, 72 names in all: 'swap', 'language', 'script', 'country', 'name',
+  so far, 75 names in all: 'swap', 'language', 'script', 'country', 'name',
   'bcp47Name', 'nativeLanguageName', 'nativeTerritoryName',
   'nativeCountryName', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
   'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'toString',
@@ -63,8 +64,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   'codeToScript', 'languageToString', 'territoryToString', 'countryToString',
   'scriptToString', 'setDefault', 'c', 'system', 'matchingLocales',
   'countriesForLanguage', 'setNumberOptions', 'numberOptions', 'quoteString',
-  'createSeparatedList', 'equals', '__eq__', '__ne__'. It can be made from
-  Python, in 6 ways; see '__init__'.
+  'createSeparatedList', 'equals', '__eq__', '__ne__', 'territory',
+  'codeToTerritory', 'weekdays'. It can be made from Python, in 6 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +79,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QLocale::~QLocale()': the destructor: Python removes its C++
     QLocale by it, and has no other use for it.
-  - Qt's 'Territory QLocale::territory() const': gives a type Python has no
-    way to take yet.
   - Qt's 'short QLocale::toShort(QStringView s, bool *ok) const': takes in
     Python what 'short QLocale::toShort(const QString &s, bool *ok) const'
     takes.
@@ -162,9 +162,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - Qt's 'QString QLocale::toString(const QDateTime &dateTime, QStringView
     format) const': takes in Python what 'QString QLocale::toString(const
     QDateTime &dateTime, const QString &format) const' takes.
-  - Qt's 'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a list of
-    the enum 'Qt::DayOfWeek', which no class declares, so no class has the
-    rituals of its list.
   - Qt's 'QString QLocale::toCurrencyString(qulonglong a0, const QString
     &symbol) const': takes in Python what 'QString
     QLocale::toCurrencyString(qlonglong a0, const QString &symbol) const'
@@ -185,8 +182,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     int precision) const': takes in Python what 'QString
     QLocale::toCurrencyString(double a0, const QString &symbol, int
     precision) const' takes.
-  - Qt's 'Territory QLocale::codeToTerritory(QStringView territoryCode)':
-    gives a type Python has no way to take yet.
   - Qt's 'QString QLocale::quoteString(QStringView str, QuotationStyle style)
     const': takes in Python what 'QString QLocale::quoteString(const QString
     &str, QuotationStyle style) const' takes.
@@ -215,9 +210,12 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLocale back gives a copy the ritual made for Python,
     in a new cute QLocale.
-  - Each name of Qt's QLocale that has no cute function yet,
-    'codeToTerritory', 'territory', 'weekdays', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'territory' and 'codeToTerritory' are written by hand; see
+    '_takeTerritory'.
+  - Qt's 'weekdays' is written by hand: it gives a cute
+    'QList[Qt.DayOfWeek]', the list of an enum Qt declares in its namespace
+    'Qt' and in no class, on rituals of that list written by hand in this
+    class's ritual file; see '_createDayOfWeekList'.
   """
 
   #  The enums Qt writes inside QLocale, each a class in here as in C++, and
@@ -3957,17 +3955,46 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         self.uglySide.call('ritual_ZNK7QLocale9territoryEv'))
 
   @staticmethod
-  def weekdays(*__, **_) -> Never:
+  def _createDayOfWeekList() -> type:
     """
-    Qt's 'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a list of
-    the enum 'Qt::DayOfWeek', which no class declares, so no class has the
-    rituals of its list.
+    Completes and gives the class of Qt's 'QList<Qt::DayOfWeek>', which
+    'QList[Qt.DayOfWeek]' gives, on the rituals written by hand on
+    2026-12-07 in this class's ritual file. Qt declares the enum in its
+    namespace 'Qt' and in no class, so no class file completes this list
+    as the class files complete the lists of their own enums. Called at the
+    end of this file, and by 'weekdays', which needs it; completing it again
+    changes nothing.
     """
-    raise NotImplementedError(
-        "'QLocale.weekdays' has no cute function yet. Qt's "
-        "'QList<Qt::DayOfWeek> QLocale::weekdays() const': gives a list of "
-        "the enum 'Qt::DayOfWeek', which no class declares, so no class has "
-        "the rituals of its list.")
+    return QList.createSpecialization(
+        Qt.DayOfWeek, 'enum',
+        make='ritual_cute_day_of_week_list_make',
+        add='ritual_cute_day_of_week_list_add',
+        size='ritual_cute_day_of_week_list_size',
+        at='ritual_cute_day_of_week_list_at',
+        drop='ritual_cute_day_of_week_list_drop',
+    )
+
+  def weekdays(self) -> QList[Qt.DayOfWeek]:
+    """
+    Calls Qt's 'QList<Qt::DayOfWeek> QLocale::weekdays() const': the days
+    Qt counts as work days in this locale, as
+    'QLocale("en_US").weekdays()', Monday to Friday. Written by hand: the
+    list of an enum Qt declares in no class has rituals written by hand;
+    see '_createDayOfWeekList'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#weekdays
+
+    Returns
+    -------
+
+    QList[Qt.DayOfWeek]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element is the member of 'Qt.DayOfWeek' of the number Qt gave.
+    """
+    kind = QLocale._createDayOfWeekList()
+    #  QList<Qt::DayOfWeek> QLocale::weekdays() const
+    address = self.uglySide.call('ritual_ZNK7QLocale8weekdaysEv')
+    return kind._cuteOwning(address)
 
 
 #  Qt's 'QList<QLocale>': the list of QLocale, which 'QList[QLocale]' gives.
@@ -3980,3 +4007,8 @@ QList.createSpecialization(
     at='ritual_list_at_QLocale',
     drop='ritual_list_drop_QLocale',
 )
+
+
+#  Qt's 'QList<Qt::DayOfWeek>', which 'QList[Qt.DayOfWeek]' gives, completed
+#  here, beside the one function of QtCore giving it (by hand, 2026-12-07).
+QLocale._createDayOfWeekList()

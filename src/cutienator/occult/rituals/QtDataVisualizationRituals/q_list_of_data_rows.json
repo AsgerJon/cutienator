@@ -1,0 +1,39 @@
+{
+  "about": [
+    "Written by hand on 2026-12-07, whole: the rituals of the",
+    "rows of QtDataVisualization, QBarDataRow and",
+    "QSurfaceDataRow, and of the arrays of their addresses,",
+    "QBarDataArray and QSurfaceDataArray. See",
+    "q_list_of_data_rows.cpp."
+  ],
+  "sigils": {
+    "ritual_list_make_QBarDataItem": ["address"],
+    "ritual_list_add_QBarDataItem": ["nothing", "address", "address"],
+    "ritual_list_size_QBarDataItem": ["long long", "address"],
+    "ritual_list_at_QBarDataItem": ["address", "address", "long long"],
+    "ritual_list_drop_QBarDataItem": ["nothing", "address"],
+    "ritual_list_make_QList_QBarDataItem_ptr": ["address"],
+    "ritual_list_add_QList_QBarDataItem_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QList_QBarDataItem_ptr": ["long long", "address"],
+    "ritual_list_at_QList_QBarDataItem_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QList_QBarDataItem_ptr": ["nothing", "address"],
+    "ritual_list_make_QSurfaceDataItem": ["address"],
+    "ritual_list_add_QSurfaceDataItem": ["nothing", "address", "address"],
+    "ritual_list_size_QSurfaceDataItem": ["long long", "address"],
+    "ritual_list_at_QSurfaceDataItem": ["address", "address", "long long"],
+    "ritual_list_drop_QSurfaceDataItem": ["nothing", "address"],
+    "ritual_list_make_QList_QSurfaceDataItem_ptr": ["address"],
+    "ritual_list_add_QList_QSurfaceDataItem_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QList_QSurfaceDataItem_ptr": ["long long", "address"],
+    "ritual_list_at_QList_QSurfaceDataItem_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QList_QSurfaceDataItem_ptr": ["nothing", "address"]
+  }
+}

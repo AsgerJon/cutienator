@@ -4,7 +4,10 @@ QOAuth1 binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetworkAuth/qoauth1.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetworkAuth/qoauth1.h, Qt 6.12.0. Changes made here are lost, save
+#  '_readTextPair', 'clientCredentials', 'requestTokenCredentials',
+#  'tokenCredentials', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +22,7 @@ from ..QtNetwork import QNetworkAccessManager
 from . import QAbstractOAuth
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Sequence, Tuple
 
   from ..QtCore import QByteArray, QMetaObject, QUrl, QVariant
   from ..QtNetwork import QNetworkReply, QNetworkRequest
@@ -50,18 +53,19 @@ class QOAuth1(QAbstractOAuth):
   -----------
 
   Every function of Qt's QOAuth1 that has a ritual and that Python can call
-  so far, 32 names in all: 'metaObject', 'tr', 'clientSharedSecret',
-  'setClientSharedSecret', 'setClientCredentials', 'tokenSecret',
-  'setTokenSecret', 'setTokenCredentials', 'temporaryCredentialsUrl',
+  so far, 35 names in all: 'metaObject', 'tr', 'clientSharedSecret',
+  'setClientSharedSecret', 'clientCredentials', 'setClientCredentials',
+  'tokenSecret', 'setTokenSecret', 'tokenCredentials',
+  'setTokenCredentials', 'temporaryCredentialsUrl',
   'setTemporaryCredentialsUrl', 'tokenCredentialsUrl',
   'setTokenCredentialsUrl', 'signatureMethod', 'setSignatureMethod',
   'prepareRequest', 'head', 'get', 'post', 'put', 'deleteResource', 'grant',
   'continueGrantWithVerifier', 'signatureMethodChanged',
   'clientSharedSecretChanged', 'tokenSecretChanged',
   'temporaryCredentialsUrlChanged', 'tokenCredentialsUrlChanged',
-  'requestTemporaryCredentials', 'setup', 'nonce',
-  'generateAuthorizationHeader', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'requestTemporaryCredentials', 'requestTokenCredentials', 'setup',
+  'nonce', 'generateAuthorizationHeader', 'd_func'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,21 +74,12 @@ class QOAuth1(QAbstractOAuth):
     workings.
   - Qt's 'int QOAuth1::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'std::pair<QString, QString> QOAuth1::clientCredentials() const':
-    gives a type Python has no way to take yet.
   - Qt's 'void QOAuth1::setClientCredentials(const std::pair<QString,
     QString> &clientCredentials)': names 'std::pair<QString, QString>', which
     has no cute class yet.
-  - Qt's 'std::pair<QString, QString> QOAuth1::tokenCredentials() const':
-    gives a type Python has no way to take yet.
   - Qt's 'void QOAuth1::setTokenCredentials(const std::pair<QString, QString>
     &tokenCredentials)': names 'std::pair<QString, QString>', which has no
     cute class yet.
-  - Qt's 'QNetworkReply
-    *QOAuth1::requestTokenCredentials(QNetworkAccessManager::Operation
-    operation, const QUrl &url, const std::pair<QString, QString>
-    &temporaryToken, const QVariantMap &parameters)': names
-    'std::pair<QString, QString>', which has no cute class yet.
   - Qt's 'const QOAuth1Private *QOAuth1::d_func() const': takes in Python
     what 'QOAuth1Private *QOAuth1::d_func()' takes.
 
@@ -106,9 +101,13 @@ class QOAuth1(QAbstractOAuth):
   - Qt tells when it has removed the C++ QOAuth1. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QOAuth1 that has no cute function yet,
-    'clientCredentials', 'requestTokenCredentials', 'tokenCredentials', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's functions naming a std::pair<QString, QString>,
+    'clientCredentials', 'requestTokenCredentials', 'tokenCredentials', are
+    written by hand, on rituals written by hand reading and making Qt's
+    pair: a pair Qt gives is a tuple of two str, as
+    'oauth.clientCredentials()' is '("id", "secret")', and a pair Qt takes
+    is any sequence of two str, a tuple or a list; anything else is refused
+    with 'TypeError' and never reaches C++.
   """
 
   #  The enums Qt writes inside QOAuth1, each a class in here as in C++, and
@@ -517,6 +516,28 @@ class QOAuth1(QAbstractOAuth):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _readTextPair(address: int) -> Tuple[str, str]:
+    """
+    Gives the two texts of the std::pair<QString, QString> at 'address',
+    which a ritual of QOAuth1 made for Python, and removes the pair, also
+    where reading it fails. Written by hand, for 'clientCredentials' and
+    'tokenCredentials', on the rituals written by hand
+    'ritual_cute_o_auth1_pair_first' and 'ritual_cute_o_auth1_pair_second'.
+    """
+    try:
+      return (
+          Rituals.callFrom(
+              'QtNetworkAuth', 'ritual_cute_o_auth1_pair_first', address),
+          Rituals.callFrom(
+              'QtNetworkAuth', 'ritual_cute_o_auth1_pair_second', address),
+      )
+    finally:
+      Rituals.callFrom(
+          'QtNetworkAuth', 'ritual_drop_QOAuth1__std_pair_QString_QString',
+          address,
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1213,41 +1234,180 @@ class QOAuth1(QAbstractOAuth):
     from . import QOAuth1Private
     return QOAuth1Private._cuteAt(address)
 
-  @staticmethod
-  def clientCredentials(*__, **_) -> Never:
+  def clientCredentials(self) -> Tuple[str, str]:
     """
-    Qt's 'std::pair<QString, QString> QOAuth1::clientCredentials() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOAuth1.clientCredentials' has no cute function yet. Qt's "
-        "'std::pair<QString, QString> QOAuth1::clientCredentials() const': "
-        "gives a type Python has no way to take yet.")
+    Gives the client identifier and the client shared secret, as Qt's
+    'std::pair<QString, QString> QOAuth1::clientCredentials() const' gives
+    them: 'oauth.clientCredentials()' is '("id", "secret")'. Written by
+    hand: a std::pair has no cute class, so the pair the ritual of Qt's
+    function gives is read by two rituals written by hand, one for each of
+    its texts, and removed; see '_readTextPair'.
 
-  @staticmethod
-  def requestTokenCredentials(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qoauth1.html#clientCredentials
+
+    Returns
+    -------
+
+    Tuple[str, str]
+      The client identifier and the client shared secret, each a str.
+      Python's own: nothing of it stands for Qt's.
     """
-    Qt's 'QNetworkReply
+    #  std::pair<QString, QString> QOAuth1::clientCredentials() const
+    address = self.uglySide.call('ritual_ZNK7QOAuth117clientCredentialsEv')
+    return QOAuth1._readTextPair(address)
+
+  @overload(QNetworkAccessManager.Operation, QUrl, object)
+  def requestTokenCredentials(
+      self,
+      operation: QNetworkAccessManager.Operation,
+      url: QUrl,
+      temporaryToken: Sequence[str],
+  ) -> Optional[QNetworkReply]:
+    """
+    Asks the server for the token credentials with the parameters left
+    out, as Qt's 'QNetworkReply
     *QOAuth1::requestTokenCredentials(QNetworkAccessManager::Operation
     operation, const QUrl &url, const std::pair<QString, QString>
-    &temporaryToken, const QVariantMap &parameters)': names
-    'std::pair<QString, QString>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOAuth1.requestTokenCredentials' has no cute function yet. Qt's "
-        "'QNetworkReply "
-        "*QOAuth1::requestTokenCredentials(QNetworkAccessManager::Operation "
-        "operation, const QUrl &url, const std::pair<QString, QString> "
-        "&temporaryToken, const QVariantMap &parameters)': names "
-        "'std::pair<QString, QString>', which has no cute class yet.")
+    &temporaryToken, const QVariantMap &parameters)' does where they are:
+    a new 'QMap[str, QVariant]()' is passed on, as in Qt. Written by
+    hand, on the form taking the parameters, which says the rest.
 
-  @staticmethod
-  def tokenCredentials(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1.html#requestTokenCredentials
     """
-    Qt's 'std::pair<QString, QString> QOAuth1::tokenCredentials() const':
-    gives a type Python has no way to take yet.
+    from ..QtCore import QVariant
+    return self.requestTokenCredentials(
+        operation, url, temporaryToken, QMap[str, QVariant]())
+
+  @overload(QNetworkAccessManager.Operation, QUrl, object, object)
+  def requestTokenCredentials(
+      self,
+      operation: QNetworkAccessManager.Operation,
+      url: QUrl,
+      temporaryToken: Sequence[str],
+      parameters: QMap[str, QVariant],
+  ) -> Optional[QNetworkReply]:
     """
-    raise NotImplementedError(
-        "'QOAuth1.tokenCredentials' has no cute function yet. Qt's "
-        "'std::pair<QString, QString> QOAuth1::tokenCredentials() const': "
-        "gives a type Python has no way to take yet.")
+    Asks the server for the token credentials, as Qt's 'QNetworkReply
+    *QOAuth1::requestTokenCredentials(QNetworkAccessManager::Operation
+    operation, const QUrl &url, const std::pair<QString, QString>
+    &temporaryToken, const QVariantMap &parameters)' does:
+    'oauth.requestTokenCredentials(QNetworkAccessManager.Operation.
+    PostOperation, url, ("token", "secret"))'. Written by hand: a
+    std::pair has no cute class, so a ritual written by hand makes Qt's
+    pair of the two texts, which the ritual of Qt's function takes, and
+    which is removed after the call.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1.html#requestTokenCredentials
+
+    Parameters
+    ----------
+
+    operation : QNetworkAccessManager.Operation
+      Passed on as its number.
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    temporaryToken : Sequence[str]
+      The temporary token and its secret: any sequence of two str, as a
+      tuple or a list. Qt reads a C++ pair made of them for the call.
+
+    parameters : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, as worktoy's
+      'typeCast' makes it, and refused when a key or a value does not fit.
+      May be left out, as in Qt: a new 'QMap[str, QVariant]()' is then
+      passed on.
+
+    Returns
+    -------
+
+    Optional[QNetworkReply]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+
+    Raises
+    ------
+
+    TypeError
+      'temporaryToken' is no sequence of two (a str or bytes included,
+      which C++ takes for no pair), or holds anything but str. Nothing
+      reaches C++ then.
+
+    TypeException
+      'parameters' is no QMap[str, QVariant] and cannot be made one, as
+      None. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Sequence as SequenceType
+    from worktoy.utilities import typeCast
+    from worktoy.waitaminute import TypeException
+    from ..QtCore import QVariant
+    if isinstance(temporaryToken, (str, bytes, bytearray)) or not (
+        isinstance(temporaryToken, SequenceType)
+        and len(temporaryToken) == 2):
+      infoSpec = """Qt's 'QOAuth1::requestTokenCredentials' takes the
+      temporary token as a pair, a sequence of the token and its secret,
+      and %r is none."""
+      raise TypeError(' '.join((infoSpec % (temporaryToken,)).split()))
+    for text in temporaryToken:
+      if not isinstance(text, str):
+        infoSpec = """Qt's 'QOAuth1::requestTokenCredentials' takes the
+        token and its secret as text, a str, not a '%s'."""
+        info = infoSpec % type(text).__name__
+        raise TypeError(' '.join(info.split()))
+    #  The parameters are 'object' in the overload, and cast here as the
+    #  overloads of the generated functions cast them: ClassGenerator
+    #  keeps a decorator written by hand only where it stands on one line.
+    wanted = QMap[str, QVariant]
+    if not isinstance(parameters, wanted):
+      try:
+        parameters = typeCast(wanted, parameters)
+      except TypeError as typeError:
+        raise TypeException('parameters', parameters, wanted) from typeError
+    pair = Rituals.callFrom(
+        'QtNetworkAuth', 'ritual_cute_o_auth1_pair_make',
+        temporaryToken[0], temporaryToken[1],
+    )
+    try:
+      #  QNetworkReply
+      #      *QOAuth1::requestTokenCredentials(QNetworkAccessManager::
+      #      Operation operation, const QUrl &url, const std::pair<QString,
+      #      QString> &temporaryToken, const QVariantMap &parameters)
+      address = self.uglySide.call(
+          'ritual_ZN7QOAuth123requestTokenCredentialsEN21QNetworkAccessMa'
+          'nager9OperationERK4QUrlRKSt4pairI7QStringS6_ERK4QMapIS6_8QVari'
+          'antE',
+          operation.value, self._valueOf(url), pair,
+          self._valueOf(parameters),
+      )
+    finally:
+      Rituals.callFrom(
+          'QtNetworkAuth', 'ritual_drop_QOAuth1__std_pair_QString_QString',
+          pair,
+      )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  def tokenCredentials(self) -> Tuple[str, str]:
+    """
+    Gives the token and the token secret, as Qt's 'std::pair<QString,
+    QString> QOAuth1::tokenCredentials() const' gives them:
+    'oauth.tokenCredentials()' is '("token", "secret")'. Written by hand,
+    as 'clientCredentials'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoauth1.html#tokenCredentials
+
+    Returns
+    -------
+
+    Tuple[str, str]
+      The token and the token secret, each a str. Python's own: nothing of
+      it stands for Qt's.
+    """
+    #  std::pair<QString, QString> QOAuth1::tokenCredentials() const
+    address = self.uglySide.call('ritual_ZNK7QOAuth116tokenCredentialsEv')
+    return QOAuth1._readTextPair(address)

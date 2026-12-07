@@ -4,7 +4,11 @@ QShader binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/6.12.0/QtGui/rhi/qshader.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/6.12.0/QtGui/rhi/qshader.h, Qt 6.12.0. Changes made here are lost,
+#  save 'nativeResourceBindingMap',
+#  'separateToCombinedImageSamplerMappingList', 'setResourceBindingMap',
+#  'setSeparateToCombinedImageSamplerMappingList', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Dict, Mapping, Optional, Sequence, Tuple
 
   from ..QtCore import QByteArray, QDebug
   from . import QShaderCode, QShaderDescription, QShaderKey
@@ -52,9 +56,12 @@ class QShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShader that has a ritual and that Python can call
-  so far, 20 names in all: 'swap', 'detach', 'isValid', 'stage', 'setStage',
+  so far, 24 names in all: 'swap', 'detach', 'isValid', 'stage', 'setStage',
   'description', 'setDescription', 'availableShaders', 'shader', 'setShader',
-  'removeShader', 'serialized', 'fromSerialized', 'removeResourceBindingMap',
+  'removeShader', 'serialized', 'fromSerialized',
+  'nativeResourceBindingMap', 'setResourceBindingMap',
+  'removeResourceBindingMap', 'separateToCombinedImageSamplerMappingList',
+  'setSeparateToCombinedImageSamplerMappingList',
   'removeSeparateToCombinedImageSamplerMappingList', 'nativeShaderInfo',
   'setNativeShaderInfo', 'removeNativeShaderInfo', '__eq__', '__rlshift__'.
   It can be made from Python, in 2 ways; see '__init__'. The data members of
@@ -72,21 +79,6 @@ class QShader(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QShader::~QShader()': the destructor: Python removes its C++
     QShader by it, and has no other use for it.
-  - Qt's 'NativeResourceBindingMap QShader::nativeResourceBindingMap(const
-    QShaderKey &key) const': gives a type Python has no way to take yet.
-  - Qt's 'void QShader::setResourceBindingMap(const QShaderKey &key, const
-    NativeResourceBindingMap &map)': names
-    'QShader::NativeResourceBindingMap', which has no cute class yet.
-  - Qt's 'SeparateToCombinedImageSamplerMappingList
-    QShader::separateToCombinedImageSamplerMappingList(const QShaderKey &key)
-    const': gives a list of 'QShader::SeparateToCombinedImageSamplerMapping',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
-  - Qt's 'void QShader::setSeparateToCombinedImageSamplerMappingList(const
-    QShaderKey &key, const SeparateToCombinedImageSamplerMappingList &list)':
-    names a list of 'QShader::SeparateToCombinedImageSamplerMapping', whose
-    class has no rituals of that list, so its cute class makes no kind of
-    list of it.
 
   What to expect
   --------------
@@ -99,11 +91,13 @@ class QShader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QShader back gives a copy the ritual made for Python,
     in a new cute QShader.
-  - Each name of Qt's QShader that has no cute function yet,
-    'nativeResourceBindingMap', 'separateToCombinedImageSamplerMappingList',
-    'setResourceBindingMap', 'setSeparateToCombinedImageSamplerMappingList',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - 'nativeResourceBindingMap' gives a dict of Python of tuples, each
+    binding point with its two native ones, and 'setResourceBindingMap'
+    takes any mapping of such: Qt's NativeResourceBindingMap is a QMap of
+    std::pair, which no cute QMap holds.
+  - 'separateToCombinedImageSamplerMappingList' gives a cute
+    'QList[QShader.SeparateToCombinedImageSamplerMapping]', which is Qt's
+    SeparateToCombinedImageSamplerMappingList.
   """
 
   #  The enums Qt writes inside QShader, each a class in here as in C++, and
@@ -1226,67 +1220,259 @@ class QShader(CuteMixin, metaclass=MetaCute):
         self._valueOf(key),
     )
 
-  @staticmethod
-  def nativeResourceBindingMap(*__, **_) -> Never:
+  @overload(QShaderKey)
+  def nativeResourceBindingMap(
+      self,
+      key: QShaderKey,
+  ) -> Dict[int, Tuple[int, int]]:
     """
-    Qt's 'NativeResourceBindingMap QShader::nativeResourceBindingMap(const
-    QShaderKey &key) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShader.nativeResourceBindingMap' has no cute function yet. Qt's "
-        "'NativeResourceBindingMap QShader::nativeResourceBindingMap(const "
-        "QShaderKey &key) const': gives a type Python has no way to take "
-        "yet.")
+    Calls Qt's 'NativeResourceBindingMap QShader::nativeResourceBindingMap(
+    const QShaderKey &key) const': for each binding point of the shader,
+    the native binding point, or for a combined image sampler the native
+    binding points of its texture and of its sampler, -1 where there is
+    none. Written by hand: Qt's NativeResourceBindingMap is a QMap<int,
+    std::pair<int, int>>, and no cute QMap holds a std::pair, so a ritual
+    written by hand lays it out flat in a QList<int>, three numbers for
+    each key, of which the dict is made here.
 
-  @staticmethod
-  def separateToCombinedImageSamplerMappingList(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshader.html#nativeResourceBindingMap
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ QShaderKey, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Dict[int, Tuple[int, int]]
+      A dict of Python, each binding point, an int, with a tuple of its
+      two native binding points, in Qt's order, the lowest first; empty
+      where the shader has no map for the key. Changing it changes
+      nothing in the shader.
     """
-    Qt's 'SeparateToCombinedImageSamplerMappingList
+    from ..QtCore import QList
+    #  NativeResourceBindingMap QShader::nativeResourceBindingMap(const
+    #      QShaderKey &key) const
+    address = self.uglySide.call(
+        'ritual_cute_shader_native_resource_binding_map',
+        self._valueOf(key),
+    )
+    flat = [*QList[int]._cuteOwning(address)]
+    return {
+        flat[at]: (flat[at + 1], flat[at + 2])
+        for at in range(0, len(flat), 3)
+    }
+
+  @overload(QShaderKey)
+  def separateToCombinedImageSamplerMappingList(
+      self,
+      key: QShaderKey,
+  ) -> QList[SeparateToCombinedImageSamplerMapping]:
+    """
+    Calls Qt's 'SeparateToCombinedImageSamplerMappingList
     QShader::separateToCombinedImageSamplerMappingList(const QShaderKey &key)
-    const': gives a list of 'QShader::SeparateToCombinedImageSamplerMapping',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
-    """
-    raise NotImplementedError(
-        "'QShader.separateToCombinedImageSamplerMappingList' has no cute "
-        "function yet. Qt's 'SeparateToCombinedImageSamplerMappingList "
-        "QShader::separateToCombinedImageSamplerMappingList(const "
-        "QShaderKey &key) const': gives a list of "
-        "'QShader::SeparateToCombinedImageSamplerMapping', whose class has "
-        "no rituals of that list, so its cute class makes no kind of list "
-        "of it.")
+    const'. Written by hand: the cute list
+    'QList[QShader.SeparateToCombinedImageSamplerMapping]' is Qt's
+    SeparateToCombinedImageSamplerMappingList, whose rituals are written by
+    hand in the ritual file of QShader.
 
-  @staticmethod
-  def setResourceBindingMap(*__, **_) -> Never:
-    """
-    Qt's 'void QShader::setResourceBindingMap(const QShaderKey &key, const
-    NativeResourceBindingMap &map)': names
-    'QShader::NativeResourceBindingMap', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QShader.setResourceBindingMap' has no cute function yet. Qt's "
-        "'void QShader::setResourceBindingMap(const QShaderKey &key, const "
-        "NativeResourceBindingMap &map)': names "
-        "'QShader::NativeResourceBindingMap', which has no cute class yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshader.html
 
-  @staticmethod
-  def setSeparateToCombinedImageSamplerMappingList(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ QShaderKey, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[QShader.SeparateToCombinedImageSamplerMapping]
+      A new cute list around the copy Qt gave back. Python owns it, and
+      each element read from it is a new copy.
     """
-    Qt's 'void QShader::setSeparateToCombinedImageSamplerMappingList(const
-    QShaderKey &key, const SeparateToCombinedImageSamplerMappingList &list)':
-    names a list of 'QShader::SeparateToCombinedImageSamplerMapping', whose
-    class has no rituals of that list, so its cute class makes no kind of
-    list of it.
+    #  The cute list, completed here with its rituals written by hand
+    #  (ListExpert writes none for a class Qt writes inside another), as
+    #  the end of this file does, so that it is complete also where the
+    #  next class run has left that line out. Not in a helper of a name of
+    #  its own: the class run would put that into the first class inside
+    #  QShader.
+    tag = 'SeparateToCombinedImageSamplerMapping'
+    kind = QList.createSpecialization(
+        QShader.SeparateToCombinedImageSamplerMapping, 'value',
+        make='ritual_cute_list_make_%s' % tag,
+        add='ritual_cute_list_add_%s' % tag,
+        size='ritual_cute_list_size_%s' % tag,
+        at='ritual_cute_list_at_%s' % tag,
+        drop='ritual_drop_QShader__QShader_%sList' % tag,
+    )
+    #  SeparateToCombinedImageSamplerMappingList
+    #      QShader::separateToCombinedImageSamplerMappingList(const
+    #      QShaderKey &key) const
+    address = self.uglySide.call(
+        'ritual_ZNK7QShader41separateToCombinedImageSamplerMappingListERK10Q'
+        'ShaderKey',
+        self._valueOf(key),
+    )
+    return kind._cuteOwning(address)
+
+  def setResourceBindingMap(
+      self,
+      key: QShaderKey,
+      map: Mapping[int, Sequence[int]],
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QShader.setSeparateToCombinedImageSamplerMappingList' has no cute "
-        "function yet. Qt's 'void "
-        "QShader::setSeparateToCombinedImageSamplerMappingList(const "
-        "QShaderKey &key, const SeparateToCombinedImageSamplerMappingList "
-        "&list)': names a list of "
-        "'QShader::SeparateToCombinedImageSamplerMapping', whose class has "
-        "no rituals of that list, so its cute class makes no kind of list "
-        "of it.")
+    Calls Qt's 'void QShader::setResourceBindingMap(const QShaderKey &key,
+    const NativeResourceBindingMap &map)':
+    'shader.setResourceBindingMap(key, {0: (0, -1), 1: (2, 3)})'. Written
+    by hand: Qt's NativeResourceBindingMap is a QMap<int, std::pair<int,
+    int>>, and no cute QMap holds a std::pair, so the map goes to a ritual
+    written by hand laid out flat in a QList<int>, three numbers for each
+    key, of which it makes Qt's map.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshader.html#setResourceBindingMap
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ QShaderKey, which stays Python's
+      own.
+
+    map : Mapping[int, Sequence[int]]
+      The map: a dict, or any other mapping, of each binding point, an
+      int, to a sequence of two int, as a tuple or a list: the native
+      binding point, and the second one of a combined image sampler, -1
+      where there is none.
+
+    Raises
+    ------
+
+    TypeException
+      'key' is no QShaderKey, or 'map' is no mapping.
+
+    TypeError
+      A key is no int, or a value is no sequence of two int (a bool is no
+      int here).
+
+    OverflowError
+      A number does not fit in Qt's 'int'.
+
+    Nothing reaches C++ when one of these is raised, and the shader keeps
+    its map.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Mapping as MappingType
+    from collections.abc import Sequence as SequenceType
+    from ..QtCore import QList
+    from . import QShaderKey
+    if not isinstance(key, QShaderKey):
+      raise TypeException('key', key, QShaderKey)
+    if not isinstance(map, MappingType):
+      raise TypeException('map', map, dict)
+    flat = []
+    for binding, pair in map.items():
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QShader::setResourceBindingMap' takes for each
+        binding point a pair of two native binding points: %r, at %r, is
+        none."""
+        info = infoSpec % (pair, binding)
+        raise TypeError(' '.join(info.split()))
+      for number in (binding, *pair):
+        if isinstance(number, bool) or not isinstance(number, int):
+          infoSpec = """Qt's 'QShader::setResourceBindingMap' takes its
+          binding points as int, not a '%s' (%r)."""
+          info = infoSpec % (type(number).__name__, number)
+          raise TypeError(' '.join(info.split()))
+        if not -2 ** 31 <= number < 2 ** 31:
+          infoSpec = """Qt's 'QShader::setResourceBindingMap' takes its
+          binding points as Qt's 'int', which does not hold %d."""
+          raise OverflowError(' '.join((infoSpec % number).split()))
+        flat.append(number)
+    #  Held by a name until the ritual has run: a list made in the call
+    #  would go, and take its C++ list with it, before Qt reads it.
+    flatList = QList[int](flat)
+    #  void QShader::setResourceBindingMap(const QShaderKey &key, const
+    #      NativeResourceBindingMap &map)
+    self.uglySide.call(
+        'ritual_cute_shader_set_resource_binding_map',
+        self._valueOf(key), self._valueOf(flatList),
+    )
+
+  def setSeparateToCombinedImageSamplerMappingList(
+      self,
+      key: QShaderKey,
+      list: QList[SeparateToCombinedImageSamplerMapping],
+  ) -> None:
+    """
+    Calls Qt's 'void QShader::setSeparateToCombinedImageSamplerMappingList(
+    const QShaderKey &key, const SeparateToCombinedImageSamplerMappingList
+    &list)'. Written by hand: the cute list
+    'QList[QShader.SeparateToCombinedImageSamplerMapping]' is Qt's
+    SeparateToCombinedImageSamplerMappingList, whose rituals are written by
+    hand in the ritual file of QShader.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshader.html
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ QShaderKey, which stays Python's
+      own.
+
+    list : QList[QShader.SeparateToCombinedImageSamplerMapping]
+      Passed on as a value: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python of
+      QShader.SeparateToCombinedImageSamplerMapping is taken as well: the
+      cute list is made of it.
+
+    Raises
+    ------
+
+    TypeException
+      'key' is no QShaderKey, or 'list' is no such list, nor a list or
+      tuple whose every element is a
+      QShader.SeparateToCombinedImageSamplerMapping. Nothing reaches C++
+      then.
+    """
+    from . import QShaderKey
+    if not isinstance(key, QShaderKey):
+      raise TypeException('key', key, QShaderKey)
+    #  The cute list, completed here as in
+    #  'separateToCombinedImageSamplerMappingList', which says why.
+    tag = 'SeparateToCombinedImageSamplerMapping'
+    kind = QList.createSpecialization(
+        QShader.SeparateToCombinedImageSamplerMapping, 'value',
+        make='ritual_cute_list_make_%s' % tag,
+        add='ritual_cute_list_add_%s' % tag,
+        size='ritual_cute_list_size_%s' % tag,
+        at='ritual_cute_list_at_%s' % tag,
+        drop='ritual_drop_QShader__QShader_%sList' % tag,
+    )
+    mappings = list
+    if not isinstance(mappings, kind):
+      mappings = kind.__cast_as__(mappings)
+    if mappings is NotImplemented:
+      raise TypeException('list', list, kind)
+    #  void QShader::setSeparateToCombinedImageSamplerMappingList(const
+    #      QShaderKey &key, const SeparateToCombinedImageSamplerMappingList
+    #      &list)
+    self.uglySide.call(
+        'ritual_ZN7QShader44setSeparateToCombinedImageSamplerMappingListERK1'
+        '0QShaderKeyRK5QListINS_37SeparateToCombinedImageSamplerMappingEE',
+        self._valueOf(key), self._valueOf(mappings),
+    )
 
 
 #  Qt's 'QHash<QShader::Stage, QString>', which 'QHash[QShader.Stage, str]'
@@ -1303,4 +1489,20 @@ QHash.createSpecialization(
     has='ritual_map_has_QHash_QShader__Stage_QString',
     get='ritual_map_get_QHash_QShader__Stage_QString',
     drop='ritual_map_drop_QHash_QShader__Stage_QString',
+)
+
+#  Qt's 'SeparateToCombinedImageSamplerMappingList', the list of
+#  QShader::SeparateToCombinedImageSamplerMapping, which
+#  'QList[QShader.SeparateToCombinedImageSamplerMapping]' gives. It is
+#  completed here, by hand on 2026-12-07, so that there is one as soon as
+#  there can be a QShader::SeparateToCombinedImageSamplerMapping. Its
+#  rituals are written by hand in the ritual file of QShader.
+QList.createSpecialization(
+    QShader.SeparateToCombinedImageSamplerMapping, 'value',
+    make='ritual_cute_list_make_SeparateToCombinedImageSamplerMapping',
+    add='ritual_cute_list_add_SeparateToCombinedImageSamplerMapping',
+    size='ritual_cute_list_size_SeparateToCombinedImageSamplerMapping',
+    at='ritual_cute_list_at_SeparateToCombinedImageSamplerMapping',
+    drop='ritual_drop_QShader__QShader_'
+         'SeparateToCombinedImageSamplerMappingList',
 )

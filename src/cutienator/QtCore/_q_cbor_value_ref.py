@@ -4,7 +4,9 @@ QCborValueRef binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost, save 'tag',
+#  written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -58,7 +60,7 @@ class QCborValueRef(QCborValueConstRef):
   -----------
 
   Every function of Qt's QCborValueRef that has a ritual and that Python can
-  call so far, 42 names in all: '__getitem__', 'type', 'isInteger',
+  call so far, 43 names in all: '__getitem__', 'type', 'isInteger',
   'isByteArray', 'isString', 'isArray', 'isMap', 'isTag', 'isFalse',
   'isTrue', 'isBool', 'isNull', 'isUndefined', 'isDouble', 'isDateTime',
   'isUrl', 'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
@@ -66,8 +68,8 @@ class QCborValueRef(QCborValueConstRef):
   'toDouble', 'toByteArray', 'toString', 'toDateTime', 'toUrl',
   'toRegularExpression', 'toUuid', 'toArray', 'toMap', 'compare',
   'toVariant', 'toJsonValue', 'toCbor', 'toDiagnosticNotation', 'concrete',
-  'concreteType', 'assign'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'concreteType', 'assign', 'tag'. It can be made from Python, in 3 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +82,6 @@ class QCborValueRef(QCborValueConstRef):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCborValueRef &QCborValueRef::operator=(const QCborValueRef
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QCborValue QCborValueRef::operator QCborValue() const': an operator
-    Python has no name for.
-  - Qt's 'QCborTag QCborValueRef::tag(QCborTag defaultValue) const': names
-    the enum 'QCborTag', whose class cannot be named here.
   - Qt's 'const QCborValue QCborValueRef::operator[](const QString &key)
     const': takes in Python what 'QCborValueRef
     QCborValueRef::operator[](const QString &key)' takes.
@@ -110,6 +108,12 @@ class QCborValueRef(QCborValueConstRef):
     is as in C++.
   - A function giving a QCborValueRef back gives a copy the ritual made for
     Python, in a new cute QCborValueRef.
+  - Qt's 'QCborValue QCborValueRef::operator QCborValue() const' is
+    'QCborValue(ref)', a copy of the value made at once, and every function
+    taking a QCborValue takes a QCborValueRef as well, as in C++; see
+    'QCborValue.__init__'. Written by hand.
+  - A tag of CBOR, Qt's 'QCborTag', an enum with no names, is a whole
+    number from 0 to 2 ** 64 - 1, as in 'QCborValue.tag'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -992,6 +996,46 @@ class QCborValueRef(QCborValueConstRef):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  @overload(int)
+  def tag(self, defaultValue: int = 2 ** 64 - 1) -> int:
+    """
+    Calls Qt's 'QCborTag QCborValueRef::tag(QCborTag defaultValue) const'.
+    Written by hand on 2026-12-07: Qt's 'QCborTag' is an enum with no
+    names, a tag of CBOR of 64 bits, and is an int here, as in
+    'QCborValue.tag'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#tag
+
+    Parameters
+    ----------
+
+    defaultValue : int
+      The tag given back where the value is no tagged value. May be left
+      out, as in Qt: it is then Qt's 'QCborTag(-1)', 2 ** 64 - 1.
+
+    Returns
+    -------
+
+    int
+      The tag, from 0 to 2 ** 64 - 1; compare it with a member of
+      'QCborKnownTags' with '==', as in C++.
+
+    Raises
+    ------
+
+    TypeError
+      'defaultValue' is a bool or a member of an enum.
+
+    OverflowError
+      'defaultValue' is out of the range 0 to 2 ** 64 - 1.
+    """
+    number = QCborValue._cuteTagNumber('QCborValueRef::tag', defaultValue)
+    #  QCborTag QCborValueRef::tag(QCborTag defaultValue) const
+    return self.uglySide.call(
+        'ritual_ZNK13QCborValueRef3tagE8QCborTag', number,
+    )
 
   def __copy__(self) -> QCborValueRef:
     """

@@ -4,7 +4,9 @@ QAbstractOpenGLFunctionsPrivate binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are
+#  lost, save 'functionsBackend', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -48,11 +50,11 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractOpenGLFunctionsPrivate that has a ritual
-  and that Python can call so far, 3 names in all: 'insertExternalFunctions',
-  'removeExternalFunctions', 'get'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QAbstractOpenGLFunctionsPrivate
-  that Python can read are attributes, 2 in all: 'owningContext',
-  'initialized'; see the section 'NAMESPACE'.
+  and that Python can call so far, 4 names in all: 'insertExternalFunctions',
+  'removeExternalFunctions', 'get', 'functionsBackend'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAbstractOpenGLFunctionsPrivate that Python can read are attributes, 2 in
+  all: 'owningContext', 'initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,12 +63,6 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     'QAbstractOpenGLFunctionsPrivate::~QAbstractOpenGLFunctionsPrivate()':
     the destructor: Python removes its C++ QAbstractOpenGLFunctionsPrivate by
     it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  1 of the 7 functions Qt declares: 1 leans on
-  'QOpenGLFunctions_1_0_CoreBackend.
 
   What to expect
   --------------
@@ -80,9 +76,15 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QAbstractOpenGLFunctionsPrivate back gives a copy the
     ritual made for Python, in a new cute QAbstractOpenGLFunctionsPrivate.
-  - Each name of Qt's QAbstractOpenGLFunctionsPrivate that has no cute
-    function yet, 'functionsBackend', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'functionsBackend', which Qt's library has no name for, is
+    written by hand, on a hand ritual with Qt's code copied from Qt's
+    source (the function, and the 'init()' of each backend it makes):
+    'QAbstractOpenGLFunctionsPrivate.functionsBackend(context,
+    QOpenGLVersionFunctionsBackend.Version.OpenGL_3_3_Core)' gives the
+    cute QOpenGLFunctions_3_3_CoreBackend the context keeps, which holds
+    the context. A context that is no QOpenGLContext and a version that
+    is no member are refused with 'TypeException',
+    'OpenGLVersionBackendCount' with 'ValueError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,19 +383,70 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def functionsBackend(*__, **_) -> Never:
+  def functionsBackend(
+      context: QOpenGLContext,
+      v: QOpenGLVersionFunctionsBackend.Version,
+  ) -> Optional[QOpenGLVersionFunctionsBackend]:
     """
-    Qt's 'QOpenGLVersionFunctionsBackend
+    Calls Qt's 'QOpenGLVersionFunctionsBackend
     *QAbstractOpenGLFunctionsPrivate::functionsBackend(QOpenGLContext
-    *context, QOpenGLVersionFunctionsBackend::Version v)': leans on
-    'QOpenGLFunctions_1_0_CoreBackend::init()', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    *context, QOpenGLVersionFunctionsBackend::Version v)': gives the
+    backend of the version 'v' that 'context' keeps, made at the first ask
+    and given again after, the one Qt's own QOpenGLFunctions_* classes
+    take for that context. Written by hand on 2026-12-07, on a hand ritual
+    with Qt's code of the function, and of the 'init()' of each backend,
+    copied from Qt's source: Qt's library has no name for either.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractopenglfunctionsprivate.html
+
+    Parameters
+    ----------
+
+    context : QOpenGLContext
+      Passed on as the address of its C++ object, which keeps the backend.
+      A new backend asks it for the address of each function of OpenGL of
+      its version, which a context Qt has not created gives as None. Qt
+      keeps the context nowhere else, so Python owns it as before: it
+      goes when neither it nor a backend of it is held.
+
+    v : QOpenGLVersionFunctionsBackend.Version
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QOpenGLVersionFunctionsBackend]
+      The backend, as the cute class of the version, as
+      'QOpenGLFunctions_4_5_CoreBackend' for 'OpenGL_4_5_Core'. It is the
+      context's, which Qt removes with the context: the cute backend holds
+      the cute context. None where Qt is built for OpenGL ES 2, which has
+      no backends.
+
+    Raises
+    ------
+
+    TypeException
+      'context' is no QOpenGLContext (None among them: Qt asserts there is
+      one), or 'v' is no member of QOpenGLVersionFunctionsBackend.Version.
+
+    ValueError
+      'v' is 'OpenGLVersionBackendCount', the count of the versions,
+      which Qt marks as never reached.
     """
-    raise NotImplementedError(
-        "'QAbstractOpenGLFunctionsPrivate.functionsBackend' has no cute "
-        "function yet. Qt's 'QOpenGLVersionFunctionsBackend "
-        "*QAbstractOpenGLFunctionsPrivate::functionsBackend(QOpenGLContext "
-        "*context, QOpenGLVersionFunctionsBackend::Version v)': leans on "
-        "'QOpenGLFunctions_1_0_CoreBackend::init()', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    from . import QOpenGLVersionFunctionsStorage
+    QOpenGLVersionFunctionsStorage._refuseBackendArguments(context, v)
+    #  QOpenGLVersionFunctionsBackend
+    #      *QAbstractOpenGLFunctionsPrivate::functionsBackend(
+    #      QOpenGLContext *context, QOpenGLVersionFunctionsBackend::Version
+    #      v)
+    #  The address without '_addressOf', which would disown the context:
+    #  the backend lives inside the context and keeps no other hold of
+    #  it, so a context Python made is removed as before, once the cute
+    #  backend, which holds it, is gone too.
+    address = Rituals.callFrom(
+        'QtOpenGL', 'ritual_cute_functions_private_functions_backend',
+        context.uglySide.getAddress(), v.value,
+    )
+    return QOpenGLVersionFunctionsStorage._cuteBackendAt(
+        address, v, context)

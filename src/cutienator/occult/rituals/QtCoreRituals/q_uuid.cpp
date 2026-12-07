@@ -4,6 +4,9 @@
 //  runs again. Edited by hand on 2026-12-05: ritual_drop_QUuid__quint128
 //  wrapped in QT_SUPPORTS_INT128 like the rituals giving a quint128, since
 //  quint128 does not exist where that is not defined (MSVC on Windows).
+//  Edited by hand on 2026-12-07, at the end of the file:
+//  ritual_cute_uuid_id128_bytes_byte_array_view, for
+//  QByteArrayView.__init__.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtCore/quuid.h>
@@ -365,3 +368,16 @@ void ritual_drop_QUuid__quint128(quint128 *self) {
   delete self;
 }
 #endif  // defined(QT_SUPPORTS_INT128)
+
+//  Added by hand on 2026-12-07, for QByteArrayView.__init__: the
+//  QByteArrayView Qt's 'QByteArrayView QUuid::Id128Bytes::operator
+//  QByteArrayView() const' gives, the 16 bytes of the Id128Bytes, read
+//  where they are. Qt declares the operator 'explicit': C++ makes a
+//  QByteArrayView of an Id128Bytes only where it is asked to, as
+//  'QByteArrayView(id128)'. The cute QByteArrayView keeps the cute
+//  Id128Bytes for as long as it lives.
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_cute_uuid_id128_bytes_byte_array_view(
+    const QUuid::Id128Bytes *self) {
+  return new QByteArrayView(self->operator QByteArrayView());
+}

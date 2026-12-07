@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qquaternion.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 1. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Changes made here are lost, save
+//  'ritual_cute_quaternion_euler_angles', written by hand on 2026-12-06 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_QUATERNION)
 #include <QtGui/qquaternion.h>
@@ -535,6 +537,25 @@ extern "C" Q_DECL_EXPORT
 QQuaternion *ritual_ZN11QQuaternion15fromEulerAnglesENS_11EulerAnglesIfEE(
     const QQuaternion::EulerAngles<float> *angles) {
   return new QQuaternion(QQuaternion::fromEulerAngles(*angles));
+}
+
+//  Written by hand on 2026-12-06, for QQuaternion.eulerAngles: Qt's
+//  'EulerAngles<float> QQuaternion::eulerAngles() const'. The ritual as
+//  RitualGenerator would write it names the type as Qt's header does
+//  inside the class, 'EulerAngles<float>', which the compiler refuses
+//  outside it (no template named 'EulerAngles'): it is
+//  'QQuaternion::EulerAngles<float>', a struct of three floats. Python has
+//  no cute class for it, so the ritual writes its three members, pitch,
+//  yaw and roll, in the order Qt declares them, into the three floats at
+//  'angles'.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_quaternion_euler_angles(
+    const QQuaternion *self,
+    float *angles) {
+  const QQuaternion::EulerAngles<float> found = self->eulerAngles();
+  angles[0] = found.pitch;
+  angles[1] = found.yaw;
+  angles[2] = found.roll;
 }
 
 #endif  // !defined(QT_NO_QUATERNION)

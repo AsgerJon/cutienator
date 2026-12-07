@@ -319,6 +319,12 @@
     "ritual_get_11QStringView6m_size": ["long long", "address"],
     "ritual_set_11QStringView6m_size": ["nothing", "address", "long long"],
     "ritual_get_11QStringView6m_data": ["address", "address"],
-    "ritual_set_11QStringView6m_data": ["nothing", "address", "address"]
+    "ritual_set_11QStringView6m_data": ["nothing", "address", "address"],
+    "ritual_cute_string_view_std_u16string_view_data": [
+      "chars", "address"
+    ],
+    "ritual_cute_string_view_std_u16string_view_size": [
+      "long long", "address"
+    ]
   }
 }

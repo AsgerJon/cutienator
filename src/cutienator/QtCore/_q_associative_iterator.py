@@ -4,7 +4,9 @@ QAssociativeIterator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qassociativeiterable.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qassociativeiterable.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -26,15 +28,12 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAssociativeIterator that has a ritual and that
-  Python can call so far, 1 name in all: 'key'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'key'. It can be made from Python,
+  in 1 way, written by hand; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociation>
-    &&it)': takes a type Python has no way to hand over yet.
   - Qt's 'QVariantRef<QAssociativeIterator> QAssociativeIterator::value()
     const': gives a type Python has no way to take yet.
   - Qt's 'QVariantRef<QAssociativeIterator> QAssociativeIterator::operator*()
@@ -46,17 +45,26 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QAssociativeIterator is created at the first use, not by
-    'QAssociativeIterator(...)'.
+  - Qt's constructor
+    'QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociation>
+    &&it)' is written by hand, on rituals of its own:
+    'QAssociativeIterator(it)' takes a QAssociativeIterator or a
+    QtMetaContainerPrivate.AssociativeIterator, the classes of Qt built on
+    QIterator<QMetaAssociation>, and hands Qt a copy where C++ moves 'it'
+    in, so 'it' stays as it was. The C++ QAssociativeIterator is made at
+    once, by 'QAssociativeIterator(it)'; anything else is refused with
+    'TypeException'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QAssociativeIterator.
+  - Python never removes a C++ QAssociativeIterator a function of another
+    class hands it by its address. One 'QAssociativeIterator(it)' makes is
+    Python's own, removed by Qt's destructor when the cute object goes.
   - Each name of Qt's QAssociativeIterator that has no cute function yet,
-    '__init__', 'value', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'value', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,17 +124,66 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  def __init__(self, it: object) -> None:
     """
-    Qt's
+    Makes a QAssociativeIterator standing where another iterator of an
+    associative container stands, as Qt's
     'QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociation>
-    &&it)': takes a type Python has no way to hand over yet.
+    &&it)': 'QAssociativeIterator(it)'. Written by hand, on the rituals
+    'ritual_cute_associative_iterator_from_iterator' and
+    'ritual_cute_associative_iterator_from_meta_iterator'.
+
+    C++ takes any iterator built on QIterator<QMetaAssociation>, and so
+    does Python: a QAssociativeIterator or a
+    QtMetaContainerPrivate.AssociativeIterator. Where C++ moves 'it' in
+    and leaves it empty, Python hands Qt a copy, made by Qt's copy
+    constructor of QIterator<QMetaAssociation>, and 'it' stays as it was.
+
+    The C++ QAssociativeIterator is made here, at once, of 'it' as it
+    stands at the call. It is Python's own, removed by Qt's destructor
+    when the cute object goes. It stands in the container 'it' stands in,
+    which has to outlive it, as in C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterator.html#QAssociativeIterator
+
+    Parameters
+    ----------
+
+    it : object
+      A QAssociativeIterator or a
+      QtMetaContainerPrivate.AssociativeIterator. Qt reads a copy of it,
+      and the C++ object stays Python's own.
+
+    Raises
+    ------
+
+    TypeException
+      'it' is neither: C++ takes no other class for
+      QIterator<QMetaAssociation>.
     """
-    raise NotImplementedError(
-        "'QAssociativeIterator.__init__' has no cute function yet. Qt's "
-        "'QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociat"
-        "ion> &&it)': takes a type Python has no way to hand over yet.")
+    #  QAssociativeIterator::QAssociativeIterator(QIterator<QMetaAssociation>
+    #      &&it)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from worktoy.waitaminute import TypeException
+    from ..occult import Rituals
+    from . import QtMetaContainerPrivate
+    metaIterator = QtMetaContainerPrivate.AssociativeIterator
+    if isinstance(it, QAssociativeIterator):
+      ritual = 'ritual_cute_associative_iterator_from_iterator'
+    elif isinstance(it, metaIterator):
+      ritual = 'ritual_cute_associative_iterator_from_meta_iterator'
+    else:
+      raise TypeException('it', it, QAssociativeIterator, metaIterator)
+    self._noteCreation(QAssociativeIterator, lambda: Rituals.callFrom(
+        'QtCore', ritual, self._valueOf(it),
+    ))
+    #  Made at once, so that the copy is of 'it' as it stands now, and made
+    #  Python's own here: the class names no '__delete_ritual__', since a
+    #  C++ QAssociativeIterator another class hands out by its address is
+    #  not Python's to remove.
+    self.uglySide.setDeleteRitual('ritual_ZN20QAssociativeIteratorD1Ev')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

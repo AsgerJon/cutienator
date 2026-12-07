@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qfutureinterface.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 5. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-06:
+//  ritual_cute_future_set_continuation and
+//  ritual_cute_future_set_continuation_context, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(future)
 #if QT_CONFIG(future)
@@ -11,6 +14,7 @@
 #include <QtCore/qresultstore.h>
 #include <QtCore/qvariant.h>
 #include <functional>
+#include <memory>
 #include <QtCore/QFutureInterfaceBase>
 #include <QtCore/QVariant>
 #include <QtCore/qfuture.h>
@@ -653,6 +657,59 @@ QFutureInterfaceBase *ritual_ZN20QFutureInterfaceBase3getI7QStringEES_RK7QFuture
     const QFuture<QString> *future) {
   return new QFutureInterfaceBase(
       QFutureInterfaceBase::get<QString>(*future));
+}
+
+//  void QFutureInterfaceBase::setContinuation(std::function<void (const
+//      QFutureInterfaceBase &)> func, void *continuationFutureData,
+//      ContinuationType type), written by hand on 2026-12-06, for
+//  QFutureInterfaceBase.setContinuation: Qt's function with a functor of
+//  C++ around two functions of C that Python hands over. Qt calls the
+//  functor with the future that finished, in the thread that finished it,
+//  or at once where it has finished already; the functor calls 'call' with
+//  'key' and the address of that future. Qt keeps the functor until it is
+//  cleaned away ('cleanContinuation'), another is set, or the data of the
+//  future goes, and Python its function as long: 'drop' is called with
+//  'key' when the last copy of the functor goes, as the shared pointer
+//  counts the copies C++ makes on the way in and while Qt runs it.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_future_set_continuation(
+    QFutureInterfaceBase *self,
+    void (*call)(void *, const QFutureInterfaceBase *),
+    void (*drop)(void *),
+    void *key,
+    void *continuationFutureData,
+    QFutureInterfaceBase::ContinuationType type) {
+  std::shared_ptr<void> held(key, drop);
+  self->setContinuation(
+      [call, held](const QFutureInterfaceBase &parentData) {
+        call(held.get(), &parentData);
+      },
+      continuationFutureData, type);
+}
+
+//  void QFutureInterfaceBase::setContinuation(const QObject *context,
+//      std::function<void ()> func, const QVariant &continuationFuture,
+//      ContinuationType type), written by hand on 2026-12-06, for
+//  QFutureInterfaceBase.setContinuation: Qt's function with a functor of
+//  C++ around two functions of C that Python hands over, as above. Qt
+//  makes a slot object of the functor and calls it in the thread of
+//  'context', once the future has finished; the functor calls 'call' with
+//  'key'. Qt removes the slot object, and with it the functor, after the
+//  call or when 'context' goes, and 'drop' is called with 'key' when the
+//  last copy goes.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_future_set_continuation_context(
+    QFutureInterfaceBase *self,
+    const QObject *context,
+    void (*call)(void *),
+    void (*drop)(void *),
+    void *key,
+    const QVariant *continuationFuture,
+    QFutureInterfaceBase::ContinuationType type) {
+  std::shared_ptr<void> held(key, drop);
+  self->setContinuation(
+      context, [call, held]() { call(held.get()); },
+      *continuationFuture, type);
 }
 
 #endif  // QT_CONFIG(future)

@@ -108,6 +108,9 @@
     ],
     "ritual_callback_ZN17QRemoteObjectNode22registerExternalSchemaERK7QStringSt8functionIFv4QUrlEE": [
       "nothing", "address", "text", "address", "address"
+    ],
+    "ritual_cute_register_external_schema": [
+      "nothing", "address", "address", "address", "address", "text"
     ]
   }
 }

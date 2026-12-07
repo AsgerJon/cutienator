@@ -69,6 +69,13 @@
     ],
     "ritual_callback_ZN21QRemoteObjectHostBase12reverseProxyESt8functionIFb11QStringViewS1_EE": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_cute_host_proxy": [
+      "bool", "address", "address", "address", "address", "address",
+      "address"
+    ],
+    "ritual_cute_host_reverse_proxy": [
+      "bool", "address", "address", "address", "address"
     ]
   }
 }

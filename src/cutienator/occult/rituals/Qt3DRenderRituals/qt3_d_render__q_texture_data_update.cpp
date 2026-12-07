@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DRender/qtexturedataupdate.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DRender/qtexturedataupdate.h, Qt 6.12.0. Changes made here are lost,
+//  save ritual_cute_texture_data_update_set_data, written by hand on
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DRender/qtexturedataupdate.h>
 #include <Qt3DRender/Qt3DRender>
 
@@ -261,4 +263,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData(
     QSharedPointer<Qt3DRender::QTextureImageData> *self) {
   delete self;
+}
+
+//  Written by hand on 2026-12-06, for QTextureDataUpdate.setData: Qt's
+//  'void Qt3DRender::QTextureDataUpdate::setData(const QTextureImageDataPtr
+//  &data)' with the QSharedPointer Python hands over, as the ritual of
+//  RitualGenerator above, and with a pointer to none where Python hands
+//  None (no address), which that ritual would read through.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_texture_data_update_set_data(
+    Qt3DRender::QTextureDataUpdate *self,
+    const Qt3DRender::QTextureImageDataPtr *data) {
+  self->setData(data ? *data : Qt3DRender::QTextureImageDataPtr());
 }

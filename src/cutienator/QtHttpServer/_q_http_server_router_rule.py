@@ -6,8 +6,9 @@ QHttpServerRouterRule binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtHttpServer/qhttpserverrouterrule.h, Qt 6.12.0. Changes made here are
 #  lost, save '_findMetaType', '_findViewTraits', '_isMember',
-#  'bindCaptured', 'bindCapturedImpl', 'bind_front', written by hand on
-#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'bindCaptured', 'bindCapturedImpl', 'bind_front', 'createPathRegexp',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..QtCore import QtPrivate
 from . import QHttpServerRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Never, Optional, Tuple
+  from typing import Any, Callable, Iterable, Never, Optional, Tuple
 
   from ..QtCore import QObject, QRegularExpressionMatch
   from . import QHttpServerResponder, QHttpServerRouterRulePrivate
@@ -47,9 +48,9 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouterRule that has a ritual and that
-  Python can call so far, 5 names in all: 'd_func', 'contextObject', 'exec',
-  'hasValidMethods', 'matches'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 6 names in all: 'd_func', 'contextObject', 'exec',
+  'hasValidMethods', 'createPathRegexp', 'matches'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,10 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ QHttpServerRouterRule.
   - Qt's 'bool
     QHttpServerRouterRule::createPathRegexp(std::initializer_list<QMetaType>
-    metaTypes, const QHash<QMetaType, QString> &converters)': takes a type
-    Python has no way to hand over yet.
+    metaTypes, const QHash<QMetaType, QString> &converters)': its ritual is
+    not called: a std::initializer_list is made in C++ only of a list
+    written out in the code, and 'createPathRegexp' is written by hand on a
+    ritual written by hand, which holds one for each length.
 
   What has no ritual
   ------------------
@@ -80,9 +83,14 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHttpServerRouterRule.
-  - Each name of Qt's QHttpServerRouterRule that has no cute function yet,
-    'createPathRegexp', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'createPathRegexp', taking a list in braces of C++, is written by
+    hand, on a ritual written by hand: the list is any iterable of
+    QMetaType objects, at most 64 of them, and the converters a
+    QHash[QMetaType, str] or a list of pairs one is made of, as
+    'rule.createPathRegexp([QMetaType.fromType(int)],
+    router.converters())'. Anything else is refused with 'TypeException'
+    or 'TypeError', more than 64 types with 'ValueError', and never reaches
+    C++.
   - Qt's templates taking a handler, 'bindCaptured' and its inner step
     'bindCapturedImpl', are written by hand, in Python on the cute
     functions of QRegularExpressionMatch and QVariant and on no ritual:
@@ -867,17 +875,100 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
       raise TypeException('f', f, Callable)
     return functools.partial(f, *args)
 
-  @staticmethod
-  def createPathRegexp(*__, **_) -> Never:
+  @overload(object, object)
+  def createPathRegexp(
+      self,
+      metaTypes: Iterable[QMetaType],
+      converters: QHash[QMetaType, str],
+  ) -> bool:
     """
-    Qt's 'bool
+    Writes the regular expression requests are matched by, of the path
+    pattern of the rule, the types of the pieces of the path and the
+    converters of a router, as Qt's 'bool
     QHttpServerRouterRule::createPathRegexp(std::initializer_list<QMetaType>
-    metaTypes, const QHash<QMetaType, QString> &converters)': takes a type
-    Python has no way to hand over yet.
+    metaTypes, const QHash<QMetaType, QString> &converters)' does, which
+    'QHttpServerRouter.addRuleImpl' calls. Written by hand: the list in
+    braces of C++ is any iterable of QMetaType objects, and a ritual
+    written by hand runs Qt's function with a list written out in C++:
+
+      rule.createPathRegexp(
+          [QMetaType.fromType(int)], router.converters())
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverrouterrule.html#createPathRegexp
+
+    Parameters
+    ----------
+
+    metaTypes : Iterable[QMetaType]
+      A list, a tuple, a generator or any other iterable of Python, holding
+      QMetaType objects and nothing else, at most 64 of them: the type of
+      each '<arg>' of the path, in order. A QMetaType of 'void' stands for
+      no piece of a path.
+
+    converters : QHash[QMetaType, str]
+      The regular expression of each type, as 'QHttpServerRouter.converters'
+      gives them: a QHash[QMetaType, str], or a list or a tuple of pairs, a
+      QMetaType and its text, or a dict, of which one is made for the call
+      (a QMetaType is no key of a dict of Python, so only an empty dict
+      gets that far). Qt reads it, and it stays Python's own.
+
+    Returns
+    -------
+
+    bool
+      Qt's answer: True where it wrote the expression; False where a type
+      has no converter, or the path has an '<arg>' no type fills, and the
+      rule then keeps the expression it had.
+
+    Raises
+    ------
+
+    TypeException
+      'metaTypes' is no iterable, or holds something that is no QMetaType;
+      or 'converters' is no map of QMetaType to text and nothing one can be
+      made of.
+
+    TypeError
+      A pair of 'converters' is no QMetaType and text.
+
+    ValueError
+      More than 64 types are given: C++ makes the list Qt takes only of
+      types written out in the code, and the ritual holds one written out
+      for each length up to 64.
+
+    Nothing reaches C++ when one of these is raised.
     """
-    raise NotImplementedError(
-        "'QHttpServerRouterRule.createPathRegexp' has no cute function yet. "
-        "Qt's 'bool "
-        "QHttpServerRouterRule::createPathRegexp(std::initializer_list<QMeta"
-        "Type> metaTypes, const QHash<QMetaType, QString> &converters)': "
-        "takes a type Python has no way to hand over yet.")
+    import ctypes
+    from collections.abc import Iterable
+    from worktoy.waitaminute import TypeException
+    from ..QtCore import QHash, QMetaType
+    try:
+      iterator = iter(metaTypes)
+    except TypeError as typeError:
+      raise TypeException('metaTypes', metaTypes, Iterable) from typeError
+    #  Read apart from 'iter': what the iterable raises itself is its own.
+    types = [*iterator]
+    for index, metaType in enumerate(types):
+      if not isinstance(metaType, QMetaType):
+        raise TypeException('metaTypes[%d]' % index, metaType, QMetaType)
+    #  As many as the ritual has a list written out for:
+    #  'cuteMostPathTypes' of its ritual file.
+    if len(types) > 64:
+      infoSpec = """Qt's 'createPathRegexp' takes the types as a list
+      written out in C++, which the ritual has for up to 64 types, and %d
+      are given."""
+      raise ValueError(' '.join((infoSpec % len(types)).split()))
+    converterMap = QHash[QMetaType, str]
+    if not isinstance(converters, converterMap):
+      if not isinstance(converters, (dict, list, tuple)):
+        raise TypeException('converters', converters, converterMap)
+      converters = converterMap(converters)
+    #  The ritual takes the addresses of the QMetaType objects, as an
+    #  array, and their count. 'types' holds the objects until it has run.
+    addresses = [self._valueOf(metaType) for metaType in types]
+    array = (ctypes.c_void_p * len(addresses))(*addresses)
+    return self.uglySide.call(
+        'ritual_cute_http_rule_create_path_regexp',
+        ctypes.addressof(array), len(addresses), self._valueOf(converters),
+    )

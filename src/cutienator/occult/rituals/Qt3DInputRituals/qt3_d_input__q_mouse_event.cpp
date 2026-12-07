@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DInput/qmouseevent.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DInput/qmouseevent.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_input_mouse_event, written by hand on 2026-12-06 and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DInput/qmouseevent.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -259,6 +261,21 @@ QString *ritual_ZN9Qt3DInput11QMouseEvent2trEPKcS2_i(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9Qt3DInput11QMouseEventD1Ev(Qt3DInput::QMouseEvent *self) {
   delete self;
+}
+
+//  Qt3DInput::QMouseEvent::QMouseEvent(const ::QMouseEvent &e), written by
+//  hand on 2026-12-06. The compiler refused the ritual RitualGenerator
+//  wrote: no matching constructor for initialization of
+//  'CuteQt3DInput_QMouseEvent'. Inside the namespace Qt3DInput the name
+//  QMouseEvent is the class itself, a QObject the constructor does not
+//  take; Qt's header means the event of QtGui, of the global namespace,
+//  and says so by 'QT_PREPEND_NAMESPACE(QMouseEvent)'. Here it is written
+//  '::QMouseEvent'. Qt's constructor keeps a copy of the event (its
+//  'clone()'), so Python keeps its own.
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QMouseEvent *ritual_cute_input_mouse_event(
+    const ::QMouseEvent *e) {
+  return new CuteQt3DInput_QMouseEvent(*e);
 }
 
 //  int Qt3DInput::QMouseEvent::x() const

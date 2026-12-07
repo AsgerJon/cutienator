@@ -4,7 +4,9 @@ QtTaskTree::Do binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+#  'children', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,8 +30,8 @@ class Do(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::Do that has a ritual and that Python can
-  call so far, 1 name in all: 'swap'. It can be made from Python, in 1 way;
-  see '__init__'.
+  call so far, 2 names in all: 'swap', 'children'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,10 +49,9 @@ class Do(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 11 functions Qt declares: 2 written with the class 'QtTaskTree; 2
-  leans on 'QExplicitlySharedDataPointer<QtTaskTree; 1 Qt's library has no
-  name for it, and its code in Qt's source does not compile apart from its
-  file.
+  4 of the 11 functions Qt declares: 2 written with the class 'QtTaskTree; 2
+  leans on 'QExplicitlySharedDataPointer<QtTaskTree. 'children', which Qt's
+  library has no name for, has a ritual written by hand.
 
   What to expect
   --------------
@@ -63,9 +64,9 @@ class Do(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtTaskTree::Do.
-  - Each name of Qt's QtTaskTree::Do that has no cute function yet,
-    'children', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's private 'children', which its library carries under no name, is
+    written by hand: a ritual written by hand calls a copy of Qt's code,
+    and 'item.children()' gives a copy of the item, which Python owns.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,17 +169,29 @@ class Do(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QtTaskTree2Do4swapERS0_', self._addressOf(other),
     )
 
-  @staticmethod
-  def children(*__, **_) -> Never:
+  def children(self) -> QtTaskTree.GroupItem:
     """
-    Qt's 'GroupItem QtTaskTree::Do::children() const': Qt's library has no
-    name for it, and its code in Qt's source does not compile apart from its
-    file: member access into incomplete type 'constT' (aka
-    'QtTaskTree::DoPrivate').
+    Calls Qt's 'GroupItem QtTaskTree::Do::children() const', which gives the
+    items the 'Do' was made of, as one item. Written by hand: the function is
+    private, and Qt's library has no name for it, so the ritual
+    'ritual_cute_do_children', written by hand, calls a copy of Qt's code,
+    which stands after the copy of Qt's private class 'DoPrivate' in the
+    ritual file, as it holds what it reads.
+
+    Qt's own words: Qt documents no private function.
+
+    Returns
+    -------
+
+    QtTaskTree.GroupItem
+      A new cute QtTaskTree::GroupItem around the copy the ritual made.
+      Python owns it, and removes it by 'ritual_cute_group_item_drop', the
+      ritual of QtTaskTree::Group for a QtTaskTree::GroupItem Python
+      owns.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.Do.children' has no cute function yet. Qt's 'GroupItem "
-        "QtTaskTree::Do::children() const': Qt's library has no name for "
-        "it, and its code in Qt's source does not compile apart from its "
-        "file: member access into incomplete type 'constT' (aka "
-        "'QtTaskTree::DoPrivate').")
+    #  GroupItem QtTaskTree::Do::children() const
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from . import QtTaskTree
+    address = self.uglySide.call('ritual_cute_do_children')
+    return QtTaskTree.Group._ownGroupItem(address)

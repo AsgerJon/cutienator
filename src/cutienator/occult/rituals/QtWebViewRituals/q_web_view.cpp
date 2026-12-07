@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWebView/qwebview.h, Qt 6.12.0. Changes made here are lost.
+//  QtWebView/qwebview.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_web_view_run_java_script, written by hand on 2026-12-06 and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebView/qwebview.h>
 #include <QtCore/qstring.h>
@@ -8,7 +10,9 @@
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qvariant.h>
 #include <cstring>
+#include <memory>
 
 //  Only a class built on QWebView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -729,6 +733,33 @@ void ritual_ZN8QWebView13runJavaScriptERK7QStringRKSt8functionIFvRK8QVariantEE(
     const QString *script,
     const std::function<void (const QVariant &)> *resultCallback) {
   self->runJavaScript(*script, *resultCallback);
+}
+
+//  Written by hand on 2026-12-06, for QWebView.runJavaScript: Qt's function
+//  with a functor of C++ around two functions of C that Python hands over,
+//  or with no function, as Qt's default, where 'call' is none. Qt calls the
+//  functor with the result of the script once it has run; it calls 'call'
+//  with 'key' and the address of the result, which Python copies for its
+//  function and leaves; while Python keeps an exception, it calls no
+//  function and makes no copy. Qt keeps the functor until then, and Python
+//  its function as long: 'drop' is called with 'key' when the last copy of
+//  the functor goes; the shared pointer counts the copies, as C++ copies the
+//  functor on its way in.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_web_view_run_java_script(
+    QWebView *self,
+    const QString *script,
+    void (*call)(void *, const QVariant *),
+    void (*drop)(void *),
+    void *key) {
+  if (!call) {
+    self->runJavaScript(*script);
+    return;
+  }
+  std::shared_ptr<void> held(key, drop);
+  self->runJavaScript(*script, [call, held](const QVariant &result) {
+    call(held.get(), &result);
+  });
 }
 
 //  void QWebView::setHttpUserAgentString(const QString &httpUserAgent)

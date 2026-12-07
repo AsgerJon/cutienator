@@ -863,6 +863,21 @@ class ClassGenerator:
     self.getFunctions()
     return self.__unsupported_names__
 
+  def getKeptNames(self) -> Tuple[str, ...]:
+    """
+    Gives the names whose functions a hand wrote and keeps in the class
+    file of the folder of 'setKeptFolder', as the heading of that file
+    names them: "save '__bytes__', written by hand on ... and kept by
+    hand". 'write' puts the hand's functions at each of these names in
+    the place of what is written here; see '_keepByHand'. No name for a
+    class Qt writes inside another, whose functions no hand keeps, nor
+    where no folder is set or its file keeps nothing.
+    """
+    if self.isNested():
+      return ()
+    found = self._readKept()
+    return () if found is None else found[3]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1709,7 +1724,9 @@ class ClassGenerator:
       #  'QFile.exists(fileName)', both are written under that name, the
       #  one called on the class with '@staticmethod', as Qt declares
       #  them. worktoy reaches the first through an object and the
-      #  second through the class.
+      #  second through the class; for a call through an object that
+      #  only the second takes, as C++ allows, 'ClassText' writes a
+      #  bound twin of it; see 'ClassText._findTwins'.
       #  A call an earlier function of the name takes already is not
       #  taken again. A function called on an object and one called on
       #  the class never take the same call, so each kind is looked at
@@ -2167,6 +2184,40 @@ class ClassGenerator:
       found.append((match.start(), end))
     return found
 
+  def _readKept(self) -> Optional[Tuple[str, str, str, List[str]]]:
+    """
+    Reads the class file of the folder of 'setKeptFolder', for what a
+    hand keeps in it: None where no folder is set, the folder has no
+    file of the class, or the heading of the file keeps nothing.
+
+    Returns
+    -------
+
+    Optional[Tuple[str, str, str, List[str]]]
+      The path of the file, its text, its heading (all before 'from
+      __future__ import annotations'), and the names the heading keeps,
+      in the order it names them.
+    """
+    folder = self.__kept_folder__
+    if folder is None:
+      return None
+    path = os.path.join(
+        folder, self.getPartName(), os.path.basename(self.getClassFile()))
+    if not os.path.isfile(path):
+      return None
+    with open(path) as file:
+      kept = file.read()
+    marker = 'from __future__ import annotations'
+    head = kept.partition(marker)[0]
+    said = ' '.join(
+        line.lstrip('#').strip() for line in head.split('\n')
+        if line.startswith('#'))
+    found = re.search(r"save (.+?), written by hand on \S+ and kept by hand",
+                      said)
+    if found is None:
+      return None
+    return path, kept, head, re.findall(r"'([^']+)'", found.group(1))
+
   def _keepByHand(self, text: str) -> str:
     """
     Gives the text of the class file with each function a hand wrote and
@@ -2181,29 +2232,15 @@ class ClassGenerator:
     ValueError
       The heading names a function the file does not hold.
     """
-    folder = self.__kept_folder__
-    if folder is None:
-      return text
-    path = os.path.join(
-        folder, self.getPartName(), os.path.basename(self.getClassFile()))
-    if not os.path.isfile(path):
-      return text
-    with open(path) as file:
-      kept = file.read()
-    marker = 'from __future__ import annotations'
-    head = kept.partition(marker)[0]
-    said = ' '.join(
-        line.lstrip('#').strip() for line in head.split('\n')
-        if line.startswith('#'))
-    found = re.search(r"save (.+?), written by hand on \S+ and kept by hand",
-                      said)
+    found = self._readKept()
     if found is None:
       return text
+    path, kept, head, keptNames = found
     #  Where the next function the generator wrote nothing at goes: after
     #  the banner of the section 'Python API', each after the one before,
     #  in the order the heading names them.
     added = None  # type: Optional[int]
-    for name in re.findall(r"'([^']+)'", found.group(1)):
+    for name in keptNames:
       blocks = self._findBlocks(kept, name)
       if not blocks:
         infoSpec = """The heading of '%s' keeps '%s' by hand, and the
@@ -2235,7 +2272,7 @@ class ClassGenerator:
     #  at the top as the file of the generator brings in its own.
     marker = 'from __future__ import annotations\n'
     handWritten = ''.join(
-        kept[start:end] for name in re.findall(r"'([^']+)'", found.group(1))
+        kept[start:end] for name in keptNames
         for start, end in self._findBlocks(kept, name))
     for module in ('ctypes', 'os'):
       line = 'import %s\n' % module

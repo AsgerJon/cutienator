@@ -4,7 +4,9 @@ QtPrivate::ExceptionStore binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost, save
+#  'exception', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QException
 else:
@@ -39,17 +41,15 @@ class ExceptionStore(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::ExceptionStore that has a ritual and that
-  Python can call so far, 4 names in all: 'setException', 'hasException',
-  'throwPossibleException', 'rethrowException'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'setException', 'hasException',
+  'throwPossibleException', 'rethrowException', 'exception'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QtPrivate::ExceptionStore::setException(std::exception_ptr
     e)': takes a type Python has no way to hand over yet.
-  - Qt's 'std::exception_ptr QtPrivate::ExceptionStore::exception() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QtPrivate::ExceptionStore::~ExceptionStore()': the destructor:
     Python removes its C++ QtPrivate::ExceptionStore by it, and has no other
     use for it.
@@ -66,9 +66,11 @@ class ExceptionStore(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::ExceptionStore back gives a copy the
     ritual made for Python, in a new cute QtPrivate::ExceptionStore.
-  - Each name of Qt's QtPrivate::ExceptionStore that has no cute function
-    yet, 'exception', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Qt's 'exception', which gives a 'std::exception_ptr', is written by
+    hand, on the hand ritual 'ritual_cute_exception_store_exception': it
+    gives the exception the store holds, a copy Python owns, as a cute
+    QException of its own class, or None where it holds none; see
+    'exception'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,13 +247,40 @@ class ExceptionStore(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK9QtPrivate14ExceptionStore16rethrowExceptionEv',
     )
 
-  @staticmethod
-  def exception(*__, **_) -> Never:
+  def exception(self) -> Optional[QException]:
     """
-    Qt's 'std::exception_ptr QtPrivate::ExceptionStore::exception() const':
-    gives a type Python has no way to take yet.
+    Gives the exception the store holds, as Qt's 'std::exception_ptr
+    QtPrivate::ExceptionStore::exception() const'. Written by hand, on the
+    hand ritual 'ritual_cute_exception_store_exception': a
+    'std::exception_ptr' is C++'s pointer to an exception, which in Python
+    is the exception object itself. C++ opens one only by throwing it
+    again, which the ritual does and catches at once.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-exceptionstore.html#exception
+
+    Returns
+    -------
+
+    Optional[QException]
+      None where the store holds no exception. A QException as the copy
+      Qt's 'clone' makes of it, in a new cute object of its class,
+      QUnhandledException for one, QException for any other; Python owns
+      it. An exception of C++ that is no QException comes in a new
+      QUnhandledException holding it, as Qt's QtConcurrent wraps such an
+      exception.
     """
-    raise NotImplementedError(
-        "'QtPrivate.ExceptionStore.exception' has no cute function yet. "
-        "Qt's 'std::exception_ptr QtPrivate::ExceptionStore::exception() "
-        "const': gives a type Python has no way to take yet.")
+    import ctypes
+    unhandled = ctypes.c_bool(False)
+    #  std::exception_ptr QtPrivate::ExceptionStore::exception() const
+    address = self.uglySide.call(
+        'ritual_cute_exception_store_exception',
+        ctypes.addressof(unhandled),
+    )
+    if address is None:
+      return None
+    if unhandled.value:
+      from . import QUnhandledException
+      return QUnhandledException._cuteOwning(address)
+    from . import QException
+    return QException._cuteOwning(address)

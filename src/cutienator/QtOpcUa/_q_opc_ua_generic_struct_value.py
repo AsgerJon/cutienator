@@ -4,7 +4,9 @@ QOpcUaGenericStructValue binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpcUa/qopcuagenericstructvalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpcUa/qopcuagenericstructvalue.h, Qt 6.12.0. Changes made here are lost,
+#  save 'fieldsRef', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,8 +19,6 @@ from ..occult import Rituals
 from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDebug, QVariant
   from . import QOpcUaStructureDefinition
 else:
@@ -43,10 +43,10 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaGenericStructValue that has a ritual and that
-  Python can call so far, 13 names in all: 'swap', 'typeName', 'setTypeName',
+  Python can call so far, 14 names in all: 'swap', 'typeName', 'setTypeName',
   'typeId', 'setTypeId', 'structureDefinition', 'setStructureDefinition',
-  'fields', 'setFields', 'toString', '__rlshift__', '__eq__', '__ne__'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  'fields', 'setFields', 'toString', '__rlshift__', '__eq__', '__ne__',
+  'fieldsRef'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +65,6 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QOpcUaGenericStructValue::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'QHash<QString, QVariant> &QOpcUaGenericStructValue::fieldsRef()':
-    gives 'QHash<QString, QVariant>', which has no cute class yet.
 
   What to expect
   --------------
@@ -80,9 +78,16 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaGenericStructValue back gives a copy the ritual
     made for Python, in a new cute QOpcUaGenericStructValue.
-  - Each name of Qt's QOpcUaGenericStructValue that has no cute function yet,
-    'fieldsRef', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Qt's 'fieldsRef' is written by hand: it gives the cute
+    'QHash[str, QVariant]' standing for the map this object holds, not a
+    copy, and a change made through it changes this object, as C++'s
+    reference does. As in C++: a copy of a QOpcUaGenericStructValue
+    shares what it holds with the one it was copied from until one of the
+    two is changed by a function of its own, as 'setFields', and Qt's
+    'fieldsRef' does not part them first, so a change made through the
+    map is seen by every copy still sharing it. After this object was
+    changed so, a map asked for before stands for what the copies hold, and
+    must not be used once they are gone.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,14 +606,28 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
         self._addressOf(other),
     )
 
-  @staticmethod
-  def fieldsRef(*__, **_) -> Never:
+  def fieldsRef(self) -> QHash[str, QVariant]:
     """
-    Qt's 'QHash<QString, QVariant> &QOpcUaGenericStructValue::fieldsRef()':
-    gives 'QHash<QString, QVariant>', which has no cute class yet.
+    Calls Qt's 'QHash<QString, QVariant>
+    &QOpcUaGenericStructValue::fieldsRef()'. Written by hand on 2026-12-07:
+    Qt gives the map this object holds, not a copy, and so does this
+    function.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuagenericstructvalue.html#fieldsRef
+
+    Returns
+    -------
+
+    QHash[str, QVariant]
+      The cute map standing for the map this QOpcUaGenericStructValue holds
+      itself: a change made through it, as 'insert', changes this
+      QOpcUaGenericStructValue, and every copy still sharing what it holds,
+      as in C++. It keeps this object alive while it is held, and Python
+      never removes the C++ map.
     """
-    raise NotImplementedError(
-        "'QOpcUaGenericStructValue.fieldsRef' has no cute function yet. "
-        "Qt's 'QHash<QString, QVariant> "
-        "&QOpcUaGenericStructValue::fieldsRef()': gives 'QHash<QString, "
-        "QVariant>', which has no cute class yet.")
+    #  QHash<QString, QVariant> &QOpcUaGenericStructValue::fieldsRef()
+    address = self.uglySide.call(
+        'ritual_ZN24QOpcUaGenericStructValue9fieldsRefEv',
+    )
+    return QHash[str, QVariant]._cuteInside(address, self)

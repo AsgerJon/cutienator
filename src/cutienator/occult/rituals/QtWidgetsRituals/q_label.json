@@ -35,6 +35,10 @@
     "ritual_ZN6QLabel19setResourceProviderERKSt8functionIF8QVariantRK4QUrlEE": [
       "nothing", "address", "address"
     ],
+    "ritual_cute_label_set_resource_provider": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_label_resource_provider_key": ["address", "address"],
     "ritual_ZNK6QLabel9alignmentEv": ["int", "address"],
     "ritual_ZN6QLabel12setAlignmentE6QFlagsIN2Qt13AlignmentFlagEE": [
       "nothing", "address", "int"

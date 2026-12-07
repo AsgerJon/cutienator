@@ -3,7 +3,8 @@
 //  Edited by hand on 2026-12-06: ritual_cute_with_cancel, for
 //  ExecutableItem.withCancel, ritual_cute_with_accept, for
 //  ExecutableItem.withAccept, and ritual_cute_connect_trigger, for
-//  ExecutableItem.connectWrapper.
+//  ExecutableItem.connectWrapper; ritual_cute_with_timeout, for
+//  ExecutableItem.withTimeout.
 #include <QtTaskTree/qtasktree.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qobject.h>
@@ -202,4 +203,29 @@ bool ritual_cute_connect_trigger(
       static_cast<Qt::ConnectionType>(
           Qt::QueuedConnection | Qt::SingleShotConnection));
   return static_cast<bool>(made);
+}
+
+//  Group QtTaskTree::ExecutableItem::withTimeout(std::chrono::milliseconds
+//      timeout, const std::function<void ()> &handler) const, written by
+//  hand on 2026-12-06, for ExecutableItem.withTimeout: the handler is a
+//  functor of C++ around two functions of C that Python hands over, as
+//  for ritual_cute_with_cancel. Qt keeps the handler in the timeout task
+//  of the group and in every copy of it, a running task tree among them,
+//  and Python its function as long: 'drop' is called with 'key' when the
+//  last copy goes, which the shared pointer counts. Without 'call' Qt's
+//  own form without a handler runs, as the empty std::function Qt takes
+//  by default; nothing is kept then.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::Group *ritual_cute_with_timeout(
+    void (*call)(void *),
+    void (*drop)(void *),
+    void *key,
+    const QtTaskTree::ExecutableItem *self,
+    long long timeout) {
+  const std::chrono::milliseconds wait(timeout);
+  if (!call)
+    return new QtTaskTree::Group(self->withTimeout(wait));
+  std::shared_ptr<void> held(key, drop);
+  return new QtTaskTree::Group(self->withTimeout(
+      wait, [call, held] { call(held.get()); }));
 }

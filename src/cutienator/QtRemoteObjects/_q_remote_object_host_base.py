@@ -5,7 +5,8 @@ QRemoteObjectHostBase binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectnode.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_keepNameFilter', 'proxy', 'reverseProxy', written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..QtCore import QList, QObject
 from . import QRemoteObjectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Callable, Never, Optional
 
   from ..QtCore import QAbstractItemModel, QIODevice, QItemSelectionModel
   from ..QtCore import QMetaObject, QUrl
@@ -52,10 +53,10 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   -----------
 
   Every function of Qt's QRemoteObjectHostBase that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'setName',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setName',
   'enableRemoting', 'disableRemoting', 'addHostSideConnection', 'hostUrl',
-  'setHostUrl', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setHostUrl', 'd_func', 'proxy', 'reverseProxy'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,11 +67,6 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectHostBase::~QRemoteObjectHostBase()': the destructor:
     Python never removes a C++ QRemoteObjectHostBase.
-  - Qt's 'bool QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const
-    QUrl &hostUrl, RemoteObjectNameFilter filter)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'bool QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter
-    filter)': takes a type Python has no way to hand over yet.
   - Qt's 'const QRemoteObjectHostBasePrivate *QRemoteObjectHostBase::d_func()
     const': takes in Python what 'QRemoteObjectHostBasePrivate
     *QRemoteObjectHostBase::d_func()' takes.
@@ -94,9 +90,13 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   - Qt tells when it has removed the C++ QRemoteObjectHostBase. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QRemoteObjectHostBase that has no cute function yet,
-    'proxy', 'reverseProxy', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - 'proxy' and 'reverseProxy', taking a name filter Qt keeps, are written
+    by hand on rituals written by hand: 'host.proxy(registryUrl)',
+    'host.proxy(registryUrl, hostUrl, filter)', 'host.reverseProxy()' or
+    'host.reverseProxy(filter)', the filter any callable taking the name
+    of an object and the name of its type and giving a bool; left out,
+    Qt's own filter forwards every object. Python holds a filter as long
+    as Qt keeps it, and what it raises is raised where Python was.
   """
 
   #  The enums Qt writes inside QRemoteObjectHostBase, each a class in here
@@ -314,6 +314,59 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _keepNameFilter(
+      self,
+      ritual: str,
+      filter: Callable,
+      *args: Any,
+  ) -> bool:
+    """
+    Runs 'ritual_cute_host_proxy' or 'ritual_cute_host_reverse_proxy',
+    rituals written by hand, with a name filter of Python, and gives what
+    Qt gives. Written by hand, for 'proxy' and 'reverseProxy'.
+
+    Qt asks the filter about each object it may forward, with the name of
+    the object and the name of its type, each a str; the filter gives True
+    to forward it. A filter giving anything but a bool or an int raises
+    'TypeError'. What it raises is raised where Python was, by
+    'Rituals.keepException', and Qt is told False. Python holds the filter
+    exactly as long as Qt keeps it; see
+    'QRemoteObjectNode._keepForRemoting'.
+
+    Raises
+    ------
+
+    TypeException
+      'filter' cannot be called. Nothing reaches C++ then.
+
+    TypeError
+      'filter' cannot be called with the two texts, which the C++ compiler
+      refuses. Nothing reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    import ctypes
+    QRemoteObjectNode._refuseHandler(
+        'filter', filter, 2,
+        'a filter it can call with the name of an object and of its type')
+
+    def filterForQt(name: str, typeName: str) -> bool:
+      """Asks the filter of Python about one object, for Qt."""
+      taken = filter(name, typeName)
+      if not isinstance(taken, int):
+        infoSpec = """A name filter of 'proxy' and 'reverseProxy' gives
+        a bool, and %r gave %r."""
+        info = infoSpec % (filter, taken)
+        raise TypeError(' '.join(info.split()))
+      return bool(taken)
+
+    return self._keepForRemoting(
+        ritual, filterForQt, False,
+        (ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p),
+        lambda first, second: (
+            Rituals.takeText(first), Rituals.takeText(second)),
+        *args)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,27 +628,182 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     from . import QRemoteObjectHostBasePrivate
     return QRemoteObjectHostBasePrivate._cuteAt(address)
 
-  @staticmethod
-  def proxy(*__, **_) -> Never:
+  @overload(QUrl)
+  @overload(QUrl, QUrl)
+  def proxy(self, registryUrl: QUrl, hostUrl: Optional[QUrl] = None) -> bool:
     """
-    Qt's 'bool QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const
-    QUrl &hostUrl, RemoteObjectNameFilter filter)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectHostBase.proxy' has no cute function yet. Qt's 'bool "
-        "QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const QUrl "
-        "&hostUrl, RemoteObjectNameFilter filter)': takes a type Python has "
-        "no way to hand over yet.")
+    Forwards the objects of the nodes of another registry from this node,
+    as Qt's 'bool QRemoteObjectHostBase::proxy(const QUrl &registryUrl,
+    const QUrl &hostUrl, RemoteObjectNameFilter filter)' does with the
+    filter left out, Qt's own filter forwarding every object:
+    'host.proxy(registryUrl)' or 'host.proxy(registryUrl, hostUrl)'.
+    Written by hand, on the ritual 'ritual_cute_host_proxy', written by
+    hand, which runs Qt's own form here, as no filter is given.
 
-  @staticmethod
-  def reverseProxy(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qremoteobjecthostbase.html#proxy
+
+    Parameters
+    ----------
+
+    registryUrl : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    hostUrl : Optional[QUrl]
+      As 'registryUrl'. May be left out, as in Qt: it is then an empty
+      QUrl, and the node Qt makes inside is no host.
+
+    Returns
+    -------
+
+    bool
+      What Qt gave back: False where it refused to proxy, as for a URL of
+      a schema it does not know or a second proxy.
     """
-    Qt's 'bool QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter
-    filter)': takes a type Python has no way to hand over yet.
+    #  bool QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const QUrl
+    #      &hostUrl, RemoteObjectNameFilter filter)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from ..QtCore import QUrl
+    if hostUrl is None:
+      hostUrl = QUrl()
+    return self.uglySide.call(
+        'ritual_cute_host_proxy', None, None, None,
+        self._valueOf(registryUrl), self._valueOf(hostUrl))
+
+  @overload(QUrl, QUrl, object)
+  def proxy(
+      self,
+      registryUrl: QUrl,
+      hostUrl: QUrl,
+      filter: Callable,
+  ) -> bool:
     """
-    raise NotImplementedError(
-        "'QRemoteObjectHostBase.reverseProxy' has no cute function yet. "
-        "Qt's 'bool "
-        "QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter "
-        "filter)': takes a type Python has no way to hand over yet.")
+    Forwards the objects of the nodes of another registry from this node
+    that a filter of Python lets through, as Qt's 'bool
+    QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const QUrl
+    &hostUrl, RemoteObjectNameFilter filter)' does:
+    'host.proxy(registryUrl, hostUrl, filter)'. Written by hand, on the
+    ritual 'ritual_cute_host_proxy', written by hand, as Qt takes a
+    function of C++ for the filter.
+
+    Qt asks the filter about each object the registry tells of, with the
+    name of the object and the name of its type, each a str, and forwards
+    the object where it gives True. Qt keeps the filter in its proxy as
+    long as the node lives, and Python holds it as long; where Qt refuses
+    to proxy, it lets go of it at once. What the filter raises is raised
+    where Python was, by 'Rituals.keepException', and the object is not
+    forwarded.
+
+    Qt's own words: https://doc.qt.io/qt-6/qremoteobjecthostbase.html#proxy
+
+    Parameters
+    ----------
+
+    registryUrl : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    hostUrl : QUrl
+      As 'registryUrl'. An empty QUrl, 'QUrl()', for a node inside that is
+      no host.
+
+    filter : Callable
+      Any callable of Python taking two str, the name of an object and
+      the name of its type, and giving a bool.
+
+    Returns
+    -------
+
+    bool
+      What Qt gave back: False where it refused to proxy, as for a URL of
+      a schema it does not know or a second proxy.
+
+    Raises
+    ------
+
+    TypeException
+      'filter' cannot be called, None among them: Qt would call it. Leave
+      it out for Qt's own filter. Nothing reaches C++ then.
+
+    TypeError
+      'filter' cannot be called with the two texts, which the C++ compiler
+      refuses. Nothing reaches C++ then.
+    """
+    #  bool QRemoteObjectHostBase::proxy(const QUrl &registryUrl, const QUrl
+    #      &hostUrl, RemoteObjectNameFilter filter)
+    return self._keepNameFilter(
+        'ritual_cute_host_proxy', filter, self._valueOf(registryUrl),
+        self._valueOf(hostUrl))
+
+  @overload()
+  def reverseProxy(self) -> bool:
+    """
+    Forwards the objects enabled on the node 'proxy' made inside to the
+    registry it proxies, as Qt's 'bool
+    QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter filter)'
+    does with the filter left out, Qt's own filter forwarding every
+    object: 'host.reverseProxy()'. Written by hand, on the ritual
+    'ritual_cute_host_reverse_proxy', written by hand, which runs Qt's own
+    form here, as no filter is given.
+
+    Qt refuses where 'proxy' has not been called with a host URL first, or
+    where this node is no registry.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjecthostbase.html#reverseProxy
+
+    Returns
+    -------
+
+    bool
+      What Qt gave back: False where it refused.
+    """
+    #  bool QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter
+    #      filter)
+    return self.uglySide.call(
+        'ritual_cute_host_reverse_proxy', None, None, None)
+
+  @overload(object)
+  def reverseProxy(self, filter: Callable) -> bool:
+    """
+    Forwards the objects enabled on the node 'proxy' made inside to the
+    registry it proxies that a filter of Python lets through, as Qt's
+    'bool QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter
+    filter)' does: 'host.reverseProxy(filter)'. Written by hand, on the
+    ritual 'ritual_cute_host_reverse_proxy', written by hand, as Qt takes
+    a function of C++ for the filter.
+
+    The filter is asked as for 'proxy', and kept and let go the same way.
+    Qt refuses where 'proxy' has not been called with a host URL first, or
+    where this node is no registry, and lets go of the filter then.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjecthostbase.html#reverseProxy
+
+    Parameters
+    ----------
+
+    filter : Callable
+      Any callable of Python taking two str, the name of an object and
+      the name of its type, and giving a bool.
+
+    Returns
+    -------
+
+    bool
+      What Qt gave back: False where it refused.
+
+    Raises
+    ------
+
+    TypeException
+      'filter' cannot be called, None among them: Qt would call it. Leave
+      it out for Qt's own filter. Nothing reaches C++ then.
+
+    TypeError
+      'filter' cannot be called with the two texts, which the C++ compiler
+      refuses. Nothing reaches C++ then.
+    """
+    #  bool QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter
+    #      filter)
+    return self._keepNameFilter(
+        'ritual_cute_host_reverse_proxy', filter)

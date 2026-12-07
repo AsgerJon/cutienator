@@ -4,7 +4,9 @@ QGroupBox binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgroupbox.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgroupbox.h, Qt 6.12.0. Changes made here are lost, save
+#  'setAlignment', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -89,6 +91,12 @@ class QGroupBox(QWidget):
   - Qt tells when it has removed the C++ QGroupBox. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - Where Qt declares 'int alignment', 'setAlignment' takes a value of
+    'Qt.AlignmentFlag', as 'box.setAlignment(Qt.AlignHCenter)' or
+    'Qt.AlignRight | Qt.AlignTop', and a whole number: written by hand on
+    2026-12-07. A join with members of other enums, 'CuteJoin', is handed
+    over as its number, as C++ does. A number out of the range of Qt's
+    'int' raises 'OverflowError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,10 +304,31 @@ class QGroupBox(QWidget):
     #  void QGroupBox::setTitle(const QString &title)
     self.uglySide.call('ritual_ZN9QGroupBox8setTitleERK7QString', title)
 
+  @overload(Qt.AlignmentFlag)
+  def setAlignment(self, alignment: Qt.AlignmentFlag) -> None:
+    """
+    Calls Qt's 'void QGroupBox::setAlignment(int alignment)' with flags Qt
+    names, as 'box.setAlignment(Qt.AlignRight | Qt.AlignTop)'. Written by
+    hand on 2026-12-07: Qt declares an 'int' where its callers pass a
+    'Qt::Alignment', and C++ makes the number of the flags unasked.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgroupbox.html#setAlignment
+
+    Parameters
+    ----------
+
+    alignment : Qt.AlignmentFlag
+      Passed on as its number, through the form taking the number, which
+      refuses a number out of the range of Qt's 'int'.
+    """
+    #  void QGroupBox::setAlignment(int alignment)
+    QGroupBox.setAlignment(self, alignment.value)
+
   @overload(int)
   def setAlignment(self, alignment: int) -> None:
     """
-    Calls Qt's 'void QGroupBox::setAlignment(int alignment)'.
+    Calls Qt's 'void QGroupBox::setAlignment(int alignment)' with flags
+    given by their number.
 
     Qt's own words: https://doc.qt.io/qt-6/qgroupbox.html#setAlignment
 
@@ -307,8 +336,20 @@ class QGroupBox(QWidget):
     ----------
 
     alignment : int
-      Passed on as it is.
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Raises
+    ------
+
+    OverflowError
+      'alignment' is out of the range of Qt's 'int', -2 ** 31 to
+      2 ** 31 - 1: it is refused, not cut to other flags.
     """
+    if not -2 ** 31 <= alignment < 2 ** 31:
+      infoSpec = """Qt's 'QGroupBox::setAlignment' takes flags in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, alignment)
+      raise OverflowError(' '.join(info.split()))
     #  void QGroupBox::setAlignment(int alignment)
     self.uglySide.call('ritual_ZN9QGroupBox12setAlignmentEi', alignment)
 

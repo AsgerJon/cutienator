@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qprocess.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZNK8QProcess10metaObjectEv": ["address", "address"],
@@ -161,6 +162,9 @@
     "ritual_drop_QProcess__QProcess_Use_setChildProcessModifier_Instead": [
       "nothing", "address"
     ],
-    "ritual_own_ZN8QProcess17setupChildProcessEv": ["address", "address"]
+    "ritual_own_ZN8QProcess17setupChildProcessEv": ["address", "address"],
+    "ritual_cute_process_set_child_process_modifier": [
+      "nothing", "address", "address", "address", "address"
+    ]
   }
 }

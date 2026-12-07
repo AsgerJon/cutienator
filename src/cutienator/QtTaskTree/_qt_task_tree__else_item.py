@@ -5,6 +5,9 @@ QtTaskTree::ElseItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
+#  The class docstring was brought up to date by hand on 2026-12-07, on
+#  the conversion operator to an ExecutableItem; a class run writes it
+#  anew: see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -31,8 +34,6 @@ class ElseItem(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'ExecutableItem QtTaskTree::ElseItem::operator ExecutableItem()
-    const': an operator Python has no name for.
   - Qt's 'ElseItem &QtTaskTree::ElseItem::operator=(const ElseItem &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::ElseItem::ElseItem(ElseItem &&other)': takes a type
@@ -56,6 +57,11 @@ class ElseItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtTaskTree::ElseItem.
+  - Qt's 'ExecutableItem QtTaskTree::ElseItem::operator ExecutableItem()
+    const' is 'QtTaskTree.ExecutableItem(elseItem)', the item running the
+    conditions, made at once, and every function taking a
+    QtTaskTree::ExecutableItem takes a QtTaskTree::ElseItem as well, as in
+    C++; see 'QtTaskTree.ExecutableItem.__init__'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

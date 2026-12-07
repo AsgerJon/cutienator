@@ -1,5 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtHelp/qhelpenginecore.h, Qt 6.12.0. Changes made here are lost.
+//  QtHelp/qhelpenginecore.h, Qt 6.12.0. Changes made here are lost, save
+//  cuteFutureResultAt, ritual_cute_future_base_help_index,
+//  ritual_cute_future_result_at_help_index,
+//  ritual_cute_future_results_help_index,
+//  ritual_cute_future_base_help_content,
+//  ritual_cute_future_result_at_help_content,
+//  ritual_get_QHelpEngineCore__ssp_QHelpContentItem,
+//  ritual_drop_QHelpEngineCore__ssp_QHelpContentItem, written by hand on
+//  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtHelp/qhelpenginecore.h>
 #include <QtCore/qstring.h>
@@ -752,3 +760,109 @@ void ritual_set_15QHelpEngineCore1d(
     QHelpEngineCorePrivate *value) {
   self->d = value;
 }
+
+//  Added by hand on 2026-12-07: the rituals of the two QFuture types the
+//  functions above give, for the cute QFuture (QtCore/_q_future.py), under
+//  the tags 'help_index', of QFuture<QStringList>, and 'help_content', of
+//  QFuture<std::shared_ptr<QHelpContentItem>> (RitualGenerator wrote the
+//  rituals removing them, above); and the shared pointer of one result,
+//  'QHelpEngineCore__ssp_QHelpContentItem', which 'CuteMixin._cuteShared'
+//  reads and lets go of.
+
+#if QT_CONFIG(future)
+namespace {
+
+//  Written by hand on 2026-12-07: a copy, made for Python, of the result
+//  at 'index' of a future, after Qt waited for it, as Qt's
+//  'QFuture<T>::resultAt' waits; or none where the work ended with no
+//  result there, where Qt's would read past its results, or where Qt
+//  threw again the exception the future holds, which may not leave a
+//  ritual. 'resultAt' waits again and may throw too, where the work
+//  reported an exception after the first wait (reviewed by hand on
+//  2026-12-07): so the whole is inside the 'try'.
+template <typename T>
+T *cuteFutureResultAt(const QFuture<T> *future, int index) {
+  try {
+    QFutureInterfaceBase state = QFutureInterfaceBase::get(*future);
+    state.waitForResult(index);
+    if (!future->isResultReadyAt(index))
+      return nullptr;
+    return new T(future->resultAt(index));
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+}  // namespace
+
+//  Written by hand on 2026-12-07: the state of a QFuture<QStringList>, as
+//  Qt's 'QFutureInterfaceBase::get' copies it, which shares it.
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBase *ritual_cute_future_base_help_index(
+    const QFuture<QStringList> *self) {
+  return new QFutureInterfaceBase(QFutureInterfaceBase::get(*self));
+}
+
+//  Written by hand on 2026-12-07, for 'QFuture.result' and
+//  'QFuture.resultAt' of a QFuture<QStringList>: Qt's 'QStringList
+//  QFuture<QStringList>::resultAt(int index) const'; see
+//  'cuteFutureResultAt'.
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_cute_future_result_at_help_index(
+    const QFuture<QStringList> *self,
+    int index) {
+  return cuteFutureResultAt(self, index);
+}
+
+//  Written by hand on 2026-12-07, for 'QFuture.results' of a
+//  QFuture<QStringList>: Qt's 'QList<QStringList>
+//  QFuture<QStringList>::results() const', or none where Qt threw again
+//  the exception the future holds, which may not leave a ritual.
+extern "C" Q_DECL_EXPORT
+QList<QStringList> *ritual_cute_future_results_help_index(
+    const QFuture<QStringList> *self) {
+  try {
+    return new QList<QStringList>(self->results());
+  } catch (...) {
+    return nullptr;
+  }
+}
+
+//  Written by hand on 2026-12-07: the state of a
+//  QFuture<std::shared_ptr<QHelpContentItem>>, as Qt's
+//  'QFutureInterfaceBase::get' copies it, which shares it.
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBase *ritual_cute_future_base_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>> *self) {
+  return new QFutureInterfaceBase(QFutureInterfaceBase::get(*self));
+}
+
+//  Written by hand on 2026-12-07, for 'QFuture.result' and
+//  'QFuture.resultAt' of a QFuture<std::shared_ptr<QHelpContentItem>>:
+//  Qt's 'std::shared_ptr<QHelpContentItem>
+//  QFuture<std::shared_ptr<QHelpContentItem>>::resultAt(int index)
+//  const', a copy of the shared pointer, which Python holds; see
+//  'cuteFutureResultAt'.
+extern "C" Q_DECL_EXPORT
+std::shared_ptr<QHelpContentItem> *ritual_cute_future_result_at_help_content(
+    const QFuture<std::shared_ptr<QHelpContentItem>> *self,
+    int index) {
+  return cuteFutureResultAt(self, index);
+}
+
+//  Written by hand on 2026-12-07: a std::shared_ptr<QHelpContentItem>
+//  Python holds (get), as SmartPointerExpert writes it.
+extern "C" Q_DECL_EXPORT
+QHelpContentItem *ritual_get_QHelpEngineCore__ssp_QHelpContentItem(
+    std::shared_ptr<QHelpContentItem> *self) {
+  return self->get();
+}
+
+//  Written by hand on 2026-12-07: a std::shared_ptr<QHelpContentItem>
+//  Python holds (drop), as SmartPointerExpert writes it.
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QHelpEngineCore__ssp_QHelpContentItem(
+    std::shared_ptr<QHelpContentItem> *self) {
+  delete self;
+}
+#endif  // QT_CONFIG(future)

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-06: Qt's 'If::condition' copied by hand,
+//  and ritual_cute_if_condition, for If.condition.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/qtasktree.h>
@@ -29,6 +31,14 @@ public:
 //  from ../qttasktree/src/tasktree/qconditional.cpp, line 350, as _ZN10QtTaskTree2IfaSERKS0_
 namespace QtTaskTree {
 inline If &If::operator=(const If &other) = default;
+}  // namespace QtTaskTree
+//  from ../qttasktree/src/tasktree/qconditional.cpp, line 104, as
+//  _ZNK10QtTaskTree2If9conditionEv, copied by hand on 2026-12-06: the copy
+//  RitualGenerator made was refused, IfPrivate being incomplete where the
+//  compiler read it; here it follows the copy of IfPrivate above, which
+//  holds what it reads.
+namespace QtTaskTree {
+inline ExecutableItem If::condition() const { return d->m_condition; }
 }  // namespace QtTaskTree
 //  -----------------------------------------------------------------------
 
@@ -74,4 +84,14 @@ QtTaskTree::ThenItem *ritual_ZN10QtTaskTreersERKNS_2IfERKNS_4ThenE(
     const QtTaskTree::If *ifItem,
     const QtTaskTree::Then *thenItem) {
   return new QtTaskTree::ThenItem(operator>>(*ifItem, *thenItem));
+}
+
+//  ExecutableItem QtTaskTree::If::condition() const, written by hand on
+//  2026-12-06, for If.condition: Qt's library has no name for it, so the
+//  copy of Qt's code above is called. Gives a copy made with 'new', which
+//  Python owns and removes by ExecutableItem's destructor.
+extern "C" Q_DECL_EXPORT
+QtTaskTree::ExecutableItem *ritual_cute_if_condition(
+    const QtTaskTree::If *self) {
+  return new QtTaskTree::ExecutableItem(self->condition());
 }

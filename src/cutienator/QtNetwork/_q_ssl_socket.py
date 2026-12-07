@@ -4,7 +4,10 @@ QSslSocket binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qsslsocket.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qsslsocket.h, Qt 6.12.0. Changes made here are lost, save
+#  '_createSslEnumLists', 'implementedClasses', 'supportedFeatures',
+#  'supportedProtocols', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -54,7 +57,7 @@ class QSslSocket(QTcpSocket):
   -----------
 
   Every function of Qt's QSslSocket that has a ritual and that Python can
-  call so far, 75 names in all: 'metaObject', 'tr', 'resume',
+  call so far, 78 names in all: 'metaObject', 'tr', 'resume',
   'connectToHostEncrypted', 'setSocketDescriptor', 'connectToHost',
   'disconnectFromHost', 'setSocketOption', 'socketOption', 'mode',
   'isEncrypted', 'protocol', 'setProtocol', 'peerVerifyMode',
@@ -77,8 +80,9 @@ class QSslSocket(QTcpSocket):
   'modeChanged', 'encryptedBytesWritten',
   'preSharedKeyAuthenticationRequired', 'newSessionTicketReceived',
   'alertSent', 'alertReceived', 'handshakeInterruptedOnError', 'readData',
-  'skipData', 'writeData', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'skipData', 'writeData', 'd_func', 'implementedClasses',
+  'supportedFeatures', 'supportedProtocols'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,17 +93,6 @@ class QSslSocket(QTcpSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSslSocket::~QSslSocket()': the destructor: Python never removes a
     C++ QSslSocket.
-  - Qt's 'QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const
-    QString &backendName)': gives a list of the enum 'QSsl::SslProtocol',
-    which no class declares, so no class has the rituals of its list.
-  - Qt's 'QList<QSsl::ImplementedClass> QSslSocket::implementedClasses(const
-    QString &backendName)': gives a list of the enum
-    'QSsl::ImplementedClass', which no class declares, so no class has the
-    rituals of its list.
-  - Qt's 'QList<QSsl::SupportedFeature> QSslSocket::supportedFeatures(const
-    QString &backendName)': gives a list of the enum
-    'QSsl::SupportedFeature', which no class declares, so no class has the
-    rituals of its list.
   - Qt's 'const QSslSocketPrivate *QSslSocket::d_func() const': takes in
     Python what 'QSslSocketPrivate *QSslSocket::d_func()' takes.
 
@@ -121,9 +114,12 @@ class QSslSocket(QTcpSocket):
   - Qt tells when it has removed the C++ QSslSocket. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSslSocket that has no cute function yet,
-    'implementedClasses', 'supportedFeatures', 'supportedProtocols', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's functions giving a list of an enum Qt declares in its namespace
+    'QSsl', 'implementedClasses', 'supportedFeatures' and
+    'supportedProtocols', are written by hand, on the rituals of the lists
+    written by hand: each gives a cute QList of the members of the enum,
+    as 'QList[QSsl.SslProtocol]', which is the class of that list as soon
+    as this file is brought in.
   """
 
   #  The enums Qt writes inside QSslSocket, each a class in here as in C++,
@@ -1183,6 +1179,32 @@ class QSslSocket(QTcpSocket):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _createSslEnumLists() -> None:
+    """
+    Completes the classes of Qt's 'QList<QSsl::SslProtocol>',
+    'QList<QSsl::ImplementedClass>' and 'QList<QSsl::SupportedFeature>',
+    which 'QList[QSsl.SslProtocol]', 'QList[QSsl.ImplementedClass]' and
+    'QList[QSsl.SupportedFeature]' give, on the rituals written by hand on
+    2026-12-07 in this class's ritual file. Qt declares the three enums in
+    its namespace 'QSsl' and in no class, so no class file completes these
+    lists as the class files complete the lists of their own enums. Called
+    at the end of this file, and by 'supportedProtocols',
+    'implementedClasses' and 'supportedFeatures', which need them;
+    completing them again changes nothing. Written by hand.
+    """
+    for enum, stem in ((QSsl.SslProtocol, 'ssl_protocol'),
+                       (QSsl.ImplementedClass, 'implemented_class'),
+                       (QSsl.SupportedFeature, 'supported_feature')):
+      QList.createSpecialization(
+          enum, 'enum',
+          make='ritual_cute_%s_list_make' % stem,
+          add='ritual_cute_%s_list_add' % stem,
+          size='ritual_cute_%s_list_size' % stem,
+          at='ritual_cute_%s_list_at' % stem,
+          drop='ritual_cute_%s_list_drop' % stem,
+      )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1910,45 +1932,128 @@ class QSslSocket(QTcpSocket):
     return QSslSocketPrivate._cuteAt(address)
 
   @staticmethod
-  def implementedClasses(*__, **_) -> Never:
+  @overload()
+  @overload(str)
+  def implementedClasses(
+      backendName: str = '',
+  ) -> QList[QSsl.ImplementedClass]:
     """
-    Qt's 'QList<QSsl::ImplementedClass> QSslSocket::implementedClasses(const
-    QString &backendName)': gives a list of the enum
-    'QSsl::ImplementedClass', which no class declares, so no class has the
-    rituals of its list.
+    Calls Qt's 'QList<QSsl::ImplementedClass>
+    QSslSocket::implementedClasses(const QString &backendName)': the
+    classes of QSsl the backend has, as
+    'QSslSocket.implementedClasses("openssl")'. Written by hand: the list
+    of an enum Qt declares in its namespace 'QSsl' and in no class has
+    rituals written by hand; see '_createSslEnumLists'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslsocket.html#implementedClasses
+
+    Parameters
+    ----------
+
+    backendName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then '', which Qt takes for the active backend.
+
+    Returns
+    -------
+
+    QList[QSsl.ImplementedClass]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element is the member of 'QSsl.ImplementedClass' of the number Qt
+      gave.
     """
-    raise NotImplementedError(
-        "'QSslSocket.implementedClasses' has no cute function yet. Qt's "
-        "'QList<QSsl::ImplementedClass> "
-        "QSslSocket::implementedClasses(const QString &backendName)': gives "
-        "a list of the enum 'QSsl::ImplementedClass', which no class "
-        "declares, so no class has the rituals of its list.")
+    QSslSocket._createSslEnumLists()
+    #  QList<QSsl::ImplementedClass> QSslSocket::implementedClasses(const
+    #      QString &backendName)
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN10QSslSocket18implementedClassesERK7QString',
+        backendName,
+    )
+    return QList[QSsl.ImplementedClass]._cuteOwning(address)
 
   @staticmethod
-  def supportedFeatures(*__, **_) -> Never:
+  @overload()
+  @overload(str)
+  def supportedFeatures(
+      backendName: str = '',
+  ) -> QList[QSsl.SupportedFeature]:
     """
-    Qt's 'QList<QSsl::SupportedFeature> QSslSocket::supportedFeatures(const
-    QString &backendName)': gives a list of the enum
-    'QSsl::SupportedFeature', which no class declares, so no class has the
-    rituals of its list.
+    Calls Qt's 'QList<QSsl::SupportedFeature>
+    QSslSocket::supportedFeatures(const QString &backendName)': what the
+    backend can do, as 'QSslSocket.supportedFeatures("openssl")'. Written
+    by hand: the list of an enum Qt declares in its namespace 'QSsl' and in
+    no class has rituals written by hand; see '_createSslEnumLists'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslsocket.html#supportedFeatures
+
+    Parameters
+    ----------
+
+    backendName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then '', which Qt takes for the active backend.
+
+    Returns
+    -------
+
+    QList[QSsl.SupportedFeature]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element is the member of 'QSsl.SupportedFeature' of the number Qt
+      gave.
     """
-    raise NotImplementedError(
-        "'QSslSocket.supportedFeatures' has no cute function yet. Qt's "
-        "'QList<QSsl::SupportedFeature> QSslSocket::supportedFeatures(const "
-        "QString &backendName)': gives a list of the enum "
-        "'QSsl::SupportedFeature', which no class declares, so no class has "
-        "the rituals of its list.")
+    QSslSocket._createSslEnumLists()
+    #  QList<QSsl::SupportedFeature> QSslSocket::supportedFeatures(const
+    #      QString &backendName)
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN10QSslSocket17supportedFeaturesERK7QString',
+        backendName,
+    )
+    return QList[QSsl.SupportedFeature]._cuteOwning(address)
 
   @staticmethod
-  def supportedProtocols(*__, **_) -> Never:
+  @overload()
+  @overload(str)
+  def supportedProtocols(backendName: str = '') -> QList[QSsl.SslProtocol]:
     """
-    Qt's 'QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const
-    QString &backendName)': gives a list of the enum 'QSsl::SslProtocol',
-    which no class declares, so no class has the rituals of its list.
+    Calls Qt's 'QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const
+    QString &backendName)': the protocols the backend has, as
+    'QSslSocket.supportedProtocols("openssl")'. Written by hand: the list
+    of an enum Qt declares in its namespace 'QSsl' and in no class has
+    rituals written by hand; see '_createSslEnumLists'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslsocket.html#supportedProtocols
+
+    Parameters
+    ----------
+
+    backendName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then '', which Qt takes for the active backend.
+
+    Returns
+    -------
+
+    QList[QSsl.SslProtocol]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element is the member of 'QSsl.SslProtocol' of the number Qt gave.
     """
-    raise NotImplementedError(
-        "'QSslSocket.supportedProtocols' has no cute function yet. Qt's "
-        "'QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const "
-        "QString &backendName)': gives a list of the enum "
-        "'QSsl::SslProtocol', which no class declares, so no class has the "
-        "rituals of its list.")
+    QSslSocket._createSslEnumLists()
+    #  QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const QString
+    #      &backendName)
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN10QSslSocket18supportedProtocolsERK7QString',
+        backendName,
+    )
+    return QList[QSsl.SslProtocol]._cuteOwning(address)
+
+
+#  Qt's 'QList<QSsl::SslProtocol>', 'QList<QSsl::ImplementedClass>' and
+#  'QList<QSsl::SupportedFeature>', which 'QList[QSsl.SslProtocol]' and so
+#  on give, completed here, beside the functions of QtNetwork giving them
+#  (by hand, 2026-12-07).
+QSslSocket._createSslEnumLists()

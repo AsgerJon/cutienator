@@ -1,10 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtHttpServer/qhttpserverconfiguration.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-06: ritual_cute_http_config_set_whitelist,
+//  ritual_cute_http_config_set_blacklist, ritual_cute_http_config_whitelist
+//  and ritual_cute_http_config_blacklist, for QHttpServerConfiguration's
+//  four functions taking or giving a QSpan of subnets.
 #include <QtHttpServer/qhttpserverconfiguration.h>
 #include <QtCore/QSpan>
 #include <utility>
 #include <QtNetwork/QHostAddress>
+#include <QtCore/qlist.h>
 
 //  QHttpServerConfiguration::QHttpServerConfiguration()
 extern "C" Q_DECL_EXPORT
@@ -261,4 +266,86 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QHttpServerConfiguration__QSpan_const_std_pair_QHostAddress_int(
     QSpan<const std::pair<QHostAddress, int>> *self) {
   delete self;
+}
+
+//  QHttpServerConfiguration::setWhitelist, setBlacklist, whitelist and
+//  blacklist with lists of Python, written by hand on 2026-12-06. Qt takes
+//  and gives the subnets as a QSpan, a view of pairs lying one after the
+//  other in memory, which Python has no way to lay out or to read. So
+//  Python hands the addresses of the QHostAddress objects, the netmasks as
+//  an array of int, and their count: the pairs are copied here into a
+//  QList, the span Qt is handed views it, and Qt copies what it keeps, as
+//  'd->whitelist.assign(...)' does. Read, each subnet of the span Qt gives
+//  is copied out while the configuration lives: a new QHostAddress, which
+//  Python owns, and its netmask. Where 'room' is less than the count,
+//  nothing is copied and the count is given, so Python asks again with
+//  room enough.
+namespace {
+
+QList<std::pair<QHostAddress, int>> cuteHttpSubnetsOf(
+    const QHostAddress *const *addresses,
+    const int *netmasks,
+    qsizetype count) {
+  QList<std::pair<QHostAddress, int>> subnets;
+  subnets.reserve(count);
+  for (qsizetype i = 0; i < count; ++i)
+    subnets.append(std::make_pair(*addresses[i], netmasks[i]));
+  return subnets;
+}
+
+qsizetype cuteHttpSubnetsTo(
+    QSpan<const std::pair<QHostAddress, int>> subnets,
+    QHostAddress **addresses,
+    int *netmasks,
+    qsizetype room) {
+  const qsizetype count = static_cast<qsizetype>(subnets.size());
+  if (count > room)
+    return count;
+  for (qsizetype i = 0; i < count; ++i) {
+    addresses[i] = new QHostAddress(subnets[i].first);
+    netmasks[i] = subnets[i].second;
+  }
+  return count;
+}
+
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_http_config_set_whitelist(
+    QHttpServerConfiguration *self,
+    const QHostAddress *const *addresses,
+    const int *netmasks,
+    qsizetype count) {
+  const QList<std::pair<QHostAddress, int>> subnets =
+      cuteHttpSubnetsOf(addresses, netmasks, count);
+  self->setWhitelist(subnets);
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_http_config_set_blacklist(
+    QHttpServerConfiguration *self,
+    const QHostAddress *const *addresses,
+    const int *netmasks,
+    qsizetype count) {
+  const QList<std::pair<QHostAddress, int>> subnets =
+      cuteHttpSubnetsOf(addresses, netmasks, count);
+  self->setBlacklist(subnets);
+}
+
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_http_config_whitelist(
+    const QHttpServerConfiguration *self,
+    QHostAddress **addresses,
+    int *netmasks,
+    qsizetype room) {
+  return cuteHttpSubnetsTo(self->whitelist(), addresses, netmasks, room);
+}
+
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_http_config_blacklist(
+    const QHttpServerConfiguration *self,
+    QHostAddress **addresses,
+    int *netmasks,
+    qsizetype room) {
+  return cuteHttpSubnetsTo(self->blacklist(), addresses, netmasks, room);
 }

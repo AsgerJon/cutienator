@@ -5,8 +5,8 @@ QRegion binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qregion.h,
 #  Qt 6.12.0. Changes made here are lost, save 'crbegin', 'crend',
-#  'rbegin', 'rend', written by hand on 2026-12-05 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'rbegin', 'rend', written by hand on 2026-12-05, and 'rects', written by
+#  hand on 2026-12-06, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -53,15 +53,15 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRegion that has a ritual and that Python can call
-  so far, 35 names in all: 'swap', 'isEmpty', 'isNull', 'begin', 'cbegin',
+  so far, 36 names in all: 'swap', 'isEmpty', 'isNull', 'begin', 'cbegin',
   'end', 'cend', 'contains', 'translate', 'translated', 'united',
   'intersected', 'subtracted', 'xored', 'intersects', 'boundingRect',
   'setRects', 'rectCount', '__or__', '__add__', '__and__', '__sub__',
   '__xor__', '__ior__', '__iadd__', '__iand__', '__isub__', '__ixor__',
-  '__eq__', '__ne__', '__rlshift__', 'copy', 'detach', 'exec', 'cleanUp'. It
-  can be made from Python, in 6 ways; see '__init__'. The data members of
-  Qt's QRegion that Python can read are attributes, 1 in all: 'd'; see the
-  section 'NAMESPACE'.
+  '__eq__', '__ne__', '__rlshift__', 'copy', 'detach', 'exec', 'cleanUp',
+  'rects'. It can be made from Python, in 6 ways; see '__init__'. The data
+  members of Qt's QRegion that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,8 +96,6 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     one rectangle by its place, and 'rects' has no cute function yet.
   - Qt's 'void QRegion::setRects(QSpan<const QRect> r)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QSpan<const QRect> QRegion::rects() const': gives a type Python has
-    no way to take yet.
   - Qt's 'QVariant QRegion::operator QVariant() const': an operator Python
     has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QRegion &a1)': an operator
@@ -117,8 +115,11 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   - A function giving a QRegion back gives a copy the ritual made for Python,
     in a new cute QRegion.
   - Each name of Qt's QRegion that has no cute function yet, 'crbegin',
-    'crend', 'rbegin', 'rects', 'rend', holds a function that raises
+    'crend', 'rbegin', 'rend', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's 'rects', which gives a QSpan, a view of memory the QRegion owns,
+    is written by hand: it gives a list of Python's own, of a copy of each
+    rectangle, made at the call.
   """
 
   #  The enums Qt writes inside QRegion, each a class in here as in C++, and
@@ -1593,16 +1594,31 @@ class QRegion(CuteMixin, metaclass=MetaCute):
         "backwards: QRegion has no function giving one rectangle by its "
         "place, and 'rects' has no cute function yet.")
 
-  @staticmethod
-  def rects(*__, **_) -> Never:
+  def rects(self) -> list:
     """
-    Qt's 'QSpan<const QRect> QRegion::rects() const': gives a type Python has
-    no way to take yet.
+    Gives the rectangles the region is made of, as Qt's 'QSpan<const
+    QRect> QRegion::rects() const'. Written by hand, on the hand ritual
+    'ritual_cute_region_rect_at': a QSpan is a view of memory the QRegion
+    owns, and holds only until the QRegion changes, so each rectangle is
+    copied at the call, by its place, into a list of Python's own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qregion.html#rects
+
+    Returns
+    -------
+
+    list
+      A list of new cute QRect, 'rectCount()' of them, each around a copy
+      Python owns; changing one changes nothing of the region. An empty
+      list for an empty region.
     """
-    raise NotImplementedError(
-        "'QRegion.rects' has no cute function yet. Qt's 'QSpan<const QRect> "
-        "QRegion::rects() const': gives a type Python has no way to take "
-        "yet.")
+    from ..QtCore import QRect
+    rectangles = []
+    #  QSpan<const QRect> QRegion::rects() const, one rectangle at a time
+    for index in range(self.rectCount()):
+      address = self.uglySide.call('ritual_cute_region_rect_at', index)
+      rectangles.append(QRect._cuteOwning(address))
+    return rectangles
 
   @staticmethod
   def rend(*__, **_) -> Never:

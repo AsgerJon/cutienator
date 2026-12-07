@@ -5,10 +5,12 @@ QAnyStringView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qanystringview.h, Qt 6.12.0. Changes made here are lost, save
-#  '_argToQStringDispatch', '_createViewOf', '_findLetterRow', 'arg',
-#  'encodeType', 'fromArray', 'fromCharInternal',
-#  'isAsciiOnlyCharsAtCompileTime', 'lengthHelperPointer', 'visit', written
-#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_argToQStringDispatch', '_createViewOf' (changed by hand again on
+#  2026-12-07), '_findLetterRow', 'arg', 'encodeType', 'fromArray',
+#  'fromCharInternal', 'isAsciiOnlyCharsAtCompileTime',
+#  'lengthHelperPointer', 'visit', written by hand on 2026-12-06, and
+#  '__init__', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -57,7 +59,7 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   'max_size', 'isNull', 'isEmpty', 'length', 'tag', 'isUtf16', 'isUtf8',
   'isLatin1', 'asStringView', 'asLatin1StringView', 'charSize', 'setSize',
   'decreaseSize', 'advanceData', 'verify', 'arg'. It can be made from Python,
-  in 5 ways; see '__init__'. The data members of Qt's QAnyStringView that
+  in 6 ways; see '__init__'. The data members of Qt's QAnyStringView that
   Python can read are attributes, 1 in all: 'm_size'; see the section
   'NAMESPACE'.
 
@@ -137,6 +139,13 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     on the cute functions of this class: any callable is taken and called
     once, with a str for a view of UTF-16, a QLatin1String for one of
     Latin-1, and bytes for one of UTF-8, as 'view.visit(len)'.
+  - The conversion operator to QAnyStringView of QtCore5Compat's
+    QStringRef is written by hand, as one more way of '__init__':
+    'QAnyStringView(ref)' makes a view of the letters the QStringRef
+    reads, which keeps the QStringRef for as long as it lives. 'arg' takes
+    a QStringRef, by '_createViewOf', as C++ does. Where Qt takes a
+    QAnyStringView elsewhere, a cute function takes a str today and
+    refuses a QStringRef: give it 'str(QStringView(ref))' there.
   """
 
   #  The enums Qt writes inside QAnyStringView, each a class in here as in
@@ -511,7 +520,7 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   #  taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QAnyStringView is taken
   #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QByteArray', 'str', 'QLatin1String',)
+  __implicit_from__ = ('QByteArray', 'str', 'QLatin1String', 'QStringRef',)
 
   #  Qt's '~QAnyStringView()'. Naming it makes this a value class: Python
   #  owns every C++ QAnyStringView behind a cute one, and removes it by this
@@ -1097,6 +1106,33 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN14QAnyStringViewC1EPKvxm', d[0], n, sizeAndType,
     ))
 
+  @overload(WAIT['QStringRef'])
+  def __init__(self, other: object) -> None:
+    """
+    Notes what was given, for Qt's 'QAnyStringView QStringRef::operator
+    QAnyStringView() const', of QtCore5Compat, which is called at the
+    first use: a view of the letters of UTF-16 the QStringRef reads,
+    where they are, or the null view for a null QStringRef, as C++ makes
+    it unasked wherever a QAnyStringView is taken. Written by hand, on
+    the ritual written by hand 'ritual_cute_string_ref_any_string_view'
+    of QtCore5Compat.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The reference, which the view keeps for as long as it lives. As in
+      C++, the QString the QStringRef reads must live as long as the view.
+    """
+    #  QAnyStringView QStringRef::operator QAnyStringView() const
+    self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_cute_string_ref_any_string_view',
+        self._valueOf(other),
+    ))
+    self.__kept_bytes__ = (other,)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1409,11 +1445,17 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
       made = Rituals.callFrom(
           'QtCore', 'ritual_ZN14QAnyStringViewC1IcLb1EEEPKcx',
           ctypes.c_char_p(value.data()), value.size())
+    elif any(getattr(cls, '__qt_class__', None) == 'QStringRef'
+             for cls in type(value).__mro__):
+      #  QStringRef::operator QAnyStringView() const, of QtCore5Compat,
+      #  which C++ calls unasked; see '__init__'. Added by hand on
+      #  2026-12-07.
+      return QAnyStringView(value)
     else:
       infoSpec = """Qt's '%s' takes what C++ makes a QAnyStringView of
-      unasked: text, as a str, bytes, a QByteArray or a QLatin1String, or
-      one letter, as a QChar; not a '%s'. A number is given as its text,
-      as 'str(5)'."""
+      unasked: text, as a str, bytes, a QByteArray, a QLatin1String or a
+      QStringRef, or one letter, as a QChar; not a '%s'. A number is given
+      as its text, as 'str(5)'."""
       info = infoSpec % (taker, type(value).__name__)
       raise TypeError(' '.join(info.split()))
     view = QAnyStringView._cuteOwning(made)

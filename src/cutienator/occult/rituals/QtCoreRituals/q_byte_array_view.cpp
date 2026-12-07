@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qbytearrayview.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 4. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-07, at the end of the
+//  file: ritual_cute_byte_array_view_std_string_view_data and _size, for
+//  QByteArrayView.__bytes__.
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qchar.h>
@@ -1060,3 +1062,23 @@ void ritual_set_14QByteArrayView6m_data(
   self->m_data = value;
 }
 #endif
+
+//  Added by hand on 2026-12-07, for QByteArrayView.__bytes__: where the
+//  bytes of the std::string_view begin that the ritual of Qt's
+//  'std::string_view QByteArrayView::operator basic_string_view() const'
+//  gave. Python reads them for as many bytes as
+//  'ritual_cute_byte_array_view_std_string_view_size' says, zero bytes too,
+//  before 'ritual_drop_QByteArrayView__std_string_view' removes the view.
+extern "C" Q_DECL_EXPORT
+const char *ritual_cute_byte_array_view_std_string_view_data(
+    const std::string_view *self) {
+  return self->data();
+}
+
+//  Added by hand on 2026-12-07, for QByteArrayView.__bytes__: how many
+//  bytes the std::string_view holds.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_byte_array_view_std_string_view_size(
+    const std::string_view *self) {
+  return static_cast<qsizetype>(self->size());
+}

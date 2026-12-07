@@ -40,10 +40,6 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'partial_ordering Qt::strong_ordering::operator partial_ordering()
-    const': an operator Python has no name for.
-  - Qt's 'weak_ordering Qt::strong_ordering::operator weak_ordering() const':
-    an operator Python has no name for.
   - Qt's 'bool operator==(QtPrivate::CompareAgainstLiteralZero a0,
     strong_ordering rhs)': takes in Python what 'bool
     operator==(strong_ordering lhs, QtPrivate::CompareAgainstLiteralZero a1)'
@@ -95,6 +91,11 @@ class strong_ordering(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt::strong_ordering back gives a copy the ritual made
     for Python, in a new cute Qt::strong_ordering.
+  - Qt's 'operator partial_ordering()' and 'operator weak_ordering()', which
+    C++ calls by itself wherever a Qt::partial_ordering or a
+    Qt::weak_ordering is taken, are written by hand, each in the class it
+    makes: 'Qt.partial_ordering(ordering)' and 'Qt.weak_ordering(ordering)',
+    and a call taking either takes a Qt.strong_ordering in its place.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

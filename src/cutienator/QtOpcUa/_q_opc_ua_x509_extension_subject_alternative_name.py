@@ -5,7 +5,8 @@ QOpcUaX509ExtensionSubjectAlternativeName binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuax509extensionsubjectalternativename.h, Qt 6.12.0. Changes
-#  made here are lost.
+#  made here are lost, save 'entries', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..occult import Rituals
 from . import QOpcUaX509Extension
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import List, Never, Tuple
 
 
 class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
@@ -41,8 +42,9 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
   -----------
 
   Every function of Qt's QOpcUaX509ExtensionSubjectAlternativeName that has a
-  ritual and that Python can call so far, 2 names in all: '__eq__',
-  'addEntry'. It can be made from Python, in 2 ways; see '__init__'.
+  ritual and that Python can call so far, 3 names in all: '__eq__',
+  'addEntry', 'entries'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +57,6 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
     ~QOpcUaX509ExtensionSubjectAlternativeName()': the destructor: Python
     removes its C++ QOpcUaX509ExtensionSubjectAlternativeName by it, and has
     no other use for it.
-  - Qt's 'const QList<std::pair<Type, QString>>
-    &QOpcUaX509ExtensionSubjectAlternativeName::entries() const': gives
-    'QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type,
-    QString>>', which has no cute class yet.
 
   What to expect
   --------------
@@ -73,9 +71,10 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
   - A function giving a QOpcUaX509ExtensionSubjectAlternativeName back gives
     a copy the ritual made for Python, in a new cute
     QOpcUaX509ExtensionSubjectAlternativeName.
-  - Each name of Qt's QOpcUaX509ExtensionSubjectAlternativeName that has no
-    cute function yet, 'entries', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's function giving a list of std::pair, 'entries', is written by
+    hand, on rituals written by hand reading Qt's list: it gives a list of
+    Python of tuples, each the member of 'Type' and the text, as
+    '[(Type.DNS, "example.com")]'.
   """
 
   #  The enums Qt writes inside QOpcUaX509ExtensionSubjectAlternativeName,
@@ -280,18 +279,41 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
         type.value, value,
     )
 
-  @staticmethod
-  def entries(*__, **_) -> Never:
+  def entries(self) -> List[Tuple[Type, str]]:
     """
-    Qt's 'const QList<std::pair<Type, QString>>
-    &QOpcUaX509ExtensionSubjectAlternativeName::entries() const': gives
-    'QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type,
-    QString>>', which has no cute class yet.
+    Gives the entries, each the type of a name with the name, in their
+    order, as Qt's 'const QList<std::pair<Type, QString>>
+    &QOpcUaX509ExtensionSubjectAlternativeName::entries() const' gives
+    them: after 'addEntry(Type.DNS, "example.com")', 'entries()' is
+    '[(Type.DNS, "example.com")]'. Written by hand: a list of std::pair
+    has no cute class, so three rituals written by hand read Qt's own
+    list, which the ritual of Qt's function gives: the number of entries,
+    and the type and the text of each.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuax509extensionsubjectalternativename.html
+
+    Returns
+    -------
+
+    List[Tuple[Type, str]]
+      A list of Python, of one tuple for each entry: the member of 'Type'
+      and the text, a str. Python's own: nothing of it stands for Qt's, and
+      a later 'addEntry' does not change it.
     """
-    raise NotImplementedError(
-        "'QOpcUaX509ExtensionSubjectAlternativeName.entries' has no cute "
-        "function yet. Qt's 'const QList<std::pair<Type, QString>> "
-        "&QOpcUaX509ExtensionSubjectAlternativeName::entries() const': "
-        "gives "
-        "'QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type, "
-        "QString>>', which has no cute class yet.")
+    #  const QList<std::pair<Type, QString>>
+    #      &QOpcUaX509ExtensionSubjectAlternativeName::entries() const
+    address = self.uglySide.call(
+        'ritual_ZNK41QOpcUaX509ExtensionSubjectAlternativeName7entriesEv',
+    )
+    count = Rituals.callFrom(
+        'QtOpcUa', 'ritual_cute_opc_ua_san_entry_count', address)
+    found = []
+    for index in range(count):
+      number = Rituals.callFrom(
+          'QtOpcUa', 'ritual_cute_opc_ua_san_entry_type', address, index)
+      text = Rituals.callFrom(
+          'QtOpcUa', 'ritual_cute_opc_ua_san_entry_value', address, index)
+      found.append(
+          (QOpcUaX509ExtensionSubjectAlternativeName.Type(number), text))
+    return found

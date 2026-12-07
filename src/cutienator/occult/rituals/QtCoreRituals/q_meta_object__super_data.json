@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qobjectdefs.h, Qt 6.12.0. Edited by hand: see the ritual",
+    "file."
   ],
   "sigils": {
     "ritual_ZN11QMetaObject9SuperDataC1Ev": ["address"],
@@ -15,6 +16,7 @@
     "ritual_get_11QMetaObject9SuperData6direct": ["address", "address"],
     "ritual_set_11QMetaObject9SuperData6direct": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_cute_super_data_meta_object": ["address", "address"]
   }
 }

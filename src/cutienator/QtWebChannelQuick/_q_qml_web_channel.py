@@ -4,7 +4,9 @@ QQmlWebChannel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebChannelQuick/qqmlwebchannel.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebChannelQuick/qqmlwebchannel.h, Qt 6.12.0. Changes made here are lost,
+#  save 'transports', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,12 +43,12 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlWebChannel that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'tr', 'registerObjects',
+  call so far, 16 names in all: 'metaObject', 'tr', 'registerObjects',
   'qmlAttachedProperties', 'connectTo', 'disconnectFrom', 'd_func',
   'registeredObjects_append', 'registeredObjects_count',
   'registeredObjects_at', 'registeredObjects_clear', 'transports_append',
-  'transports_count', 'transports_at', 'transports_clear'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'transports_count', 'transports_at', 'transports_clear', 'transports'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +63,6 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     removes a C++ QQmlWebChannel.
   - Qt's 'QQmlListProperty<QObject> QQmlWebChannel::registeredObjects()':
     gives a type Python has no way to take yet.
-  - Qt's 'QQmlListProperty<QObject> QQmlWebChannel::transports()': gives a
-    type Python has no way to take yet.
   - Qt's 'const QQmlWebChannelPrivate *QQmlWebChannel::d_func() const': takes
     in Python what 'QQmlWebChannelPrivate *QQmlWebChannel::d_func()' takes.
 
@@ -85,9 +85,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQmlWebChannel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlWebChannel that has no cute function yet,
-    'transports', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'transports' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the channel
+    alive; see 'QQmlListProperty'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,13 +634,27 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     #  QQmlWebChannelPrivate *QQmlWebChannel::d_func()
     return self.uglySide.call('ritual_ZN14QQmlWebChannel6d_funcEv')
 
-  @staticmethod
-  def transports(*__, **_) -> Never:
+  def transports(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QQmlWebChannel::transports()': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject> QQmlWebChannel::transports()':
+    the transports the channel is connected to, which Qt's
+    'transports_append', 'transports_count', 'transports_at' and
+    'transports_clear' keep. Written by hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlwebchannel.html#transports
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this channel alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QQmlWebChannel.transports' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QQmlWebChannel::transports()': gives a "
-        "type Python has no way to take yet.")
+    from ..QtCore import QObject
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QQmlWebChannel::transports()
+    address = self.uglySide.call('ritual_ZN14QQmlWebChannel10transportsEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtWebChannelQuick',
+        'ritual_drop_QQmlWebChannel__QQmlListProperty_QObject')

@@ -17,7 +17,9 @@
 //  'ritual_ZNK14QMessageLogger5fatalERK16QLoggingCategoryPKcz',
 //  'ritual_ZNK14QMessageLogger5fatalEPFRK16QLoggingCategoryvEPKcz',
 //  'ritual_ZNK14QMessageLogger7noDebugEz'. Kept as it is when the generator
-//  runs again.
+//  runs again. Edited by hand on 2026-12-06: ritual_cute_logger_no_debug,
+//  for QMessageLogger.noDebug, kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qloggingcategory.h>
@@ -364,4 +366,14 @@ void ritual_ZNK14QMessageLogger5fatalEPFRK16QLoggingCategoryvEPKcz(
 extern "C" Q_DECL_EXPORT
 void ritual_ZNK14QMessageLogger7noDebugEz(const QMessageLogger *self) {
   self->noDebug();
+}
+
+//  Added by hand on 2026-12-06, for QMessageLogger.noDebug with no text:
+//  Qt's 'QNoDebug QMessageLogger::noDebug(...) const', as the ritual above
+//  calls it, giving Python a copy of the QNoDebug Qt gives back, which the
+//  ritual above throws away. Qt's QNoDebug takes everything written into
+//  it and does nothing, as a QDebug where debugging output is turned off.
+extern "C" Q_DECL_EXPORT
+QNoDebug *ritual_cute_logger_no_debug(const QMessageLogger *self) {
+  return new QNoDebug(self->noDebug());
 }

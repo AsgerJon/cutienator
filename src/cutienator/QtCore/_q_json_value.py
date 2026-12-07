@@ -4,7 +4,9 @@ QJsonValue binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qjsonvalue.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qjsonvalue.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -60,7 +62,7 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   'isArray', 'isObject', 'isUndefined', 'toBool', 'toInt', 'toInteger',
   'toDouble', 'toString', 'toStringView', 'toArray', 'toObject',
   '__getitem__', '__eq__', '__ne__', '__rlshift__'. It can be made from
-  Python, in 10 ways; see '__init__'. The data members of Qt's QJsonValue
+  Python, in 11 ways; see '__init__'. The data members of Qt's QJsonValue
   that Python can read are attributes, 1 in all: 'value'; see the section
   'NAMESPACE'.
 
@@ -101,6 +103,11 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJsonValue back gives a copy the ritual made for
     Python, in a new cute QJsonValue.
+  - Qt's references to a value in a QJsonArray or a QJsonObject,
+    QJsonValueConstRef and QJsonValueRef, make a QJsonValue, as their
+    'operator QJsonValue()' does in C++: 'QJsonValue(ref)' gives a copy of
+    the value, made at once, and every function taking a QJsonValue takes
+    such a reference as well. Written by hand.
   """
 
   #  The enums Qt writes inside QJsonValue, each a class in here as in C++,
@@ -200,10 +207,11 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   #  What C++ makes a QJsonValue of, unasked, where a QJsonValue is taken:
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QJsonValue is taken makes one of it; see
-  #  'CuteSpace'.
+  #  'CuteSpace'. Also, written by hand on 2026-12-07, Qt's two references
+  #  to a value, whose 'operator QJsonValue()' C++ calls unasked.
   __implicit_from__ = (
       'QJsonValue.Type', 'bool', 'float', 'int', 'str', 'QLatin1String',
-      'QJsonArray', 'QJsonObject',
+      'QJsonArray', 'QJsonObject', 'QJsonValueConstRef', 'QJsonValueRef',
   )
 
   #  Qt's '~QJsonValue()'. Naming it makes this a value class: Python owns
@@ -1046,6 +1054,40 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonValueC1ERKS_', self._valueOf(other),
     ))
+
+  @overload(WAIT['QJsonValueConstRef'])
+  def __init__(self, ref: QJsonValueConstRef) -> None:
+    """
+    Makes the copy of the value a reference stands for, as C++ makes it
+    with Qt's 'QJsonValue QJsonValueConstRef::operator QJsonValue() const',
+    or with that of 'QJsonValueRef' for one: 'QJsonValue(ref)'. Written by
+    hand on 2026-12-07, on the ritual of the operator in the ritual file
+    of the reference's class.
+
+    The copy is made at once, not at the first use, as in C++: a reference
+    reads its QJsonArray or QJsonObject, which may change before then.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsonvalueconstref.html#operator-QJsonValue
+
+    Parameters
+    ----------
+
+    ref : QJsonValueConstRef
+      A QJsonValueConstRef or a QJsonValueRef. Qt reads the value it stands
+      for; it stays Python's own.
+    """
+    from . import QJsonValueRef
+    if isinstance(ref, QJsonValueRef):
+      #  QJsonValue QJsonValueRef::operator QJsonValue() const
+      name = 'ritual_ZNK13QJsonValueRefcv10QJsonValueEv'
+    else:
+      #  QJsonValue QJsonValueConstRef::operator QJsonValue() const
+      name = 'ritual_ZNK18QJsonValueConstRefcv10QJsonValueEv'
+    self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
+        'QtCore', name, self._valueOf(ref),
+    ))
+    self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

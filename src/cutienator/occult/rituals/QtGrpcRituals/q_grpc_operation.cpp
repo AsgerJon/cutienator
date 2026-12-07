@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGrpc/qgrpcoperation.h, Qt 6.12.0. Changes made here are lost.
+//  QtGrpc/qgrpcoperation.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_grpc_operation_new, written by hand on 2026-12-06 and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGrpc/qgrpcoperation.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlatin1stringview.h>
@@ -425,4 +427,31 @@ bool ritual_own_ZN14QGrpcOperation5eventEP6QEvent(
     QGrpcOperation *self,
     QEvent *event) {
   return self->QGrpcOperation::event(event);
+}
+
+//  Written by hand on 2026-12-06. Qt's constructor takes the channel as
+//  'std::weak_ptr<QAbstractGrpcChannel> &&', which C++ may empty. Python
+//  holds a channel by a 'std::shared_ptr<QAbstractGrpcChannel>' (the cute
+//  channel keeps a copy, see CuteMixin._sharedOf), so this ritual takes the
+//  address of that pointer and hands Qt a new weak pointer made of it,
+//  leaving Python's own pointer as it was; no address gives an empty weak
+//  pointer, with which Qt finishes the operation as invalid ("Channel is
+//  not available"). The new object is a CuteQGrpcOperation, as of the
+//  constructor RitualGenerator wrote.
+#include <QtGrpc/qabstractgrpcchannel.h>
+#include <memory>
+#include <utility>
+
+//  QGrpcOperation::QGrpcOperation(QtGrpc::RpcDescriptor descriptor, const
+//      QGrpcCallOptions &options, std::weak_ptr<QAbstractGrpcChannel>
+//      &&channel), with a weak pointer made of a shared one
+extern "C" Q_DECL_EXPORT
+QGrpcOperation *ritual_cute_grpc_operation_new(
+    const QtGrpc::RpcDescriptor *descriptor,
+    const QGrpcCallOptions *options,
+    const std::shared_ptr<QAbstractGrpcChannel> *channel) {
+  std::weak_ptr<QAbstractGrpcChannel> weak;
+  if (channel)
+    weak = *channel;
+  return new CuteQGrpcOperation(*descriptor, *options, std::move(weak));
 }

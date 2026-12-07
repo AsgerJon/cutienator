@@ -7,6 +7,11 @@ Qt named QtQml, under the name PySide6 has for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+'QQmlListProperty' is written by hand on 2026-12-07, its file whole and
+its name here, in '__all__', the imports for the type checker and
+'__class_files__': Qt's QQmlListProperty is a pattern for classes, which
+PackageGenerator does not name.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -260,6 +265,7 @@ __all__ = (
     'QQmlGadgetPtrWrapper',
     'QQmlGuardedContextData',
     'QQmlJavaScriptExpressionGuard',
+    'QQmlListProperty',
     'QQmlListReference',
     'QQmlLocale',
     'QQmlNotifyList',
@@ -602,6 +608,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_gadget_ptr_wrapper import QQmlGadgetPtrWrapper
   from ._q_qml_guarded_context_data import QQmlGuardedContextData
   from ._q_qml_java_script_expression_guard import QQmlJavaScriptExpressionGuard
+  from ._q_qml_list_property import QQmlListProperty
   from ._q_qml_list_reference import QQmlListReference
   from ._q_qml_locale import QQmlLocale
   from ._q_qml_notify_list import QQmlNotifyList
@@ -943,6 +950,7 @@ else:
       'QQmlGadgetPtrWrapper': '_q_qml_gadget_ptr_wrapper',
       'QQmlGuardedContextData': '_q_qml_guarded_context_data',
       'QQmlJavaScriptExpressionGuard': '_q_qml_java_script_expression_guard',
+      'QQmlListProperty': '_q_qml_list_property',
       'QQmlListReference': '_q_qml_list_reference',
       'QQmlLocale': '_q_qml_locale',
       'QQmlNotifyList': '_q_qml_notify_list',

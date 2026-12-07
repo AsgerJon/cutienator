@@ -4,7 +4,9 @@ QtTaskTree::ElseIfItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost, save
+#  'conditions', 'nextCondition', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -28,8 +30,8 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::ElseIfItem that has a ritual and that
-  Python can call so far, 1 name in all: 'swap'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 3 names in all: 'swap', 'conditions',
+  'nextCondition'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,11 +47,11 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 11 functions Qt declares: 2 leans on
+  4 of the 11 functions Qt declares: 2 leans on
   'QExplicitlySharedDataPointer<QtTaskTree; 1 written with the class
-  'QtTaskTree; 1 the compiler refuses its ritual as it would be written here;
-  1 Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 1 leans on 'QtTaskTree.
+  'QtTaskTree; 1 leans on 'QtTaskTree. 'conditions' and 'nextCondition' are
+  written by hand, on rituals written by hand and on Qt's code of them,
+  copied from Qt's source into the ritual file.
 
   What to expect
   --------------
@@ -62,9 +64,13 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QtTaskTree::ElseIfItem.
-  - Each name of Qt's QtTaskTree::ElseIfItem that has no cute function yet,
-    'conditions', 'nextCondition', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's private 'conditions' and 'nextCondition' are written by hand:
+    'item.conditions()' gives a list with a tuple (condition, body) for
+    each branch before the 'ElseIf', the condition a
+    QtTaskTree::ExecutableItem, or None where Qt's std::optional holds
+    none (only an 'Else' leaves it so, and no 'Else' stands before an
+    'ElseIf'), and the body a QtTaskTree::Group; 'item.nextCondition()'
+    gives the condition of the 'ElseIf'. Each is a copy Python owns.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,31 +174,81 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(other),
     )
 
-  @staticmethod
-  def conditions(*__, **_) -> Never:
+  def conditions(self) -> list:
     """
-    Qt's 'QList<ConditionData> QtTaskTree::ElseIfItem::conditions() const':
-    the compiler refuses its ritual as it would be written here: unknown type
-    name 'ConditionData'; did you mean 'QtTaskTree::ConditionData'?.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.ElseIfItem.conditions' has no cute function yet. Qt's "
-        "'QList<ConditionData> QtTaskTree::ElseIfItem::conditions() const': "
-        "the compiler refuses its ritual as it would be written here: "
-        "unknown type name 'ConditionData'; did you mean "
-        "'QtTaskTree::ConditionData'?.")
+    Gives the branches the conditional expression holds before the
+    'ElseIf' of this item, as Qt's private 'QList<ConditionData>
+    QtTaskTree::ElseIfItem::conditions() const' does: one for the 'If' and
+    one for each 'ElseIf' after it, in their order, each with its 'Then'.
+    Written by hand: the compiler refused the generated ritual, which named
+    Qt's class 'QtTaskTree::ConditionData', declared in Qt's header and
+    written in Qt's .cpp file alone, and Qt's library carries the function
+    under no name. The ritual file holds a copy of Qt's code of both, and
+    rituals written by hand give the list and read it.
 
-  @staticmethod
-  def nextCondition(*__, **_) -> Never:
+    Python has no class for a ConditionData, a condition Qt may leave
+    empty and a body: each is a tuple of the two, as in C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-elseifitem.html
+
+    Returns
+    -------
+
+    list
+      A 'List[Tuple[Optional[QtTaskTree.ExecutableItem],
+      QtTaskTree.Group]]': for each ConditionData, its condition, None
+      where it holds none (std::nullopt: only an 'Else' leaves it so, and
+      no 'Else' stands before an 'ElseIf'), and its body. Each is a new
+      cute object around a copy Qt gave, which Python owns.
     """
-    Qt's 'ExecutableItem QtTaskTree::ElseIfItem::nextCondition() const': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'constT' (aka
-    'QtTaskTree::ElseIfItemPrivate').
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from . import QtTaskTree
+    #  QList<ConditionData> QtTaskTree::ElseIfItem::conditions() const
+    found = self.uglySide.call('ritual_cute_else_if_item_conditions')
+    try:
+      size = Rituals.callFrom(
+          'QtTaskTree', 'ritual_cute_else_if_item_conditions_size', found)
+      branches = []
+      for i in range(size):
+        condition = Rituals.callFrom(
+            'QtTaskTree', 'ritual_cute_else_if_item_condition_at', found, i)
+        body = Rituals.callFrom(
+            'QtTaskTree', 'ritual_cute_else_if_item_body_at', found, i)
+        branches.append((
+            None if condition is None else
+            QtTaskTree.ExecutableItem._cuteOwning(condition),
+            QtTaskTree.Group._cuteOwning(body),
+        ))
+    finally:
+      Rituals.callFrom(
+          'QtTaskTree', 'ritual_cute_else_if_item_conditions_drop', found)
+    return branches
+
+  def nextCondition(self) -> QtTaskTree.ExecutableItem:
     """
-    raise NotImplementedError(
-        "'QtTaskTree.ElseIfItem.nextCondition' has no cute function yet. "
-        "Qt's 'ExecutableItem QtTaskTree::ElseIfItem::nextCondition() "
-        "const': Qt's library has no name for it, and its code in Qt's "
-        "source does not compile apart from its file: member access into "
-        "incomplete type 'constT' (aka 'QtTaskTree::ElseIfItemPrivate').")
+    Gives the condition of the 'ElseIf' of this item, as Qt's private
+    'ExecutableItem QtTaskTree::ElseIfItem::nextCondition() const' does:
+    the one a 'Then' after it joins to its body. Written by hand: Qt's
+    library carries the function under no name, and Qt's code of it reads
+    'QtTaskTree::ElseIfItemPrivate', which stands in Qt's .cpp file alone.
+    The ritual file holds a copy of both, and a ritual written by hand
+    calls it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-elseifitem.html
+
+    Returns
+    -------
+
+    QtTaskTree.ExecutableItem
+      A new cute QtTaskTree::ExecutableItem around the copy Qt gave back.
+      Python owns it.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from . import QtTaskTree
+    #  ExecutableItem QtTaskTree::ElseIfItem::nextCondition() const
+    address = self.uglySide.call('ritual_cute_else_if_item_next_condition')
+    return QtTaskTree.ExecutableItem._cuteOwning(address)

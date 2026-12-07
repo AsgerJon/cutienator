@@ -64,8 +64,6 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     QPartialOrdering rhs)': takes in Python what 'bool
     operator<=(QPartialOrdering lhs, QtPrivate::CompareAgainstLiteralZero
     a1)' takes.
-  - Qt's 'Qt::partial_ordering QPartialOrdering::operator partial_ordering()
-    const': an operator Python has no name for.
   - Qt's 'bool operator==(Qt::partial_ordering lhs, QPartialOrdering rhs)':
     takes in Python what 'bool operator==(QPartialOrdering lhs,
     Qt::partial_ordering rhs)' takes.
@@ -87,6 +85,10 @@ class QPartialOrdering(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPartialOrdering back gives a copy the ritual made
     for Python, in a new cute QPartialOrdering.
+  - Qt's 'operator Qt::partial_ordering()', which C++ calls by itself
+    wherever a Qt::partial_ordering is taken, is written by hand, in the
+    class it makes: 'Qt.partial_ordering(ordering)', and a call taking a
+    Qt.partial_ordering takes a QPartialOrdering in its place.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

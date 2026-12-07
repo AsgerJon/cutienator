@@ -4,7 +4,9 @@ QInputDevice binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qinputdevice.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qinputdevice.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteDeviceList' and 'devices', written by hand on 2026-12-07 and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,9 +19,9 @@ from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject, QRect
+  from ..QtCore import QList, QMetaObject, QRect
   from . import QInputDevicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -45,11 +47,11 @@ class QInputDevice(QObject):
   -----------
 
   Every function of Qt's QInputDevice that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'tr', 'd_func', 'name', 'type',
+  call so far, 16 names in all: 'metaObject', 'tr', 'd_func', 'name', 'type',
   'capabilities', 'hasCapability', 'systemId', 'seatName',
-  'availableVirtualGeometry', 'seatNames', 'primaryKeyboard', '__eq__',
-  'availableVirtualGeometryChanged', 'capabilitiesChanged'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'availableVirtualGeometry', 'seatNames', 'devices', 'primaryKeyboard',
+  '__eq__', 'availableVirtualGeometryChanged', 'capabilitiesChanged'. It can
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +64,6 @@ class QInputDevice(QObject):
     Python what 'QInputDevicePrivate *QInputDevice::d_func()' takes.
   - Qt's 'QInputDevice::~QInputDevice()': the destructor: Python never
     removes a C++ QInputDevice.
-  - Qt's 'QList<const QInputDevice *> QInputDevice::devices()': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -84,9 +84,8 @@ class QInputDevice(QObject):
   - Qt tells when it has removed the C++ QInputDevice. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QInputDevice that has no cute function yet, 'devices',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - 'devices' gives a cute 'QList[QInputDevice]', which is Qt's
+    QList<const QInputDevice *>: its elements are the devices Qt keeps.
   """
 
   #  The enums Qt writes inside QInputDevice, each a class in here as in C++,
@@ -632,12 +631,55 @@ class QInputDevice(QObject):
     )
 
   @staticmethod
-  def devices(*__, **_) -> Never:
+  def devices() -> QList[QInputDevice]:
     """
-    Qt's 'QList<const QInputDevice *> QInputDevice::devices()': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QList<const QInputDevice *> QInputDevice::devices()': every
+    input device Qt knows of, its keyboards, mice, touch screens and
+    tablets. Written by hand: the cute list 'QList[QInputDevice]' is Qt's
+    QList<const QInputDevice *>, whose rituals are written by hand (see
+    '_cuteDeviceList').
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdevice.html#devices
+
+    Returns
+    -------
+
+    QList[QInputDevice]
+      A new cute list around the copy Qt gave back. Python owns the list,
+      and Qt the devices it holds: each element is the cute object
+      standing for one, as 'primaryKeyboard' gives it.
     """
-    raise NotImplementedError(
-        "'QInputDevice.devices' has no cute function yet. Qt's 'QList<const "
-        "QInputDevice *> QInputDevice::devices()': gives a type Python has "
-        "no way to take yet.")
+    kind = QInputDevice._cuteDeviceList()
+    #  QList<const QInputDevice *> QInputDevice::devices()
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QInputDevice7devicesEv',
+    )
+    return kind._cuteOwning(address)
+
+  @staticmethod
+  def _cuteDeviceList() -> type:
+    """
+    Gives the cute 'QList[QInputDevice]', Qt's QList<const QInputDevice
+    *>, completing it first with its rituals, written by hand on
+    2026-12-07 in the ritual file of QInputDevice: RitualGenerator's
+    ListExpert writes none for a list of objects Qt hands out as const.
+    An element crosses as the address of the device. Called at the end of
+    this file, and by 'devices', so that the list is complete wherever the
+    end of the file is not there.
+    """
+    from ..QtCore import QList
+    tag = 'const_QInputDevice_ptr'
+    return QList.createSpecialization(
+        QInputDevice, 'address',
+        make='ritual_cute_list_make_%s' % tag,
+        add='ritual_cute_list_add_%s' % tag,
+        size='ritual_cute_list_size_%s' % tag,
+        at='ritual_cute_list_at_%s' % tag,
+        drop='ritual_drop_QInputDevice__QList_const_QInputDevice',
+    )
+
+
+#  Qt's 'QList<const QInputDevice *>': the list of QInputDevice, which
+#  'QList[QInputDevice]' gives. It is completed here, by hand on 2026-12-07,
+#  so that there is one as soon as there can be a QInputDevice.
+QInputDevice._cuteDeviceList()

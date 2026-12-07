@@ -4,7 +4,10 @@ Qt3DExtras::QTextureMaterial binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qtexturematerial.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qtexturematerial.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setTextureTransform', 'textureTransform',
+#  'textureTransformChanged', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -46,11 +49,12 @@ class QTextureMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QTextureMaterial that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  that Python can call so far, 15 names in all: 'metaObject', 'tr',
   'texture', 'textureOffset', 'isAlphaBlendingEnabled', 'setTexture',
   'setTextureOffset', 'setAlphaBlendingEnabled', 'textureChanged',
-  'textureOffsetChanged', 'alphaBlendingEnabledChanged', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'textureOffsetChanged', 'alphaBlendingEnabledChanged', 'd_func',
+  'setTextureTransform', 'textureTransform', 'textureTransformChanged'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,13 +65,6 @@ class QTextureMaterial(Qt3DRender.QMaterial):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QTextureMaterial::~QTextureMaterial()': the destructor:
     Python never removes a C++ Qt3DExtras::QTextureMaterial.
-  - Qt's 'QMatrix3x3 Qt3DExtras::QTextureMaterial::textureTransform() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void Qt3DExtras::QTextureMaterial::setTextureTransform(const
-    QMatrix3x3 &matrix)': names 'QMatrix3x3', which has no cute class yet.
-  - Qt's 'void Qt3DExtras::QTextureMaterial::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
-    class yet.
   - Qt's 'const QTextureMaterialPrivate
     *Qt3DExtras::QTextureMaterial::d_func() const': takes in Python what
     'QTextureMaterialPrivate *Qt3DExtras::QTextureMaterial::d_func()' takes.
@@ -91,10 +88,10 @@ class QTextureMaterial(Qt3DRender.QMaterial):
   - Qt tells when it has removed the C++ Qt3DExtras::QTextureMaterial. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DExtras::QTextureMaterial that has no cute function
-    yet, 'setTextureTransform', 'textureTransform',
-    'textureTransformChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Qt's 'setTextureTransform', 'textureTransform' and the signal
+    'textureTransformChanged' take and give a cute QMatrix3x3, a class
+    written by hand for Qt's QGenericMatrix<3, 3, float>; a function
+    connected to the signal is handed a copy Python owns.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,40 +488,75 @@ class QTextureMaterial(Qt3DRender.QMaterial):
     )
     return Qt3DExtras.QTextureMaterialPrivate._cuteAt(address)
 
-  @staticmethod
-  def setTextureTransform(*__, **_) -> Never:
+  @overload(WAIT['QMatrix3x3'])
+  def setTextureTransform(self, matrix: QMatrix3x3) -> None:
     """
-    Qt's 'void Qt3DExtras::QTextureMaterial::setTextureTransform(const
-    QMatrix3x3 &matrix)': names 'QMatrix3x3', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QTextureMaterial.setTextureTransform' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DExtras::QTextureMaterial::setTextureTransform(const QMatrix3x3 "
-        "&matrix)': names 'QMatrix3x3', which has no cute class yet.")
+    Calls Qt's 'void Qt3DExtras::QTextureMaterial::setTextureTransform(const
+    QMatrix3x3 &matrix)'. Written by hand on 2026-12-07: QMatrix3x3, Qt's
+    name for QGenericMatrix<3, 3, float>, has a cute class written by hand.
 
-  @staticmethod
-  def textureTransform(*__, **_) -> Never:
-    """
-    Qt's 'QMatrix3x3 Qt3DExtras::QTextureMaterial::textureTransform() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QTextureMaterial.textureTransform' has no cute "
-        "function yet. Qt's 'QMatrix3x3 "
-        "Qt3DExtras::QTextureMaterial::textureTransform() const': gives a "
-        "type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtexturematerial.html
 
-  @staticmethod
-  def textureTransformChanged(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    matrix : QMatrix3x3
+      Passed on as a value: Qt reads the C++ QMatrix3x3, which stays
+      Python's own.
     """
-    Qt's 'void Qt3DExtras::QTextureMaterial::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
-    class yet.
+    #  void Qt3DExtras::QTextureMaterial::setTextureTransform(const
+    #      QMatrix3x3 &matrix)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras16QTextureMaterial19setTextureTransformERK14'
+        'QGenericMatrixILi3ELi3EfE',
+        self._valueOf(matrix),
+    )
+
+  def textureTransform(self) -> QMatrix3x3:
     """
-    raise NotImplementedError(
-        "'Qt3DExtras.QTextureMaterial.textureTransformChanged' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DExtras::QTextureMaterial::textureTransformChanged(const "
-        "QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no "
-        "cute class yet.")
+    Calls Qt's 'QMatrix3x3 Qt3DExtras::QTextureMaterial::textureTransform()
+    const'. Written by hand on 2026-12-07: QMatrix3x3, Qt's name for
+    QGenericMatrix<3, 3, float>, has a cute class written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtexturematerial.html
+
+    Returns
+    -------
+
+    QMatrix3x3
+      A new cute QMatrix3x3 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix3x3 Qt3DExtras::QTextureMaterial::textureTransform() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras16QTextureMaterial16textureTransformEv',
+    )
+    from ..QtGui import QMatrix3x3
+    return QMatrix3x3._cuteOwning(address)
+
+  @overload(WAIT['QMatrix3x3'])
+  def textureTransformChanged(self, textureTransform: QMatrix3x3) -> None:
+    """
+    Calls Qt's 'void Qt3DExtras::QTextureMaterial::textureTransformChanged(
+    const QMatrix3x3 &textureTransform)': emits the signal. Written by hand
+    on 2026-12-07: QMatrix3x3, Qt's name for QGenericMatrix<3, 3, float>,
+    has a cute class written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtexturematerial.html
+
+    Parameters
+    ----------
+
+    textureTransform : QMatrix3x3
+      Passed on as a value: Qt reads the C++ QMatrix3x3, which stays
+      Python's own.
+    """
+    #  void Qt3DExtras::QTextureMaterial::textureTransformChanged(const
+    #      QMatrix3x3 &textureTransform)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras16QTextureMaterial23textureTransformChangedE'
+        'RK14QGenericMatrixILi3ELi3EfE',
+        self._valueOf(textureTransform),
+    )

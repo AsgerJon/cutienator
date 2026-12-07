@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZNK16QProtobufMessage8propertyE14QAnyStringView": [
@@ -53,6 +53,9 @@
     ],
     "ritual_drop_QProtobufMessage__QProtobufMessagePointer": [
       "nothing", "address"
+    ],
+    "ritual_cute_protobuf_message_pointer_get": [
+      "address", "address"
     ]
   }
 }

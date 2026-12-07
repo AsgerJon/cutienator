@@ -4,7 +4,8 @@ QPointerEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'passiveGrabbers', written by
+#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -53,14 +54,15 @@ class QPointerEvent(QInputEvent):
   -----------
 
   Every function of Qt's QPointerEvent that has a ritual and that Python can
-  call so far, 19 names in all: 'clone', 'pointingDevice', 'pointerType',
+  call so far, 20 names in all: 'clone', 'pointingDevice', 'pointerType',
   'setTimestamp', 'pointCount', 'point', 'points', 'pointById',
   'allPointsGrabbed', 'isBeginEvent', 'isUpdateEvent', 'isEndEvent',
   'allPointsAccepted', 'setAccepted', 'exclusiveGrabber',
   'setExclusiveGrabber', 'clearPassiveGrabbers', 'addPassiveGrabber',
-  'removePassiveGrabber'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QPointerEvent that Python can read are
-  attributes, 1 in all: 'm_points'; see the section 'NAMESPACE'.
+  'removePassiveGrabber', 'passiveGrabbers'. It can be made from Python, in
+  3 ways; see '__init__'. The data members of Qt's QPointerEvent that Python
+  can read are attributes, 1 in all: 'm_points'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +71,6 @@ class QPointerEvent(QInputEvent):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPointerEvent::~QPointerEvent()': the destructor: Python removes
     its C++ QPointerEvent by it, and has no other use for it.
-  - Qt's 'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
-    QEventPoint &point) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -89,9 +89,10 @@ class QPointerEvent(QInputEvent):
     is as in C++.
   - A function giving a QPointerEvent back gives a copy the ritual made for
     Python, in a new cute QPointerEvent.
-  - Each name of Qt's QPointerEvent that has no cute function yet,
-    'passiveGrabbers', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Qt's 'passiveGrabbers', which gives a QList of QPointer, is written by
+    hand: in Python a name already is what a QPointer is in C++, so it
+    gives a QList[QObject], each grabber its cute object, or None where
+    the object is gone.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -745,14 +746,37 @@ class QPointerEvent(QInputEvent):
         self._valueOf(point), self._addressOf(grabber, 'QObject'),
     )
 
-  @staticmethod
-  def passiveGrabbers(*__, **_) -> Never:
+  @overload(QEventPoint)
+  def passiveGrabbers(self, point: QEventPoint) -> QList[QObject]:
     """
-    Qt's 'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
-    QEventPoint &point) const': gives a type Python has no way to take yet.
+    Gives the objects that grab a point of the event passively, as Qt's
+    'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
+    QEventPoint &point) const'. Written by hand, on the hand ritual
+    'ritual_cute_pointer_event_passive_grabbers': in Python every name
+    already is what a QPointer is in C++, so the ritual reads each QPointer
+    for the object it points to and gives a QList<QObject *>.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpointerevent.html#passiveGrabbers
+
+    Parameters
+    ----------
+
+    point : QEventPoint
+      Passed on as a value: Qt reads the C++ QEventPoint, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[QObject]
+      A new cute list, which Python owns, of the cute object of each
+      grabber, as it is when the call returns; None in the place of one
+      whose object was gone.
     """
-    raise NotImplementedError(
-        "'QPointerEvent.passiveGrabbers' has no cute function yet. Qt's "
-        "'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const "
-        "QEventPoint &point) const': gives a type Python has no way to take "
-        "yet.")
+    from ..QtCore import QObject
+    #  QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
+    #      QEventPoint &point) const
+    address = self.uglySide.call(
+        'ritual_cute_pointer_event_passive_grabbers', self._valueOf(point))
+    return QList[QObject]._cuteOwning(address)

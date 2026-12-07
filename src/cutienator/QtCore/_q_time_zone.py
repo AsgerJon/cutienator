@@ -4,7 +4,9 @@ QTimeZone binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost, save
+#  '_createOffsetDataList', 'transitions', written by hand on 2026-12-07 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -47,7 +49,7 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTimeZone that has a ritual and that Python can call
-  so far, 35 names in all: 'swap', 'isValid', 'fromDurationAheadOfUtc',
+  so far, 36 names in all: 'swap', 'isValid', 'fromDurationAheadOfUtc',
   'fromSecondsAheadOfUtc', 'timeSpec', 'fixedSecondsAheadOfUtc',
   'isUtcOrFixedOffset', 'asBackendZone', 'hasAlternativeName', 'id',
   'territory', 'country', 'comment', 'displayName', 'abbreviation',
@@ -56,9 +58,10 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   'nextTransition', 'previousTransition', 'systemTimeZoneId',
   'systemTimeZone', 'utc', 'isTimeZoneIdAvailable', 'availableTimeZoneIds',
   'ianaIdToWindowsId', 'windowsIdToDefaultIanaId', 'windowsIdToIanaIds',
-  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 6 ways;
-  see '__init__'. The data members of Qt's QTimeZone that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  '__eq__', '__ne__', '__rlshift__', 'transitions'. It can be made from
+  Python, in 6 ways; see '__init__'. The data members of Qt's QTimeZone that
+  Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +78,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTimeZone &QTimeZone::operator=(QTimeZone &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
-    &fromDateTime, const QDateTime &toDateTime) const': gives a list of
-    'QTimeZone::OffsetData', whose class has no rituals of that list, so its
-    cute class makes no kind of list of it.
   - Qt's 'QList<QByteArray>
     QTimeZone::availableTimeZoneIds(QLocale::Territory territory)': takes a
     type Python has no way to hand over yet.
@@ -107,9 +106,9 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTimeZone back gives a copy the ritual made for
     Python, in a new cute QTimeZone.
-  - Each name of Qt's QTimeZone that has no cute function yet, 'transitions',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Qt's 'transitions' is written by hand: Qt's 'OffsetDataList' is the
+    cute 'QList[QTimeZone.OffsetData]', on rituals of that list written by
+    hand in this class's ritual file; see '_createOffsetDataList'.
   """
 
   #  The enums Qt writes inside QTimeZone, each a class in here as in C++,
@@ -2001,16 +2000,70 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def transitions(*__, **_) -> Never:
+  def _createOffsetDataList() -> type:
     """
-    Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
-    &fromDateTime, const QDateTime &toDateTime) const': gives a list of
-    'QTimeZone::OffsetData', whose class has no rituals of that list, so its
-    cute class makes no kind of list of it.
+    Completes and gives the class of Qt's 'QList<QTimeZone::OffsetData>',
+    which Qt names 'QTimeZone::OffsetDataList' and 'QList[OffsetData]'
+    gives, on the rituals written by hand on 2026-12-07 in this class's
+    ritual file. RitualGenerator's ListExpert writes no rituals of this
+    list, as it knows the list by Qt's second name only. Called at the end
+    of this file, and by 'transitions', which needs it; completing it again
+    changes nothing.
     """
-    raise NotImplementedError(
-        "'QTimeZone.transitions' has no cute function yet. Qt's "
-        "'OffsetDataList QTimeZone::transitions(const QDateTime "
-        "&fromDateTime, const QDateTime &toDateTime) const': gives a list "
-        "of 'QTimeZone::OffsetData', whose class has no rituals of that "
-        "list, so its cute class makes no kind of list of it.")
+    return QList.createSpecialization(
+        QTimeZone.OffsetData, 'value',
+        make='ritual_cute_offset_data_list_make',
+        add='ritual_cute_offset_data_list_add',
+        size='ritual_cute_offset_data_list_size',
+        at='ritual_cute_offset_data_list_at',
+        drop='ritual_cute_offset_data_list_drop',
+    )
+
+  @overload(QDateTime, QDateTime)
+  def transitions(
+      self,
+      fromDateTime: QDateTime,
+      toDateTime: QDateTime,
+  ) -> QList[QTimeZone.OffsetData]:
+    """
+    Calls Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
+    &fromDateTime, const QDateTime &toDateTime) const': the transitions of
+    this zone from the one time to the other, both included, each an
+    'OffsetData'. Written by hand: Qt's 'OffsetDataList' is the cute
+    'QList[QTimeZone.OffsetData]', on rituals of that list written by hand;
+    see '_createOffsetDataList'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#transitions
+
+    Parameters
+    ----------
+
+    fromDateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    toDateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[QTimeZone.OffsetData]
+      A new cute list around the copy Qt gave back. Python owns it. Each
+      element read from it is a new cute QTimeZone::OffsetData around a
+      copy, which Python owns. Empty where the zone has no transitions.
+    """
+    kind = QTimeZone._createOffsetDataList()
+    #  OffsetDataList QTimeZone::transitions(const QDateTime &fromDateTime,
+    #      const QDateTime &toDateTime) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QTimeZone11transitionsERK9QDateTimeS2_',
+        self._valueOf(fromDateTime), self._valueOf(toDateTime),
+    )
+    return kind._cuteOwning(address)
+
+
+#  Qt's 'QTimeZone::OffsetDataList', 'QList<QTimeZone::OffsetData>', which
+#  'QList[QTimeZone.OffsetData]' gives, completed here (by hand, 2026-12-07).
+QTimeZone._createOffsetDataList()

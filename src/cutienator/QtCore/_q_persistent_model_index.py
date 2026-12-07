@@ -4,7 +4,9 @@ QPersistentModelIndex binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'data', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -74,8 +76,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPersistentModelIndex &QPersistentModelIndex::operator=(const
     QModelIndex &other)': assignment: Python binds a name and has no operator
     for it.
-  - Qt's 'QModelIndex QPersistentModelIndex::operator QModelIndex() const':
-    an operator Python has no name for.
   - Qt's 'bool operator==(const QModelIndex &lhs, const QPersistentModelIndex
     &rhs)': takes in Python what 'bool operator==(const QPersistentModelIndex
     &lhs, const QModelIndex &rhs)' takes.
@@ -107,6 +107,13 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPersistentModelIndex back gives a copy the ritual
     made for Python, in a new cute QPersistentModelIndex.
+  - Qt's 'QModelIndex QPersistentModelIndex::operator QModelIndex() const'
+    is 'QModelIndex(persistent)', the index it stands for, made at once,
+    and every function taking a QModelIndex takes a QPersistentModelIndex
+    as well, as in C++; see 'QModelIndex.__init__'. Written by hand.
+  - 'data' takes a member of 'Qt.ItemDataRole', as 'Qt.ToolTipRole', where
+    Qt declares an 'int', as C++ does, and a plain number for a role of a
+    program's own, as 'Qt.UserRole + 1'. Written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,18 +288,25 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     return QModelIndex._cuteOwning(address)
 
   @overload()
-  @overload(int)
-  def data(self, role: int = 0) -> QVariant:
+  @overload(Qt.ItemDataRole)
+  def data(
+      self,
+      role: Qt.ItemDataRole = Qt.ItemDataRole.DisplayRole,
+  ) -> QVariant:
     """
-    Calls Qt's 'QVariant QPersistentModelIndex::data(int role) const'.
+    Calls Qt's 'QVariant QPersistentModelIndex::data(int role) const' with
+    a role Qt names, as 'index.data(Qt.ToolTipRole)'. Written by hand on
+    2026-12-07: Qt declares an 'int' where its callers pass a member of
+    'Qt::ItemDataRole', and C++ makes the number of the member unasked.
 
     Qt's own words: https://doc.qt.io/qt-6/qpersistentmodelindex.html#data
 
     Parameters
     ----------
 
-    role : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+    role : Qt.ItemDataRole
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.DisplayRole.
 
     Returns
     -------
@@ -300,6 +314,46 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
+    #  QVariant QPersistentModelIndex::data(int role) const
+    address = self.uglySide.call(
+        'ritual_ZNK21QPersistentModelIndex4dataEi', role.value,
+    )
+    from . import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(int)
+  def data(self, role: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant QPersistentModelIndex::data(int role) const' with
+    a role given by its number, as a role of a program's own,
+    'Qt.UserRole + 1'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpersistentmodelindex.html#data
+
+    Parameters
+    ----------
+
+    role : int
+      Passed on as it is, a number of 32 bits with a sign.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    OverflowError
+      'role' is out of the range of Qt's 'int', -2 ** 31 to 2 ** 31 - 1:
+      it is refused, not cut to another role.
+    """
+    if not -2 ** 31 <= role < 2 ** 31:
+      infoSpec = """Qt's 'QPersistentModelIndex::data' takes a role in an
+      'int', from %d to %d, not %d."""
+      info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
+      raise OverflowError(' '.join(info.split()))
     #  QVariant QPersistentModelIndex::data(int role) const
     address = self.uglySide.call(
         'ritual_ZNK21QPersistentModelIndex4dataEi', role,

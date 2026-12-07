@@ -5,7 +5,8 @@ QAbstractObjectRegistryRef binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQmlDesignSupport/qabstractobjectregistryref.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'data', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -46,9 +47,9 @@ class QAbstractObjectRegistryRef(QObject):
   -----------
 
   Every function of Qt's QAbstractObjectRegistryRef that has a ritual and
-  that Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
-  'key', 'setKey', 'event', 'keyChanged', 'dataChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  that Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  'key', 'setKey', 'event', 'keyChanged', 'dataChanged', 'data'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QAbstractObjectRegistryRef(QObject):
     of Qt's own inner workings.
   - Qt's 'QAbstractObjectRegistryRef::~QAbstractObjectRegistryRef()': the
     destructor: Python never removes a C++ QAbstractObjectRegistryRef.
-  - Qt's 'QQmlListProperty<QObject> QAbstractObjectRegistryRef::data()':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -87,9 +86,9 @@ class QAbstractObjectRegistryRef(QObject):
   - Qt tells when it has removed the C++ QAbstractObjectRegistryRef. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractObjectRegistryRef that has no cute function
-    yet, 'data', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
+    QObject, which reads as a sequence of Python and holds the object
+    alive; see 'QQmlListProperty'.
   """
 
   #  The enums Qt writes inside QAbstractObjectRegistryRef, each a class in
@@ -389,13 +388,26 @@ class QAbstractObjectRegistryRef(QObject):
         'ritual_ZN26QAbstractObjectRegistryRef11dataChangedEv',
     )
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  def data(self) -> QQmlListProperty:
     """
-    Qt's 'QQmlListProperty<QObject> QAbstractObjectRegistryRef::data()':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'QQmlListProperty<QObject>
+    QAbstractObjectRegistryRef::data()'. Written by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryref.html#data
+
+    Returns
+    -------
+
+    QQmlListProperty
+      A new cute QQmlListProperty of QObject around the copy Qt gave back,
+      which Python owns. It holds this object alive; see
+      'QQmlListProperty'.
     """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRef.data' has no cute function yet. Qt's "
-        "'QQmlListProperty<QObject> QAbstractObjectRegistryRef::data()': "
-        "gives a type Python has no way to take yet.")
+    from ..QtQml import QQmlListProperty
+    #  QQmlListProperty<QObject> QAbstractObjectRegistryRef::data()
+    address = self.uglySide.call(
+        'ritual_ZN26QAbstractObjectRegistryRef4dataEv')
+    return QQmlListProperty._cuteListOf(
+        address, self, QObject, 'QtQmlDesignSupport',
+        'ritual_drop_QAbstractObjectRegistryRef__QQmlListProperty_QObject')

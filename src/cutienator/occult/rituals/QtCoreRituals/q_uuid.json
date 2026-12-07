@@ -82,6 +82,7 @@
     "ritual_ZNK5QUuid9toUInt128EN8QSysInfo6EndianE": [
       "address", "address", "int"
     ],
-    "ritual_drop_QUuid__quint128": ["nothing", "address"]
+    "ritual_drop_QUuid__quint128": ["nothing", "address"],
+    "ritual_cute_uuid_id128_bytes_byte_array_view": ["address", "address"]
   }
 }
